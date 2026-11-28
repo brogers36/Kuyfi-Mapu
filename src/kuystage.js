@@ -7,15 +7,27 @@
    - the errands of the present-day lof, and the side quests of the lof of the past
    ============================================================ */
 
-/* ---------- the new wekufü ---------- */
+/* ---------- the new wekufü (all of Pukem's are new: nothing from Game 1 walks the past) ---------- */
 ET.trangli={name:'trangliñ wekufü',hp:24,atk:7,xp:16,gold:[8,12],bs:44,snow:1,freeze:1};
 ET.kuchifilu={name:'kuchifilu',hp:36,atk:8,xp:24,gold:[12,16],bs:52,armor:1,mud:1};
 ET.llufken={name:'llüfkeñ wekufü',hp:20,atk:8,xp:22,gold:[10,14],bs:46,fly:true,bolt:1};
+ET.piretrewa={name:'pire trewa',hp:16,atk:5,xp:9,gold:[4,7],bs:42,pack:1};
+ET.kuruf={name:'kürüf wekufü',hp:18,atk:6,xp:12,gold:[6,9],bs:44,fly:true,gust:1};
+ET.tromu={name:'tromü wekufü',hp:22,atk:5,xp:11,gold:[6,9],bs:46,forget:1};
+ET.kilkil={name:'kilkil',hp:14,atk:6,xp:10,gold:[5,8],bs:40,fly:true,cry:1};
+ET.aliwen={name:'aliwen wekufü',hp:38,atk:9,xp:26,gold:[12,16],bs:66,tower:true,snow:1};
+ET.pirepiru={name:'pire piru',hp:7,atk:3,xp:3,gold:[1,3],bs:30,snow:1,swarm:1};
 ET.fiura={name:'Fiura',hp:80,atk:9,xp:70,gold:[40,40],bs:60,mini:1,breath:1};
+ET.ngurufe={name:'Weñefe ngürü',hp:70,atk:8,xp:60,gold:[36,40],bs:58,mini:1,hide:1,thief:1};
+ET.ftrewa={name:'Fütra pire trewa',hp:85,atk:9,xp:75,gold:[42,46],bs:64,mini:1,pack:1,howl:1};
 ET.ifunche={name:'Ifünche',hp:130,atk:7,xp:160,gold:[90,90],boss:true,bs:84,spres:1};
+ET.ftrangli={name:'Fütra trangliñ',hp:160,atk:12,xp:150,gold:[80,80],boss:true,bs:96,secret:1,snow:1,freeze:1,armor:1,spres:1};
 /* until their own art arrives, each borrows a Game 1 figure and is re-tinted (hue rotation, saturation, brightness, scale) */
 const KY_ART={trangli:{src:'pire',hue:200,sat:.6,br:1.25,k:1},kuchifilu:{src:'nguruvilu',hue:300,sat:.55,br:.8,k:1.05},llufken:{src:'mewlen',hue:40,sat:1.8,br:1.3,k:.95},
-  fiura:{src:'llukalfe',hue:90,sat:.9,br:.85,k:.8},ifunche:{src:'trawko',hue:260,sat:.6,br:.75,k:1.45}};
+  piretrewa:{src:'kurutrewa',hue:0,sat:.15,br:1.9,k:.95},kuruf:{src:'mewlen',hue:190,sat:.35,br:1.5,k:.9},tromu:{src:'kowek',hue:0,sat:.1,br:1.35,k:1.05},
+  kilkil:{src:'chonchon',hue:20,sat:.7,br:.85,k:.9},aliwen:{src:'cherrufe',hue:90,sat:.5,br:.75,k:.6},pirepiru:{src:'kura',hue:0,sat:.1,br:1.7,k:.5},
+  fiura:{src:'llukalfe',hue:90,sat:.9,br:.85,k:.8},ngurufe:{src:'nguruvilu',hue:0,sat:.3,br:.55,k:.85},ftrewa:{src:'kurutrewa',hue:0,sat:.15,br:1.9,k:1.45},
+  ifunche:{src:'trawko',hue:260,sat:.6,br:.75,k:1.45},ftrangli:{src:'fkura',hue:180,sat:.4,br:1.55,k:1.45}};
 for(const t in KY_ART){const a=KY_ART[t];
   if(typeof SPR2!=='undefined'&&SPR2[a.src]){SPR2[t]=SPR2[a.src];if(SPR2[a.src+'@b'])SPR2[t+'@b']=SPR2[a.src+'@b']}
   if(typeof GEMD!=='undefined'&&GEMD.sz&&GEMD.sz[a.src]&&!GEMD.sz[t]){const z=GEMD.sz[a.src];GEMD.sz[t]={cw:Math.round(z.cw*a.k),ch:Math.round(z.ch*a.k),bw:Math.round(z.bw*a.k),bh:Math.round(z.bh*a.k)}}}
@@ -35,6 +47,15 @@ function kyEnemyAct(e,fx,fxe,hitsFx,hitP){const T=ET[e.t];
   if(T.breath){if(!S.curse&&B.turn%3===1){S.curse=1;hitP(e,1.2,{es:' te echa su aliento podrido: quedas con maldición (fuerza −2). El lawen o la foye la quitan',en:' breathes her foul breath on you: you are cursed (strength −2). Lawen or foye lift it'});return true}
     if(B.pt&&B.pt.hp>0&&B.turn%3===2){const k=Math.max(2,Math.round(T.atk*.8));B.pt.hp=Math.max(0,B.pt.hp-k);fx.push('La Fiura se ríe y le sopla a '+B.pt.name+' (−'+k+').');fxe.push('The Fiura laughs and breathes on '+B.pt.name+' (−'+k+').');hitsFx.push(()=>{B.pt.hit=10;pop(LW-70,60,'-'+k,'#ff9070')});return true}
     return false}
+  if(T.pack&&!B.o.kytut){const n=aliveE().filter(x=>ET[x.t].pack).length;if(n>=2){hitP(e,1.4,{es:' muerde con la jauría detrás',en:' bites with the pack behind it'});return true}return false}
+  if(T.gust){if(!e.hidden&&B.turn%2===1&&!(e.read>0)){e.hidden=1;e.hideT=0;fx.push(e.label+' se deshace en una ráfaga: no se ve dónde está.');fxe.push(e.label+' scatters into a gust: you cannot see where it is.');return true}
+    if(e.hidden){e.hidden=0;hitP(e,1.3,{es:' vuelve a juntarse de golpe y te empuja',en:' gathers itself all at once and shoves you'});return true}return false}
+  if(T.forget&&Math.random()<.35){if((S.sp||0)>0){S.sp--;fx.push(e.label+' te envuelve, húmedo y frío: se te va una palabra (−✦).');fxe.push(e.label+' wraps around you, damp and cold: a word slips away (−✦).');hitsFx.push(()=>{pop(60,30,'−✦','#c0b8ff');sfx('bad')});return true}return false}
+  if(T.cry&&B.turn%3===1){if(B.pt&&B.pt.guard>0)B.pt.guard=0;if((S.sp||0)>0)S.sp--;fx.push(e.label+' grita «kil-kil» desde lo oscuro: se te eriza la piel y pierdes un punto de newen (−✦). '+(B.pt?B.pt.name+' se sobresalta y deja de cubrirte.':''));fxe.push(e.label+' cries "kil-kil" from the dark: your skin crawls and you lose a newen point (−✦). '+(B.pt?B.pt.name+' starts and stops covering you.':''));hitsFx.push(()=>{pop(60,30,'−✦','#c0b8ff');sfx('bad')});return true}
+  if(T.swarm){if(Math.random()<.4){hitP(e,.8,{es:' te sube por la pierna y muerde',en:' crawls up your leg and bites'});return true}return false}
+  if(T.thief){if(!e.hidden&&B.turn%3===2&&!(e.read>0)){const ks=Object.keys(S.items).filter(k=>S.items[k]>0&&ITEMS[k]);if(ks.length){const k=ks[rnd(ks.length)];S.items[k]--;e.loot=e.loot||{};e.loot[k]=(e.loot[k]||0)+1;e.hidden=1;fx.push('El zorro te roba un '+ITEMS[k].m+' y se esconde entre las piedras.');fxe.push('The fox steals a '+ITEMS[k].m+' from you and hides among the rocks.');hitsFx.push(()=>sfx('bad'));return true}}
+    if(e.hidden){e.hidden=0;fx.push('El zorro asoma el hocico otra vez.');fxe.push('The fox pokes its snout out again.');return true}return false}
+  if(T.howl&&B.turn>0&&B.turn%3===0&&B.en.length<4){const ne=mkEnemy('piretrewa');B.en.push(ne);relabel();fx.push(e.label+' aúlla y otro pire trewa sale de la ventisca.');fxe.push(e.label+' howls and another pire trewa comes out of the blizzard.');hitsFx.push(()=>sfx('enc'));return true}
   if(e.t==='ifunche'){e.kt=(e.kt||0)+1;
     if(e.kt%3===0&&B.pt&&B.pt.hp>0&&!(e.read>0)){B.pt.mute=2;fx.push('El Ifünche se lleva la mano a la boca cosida y tira del hilo: a '+B.pt.name+' se le cierra la boca. Por dos turnos no hay Iñchiw.');fxe.push('The Ifünche touches its sewn mouth and pulls the thread: '+B.pt.name+'\'s mouth closes. No Iñchiw for two turns.');
       hitsFx.push(()=>{sfx('bad');B.pt.hit=10});return true}
@@ -45,6 +66,11 @@ function kyEnemyAct(e,fx,fxe,hitsFx,hitP){const T=ET[e.t];
   return false}
 /* the habits, for Kimün */
 Object.assign(KY_HABIT,{trangli:{r:'küpa',pre:'Pun mew ',es:'De noche suele venir.',en:'It usually comes at night.'},
+  piretrewa:{r:'lef',pre:'Pire mew ',es:'En la nieve suele correr.',en:'In the snow it usually runs.'},kuruf:{r:'ñam',pre:'',es:'Suele desaparecer.',en:'It usually vanishes.'},
+  tromu:{r:'küpa',pre:'Puliwen ',es:'De madrugada suele venir.',en:'At dawn it usually comes.'},kilkil:{r:'nagtu',pre:'Pun mew ',es:'De noche suele bajar.',en:'At night it usually comes down.'},
+  aliwen:{r:'trana',pre:'Kürüf mew ',es:'Con el viento suele caerse.',en:'In the wind it usually falls.'},pirepiru:{r:'tripa',pre:'Pire mew ',es:'De la nieve suele salir.',en:'It usually comes out of the snow.'},
+  ngurufe:{r:'ñam',pre:'Pun mew ',es:'De noche suele desaparecer.',en:'At night it usually vanishes.'},ftrewa:{r:'lef',pre:'Pire mew ',es:'En la nieve suele correr.',en:'In the snow it usually runs.'},
+  ftrangli:{r:'küpa',pre:'Pukem mew ',es:'En invierno suele venir.',en:'In winter it usually comes.'},
   kuchifilu:{r:'tripa',pre:'Menoko mew ',es:'Del humedal suele salir.',en:'It usually comes out of the wetland.'},
   llufken:{r:'nagtu',pre:'Mawün mew ',es:'Con la lluvia suele bajar.',en:'With the rain it usually comes down.'},
   fiura:{r:'lef',pre:'Mawida mew ',es:'En el monte suele correr.',en:'In the forest it usually runs.'},
@@ -56,6 +82,9 @@ Object.assign(KY_HABIT,{trangli:{r:'küpa',pre:'Pun mew ',es:'De noche suele ven
     else if(B.pt&&B.pt.mute>0){x.dis=true;x.g=en?B.pt.name+' cannot speak: '+B.pt.mute+' more turn'+(B.pt.mute>1?'s':''):B.pt.name+' no puede hablar: '+B.pt.mute+' turno'+(B.pt.mute>1?'s':'')+' más'}}
   return o}}
 {const _start=kyStart;kyStart=function(){_start.apply(this,arguments);if(B){B.kyFrozen=0;B.kyGone={};B.kull=0}}}
+
+/* the thief fox gives everything back when it loses */
+{const _eb=endBattle;endBattle=function(how){if(B&&how==='win')for(const e of B.en)if(e.loot)for(const k in e.loot)S.items[k]=(S.items[k]||0)+e.loot[k];return _eb.apply(this,arguments)}}
 
 /* ---------- items and gear ---------- */
 ITEMS.murke={m:'mürke',es:'harina tostada: Liwen recupera 10 de newen (tú, 4)',en:'toasted flour: Liwen recovers 10 newen (you, 4)',p:12};

@@ -4,12 +4,12 @@ Input : art/kuyfi/<key>.png   one 1024x1024 sheet per creature on flat #FF00FF m
 Output: src/kuyart.js           KYART = {en, idl, mp, mm, sz} data URIs that the game loads into GEMI at start-up
                                (the placeholders in src/kuystage.js step aside for any key found here).
 Usage : python3 tools/kuyfi_sprites.py            (all sheets)   |   python3 tools/kuyfi_sprites.py ifunche fiura
-Keys and battle heights (ET[key].bs): trangli 44 · kuchifilu 52 · llufken 46 · fiura 60 · ifunche 84 (see src/kuystage.js)."""
+Keys and battle heights (ET[key].bs): see BS below and src/kuystage.js."""
 import sys, os, json, base64, io
 from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 SRC=os.path.join(ROOT,'art','kuyfi');OUT=os.path.join(ROOT,'src','kuyart.js')
-BS={'trangli':44,'kuchifilu':52,'llufken':46,'fiura':60,'ifunche':84}
+BS={'trangli':44,'kuchifilu':52,'llufken':46,'piretrewa':42,'kuruf':44,'tromu':46,'kilkil':40,'aliwen':66,'pirepiru':30,'fiura':60,'ngurufe':58,'ftrewa':64,'ifunche':84,'ftrangli':96}
 MAG=(255,0,255)
 def key_out(im):
     im=im.convert('RGBA');px=im.load();w,h=im.size
