@@ -12,6 +12,10 @@ const KY_COMBOS={
   'awkantu':{m:'awkantu-',hes:'¡Juguemos, tú y yo!',es:'jugar',en:'play',fx:{es:'Los distraen: algunos pierden su turno.',en:'You distract them: some lose their turn.'}},
   'kintu':{m:'kintu-',hes:'¡Busquemos, tú y yo!',es:'buscar',en:'look for',fx:{es:'Encuentran a los escondidos y sus puntos débiles.',en:'You find the hidden ones and their weak points.'}},
   'nütramka':{m:'nütramka-',hes:'¡Conversemos, tú y yo!',es:'conversar',en:'talk it over',fx:{es:'Se cuentan lo que viene: este turno los golpes llegan a la mitad.',en:'You tell each other what is coming: this turn the blows land at half.'}}};
+/* what each combo does, short enough for the menu */
+const KY_SHORT={'ülkantu':['cantar · curarse los dos','sing · you both heal'],'trawü':['juntarse · ella recibe la mitad (2 turnos)','come together · she takes half (2 turns)'],
+  'wüñotreka':['retroceder · golpes a la mitad (2 turnos)','step back · blows at half (2 turns)'],'awkantu':['jugar · algunos pierden su turno','play · some lose their turn'],
+  'kintu':['buscar · ver escondidos y puntos débiles','look for · see the hidden and weak points'],'nütramka':['conversar · este turno, golpes a la mitad','talk it over · this turn, blows at half']};
 const KY_PERS={chi:{es:'solo yo («déjame...»)',en:'just me ("let me...")'},yu:{es:'tú y yo, los dos',en:'you and I, the two of us'},'iñ':{es:'todos nosotros (tres o más)',en:'all of us (three or more)'},
   nge:{es:'a otro, a uno solo',en:'to someone else, just one'},mu:{es:'a otros dos',en:'to two others'}};
 const KY_WHY={chi:['-chi es solo para ti: «déjame...». Liwen no entra.','-chi is just you: "let me...". Liwen is left out.'],
@@ -33,20 +37,24 @@ if(typeof SPR2!=='undefined'&&SPR2.kolokolo){SPR2.kolokolo_b=SPR2.kolokolo;if(SP
 function kyStart(){if(!B)return;B.back=0;B.warned=0;
   if(S.flags&&S.flags.liwen){const mx=Math.max(8,Math.round(maxHP()*.8));B.pt={name:'Liwen',look:'lof_ulcha',ow:'gatherer',max:mx,hp:mx,guard:0,hit:0}}else B.pt=null}
 function kyMenuOpts(en){const o=[];
-  if(B.pt)o.push({m:'Iñchiw',g:en?'Speak together with '+B.pt.name+' (-yu)':'Hablar junto con '+B.pt.name+' (-yu)',v:'kyyu',dis:B.pt.hp<=0});
-  if(S.flags&&S.flags.kimke)o.push({m:'Kimün',g:en?'Read what an enemy always does (-ke-)':'Leer lo que siempre hace un wekufü (-ke-)',v:'kyke'});
+  if(B.pt)o.push({m:'Iñchiw',g:en?'Do something together with '+B.pt.name+': verb + -yu':'Hacer algo junto con '+B.pt.name+': verbo + -yu',v:'kyyu',dis:B.pt.hp<=0});
+  if(S.flags&&S.flags.kimke)o.push({m:'Kimün',g:en?'Read a wekufü\'s habit (-ke-): its blows at half':'Leer la costumbre de un wekufü (-ke-): sus golpes a la mitad',v:'kyke'});
   return o}
 function kyMenuPick(v){if(v==='kyyu'){kyPickCombo();return true}if(v==='kyke'){kyPickRead();return true}return false}
 
 function kyPickCombo(){
-  const en=S.gloss==='en',opts=Object.keys(KY_COMBOS).map(r=>({m:KY_COMBOS[r].m,g:G(KY_COMBOS[r]),v:r})).concat([{m:en?'Back':'Volver',v:'x'}]);
+  const en=S.gloss==='en',opts=Object.keys(KY_COMBOS).map(r=>({m:KY_COMBOS[r].m,g:KY_SHORT[r][en?1:0],v:r})).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:'___',es:'¿Qué hacen juntos, tú y '+B.pt.name+'?',en:'What do you and '+B.pt.name+' do together?'},opts,r=>{
     if(!r||r==='x')return battleMenu();
+    kyPickEnd(r)},true)}
+function kyPickEnd(r){const en=S.gloss==='en';{
     const ends=kyShuf(['chi','yu','iñ','nge','mu']);
     choose({m:r+'___',es:'¿Quiénes lo hacen? Elige la terminación.',en:'Who does it? Choose the ending.'},ends.map(e=>({m:'-'+e,g:S.hints?G(KY_PERS[e]):'',v:e})),e=>{
       if(e===null)return kyPickCombo();
-      if(e!=='yu'){sfx('bad');const w=KY_WHY[e];return say([L(S.name,r+e+'!','…','…'),N(B.pt.name+' te mira, sin entender. '+w[0],B.pt.name+' looks at you, puzzled. '+w[1])],enemyPhase)}
-      kyCombo(r)},true)},true)}
+      if(e!=='yu'){sfx('bad');const w=KY_WHY[e];
+        if(B.o.kytut)return say([L(S.name,r+e+'!','…','…'),L(B.pt.name,'Iñchiw!','¡Los dos!','The two of us!'),N(w[0]+' Prueba otra vez: tú y yo, los dos.',w[1]+' Try again: you and I, the two of us.')],()=>kyPickEnd(r));
+        return say([L(S.name,r+e+'!','…','…'),N(B.pt.name+' te mira, sin entender. '+w[0],B.pt.name+' looks at you, puzzled. '+w[1])],enemyPhase)}
+      kyCombo(r)},true)}}
 
 function kyCombo(r){
   const c=KY_COMBOS[r],fx=[],fxe=[],al=aliveE(),pt=B.pt;
@@ -109,7 +117,18 @@ function kyDrawPartner(c){const pt=B&&B.pt;if(!pt)return;
   c.save();if(pt.hp<=0)c.globalAlpha=.35;if(pt.hit&&frame%6<3)c.globalAlpha=.5;
   c.drawImage(cvs,0,0,hw,hh,x,Math.round(base-hh),hw,hh);c.restore();
   if(!window.FILM){const bw=26,bx=x+Math.round(hw/2)-13,by=base+3;R(c,bx-1,by-1,bw+2,4,'#181018');R(c,bx,by,bw,2,'#1a3a24');R(c,bx,by,Math.round(bw*pt.hp/pt.max),2,'#60d080');
-    if(pt.guard>0)R(c,bx,by+3,bw,1,'#ffe080');}}
+    if(pt.guard>0)R(c,bx,by+3,bw,1,'#ffe080');
+}}
+
+/* Liwen's own panel under the hero's: her life and what is active right now, so it is never hidden by the menu */
+function kyDrawPanel(c,px,py,pw){const pt=B&&B.pt;if(!pt)return;
+  const tags=[];if(pt.guard>0)tags.push(['trawü',pt.guard]);if(B.back>0)tags.push(['wüñotreka',B.back]);if(B.warned)tags.push(['nütramka',1]);
+  if(aliveE().some(e=>e.read>0))tags.push(['kimün',Math.max(...aliveE().map(e=>e.read||0))]);
+  const ph=16+(tags.length?tags.length*8+2:0);R(c,px-1,py-1,pw+2,ph+2,'#000');ctWin(c,px,py,pw,ph);
+  const bw=pw-40,bx=px+34,by=py+7;R(c,bx-1,by-1,bw+2,5,'#181018');R(c,bx,by,bw,3,'#1a3a24');R(c,bx,by,Math.round(bw*Math.max(0,pt.hp)/pt.max),3,pt.hp<=0?'#704040':'#60d080');
+  const en=S.gloss==='en';
+  OV.push(()=>{txt(pt.name,px+4,py+11,pt.hp<=0?'#a08080':'#ffffff',10);
+    tags.forEach(([t,n],i)=>txt(t+'-yu · '+n+(en?(n>1?' turns':' turn'):(n>1?' turnos':' turno')),px+4,py+22+i*8,'#ffe890',8))})}
 
 /* the past is drawn like an old photograph: warm, a little faded, darker at the edges */
 function kyEraTint(c){if(!M||M.era!=='past')return;
@@ -126,3 +145,24 @@ function kyDye(src){const [cv,c]=mk(src.width,src.height);c.drawImage(src,0,0);c
     if(h<60)[rr,gg,bb]=[C,X,0];else if(h<120)[rr,gg,bb]=[X,C,0];else if(h<180)[rr,gg,bb]=[0,C,X];else if(h<240)[rr,gg,bb]=[0,X,C];else if(h<300)[rr,gg,bb]=[X,0,C];else [rr,gg,bb]=[C,0,X];
     d[i]=Math.round((rr+m)*255);d[i+1]=Math.round((gg+m)*255);d[i+2]=Math.round((bb+m)*255)}
   c.putImageData(im,0,0);return cv}
+
+/* ---------- the first fight beside Liwen: she explains as you go (o.kytut) ---------- */
+function kyTutStep(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,es,en);
+  if(!T.a){T.a=1;B.kyOnly='kyyu';return say([
+    lw('Epu wekufü!','¡Dos wekufü!','Two wekufü!'),
+    N('Ahora no peleas solo. En cada turno eliges UNA cosa del menú:','You are not fighting alone now. Each turn you choose ONE thing from the menu:'),
+    N('«Dungun»: les hablas a los wekufü, tú solo, con una orden, como en el lof de tu kuku (-nge a uno, -mu a dos, -mün a tres o más).','«Dungun»: you speak to the wekufü, by yourself, with a command, as you did in your kuku\'s lof (-nge to one, -mu to two, -mün to three or more).'),
+    N('«Iñchiw» (nosotros dos): haces algo JUNTO con Liwen. Eliges un verbo y le pones -yu, «tú y yo».','«Iñchiw» (the two of us): you do something TOGETHER with Liwen. You choose a verb and add -yu, "you and I".'),
+    lw('Iñchiw!','¡Los dos! Elige «Iñchiw».','The two of us! Choose «Iñchiw».')],battleMenu),true}
+  if(T.a&&!T.b&&B.turn>=1){T.b=1;B.kyOnly='d';return say([
+    lw('Fentren kümey!','¡Muy bien!','Very good!'),
+    N('Así se hace: verbo + -yu. Cada ayuda juntos hace algo distinto; el menú te dice qué. Lo que está activo aparece en amarillo bajo la barra de Liwen, arriba a la derecha.','That is how: verb + -yu. Each thing you do together has a different effect; the menu tells you which. Whatever is active shows in yellow under Liwen\'s bar, top right.'),
+    N('Su barra verde está arriba, bajo la tuya: a ella también le pegan. Si cae, sigues solo hasta volver al kütral.','Her green bar is at the top, under yours: she can be hit too. If she falls, you go on alone until you reach a kütral.'),
+    ...(aliveE().every(e=>ET[e.t].fly&&!(e.gr>0))?[lw('','Vuelan muy alto: primero haz que bajen. Elige «Dungun» y nagtu-, «bajar». Son dos: -mu.','They fly too high: first make them come down. Choose «Dungun» and nagtu-, "come down". There are two: -mu.')]:
+      [lw('Dungunge!','¡Ahora háblales tú! Elige «Dungun». Son dos: -mu.','Now you speak to them! Choose «Dungun». There are two: -mu.')])],battleMenu),true}
+  if(T.b&&!T.c&&B.turn>=2){T.c=1;B.kyOnly=null;return say([
+    lw('Kümey!','¡Bien!','Good!'),
+    N('Ya está: «Dungun» para mandarles a ellos, «Iñchiw» para hacer cosas juntos. «Newen», «Chemkün» y «Lef» siguen como antes. Ahora elige tú.','That is all: «Dungun» to give them orders, «Iñchiw» to do things together. «Newen», «Chemkün» and «Lef» work as before. Now you choose.'),
+    ...(aliveE().some(e=>ET[e.t].fly&&e.gr>0)?[lw('','Ya bajaron: ahora amutu- sí los alcanza.','They came down: now amutu- reaches them.')]:[])],battleMenu),true}
+  return false}
+{const _bm=battleMenu;battleMenu=function(){if(B&&B.o&&B.o.kytut&&!(B.ngenA&&!B.ngenA.done)&&!(B.defA&&!B.defA.done)&&kyTutStep())return;return _bm.apply(this,arguments)}}

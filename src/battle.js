@@ -51,23 +51,19 @@ function battleMenu(){
   const en=S.gloss==='en';B.cursor=null;
   choose({es:'¿Qué haces? (Hay '+aliveE().length+')',en:'What do you do? ('+aliveE().length+' left)'},[
     ...(B.lanBoon?[{m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this turn only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo este turno)',v:'ww'}]:[]),
-    {m:'Dungun',g:en?'Speak (build a command)':'Hablar (armar una orden)',v:'d'},
+    {m:'Dungun',g:en?'Speak to the wekufü: a command (-nge, -mu, -mün)':'Hablarles a los wekufü: una orden (-nge, -mu, -mün)',v:'d'},
     ...(typeof kyMenuOpts==='function'?kyMenuOpts(en):[]),
-    {m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:en?'Special ability':'Habilidad especial',v:'s',dis:(S.sp||0)<2},
-    {m:'Chemkün',g:en?'Items':'Cosas',v:'i'}].concat(S.gear.trutruka?[{m:'Trutruka',g:en?'Blow the horn: stuns all (once per fight)':'Tocar la trutruka: aturde a todos (1 vez por pelea)',v:'t',dis:!!B.trut}]:[]).concat([
-    {m:'Lef',g:en?'Run away':'Huir',v:'r'}]).concat(B.last?[{m:'Ka kiñe rupa: '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more (same verb)':'Otra vez (el mismo verbo)',v:'again'}]:[]),v=>{
+    {m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:en?'Special ability (costs 2)':'Habilidad especial (cuesta 2)',v:'s',dis:(S.sp||0)<2},
+    {m:'Chemkün',g:en?'Items'+(S.gear.trutruka?' and trutruka':''):'Cosas'+(S.gear.trutruka?' y trutruka':''),v:'i'},
+    {m:'Lef',g:en?'Run away':'Huir',v:'r'}].map(o=>B.kyOnly&&o.v!==B.kyOnly?Object.assign(o,{dis:true}):o),v=>{
     if(v!=='ww')B.lanBoon=0;
     if(typeof kyMenuPick==='function'&&kyMenuPick(v))return;
     if(v==='ww'){B.lanBoon=0;const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
     if(v==='d')pickRoot();
     else if(v==='again')pickTarget(B.last.r,B.last.k);
     else if(v==='s')pickSpecial();
-    else if(v==='t'){B.trut=1;sfx('trut');
-      const ls=[L('','Trutruka!','¡El sonido largo de la trutruka retumba por todas partes!','The long blast of the trutruka booms all around!')];
-      for(const e of aliveE()){const T=ET[e.t];e.fear=Math.max(e.fear,2);if(!T.boss)e.stun=1}
-      ls.push(N('Los wekufü se tapan los oídos: pierden su turno y quedan asustados. Los más grandes solo se asustan.','The wekufü cover their ears: they lose their turn and are left scared. The biggest ones are only scared.'));
-      return say(ls,enemyPhase)}
-    else if(v==='i')choose({es:'Chemkün',en:'Items'},itemOpts().concat([{m:en?'Back':'Volver',v:'x'}]),k=>{if(!k||k==='x')return battleMenu();const l=useItem(k);say([l],enemyPhase)},true);
+    else if(v==='t')bTrut();
+    else if(v==='i')choose({es:'Chemkün',en:'Items'},itemOpts().concat(S.gear.trutruka?[{m:'Trutruka',g:en?'Blow the horn: stuns all (once per fight)':'Tocar la trutruka: aturde a todos (1 vez por pelea)',v:'t',dis:!!B.trut}]:[]).concat([{m:en?'Back':'Volver',v:'x'}]),k=>{if(!k||k==='x')return battleMenu();if(k==='t')return bTrut();const l=useItem(k);say([l],enemyPhase)},true);
     else if(v==='r'&&B.o.tut){return say([L('Kuku','Petu, '+nm()+'!','¡Todavía no, '+nm()+'! Primero aprende a hablarles. (En las peleas normales, «Lef» sirve para huir; de los jefes no se puede huir.)','Not yet, '+nm()+'! First learn to speak to them. (In ordinary fights «Lef» lets you run away; you cannot run from bosses.)')],battleMenu)}
     else if(v==='r'&&B.o.arena){return say([L('','Lef!','Sales del Weichawe.','You leave the Weichawe.')],()=>endBattle('flee'))}
     else if(v==='r'){if(B.o.boss||B.o.mini){sfx('bad');return say([N('¡No puedes huir de esta pelea!','You cannot run from this fight!')],battleMenu)}
@@ -75,6 +71,11 @@ function battleMenu(){
       sfx('bad');say([N('¡No pudiste escapar!','You could not get away!')],enemyPhase)}
   },false);
 }
+function bTrut(){B.trut=1;sfx('trut');
+      const ls=[L('','Trutruka!','¡El sonido largo de la trutruka retumba por todas partes!','The long blast of the trutruka booms all around!')];
+      for(const e of aliveE()){const T=ET[e.t];e.fear=Math.max(e.fear,2);if(!T.boss)e.stun=1}
+      ls.push(N('Los wekufü se tapan los oídos: pierden su turno y quedan asustados. Los más grandes solo se asustan.','The wekufü cover their ears: they lose their turn and are left scared. The biggest ones are only scared.'));
+      return say(ls,enemyPhase)}
 /* the kuku's guided first fight (o.tut): she steps in at each new idea */
 function tutStep(){
   const T=B.tut||(B.tut={});const k=(es,en,m)=>L('Kuku',m||'',es,en);
@@ -94,8 +95,10 @@ function pickRoot(){
   const en=S.gloss==='en';
   if(B.o.tut&&!B.tut.r){B.tut.r=1;return say([L('Kuku','Amutu- pingey.','"amutu- quiere decir «irse de aquí». Es la primera raíz de tu chillka. Elígela."','"amutu- means «go away from here». It is the first root in your chillka. Choose it."')],pickRoot)}
   const opts=S.roots.map(r=>({m:ROOTS[r].m,g:G(ROOTS[r]),v:r}));opts.push({m:en?'Back':'Volver',v:'x'});
+  if(B.last&&ROOTS[B.last.r])opts.unshift({m:'↻ '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more, the same verb':'Otra vez el mismo verbo',v:'__again'});
   choose({m:'___',es:'Elige la raíz del verbo.',en:'Choose the verb root.'},opts,r=>{
     if(!r||r==='x')return battleMenu();
+    if(r==='__again')return pickTarget(B.last.r,B.last.k);
     if(S.runes.includes('kil'))choose({m:ROOTS[r].m+'___',es:'¿Agregas -kil- (prohibición)?',en:'Add -kil- (prohibition)?'},
       [{m:'∅',g:en?'no -kil-':'sin -kil-',v:0},{m:'-kil-',g:en?"don't...!":'¡no...!',v:1}],k=>{if(k===null)return pickRoot();pickTarget(r,k)},true);
     else pickTarget(r,0);

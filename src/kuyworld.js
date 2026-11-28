@@ -107,7 +107,9 @@ MAPS.kp_heart=KPR('g_ngoyman',{name:'Ti Fütra Ngoymatulfe ñi ruka',g:{es:'Dond
 /* the ruin is drawn grey and cold */
 {const _et=kyEraTint;kyEraTint=function(c){if(M&&M.ruin){c.save();c.globalCompositeOperation='saturation';c.fillStyle='rgba(128,128,128,.55)';c.fillRect(0,0,LW,LH);c.globalCompositeOperation='source-over';c.fillStyle='rgba(20,24,40,.18)';c.fillRect(0,0,LW,LH);c.restore();return}return _et(c)}}
 
-{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);
+/* whoever plays Kuyfi Mapu has finished Kewün Newen: they already know all of its verbs and -kil- */
+function kyKit(){if(!S||S.flags.ky_kit)return;S.flags.ky_kit=1;for(const r of Object.keys(ROOTS))if(!S.roots.includes(r))S.roots.push(r);if(!S.runes.includes('kil'))S.runes.push('kil');persist()}
+{const _lm=loadMap;loadMap=function(id){kyKit();const r=_lm.apply(this,arguments);
   if(id==='kp_heart'&&!S.flags.kp_heart){const w=()=>{if(active)return setTimeout(w,200);kpHeartEnter()};setTimeout(w,400)}return r}}
 function kyOpening(){
   $('title').style.display='none';mode='map';S.wtime=Math.round(.15*43200);
@@ -140,9 +142,9 @@ function kyArrival(){if(S.flags.ky_woke)return;S.flags.ky_woke=1;persist();
       N('Entre los árboles alguien canta... la misma canción que tu kuku. Y alguien grita.','Somewhere among the trees someone is singing... the same song as your kuku. And someone cries out.')])};go()}
 function kyLiwenMeet(){const n=nm();
   say([L('Liwen','Kellumuchi!','¡Ayúdame!','Help me!'),
-    N('Una muchacha con un atado de leña está rodeada de dos pire wekufü. Toma una rama y se pone a tu lado.','A girl with a bundle of firewood is surrounded by two pire wekufü. She grabs a branch and stands beside you.'),
-    Object.assign(N('En esta pelea no estás solo: aparece «Iñchiw». Elige un verbo y ponle -yu: «tú y yo».','In this fight you are not alone: «Iñchiw» appears. Choose a verb and add -yu: "you and I".'),{fx:()=>{S.flags.liwen=1;persist()}})],
-    ()=>startBattle(['pire','pire'],{ent:{post:()=>kyAfterMeet()}}))}
+    N('Una muchacha con un atado de leña está rodeada de dos pire wekufü. Toma una rama.','A girl with a bundle of firewood is surrounded by two pire wekufü. She grabs a branch.'),
+    Object.assign(N('Ella se pone a tu lado.','She stands beside you.'),{fx:()=>{S.flags.liwen=1;persist()}})],
+    ()=>startBattle(['pire','pire'],{kytut:1,ent:{post:()=>kyAfterMeet()}}))}
 function kyAfterMeet(){const n=nm();S.flags.ky_meet=1;persist();
   say([L('Liwen','Chaltu may! Iney pingeymi?','¡Gracias! ¿Cómo te llamas?','Thank you! What is your name?'),
     L(n,'Iñche '+n+' pingen.','Me llamo '+n+'.','My name is '+n+'.'),
