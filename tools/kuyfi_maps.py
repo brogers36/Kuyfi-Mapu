@@ -34,13 +34,16 @@ g.ruka(8,2)                              # the kimche kuku's ruka, door (9,3)
 g.ruka(24,2)                             # the lonko's ruka (no door used)
 g.ruka(26,10)                            # the empty ruka, door (27,11)
 g.ruka(3,10)                             # a family ruka
+g.ruka(14,10)                            # the storyteller's ruka, door (15,11)
+g.ruka(20,2)                             # the herbalist's ruka, door (21,3)
 g.put(14,5,'F')                          # the kütral of the lof
 g.put(6,3,'Z')                           # a loom by Liwen's ruka
 g.put(21,9,'U')                          # a cooking pot
 g.rect(29,12,32,13,'T');g.rect(1,12,1,13,'T')
-g.put(12,11,'#');g.put(20,12,'#');g.put(31,4,'#')
+g.put(12,11,'#');g.put(31,4,'#')
+g.hline(13,21,26,'#');g.put(21,12,'#');g.put(26,12,'#')   # the sheep pen: a low stone wall, open at the top
 g.scatter('"',8,11,(1,9,33,13))
-g.put(27,12,'.')
+g.put(27,12,'.');g.put(15,11,'R');g.put(21,3,'R')
 M['k_lof']=g.rows()
 
 # ---- Pire mawida, the snow forest: 32x15. exits: south (cols 16-17) -> lof, east (row 7) -> the hill
@@ -74,7 +77,41 @@ g.put(11,2,'C');g.put(20,2,'p')
 for (x,y,w,h) in [(2,10,4,3),(10,10,5,3),(18,11,4,2),(29,2,2,3)]:g.rect(x,y,x+w-1,y+h-1,'T')
 g.rect(10,2,10,2,'.');g.put(15,3,'.');g.put(16,3,'.')   # a gap in the ridge, up to the chest walk
 g.scatter('"',10,41)
+g.put(4,0,'.');g.put(5,0,'.');g.vline(4,1,6,'=');g.vline(5,1,6,'=')   # north, to the frozen lake
 M['k_winkul']=g.rows()
+
+# ---- Pire lafken, the frozen lake: 32x13. exit: south (cols 17-18) -> the hill. Ice ('i') slides until something stops you.
+g=Grid(32,13);g.border()
+g.put(17,12,'.');g.put(18,12,'.')
+g.rect(2,2,29,10,'~');g.rect(3,3,28,9,'i')
+g.put(16,10,'i');g.put(17,10,'i')                      # the only way onto the ice, from the south shore
+for (x,y) in [(8,4),(21,4),(18,5),(5,6),(15,6),(20,6),(26,7),(10,8),(22,8),(12,3),(25,9)]:g.put(x,y,'#')
+g.put(19,5,'C')                                        # the kullkull, in a pocket of rocks
+g.put(27,3,'C')                                        # a second prize, out on the far ice
+g.put(6,11,'F');g.scatter('"',6,51,(1,11,30,11))
+M['k_lafken']=g.rows()
+# verify the sliding puzzle: every chest must be reachable from the shore, and not in one slide
+def slides(rows,start):
+    W,H=len(rows[0]),len(rows);walk=set('.i"=')
+    seen={start:0};q=[start]
+    while q:
+        x,y=q.pop(0)
+        for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]:
+            nx,ny=x+dx,y+dy
+            if not(0<=nx<W and 0<=ny<H) or rows[ny][nx] not in walk:continue
+            while rows[ny][nx]=='i':
+                tx,ty=nx+dx,ny+dy
+                if 0<=tx<W and 0<=ty<H and rows[ty][tx] in walk:nx,ny=tx,ty
+                else:break
+            if (nx,ny) not in seen:seen[(nx,ny)]=seen[(x,y)]+1;q.append((nx,ny))
+    return seen
+_r=M['k_lafken'];_s=slides(_r,(17,11))
+for cy,row in enumerate(_r):
+    for cx,ch in enumerate(row):
+        if ch=='C':
+            adj=[_s.get((cx+dx,cy+dy)) for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)] if _s.get((cx+dx,cy+dy)) is not None]
+            assert adj,'chest unreachable at %d,%d'%(cx,cy)
+            print('k_lafken chest',cx,cy,'moves',min(adj))
 
 # ---- the Kolokolo's burrow: three new floors and the den
 def dg(w,h):

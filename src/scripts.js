@@ -235,7 +235,7 @@ function konew(x,y,K){
 let PZ={n:0,lit:new Set()};
 function pzSolved(){return !!S.flags['pz:'+CUR]}
 function wapiReveal(){grid[10][16]='v';S.flags.wapiNpz=1;persist();
-  say([N('Las tres piedras del agua cantan juntas: ko... lafken... münche... El lago tiembla frente a la playa del sur y el agua empieza a girar.','The three water stones sing together: ko... lafken... münche... The lake trembles off the southern beach and the water begins to turn.'),
+  say([N('Las tres piedras del agua cantan juntas: ko... lafken... münche mülekelu... El lago tiembla frente a la playa del sur y el agua empieza a girar.','The three water stones sing together: ko... lafken... münche mülekelu... The lake trembles off the southern beach and the water begins to turn.'),
     N('Un remolino hondo se abre entre las olas, cantando bajito. ¡La entrada al Münche lafken, el mundo bajo el lago, apareció!','A deep whirlpool opens among the waves, softly singing. The entrance to Münche lafken, the world beneath the lake, has appeared!'),praise()])}
 function pzOpen(){for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(grid[y][x]==='E')grid[y][x]=M.floor}
 function pzTouch(tx,ty){
@@ -285,6 +285,12 @@ const STONES={
     qs:[{q:N('¿Cómo se dice "dicen que él fue"?','How do you say "they say he went"?'),o:['amuy','amurkey','amuan'],a:'amurkey'},
         {q:N('¿Cómo se dice "dicen que aquí había un walichu"?','How do you say "they say there was a walichu here"?'),o:['müley','mülerkey','mülelay'],a:'mülerkey'},
         {q:N('¿Cómo se dice "¡resulta que tú sabías!"?','How do you say "it turns out you knew!"?'),o:['kimürkeymi','kimimi','kimaymi'],a:'kimürkeymi'}],hq:{q:N('¿Cómo se dice "dicen que ellos (muchos) se fueron"?','How do you say "they say they (many) left"?'),o:['amuyngün','amurkeyngu','amurkeyngün'],a:'amurkeyngün'}},
+  ngoyst:{intro:[L('Kura','Mari mari! Kimimi tami dungun?','¡Hola! ¿Todavía sabes tu idioma?','Hello! Do you still know your language?'),N('Aquí abajo la niebla se lo come todo, hasta las palabras. Respóndeme sin olvidar nada y te abro la puerta.','Down here the fog eats everything, even words. Answer me without forgetting anything and I will open the door.')],
+    qs:[{q:N('¿Cómo se dice «no olvido»?'+rh('ngoyma'),'How do you say «I do not forget»?'+rh('ngoyma')),o:['ngoyman','ngoymalan','ngoymalay'],a:'ngoymalan'},
+        {q:L('Kura','___ chaw','Su padre (de él o de ella).','His or her father.'),o:['tañi','ñi','tami'],a:'ñi'},
+        {q:L('Kura','Iñchiñ ___','Nosotros (muchos) vamos.'+rh('amu'),'We (many) go.'+rh('amu')),o:['amuyu','amuiñ','amuyngün'],a:'amuiñ'},
+        {q:N('¿Cómo se dice «ellos (muchos) no vienen»?'+rh('küpa'),'How do you say «they (many) do not come»?'+rh('küpa')),o:['küpalaiñ','küpayngün','küpalayngün'],a:'küpalayngün'}],
+    hq:{q:N('¿Cómo se dice «no voy a olvidar»?'+rh('ngoyma'),'How do you say «I will not forget»?'+rh('ngoyma')),o:['ngoymalan','ngoymaan','ngoymalayan'],a:'ngoymalayan'}},
   quest:{intro:[L('Kura','Mari mari! Kimimi chem, iney, chew?','¡Hola! ¿Conoces chem, iney, chew?','Hello! Do you know chem, iney, chew?'),N('Completa mis preguntas con la palabra que pregunta y te abro el paso.','Complete my questions with the question word and I will open the way.')],
     qs:[{q:L('Kura','___ pingeymi?','¿Cómo te llamas?','What is your name?'),o:['Chew','Iney','Chem'],a:'Iney'},
         {q:L('Kura','___ tuwimi?','¿De dónde eres?','Where are you from?'),o:['Chew','Chumül','Iney'],a:'Chew'},
@@ -692,7 +698,7 @@ function trutfeTalk(){
   S.flags.n_trut_q=1;persist();
   say([L('Trutrukatufe','Mari mari... Iñche trutrukatufe, welu...','Hola... Yo soy trutruquero, pero...','Hello... I am a trutruka player, but...'),
     L('Trutrukatufe','Ñami ñi trutruka!','¡Se me perdió la trutruka!','I lost my trutruka!'),
-    N('La trutruka es una corneta larga de coligüe con un cuerno en la punta. «El viento la botó entre los juncos, al lado del agua del medio. ¿Me la buscas?»','The trutruka is a long colihue horn with a cow horn at the tip. "The wind knocked it into the reeds, beside the middle pool. Will you look for it?"')]);
+    N('La trutruka es una trompeta larga de coligüe con un cuerno en la punta. «El viento la botó entre los juncos, al lado del agua del medio. ¿Me la buscas?»','The trutruka is a long colihue horn with a cow horn at the tip. "The wind knocked it into the reeds, beside the middle pool. Will you look for it?"')]);
 }
 function kurantuTalk(){
   const en=S.gloss==='en';
@@ -877,7 +883,7 @@ function digFind(dk,dv){
     return say([N('Escarbas en la arena del fondo... y una luz blanca y redonda te mira desde abajo: ¡la lüq kura, la perla del pequeño chumpall!','You dig in the sand of the deep... and a round white light looks up at you: the lüq kura, the little chumpall\'s pearl!'),
       L('','Lüq kura!','La perla canta bajito en tu mano. Llévasela a su dueño, en los jardines.','The pearl sings softly in your hand. Take it back to its owner, in the gardens.')]);}
   if(dv&&dv.what==='trutruka'){S.gear.trutruka=1;persist();sfx('lvl');
-    return say([N('Entre los juncos mojados aparece una larga corneta de coligüe con un cuerno en la punta...','Among the wet reeds appears a long colihue horn with a cow horn at its tip...'),
+    return say([N('Entre los juncos mojados aparece una larga trompeta de coligüe con un cuerno en la punta...','Among the wet reeds appears a long colihue horn with a cow horn at its tip...'),
       L('','Trutruka!','¡Encontraste la trutruka! En las peleas podrás tocarla: su sonido aturde a todos los wekufü (una vez por pelea). Cuéntale al trutrukatufe.','You found the trutruka! In battle you can blow it: its blast stuns all the wekufü (once per fight). Tell the trutrukatufe.')]);}
   if(dv&&dv.what==='foye'){S.flags.mqd_laf=1;persist();sfx('lvl');
     return say([N('Un árbol de hojas verdes claras y corteza clara. Al quebrar una hoja, el aire se llena de un olor picante y limpio: es el foye. Pides permiso, como te enseñaron, y sacas unas pocas hojas.','A tree with light green leaves and pale bark. When you snap a leaf, the air fills with a clean, peppery scent: it is the foye. You ask its leave, as you were taught, and take a few leaves.'),

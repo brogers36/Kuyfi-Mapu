@@ -320,6 +320,25 @@ const SONGS={
   {w:'sawtooth',v:.07,dist:1,t:'. . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | E5 G5 B5 E6 D6 B5 G5 E5 | F#5 A5 D6 F#6 E6 D6 A5 F#5 | G5 A5 B5 C6 B5 A5 G5 E5 | F#5 G5 A5 B5 A#5 B5 D#6 F#6'},
   {w:'square',v:.035,t:'. . E5 . . . G5 . | . . D5 . . . F#5 . | . . C5 . . . E5 . | . . B4 . . . D#5 .'},
   {d:1,v:.5,t:'k k h k s k h k | k k h k s k h h | k k h k s k h k | k k h k s s h h'}]}),
+ // the cave of forgetting: fast and relentless, a phrygian riff that never rests, a lead that climbs and slips back
+ // the cave of forgetting: fast and relentless, a phrygian riff that never rests; the second half is a guitar solo
+ // (runs up the scale, a pedal-tone lick, a chromatic slide down) with a harmony line joining for its last four bars
+ ngoyDun:mkSong({bpm:172,loop:1,ch:[
+  {w:'sawtooth',v:.09,dist:1,t:'E2 E2 E2 F2 E2 E2 G#2 E2 | E2 E2 E2 F2 E2 E2 Bb2 A2 | C2 C2 C2 Db2 C2 C2 E2 C2 | B1 B1 B1 C2 B1 B1 D#2 F#2 | E2 E2 E2 F2 E2 E2 G#2 E2 | D2 D2 D2 Eb2 D2 D2 F2 D2 | C2 C2 C2 Db2 C2 C2 G2 C2 | B1 C2 B1 Bb1 B1 B2 B1 B2 | E2 E2 E2 E2 E2 E2 F2 E2 | E2 E2 E2 E2 E2 E2 D2 E2 | C2 C2 C2 C2 C2 C2 D2 C2 | B1 B1 B1 B1 B1 B1 D#2 B1 | E2 E2 E2 F2 E2 E2 G#2 E2 | A1 A1 A1 Bb1 A1 A1 C2 A1 | C2 C2 C2 C2 B1 B1 Bb1 Bb1 | B1 B1 B2 B1 B2 B1 B2 B2'},
+  {w:'sawtooth',v:.065,dist:1,t:'E5 - - F5 - - G#5 - | A5 - G#5 F5 - E5 - - | C5 - - Db5 - - E5 - | D#5 - - - B4 - - - | E5 F5 G#5 B5 - A5 G#5 F5 | G#5 - F5 - E5 - D5 - | C5 Db5 E5 G5 - F5 E5 Db5 | B4 - D#5 - F#5 - B5 - | E5 F5 G#5 A5 B5 C6 B5 A5 | G#5 A5 G#5 F5 E5 F5 E5 D5 | C5 E5 G5 C6 E6 - D6 C6 | B5 - - D#6 F#6 - E6 D#6 | E6 D6 E6 C6 E6 B5 E6 A5 | E6 G#5 E6 F5 E6 E5 E6 D5 | C6 B5 Bb5 A5 G#5 G5 F#5 F5 | E5 - G#5 - B5 - E6 -'},
+  {w:'sawtooth',v:.04,dist:1,t:'. . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . . | C6 B5 C6 A5 C6 G#5 C6 F5 | C6 E5 C6 D5 C6 C5 C6 B4 | A5 G#5 G5 F#5 F5 E5 D#5 D5 | B4 - E5 - G#5 - B5 -'},
+  {w:'square',v:.032,t:'E4 G#4 B4 E5 B4 G#4 E4 G#4 | F4 A4 C5 F5 C5 A4 F4 A4 | C4 E4 G4 C5 G4 E4 C4 E4 | B3 D#4 F#4 B4 F#4 D#4 B3 D#4'},
+  {w:'sine',v:.12,t:'E6 - - - - - - - | F6 - - - - - - - | E6 - - - - - - - | D#6 - - - - - - -'},
+  {d:1,v:.6,t:'k k s k k k s k | k k s k k s s s | k k s k k k s k | k k s k k k s k | k k s k k k s k | k k s k k s s s | k k s k k k s k | k s k s s s s s'}]}),
+ // the heart of the fog, in front of Ti Fütra Ngoymatulfe: a tritone riff that grinds, an organ of fifths a half step apart,
+ // a slow lead that falls by half steps, and drums that hammer in double time
+ ngoyHeart:mkSong({bpm:150,loop:1,ch:[
+  {w:'sawtooth',v:.10,dist:1,t:'E2 E2 E2 E2 Bb2 Bb2 E2 E2 | E2 E2 E2 E2 A2 A2 Bb2 A2 | F2 F2 F2 F2 B2 B2 F2 F2 | E2 E2 Eb2 E2 Bb1 Bb1 B1 B1 | E2 E2 E2 E2 Bb2 Bb2 E2 E2 | G2 G2 G2 G2 Db3 Db3 G2 G2 | F2 F2 E2 E2 Eb2 Eb2 D2 D2 | Db2 Db2 C2 C2 B1 B1 Bb1 B1 | E2 E2 Bb2 E2 E2 Bb2 E2 E2 | E2 Bb2 E2 Bb2 F2 B2 F2 B2 | C3 C3 C3 C3 F#2 F#2 C3 C3 | B2 B2 Bb2 Bb2 A2 A2 G#2 G#2 | E2 E2 E2 E2 Bb2 Bb2 E2 E2 | Eb2 Eb2 Eb2 Eb2 A2 A2 Eb2 Eb2 | D2 D2 Eb2 Eb2 E2 E2 F2 F2 | Bb1 Bb1 B1 B1 E2 E2 E2 E2'},
+  {w:'sawtooth',v:.06,dist:1,t:'E5 - - - - - - - | F5 - - - E5 - - - | Bb4 - - - - - A4 - | G#4 - - - - - - - | E5 - - - G5 - Bb5 - | Db6 - - - C6 - B5 - | Bb5 - A5 - G#5 - G5 - | F#5 - F5 - E5 - - - | E6 Eb6 D6 Db6 C6 - - - | Bb5 A5 G#5 G5 F#5 - - - | F5 - E5 - F5 - Bb5 - | A5 - G#5 - - - E5 - | Bb5 - - - B5 - C6 - | Db6 - C6 - Bb5 - A5 - | G#5 G5 F#5 F5 E5 F5 E5 Eb5 | E5 - - - - - - -'},
+  {w:'square',v:.05,t:'E4 Bb4 E4 Bb4 E4 Bb4 E4 Bb4 | E4 Bb4 E4 Bb4 F4 B4 F4 B4 | F4 B4 F4 B4 F4 B4 F4 B4 | E4 Bb4 E4 Bb4 Eb4 A4 Eb4 A4'},
+  {w:'sine',v:.15,t:'E3 - - - - - - - | Bb2 - - - - - - - | F3 - - - - - - - | B2 - - - - - - -'},
+  {w:'triangle',v:.10,t:'B5 - - - Bb5 - - - | A5 - - - Bb5 - - - | C6 - - - B5 - - - | Bb5 - - - A5 - - -'},
+  {d:1,v:.65,t:'k k s k k k s k | k k s k k s k s | k k s k k k s k | k s k s s s s c'}]}),
  ngoyBattle:mkSong({bpm:184,loop:1,ch:[
   {w:'sawtooth',v:.09,dist:1,t:'E2 E2 E2 G2 E2 E2 | C2 C2 C2 D2 C2 C2 | E2 E2 E2 G2 E2 E2 | A2 A2 G2 F#2 F2 F2 | E2 E2 E2 G2 E2 E2 | C2 C2 C2 D2 C2 C2 | D2 D2 D2 F2 D2 D2 | B1 B1 B2 B1 B2 B2'},
   {w:'square',v:.11,t:'E6 - B5 E6 - G6 | F#6 - D6 B5 - - | E6 - B5 E6 - G6 | A6 - G6 F#6 - - | . . . . . . | . . . . . . | . . . . . . | . . . . . .'},
@@ -454,7 +473,7 @@ function playAmb(kind){
    the kultrun beats that gallop under everything, kaskawilla on the beat, and the trutruka calls at the top of each loop.
    The tune itself is the same; the drum kit steps back. ---------- */
 // only the boss songs: the ordinary battle songs went back to their original versions (Brandon, Nov 2026)
-const KULTRUN_SONGS=['boss','nagBoss','pewBoss','wilBoss','puelBoss','deepBoss','ngoyBoss','ngoyFinal','yewenBoss','stgoBoss1','stgoBoss2','stgoBoss3'];
+const KULTRUN_SONGS=['ngoyHeart','boss','nagBoss','pewBoss','wilBoss','puelBoss','deepBoss','ngoyBoss','ngoyFinal','yewenBoss','stgoBoss1','stgoBoss2','stgoBoss3'];
 (function kultrunize(){
   // every beat of the old 4/4 tunes (two steps) becomes one kultrun beat of six fast subdivisions: the tune lands long-short (4+2),
   // the kultrun strikes long-short under it, and new layers fill the six: a galloping distorted guitar, a running arpeggio, a shaker, kaskawilla

@@ -119,8 +119,14 @@ const ET={
   ngamlef:{name:'Ngamleftripael',hp:250,atk:19,xp:240,gold:[260,260],boss:true,bs:132,spres:1,seals:['küpa','tripa','wüñotrekakil']},
   fillantu:{name:'Mapudungukenoael fillantü',hp:270,atk:20,xp:260,gold:[280,280],boss:true,bs:138,fly:true,spres:1,seals:['nepe','tripa','umawtukil']},
   epunamun:{name:'Epunamun',hp:240,atk:14,xp:220,gold:[300,300],boss:true,bs:100,spres:1,seals:['umawtu','nepe','tranakil']},
-  ngoyam:{name:'ngoyman am',hp:34,atk:12,xp:22,gold:[12,16],bs:46},
+  ngoyam:{name:'ngoyman ñi püllü',hp:34,atk:12,xp:22,gold:[12,16],bs:46},
   kalku:{name:'Fütra Kalku',hp:250,atk:18,xp:260,gold:[350,350],boss:true,bs:92,spres:1,seals:['llüka','wüñotreka','ñamkil']},
+  // shades (am) of the five ngen bosses that Ti Fütra Ngoymatulfe keeps in the cave of forgetting: smaller than the real ones, tougher than any miniboss
+  strelke:{name:'Trelke-wekufü ñi püllü',hp:110,atk:15,xp:50,gold:[26,32],bs:80,mini:1,art:'trelke'},
+  switra:{name:'Witranalwe ñi püllü',hp:100,atk:15,xp:50,gold:[26,32],bs:84,mini:1,art:'witranalwe'},
+  scherufe:{name:'Cherufe ñi püllü',hp:105,atk:16,xp:52,gold:[26,32],bs:84,mini:1,armor:1,fire:1,art:'cherrufe'},
+  skaleuche:{name:'Kaleuche ñi püllü',hp:110,atk:16,xp:54,gold:[28,34],bs:86,mini:1,hide:1,art:'kaleuche'},
+  swalichu:{name:'Walichu ñi püllü',hp:115,atk:17,xp:56,gold:[28,34],bs:86,mini:1,dream:1,art:'walichu'},
   ngoyman1:{name:'Ti Fütra Ngoymatulfe',hp:175,atk:13,xp:0,gold:[0,0],boss:true,bs:104},
   ngoyman2:{name:'Fütra Ngoymatulfe',hp:185,atk:14,xp:0,gold:[0,0],boss:true,bs:122,spres:1,thick:1},
   ngoyman3:{name:'Ngoymatulfe ñi piwke',hp:205,atk:16,xp:0,gold:[0,0],boss:true,bs:112,armor:1,spres:1},
@@ -140,7 +146,7 @@ const ITEMS={
   lawen:{m:'lawen',es:'remedio: quita la maldición, +4 newen',en:'medicine: lifts the curse, +4 newen',p:20},
   mate:{m:'mate',es:'mate caliente: recuperas la mitad de tu newen',en:'hot mate: restores half your newen',p:25}};
 const GEAR={
-  trutruka:{m:'trutruka',es:'corneta de coligüe: su sonido aturde a todos los wekufü (1 vez por pelea)',en:'colihue horn: its blast stuns all the wekufü (once per battle)',p:0,hide:1},
+  trutruka:{m:'trutruka',es:'trompeta de coligüe: su sonido aturde a todos los wekufü (1 vez por pelea)',en:'colihue horn: its blast stuns all the wekufü (once per battle)',p:0,hide:1},
   makun:{m:'makuñ',es:'poncho: defensa +2',en:'poncho: defense +2',p:30},
   trariwe:{m:'trariwe',es:'faja tejida: +1 piwke máximo',en:'woven sash: +1 max heart',p:40},
   futrawino:{m:'fütra wiño',es:'wiño grande: fuerza +3',en:'big palin stick: strength +3',p:50},

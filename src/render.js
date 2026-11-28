@@ -146,7 +146,7 @@ function renderMap(){
     const X=x*T-cx,Y=y*T-cy+VY,anim=ch==='F'||ch==='X'||ch==='v'||ch==='A';
     if((ch==='N'||ch==='J')&&M.pz){const kk=x+','+y,t=M.pz.tiles[kk];if(t){const lit=PZ.lit.has(kk);ell(c,X+8,Y+15,6,2,'rgba(0,0,0,.28)');
       c.drawImage(dynCanvas(ch,ch==='N'?(lit?1:0):t.col+'|'+(lit?1:0)),X,Y);if(lit)glows.push([X+8,Y+6]);
-      if(Math.abs(x-P.x)+Math.abs(y-P.y)<7)OV.push(()=>txt(t.lab,X+8,Y-2,ch==='J'?t.col:'#e0f4ff',12,'center'));continue}}
+      if(ch==='N'&&Math.abs(x-P.x)+Math.abs(y-P.y)<7)OV.push(()=>txt(t.lab,X+8,Y-2,'#e0f4ff',12,'center'));continue}}   // braziers show only their colour, not the word
     if(ch==='A'){drawWarpRing(c,X+8,Y+9);continue}
     if(ch==='I'&&M.metroGate&&x===M.metroGate.x+M.metroGate.w&&y===M.metroGate.y)continue;
     if(ch==='Ł'){const id=M.tablets&&M.tablets[x+','+y],lit=id&&S.flags['tab_'+id];drawTablet(c,X,Y,lit);if(lit)glows.push([X+8,Y-2]);continue}
@@ -187,7 +187,9 @@ function renderMap(){
       else if(e.look==='rewe'){ell(c,sx+8,sy+14,6,2,'rgba(0,0,0,.3)');const rc=reweCanvas();c.drawImage(rc,sx-1,sy+16-rc.height)}
       else if(e.look==='llawfen'||e.look==='llawcrack')drawLlawMap(c,e,sx,sy);
       else if(e.obj)drawObj(c,e.obj,sx,sy,e);
-      else if(e.look==='dog'){ell(c,sx+8,sy+14,6,2,'rgba(0,0,0,.3)');c.drawImage(dogSprite(e.mv?Math.floor(frame/6)%2:0,e.dir),sx,sy+4)}
+      else if(e.look==='dog'&&typeof dogGem==='function'&&dogGem(e)){const g=dogGem(e),w=g.im.naturalWidth,h=g.im.naturalHeight,x=Math.round(sx+8-w/2),y=sy+15-h;ell(c,sx+8,sy+14,w*.42,2.5,'rgba(0,0,0,.3)');c.imageSmoothingEnabled=false;
+        if(g.flip){c.save();c.scale(-1,1);c.drawImage(g.im,-x-w,y);c.restore()}else c.drawImage(g.im,x,y)}
+      else if(e.look==='dog'){ell(c,sx+8,sy+14,11,3,'rgba(0,0,0,.3)');c.imageSmoothingEnabled=false;c.drawImage(dogSprite(e.mv?Math.floor(frame/6)%2:0,e.dir),sx-8,sy-6,32,20)}   // drawn at double size, about half as tall as a person
       else{let fr=e.mv?Math.floor(frame/7)%4:0;if(e.act==='weave'||e.act==='teach')fr=Math.floor(frame/24)%2?1:0;
         drawChar(c,e.look,sx,sy,e.dir||'down',fr,e.seated,e.tn,e.ey2,e.hr2);
         if(e.act==='wood'){R(c,sx+(e.dir==='left'?9:1),sy-6,6,3,'#7a4a22');R(c,sx+(e.dir==='left'?9:1),sy-6,6,1,'#a87040')}}
@@ -319,12 +321,21 @@ function renderMap(){
     ell(c,wx,wy,4,2,'rgba(230,255,250,'+(.5+.3*Math.sin(frame/7)).toFixed(2)+')')}
   if(M.bg==='crater'){c.fillStyle=awake(M.region)?'rgba(255,200,120,.05)':'rgba(120,20,0,.18)';c.fillRect(0,VY,LW,VH)}
   if(M.region==='williche'&&!awake('williche')&&!M.dungeon){for(let k=0;k<9;k++){const fx=((k*61+frame*(.15+(k%3)*.08))%(LW+120))-60,fy=VY+((k*47)%LH);ell(c,fx,fy,46+(k%3)*14,14+(k%2)*6,'rgba(220,228,236,.16)')}c.fillStyle='rgba(200,210,220,.10)';c.fillRect(0,VY,LW,VH)}
-  if(M.bg==='fjord'){c.fillStyle=awake(M.region)?'rgba(255,240,200,.05)':'rgba(10,20,44,.38)';c.fillRect(0,VY,LW,VH)}
+  const NGD=/^(fd[1-5]|g_ngoyman)$/.test(CUR),ngd=CUR==='g_ngoyman'?6:+(CUR[2]||0);
+  if(M.bg==='fjord'){c.fillStyle=awake(M.region)?'rgba(255,240,200,.05)':NGD?'rgba('+(22+ngd*4)+',6,'+(30-ngd*2)+',.32)':'rgba(10,20,44,.38)';c.fillRect(0,VY,LW,VH)}
+  if(NGD){ // veins of crystal in the walls of the cave of forgetting, violet and blood red, breathing slowly
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(grid[y][x]!=='%')continue;const r=h2(x,y,77);if(r>.16)continue;
+      const red=h2(x,y,78)<.25+ngd*.1,px=x*T-cx+3+Math.floor(h2(x,y,79)*9),py=y*T-cy+VY+4+Math.floor(h2(x,y,80)*7),pu=.55+.45*Math.sin(frame/40+x*1.7+y*2.3);
+      const col=red?'200,34,58':'164,74,214';ell(c,px+2,py+3,7,5,'rgba('+col+','+(.10*pu)+')');
+      c.fillStyle=red?'#5a0c1c':'#3e1a5c';c.fillRect(px,py+2,2,4);c.fillRect(px+3,py,2,6);c.fillRect(px+5,py+3,2,3);
+      c.fillStyle='rgba('+col+','+(.55+.45*pu)+')';c.fillRect(px+3,py+1,1,3);c.fillRect(px,py+3,1,2);c.fillRect(px+5,py+4,1,1)}
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(grid[y][x]!=='_'||h2(x,y,81)>.05)continue;   // pools of dim light on the floor
+      const red=h2(x,y,82)<.3+ngd*.1,pu=.5+.5*Math.sin(frame/55+x+y);ell(c,x*T-cx+8,y*T-cy+VY+10,9,4,'rgba('+(red?'150,20,40':'110,50,160')+','+(.12*pu)+')')}}
   if(M.under){c.fillStyle='rgba(20,90,120,.18)';c.fillRect(0,VY,LW,VH);
     for(let k=0;k<10;k++){const bx=(k*53+Math.floor(Math.sin(k*7)*9))%LW,by=VY+VH-((frame*.8+k*47)%(VH+20));c.strokeStyle='rgba(190,240,250,.35)';c.beginPath();c.arc(bx+Math.sin((frame+k*30)/22)*3,by,1+(k%2),0,6.283);c.stroke()}
     for(let k=0;k<3;k++){const sx2=40+k*80+Math.sin(frame/90+k)*10;c.fillStyle='rgba(180,240,255,.05)';c.beginPath();c.moveTo(sx2,VY);c.lineTo(sx2+26,VY);c.lineTo(sx2+60,VY+VH);c.lineTo(sx2+20,VY+VH);c.closePath();c.fill()}}
-  if(M.fog){c.fillStyle=S.flags.won?'rgba(255,244,210,.06)':'rgba(148,158,174,.16)';c.fillRect(0,VY,LW,VH);
-    if(!S.flags.won)for(let k=0;k<5;k++){const wx=((k*83+frame)%(LW+80))-40,wy=24+k*((VH-30)/5);c.fillStyle='rgba(190,198,210,.08)';c.beginPath();c.ellipse(wx,VY+wy,46,8,0,0,6.283);c.fill()}}
+  if(M.fog){c.fillStyle=S.flags.won?'rgba(255,244,210,.06)':NGD?'rgba(130,80,140,.13)':'rgba(148,158,174,.16)';c.fillRect(0,VY,LW,VH);
+    if(!S.flags.won)for(let k=0;k<5;k++){const wx=((k*83+frame)%(LW+80))-40,wy=24+k*((VH-30)/5);c.fillStyle=NGD?(k%2?'rgba(170,70,90,.08)':'rgba(150,100,190,.08)'):'rgba(190,198,210,.08)';c.beginPath();c.ellipse(wx,VY+wy,46,8,0,0,6.283);c.fill()}}
   if(M.bg==='cave'||M.bg==='cave2'||M.bg==='cave3'||M.bg==='cave4'){const px=Math.round(P.fx*T-cx+8),py=Math.round(P.fy*T-cy+VY+8);const dm=darkMask();c.drawImage(dm,px-dm.width/2,py-dm.height/2)}
   if(CUR==='rupu'){for(let k=0;k<7;k++){const fx=-cx+Math.round(Math.sin(frame/60+k)*6)+6,fy=k*30+((frame/3+k*17)%30)-cy+VY;for(const [rr,al] of [[26,.18],[16,.22],[9,.25]])ell(c,fx,fy,rr,rr*.7,'rgba(200,200,212,'+al+')')}}
   if(M.bg==='forest'){c.fillStyle=awake(M.region)?'rgba(255,240,160,.06)':'rgba(10,30,20,.3)';c.fillRect(0,VY,LW,VH)}
@@ -843,9 +854,11 @@ function renderBattle(){
   if(typeof kyDrawPartner==='function'&&!B.ngenA)kyDrawPartner(c);
   if(!(PBGI[B.area.replace('fog:','')]&&paintedBG(B.area.replace('fog:','')))){if(!FG[B.area])FG[B.area]=buildFG(B.area);c.drawImage(FG[B.area],0,0)}
   c.restore();
-  for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;R(c,p.x,p.y,p.t>15?2:1,p.t>15?2:1,p.col)}B.parts=B.parts.filter(p=>p.t>0);
-  if(!B.en.some(e=>/^ngoyman/.test(e.t)&&!e.dead)&&!/^(waria|feria|blocks)/.test(B.area))dayTint(c);if(typeof kyEraTint==='function')kyEraTint(c);   // the city backdrops already carry their hour
+  if(typeof drawTrafoFx==='function')drawTrafoFx(c);
+  for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;const z=p.big?(p.t>20?4:p.t>10?3:2):(p.t>15?2:1);R(c,p.x,p.y,z,z,p.col)}B.parts=B.parts.filter(p=>p.t>0);
+  if(!B.en.some(e=>/^ngoyman/.test(e.t)&&!e.dead)&&!/^(waria|feria|blocks)/.test(B.area))dayTint(c);   // the city backdrops already carry their hour
   else if(/@night$/.test(B.area)){c.fillStyle='rgba(14,18,48,.16)';c.fillRect(0,0,LW,LH)}   // ...but the fighters still stand in the dark
+  if(typeof kyEraTint==='function')kyEraTint(c);
   if(B.wipe>0&&B.snap){B.wipe--;
     const k=1-(B.wipe/22),rr=k*k*Math.max(LW,LH)*0.85;
     c.save();
@@ -870,7 +883,7 @@ function renderBattle(){
   if(S.hp/mx<=.25&&frame%30<15){R(c,px,py,pw,1,'#ff4040');R(c,px,py+ph-1,pw,1,'#ff4040')}
   if(typeof kyDrawPanel==='function')kyDrawPanel(c,px,py+ph+3,pw);
   }
-  B.pops=B.pops.filter(p=>p.t>0);for(const p of B.pops){p.t--;const pp=p;OV.push(()=>txt(pp.txt,pp.x,pp.y-(50-pp.t)*.45,pp.col,20,'center'))}
+  B.pops=B.pops.filter(p=>p.t>0);for(const p of B.pops){p.t--;const pp=p;OV.push(()=>pp.metal?metalTxt(pp.txt,pp.x,pp.y-(50-pp.t)*.3,Math.round(pp.sz*(pp.t>44?1+(pp.t-44)*.09:1)),pp.t):txt(pp.txt,pp.x,pp.y-(50-pp.t)*.45,pp.col,pp.sz?Math.round(pp.sz*(pp.t>44?1+(pp.t-44)*.08:1)):20,'center'))}
   if(B.flash>0){c.fillStyle='rgba(255,255,255,'+(B.flash/16)+')';c.fillRect(0,0,LW,LH);B.flash--}
   if(B.dust&&B.dust.length){for(const d of B.dust){d.t++;d.x+=d.vx;d.y-=.18;const a=Math.max(0,1-d.t/d.life);if(a<=0)continue;
       const r=d.r+d.t*.22;ell(c,d.x,d.y,r,r*.6,'rgba(214,198,168,'+(a*.55).toFixed(2)+')');ell(c,d.x-1,d.y-1,r*.6,r*.35,'rgba(240,228,204,'+(a*.45).toFixed(2)+')')}

@@ -1367,6 +1367,85 @@ for _mk,((_x0,_x1,_y0,_y1),_ch,_fl) in SECRING.items():
     for (_x,_y) in _pick:_rows[_y][_x]=_ch
     M[_mk]=[''.join(r) for r in _rows]
     print('SECRING',_mk,_pick)
+# ---- no shortcuts: every way to the stairs passes the floor's miniboss, and the floor's puzzle cannot be skipped ----
+# (the miniboss itself stands on the one tile in front of the stairs; see the mini x,y in maps.js)
+def put(mid,pts):
+    g=[list(r) for r in M[mid]]
+    for (x,y,ch) in pts:g[y][x]=ch
+    M[mid]=[''.join(r) for r in g]
+put('nd1',[(6,9,'%'),(13,1,'_')])                       # the key + locked door route around the stone puzzle is closed
+put('nd2',[(2,7,'%')])                                   # the stairs open only from the corridor, where the miniboss stands
+put('nd3',[(1,7,'%'),(2,6,'%'),(3,6,'%')])               # one stone door left, reached only past the miniboss
+put('wd3',[(1,7,'%'),(2,6,'%'),(3,6,'%')])
+put('pd1',[(22,6,'%')])                                  # the konew gate no longer leads around the miniboss
+put('pd2',[(22,8,'%'),(22,10,'%')])
+put('pd3',[(22,7,'%'),(21,6,'%'),(21,8,'%'),(20,6,'%'),(20,8,'%')])
+put('wd1',[(13,5,'_'),(4,7,'k'),(20,9,'%'),(21,10,'%'),(15,8,'%')])  # the key now lies behind the brazier door; the konew no longer leads around the locked door
+put('wd2',[(14,8,'%'),(13,7,'%')])
+put('ed1',[(2,10,'%'),(3,10,'%'),(4,10,'E'),(4,11,'S')]) # the stairs move behind the stone door, past the miniboss
+put('ed2',[(22,6,'%')])
+put('ed3',[(19,6,'%'),(18,7,'%'),(20,7,'%'),(20,8,'%')])
+# ---- Ngoyman ñi lolo: the three floors under the gate of the great forgetting, between g_wulngin and g_ngoyman ----
+def grid24():return [['%']*24 for _ in range(12)]
+# fd1: the number stones open the stone door to the key; the locked door leads to the Trelke-wekufü am, who guards the stairs
+g=grid24()
+carve(g,1,1,5,5);carve(g,0,3,1,1);carve(g,6,3,1,1)            # entrance hall, door west
+carve(g,7,1,10,5)                                              # hall of the number stones
+g[1][8]='N';g[5][12]='N';g[2][15]='N';g[4][9]='N'
+g[3][17]='E';carve(g,18,1,5,4);g[2][21]='k'                    # stone door, key room
+g[5][20]='L';carve(g,19,6,3,3)                                 # locked door, landing
+g[9][20]='_';g[10][20]='S'                                     # the miniboss stands on (20,9); the stairs behind him
+carve(g,3,6,1,1);carve(g,1,7,5,3);g[8][2]='C'                  # side room with a chest
+carve(g,11,6,1,1);carve(g,7,7,9,3);g[8][14]='C'                # lower hall with a chest
+g[2][3]='I'
+E_['fd1']=[''.join(r) for r in g]
+# fd2: a speaking stone opens the stone door; two blocks onto two plates open the gate; Witranalwe am and Cherufe am guard the stairs
+g=grid24()
+carve(g,1,1,6,4);carve(g,0,2,1,1);g[1][4]='H'                 # entrance room with the speaking stone
+g[2][7]='E';carve(g,8,1,8,5)                                   # block room
+g[2][10]='B';g[4][10]='O';g[4][13]='B';g[2][13]='O'
+g[3][16]='G';carve(g,17,1,6,5)                                 # gate, inner hall
+carve(g,20,6,1,2);g[8][20]='_';g[9][20]='S'                    # the minibosses on (20,8)
+carve(g,3,5,1,1);carve(g,1,6,6,4);g[8][5]='C'                  # side room
+carve(g,11,6,1,1);carve(g,8,7,8,3);g[9][9]='C'
+E_['fd2']=[''.join(r) for r in g]
+# fd3: four braziers (the colour words) open the stone door; a konew bars the hall; Kaleuche am and Walichu am guard the last stairs
+g=grid24()
+carve(g,1,1,8,5);carve(g,0,2,1,1)                              # brazier hall
+g[2][3]='J';g[2][7]='J';g[4][2]='J';g[4][6]='J';g[5][8]='I'   # the sign stands in the corner, clear of the doorway below
+g[3][9]='K';carve(g,10,1,7,5)                                  # konew, middle hall
+g[3][17]='E';carve(g,18,1,5,5)                                 # stone door, inner hall
+carve(g,20,6,1,2);g[8][20]='_';g[9][20]='S'                    # the minibosses on (20,8)
+carve(g,13,6,1,1);carve(g,10,7,7,3);g[8][15]='C'
+carve(g,4,6,1,1);carve(g,1,7,6,3);g[8][2]='C'
+E_['fd3']=[''.join(r) for r in g]
+# fd4: a konew bars the hall of the number stones; the stones open the stone door; two blocks onto two plates raise the gate; Kaleuche am below
+g=grid24()
+carve(g,1,1,6,4);carve(g,0,2,1,1)                              # entrance room
+g[2][7]='K';carve(g,8,1,8,5)                                   # konew, hall of the number stones
+g[1][9]='N';g[4][11]='N';g[2][13]='N';g[5][15]='N'
+g[3][16]='E';carve(g,17,1,6,5)                                 # stone door, block room
+g[2][18]='O';g[4][18]='B';g[4][21]='O';g[2][21]='B'
+g[6][20]='G';g[7][20]='_';g[8][20]='_';g[9][20]='S'            # gate; the miniboss on (20,8)
+carve(g,3,5,1,1);carve(g,1,6,6,4);g[8][2]='C'
+carve(g,11,6,1,1);carve(g,8,7,8,3);g[8][14]='C'
+E_['fd4']=[''.join(r) for r in g]
+# fd5: five braziers open the stone door; two blocks onto two plates raise the gate; a konew bars the last stairs; Walichu am guards them
+g=grid24()
+carve(g,1,1,8,5);carve(g,0,2,1,1)                              # brazier hall
+g[2][2]='J';g[2][5]='J';g[2][8]='J';g[4][3]='J';g[4][6]='J';g[5][8]='I'
+g[3][9]='E';carve(g,10,1,7,5)                                  # stone door, block hall
+g[2][12]='O';g[4][12]='B';g[4][15]='O';g[2][15]='B'
+g[3][17]='G';carve(g,18,1,5,5)                                 # gate, last hall
+g[6][20]='K';g[7][20]='_';g[8][20]='_';g[9][20]='S'            # konew; the miniboss on (20,8)
+carve(g,4,6,1,1);carve(g,1,7,6,3);g[8][2]='C'
+carve(g,13,6,1,1);carve(g,10,7,7,3);g[8][15]='C'
+E_['fd5']=[''.join(r) for r in g]
+for k in ('fd1','fd2','fd3','fd4','fd5'):M[k]=E_[k]
+# a kutral to rest and save at the end of every floor, in a corner off the path to the stairs
+put('fd1',[(21,8,'F')]);put('fd2',[(22,5,'F')]);put('fd3',[(22,5,'F')]);put('fd4',[(22,5,'F')]);put('fd5',[(22,5,'F')])
+# the wall of words across the heart of the fog: it crumbles only after the great grammar review (src/ngwall.js)
+put('g_ngoyman',[(x,9,'E') for x in range(3,15)])
 open(OUT,'w',encoding='utf-8').write('const MAPROWS='+json.dumps(M,ensure_ascii=False)+';\n')
 for k in ['nd1','nd2','nd3']:
     print(k);[print(i,r) for i,r in enumerate(N[k])]

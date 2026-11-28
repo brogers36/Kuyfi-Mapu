@@ -1,12 +1,15 @@
 /* ============================================================
    KUYFI MAPU: the time-travel sequence
    Drawn on its own pixel canvas laid over the game (same 256-wide resolution), skippable.
-   1. the present-day lof at night: fog rolls in and the voice pulls the letters of the kuku's song toward it
-   2. whiteout
-   3. the fall through time: rings of light rushing past, the chillka's words flying by, the colours
-      turning from the cold blue of now to the warm sepia of the past; the hero tumbles in the middle
-   4. snow, and the warm light of the past fades in
+   0. the pull: the ruined hall freezes, shakes, and the whirl drags the hero in while stolen endings spiral out of it
+   1. the shatter: the picture of the present breaks into shards that fly into the whirl
+   2. the fall through time: rings of light, the chillka's words, the hero tumbling, the years counting back
+      (the seasons running backwards), the colours turning from the cold blue of now to the warm sepia of then
+   3. the past assembles itself out of shards around the hero's landing place
+   4. the landing: the hero falls into the snow, lies there a moment, and gets up
    ============================================================ */
+let KY_HIDEHERO=false;
+{const _dch=drawChar;drawChar=function(c,look){if(KY_HIDEHERO&&look===heroLook())return;return _dch.apply(this,arguments)}}
 function kyTimeTravel(done){
   const cvG=document.getElementById('cv'),rc=cvG.getBoundingClientRect();
   const ov=document.createElement('canvas');ov.width=LW;ov.height=LH;ov.id='kytt';
@@ -17,61 +20,92 @@ function kyTimeTravel(done){
   sk.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9001;padding:8px 14px;font:600 14px sans-serif;color:#f3ead2;background:rgba(0,0,0,.55);border:1px solid rgba(243,234,210,.5);border-radius:6px;opacity:.7';
   document.body.appendChild(sk);
   let t=0,fin=false,loaded=false;const FPS=60;
-  const P1=6*FPS,P2=P1+1.2*FPS,P3=P2+8.5*FPS,P4=P3+2.6*FPS;
-  const end=()=>{if(fin)return;fin=true;ov.remove();sk.remove();if(!loaded){loaded=true;done()}};
+  const P0=3.2*FPS,P1=P0+2.0*FPS,P2=P1+7.0*FPS,P3=P2+2.2*FPS,P4=P3+3.0*FPS;
+  const end=()=>{if(fin)return;fin=true;KY_HIDEHERO=false;ov.remove();sk.remove();if(!loaded){loaded=true;done()}};
   sk.onclick=e=>{e.stopPropagation();end()};
-  /* the kuku's place on screen, for the letters */
-  const kk=(typeof ents!=='undefined'&&ents.find(e=>e.id==='ky_kuku0'))||{fx:19,fy:7};
-  const kx=Math.round(kk.fx*T-CAM.x+8),ky=Math.round(kk.fy*T-CAM.y);
-  const SONG='ül ülkantun kimün mapu kütral ruka pewma'.split(' ');   // letters that drift away (just letters, not the song itself)
-  const letters=[];
-  const WORDS=['pukem','pewün','walüng','rimü','kütral','ruka','chillka','kuku','cheche','lof','mapu','kewün','nemül','dungun','ül','pire','mawün','antü','küyen','wünelfe','ngen','kimün'];
+  const lerp=(a,b,k)=>a+(b-a)*k,mix=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(lerp(v,b[i],k))).join(',')+')',ease=k=>k*k*(3-2*k);
+  const grab=()=>{const [g,gc]=mk(LW,LH);gc.imageSmoothingEnabled=false;try{gc.drawImage(cvG,0,0,LW,LH)}catch(e){}return g};
+  /* the present, frozen: where the hero and the whirl are on screen */
+  const now=grab();
+  const hx0=Math.round(P.fx*T-CAM.x),hy0=Math.round(P.fy*T-CAM.y+VY);
+  let wx=LW/2,wy=LH/2;{let px=-1,py=-1;for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(grid[y][x]==='@'){px=x;py=y}if(px>=0){wx=px*T-CAM.x+8;wy=py*T-CAM.y+VY+9}}
+  const heroCv=(()=>{try{return ctCharSprite(heroLook(),'down',0)}catch(e){return null}})();
+  const heroHurt=(()=>{try{return ctCharSprite(heroLook(),'down',0)}catch(e){return heroCv}})();
+  /* the hero's place on the present picture is painted over with the floor beside it, so only the dragged figure is seen */
+  const floor=mk(16,20);{const fc=floor[1];const sx=Math.max(0,Math.min(LW-16,hx0-16));fc.drawImage(now,sx,Math.max(0,hy0-2),16,20,0,0,16,20)}
+  const ENDS=['-mu','-chi','-yu','-nge','-mün','-iñ','-ke-','-pe'];
+  const spir=[];for(let i=0;i<18;i++)spir.push({w:ENDS[i%ENDS.length],a:Math.random()*Math.PI*2,r:0,v:.6+Math.random()*.8,sp:.05+Math.random()*.04,born:Math.floor(Math.random()*P0*.6)});
+  const SH=16,shards=[];for(let y=0;y<LH;y+=SH)for(let x=0;x<LW;x+=SH)shards.push({x,y,a:Math.random()*Math.PI*2,d:Math.hypot(x+8-wx,y+8-wy),rot:(Math.random()-.5)*6,del:Math.random()*.35});
+  const WORDS=['pukem','pewün','walüng','rimü','kütral','ruka','chillka','kuku','cheche','lof','mapu','kewün','nemül','dungun','ül','pire','mawün','antü','küyen','wünelfe','ngen','kimün','amuyu','küpange','kellueyu'];
   const fly=[];for(let i=0;i<26;i++)fly.push({w:WORDS[i%WORDS.length],a:Math.random()*Math.PI*2,z:Math.random(),sp:.004+Math.random()*.004});
   const flakes=[];for(let i=0;i<90;i++)flakes.push({x:Math.random()*LW,y:Math.random()*LH,v:.2+Math.random()*.5,d:Math.random()*6});
-  const fog=[];for(let i=0;i<34;i++)fog.push({x:-60-Math.random()*200,y:Math.random()*LH,r:20+Math.random()*36,v:.35+Math.random()*.5});
-  const heroCv=(()=>{try{return ctCharSprite(heroLook(),'down',0)}catch(e){return null}})();
-  const lerp=(a,b,k)=>a+(b-a)*k,mix=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(lerp(v,b[i],k))).join(',')+')';
+  const SEAS=['pukem','rimü','walüng','pewün'];   // the year, backwards
+  let past=null,landX=0,landY=0,puff=[];
   if(typeof sfx==='function')sfx('cast');
+  function drawHeroAt(x,y,rot,sc,img){img=img||heroCv;if(!img)return;c.save();c.translate(x,y);c.rotate(rot);c.scale(sc,sc);c.drawImage(img,-img.width/2,-img.height/2);c.restore()}
   function frame(){if(fin)return;t++;
     c.clearRect(0,0,LW,LH);
-    if(t<P1){ /* 1. fog and letters over the live game */
-      const k=t/P1;
-      for(const f of fog){f.x+=f.v;const g=c.createRadialGradient(f.x,f.y,2,f.x,f.y,f.r);g.addColorStop(0,'rgba(220,228,240,'+(.30*Math.min(1,k*2))+')');g.addColorStop(1,'rgba(220,228,240,0)');c.fillStyle=g;c.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2)}
-      if(t%9===0&&t<P1-60){const w=SONG[(t/9|0)%SONG.length];for(const ch of w)letters.push({ch,x:kx+Math.random()*10-5,y:ky-6+Math.random()*6,vx:-.2-Math.random()*.6,vy:-.3-Math.random()*.4,a:1})}
-      c.font='bold 9px monospace';c.textBaseline='middle';
-      for(const L of letters){L.vx-=.035;L.vy+=.006;L.x+=L.vx;L.y+=L.vy;L.a-=.004;if(L.a<=0)continue;
-        c.fillStyle='rgba(20,10,30,'+L.a*.7+')';c.fillText(L.ch,L.x+1,L.y+1);c.fillStyle='rgba(255,232,170,'+L.a+')';c.fillText(L.ch,L.x,L.y)}
-      if(t===Math.round(P1*.45)&&typeof sfx==='function')sfx('bad');
-      if(k>.75){c.fillStyle='rgba(255,255,255,'+((k-.75)/.25)*.85+')';c.fillRect(0,0,LW,LH)}
-    }else if(t<P2){ /* 2. whiteout */
-      c.fillStyle='#fff';c.fillRect(0,0,LW,LH);
-      if(t===P1+2&&typeof sfx==='function')sfx('cast');
-    }else if(t<P3){ /* 3. the fall through time */
-      const k=(t-P2)/(P3-P2);
+    if(t<P0){ /* 0. the pull */
+      const k=t/P0,shake=Math.round(k*k*5);
+      c.drawImage(now,Math.round((Math.random()-.5)*shake),Math.round((Math.random()-.5)*shake));
+      c.drawImage(floor[0],hx0,hy0-2);
+      /* the whirl grows and darkens the hall */
+      const g=c.createRadialGradient(wx,wy,2,wx,wy,30+k*90);g.addColorStop(0,'rgba(40,20,70,'+(.75*k)+')');g.addColorStop(.5,'rgba(60,40,110,'+(.35*k)+')');g.addColorStop(1,'rgba(10,8,30,0)');c.fillStyle=g;c.fillRect(0,0,LW,LH);
+      for(let i=0;i<8;i++){const a=t*.09+i*Math.PI/4,r=6+i*5*k;c.strokeStyle='rgba(200,180,255,'+(.5*k)+')';c.lineWidth=1;c.beginPath();c.arc(wx,wy,r,a,a+2.2);c.stroke()}
+      /* stolen endings spiral out of the whirl and are sucked back in */
+      c.font='bold 8px monospace';c.textAlign='center';c.textBaseline='middle';
+      for(const s of spir){if(t<s.born)continue;s.r+=s.v;s.a+=s.sp;if(s.r>70+Math.random()*30){s.r=0;s.a=Math.random()*Math.PI*2}
+        const x=wx+Math.cos(s.a)*s.r,y=wy+Math.sin(s.a)*s.r*.7,al=Math.min(1,s.r/20)*(1-s.r/110);c.fillStyle='rgba(20,10,40,'+(al*.8)+')';c.fillText(s.w,x+1,y+1);c.fillStyle='rgba(230,215,255,'+al+')';c.fillText(s.w,x,y)}
+      c.textAlign='start';
+      /* the hero, dragged: first leaning back, then lifted off the floor and stretched toward the whirl */
+      const pk=ease(Math.max(0,(k-.3)/.7)),x=lerp(hx0+8,wx,pk),y=lerp(hy0+8,wy,pk),dx=wx-x,dy=wy-y,ang=Math.atan2(dy,dx);
+      if(heroCv){c.save();c.translate(x,y);c.rotate(k<.3?-k*.4:ang-Math.PI/2+Math.sin(t*.3)*.15*pk);const sx=1-.35*pk,sy=1+.6*pk;c.scale(sx*(1-.6*pk*pk),sy*(1-.6*pk*pk));c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
+      if(t===Math.round(P0*.3)&&typeof sfx==='function')sfx('bad');
+      if(t===Math.round(P0*.8)&&typeof sfx==='function')sfx('swirl');
+      if(k>.85){c.fillStyle='rgba(230,220,255,'+((k-.85)/.15)*.7+')';c.fillRect(0,0,LW,LH)}
+    }else if(t<P1){ /* 1. the present shatters into the whirl */
+      const k=(t-P0)/(P1-P0);c.fillStyle=mix([230,220,255],[12,18,52],Math.min(1,k*2));c.fillRect(0,0,LW,LH);
+      for(const s of shards){const kk=Math.max(0,Math.min(1,(k-s.del)/(1-s.del))),e=kk*kk;const x=lerp(s.x+8,wx,e),y=lerp(s.y+8,wy,e),sc=1-e*.95;if(sc<=.02)continue;
+        c.save();c.translate(x,y);c.rotate(s.rot*e);c.scale(sc,sc);c.drawImage(now,s.x,s.y,SH,SH,-8,-8,SH,SH);c.restore()}
+      if(t===P0+1&&typeof sfx==='function')sfx('cast');
+    }else if(t<P2){ /* 2. the fall through time */
+      const k=(t-P1)/(P2-P1);
       const bg0=[12,18,52],bg1=[58,34,16];c.fillStyle=mix(bg0,bg1,k);c.fillRect(0,0,LW,LH);
       const cx=LW/2+Math.sin(t*.02)*10,cy=LH/2+Math.cos(t*.017)*7;
-      /* rings rushing outward */
       for(let i=0;i<14;i++){const ph=((t*.012+i/14)%1),r=4+ph*ph*260;c.strokeStyle=k<.5?'rgba(120,190,255,'+(.55*(1-ph))+')':'rgba(255,214,140,'+(.55*(1-ph))+')';
         c.lineWidth=1+ph*3;c.beginPath();for(let a=0;a<=Math.PI*2+.01;a+=Math.PI/3){const x=cx+Math.cos(a+i*.4)*r,y=cy+Math.sin(a+i*.4)*r*.8;a?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
-      /* streaks */
       for(let i=0;i<60;i++){const a=i*2.39996,ph=((t*.02+i*.137)%1),r0=10+ph*ph*220,r1=r0+6+ph*20;c.strokeStyle=k<.5?'rgba(190,230,255,'+(.5*ph)+')':'rgba(255,236,190,'+(.5*ph)+')';c.lineWidth=1;
         c.beginPath();c.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);c.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);c.stroke()}
-      /* the chillka's words flying by */
       c.textAlign='center';c.textBaseline='middle';
       for(const f of fly){f.z+=f.sp;if(f.z>1){f.z=0;f.a=Math.random()*Math.PI*2}const r=10+f.z*f.z*200,x=cx+Math.cos(f.a)*r,y=cy+Math.sin(f.a)*r*.8,sz=Math.round(5+f.z*12);
         c.font='bold '+sz+'px monospace';c.fillStyle=k<.5?'rgba(220,240,255,'+(f.z*.9)+')':'rgba(255,240,200,'+(f.z*.9)+')';c.fillText(f.w,x,y)}
+      /* the seasons run backwards, faster and faster, and the years pile up */
+      const yrs=Math.min(60,Math.floor(ease(Math.min(1,k/.9))*60)),spd=.06+k*.5,si=Math.floor(t*spd)%4;
+      c.font='bold 9px monospace';c.fillStyle='rgba(255,236,190,'+(.4+.6*Math.min(1,k*4))+')';c.fillText(SEAS[si],LW/2,LH-30);
+      c.font='bold 16px monospace';c.fillStyle=k<.5?'rgba(220,240,255,.9)':'rgba(255,240,200,.9)';c.fillText(String(yrs),LW/2,LH-14);
+      c.font='7px monospace';c.fillStyle='rgba(255,236,190,.7)';c.fillText('tripantu',LW/2+22,LH-13);
       c.textAlign='start';
-      /* the hero, tumbling */
-      if(heroCv){c.save();c.translate(cx,cy);c.rotate(Math.sin(t*.05)*.5+t*.01);const s=2*(1+.15*Math.sin(t*.08));c.scale(s,s);c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
-      /* the year turning: the seasons, oldest last */
-      const lab=k<.25?'':k<.5?'…':k<.75?'kuyfi…':'kuyfi mew';if(lab){c.font='bold 10px monospace';c.fillStyle='rgba(255,236,190,.85)';c.textAlign='center';c.fillText(lab,LW/2,LH-18);c.textAlign='start'}
+      if(heroCv){c.save();c.translate(cx,cy);c.rotate(Math.sin(t*.05)*.5+t*.012);const s=2*(1+.15*Math.sin(t*.08));c.scale(s,s);c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
       if(t%50===0&&typeof sfx==='function')sfx('move');
-      if(k>.88){c.fillStyle='rgba(255,250,240,'+((k-.88)/.12)+')';c.fillRect(0,0,LW,LH)}
-    }else if(t<P4){ /* 4. snow, and the past fades in */
-      if(!loaded){loaded=true;done()}
-      const k=(t-P3)/(P4-P3);
-      c.fillStyle='rgba(255,250,240,'+(1-k)+')';c.fillRect(0,0,LW,LH);
-      for(const f of flakes){f.y+=f.v;f.x+=Math.sin((t+f.d*40)*.03)*.3;if(f.y>LH)f.y=-2;c.fillStyle='rgba(255,255,255,'+(.8*(1-k*.6))+')';c.fillRect(Math.round(f.x),Math.round(f.y),1,1)}
+      if(k>.9){c.fillStyle='rgba(255,250,240,'+((k-.9)/.1)+')';c.fillRect(0,0,LW,LH)}
+    }else if(t<P3){ /* 3. the past assembles itself */
+      if(!loaded){loaded=true;KY_HIDEHERO=true;done()}
+      const k=(t-P2)/(P3-P2);past=grab();landX=Math.round(P.fx*T-CAM.x)+8;landY=Math.round(P.fy*T-CAM.y+VY)+8;
+      c.fillStyle='#fff8ee';c.fillRect(0,0,LW,LH);
+      for(const s of shards){const kk=Math.max(0,Math.min(1,(k-s.del*.6)/(1-s.del*.6))),e=1-(1-kk)*(1-kk);const x=lerp(landX,s.x+8,e),y=lerp(landY,s.y+8,e),sc=.05+e*.95;
+        c.save();c.translate(x,y);c.rotate(s.rot*(1-e));c.scale(sc,sc);c.globalAlpha=Math.min(1,.2+e);c.drawImage(past,s.x,s.y,SH,SH,-8,-8,SH,SH);c.restore()}
+      if(t===P2+1&&typeof sfx==='function')sfx('cast');
+    }else if(t<P4){ /* 4. the landing */
+      const k=(t-P3)/(P4-P3);past=grab();c.drawImage(past,0,0);
+      const fallT=.25,lieT=.78;
+      if(k<fallT){const kk=k/fallT,e=kk*kk;const y=lerp(-30,landY,e),x=landX+Math.sin(kk*9)*4;drawHeroAt(x,y,kk*7,2-e,heroCv);
+        if(t===P3+1&&typeof sfx==='function')sfx('swirl')}
+      else{if(k<fallT+.02&&!puff.length){for(let i=0;i<26;i++)puff.push({x:landX,y:landY+6,vx:(Math.random()-.5)*3,vy:-Math.random()*2.5,t:0,life:20+Math.random()*20});if(typeof sfx==='function')sfx('hurt');if(typeof B==='undefined'||!B){}}
+        const up=k>lieT?ease((k-lieT)/(1-lieT)):0;drawHeroAt(landX,landY+(1-up)*4,(Math.PI/2)*(1-up),1,heroHurt);
+        for(const p of puff){p.t++;p.x+=p.vx;p.y+=p.vy;p.vy+=.12;const a=Math.max(0,1-p.t/p.life);if(a>0){c.fillStyle='rgba(255,255,255,'+(a*.9)+')';c.fillRect(Math.round(p.x),Math.round(p.y),2,2)}}
+        if(k<lieT&&t%40===0&&typeof sfx==='function')sfx('move')}
+      for(const f of flakes){f.y+=f.v;f.x+=Math.sin((t+f.d*40)*.03)*.3;if(f.y>LH)f.y=-2;c.fillStyle='rgba(255,255,255,.8)';c.fillRect(Math.round(f.x),Math.round(f.y),1,1)}
+      if(k<.2){c.fillStyle='rgba(255,248,238,'+(1-k/.2)+')';c.fillRect(0,0,LW,LH)}
     }else return end();
     requestAnimationFrame(frame)}
   requestAnimationFrame(frame)}

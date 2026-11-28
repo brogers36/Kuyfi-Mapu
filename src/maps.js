@@ -185,13 +185,13 @@ nd1:{region:'nagche',name:'Witranalwe ñi ruka · 1',g:{es:'La guarida del Witra
  pz:{kind:'N',tiles:{'2,2':{lab:'meli',i:0},'4,2':{lab:'mari kechu',i:1},'6,2':{lab:'epu mari meli',i:2}}},
  signs:{'5,4':[N('Una piedra tallada: «de lo menor a lo mayor». Tres piedras con números esperan.','A carved stone: «from the smallest to the largest». Three numbered stones wait.')]},
  ents:[{kind:'enemy',x:19,y:5,party:['kolokolo','kolokolo']},{kind:'enemy',x:10,y:4,party:['anchi','chonchon']},{kind:'enemy',x:12,y:9,party:['kolokolo','anchi']},
-   {id:'nmini1',kind:'enemy',x:3,y:9,party:['fkolokolo','kolokolo','kolokolo'],fixed:1,mini:1,flag:'nmini1',
+   {id:'nmini1',kind:'enemy',x:2,y:9,party:['fkolokolo','kolokolo','kolokolo'],fixed:1,mini:1,flag:'nmini1',
      pre:[N('Un kolokolo enorme, con la cola enroscada, chilla desde la oscuridad.','A huge kolokolo, its tail coiled, shrieks from the dark.')]}]},
 nd2:{region:'nagche',name:'Witranalwe ñi ruka · 2',g:{es:'La guarida del Witranalwe (piso 2)',en:"The Witranalwe's lair (floor 2)"},floor:'_',bg:'cave',song:'cave',dungeon:1,
  edges:{right:{to:'nd1',x:2,y:10}},stairs:{to:'nd3',x:20,y:4,req:'root_winotu',reqMsg:[N('Algo te dice que todavía falta algo en este piso.','Something tells you there is still something missing on this floor.')]},
  chests:{'2,2':'winotu','20,7':'numgift'},konew:{'19,5':K4},stones:{'14,7':'plur'},
  ents:[{kind:'enemy',x:12,y:1,party:['kolokolo','kolokolo','kolokolo']},{kind:'enemy',x:9,y:6,party:['anchi','chonchon']},{kind:'enemy',x:4,y:4,party:['kolokolo','anchi']},
-   {id:'nmini2',kind:'enemy',x:4,y:8,party:['nguruvilu','anchi'],fixed:1,mini:1,flag:'nmini2',
+   {id:'nmini2',kind:'enemy',x:3,y:8,party:['nguruvilu','anchi'],fixed:1,mini:1,flag:'nmini2',
      pre:[N('Del agua sale una criatura con cabeza de zorro y cuerpo de serpiente: el ngürüfilu.','A creature with a fox\'s head and a serpent\'s body rises from the water: the ngürüfilu.')]}]},
 nd3:{pz:{kind:'N',tiles:{'16,1':{lab:'püñeñ',i:0},'5,5':{lab:'chaw',i:1},'19,6':{lab:'laku',i:2}},hint:N('Pista: de joven a viejo: püñeñ (el hijo o la hija), chaw (el padre), laku (el abuelo).','Hint: from young to old: püñeñ (the child), chaw (the father), laku (the grandfather).')},region:'nagche',name:'Witranalwe ñi ruka · 3',g:{es:'La guarida del Witranalwe (piso 3)',en:"The Witranalwe's lair (floor 3)"},floor:'_',bg:'cave',song:'cave',dungeon:1,
  edges:{right:{to:'nd2',x:2,y:8}},stairs:{to:'ngen2',x:8,y:9},
@@ -288,7 +288,7 @@ pd2:{region:'pewenche',name:'Cherufe ñi ruka · 2',g:{es:'La morada del Cherufe
  edges:{left:{to:'pd1',x:23,y:9}},stairs:{to:'pd3',x:1,y:1,req:'root_wutre',reqMsg:[N('Algo te dice que todavía falta algo en este piso.','Something tells you there is still something missing on this floor.')]},
  chests:{'20,1':'wutre','2,7':'piwke'},konew:{'5,8':K7},stones:{'18,3':'quest'},
  ents:[{kind:'enemy',x:3,y:3,party:['kura','kura','kura']},{kind:'enemy',x:12,y:1,party:['kutral','pire']},{kind:'enemy',x:18,y:2,party:['kura','kutral']},{kind:'enemy',x:8,y:9,party:['kutral','kutral']},
-   {id:'pmini2',kind:'enemy',x:20,y:8,party:['fkura','kutral'],fixed:1,mini:1,flag:'pmini2',
+   {id:'pmini2',kind:'enemy',x:21,y:9,party:['fkura','kutral'],fixed:1,mini:1,flag:'pmini2',
      pre:[N('Un wekufü de piedra, grande como una ruka, se levanta del suelo.','A stone wekufü, as big as a ruka, rises from the ground.')]}]},
 pd3:{pz:{kind:'N',tiles:{'3,2':{lab:'pire',i:0},'14,2':{lab:'ko',i:1},'10,6':{lab:'kütral',i:2}},hint:N('Pista: de lo frío a lo caliente: pire (la nieve), ko (el agua), kütral (el fuego).','Hint: from cold to hot: pire (snow), ko (water), kütral (fire).')},region:'pewenche',name:'Cherufe ñi ruka · 3',g:{es:'La morada del Cherufe (piso 3)',en:"The Cherufe's lair (floor 3)"},floor:'_',bg:'cave3',song:'cave',dungeon:1,pal:'pewcave',lava:1,
  edges:{left:{to:'pd2',x:22,y:9}},stairs:{to:'ngen3',x:8,y:9},
@@ -343,8 +343,8 @@ w_lafken:{region:'williche',name:'Willi lafken',g:{es:'La costa del sur',en:'The
  ents:[{id:'wfishw',kind:'npc',look:'fisherw',fem:1,x:15,y:9,dir:'down',fixed:1,talk:()=>timeTalk(),bub:['Wiya, fachantü, wüle...']},
    {kind:'enemy',x:10,y:4,party:['kowek','kowek','kowek']},{kind:'enemy',x:20,y:8,party:['mawek','kowek']},{kind:'enemy',x:5,y:5,party:['mawek','mawek','mawek']}]},
 w_wapi:{region:'williche',name:'Wapi',
- pz:{kind:'N',tiles:{'8,6':{lab:'ko',i:0},'18,4':{lab:'lafken',i:1},'12,8':{lab:'münche',i:2}},
-  hint:N('Pista: de lo chico a lo hondo: ko (el agua), lafken (el lago), münche (lo que está debajo).','Hint: from small to deep: ko (water), lafken (the lake), münche (what lies beneath).'),
+ pz:{kind:'N',tiles:{'8,6':{lab:'ko',i:0},'18,4':{lab:'lafken',i:1},'12,8':{lab:'münche mülekelu',i:2}},
+  hint:N('Pista: de lo chico a lo hondo: ko (el agua), lafken (el lago), münche mülekelu (lo que está debajo).','Hint: from small to deep: ko (water), lafken (the lake), münche mülekelu (what lies beneath).'),
   done:()=>wapiReveal(),reveal:{x:16,y:10,ch:'v'}},g:{es:'La isla del lago',en:'The island in the lake'},floor:',',bg:'rainforest',song:'wil',pal:'williche',trees:'lawal',
  edges:{up:{to:'w_lof',x:15,y:12}},chests:{'23,6':'piwke'},stones:{'20,4':'du'},digs:{'12,8':{}},dive:{'16,10':'chumpall'},
  ents:[{id:'kurfe',kind:'npc',look:'cook',fem:1,x:11,y:5,dir:'down',fixed:1,talk:()=>kurantuTalk(),bub:['Kurantu!','Mari mari!']},
@@ -365,7 +365,7 @@ wd1:{region:'williche',name:'Kaleuche ñi lolo · 1',g:{es:'La cueva del Kaleuch
  pz:{kind:'J',tiles:{'2,2':{lab:'karü',col:'#30c040',i:0},'4,2':{lab:'chod',col:'#f0d020',i:1},'2,4':{lab:'kurü',col:'#303030',i:2}}},
  signs:{'5,4':[L('Kura','Kiñe wirintungechi kura pi: «Karü, chod, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada: «verde, amarillo, negro». Tres braseros esperan su fuego.','A carved stone: «green, yellow, black». Three braziers wait for their fire.')]},
  ents:[{kind:'enemy',x:19,y:2,party:['kowek','kowek']},{kind:'enemy',x:9,y:8,party:['kowek','mawek']},{kind:'enemy',x:12,y:2,party:['mawek']},
-   {id:'wmini1',kind:'enemy',x:16,y:9,party:['kamawetu','kowek'],fixed:1,mini:1,flag:'wmini1',
+   {id:'wmini1',kind:'enemy',x:19,y:10,party:['kamawetu','kowek'],fixed:1,mini:1,flag:'wmini1',
      pre:[N('Un ternero de pelaje dorado, con un solo cuerno brillante en la frente, sale del agua: el kamawetu.','A golden-haired calf with a single shining horn on its forehead comes out of the water: the kamawetu.')]}]},
 wd2:{region:'williche',name:'Kaleuche ñi lolo · 2',g:{es:'La cueva del Kaleuche (piso 2)',en:"The Kaleuche's sea cave (floor 2)"},floor:'_',bg:'cave4',song:'cave',dungeon:1,pal:'wilcave',
  edges:{right:{to:'wd1',x:20,y:10}},stairs:{to:'wd3',x:20,y:3,req:'root_tripa',reqMsg:[N('Algo te dice que todavía falta algo en este piso.','Something tells you there is still something missing on this floor.')]},
@@ -454,13 +454,13 @@ ed1:{region:'puelmapu',name:'Walichu ñi chenke · 1',g:{es:'El chenque del Wali
  pz:{kind:'N',tiles:{'8,2':{lab:'pataka',i:0},'12,2':{lab:'kechu pataka',i:1},'16,2':{lab:'warangka',i:2}}},
  signs:{'6,3':[N('Una piedra tallada: «de lo menor a lo mayor». Tres piedras con números muy grandes esperan.','A carved stone: «from the smallest to the largest». Three stones with very big numbers wait.')]},
  ents:[{kind:'enemy',x:14,y:3,party:['mewlen','kurutrewa']},{kind:'enemy',x:20,y:4,party:['kurutrewa']},{kind:'enemy',x:9,y:8,party:['mewlen','mewlen']},
-   {id:'emini1',kind:'enemy',x:16,y:9,party:['kurutoro','mewlen'],fixed:1,mini:1,flag:'emini1',
+   {id:'emini1',kind:'enemy',x:4,y:9,party:['kurutoro','mewlen'],fixed:1,mini:1,flag:'emini1',
      pre:[N('De la oscuridad sale un toro negro con los ojos como brasas: el kurü toro, el guardián del Walichu.','Out of the dark comes a black bull with eyes like embers: the kurü toro, the Walichu\'s guardian.')]}]},
 ed2:{region:'puelmapu',name:'Walichu ñi chenke · 2',g:{es:'El chenque del Walichu (piso 2)',en:"The Walichu's chenque (floor 2)"},floor:'_',bg:'cave5',song:'cave',dungeon:1,pal:'puelcave',
  edges:{left:{to:'ed1',x:2,y:9}},stairs:{to:'ed3',x:3,y:1,req:'root_nepe',reqMsg:[N('Algo te dice que todavía falta algo en este piso.','Something tells you there is still something missing on this floor.')]},
  chests:{'8,1':'piwke','15,1':'nepe','21,1':'numgift'},stones:{'2,6':'poss'},
  ents:[{kind:'enemy',x:4,y:2,party:['kurutrewa','kurutrewa']},{kind:'enemy',x:16,y:6,party:['mewlen','kurutrewa']},{kind:'enemy',x:20,y:2,party:['mewlen','mewlen','kurutrewa']},
-   {id:'emini2',kind:'enemy',x:17,y:7,party:['fmewlen','kurutrewa'],fixed:1,mini:1,flag:'emini2',
+   {id:'emini2',kind:'enemy',x:22,y:8,party:['fmewlen','kurutrewa'],fixed:1,mini:1,flag:'emini2',
      pre:[N('El polvo del piso se levanta y gira: un remolino enorme, con dientes de arena, te cierra el paso.','The dust on the floor rises and spins: a huge whirlwind with teeth of sand blocks your way.')]}]},
 ed3:{pz:{kind:'N',tiles:{'2,2':{lab:'pichiche',i:0},'7,4':{lab:'weche',i:1},'14,7':{lab:'fücha',i:2}},hint:N('Pista: la vida camina: pichiche (el niño), weche (el joven), fücha (el anciano).','Hint: life walks on: pichiche (the child), weche (the young one), fücha (the elder).')},region:'puelmapu',name:'Walichu ñi chenke · 3',g:{es:'El chenque del Walichu (piso 3)',en:"The Walichu's chenque (floor 3)"},floor:'_',bg:'cave5',song:'cave',dungeon:1,pal:'puelcave',
  edges:{left:{to:'ed2',x:19,y:7}},stairs:{to:'ngen5',x:8,y:9},chests:{'6,8':'piwke'},
@@ -468,7 +468,7 @@ ed3:{pz:{kind:'N',tiles:{'2,2':{lab:'pichiche',i:0},'7,4':{lab:'weche',i:1},'14,
    {id:'emini3',kind:'enemy',x:18,y:8,party:['kurutoro','mewlen','kurutrewa'],fixed:1,mini:1,flag:'emini3',
      pre:[N('Un aire frío sube desde la salida. Tres wekufü cuidan el paso a la pampa abierta.','A cold air rises from the way out. Three wekufü guard the passage to the open plain.')]}]},
 ngen5:{region:'puelmapu',ngenmap:1,name:'Ngen-lelfün',g:{es:'El círculo de piedras',en:'The circle of stones'},floor:',',bg:'pampa',song:'cave',pal:'puelmapu',trees:'chacay',
- stairs:{to:'ed3',x:18,y:7},
+ stairs:{to:'ed3',x:18,y:8},
  ents:[{id:'boss',kind:'enemy',x:8,y:4,party:['walichu'],fixed:1,boss:1,flag:'boss5',
      pre:[N('El pasto se seca a tu alrededor y el aire se llena de polvo. En medio del círculo de piedras se levanta una figura flaca y gris, con cabeza de calavera de luan, envuelta en un sueño que no es suyo: el Walichu.','The grass withers around you and the air fills with dust. In the middle of the stone circle rises a gaunt grey figure with a guanaco-skull head, wrapped in a dream that is not its own: the Walichu.'),
        L('','Wefi Walichu!','¡Apareció el Walichu!','The Walichu appeared!'),
@@ -508,13 +508,13 @@ g_puel:{region:'ngoyman',name:'Ngoyman chadi',g:{es:'La pampa robada',en:'The st
  ents:[{id:'cap5',kind:'npc',look:'walker',x:10,y:5,dir:'down',fixed:1,flag:'gm5',talk:()=>gPuelTalk(),bub:['...','Kellumuchi!']},
    {kind:'enemy',x:16,y:3,party:['fmewlen','ngoyam']},{kind:'enemy',x:26,y:4,party:['kurutoro','fmewlen']},{kind:'enemy',x:14,y:10,party:['kurutoro','ngoyam','fmewlen']}]},
 g_wulngin:{region:'ngoyman',name:'Ngoyman ñi wülngiñ',g:{es:'La puerta del gran olvido',en:'The gate of the great forgetting'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoycave',fog:1,
- edges:{right:{to:'g_puel',x:1,y:7}},stairs:{to:'g_ngoyman',x:8,y:9,req:'gm_all',reqMsg:[N('Una puerta de niebla sólida, fría como la piedra. Dentro de ella giran cinco sombras: un niño de la costa, un pescador, una recolectora, una pescadora del sur y un werken.','A door of solid fog, cold as stone. Inside it five shadows turn: a child of the coast, a fisherman, a gatherer, a fisherwoman of the south and a werken.'),
+ edges:{right:{to:'g_puel',x:1,y:7}},stairs:{to:'g_ngoyman',x:8,y:10,req:'gm_all',reqMsg:[N('Una puerta de niebla sólida, fría como la piedra. Dentro de ella giran cinco sombras: un niño de la costa, un pescador, una recolectora, una pescadora del sur y un werken.','A door of solid fog, cold as stone. Inside it five shadows turn: a child of the coast, a fisherman, a gatherer, a fisherwoman of the south and a werken.'),
    N('La puerta solo se abrirá cuando los cinco cautivos hayan vuelto a sus tierras.','The door will only open when all five captives have returned to their lands.')]},
  signs:{'8,5':[L('','Kiñe wirintungechi kura pi: «Faw umawtuley Ti Fütra Ngoymatulfe».','Una piedra tallada dice: «Aquí duerme el gran olvido». Detrás de la puerta, la niebla es tan espesa que parece piedra.','A carved stone says: «Here sleeps the great forgetting». Beyond the door, the fog is so thick it looks like stone.')]},
  ents:[]},
-g_ngoyman:{region:'ngoyman',name:'Ti Fütra Ngoymatulfe',g:{es:'El corazón de la niebla',en:'The heart of the fog'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoycave',fog:1,
+g_ngoyman:{region:'ngoyman',name:'Ti Fütra Ngoymatulfe',g:{es:'El corazón de la niebla',en:'The heart of the fog'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoyheart',wall:'ngoyblood',fog:1,
  stairs:{to:'g_wulngin',x:8,y:3},
- ents:[{id:'boss',kind:'enemy',x:8,y:4,party:['ngoyman1'],fixed:1,boss:1,final:1,flag:'bossF',
+ ents:[{id:'boss',kind:'enemy',x:8,y:8,party:['ngoyman1'],fixed:1,boss:1,final:1,flag:'bossF',
    pre:[N('Aquí la niebla no flota: se acumula, como siglos. En el centro de la sala respira algo enorme que no tiene forma... o que las tiene todas.','Here the fog does not drift: it piles up, like centuries. In the middle of the hall something enormous breathes, something with no shape... or with all of them.'),
      L('','Wefi Ti Fütra Ngoymatulfe!','¡Apareció el gran olvido!','The great forgetting appeared!'),
      N('Un velo de niebla lo envuelve por completo. Lo que se esconde... sale cuando se le dice.','A veil of fog wraps it completely. What hides... comes out when it is told to.')]}]},
@@ -584,3 +584,92 @@ MAPS.ed1.pz.hint=N('Pista: de lo menor a lo mayor. pataka (100), kechu pataka (5
 
 MAPS.g_pewen.pz.hint=N('Pista: de lo menor a lo mayor. kiñe warangka (1000), epu warangka (2000), kechu warangka (5000).','Hint: from smallest to largest. kiñe warangka (1000), epu warangka (2000), kechu warangka (5000).');
 MAPS.g_wil.pz.hint=N('Pista: lee la piedra tallada. Kelü = rojo, lig = blanco, kurü = negro.','Hint: read the carved stone. Kelü = red, lig = white, kurü = black.');
+
+/* ---- harder lighting puzzles: the stones and braziers never stand in the order they are lit, the carved stones for the
+   braziers no longer translate the colour words (and the braziers show only their colour, not the word), and after a
+   wrong try the hint teaches the words (how numbers are built, what colour each thing is, who is whose chaw) instead of
+   giving the answer ---- */
+MAPS.d3.pz.tiles={"4,1": {"lab": "rangiantü", "i": 1}, "8,4": {"lab": "puliwen", "i": 0}, "13,5": {"lab": "trafuya", "i": 2}};
+MAPS.nd1.pz.tiles={"2,2": {"lab": "mari kechu", "i": 1}, "4,2": {"lab": "meli", "i": 0}, "6,2": {"lab": "epu mari meli", "i": 2}};
+MAPS.wd3.pz.tiles={"6,2": {"lab": "lewfü", "i": 1}, "12,4": {"lab": "witrunko", "i": 0}, "18,6": {"lab": "lafken", "i": 2}};
+MAPS.ed1.pz.tiles={"8,2": {"lab": "kechu pataka", "i": 1}, "12,2": {"lab": "pataka", "i": 0}, "16,2": {"lab": "warangka", "i": 2}};
+MAPS.ed3.pz.tiles={"2,2": {"lab": "weche", "i": 1}, "7,4": {"lab": "pichiche", "i": 0}, "14,7": {"lab": "fücha", "i": 2}};
+MAPS.g_pewen.pz.tiles={"22,3": {"lab": "epu warangka", "i": 1}, "24,3": {"lab": "kiñe warangka", "i": 0}, "26,3": {"lab": "kechu warangka", "i": 2}};
+MAPS.g_wil.pz.tiles={"6,3": {"lab": "lig", "col": "#f0ead8", "i": 1}, "8,3": {"lab": "kelü", "col": "#d84040", "i": 0}, "10,3": {"lab": "kurü", "col": "#303030", "i": 2}};
+MAPS.pd3.pz.tiles={"3,2": {"lab": "ko", "i": 1}, "14,2": {"lab": "pire", "i": 0}, "10,6": {"lab": "kütral", "i": 2}};
+MAPS.wd1.pz.tiles={"2,2": {"lab": "chod", "col": "#f0d020", "i": 1}, "4,2": {"lab": "karü", "col": "#30c040", "i": 0}, "2,4": {"lab": "kurü", "col": "#303030", "i": 2}};
+MAPS.nd3.pz.tiles={"5,5": {"lab": "laku", "i": 2}, "16,1": {"lab": "püñeñ", "i": 0}, "19,6": {"lab": "chaw", "i": 1}};
+MAPS.d3.pz.hint=N("Pista: el día camina en orden. «Rangi» quiere decir «en medio»: rangiantü es el antü (el sol) en medio del día. Trafuya llega cuando el antü ya se fue, y puliwen cuando recién se asoma.","Hint: the day walks in order. «Rangi» means «in the middle»: rangiantü is the antü (the sun) in the middle of the day. Trafuya comes when the antü has gone, and puliwen when it is just peeking out.");
+MAPS.nd1.pz.hint=N("Pista: de lo menor a lo mayor. Los números en mapudungun se arman como bloques: lo que va antes de mari lo multiplica (küla mari: tres veces diez) y lo que va después se suma (mari kiñe: diez y uno). Meli es cuatro y kechu es cinco.","Hint: from smallest to largest. Mapudungun numbers are built like blocks: what comes before mari multiplies it (küla mari: three times ten) and what comes after is added (mari kiñe: ten and one). Meli is four and kechu is five.");
+MAPS.nd3.pz.hint=N("Pista: de joven a viejo. «Tañi chaw ñi chaw» es mi laku, el chaw de mi chaw. Y para tu chaw, tú eres su püñeñ.","Hint: from young to old. «Tañi chaw ñi chaw» is my laku, the chaw of my chaw. And to your chaw, you are his püñeñ.");
+MAPS.pd1.pz.hint=N("Pista: de lo menor a lo mayor. Mari es diez y pataka es cien. Lo que va antes multiplica: «küla pataka» son tres veces cien y «meli mari», cuatro veces diez. Ahora cuenta las tuyas.","Hint: from smallest to largest. Mari is ten and pataka is a hundred. What comes before multiplies: «küla pataka» is three times a hundred and «meli mari» four times ten. Now count yours.");
+MAPS.pd3.pz.hint=N("Pista: de lo frío a lo caliente. El kütral derrite la pire y la vuelve ko.","Hint: from cold to hot. The kütral melts the pire and turns it into ko.");
+MAPS.wd3.pz.hint=N("Pista: del agua chica al agua grande. El witrunko le lleva su ko al lewfü, y el lewfü se lo lleva todo al lafken.","Hint: from small water to big water. The witrunko carries its ko to the lewfü, and the lewfü carries it all to the lafken.");
+MAPS.ed1.pz.hint=N("Pista: de lo menor a lo mayor. Pataka es cien y warangka es mil. «Kechu pataka» son kechu veces cien: ¿cuánto es kechu?","Hint: from smallest to largest. Pataka is a hundred and warangka a thousand. «Kechu pataka» is kechu times a hundred: how much is kechu?");
+MAPS.ed3.pz.hint=N("Pista: la vida camina. «Pichi» es pequeño; weche es la gente joven; fücha es lo grande y viejo, lo que ya vivió mucho.","Hint: life walks on. «Pichi» is small; weche is young people; fücha is what is big and old, what has lived a long time.");
+MAPS.g_pewen.pz.hint=N("Pista: de lo menor a lo mayor. «Warangka» es mil, y la palabra de adelante dice cuántos miles hay. Cuenta con los dedos en mapudungun.","Hint: from smallest to largest. «Warangka» is a thousand, and the word in front says how many thousands. Count on your fingers in Mapudungun.");
+MAPS.d1.pz.hint=N("Pista: los colores se aprenden mirando. Lig es el color de la pire (la nieve); kelü, el del mollfüñ (la sangre); kallfü, el del wenu (el cielo) en un día claro. Mira el fuego de cada brasero.","Hint: colours are learned by looking. Lig is the colour of the pire (the snow); kelü, of the mollfüñ (the blood); kallfü, of the wenu (the sky) on a clear day. Look at the fire of each brazier.");
+MAPS.wd1.pz.hint=N("Pista: los colores se aprenden mirando. Kurü es el color de la pun (la noche); karü, el del kachu (el pasto) nuevo; chod, el del antü (el sol) cuando ya baja. Mira el fuego de cada brasero.","Hint: colours are learned by looking. Kurü is the colour of the pun (the night); karü, of new kachu (grass); chod, of the antü (the sun) as it goes down. Look at the fire of each brazier.");
+MAPS.g_wil.pz.hint=N("Pista: los colores se aprenden mirando. Kurü es el color de la pun (la noche); kelü, el del mollfüñ (la sangre); lig, el de la pire (la nieve). Mira el fuego de cada brasero.","Hint: colours are learned by looking. Kurü is the colour of the pun (the night); kelü, of the mollfüñ (the blood); lig, of the pire (the snow). Look at the fire of each brazier.");
+MAPS.d1.signs['18,7']=[L('Kura','Kiñe wirintungechi kura pi: «Kallfü, lig, kelü». Müley tami lüpümafiel küla frasero.','Una piedra tallada en mapudungun: «Kallfü, lig, kelü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Kallfü, lig, kelü». Three braziers wait for their fire.')];
+MAPS.wd1.signs['5,4']=[L('Kura','Kiñe wirintungechi kura pi: «Karü, chod, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada en mapudungun: «Karü, chod, kurü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Karü, chod, kurü». Three braziers wait for their fire.')];
+MAPS.g_wil.signs['8,4']=[L('Kura','Kiñe wirintungechi kura pi: «Kelü, lig, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada en mapudungun: «Kelü, lig, kurü». Tres braseros esperan su fuego.','A carved stone in Mapudungun: «Kelü, lig, kurü». Three braziers wait for their fire.')];
+MAPS.p_pewen.pz.hint=N('Pista: en pukem cae la pire; en walüng quema el antü; pewü trae los rayen; en rimü se caen las hojas.','Hint: in pukem the pire falls; in walüng the antü burns; pewü brings the rayen; in rimü the leaves fall.');
+MAPS.w_wapi.pz.hint=N('Pista: de lo chico a lo hondo. El ko es lo primero que te moja los pies; münche mülekelu es lo que queda debajo de todo.','Hint: from small to deep. The ko is the first thing that wets your feet; münche mülekelu is what lies beneath everything.');
+
+/* ---- Ngoyman ñi lolo: the cave of forgetting, three floors under the gate of the great forgetting (g_wulngin) and above
+   the heart of the fog (g_ngoyman). Each floor has its puzzle and its miniboss: shades (ñi püllü) of the five wekufü the hero
+   has already beaten, which Ti Fütra Ngoymatulfe keeps in its fog. ---- */
+const KF={reward:'piwke',q:L('Konew','Pun mew küpakey, antü mew amukey; kiñeke mew fücha, kiñeke mew pichi. Chem am ta tatey?','Llega de noche y se va de día; a veces es grande, a veces pequeña. ¿Qué será?','It comes at night and leaves by day; sometimes it is big, sometimes small. What could it be?'),
+  opts:[{m:'küyen',es:'luna',en:'moon',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'pun',es:'noche',en:'night'},{m:'wangülen',es:'estrella',en:'star'}]};
+const FD_PRE={
+  strelke:[N('La niebla se junta frente a la escalera y toma una forma que ya conoces: el Trelke-wekufü... pero gris, hecho de olvido. Ti Fütra Ngoymatulfe guarda aquí la sombra de todo lo que venciste.','The fog gathers in front of the stairs and takes a shape you already know: the Trelke-wekufü... but grey, made of forgetting. Ti Fütra Ngoymatulfe keeps here the shade of everything you defeated.')],
+  switra:[N('Una sombra alta y flaca se endereza frente a la escalera: el Witranalwe, hecho de niebla. No te reconoce. Ya no recuerda haber perdido.','A tall, thin shade straightens up in front of the stairs: the Witranalwe, made of fog. It does not know you. It no longer remembers losing.')],
+  scherufe:[N('La niebla se calienta y se agrieta como roca: la sombra del Cherufe te espera, con brasas grises en vez de lava.','The fog grows hot and cracks like rock: the shade of the Cherufe waits for you, with grey embers instead of lava.')],
+  skaleuche:[N('Entre la niebla se oyen velas que crujen. La sombra del Kaleuche flota frente a la escalera, sin mar debajo.','Through the fog you hear sails creaking. The shade of the Kaleuche floats in front of the stairs, with no sea beneath it.')],
+  swalichu:[N('Frente a la última escalera duerme de pie la sombra del Walichu. Detrás de ella, el olvido respira.','In front of the last stairs the shade of the Walichu sleeps on its feet. Behind it, the forgetting breathes.')]};
+const KF4={reward:'piwke',q:L('Konew','Machi ñi piwke ngey; trawün mew dungukey, welu kewün ngelay. Chem am ta tatey?','Es el corazón de la machi; habla en las reuniones, pero no tiene lengua. ¿Qué será?','It is the machi\'s heart; it speaks at gatherings, but it has no tongue. What could it be?'),
+  opts:[{m:'kultrung',es:'tambor ceremonial',en:'ceremonial drum',ok:1},{m:'trutruka',es:'trompeta larga',en:'long horn'},{m:'pifilka',es:'flauta',en:'flute'},{m:'kaskawilla',es:'cascabeles',en:'bells'}]};
+const KF5={reward:'piwke',q:L('Konew','Puliwen mew tripakey, pun mew ñamkey; kütral reke, welu wenu mew müley. Chem am ta tatey?','Sale en la mañana y desaparece en la noche; es como el fuego, pero está en el cielo. ¿Qué será?','It comes out in the morning and disappears at night; it is like fire, but it is in the sky. What could it be?'),
+  opts:[{m:'antü',es:'sol',en:'sun',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'kütral',es:'fuego',en:'fire'},{m:'wangülen',es:'estrella',en:'star'}]};
+Object.assign(MAPS,{
+fd1:{region:'ngoyman',name:'Ngoyman ñi lolo · 1',g:{es:'La cueva del olvido (piso 1)',en:'The cave of forgetting (floor 1)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd1',wall:'ngoyvio',fog:1,
+ edges:{left:{to:'g_wulngin',x:8,y:3}},stairs:{to:'fd2',x:1,y:2},
+ chests:{'2,8':'piwke','14,8':'lawen1'},
+ signs:{'3,2':[N('Una piedra tallada: «de lo menor a lo mayor». Cuatro piedras con números esperan, y la niebla ya empezó a borrarlos.','A carved stone: «from the smallest to the largest». Four numbered stones wait, and the fog has already begun to wear them away.')]},
+ pz:{kind:'N',tiles:{'8,1':{lab:'küla mari kechu',i:2},'15,2':{lab:'mari epu',i:0},'9,4':{lab:'pataka mari',i:3},'12,5':{lab:'epu mari',i:1}},
+  hint:N('Pista: de lo menor a lo mayor. Lo que va antes de mari o pataka multiplica, y lo que va después suma: «meli mari küla» son cuatro veces diez y tres; «pataka kiñe», cien y uno.','Hint: from smallest to largest. What comes before mari or pataka multiplies, and what comes after adds: «meli mari küla» is four times ten and three; «pataka kiñe», a hundred and one.')},
+ ents:[{kind:'enemy',x:3,y:4,party:['ngoyam','ngoyam']},{kind:'enemy',x:12,y:2,party:['kurutoro','ngoyam']},{kind:'enemy',x:10,y:8,party:['fmewlen','ngoyam','ngoyam']},{kind:'enemy',x:3,y:8,party:['kurutoro','ngoyam']},
+  {id:'fmini1',kind:'enemy',x:20,y:9,party:['strelke'],fixed:1,mini:1,flag:'fmini1',pre:FD_PRE.strelke}]},
+fd2:{region:'ngoyman',name:'Ngoyman ñi lolo · 2',g:{es:'La cueva del olvido (piso 2)',en:'The cave of forgetting (floor 2)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd2',wall:'ngoyvio',fog:1,
+ edges:{left:{to:'fd1',x:20,y:10}},stairs:{to:'fd3',x:1,y:2},
+ chests:{'5,8':'piwke','9,9':'lawen1'},stones:{'4,1':'ngoyst'},
+ ents:[{kind:'enemy',x:4,y:3,party:['ngoyam','ngoyam','ngoyam']},{kind:'enemy',x:19,y:3,party:['kurutoro','fmewlen']},{kind:'enemy',x:12,y:8,party:['kurutoro','fmewlen','ngoyam']},{kind:'enemy',x:3,y:8,party:['fmewlen','fmewlen']},
+  {id:'fmini2',kind:'enemy',x:20,y:8,party:['switra'],fixed:1,mini:1,flag:'fmini2',pre:FD_PRE.switra}]},
+fd3:{region:'ngoyman',name:'Ngoyman ñi lolo · 3',g:{es:'La cueva del olvido (piso 3)',en:'The cave of forgetting (floor 3)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd3',wall:'ngoywine',fog:1,
+ edges:{left:{to:'fd2',x:20,y:9}},stairs:{to:'fd4',x:1,y:2},
+ chests:{'2,8':'piwke','15,8':'lawen1'},konew:{'9,3':KF},
+ signs:{'8,5':[L('Kura','Kiñe wirintungechi kura pi: «Kurü, kallfü, chod, kelü». Müley tami lüpümafiel meli frasero.','Una piedra tallada en mapudungun: «Kurü, kallfü, chod, kelü». Cuatro braseros esperan su fuego.','A carved stone in Mapudungun: «Kurü, kallfü, chod, kelü». Four braziers wait for their fire.')]},
+ pz:{kind:'J',tiles:{'3,2':{lab:'chod',col:'#f0d020',i:2},'7,2':{lab:'kurü',col:'#303030',i:0},'2,4':{lab:'kelü',col:'#e83030',i:3},'6,4':{lab:'kallfü',col:'#3c78f0',i:1}},
+  hint:N('Pista: los colores se aprenden mirando. Chod es el color del antü (el sol) cuando ya baja; kelü, el del mollfüñ (la sangre); kurü, el de la pun (la noche); kallfü, el del wenu (el cielo) en un día claro.','Hint: colours are learned by looking. Chod is the colour of the antü (the sun) as it goes down; kelü, of the mollfüñ (the blood); kurü, of the pun (the night); kallfü, of the wenu (the sky) on a clear day.')},
+ ents:[{kind:'enemy',x:4,y:2,party:['ngoyam','fmewlen']},{kind:'enemy',x:13,y:3,party:['kurutoro','kurutoro']},{kind:'enemy',x:12,y:8,party:['fmewlen','ngoyam','ngoyam']},{kind:'enemy',x:4,y:8,party:['ngoyam','ngoyam','ngoyam']},
+  {id:'fmini3',kind:'enemy',x:20,y:8,party:['scherufe'],fixed:1,mini:1,flag:'fmini3',pre:FD_PRE.scherufe}]}});
+Object.assign(MAPS,{
+fd4:{region:'ngoyman',name:'Ngoyman ñi lolo · 4',g:{es:'La cueva del olvido (piso 4)',en:'The cave of forgetting (floor 4)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd4',wall:'ngoywine',fog:1,
+ edges:{left:{to:'fd3',x:20,y:9}},stairs:{to:'fd5',x:1,y:2},
+ chests:{'2,8':'piwke','14,8':'lawen1'},konew:{'7,2':KF4},
+ pz:{kind:'N',tiles:{'9,1':{lab:'warangka küla pataka',i:2},'11,4':{lab:'epu warangka',i:3},'13,2':{lab:'kechu pataka',i:0},'15,5':{lab:'warangka',i:1}},
+  hint:N('Pista: de lo menor a lo mayor. Warangka es mil y pataka es cien; lo que va antes multiplica y lo que va después suma: «warangka meli pataka» son mil y cuatrocientos.','Hint: from smallest to largest. Warangka is a thousand and pataka a hundred; what comes before multiplies and what comes after adds: «warangka meli pataka» is a thousand four hundred.')},
+ ents:[{kind:'enemy',x:3,y:3,party:['ngoyam','ngoyam','fmewlen']},{kind:'enemy',x:12,y:3,party:['kurutoro','ngoyam']},{kind:'enemy',x:19,y:3,party:['fmewlen','fmewlen']},{kind:'enemy',x:11,y:8,party:['kurutoro','fmewlen','ngoyam']},
+  {id:'fmini4',kind:'enemy',x:20,y:8,party:['skaleuche'],fixed:1,mini:1,flag:'fmini4',pre:FD_PRE.skaleuche}]},
+fd5:{region:'ngoyman',name:'Ngoyman ñi lolo · 5',g:{es:'La cueva del olvido (piso 5)',en:'The cave of forgetting (floor 5)'},floor:'_',bg:'fjord',song:'ngoyDun',dungeon:1,pal:'ngoyd5',wall:'ngoyblood',fog:1,
+ edges:{left:{to:'fd4',x:20,y:9}},stairs:{to:'g_ngoyman',x:8,y:10},
+ chests:{'2,8':'piwke','15,8':'lawen1'},konew:{'20,6':KF5},
+ signs:{'8,5':[L('Kura','Kiñe wirintungechi kura pi: «Lig, chod, karü, kallfü, kelü». Müley tami lüpümafiel kechu frasero.','Una piedra tallada en mapudungun: «Lig, chod, karü, kallfü, kelü». Cinco braseros esperan su fuego.','A carved stone in Mapudungun: «Lig, chod, karü, kallfü, kelü». Five braziers wait for their fire.')]},
+ pz:{kind:'J',tiles:{'2,2':{lab:'kallfü',col:'#3c78f0',i:3},'5,2':{lab:'lig',col:'#f8f8f8',i:0},'8,2':{lab:'karü',col:'#30c040',i:2},'3,4':{lab:'kelü',col:'#e83030',i:4},'6,4':{lab:'chod',col:'#f0d020',i:1}},
+  hint:N('Pista: los colores se aprenden mirando. Kelü es el color del mollfüñ (la sangre); karü, el del kachu (el pasto) nuevo; lig, el de la pire (la nieve); kallfü, el del wenu (el cielo) en un día claro; chod, el del antü (el sol) cuando ya baja.','Hint: colours are learned by looking. Kelü is the colour of the mollfüñ (the blood); karü, of new kachu (grass); lig, of the pire (the snow); kallfü, of the wenu (the sky) on a clear day; chod, of the antü (the sun) as it goes down.')},
+ ents:[{kind:'enemy',x:5,y:3,party:['ngoyam','ngoyam','ngoyam']},{kind:'enemy',x:13,y:3,party:['kurutoro','kurutoro']},{kind:'enemy',x:20,y:2,party:['kurutoro','fmewlen','ngoyam']},{kind:'enemy',x:13,y:8,party:['fmewlen','ngoyam','ngoyam']},
+  {id:'fmini5',kind:'enemy',x:20,y:8,party:['swalichu'],fixed:1,mini:1,flag:'fmini5',pre:FD_PRE.swalichu}]}});
+for(const k of ['fd1','fd2','fd3','fd4','fd5']){const m=MAPS[k];m.rows=MAPROWS[k];m.w=m.rows[0].length;m.h=m.rows.length}
+MAPS.g_wulngin.stairs.to='fd1';MAPS.g_wulngin.stairs.x=1;MAPS.g_wulngin.stairs.y=3;
+MAPS.g_ngoyman.stairs={to:'fd5',x:20,y:9};MAPS.g_ngoyman.song='ngoyHeart';

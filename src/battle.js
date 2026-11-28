@@ -94,7 +94,7 @@ function tutStep(){
 function pickRoot(){
   const en=S.gloss==='en';
   if(B.o.tut&&!B.tut.r){B.tut.r=1;return say([L('Kuku','Amutu- pingey.','"amutu- quiere decir «irse de aquí». Es la primera raíz de tu chillka. Elígela."','"amutu- means «go away from here». It is the first root in your chillka. Choose it."')],pickRoot)}
-  const opts=S.roots.map(r=>({m:ROOTS[r].m,g:G(ROOTS[r]),v:r}));opts.push({m:en?'Back':'Volver',v:'x'});
+  const opts=S.roots.map(r=>({m:ROOTS[r].m,g:(B.kyGone&&B.kyGone[r]>0)?(en?'(swallowed by the Ifünche)':'(tragada por el Ifünche)'):G(ROOTS[r]),v:r,dis:!!(B.kyGone&&B.kyGone[r]>0)}));opts.push({m:en?'Back':'Volver',v:'x'});
   if(B.last&&ROOTS[B.last.r])opts.unshift({m:'↻ '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more, the same verb':'Otra vez el mismo verbo',v:'__again'});
   choose({m:'___',es:'Elige la raíz del verbo.',en:'Choose the verb root.'},opts,r=>{
     if(!r||r==='x')return battleMenu();
@@ -156,6 +156,41 @@ function doSpecial(k,tgt){
 }
 function epos(e){return{x:e.px||128,y:e.py||100}}
 function pop(x,y,txt,col){B.pops.push({x,y,txt,col,t:50})}
+/* trafo- ("break"): a shockwave, glowing cracks running across the wekufü, its stone crust bursting into shards and dust,
+   and a big «TRAFO!»; bigger still when it really had a crust to break */
+function trafoFx(e){const p=epos(e),brk=!!e.trB,cv=enemyCanvas(e.t,ET[e.t].bs,0),w=cv.width,h=cv.height;e.trB=0;
+  B.trf=B.trf||[];const cr=[];for(let k=0;k<(brk?9:5);k++){const a=k/(brk?9:5)*6.28+Math.random()*.5,pts=[[0,0]];let x=0,y=0,len=(brk?.55:.35)*Math.max(w,h);
+    for(let j=1;j<=5;j++){const r=len*j/5;x=Math.cos(a)*r+(Math.random()-.5)*6;y=Math.sin(a)*r*.8+(Math.random()-.5)*6;pts.push([x,y])}cr.push(pts)}
+  B.trf.push({x:p.x,y:p.y,t:0,brk,w,h,cr});
+  B.flash=brk?16:10;B.shake=brk?20:10;e.hit=brk?26:16;sfx('shatter');if(brk)setTimeout(()=>sfx('hit'),90);
+  const n=brk?46:18;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(brk?1.6:1)+Math.random()*(brk?3.4:2);
+    B.parts.push({x:p.x+(Math.random()-.5)*w*.4,y:p.y+(Math.random()-.5)*h*.4,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.8,t:38+rnd(22),col:['#5a5560','#7a7480','#3e3a44','#a29aa8','#ff9a3c','#ffd27a'][i%6],big:i%3===0})}
+  B.pops.push({x:p.x,y:p.y-h*.5-6,txt:'TRAFO!',col:'#ffcf6a',t:50,sz:brk?40:30,metal:1})}
+/* heavy-metal lettering: slanted, chrome from bright to a dark horizon line and back, a hard black outline with sharp corners,
+   a red-orange fire glow behind it, and a glint that sweeps across the letters */
+function metalTxt(s,x,y,size,t){const c=ctx,px=size*2,X=x*2,Y=Math.max(y*2,px*.9+8),al=Math.min(1,t/10);c.save();c.globalAlpha=al;
+  c.translate(X,Y);c.transform(1,0,-.22,1,0,0);   // slant forward
+  c.font='italic 900 '+px+'px Impact,"Arial Black","Franklin Gothic Heavy",sans-serif';c.textAlign='center';c.textBaseline='alphabetic';
+  try{c.letterSpacing=Math.round(px*.06)+'px'}catch(e){}
+  const top=-px*.78,bot=px*.05;
+  c.lineJoin='miter';c.miterLimit=2;
+  c.shadowColor='rgba(255,70,20,.95)';c.shadowBlur=px*.45;c.lineWidth=px*.2;c.strokeStyle='#1a0604';c.strokeText(s,0,0);   // fire glow + thick outline
+  c.shadowBlur=0;c.lineWidth=px*.12;c.strokeStyle='#000';c.strokeText(s,0,0);
+  const g=c.createLinearGradient(0,top,0,bot);g.addColorStop(0,'#ffffff');g.addColorStop(.28,'#d6dae2');g.addColorStop(.48,'#7c828e');g.addColorStop(.5,'#2a2d34');
+  g.addColorStop(.62,'#8d939f');g.addColorStop(.85,'#e9ecf1');g.addColorStop(1,'#ffffff');c.fillStyle=g;c.fillText(s,0,0);
+  c.lineWidth=Math.max(1,px*.025);c.strokeStyle='rgba(255,255,255,.7)';c.strokeText(s,0,0);   // bright bevel edge
+  const w=c.measureText(s).width,sx=-w/2-px+((50-t)/50)*(w+px*2);   // glint sweeping across
+  const gl=c.createLinearGradient(sx-px*.4,0,sx+px*.4,0);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.5,'rgba(255,255,255,.9)');gl.addColorStop(1,'rgba(255,255,255,0)');
+  c.fillStyle=gl;c.fillText(s,0,0);c.restore()}
+function drawTrafoFx(c){if(!B.trf||!B.trf.length)return;
+  for(const f of B.trf){f.t++;const t=f.t,R0=Math.max(f.w,f.h);
+    if(t<26){const q=t/26;c.save();c.globalCompositeOperation='lighter';   // the shockwave ring
+      c.strokeStyle='rgba(255,214,140,'+(1-q).toFixed(2)+')';c.lineWidth=(f.brk?5:3)*(1-q)+1;c.beginPath();c.ellipse(f.x,f.y,R0*(.2+q*(f.brk?1.1:.7)),R0*(.14+q*(f.brk?.6:.4)),0,0,6.28);c.stroke();
+      const g=c.createRadialGradient(f.x,f.y,1,f.x,f.y,R0*.7);g.addColorStop(0,'rgba(255,240,200,'+(.7*(1-q)).toFixed(2)+')');g.addColorStop(1,'rgba(255,150,60,0)');c.fillStyle=g;c.fillRect(f.x-R0,f.y-R0,R0*2,R0*2);c.restore()}
+    if(t<56){const grow=Math.min(1,t/10),al=t<34?1:(56-t)/22;c.save();c.globalCompositeOperation='lighter';   // glowing cracks spreading across the body
+      for(const pts of f.cr){const m=Math.max(1,Math.round(grow*(pts.length-1)));c.beginPath();c.moveTo(f.x+pts[0][0],f.y+pts[0][1]);for(let j=1;j<=m;j++)c.lineTo(f.x+pts[j][0],f.y+pts[j][1]);
+        c.strokeStyle='rgba(255,120,40,'+(.85*al).toFixed(2)+')';c.lineWidth=3;c.stroke();c.strokeStyle='rgba(255,246,210,'+al.toFixed(2)+')';c.lineWidth=1;c.stroke()}c.restore()}}
+  B.trf=B.trf.filter(f=>f.t<56)}
 function sealGloss(code,lg){
   const kil=code.endsWith('kil'),r=kil?code.slice(0,-3):code,vg=VG[r],g2=(kil?(lg==='en'?vg.nen:vg.nes):(lg==='en'?vg.en:vg.es))[0];
   return lg==='en'?'The next seal whispers: «'+g2+'»':'El siguiente sello susurra: «'+g2+'»';
@@ -224,7 +259,7 @@ function resolve(r,kil,tg,ei){
   else if(r==='ñam'){fx.push('Les dijiste que no se perdieran. Ahí siguen.');fxe.push('You told them not to get lost. There they stay.')}
   else if(r==='tripa'&&!kil){for(const e of targets){if(e.hidden){e.hidden=0;e.hideT=3;fx.push(e.label+' sale de la niebla: ¡ahora sí lo ves!');fxe.push(e.label+' comes out of the fog: now you can see it!')}else{fx.push(e.label+' ya está a la vista.');fxe.push(e.label+' is already in sight.')}}}
   else if(r==='tripa'){fx.push('Les dijiste que no salieran. Nada cambia.');fxe.push('You told them not to come out. Nothing changes.')}
-  else if(r==='trafo'&&!kil){for(const e of targets){if(e.armor){e.armor=0;e.armorT=ET[e.t].boss?4:0;fx.push(e.label+': ¡se le quiebra la coraza de piedra!');fxe.push(e.label+': its stone crust cracks apart!')}else{fx.push(e.label+' no tiene coraza que quebrar.');fxe.push(e.label+' has no crust to break.')}}}
+  else if(r==='trafo'&&!kil){for(const e of targets){if(e.armor){e.armor=0;e.armorT=ET[e.t].boss?4:0;e.trB=1;fx.push(e.label+': ¡se le quiebra la coraza de piedra!');fxe.push(e.label+': its stone crust cracks apart!')}else{fx.push(e.label+' no tiene coraza que quebrar.');fxe.push(e.label+' has no crust to break.')}}}
   else if(r==='trafo'){fx.push('Les dijiste que no se quebraran. Nada cambia.');fxe.push('You told them not to break. Nothing changes.')}
   else if(r==='wütre'&&!kil){for(const e of targets){const T=ET[e.t];
       if(T.snow){e.hp=Math.min(e.max,e.hp+4);fx.push(e.label+' es de nieve: ¡le encanta el frío! (+4)');fxe.push(e.label+' is made of snow: it loves the cold! (+4)')}
@@ -267,7 +302,7 @@ function resolve(r,kil,tg,ei){
   else if(r==='wüñotreka'){fx.push('Les dijiste que no retrocedieran. Se quedan firmes.');fxe.push('You told them not to go back. They hold their ground.')}
   if(burnT){S.hp=Math.max(1,S.hp-burnT);fx.push('¡Te quemas con su fuego! (−'+burnT+')');fxe.push('You get burned by its fire! (−'+burnT+')')}
   const eff=L('',pr.m+(S.sp>=2?'  ✦'+S.sp:''),fx.join(' '),fxe.join(' '));
-  eff.fx=()=>{for(const e of targets){const p=epos(e);spark(p.x,p.y,r==='amutu'?'#fff6a0':r==='umawtu'?'#a0c8ff':r==='nagtu'?'#ffe080':'#ffffff',10);
+  eff.fx=()=>{if(r==='trafo')for(const e of targets)trafoFx(e);for(const e of targets){const p=epos(e);spark(p.x,p.y,r==='amutu'?'#fff6a0':r==='umawtu'?'#a0c8ff':r==='nagtu'?'#ffe080':'#ffffff',10);
       if(e.pend){e.hit=12;pop(p.x,p.y-10,'-'+e.pend,'#ffffff');sfx('hit');if(e.hp<=0&&!quizPend(e)){e.dead=true;e.fadeT=20}e.pend=0}
       else if(e.miss){pop(p.x,p.y-10,'MISS','#a0c0ff');e.miss=0}
       else if(r==='umawtu'&&e.sl){pop(p.x,p.y-10,'zZ','#c0e0ff');sfx('sleep')}
@@ -294,6 +329,7 @@ function enemyPhase(){
         fx.push(e.label+' alza los brazos y la niebla se vuelve palabras muertas...');fxe.push(e.label+' raises its arms and the fog turns into dead words...');hitsFx.push(()=>{sfx('cast');B.flash=14;B.shake=10;B.lanFx={e,t:0,cast:0}});continue}}
     if(e.sl>0){e.sl--;fx.push(e.label+' duerme.');fxe.push(e.label+' is asleep.');continue}
     if(e.stun>0){e.stun--;fx.push(e.label+' todavía retrocede.');fxe.push(e.label+' is still backing away.');continue}
+    if(typeof kyEnemyAct==='function'&&kyEnemyAct(e,fx,fxe,hitsFx,hitP))continue;
     if(e.t==='ngoyam'&&Math.random()<.3&&(S.sp||0)>0){S.sp--;fx.push(e.label+' te susurra el olvido: pierdes un punto de newen (✦).');fxe.push(e.label+' whispers forgetting to you: you lose one newen point (✦).');hitsFx.push(()=>{pop(60,30,'−✦','#c0b8ff');sfx('bad')});continue}
     if(e.t==='ngoyman1'||e.t==='llufu1'){const wat=e.t==='llufu1';
       if(!e.hidden&&e.hideT>0){e.hideT--;if(e.hideT<=0){e.hidden=1;fx.push(wat?'El agua oscura vuelve a tragarse al Millalobo.':'La niebla vuelve a tragarse a Ti Fütra Ngoymatulfe.');fxe.push(wat?'The dark water swallows the Millalobo again.':'The fog swallows Ti Fütra Ngoymatulfe again.');continue}}
@@ -347,6 +383,10 @@ function enemyPhase(){
       if(B.turn%3===2){hitP(e,2.3,{es:': la boca sin fondo se cierra sobre ti',en:': the bottomless mouth closes over you'});hitsFx.push(()=>B.shake=12);continue}
       if(Math.random()<.3&&(S.sp||0)>0){S.sp--;fx.push('Rüf Fütra Ngoymatulfe aspira tus palabras (−✦).');fxe.push('Rüf Fütra Ngoymatulfe breathes in your words (−✦).');hitsFx.push(()=>{pop(60,30,'−✦','#c0b8ff');sfx('bad')})}
       hitP(e,.85);hitP(e,.85,{es:' golpea otra vez',en:' strikes again'});continue}
+    if(ET[e.t].art&&!(e.dreaming||e.hidden)){   // the shades in the cave of forgetting: every third turn they swell with fog and strike hard
+      if(e.tl){e.tl=0;B.tele=false;hitP(e,1.9,{es:' descarga todo su olvido sobre ti',en:' unloads all its forgetting on you'});hitsFx.push(()=>B.shake=12);continue}
+      if(B.turn>0&&B.turn%3===0&&!B.tele){B.tele=true;e.tl=1;fx.push(e.label+' se hincha de niebla, a punto de lanzarse.');fxe.push(e.label+' swells with fog, about to strike.');continue}
+      hitP(e);continue}
     if(e.t==='walichu'){
       if(!e.dreaming&&e.dreamT>0){e.dreamT--;
         if(e.dreamT<=0){e.dreaming=1;fx.push('El Walichu vuelve a envolverse en su sueño gris.');fxe.push('The Walichu wraps itself in its grey dream again.');continue}}

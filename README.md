@@ -6,21 +6,21 @@ The design document is `docs/Kuyfi_Mapu_diseno.docx`.
 
 ## Status
 
-Milestone 1 (engine): forked from the Kewün Newen engine. New in battle:
-- **Liwen**, the first partner, fights beside the hero (her own health bar; enemies may hit her).
-- **Iñchiw**: build a -yu combo with Liwen (ülkantuyu, trawüyu, wüñotrekayu, awkantuyu, kintuyu, nütramkayu). Wrong person endings are explained.
-- **Kimün**: the -ke- reading of an enemy's habit (…key vs …ken vs …keymi).
-- **Kolokolo** test boss (placeholder art), reachable from the master copy: «Kuyfi · Pukem · Kolokolo».
+Engine: a fork of the Kewün Newen engine, kept in step with it (last sync: Kewün's Ngoyman ñi lolo and the painted boss defeats). Kuyfi's own code lives in `src/kuyfi.js` (battle layer), `src/kuystage.js` (the Pukem stage: wekufü, items, tiles, quests), `src/kuyworld.js` (maps and people), `src/kuytime.js` (the jump into the past) and `src/kuyart.js` (sprites drawn for Kuyfi).
 
-**Intro film:** `www/intro.mp4` (34 s) plays at the start of a new game, skippable; it is composed from in-engine shots by `tools/film/kuyfi/` scripts.
+**Battle:** Liwen fights beside the hero with her own panel; **Iñchiw** builds a -yu combo with her (each one's effect is shown in the menu); **Kimün** reads a wekufü's habit with -ke-; the first fight beside Liwen is a step-by-step tutorial. New games start with every Kewün Newen verb and -kil-.
 
-**Pukem, the first world:** its own snowy maps (`tools/kuyfi_maps.py` → `src/kuyrows.js`): the fog road, the Pukem lof (Liwen's, the kimche kuku's and the empty ruka), Pire mawida (snow forest, a konew door), Pukem menoko (frozen wetland, the -ke- stone) and Winkul (the hill, a kütral). Under the empty ruka, the Kolokolo's burrow: three new floors (seasons braziers, stone blocks and plates, season stones, a key, a konew, two minibosses, the -yu- stone) and the den. The past is drawn with its own old-photograph look.
+**The present (prologue), `kp_*` maps:** the hero starts alone on the sea road and the kuku calls them to the lof. Before she sends them anywhere she asks for three errands, each a lost word: the papay's fire (three bundles of firewood, then *kütralnge*), the hidden child (*tripange*) and the weaver's dog on the beach (*küpange*). Then she gives them her blank chillka and sends them west: the threshold, the stolen coast, the broken gate, the five floors of **Ngoyman ñi lolo in ruins** (doors broken, braziers cold; five torn pages of the chillka to put right, one per floor) and the ruined hall where the whirl of stolen words pulls the hero in. Enemies there are weaker shades (*ñi püllü*) of Game 1's wekufü.
 
-**The opening, played in the present** (`src/kuyworld.js`, `kp_*` maps): the hero starts alone on the sea road; their kuku calls them to the lof, where she has started losing words and sends them to Ngoyman mapu, where the fog is gathering again. Present-day versions of Game 1's places (sea road, lof, the threshold, the stolen coast, the broken gate) lead to the ruined hall where Ti Fütra Ngoymatulfe was fought, drawn grey and cold, with a whirl of stolen words in the middle. It pulls the hero in. In the past they wake in Pire mawida, follow a song to a girl surrounded by two pire wekufü, fight beside her (the first «Iñchiw» battle), and only then learn her name: Liwen. Game 1's places appear only in these present-day scenes.
+**The jump into the past** (`src/kuytime.js`): the hall freezes and shakes while the whirl drags the hero in and stolen endings spiral out of it; the picture of the present shatters into shards that fly into the whirl; the fall through rings of light and flying words while the seasons run backwards and the years count up; the past assembles itself out of shards; the hero falls into the snow, lies there and gets up.
 
-**The jump into the past** (`src/kuytime.js`): fog rolls in, the voice pulls the letters of the kuku's song away, a whiteout, a fall through rings of light and flying words that turn from the cold blue of now to the warm sepia of the past, then snow. Skippable.
+**Pukem, the first stage** (`tools/kuyfi_maps.py` → `src/kuyrows.js`): the hero wakes in Pire mawida, fights beside Liwen for the first time and learns her name. The lof of the past (five rukas, a kimche papay, a storyteller, a herbalist, a shepherd and his sheep, a trader, palin players, a spinner, a mother, a dog), Pire mawida (snow forest), Pukem menoko (frozen wetland, the -ke- stone, the foye tree), Winkul (the hill) and **Pire lafken**, a frozen lake where the ice slides you until something stops you (a sliding puzzle that guards the kullkull). Under the empty ruka, **Ifünche ñi lolo**: braziers in season order, blocks and plates, the -yu stone, two konew, the Kolokolo as a mini-boss and the **Ifünche** as the stage boss (it sews Liwen's mouth shut, swallows the hero's last word and hops on its one leg; Kimün stops the thread).
 
-**Pukem extras:** Liwen looks the same on the map as in battle; side quests (the child's snowball game with -yu, the weaver's stolen wool, the lonko's gift); a secret wekufü on the hill after the Kolokolo (Fütra Anchimalleñ).
+**New wekufü** (placeholder art until Gemini draws them; prompts in `docs/Kuyfi_Mapu_sprites_Gemini.docx` and `docs/gemini_prompts_pukem.txt`, importer `tools/kuyfi_sprites.py`): trangliñ wekufü (frost: blocks Iñchiw), kuchifilu (marsh pig-snake: mud armour), llüfkeñ wekufü (lightning: flies, strikes hard), the Fiura (mini-boss: her breath curses) and the Ifünche.
+
+**Side quests:** the shepherd's three sheep (*wüñotrekayu*; reward a makuñ), the sick child and the foye (then the Fiura), the storyteller's epew with -ke- questions, the child's snowball game, the weaver's wool, the lonko's gift. **Items and gear:** mürke (heals Liwen), foye, the kullkull (calls Liwen back when she has fallen). A secret Fütra Anchimalleñ waits on the hill after the Ifünche.
+
+**Intro film:** `www/intro.mp4` plays at the start of a new game, skippable (`tools/film/kuyfi/`).
 
 ## Build
 
