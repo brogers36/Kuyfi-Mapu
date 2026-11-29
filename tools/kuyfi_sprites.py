@@ -11,13 +11,14 @@ ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 SRC=os.path.join(ROOT,'art','kuyfi');OUT=os.path.join(ROOT,'src','kuyart.js')
 # grid sheets for the time travel (cols, rows, frame height): fall_<hero> (4x3 tumble/fall/landing), tt_portal (4x2 loop), tt_snow (3x2 burst); tt_tunnel_* are whole pictures
 GRID={'fall_':(4,3,74),'tt_portal':(4,2,72),'tt_snow':(3,2,48)}
-def grid_cells(im,cols,rows,boxrow=None):
+def grid_cells(im,cols,rows,boxrow=None,solo=False):
     """boxrow: the row whose cells sit on a painted pale box to flood out (the landing row of a fall sheet)"""
     im=key_out(im);w,h=im.size;cw,ch=w//cols,h//rows;out=[]
     for r in range(rows):
         for c in range(cols):
             cell=im.crop((c*cw,r*ch,(c+1)*cw,(r+1)*ch))
             if boxrow is not None and r==boxrow:cell=key_white(cell)
+            if solo:cell=largest_blob(cell)
             bb=cell.getbbox()
             out.append(cell.crop(bb) if bb else None)
     return out
@@ -30,9 +31,33 @@ def key_out(im):
         for x in range(w):
             r,g,b,a=px[x,y]
             if r>200 and b>200 and g<90:px[x,y]=(0,0,0,0)
-            elif r>g+50 and b>g+50:   # magenta fringe: take the magenta out and fade it
+            elif r>200 and b>200 and r>g+50 and b>g+50:   # bright magenta fringe (a blend with the background): take the magenta out and fade it; dark purples (Millaray's shawl) are left alone
                 k=max(0,min(1,(g-40)/120));px[x,y]=(min(r,g+25),g,min(b,g+25),int(255*k))
+    # darker magenta blends along the outline (one pixel in from the background): pull the magenta out so the edge reads as the dark outline it is
+    for y in range(h):
+        for x in range(w):
+            r,g,b,a=px[x,y]
+            if a and r>g+60 and b>g+60 and any(0<=X<w and 0<=Y<h and px[X,Y][3]==0 for X,Y in((x+1,y),(x-1,y),(x,y+1),(x,y-1))):px[x,y]=(min(r,g+30),g,min(b,g+30),a)
     return im
+def largest_blob(cell):
+    """keep only the biggest connected piece of the cell (the figure): stray marks Gemini leaves in a cell, like a shadow under the hero, go"""
+    px=cell.load();w,h=cell.size;lab=[0]*(w*h);best=None;n=0
+    for y0 in range(h):
+        for x0 in range(w):
+            if px[x0,y0][3]==0 or lab[y0*w+x0]:continue
+            n+=1;st=[(x0,y0)];lab[y0*w+x0]=n;cnt=0
+            while st:
+                x,y=st.pop();cnt+=1
+                for dx in(-1,0,1):
+                    for dy in(-1,0,1):
+                        X,Y=x+dx,y+dy
+                        if 0<=X<w and 0<=Y<h and not lab[Y*w+X] and px[X,Y][3]>0:lab[Y*w+X]=n;st.append((X,Y))
+            if best is None or cnt>best[1]:best=(n,cnt)
+    if best:
+        for y in range(h):
+            for x in range(w):
+                if px[x,y][3]>0 and lab[y*w+x]!=best[0]:px[x,y]=(0,0,0,0)
+    return cell
 def key_white(cell):
     """a pale box painted behind a figure (Gemini's snow patch under the landing frames): flood it out from the cell's edge,
     through pixels that are light and nearly grey, so the figure keeps its own whites inside"""
@@ -79,7 +104,7 @@ def main(keys):
         if k.startswith('tt_tunnel'):
             im=Image.open(f).convert('RGBA');im=im.resize((max(256,round(im.width*224/im.height)),224),Image.LANCZOS);data['en'][k]=uri(im);data['idl'][k]=[];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':im.width,'ch':im.height,'bw':im.width,'bh':im.height};print(k,'backdrop',im.size);continue
         if g:
-            cols,rows,hh=g;fr=[fit(c,hh) if c is not None else None for c in grid_cells(Image.open(f),cols,rows,(rows-1) if (k.startswith('fall_') and k not in NOBOX) else None)]
+            cols,rows,hh=g;fr=[fit(c,hh) if c is not None else None for c in grid_cells(Image.open(f),cols,rows,None,k.startswith('fall_'))]
             fr=[c for c in fr if c is not None];
             if not fr:print('no frames in',f);continue
             data['en'][k]=uri(fr[0]);data['idl'][k]=[uri(c) for c in fr];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':fr[0].width+6,'ch':fr[0].height+4,'bw':fr[0].width,'bh':fr[0].height};print(k,'grid frames',len(fr),fr[0].size);continue
