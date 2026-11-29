@@ -131,10 +131,10 @@ function kyTimeTravel(done){
   let past=null,landX=0,landY=0,puff=[];
   /* the game's music and ambience step aside for the journey's own sound bed */
   const prevSong=(typeof AU!=='undefined')?AU.name:null;try{if(typeof playSong==='function')playSong(null);if(typeof stopAmb==='function')stopAmb()}catch(e){}
-  const SND=kyTravelSound([P0/FPS,P1/FPS,P2/FPS,P3/FPS,P4/FPS]);
+  let SND=null,SNDERR='';try{SND=kyTravelSound([P0/FPS,P1/FPS,P2/FPS,P3/FPS,P4/FPS])}catch(e){SNDERR=String(e&&e.message||e).slice(0,60)}
   if(!SND&&typeof sfx==='function')sfx('cast');
   /* master builds show what the sequence found, so a tester can report it */
-  const DIAG=window.KEWUN_MASTER?('art '+(FALL?'ok':'none')+(PORTAL?'':' no-portal')+(TUN?'':' no-tunnel')+' · sound '+(SND?'ok':(typeof AU==='undefined'||!AU.c)?'no-context':AU.muted?'muted':'none')+' · '+(typeof KYART_READY!=='undefined'&&KYART_READY?'art-loaded':'art-loading')+' · '+(window.KEWUN_BUILD||'')):'';
+  const DIAG=window.KEWUN_MASTER?('art '+(FALL?'ok':'none')+(PORTAL?'':' no-portal')+(TUN?'':' no-tunnel')+' · sound '+(SND?'ok':SNDERR?('error: '+SNDERR):(typeof AU==='undefined'||!AU.c)?'no-context':AU.c.state!=='running'?('ctx-'+AU.c.state):AU.muted?'muted':'none')+' · '+(typeof KYART_READY!=='undefined'&&KYART_READY?'art-loaded':'art-loading')+' · '+(window.KEWUN_BUILD||'')):'';
   function drawHeroAt(x,y,rot,sc,img){img=img||heroCv;if(!img)return;c.save();c.translate(x,y);c.rotate(rot);c.scale(sc,sc);c.drawImage(img,-img.width/2,-img.height/2);c.restore()}
   function frame(){if(fin)return;t++;
     c.clearRect(0,0,LW,LH);
