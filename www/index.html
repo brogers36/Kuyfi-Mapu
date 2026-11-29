@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='49e713d-202611282037';
+window.KEWUN_BUILD='2de8071-202611282109';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -10793,10 +10793,12 @@ function kyTimeTravel(done){
       const bg0=[12,18,52],bg1=[58,34,16];c.fillStyle=mix(bg0,bg1,k);c.fillRect(0,0,LW,LH);
       /* the tunnel breathes: the eye drifts on a slow wander, the whole thing turns, and it speeds up as the years pile on */
       const spd=.6+k*1.1,tw=t*spd,wob=Math.sin(t*.011)*.5+Math.sin(t*.0073+1.7)*.5;
-      const cx=LW/2+Math.sin(t*.013)*14+Math.sin(t*.0047+2)*9,cy=LH/2+Math.cos(t*.0097)*10+Math.sin(t*.0061+1)*6,rot=t*.004+wob*.25;
+      const shk=(k*k)*2.4,sx=(Math.sin(t*1.9)*.6+Math.sin(t*3.7+1)*.4)*shk,sy=(Math.cos(t*2.3)*.6+Math.sin(t*4.1+2)*.4)*shk;
+      const cx=LW/2+Math.sin(t*.013)*14+Math.sin(t*.0047+2)*9+sx,cy=LH/2+Math.cos(t*.0097)*10+Math.sin(t*.0061+1)*6+sy,rot=t*.004+wob*.25;
       const zoom=ph=>Math.exp(ph*1.25);
-      if(TUN){const im=k<.5?TUN[0]:TUN[1];for(let L2=0;L2<3;L2++){const ph=((tw*.0045+L2/3)%1),sc=zoom(ph)*.9,w=im.width*sc,h=im.height*sc;c.save();c.translate(cx,cy);c.rotate(rot+L2*2.1+ph*.6*(L2%2?1:-1));c.globalAlpha=Math.sin(ph*Math.PI)*.85;c.drawImage(im,-w/2,-h/2,w,h);c.restore()}
+      if(TUN){const im=k<.5?TUN[0]:TUN[1];for(let L2=0;L2<3;L2++){const ph=((tw*.0045+L2/3)%1),sc=zoom(ph)*.9,w=im.width*sc,h=im.height*sc;c.save();c.translate(cx,cy);c.rotate(rot+L2*2.1+ph*.6*(L2%2?1:-1));c.globalAlpha=Math.sin(ph*Math.PI)*(.45+ph*.5);if('filter' in c)c.filter='saturate('+Math.round(35+ph*65)+'%) brightness('+Math.round(70+ph*40)+'%)';c.drawImage(im,-w/2,-h/2,w,h);c.restore()}
         if(k>.4&&k<.6){const im=TUN[1],a=(k-.4)/.2;c.save();c.translate(cx,cy);c.rotate(rot);c.globalAlpha=a*.8;c.drawImage(im,-im.width/2,-im.height/2);c.restore()}}
+      {const g=c.createRadialGradient(cx,cy,0,cx,cy,120);g.addColorStop(0,k<.5?'rgba(40,60,120,.55)':'rgba(90,60,30,.55)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,LW,LH)}
       /* rings of light: soft wobbling ellipses that swell out of the eye */
       for(let i=0;i<12;i++){const ph=((tw*.009+i/12)%1),r=4+(zoom(ph*2.2)-1)*60,al=.5*Math.sin(ph*Math.PI);c.strokeStyle=k<.5?'rgba(120,190,255,'+al+')':'rgba(255,214,140,'+al+')';
         c.lineWidth=.8+ph*3;c.beginPath();for(let a=0;a<=Math.PI*2+.02;a+=Math.PI/24){const rr=r*(1+.06*Math.sin(a*3+t*.05+i)+.04*Math.sin(a*5-t*.03)),x=cx+Math.cos(a+rot)*rr,y=cy+Math.sin(a+rot)*rr*.82;a?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
