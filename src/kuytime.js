@@ -232,6 +232,6 @@ function kyTimeTravel(done){
       for(const f of flakes){f.y+=f.v;f.x+=Math.sin((t+f.d*40)*.03)*.3;if(f.y>LH)f.y=-2;c.fillStyle='rgba(255,255,255,.8)';c.fillRect(Math.round(f.x),Math.round(f.y),1,1)}
       if(k<.2){c.fillStyle='rgba(255,248,238,'+(1-k/.2)+')';c.fillRect(0,0,LW,LH)}
     }else return end();
-    if(DIAG){c.font='7px monospace';c.textAlign='left';c.fillStyle='rgba(0,0,0,.6)';c.fillRect(0,0,c.measureText(DIAG).width+4,10);c.fillStyle='#ffe';c.fillText(DIAG,2,8)}
+    if(DIAG){const d2=DIAG+(typeof AU!=='undefined'&&AU.c?(' · ctx '+AU.c.state+' '+AU.c.currentTime.toFixed(1)+'s'):'');c.font='7px monospace';c.textAlign='left';c.fillStyle='rgba(0,0,0,.6)';c.fillRect(0,0,c.measureText(d2).width+4,10);c.fillStyle='#ffe';c.fillText(d2,2,8)}
     requestAnimationFrame(frame)}
   requestAnimationFrame(frame)}
