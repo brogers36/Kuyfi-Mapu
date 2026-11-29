@@ -58,7 +58,7 @@ function kyTimeTravel(done){
       c.drawImage(floor[0],hx0,hy0-2);
       /* the whirl grows and darkens the hall */
       const g=c.createRadialGradient(wx,wy,2,wx,wy,30+k*90);g.addColorStop(0,'rgba(40,20,70,'+(.75*k)+')');g.addColorStop(.5,'rgba(60,40,110,'+(.35*k)+')');g.addColorStop(1,'rgba(10,8,30,0)');c.fillStyle=g;c.fillRect(0,0,LW,LH);
-      if(PORTAL){const im=PORTAL[Math.floor(t/5)%PORTAL.length],sc=.6+k*1.2,w=im.width*sc,h=im.height*sc;c.save();c.globalAlpha=Math.min(1,.4+k);c.drawImage(im,wx-w/2,wy-h/2,w,h);c.restore()}
+      if(PORTAL){const im=PORTAL[Math.floor(t/5)%PORTAL.length],sc=.45+k*.75,w=im.width*sc,h=im.height*sc;c.save();c.globalAlpha=Math.min(1,.4+k);c.drawImage(im,wx-w/2,wy-h/2,w,h);c.restore()}
       else for(let i=0;i<8;i++){const a=t*.09+i*Math.PI/4,r=6+i*5*k;c.strokeStyle='rgba(200,180,255,'+(.5*k)+')';c.lineWidth=1;c.beginPath();c.arc(wx,wy,r,a,a+2.2);c.stroke()}
       /* stolen endings spiral out of the whirl and are sucked back in */
       c.font='bold 8px monospace';c.textAlign='center';c.textBaseline='middle';
@@ -88,8 +88,8 @@ function kyTimeTravel(done){
       for(let i=0;i<60;i++){const a=i*2.39996,ph=((t*.02+i*.137)%1),r0=10+ph*ph*220,r1=r0+6+ph*20;c.strokeStyle=k<.5?'rgba(190,230,255,'+(.5*ph)+')':'rgba(255,236,190,'+(.5*ph)+')';c.lineWidth=1;
         c.beginPath();c.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);c.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);c.stroke()}
       c.textAlign='center';c.textBaseline='middle';
-      for(const f of fly){f.z+=f.sp;if(f.z>1){f.z=0;f.a=Math.random()*Math.PI*2}const r=10+f.z*f.z*200,x=cx+Math.cos(f.a)*r,y=cy+Math.sin(f.a)*r*.8,sz=Math.round(5+f.z*12);
-        c.font='bold '+sz+'px monospace';c.fillStyle=k<.5?'rgba(220,240,255,'+(f.z*.9)+')':'rgba(255,240,200,'+(f.z*.9)+')';c.fillText(f.w,x,y)}
+      for(const f of (TUN?fly.slice(0,9):fly)){f.z+=f.sp;if(f.z>1){f.z=0;f.a=Math.random()*Math.PI*2}const r=10+f.z*f.z*200,x=cx+Math.cos(f.a)*r,y=cy+Math.sin(f.a)*r*.8,sz=Math.round(5+f.z*12);
+        c.font='bold '+sz+'px monospace';c.fillStyle=k<.5?'rgba(220,240,255,'+(f.z*(TUN?.6:.9))+')':'rgba(255,240,200,'+(f.z*(TUN?.6:.9))+')';c.fillText(f.w,x,y)}
       /* the seasons run backwards, faster and faster, and the years pile up */
       const yrs=Math.min(60,Math.floor(ease(Math.min(1,k/.9))*60)),spd=.06+k*.5,si=Math.floor(t*spd)%4;
       c.font='bold 9px monospace';c.fillStyle='rgba(255,236,190,'+(.4+.6*Math.min(1,k*4))+')';c.fillText(SEAS[si],LW/2,LH-30);
