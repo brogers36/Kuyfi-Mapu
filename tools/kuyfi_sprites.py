@@ -15,7 +15,7 @@ def grid_cells(im,cols,rows):
     im=key_out(im);w,h=im.size;cw,ch=w//cols,h//rows;out=[]
     for r in range(rows):
         for c in range(cols):
-            cell=im.crop((c*cw,r*ch,(c+1)*cw,(r+1)*ch));bb=cell.getbbox()
+            cell=im.crop((c*cw,r*ch,(c+1)*cw,(r+1)*ch));cell=key_white(cell);bb=cell.getbbox()
             out.append(cell.crop(bb) if bb else None)
     return out
 BS={'trangli':54,'kuchifilu':52,'llufken':58,'piretrewa':42,'kuruf':56,'tromu':46,'kilkil':40,'aliwen':74,'pirepiru':30,'fiura':60,'ngurufe':58,'ftrewa':64,'ifunche':96,'ftrangli':96}
@@ -29,6 +29,21 @@ def key_out(im):
             elif r>g+50 and b>g+50:   # magenta fringe: take the magenta out and fade it
                 k=max(0,min(1,(g-40)/120));px[x,y]=(min(r,g+25),g,min(b,g+25),int(255*k))
     return im
+def key_white(cell):
+    """a pale box painted behind a figure (Gemini's snow patch under the landing frames): flood it out from the cell's edge,
+    through pixels that are light and nearly grey, so the figure keeps its own whites inside"""
+    px=cell.load();w,h=cell.size;seen=bytearray(w*h);st=[]
+    light=lambda p:p[3]>0 and min(p[:3])>205 and max(p[:3])-min(p[:3])<28
+    for x in range(w):st+=[(x,0),(x,h-1)]
+    for y in range(h):st+=[(0,y),(w-1,y)]
+    while st:
+        x,y=st.pop()
+        if x<0 or y<0 or x>=w or y>=h or seen[y*w+x]:continue
+        seen[y*w+x]=1;p=px[x,y]
+        if p[3]==0:st+=[(x+1,y),(x-1,y),(x,y+1),(x,y-1)];continue
+        if not light(p):continue
+        px[x,y]=(0,0,0,0);st+=[(x+1,y),(x-1,y),(x,y+1),(x,y-1)]
+    return cell
 def cells(im):
     """split a sheet into its figures: columns of pure magenta separate them"""
     im=key_out(im);w,h=im.size
