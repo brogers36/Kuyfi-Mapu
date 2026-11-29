@@ -80,23 +80,28 @@ function kyTimeTravel(done){
     }else if(t<P2){ /* 2. the fall through time */
       const k=(t-P1)/(P2-P1);
       const bg0=[12,18,52],bg1=[58,34,16];c.fillStyle=mix(bg0,bg1,k);c.fillRect(0,0,LW,LH);
-      const cx=LW/2+Math.sin(t*.02)*10,cy=LH/2+Math.cos(t*.017)*7;
-      if(TUN){for(let L2=0;L2<2;L2++){const ph=((t*.006+L2*.5)%1),sc=1+ph*1.4,im=k<.5?TUN[0]:TUN[1],w=im.width*sc,h=im.height*sc;c.save();c.globalAlpha=(1-ph)*.9;c.drawImage(im,cx-w/2,cy-h/2,w,h);c.restore()}
-        if(k>.4&&k<.6){const im=TUN[1],a=(k-.4)/.2;c.save();c.globalAlpha=a;c.drawImage(im,cx-im.width/2,cy-im.height/2);c.restore()}}
-      for(let i=0;i<14;i++){const ph=((t*.012+i/14)%1),r=4+ph*ph*260;c.strokeStyle=k<.5?'rgba(120,190,255,'+(.55*(1-ph))+')':'rgba(255,214,140,'+(.55*(1-ph))+')';
-        c.lineWidth=1+ph*3;c.beginPath();for(let a=0;a<=Math.PI*2+.01;a+=Math.PI/3){const x=cx+Math.cos(a+i*.4)*r,y=cy+Math.sin(a+i*.4)*r*.8;a?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
-      for(let i=0;i<60;i++){const a=i*2.39996,ph=((t*.02+i*.137)%1),r0=10+ph*ph*220,r1=r0+6+ph*20;c.strokeStyle=k<.5?'rgba(190,230,255,'+(.5*ph)+')':'rgba(255,236,190,'+(.5*ph)+')';c.lineWidth=1;
-        c.beginPath();c.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);c.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);c.stroke()}
+      /* the tunnel breathes: the eye drifts on a slow wander, the whole thing turns, and it speeds up as the years pile on */
+      const spd=.6+k*1.1,tw=t*spd,wob=Math.sin(t*.011)*.5+Math.sin(t*.0073+1.7)*.5;
+      const cx=LW/2+Math.sin(t*.013)*14+Math.sin(t*.0047+2)*9,cy=LH/2+Math.cos(t*.0097)*10+Math.sin(t*.0061+1)*6,rot=t*.004+wob*.25;
+      const zoom=ph=>Math.exp(ph*1.25);
+      if(TUN){const im=k<.5?TUN[0]:TUN[1];for(let L2=0;L2<3;L2++){const ph=((tw*.0045+L2/3)%1),sc=zoom(ph)*.9,w=im.width*sc,h=im.height*sc;c.save();c.translate(cx,cy);c.rotate(rot+L2*2.1+ph*.6*(L2%2?1:-1));c.globalAlpha=Math.sin(ph*Math.PI)*.85;c.drawImage(im,-w/2,-h/2,w,h);c.restore()}
+        if(k>.4&&k<.6){const im=TUN[1],a=(k-.4)/.2;c.save();c.translate(cx,cy);c.rotate(rot);c.globalAlpha=a*.8;c.drawImage(im,-im.width/2,-im.height/2);c.restore()}}
+      /* rings of light: soft wobbling ellipses that swell out of the eye */
+      for(let i=0;i<12;i++){const ph=((tw*.009+i/12)%1),r=4+(zoom(ph*2.2)-1)*60,al=.5*Math.sin(ph*Math.PI);c.strokeStyle=k<.5?'rgba(120,190,255,'+al+')':'rgba(255,214,140,'+al+')';
+        c.lineWidth=.8+ph*3;c.beginPath();for(let a=0;a<=Math.PI*2+.02;a+=Math.PI/24){const rr=r*(1+.06*Math.sin(a*3+t*.05+i)+.04*Math.sin(a*5-t*.03)),x=cx+Math.cos(a+rot)*rr,y=cy+Math.sin(a+rot)*rr*.82;a?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+      /* streaks curve into a spiral as they rush past */
+      for(let i=0;i<60;i++){const a0=i*2.39996+rot*2,ph=((tw*.016+i*.137)%1),r0=10+(zoom(ph*2)-1)*70,r1=r0+6+ph*26,al=.5*Math.sin(ph*Math.PI);c.strokeStyle=k<.5?'rgba(190,230,255,'+al+')':'rgba(255,236,190,'+al+')';c.lineWidth=1;
+        c.beginPath();c.moveTo(cx+Math.cos(a0)*r0,cy+Math.sin(a0)*r0*.82);c.quadraticCurveTo(cx+Math.cos(a0+.12)*(r0+r1)/2,cy+Math.sin(a0+.12)*(r0+r1)/2*.82,cx+Math.cos(a0+.25)*r1,cy+Math.sin(a0+.25)*r1*.82);c.stroke()}
       c.textAlign='center';c.textBaseline='middle';
-      for(const f of (TUN?fly.slice(0,9):fly)){f.z+=f.sp;if(f.z>1){f.z=0;f.a=Math.random()*Math.PI*2}const r=10+f.z*f.z*200,x=cx+Math.cos(f.a)*r,y=cy+Math.sin(f.a)*r*.8,sz=Math.round(5+f.z*12);
+      for(const f of (TUN?fly.slice(0,9):fly)){f.z+=f.sp;if(f.z>1){f.z=0;f.a=Math.random()*Math.PI*2}const r=10+f.z*f.z*200,fa=f.a+rot*2+f.z*.9,x=cx+Math.cos(fa)*r,y=cy+Math.sin(fa)*r*.82,sz=Math.round(5+f.z*12);
         c.font='bold '+sz+'px monospace';c.fillStyle=k<.5?'rgba(220,240,255,'+(f.z*(TUN?.6:.9))+')':'rgba(255,240,200,'+(f.z*(TUN?.6:.9))+')';c.fillText(f.w,x,y)}
       /* the seasons run backwards, faster and faster, and the years pile up */
-      const yrs=Math.min(60,Math.floor(ease(Math.min(1,k/.9))*60)),spd=.06+k*.5,si=Math.floor(t*spd)%4;
+      const yrs=Math.min(60,Math.floor(ease(Math.min(1,k/.9))*60)),sspd=.06+k*.5,si=Math.floor(t*sspd)%4;
       c.font='bold 9px monospace';c.fillStyle='rgba(255,236,190,'+(.4+.6*Math.min(1,k*4))+')';c.fillText(SEAS[si],LW/2,LH-30);
       c.font='bold 16px monospace';c.fillStyle=k<.5?'rgba(220,240,255,.9)':'rgba(255,240,200,.9)';c.fillText(String(yrs),LW/2,LH-14);
       c.font='7px monospace';c.fillStyle='rgba(255,236,190,.7)';c.fillText('tripantu',LW/2+22,LH-13);
       c.textAlign='start';
-      if(FALL){const im=fallFr(Math.floor(t/7)%4);c.save();c.translate(cx,cy);c.rotate(Math.sin(t*.03)*.3);const s2=1.2*(1+.1*Math.sin(t*.08));c.scale(s2,s2);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
+      if(FALL){const im=fallFr(Math.floor(t/7)%4),hx=cx+Math.sin(t*.021+1)*9,hy=cy+Math.cos(t*.016)*7;c.save();c.translate(hx,hy);c.rotate(t*.0085+Math.sin(t*.027)*.35+wob*.2);const s2=1.2*(1+.08*Math.sin(t*.05)+.04*Math.sin(t*.13));c.scale(s2,s2);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
       else if(heroCv){c.save();c.translate(cx,cy);c.rotate(Math.sin(t*.05)*.5+t*.012);const s=2*(1+.15*Math.sin(t*.08));c.scale(s,s);c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
       if(t%50===0&&typeof sfx==='function')sfx('move');
       if(k>.9){c.fillStyle='rgba(255,250,240,'+((k-.9)/.1)+')';c.fillRect(0,0,LW,LH)}
