@@ -28,26 +28,26 @@ RFLAG.pukem='ky_pukem_done';
 const KY_NOWEST=[N('Hacia el oeste solo hay niebla. Por ahí llegaste; por ahí no se vuelve.','To the west there is only fog. That is how you came; that is not the way back.')];
 const KY_TALK1=[N('Liwen te llama desde su ruka. Mejor habla con ella antes de salir del lof.','Liwen calls to you from her ruka. Better talk to her before leaving the lof.')];
 kyMap('k_lof',Object.assign({},KYOUT,{name:'Pukem lof',g:{es:'El lof del pasado, en pukem (invierno)',en:'The lof of the past, in pukem (winter)'},song:'pewLof',
-  doors:{'3,3':{to:'k_ruka1',x:6,y:7},'9,3':{to:'k_ruka3',x:6,y:7},'27,11':{to:'k_ruka2',x:6,y:7},'21,3':{to:'k_ruka4',x:6,y:7},'15,11':{to:'k_ruka5',x:6,y:7}},
+  doors:{'3,3':{to:'k_ruka1',x:6,y:7},'9,3':{to:'k_ruka3',x:6,y:7},'27,11':{to:'k_ruka2',x:6,y:7},'21,3':{to:'k_ruka4',x:6,y:7},'15,11':{to:'k_ruka5',x:6,y:7},'3,7':{to:'k_ruka6',x:6,y:7},'19,12':{to:'k_ruka8',x:6,y:7},'31,10':{to:'k_ruka7',x:6,y:7}},scenes:[{type:'palin',x:19,y:5,w:12,h:3}],
   edges:{left:{req:'_never',reqMsg:KY_NOWEST},up:{to:'k_mawida',x:16,y:13,req:'liwen',reqMsg:KY_TALK1},right:{to:'k_menoko',x:1,y:6,req:'liwen',reqMsg:KY_TALK1}},
   ents:[
    {id:'ky_liwen',kind:'npc',look:'liwen',fem:1,x:4,y:5,dir:'down',fixed:1,req:'ky_arrive',talk:()=>kyLiwenTalk(),bub:['Amuyu!','Mari mari!']},
    {id:'ky_kimche',kind:'npc',look:'kuku',fem:1,x:13,y:5,dir:'right',fixed:1,req:'ky_arrive',talk:()=>kyKimcheTalk(),bub:['Küpange...','Pukem mew...']},
    {id:'ky_weaver',kind:'npc',look:'weaver',fem:1,x:6,y:4,dir:'up',act:'weave',fixed:1,talk:()=>kyWeaverTalk(),bub:['Ngürekalen.']},
    {id:'ky_cook',kind:'npc',look:'cook',fem:1,x:21,y:10,act:'cook',fixed:1,talk:()=>kyCookTalk(),bub:['Iyael!']},
-   {id:'ky_lonko',kind:'npc',look:'lonko',x:25,y:5,path:[[25,5],[29,5]],pause:160,talk:()=>kyLonkoTalk(),bub:['Mari mari!']},
+   {id:'ky_lonko',kind:'npc',look:'lonko',x:25,y:1,path:[[19,1],[29,1]],pause:160,talk:()=>kyLonkoTalk(),bub:['Mari mari!']},
    {id:'ky_kona',kind:'npc',look:'kona',x:8,y:9,path:[[8,9],[13,9]],pause:120,act:'wood',talk:()=>kyKonaTalk(),bub:['Wütreley!','Mamüll yelen.']},
    {id:'ky_child',kind:'npc',look:'child',x:18,y:12,path:[[18,12],[23,12]],pause:90,talk:()=>kyChildTalk(),bub:['Pire!','Awkantuyu!']},
    {id:'ky_child2',kind:'npc',look:'childf',fem:1,x:11,y:6,path:[[11,6],[11,2],[14,2]],pause:70,talk:()=>say([L('Pichi domo','Liwen ñi weny eymi?','¿Eres amigo de Liwen?','Are you Liwen\'s friend?'),N('Una niña te sigue a saltitos y se esconde detrás de la ruka cuando la miras.','A little girl hops along behind you and hides behind the ruka when you look at her.')]),bub:['Iney eymi?']},
    {id:'ky_story',kind:'npc',look:'elder',x:16,y:6,dir:'left',fixed:1,seated:1,talk:()=>kyStoryTalk(),bub:['Kiñe epew...','Kuyfi...']},
-   {id:'ky_herb',kind:'npc',look:'gatherer',fem:1,x:22,y:5,path:[[22,5],[22,7],[26,7]],pause:100,talk:()=>kyHerbTalk(),bub:['Lawen...','Foye!']},
+   {id:'ky_herb',kind:'npc',look:'gatherer',fem:1,x:23,y:9,path:[[23,9],[27,9]],pause:100,talk:()=>kyHerbTalk(),bub:['Lawen...','Foye!']},
    {id:'ky_shep',kind:'npc',look:'walker',x:24,y:11,dir:'down',fixed:1,talk:()=>kyShepherdTalk(),bub:['Ufisa!','Ñamüy...']},
    {id:'ky_of1',kind:'animal',look:'ofisa',x:23,y:12,pen:[22,12,25,12]},{id:'ky_of2',kind:'animal',look:'ofisa',x:25,y:12,pen:[22,12,25,12]},
-   {id:'ky_trader',kind:'npc',look:'seller',x:30,y:9,dir:'left',fixed:1,talk:()=>kyTraderTalk(),bub:['Trafkintuaiñ!']},
-   {id:'ky_palin1',kind:'npc',look:'kona',x:4,y:13,path:[[4,13],[9,13]],pause:30,talk:()=>kyPalinTalk(),bub:['Palituaiñ!']},
-   {id:'ky_palin2',kind:'npc',look:'kona',x:10,y:12,path:[[10,12],[5,12]],pause:30,talk:()=>kyPalinTalk(),bub:['Küpange!']},
+   {id:'ky_trader',kind:'npc',look:'seller',x:29,y:9,dir:'left',fixed:1,talk:()=>kyTraderTalk(),bub:['Trafkintuaiñ!']},
+   {id:'ky_palin1',kind:'npc',look:'walker',x:31,y:6,dir:'left',fixed:1,talk:()=>kyPalinTalk(),bub:['Palituaiñ?','Kom pu che!']},
+   {id:'ky_palin2',kind:'npc',look:'kona',x:20,y:4,path:[[20,4],[29,4]],pause:30,talk:()=>say([L('Weche','Pali! Pali!','¡La pali! ¡La pali!','The pali! The pali!'),N('Un joven corre por el borde de la cancha con el wiño al hombro.','A young man runs along the edge of the field with his wiño over his shoulder.')]),bub:['Küpange!']},
    {id:'ky_gran',kind:'npc',look:'kuku',fem:1,x:30,y:3,dir:'down',fixed:1,seated:1,talk:()=>kyGrandmaTalk(),bub:['♪ ...']},
-   {id:'ky_mother',kind:'npc',look:'gatherer',fem:1,x:28,y:6,dir:'left',fixed:1,talk:()=>kyMotherTalk(),bub:['Umawtunge...']},
+   {id:'ky_mother',kind:'npc',look:'gatherer',fem:1,x:7,y:6,dir:'left',fixed:1,talk:()=>kyMotherTalk(),bub:['Umawtunge...']},
    {id:'ky_dog',kind:'npc',look:'dog',x:12,y:10,path:[[12,10],[16,10],[16,9],[12,9]],pause:40,talk:()=>kyDogTalk()}]}));
 kyMap('k_mawida',Object.assign({},KYOUT,{name:'Pire mawida',g:{es:'El monte nevado',en:'The snowy forest'},song:'pew',
   edges:{down:{to:'k_lof',x:16,y:1,req:'ky_meet',reqMsg:[N('Alguien sigue cantando entre los árboles, al oeste. Y gritó pidiendo ayuda.','Someone is still singing among the trees, to the west. And cried out for help.')]},right:{to:'k_winkul',x:1,y:7,req:'ky_meet',reqMsg:[N('Alguien sigue cantando entre los árboles, al oeste. Y gritó pidiendo ayuda.','Someone is still singing among the trees, to the west. And cried out for help.')]}},
@@ -79,6 +79,13 @@ kyMap('k_ruka2',Object.assign({},MAPS.l_ruka2,{region:'pukem',era:'past',name:'�
   edges:{down:{to:'k_lof',x:27,y:12}},stairs:{to:'kd1',x:1,y:6,req:'kimke',reqMsg:[N('Un hoyo en el piso baja a la oscuridad. Desde abajo sube un olor a humedad y un ruido de saltos. Mejor hablar primero con la papay sabia.','A hole in the floor goes down into the dark. A damp smell and a sound of hopping come from below. Better speak with the wise papay first.')]},ents:[]}));
 MAPS.k_ruka4=Object.assign({},MAPS.k_ruka3,{name:'Lawentuchefe ñi ruka',g:{es:'La ruka de la lawentuchefe',en:'The herbalist\'s ruka'},edges:{down:{to:'k_lof',x:21,y:4}},
   ents:[{id:'ky_sick',kind:'npc',look:'child',x:9,y:3,dir:'down',fixed:1,seated:1,talk:()=>say(S.flags.ky_q_foye?[L('Pichi che','Kümelkalen!','¡Estoy bien!','I am well!'),N('El niño ya juega sentado en su cama.','The child is already playing, sitting up in his bed.')]:[L('Pichi che','Are... arelen...','Fiebre... tengo fiebre...','Fever... I have a fever...'),N('Un niño con la cara hinchada tirita bajo un makuñ. Huele a monte y a algo podrido.','A child with a swollen face shivers under a makuñ. He smells of forest and of something rotten.')])}]});
+MAPS.k_ruka6=Object.assign({},MAPS.k_ruka1,{name:'Kiñe ruka',g:{es:'Una ruka del lof',en:'A ruka of the lof'},edges:{down:{to:'k_lof',x:3,y:8}},chests:{'11,2':'murke2'},
+  ents:[{id:'ky_fam1',kind:'npc',look:'weaver',fem:1,x:4,y:4,dir:'right',fixed:1,act:'weave',talk:()=>say([L('Domo','Konpange, anünge.','Pasa, siéntate.','Come in, sit down.'),N('Una mujer teje junto al fuego; dos niños duermen bajo un makuñ.','A woman weaves by the fire; two children sleep under a makuñ.')]),bub:['Ngürekalen.']},
+    {id:'ky_fam2',kind:'npc',look:'child',x:9,y:5,dir:'left',fixed:1,seated:1,talk:()=>say([L('Pichi che','Umawtulen...','Estoy durmiendo...','I am sleeping...')])}]});
+MAPS.k_ruka7=Object.assign({},MAPS.k_ruka3,{name:'Trafkintufe ñi ruka',g:{es:'La ruka del que cambia cosas',en:'The trader\'s ruka'},edges:{down:{to:'k_lof',x:31,y:11}},chests:{'11,2':'lawen1'},signs:{},
+  ents:[{id:'ky_trw',kind:'npc',look:'cook',fem:1,x:4,y:4,dir:'right',fixed:1,act:'cook',talk:()=>say([L('Domo','Tañi füta trafkintukey.','Mi marido cambia cosas.','My husband trades things.'),N('«Trae cosas de lejos: sal del mar, ngülliw de la cordillera. Si necesitas algo, háblale afuera.»','"He brings things from far away: salt from the sea, ngülliw from the mountains. If you need something, talk to him outside."')]),bub:['Iyael!']}]});
+MAPS.k_ruka8=Object.assign({},MAPS.k_ruka1,{name:'Pu palife ñi ruka',g:{es:'La ruka de los palife',en:'The palin players\' ruka'},edges:{down:{to:'k_lof',x:19,y:13}},chests:{},
+  ents:[{id:'ky_pal3',kind:'npc',look:'kona',x:9,y:4,dir:'left',fixed:1,talk:()=>say([L('Palife','Tañi wiño!','¡Mi wiño!','My wiño!'),N('Un joven endereza un wiño nuevo al calor del fuego. Hay cinco más apoyados en la pared.','A young man straightens a new wiño in the heat of the fire. Five more lean against the wall.')]),bub:['Wiño...']}]});
 MAPS.k_ruka5=Object.assign({},MAPS.k_ruka1,{name:'Epewtufe ñi ruka',g:{es:'La ruka del que cuenta epew',en:'The storyteller\'s ruka'},edges:{down:{to:'k_lof',x:15,y:12}},chests:{'11,2':'lawen1'},
   ents:[{id:'ky_oldw',kind:'npc',look:'kuku',fem:1,x:4,y:4,dir:'right',fixed:1,seated:1,talk:()=>say([L('Papay','Tañi füta rumel nütramkakey.','Mi marido siempre cuenta historias.','My husband is always telling stories.'),N('«Y yo siempre las escucho», se ríe.','"And I always listen," she laughs.')]),bub:['Nütramkakey...']}]});
 const KYD={floor:'_',bg:'cave',song:'pewCave',pal:'wilcave',dungeon:1,era:'past'};
@@ -122,7 +129,7 @@ MAPS.kp_rupu=KPR('rupu',{name:'Lafken rüpü',g:{es:'El camino del mar, hoy',en:
     {id:'kp_fisher',kind:'npc',look:'fisher',x:4,y:3,dir:'down',fixed:1,talk:()=>kpFisherTalk(),bub:['Challwa...','Ngoyman!']},
     {id:'kp_dog',kind:'npc',look:'dog',x:24,y:9,path:[[24,9],[27,9],[27,10],[24,10]],pause:50,req:'kp_dog_ask',talk:()=>kpDogTalk()}]});
 kpTile('kp_rupu',14,3,'y');kpTile('kp_rupu',2,10,'y');
-MAPS.kp_lof=KPR('lof',{name:'Lof',g:{es:'El lof, hoy',en:'The lof, today'},doors:{},
+MAPS.kp_lof=KPR('lof',{name:'Lof',g:{es:'El lof, hoy',en:'The lof, today'},doors:{},scenes:(MAPS.lof.scenes||[]).map(x=>Object.assign({},x)),
   edges:{left:{to:'kp_rupu',x:28,y:6},right:{req:'_never',reqMsg:[N('Tu kuku te pidió ayudar en el lof, y después ir al oeste.','Your kuku asked you to help in the lof, and then to go west.')]},up:{req:'_never',reqMsg:[N('Tu kuku te pidió ayudar en el lof, y después ir al oeste.','Your kuku asked you to help in the lof, and then to go west.')]}},
   ents:[{id:'kp_kuku',kind:'npc',look:'kuku',fem:1,x:18,y:8,dir:'left',fixed:1,talk:()=>kpKukuTalk(),bub:['Küpange!','♪ ...']},
     {id:'kp_elder',kind:'npc',look:'elder',x:16,y:6,dir:'down',fixed:1,seated:1,talk:()=>kpElderTalk(),bub:['Kuyfi...']},
@@ -133,6 +140,7 @@ MAPS.kp_lof=KPR('lof',{name:'Lof',g:{es:'El lof, hoy',en:'The lof, today'},doors
     {id:'kp_kids2',kind:'npc',look:'childf',fem:1,x:21,y:12,path:[[21,12],[16,12]],pause:60,talk:()=>kpKidsTalk(),bub:['Kintufinge!']},
     {id:'kp_hidden',kind:'npc',look:'child',x:31,y:3,dir:'down',fixed:1,req:'kp_kids_ask',talk:()=>kpHiddenTalk(),bub:['...']},
     {id:'kp_kona',kind:'npc',look:'kona',x:8,y:13,act:'wood',path:[[8,13],[12,13]],pause:100,talk:()=>say([L('Kona','Mamüll yelen.','Llevo leña.','I am carrying firewood.'),N('«Si necesitas leña, hay atados junto a las rukas», dice el joven.','"If you need firewood, there are bundles by the rukas," says the young man.')]),bub:['Mamüll yelen.']},
+    {id:'kp_palife',kind:'npc',look:'walker',x:31,y:7,dir:'left',fixed:1,talk:()=>palinTalk(),bub:['Palituaiñ?','Kom pu che!']},
     {id:'kp_gath',kind:'npc',look:'gatherer',fem:1,x:9,y:7,path:[[9,7],[13,7]],pause:120,talk:()=>say([L('Domo','Ngoyman mapu...','Ngoyman mapu...','Ngoyman mapu...'),N('«Pensábamos que se había acabado», dice la mujer en voz baja.','"We thought it was over," the woman says quietly.')]),bub:['Niebla...']}]});
 kpTile('kp_lof',8,14,'y');kpTile('kp_lof',26,6,'y');kpTile('kp_lof',32,1,',');
 MAPS.kp_ngoyman=KPR('ngoyman',{name:'Ngoyman mapu',g:{es:'La tierra del olvido, hoy: la niebla vuelve',en:'The land of forgetting, today: the fog is back'},
@@ -181,7 +189,12 @@ MAPS.kp_heart=KPR('g_ngoyman',{name:'Ti Fütra Ngoymatulfe ñi ruka',g:{es:'Dond
 
 /* whoever plays Kuyfi Mapu has finished Kewün Newen: they already know all of its verbs and -kil- */
 function kyKit(){if(!S||S.flags.ky_kit)return;S.flags.ky_kit=1;for(const r of Object.keys(ROOTS))if(!S.roots.includes(r))S.roots.push(r);if(!S.runes.includes('kil'))S.runes.push('kil');persist()}
+function kyKomCheck(){const F=S.flags;if(F.ky_kom||!(F.ky_q_sheep&&F.ky_q_foye&&F.ky_q_epew))return;F.ky_kom=1;persist();sfx('lvl');
+  say([N('Al volver al lof, la gente te rodea: el pastor, la lawentuchefe, el viejo de los epew, los jóvenes del palín. La papay sabia habla por todos.','When you come back to the lof the people gather round you: the shepherd, the herbalist, the old man of the epew, the palin players. The wise papay speaks for them all.'),
+    L('Kimche papay','Kom iñchiñ. Mütrümmuiñ, küpaiñ.','Todos nosotros. Llámennos, y vendremos.','All of us. Call us, and we will come.'),
+    N('-iñ es «todos nosotros», tres o más: wirarüiñ «gritemos todos», kewaiñ «peleemos todos». En las peleas aparece «Iñchiñ»: una vez por pelea, el lof entero viene corriendo.','-iñ is "all of us", three or more: wirarüiñ "let\'s all shout", kewaiñ "let\'s all fight". In battle «Iñchiñ» appears: once per fight, the whole lof comes running.')])}
 {const _lm=loadMap;loadMap=function(id){kyKit();const r=_lm.apply(this,arguments);
+  if(id==='k_lof'){const w=()=>{if(active)return setTimeout(w,300);kyKomCheck()};setTimeout(w,600)}
   if(id==='kp_heart'){const w=()=>{if(active)return setTimeout(w,200);if(!S.flags.kp_heart)kpHeartEnter();else kpPagesDone()};setTimeout(w,400)}return r}}
 function kyOpening(){
   $('title').style.display='none';mode='map';S.wtime=Math.round(.15*43200);

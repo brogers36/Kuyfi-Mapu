@@ -30,6 +30,13 @@ function kyTimeTravel(done){
   const hx0=Math.round(P.fx*T-CAM.x),hy0=Math.round(P.fy*T-CAM.y+VY);
   let wx=LW/2,wy=LH/2;{let px=-1,py=-1;for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(grid[y][x]==='@'){px=x;py=y}if(px>=0){wx=px*T-CAM.x+8;wy=py*T-CAM.y+VY+9}}
   const heroCv=(()=>{try{return ctCharSprite(heroLook(),'down',0)}catch(e){return null}})();
+  /* art drawn for this sequence, when it has arrived (docs/Kuyfi_Mapu_viaje_Gemini.docx): the hero's tumble, the whirl, the tunnel, the snow burst */
+  const GA=(typeof GEMI!=='undefined'&&GEM_ON&&GEM_READY)?GEMI:null;
+  const FALL=GA&&GA.idl&&GA.idl['fall_'+heroLook()]&&GA.idl['fall_'+heroLook()].length>=12?GA.idl['fall_'+heroLook()]:null;
+  const PORTAL=GA&&GA.idl&&GA.idl.tt_portal&&GA.idl.tt_portal.length>=4?GA.idl.tt_portal:null;
+  const TUN=GA&&GA.en&&GA.en.tt_tunnel_cold?[GA.en.tt_tunnel_cold,GA.en.tt_tunnel_warm||GA.en.tt_tunnel_cold]:null;
+  const SNOWB=GA&&GA.idl&&GA.idl.tt_snow&&GA.idl.tt_snow.length>=4?GA.idl.tt_snow:null;
+  const fallFr=i=>FALL?FALL[Math.max(0,Math.min(FALL.length-1,i))]:null;
   const heroHurt=(()=>{try{return ctCharSprite(heroLook(),'down',0)}catch(e){return heroCv}})();
   /* the hero's place on the present picture is painted over with the floor beside it, so only the dragged figure is seen */
   const floor=mk(16,20);{const fc=floor[1];const sx=Math.max(0,Math.min(LW-16,hx0-16));fc.drawImage(now,sx,Math.max(0,hy0-2),16,20,0,0,16,20)}
@@ -51,7 +58,8 @@ function kyTimeTravel(done){
       c.drawImage(floor[0],hx0,hy0-2);
       /* the whirl grows and darkens the hall */
       const g=c.createRadialGradient(wx,wy,2,wx,wy,30+k*90);g.addColorStop(0,'rgba(40,20,70,'+(.75*k)+')');g.addColorStop(.5,'rgba(60,40,110,'+(.35*k)+')');g.addColorStop(1,'rgba(10,8,30,0)');c.fillStyle=g;c.fillRect(0,0,LW,LH);
-      for(let i=0;i<8;i++){const a=t*.09+i*Math.PI/4,r=6+i*5*k;c.strokeStyle='rgba(200,180,255,'+(.5*k)+')';c.lineWidth=1;c.beginPath();c.arc(wx,wy,r,a,a+2.2);c.stroke()}
+      if(PORTAL){const im=PORTAL[Math.floor(t/5)%PORTAL.length],sc=.6+k*1.2,w=im.width*sc,h=im.height*sc;c.save();c.globalAlpha=Math.min(1,.4+k);c.drawImage(im,wx-w/2,wy-h/2,w,h);c.restore()}
+      else for(let i=0;i<8;i++){const a=t*.09+i*Math.PI/4,r=6+i*5*k;c.strokeStyle='rgba(200,180,255,'+(.5*k)+')';c.lineWidth=1;c.beginPath();c.arc(wx,wy,r,a,a+2.2);c.stroke()}
       /* stolen endings spiral out of the whirl and are sucked back in */
       c.font='bold 8px monospace';c.textAlign='center';c.textBaseline='middle';
       for(const s of spir){if(t<s.born)continue;s.r+=s.v;s.a+=s.sp;if(s.r>70+Math.random()*30){s.r=0;s.a=Math.random()*Math.PI*2}
@@ -59,7 +67,8 @@ function kyTimeTravel(done){
       c.textAlign='start';
       /* the hero, dragged: first leaning back, then lifted off the floor and stretched toward the whirl */
       const pk=ease(Math.max(0,(k-.3)/.7)),x=lerp(hx0+8,wx,pk),y=lerp(hy0+8,wy,pk),dx=wx-x,dy=wy-y,ang=Math.atan2(dy,dx);
-      if(heroCv){c.save();c.translate(x,y);c.rotate(k<.3?-k*.4:ang-Math.PI/2+Math.sin(t*.3)*.15*pk);const sx=1-.35*pk,sy=1+.6*pk;c.scale(sx*(1-.6*pk*pk),sy*(1-.6*pk*pk));c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
+      if(FALL&&pk>0){const im=fallFr(Math.floor(t/6)%4),sc=(1-.6*pk*pk);c.save();c.translate(x,y);c.rotate(ang-Math.PI/2);c.scale(sc,sc);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
+      else if(heroCv){c.save();c.translate(x,y);c.rotate(k<.3?-k*.4:ang-Math.PI/2+Math.sin(t*.3)*.15*pk);const sx=1-.35*pk,sy=1+.6*pk;c.scale(sx*(1-.6*pk*pk),sy*(1-.6*pk*pk));c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
       if(t===Math.round(P0*.3)&&typeof sfx==='function')sfx('bad');
       if(t===Math.round(P0*.8)&&typeof sfx==='function')sfx('swirl');
       if(k>.85){c.fillStyle='rgba(230,220,255,'+((k-.85)/.15)*.7+')';c.fillRect(0,0,LW,LH)}
@@ -72,6 +81,8 @@ function kyTimeTravel(done){
       const k=(t-P1)/(P2-P1);
       const bg0=[12,18,52],bg1=[58,34,16];c.fillStyle=mix(bg0,bg1,k);c.fillRect(0,0,LW,LH);
       const cx=LW/2+Math.sin(t*.02)*10,cy=LH/2+Math.cos(t*.017)*7;
+      if(TUN){for(let L2=0;L2<2;L2++){const ph=((t*.006+L2*.5)%1),sc=1+ph*1.4,im=k<.5?TUN[0]:TUN[1],w=im.width*sc,h=im.height*sc;c.save();c.globalAlpha=(1-ph)*.9;c.drawImage(im,cx-w/2,cy-h/2,w,h);c.restore()}
+        if(k>.4&&k<.6){const im=TUN[1],a=(k-.4)/.2;c.save();c.globalAlpha=a;c.drawImage(im,cx-im.width/2,cy-im.height/2);c.restore()}}
       for(let i=0;i<14;i++){const ph=((t*.012+i/14)%1),r=4+ph*ph*260;c.strokeStyle=k<.5?'rgba(120,190,255,'+(.55*(1-ph))+')':'rgba(255,214,140,'+(.55*(1-ph))+')';
         c.lineWidth=1+ph*3;c.beginPath();for(let a=0;a<=Math.PI*2+.01;a+=Math.PI/3){const x=cx+Math.cos(a+i*.4)*r,y=cy+Math.sin(a+i*.4)*r*.8;a?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
       for(let i=0;i<60;i++){const a=i*2.39996,ph=((t*.02+i*.137)%1),r0=10+ph*ph*220,r1=r0+6+ph*20;c.strokeStyle=k<.5?'rgba(190,230,255,'+(.5*ph)+')':'rgba(255,236,190,'+(.5*ph)+')';c.lineWidth=1;
@@ -85,7 +96,8 @@ function kyTimeTravel(done){
       c.font='bold 16px monospace';c.fillStyle=k<.5?'rgba(220,240,255,.9)':'rgba(255,240,200,.9)';c.fillText(String(yrs),LW/2,LH-14);
       c.font='7px monospace';c.fillStyle='rgba(255,236,190,.7)';c.fillText('tripantu',LW/2+22,LH-13);
       c.textAlign='start';
-      if(heroCv){c.save();c.translate(cx,cy);c.rotate(Math.sin(t*.05)*.5+t*.012);const s=2*(1+.15*Math.sin(t*.08));c.scale(s,s);c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
+      if(FALL){const im=fallFr(Math.floor(t/7)%4);c.save();c.translate(cx,cy);c.rotate(Math.sin(t*.03)*.3);const s2=1.2*(1+.1*Math.sin(t*.08));c.scale(s2,s2);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
+      else if(heroCv){c.save();c.translate(cx,cy);c.rotate(Math.sin(t*.05)*.5+t*.012);const s=2*(1+.15*Math.sin(t*.08));c.scale(s,s);c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
       if(t%50===0&&typeof sfx==='function')sfx('move');
       if(k>.9){c.fillStyle='rgba(255,250,240,'+((k-.9)/.1)+')';c.fillRect(0,0,LW,LH)}
     }else if(t<P3){ /* 3. the past assembles itself */
@@ -98,10 +110,13 @@ function kyTimeTravel(done){
     }else if(t<P4){ /* 4. the landing */
       const k=(t-P3)/(P4-P3);past=grab();c.drawImage(past,0,0);
       const fallT=.25,lieT=.78;
-      if(k<fallT){const kk=k/fallT,e=kk*kk;const y=lerp(-30,landY,e),x=landX+Math.sin(kk*9)*4;drawHeroAt(x,y,kk*7,2-e,heroCv);
+      if(k<fallT){const kk=k/fallT,e=kk*kk;const y=lerp(-30,landY,e),x=landX+Math.sin(kk*9)*4;
+        if(FALL){const im=fallFr(4+Math.floor(kk*4));c.drawImage(im,Math.round(x-im.width/2),Math.round(y-im.height/2))}else drawHeroAt(x,y,kk*7,2-e,heroCv);
         if(t===P3+1&&typeof sfx==='function')sfx('swirl')}
       else{if(k<fallT+.02&&!puff.length){for(let i=0;i<26;i++)puff.push({x:landX,y:landY+6,vx:(Math.random()-.5)*3,vy:-Math.random()*2.5,t:0,life:20+Math.random()*20});if(typeof sfx==='function')sfx('hurt');if(typeof B==='undefined'||!B){}}
-        const up=k>lieT?ease((k-lieT)/(1-lieT)):0;drawHeroAt(landX,landY+(1-up)*4,(Math.PI/2)*(1-up),1,heroHurt);
+        const up=k>lieT?ease((k-lieT)/(1-lieT)):0;
+        if(FALL){const im=fallFr(up<=0?8:up<.4?9:up<.8?10:11);c.drawImage(im,Math.round(landX-im.width/2),Math.round(landY+8-im.height))}else drawHeroAt(landX,landY+(1-up)*4,(Math.PI/2)*(1-up),1,heroHurt);
+        if(SNOWB&&k<fallT+.3){const im=SNOWB[Math.min(SNOWB.length-1,Math.floor((k-fallT)/.3*SNOWB.length))];c.drawImage(im,Math.round(landX-im.width/2),Math.round(landY+10-im.height))}
         for(const p of puff){p.t++;p.x+=p.vx;p.y+=p.vy;p.vy+=.12;const a=Math.max(0,1-p.t/p.life);if(a>0){c.fillStyle='rgba(255,255,255,'+(a*.9)+')';c.fillRect(Math.round(p.x),Math.round(p.y),2,2)}}
         if(k<lieT&&t%40===0&&typeof sfx==='function')sfx('move')}
       for(const f of flakes){f.y+=f.v;f.x+=Math.sin((t+f.d*40)*.03)*.3;if(f.y>LH)f.y=-2;c.fillStyle='rgba(255,255,255,.8)';c.fillRect(Math.round(f.x),Math.round(f.y),1,1)}

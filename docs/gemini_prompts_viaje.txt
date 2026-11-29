@@ -1,0 +1,96 @@
+Kuyfi Mapu · the time travel · prompts for Gemini (see docs/Kuyfi_Mapu_viaje_Gemini.docx for the references and keys)
+
+==============================================================================
+fall_millaray · Millaray
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sprites exactly: the same chunky pixel size (the heroes are 74 pixels tall in their battle pose), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Millaray, the first of the four in the attached sheet (ref_heroes.png shows each hero three times: walking, standing in battle, hit). Keep the exact design, hair, clothes, colours and proportions of the reference.
+
+Draw a sprite sheet of twelve frames of Millaray falling through a vortex and landing in snow, in a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image (each cell 256 wide and 341 tall). Row 1, four frames: a slow tumble in mid-air, the whole body rotating a quarter turn per frame (upright, sideways, upside down, sideways the other way), arms and legs loose, braid or hair and clothes trailing. Row 2, four frames: falling feet first, seen from the front, arms thrown up over the head, hair and clothes blown straight up, eyes wide, mouth open; the four frames differ only in small movements of the arms and hair. Row 3, four frames: landed face down and sprawled in the snow; pushing up on both hands; kneeling and shaking the head; standing dazed, brushing snow off a shoulder. Every frame the same scale as the reference battle pose (about 74 pixels tall when standing).
+
+Flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Nothing may touch the edges of the image or another cell.
+
+==============================================================================
+fall_ayelen · Ayelen
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sprites exactly: the same chunky pixel size (the heroes are 74 pixels tall in their battle pose), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Ayelen, the second of the four in the attached sheet (ref_heroes.png shows each hero three times: walking, standing in battle, hit). Keep the exact design, hair, clothes, colours and proportions of the reference.
+
+Draw a sprite sheet of twelve frames of Ayelen falling through a vortex and landing in snow, in a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image (each cell 256 wide and 341 tall). Row 1, four frames: a slow tumble in mid-air, the whole body rotating a quarter turn per frame (upright, sideways, upside down, sideways the other way), arms and legs loose, braid or hair and clothes trailing. Row 2, four frames: falling feet first, seen from the front, arms thrown up over the head, hair and clothes blown straight up, eyes wide, mouth open; the four frames differ only in small movements of the arms and hair. Row 3, four frames: landed face down and sprawled in the snow; pushing up on both hands; kneeling and shaking the head; standing dazed, brushing snow off a shoulder. Every frame the same scale as the reference battle pose (about 74 pixels tall when standing).
+
+Flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Nothing may touch the edges of the image or another cell.
+
+==============================================================================
+fall_llanka · Llanka
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sprites exactly: the same chunky pixel size (the heroes are 74 pixels tall in their battle pose), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Llanka, the third of the four in the attached sheet (ref_heroes.png shows each hero three times: walking, standing in battle, hit). Keep the exact design, hair, clothes, colours and proportions of the reference.
+
+Draw a sprite sheet of twelve frames of Llanka falling through a vortex and landing in snow, in a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image (each cell 256 wide and 341 tall). Row 1, four frames: a slow tumble in mid-air, the whole body rotating a quarter turn per frame (upright, sideways, upside down, sideways the other way), arms and legs loose, braid or hair and clothes trailing. Row 2, four frames: falling feet first, seen from the front, arms thrown up over the head, hair and clothes blown straight up, eyes wide, mouth open; the four frames differ only in small movements of the arms and hair. Row 3, four frames: landed face down and sprawled in the snow; pushing up on both hands; kneeling and shaking the head; standing dazed, brushing snow off a shoulder. Every frame the same scale as the reference battle pose (about 74 pixels tall when standing).
+
+Flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Nothing may touch the edges of the image or another cell.
+
+==============================================================================
+fall_kallfurungi · Kallfürungi
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sprites exactly: the same chunky pixel size (the heroes are 74 pixels tall in their battle pose), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Kallfürungi, the fourth of the four in the attached sheet (ref_heroes.png shows each hero three times: walking, standing in battle, hit). Keep the exact design, hair, clothes, colours and proportions of the reference.
+
+Draw a sprite sheet of twelve frames of Kallfürungi falling through a vortex and landing in snow, in a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image (each cell 256 wide and 341 tall). Row 1, four frames: a slow tumble in mid-air, the whole body rotating a quarter turn per frame (upright, sideways, upside down, sideways the other way), arms and legs loose, braid or hair and clothes trailing. Row 2, four frames: falling feet first, seen from the front, arms thrown up over the head, hair and clothes blown straight up, eyes wide, mouth open; the four frames differ only in small movements of the arms and hair. Row 3, four frames: landed face down and sprawled in the snow; pushing up on both hands; kneeling and shaking the head; standing dazed, brushing snow off a shoulder. Every frame the same scale as the reference battle pose (about 74 pixels tall when standing).
+
+Flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Nothing may touch the edges of the image or another cell.
+
+==============================================================================
+tt_portal
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sprites exactly: the same chunky pixel size (the heroes are 74 pixels tall in their battle pose), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+
+Subject: a vortex of grey fog and stolen words, seen from above at a slight angle, as a pixel-art effect for a top-down RPG: a spinning disc of fog, violet and teal in the dark centre and pale grey at the rim, with torn scraps of paper and small letters (Mapudungun word endings such as -mu, -chi, -yu, -nge) caught in the spiral and being pulled toward the middle. Faint sparks of white light. The centre is a deep dark hole.
+
+Layout: eight frames of one continuous spin in a 4 columns × 2 rows grid of equal cells on a 1024 × 1024 image; each frame the spiral turned a further one eighth of a turn, so the eight frames loop seamlessly. The vortex fills about two thirds of each cell and is the same size in every frame.
+
+Flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Nothing may touch the edges of the image or another cell.
+
+==============================================================================
+tt_tunnel_cold / tt_tunnel_warm
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sprites exactly: the same chunky pixel size (the heroes are 74 pixels tall in their battle pose), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+
+Subject: a tunnel through time seen straight down its centre, as a pixel-art backdrop for a 16-bit RPG: concentric rings of light receding to a bright vanishing point in the exact centre of the image, streaks of light rushing outward from the centre, and Mapudungun words (pukem, pewün, walüng, rimü, kütral, ruka, kuku, cheche, lof, mapu, kimün) drifting along the rings at different depths, the nearer ones large and the far ones tiny. Cold palette: deep night blue, electric blue, ice white.
+
+Layout: one 1024 × 1024 image, no frame, no text other than the drifting words, the vanishing point exactly at the centre. The image will be scaled and zoomed, so keep the detail bold.
+
+Then a second image, identical in composition, in a warm palette: dark sepia, amber, the warm cream of an old photograph.
+
+==============================================================================
+tt_snow
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sprites exactly: the same chunky pixel size (the heroes are 74 pixels tall in their battle pose), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+
+Subject: a burst of powder snow thrown up by something landing hard, as a pixel-art effect: six frames in a 3 columns × 2 rows grid of equal cells on a 1024 × 1024 image. Frame 1: a tight white splash just starting to rise. Frames 2 and 3: the burst at its fullest, a ring of snow flying outward and upward with loose flakes. Frames 4 to 6: the snow falling back and thinning until only a few flakes and a faint haze remain. White and pale blue-white only, with light blue in the shadows. The burst is about 48 pixels wide at its fullest and sits at the bottom centre of each cell.
+
+Flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Nothing may touch the edges of the image or another cell.
+
+==============================================================================
+video (whole sequence)
+==============================================================================
+A 16-bit pixel-art cutscene in the style of a SNES-era RPG (Chrono Trigger), 16:9, 24 seconds, no text, no logos, no dialogue.
+
+Shot 1 (0-5 s): top-down view of a ruined stone hall in grey fog, fallen stones on the floor. A small pixel-art hero (a Mapuche youth in a woven poncho and headband, seen from above) stands before a spinning vortex of fog on the floor, violet and teal in its dark centre. Torn scraps of paper and small letters spiral out of the vortex and back in. The whole image begins to shake; the hero is pulled off their feet, stretched toward the vortex and sucked in. The screen flashes pale violet.
+
+Shot 2 (5-8 s): the frozen image of the hall shatters into hundreds of small square shards that spiral into the vortex and vanish, leaving deep night blue.
+
+Shot 3 (8-17 s): the hero tumbles slowly in the middle of a tunnel of light seen head on: concentric rings rushing outward, streaks of light, words in an indigenous language drifting past at different depths. The colours shift gradually from cold night blue and ice white to warm sepia and amber, like an old photograph. At the bottom, a counter of years climbs and the names of the four seasons flicker past faster and faster.
+
+Shot 4 (17-20 s): warm white; shards fly outward from the centre and assemble into a snowy pine forest seen from above, with heavy snow falling.
+
+Shot 5 (20-24 s): the hero drops feet first out of the white sky into the snow with a burst of powder, lies face down for a moment, pushes up, kneels, stands and brushes the snow off. Snow keeps falling. Hold on the hero standing in the forest, then cut.
+
+Visual rules: hard pixels, limited palette, dark one-pixel outlines on characters, cel shading, no motion blur, no photorealism, no camera shake in shots 3-5.

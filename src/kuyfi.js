@@ -11,11 +11,22 @@ const KY_COMBOS={
   'wüñotreka':{m:'wüñotreka-',hes:'¡Retrocedamos, tú y yo!',es:'retroceder',en:'step back',fx:{es:'Los dos pasan atrás: los que no vuelan pegan la mitad por dos turnos.',en:'You both step back: those that do not fly hit for half, two turns.'}},
   'awkantu':{m:'awkantu-',hes:'¡Juguemos, tú y yo!',es:'jugar',en:'play',fx:{es:'Los distraen: algunos pierden su turno.',en:'You distract them: some lose their turn.'}},
   'kintu':{m:'kintu-',hes:'¡Busquemos, tú y yo!',es:'buscar',en:'look for',fx:{es:'Encuentran a los escondidos y sus puntos débiles.',en:'You find the hidden ones and their weak points.'}},
-  'nütramka':{m:'nütramka-',hes:'¡Conversemos, tú y yo!',es:'conversar',en:'talk it over',fx:{es:'Se cuentan lo que viene: este turno los golpes llegan a la mitad.',en:'You tell each other what is coming: this turn the blows land at half.'}}};
+  'nütramka':{m:'nütramka-',hes:'¡Conversemos, tú y yo!',es:'conversar',en:'talk it over',fx:{es:'Se cuentan lo que viene: este turno los golpes llegan a la mitad.',en:'You tell each other what is coming: this turn the blows land at half.'}},
+  'kewa':{m:'kewa-',hes:'¡Peleemos, tú y yo!',es:'pelear, golpear',en:'fight, strike',fx:{es:'Golpean juntos a uno: un golpe grande.',en:'You strike one together: a heavy blow.'},dmg:'one'},
+  'wirarü':{m:'wirarü-',hes:'¡Gritemos, tú y yo!',es:'gritar',en:'shout',fx:{es:'Un grito a dos voces: pega a todos, un poco, y los asusta.',en:'A two-voice shout: hits all of them a little and frightens them.'},dmg:'all'},
+  'ütrüftu':{m:'ütrüftu-',hes:'¡Tiremos piedras, tú y yo!',es:'tirar, lanzar',en:'throw',fx:{es:'Dos piedras: pegan a uno y bajan a los que vuelan.',en:'Two stones: they hit one and bring down the ones that fly.'},dmg:'one'}};
+/* the words of all of us (-iñ): when the lof comes running, once per fight */
+const KY_KOM={
+  'wirarü':{m:'wirarü-',hes:'¡Gritemos todos!',es:'gritar',en:'shout',fx:{es:'Todo el lof grita a la vez: pega fuerte a todos.',en:'The whole lof shouts at once: hits all of them hard.'}},
+  'kewa':{m:'kewa-',hes:'¡Peleemos todos!',es:'pelear, golpear',en:'fight, strike',fx:{es:'Todos sobre uno: un golpe enorme.',en:'Everyone on one: an enormous blow.'}},
+  'trawü':{m:'trawü-',hes:'¡Juntémonos todos!',es:'juntarse',en:'come together',fx:{es:'El lof los rodea: tres turnos de golpes a la mitad.',en:'The lof surrounds you: three turns of blows at half.'}},
+  'ülkantu':{m:'ülkantu-',hes:'¡Cantemos todos!',es:'cantar',en:'sing',fx:{es:'El ül de todo el lof: tú y Liwen sanan del todo.',en:'The ül of the whole lof: you and Liwen heal fully.'}}};
+const KY_KOMSHORT={'wirarü':['gritar · daño fuerte a todos','shout · heavy damage to all'],'kewa':['golpear · daño enorme a uno','strike · enormous damage to one'],'trawü':['juntarse · golpes a la mitad (3 turnos)','come together · blows at half (3 turns)'],'ülkantu':['cantar · tú y Liwen sanan del todo','sing · you and Liwen heal fully']};
 /* what each combo does, short enough for the menu */
 const KY_SHORT={'ülkantu':['cantar · curarse los dos','sing · you both heal'],'trawü':['juntarse · ella recibe la mitad (2 turnos)','come together · she takes half (2 turns)'],
   'wüñotreka':['retroceder · golpes a la mitad (2 turnos)','step back · blows at half (2 turns)'],'awkantu':['jugar · algunos pierden su turno','play · some lose their turn'],
-  'kintu':['buscar · ver escondidos y puntos débiles','look for · see the hidden and weak points'],'nütramka':['conversar · este turno, golpes a la mitad','talk it over · this turn, blows at half']};
+  'kintu':['buscar · ver escondidos y puntos débiles','look for · see the hidden and weak points'],'nütramka':['conversar · este turno, golpes a la mitad','talk it over · this turn, blows at half'],
+  'kewa':['golpear · daño grande a uno','strike · heavy damage to one'],'wirarü':['gritar · daño leve a todos, los asusta','shout · light damage to all, frightens them'],'ütrüftu':['tirar piedras · daño a uno, baja a los que vuelan','throw stones · damage to one, grounds fliers']};
 const KY_PERS={chi:{es:'solo yo («déjame...»)',en:'just me ("let me...")'},yu:{es:'tú y yo, los dos',en:'you and I, the two of us'},'iñ':{es:'todos nosotros (tres o más)',en:'all of us (three or more)'},
   nge:{es:'a otro, a uno solo',en:'to someone else, just one'},mu:{es:'a otros dos',en:'to two others'}};
 const KY_WHY={chi:['-chi es solo para ti: «déjame...». Liwen no entra.','-chi is just you: "let me...". Liwen is left out.'],
@@ -38,9 +49,10 @@ function kyStart(){if(!B)return;B.back=0;B.warned=0;
   if(S.flags&&S.flags.liwen){const mx=Math.max(8,Math.round(maxHP()*.8));B.pt={name:'Liwen',look:'lof_ulcha',ow:'gatherer',max:mx,hp:mx,guard:0,hit:0}}else B.pt=null}
 function kyMenuOpts(en){const o=[];
   if(B.pt)o.push({m:'Iñchiw',g:en?'Do something together with '+B.pt.name+': verb + -yu':'Hacer algo junto con '+B.pt.name+': verbo + -yu',v:'kyyu',dis:B.pt.hp<=0});
+  if(S.flags&&S.flags.ky_kom)o.push({m:'Iñchiñ',g:en?(B.komUsed?'The lof already came (once per fight)':'Call the whole lof: verb + -iñ (once per fight)'):(B.komUsed?'El lof ya vino (1 vez por pelea)':'Llamar a todo el lof: verbo + -iñ (1 vez por pelea)'),v:'kykom',dis:!!B.komUsed||!B.pt||B.pt.hp<=0});
   if(S.flags&&S.flags.kimke)o.push({m:'Kimün',g:en?'Read a wekufü\'s habit (-ke-): its blows at half':'Leer la costumbre de un wekufü (-ke-): sus golpes a la mitad',v:'kyke'});
   return o}
-function kyMenuPick(v){if(v==='kyyu'){kyPickCombo();return true}if(v==='kyke'){kyPickRead();return true}return false}
+function kyMenuPick(v){if(v==='kyyu'){kyPickCombo();return true}if(v==='kyke'){kyPickRead();return true}if(v==='kykom'){kyPickKom();return true}return false}
 
 function kyPickCombo(){
   const en=S.gloss==='en',opts=Object.keys(KY_COMBOS).map(r=>({m:KY_COMBOS[r].m,g:KY_SHORT[r][en?1:0],v:r})).concat([{m:en?'Back':'Volver',v:'x'}]);
@@ -56,7 +68,22 @@ function kyPickEnd(r){const en=S.gloss==='en';{
         return say([L(S.name,r+e+'!','…','…'),N(B.pt.name+' te mira, sin entender. '+w[0],B.pt.name+' looks at you, puzzled. '+w[1])],enemyPhase)}
       kyCombo(r)},true)}}
 
+/* a blow from the two (or from everyone): the same rules as the hero's own words */
+function kyHit(e,d,fx,fxe){const T=ET[e.t];
+  if(e.hidden){fx.push(e.label+' está escondido: no lo alcanzan.');fxe.push(e.label+' is hidden: you cannot reach it.');e.miss=1;return 0}
+  if(e.tall){fx.push(e.label+' está erguido, altísimo: no lo alcanzan.');fxe.push(e.label+' stands tall, towering: you cannot reach it.');e.miss=1;return 0}
+  if(bossBlock(e)){fx.push(e.label+' se cubre: ¡bloquea el golpe!');fxe.push(e.label+' guards: it blocks the blow!');e.miss=1;return 0}
+  if(e.armor){d=Math.max(1,Math.round(d*.25));fx.push(e.label+': el golpe rebota en su coraza.');fxe.push(e.label+': the blow bounces off its crust.')}
+  if(T.thick){d=Math.max(1,Math.round(d/2))}if(e.seals&&e.seals.length){d=Math.min(2,d)}if(e.dreaming){d=Math.min(1,d)}
+  if(e.down){d+=4;e.down=0}
+  e.pend=(e.pend||0)+d;e.hp-=d;fx.push(e.label+' −'+d+'.');fxe.push(e.label+' −'+d+'.');return d}
+function kyAfterHits(lines){say(lines,()=>{for(const e of B.en)if(e.hp<=0&&!e.dead&&!quizPend(e)){e.dead=true;e.fadeT=20}bossSweep();if(!aliveE().some(x=>x.hp>0))return victory();enemyPhase()})}
+const kyHitFx=()=>{for(const e of B.en){const p=epos(e);if(e.pend){spark(p.x,p.y,'#ffe890',12);e.hit=14;pop(p.x,p.y-10,'-'+e.pend,'#ffffff');sfx('hit');if(e.hp<=0&&!quizPend(e)){e.dead=true;e.fadeT=20}e.pend=0}else if(e.miss){pop(p.x,p.y-10,'MISS','#a0c0ff');e.miss=0}}};
+function kyPickTarget(cb){const al=aliveE();if(al.length===1)return cb(al[0]);
+  choose({es:'¿A quién?',en:'Whom?'},al.map(e=>({m:e.label,v:B.en.indexOf(e)})),i=>{B.cursor=null;if(i===null)return battleMenu();cb(B.en[i])},true,false,(i,o)=>{B.cursor=o.v})}
 function kyCombo(r){
+  const c=KY_COMBOS[r];if(c.dmg==='one')return kyPickTarget(e=>kyComboDo(r,e));return kyComboDo(r,null)}
+function kyComboDo(r,tg){
   const c=KY_COMBOS[r],fx=[],fxe=[],al=aliveE(),pt=B.pt;
   const head=L(S.name+' · '+pt.name,r+'yu!',c.hes,'Let\'s '+c.en+', you and I!');
   head.fx=()=>{sfx('cast');B.flash=10;B.heroA=16;spark(LW-40,110,'#ffe890',14)};
@@ -70,8 +97,34 @@ function kyCombo(r){
   else if(r==='kintu'){let h=0;for(const e of al){if(e.hidden){e.hidden=0;e.hideT=0;h++}e.down=1}
     fx.push((h?'¡Los encuentran! ':'')+'Ahora ven sus puntos débiles: el próximo golpe a cada uno pega más.');fxe.push((h?'You find them! ':'')+'Now you see their weak points: the next blow on each one hits harder.')}
   else if(r==='nütramka'){B.warned=1;fx.push('Se cuentan en voz baja lo que viene: este turno los golpes llegan a la mitad.');fxe.push('You whisper to each other what is coming: this turn the blows land at half.')}
+  else if(r==='kewa'){const d=Math.round((atk()+rnd(4)+2)*1.6);fx.push('Golpean los dos a la vez a '+tg.label+'.');fxe.push('You both strike '+tg.label+' at once.');kyHit(tg,d,fx,fxe);const eff=N(fx.join(' '),fxe.join(' '));eff.fx=kyHitFx;return kyAfterHits([head,eff])}
+  else if(r==='wirarü'){const d0=Math.max(2,Math.round((atk()+rnd(3))*.5));fx.push('El grito a dos voces llega a todos.');fxe.push('The two-voice shout reaches them all.');for(const e of al){if(ET[e.t].fly&&e.gr<=0){kyHit(e,Math.max(1,Math.round(d0*.6)),fx,fxe)}else kyHit(e,d0,fx,fxe);if(e.hp>0&&!e.miss)e.fear=Math.max(e.fear||0,1)}
+    const eff=N(fx.join(' '),fxe.join(' '));eff.fx=kyHitFx;return kyAfterHits([head,eff])}
+  else if(r==='ütrüftu'){const d=atk()+rnd(4)+1;if(ET[tg.t].fly&&tg.gr<=0){tg.gr=3;fx.push('Las piedras alcanzan a '+tg.label+' en el aire: baja al suelo.');fxe.push('The stones catch '+tg.label+' in the air: it comes down to the ground.')}
+    kyHit(tg,d,fx,fxe);const eff=N(fx.join(' '),fxe.join(' '));eff.fx=kyHitFx;return kyAfterHits([head,eff])}
   const eff=N(fx.join(' '),fxe.join(' '));
   say([head,eff],enemyPhase)}
+
+/* ---------- Iñchiñ: everyone. The lof comes running once per fight, and the verb takes -iñ ---------- */
+function kyPickKom(){const en=S.gloss==='en',pt=B.pt;
+  const opts=Object.keys(KY_KOM).map(r=>({m:KY_KOM[r].m,g:KY_KOMSHORT[r][en?1:0],v:r})).concat([{m:en?'Back':'Volver',v:'x'}]);
+  choose({m:'___',es:'¿Qué hacemos todos? El lof viene corriendo.',en:'What do we all do? The lof comes running.'},opts,r=>{
+    if(!r||r==='x')return battleMenu();
+    const ends=kyShuf(['chi','yu','iñ','nge','mün']);
+    choose({m:r+'___',es:'¿Quiénes lo hacen? Ahora son muchos.',en:'Who does it? Now there are many.'},ends.map(e=>({m:'-'+e,g:S.hints?G(KY_PERS[e]||{es:'a tres o más (orden)',en:'to three or more (an order)'}):'',v:e})),e=>{
+      if(e===null)return kyPickKom();
+      if(e!=='iñ'){sfx('bad');const w=e==='yu'?['-yu es solo tú y yo. Ahora está todo el lof: somos muchos.','-yu is just you and I. Now the whole lof is here: we are many.']:e==='mün'?['-mün es una orden a otros. El lof no obedece: hace las cosas CON ustedes.','-mün is an order to others. The lof does not obey: it does things WITH you.']:KY_WHY[e];
+        return say([L(S.name,r+e+'!','…','…'),N('La gente del lof se mira, sin entender. '+w[0],'The people of the lof look at each other, puzzled. '+w[1])],enemyPhase)}
+      kyKom(r)},true)},true)}
+function kyKom(r){const c=KY_KOM[r],fx=[],fxe=[],al=aliveE(),pt=B.pt;B.komUsed=1;B.komShow=90;
+  const head=L('Kom che',r+'iñ!',c.hes,'Let\'s '+c.en+', all of us!');head.fx=()=>{sfx('lvl');B.flash=14;B.shake=6;spark(LW-60,100,'#ffe890',24)};
+  S.sp=Math.min(SPMAX,(S.sp||0)+1);
+  if(r==='wirarü'){const d0=Math.round(atk()+rnd(4)+4);fx.push('El grito de todo el lof retumba en el monte.');fxe.push('The shout of the whole lof booms through the forest.');for(const e of al){kyHit(e,ET[e.t].fly&&e.gr<=0?Math.round(d0*.7):d0,fx,fxe);if(e.hp>0&&!e.miss&&!ET[e.t].boss)e.stun=1}
+    const eff=N(fx.join(' '),fxe.join(' '));eff.fx=kyHitFx;return kyAfterHits([head,eff])}
+  if(r==='kewa'){return kyPickTarget(tg=>{const d=Math.round((atk()+rnd(4)+2)*2.6);fx.push('Todo el lof cae sobre '+tg.label+'.');fxe.push('The whole lof falls on '+tg.label+'.');kyHit(tg,d,fx,fxe);const eff=N(fx.join(' '),fxe.join(' '));eff.fx=kyHitFx;kyAfterHits([head,eff])})}
+  if(r==='trawü'){pt.guard=3;B.back=3;fx.push('El lof los rodea en un círculo cerrado: tres turnos de golpes a la mitad.');fxe.push('The lof closes around you in a tight circle: three turns of blows at half.')}
+  if(r==='ülkantu'){S.hp=maxHP();pt.hp=pt.max;pt.mute=0;B.kyFrozen=0;S.curse=0;for(const e of al)e.fear=Math.max(e.fear||0,2);fx.push('Todo el lof canta. Tú y '+pt.name+' sanan del todo; los wekufü retroceden asustados.');fxe.push('The whole lof sings. You and '+pt.name+' heal fully; the wekufü shrink back, afraid.')}
+  say([head,N(fx.join(' '),fxe.join(' '))],enemyPhase)}
 
 function kyPickRead(){
   const en=S.gloss==='en',al=aliveE().filter(e=>!e.hidden);
@@ -107,6 +160,8 @@ function kyRedirect(e,d,fx,fxe,hitsFx){
   return{d}}
 
 function kyDrawPartner(c){const pt=B&&B.pt;if(!pt)return;
+  if(B.komShow>0){B.komShow--;const k=Math.min(1,(90-B.komShow)/20);c.save();c.globalAlpha=Math.min(1,B.komShow/15)*k;   // the lof, come running, behind the two
+    [['kona',LW-112,126],['weaver',LW-124,118],['walker',LW-100,116],['child',LW-134,130]].forEach(([lk,x,y],i)=>{try{const cv=ctCharSprite(lk,'left',Math.floor(frame/8+i)%2?1:0);c.drawImage(cv,x-cv.width/2+Math.round((1-k)*30),y-cv.height)}catch(e){}});c.restore()}
   let cvs=ctCharSpriteBig(pt.look,'left',0);
   /* with the new graphics, Liwen wears the new-art battle figure of a heroine the player did not choose, re-dyed teal, so she has the hero's polish and size */
   if(typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY){const base=heroLook()==='ayelen'?'millaray':'ayelen';
@@ -124,8 +179,9 @@ function kyDrawPartner(c){const pt=B&&B.pt;if(!pt)return;
 function kyDrawPanel(c,px,py,pw){const pt=B&&B.pt;if(!pt)return;
   const tags=[];if(pt.guard>0)tags.push(['trawü',pt.guard]);if(B.back>0)tags.push(['wüñotreka',B.back]);if(B.warned)tags.push(['nütramka',1]);
   if(aliveE().some(e=>e.read>0))tags.push(['kimün',Math.max(...aliveE().map(e=>e.read||0))]);
-  const ph=16+(tags.length?tags.length*8+2:0);R(c,px-1,py-1,pw+2,ph+2,'#000');ctWin(c,px,py,pw,ph);
-  const bw=pw-40,bx=px+34,by=py+7;R(c,bx-1,by-1,bw+2,5,'#181018');R(c,bx,by,bw,3,'#1a3a24');R(c,bx,by,Math.round(bw*Math.max(0,pt.hp)/pt.max),3,pt.hp<=0?'#704040':'#60d080');
+  const ph=Math.max(16,8+Math.ceil(Math.min(16,Math.ceil(pt.max/HPQ))/8)*8+4)+(tags.length?tags.length*8+2:0);R(c,px-1,py-1,pw+2,ph+2,'#000');ctWin(c,px,py,pw,ph);
+  const hearts=Math.min(16,Math.ceil(pt.max/HPQ)),hp=Math.max(0,pt.hp),per=8;
+  for(let i=0;i<hearts;i++){const q=Math.max(0,Math.min(4,hp-i*HPQ)),col=i%per,row=Math.floor(i/per);drawHeart(c,px+34+col*8,py+4+row*8,q)}
   const en=S.gloss==='en';
   OV.push(()=>{txt(pt.name,px+4,py+11,pt.hp<=0?'#a08080':'#ffffff',10);
     tags.forEach(([t,n],i)=>txt(t+'-yu · '+n+(en?(n>1?' turns':' turn'):(n>1?' turnos':' turno')),px+4,py+22+i*8,'#ffe890',8))})}

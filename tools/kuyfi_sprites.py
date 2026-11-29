@@ -9,6 +9,15 @@ import sys, os, json, base64, io
 from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 SRC=os.path.join(ROOT,'art','kuyfi');OUT=os.path.join(ROOT,'src','kuyart.js')
+# grid sheets for the time travel (cols, rows, frame height): fall_<hero> (4x3 tumble/fall/landing), tt_portal (4x2 loop), tt_snow (3x2 burst); tt_tunnel_* are whole pictures
+GRID={'fall_':(4,3,74),'tt_portal':(4,2,72),'tt_snow':(3,2,48)}
+def grid_cells(im,cols,rows):
+    im=key_out(im);w,h=im.size;cw,ch=w//cols,h//rows;out=[]
+    for r in range(rows):
+        for c in range(cols):
+            cell=im.crop((c*cw,r*ch,(c+1)*cw,(r+1)*ch));bb=cell.getbbox()
+            out.append(cell.crop(bb) if bb else None)
+    return out
 BS={'trangli':54,'kuchifilu':52,'llufken':58,'piretrewa':42,'kuruf':56,'tromu':46,'kilkil':40,'aliwen':74,'pirepiru':30,'fiura':60,'ngurufe':58,'ftrewa':64,'ifunche':96,'ftrangli':96}
 MAG=(255,0,255)
 def key_out(im):
@@ -47,6 +56,14 @@ def main(keys):
     for k in keys:
         f=os.path.join(SRC,k+'.png')
         if not os.path.exists(f):print('missing',f);continue
+        g=next((v for pfx,v in GRID.items() if k.startswith(pfx)),None)
+        if k.startswith('tt_tunnel'):
+            im=Image.open(f).convert('RGBA');im=im.resize((max(256,round(im.width*224/im.height)),224),Image.LANCZOS);data['en'][k]=uri(im);data['idl'][k]=[];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':im.width,'ch':im.height,'bw':im.width,'bh':im.height};print(k,'backdrop',im.size);continue
+        if g:
+            cols,rows,hh=g;fr=[fit(c,hh) if c is not None else None for c in grid_cells(Image.open(f),cols,rows)]
+            fr=[c for c in fr if c is not None];
+            if not fr:print('no frames in',f);continue
+            data['en'][k]=uri(fr[0]);data['idl'][k]=[uri(c) for c in fr];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':fr[0].width+6,'ch':fr[0].height+4,'bw':fr[0].width,'bh':fr[0].height};print(k,'grid frames',len(fr),fr[0].size);continue
         fr=cells(Image.open(f))
         if not fr:print('no figure found in',f);continue
         bs=BS.get(k,44);base=fit(fr[0],bs)

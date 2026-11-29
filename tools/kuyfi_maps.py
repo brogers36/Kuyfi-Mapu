@@ -44,6 +44,11 @@ g.put(12,11,'#');g.put(31,4,'#')
 g.hline(13,21,26,'#');g.put(21,12,'#');g.put(26,12,'#')   # the sheep pen: a low stone wall, open at the top
 g.scatter('"',8,11,(1,9,33,13))
 g.put(27,12,'.');g.put(15,11,'R');g.put(21,3,'R')
+g.rect(19,5,30,7,'Y')                    # the palin cancha
+g.ruka(2,6)                              # a family ruka, door (3,7)
+g.ruka(18,11)                            # the palin players' ruka, door (19,12)
+g.ruka(30,9)                             # the trader's ruka, door (31,10)
+g.put(31,4,'.')
 M['k_lof']=g.rows()
 
 # ---- Pire mawida, the snow forest: 32x15. exits: south (cols 16-17) -> lof, east (row 7) -> the hill

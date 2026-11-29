@@ -15,7 +15,7 @@ ET.piretrewa={name:'pire trewa',hp:16,atk:5,xp:9,gold:[4,7],bs:42,pack:1};
 ET.kuruf={name:'kürüf wekufü',hp:18,atk:6,xp:12,gold:[6,9],bs:56,fly:true,gust:1};
 ET.tromu={name:'tromü wekufü',hp:22,atk:5,xp:11,gold:[6,9],bs:46,forget:1};
 ET.kilkil={name:'kilkil',hp:14,atk:6,xp:10,gold:[5,8],bs:40,fly:true,cry:1};
-ET.aliwen={name:'aliwen wekufü',hp:38,atk:9,xp:26,gold:[12,16],bs:74,tower:true,snow:1};
+ET.aliwen={name:'aliwen wekufü',hp:38,atk:7,xp:26,gold:[12,16],bs:74,tower:true,snow:1};
 ET.pirepiru={name:'pire piru',hp:7,atk:3,xp:3,gold:[1,3],bs:32,snow:1,swarm:1};
 ET.fiura={name:'Fiura',hp:80,atk:9,xp:70,gold:[40,40],bs:60,mini:1,breath:1};
 ET.ngurufe={name:'Weñefe ngürü',hp:70,atk:8,xp:60,gold:[36,40],bs:58,mini:1,hide:1,thief:1};
@@ -236,7 +236,7 @@ function kySheepTalk(e){const F=S.flags;if(!F.ky_sheep_ask)return say([L('Ufisa'
       say([L(nm(),'Wüñotrekayu!','¡Volvamos, tú y yo!','Let\'s go back, you and I!'),N('La oveja se te pega a las piernas y echa a andar hacia el lof. Llevas '+F.ky_sheep+' de 3.','The sheep presses against your legs and sets off toward the lof. You have '+F.ky_sheep+' of 3.')])},true))}
 {const _at=animalTalk;animalTalk=function(e){if(e&&e.talk)return e.talk(e);return _at.apply(this,arguments)}}
 function kyTraderTalk(){if(!S.flags.liwen)return say([L('Trafkintufe','Mari mari.','Hola.','Hello.'),N('Un hombre con un fardo de cosas para cambiar espera junto al camino.','A man with a bundle of things to trade waits by the road.')]);shop('pukem')}
-function kyPalinTalk(){say([L('Weche','Palituaiñ!','¡Juguemos palín!','Let\'s play palin!'),N('Dos jóvenes se pasan la bola con los wiño sobre la nieve pisada. Cuando el lof esté tranquilo, dicen, habrá palín de verdad.','Two young men pass the ball with their wiño on the trodden snow. When the lof is at peace, they say, there will be a real palin.')])}
+function kyPalinTalk(){if(S.flags.liwen)return palinTalk();say([L('Palife','Palituaiñ?','¿Jugamos palín?','Shall we play palin?'),N('El palife te mira de arriba abajo. «Cuando seas del lof», dice.','The palife looks you up and down. "When you are one of the lof," he says.')])}
 function kyGrandmaTalk(){say([L('Papay','Füwkülen.','Estoy hilando.','I am spinning.'),N('Una anciana hace girar el külliw y canta bajito. Es la misma canción de Liwen.','An old woman turns the külliw and sings softly. It is the same song as Liwen\'s.')])}
 function kyMotherTalk(){say([L('Ñuke','Umawtunge, pichi che.','Duerme, niño.','Sleep, child.'),N('Una madre mece a su guagua en el kupülwe y le canta para que duerma.','A mother rocks her baby in the kupülwe and sings it to sleep.')])}
 function kyDogTalk(){say([L('Trewa','Wau!','¡Guau!','Woof!'),N('El perro del lof te huele las manos, desconfiado, y después mueve la cola.','The lof\'s dog sniffs your hands, wary, and then wags its tail.')])}
