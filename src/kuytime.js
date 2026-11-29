@@ -107,11 +107,13 @@ function kyTimeTravel(done){
   let wx=LW/2,wy=LH/2;{let px=-1,py=-1;for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(grid[y][x]==='@'){px=x;py=y}if(px>=0){wx=px*T-CAM.x+8;wy=py*T-CAM.y+VY+9}}
   const heroCv=(()=>{try{return ctCharSprite(heroLook(),'down',0)}catch(e){return null}})();
   /* art drawn for this sequence, when it has arrived (docs/Kuyfi_Mapu_viaje_Gemini.docx): the hero's tumble, the whirl, the tunnel, the snow burst */
-  const GA=(typeof GEMI!=='undefined'&&GEM_ON&&GEM_READY)?GEMI:null;
-  const FALL=GA&&GA.idl&&GA.idl['fall_'+heroLook()]&&GA.idl['fall_'+heroLook()].length>=12?GA.idl['fall_'+heroLook()]:null;
-  const PORTAL=GA&&GA.idl&&GA.idl.tt_portal&&GA.idl.tt_portal.length>=4?GA.idl.tt_portal:null;
-  const TUN=GA&&GA.en&&GA.en.tt_tunnel_cold?[GA.en.tt_tunnel_cold,GA.en.tt_tunnel_warm||GA.en.tt_tunnel_cold]:null;
-  const SNOWB=GA&&GA.idl&&GA.idl.tt_snow&&GA.idl.tt_snow.length>=4?GA.idl.tt_snow:null;
+  /* the journey's art is the only art for this sequence, so it is used whether or not the classic graphics are chosen; an image counts once it has loaded */
+  const GA=(typeof GEMI!=='undefined')?GEMI:null,okI=i=>i&&i.complete&&i.naturalWidth>0,okL=l=>l&&l.length&&l.every(okI);
+  try{if(typeof auInit==='function')auInit();if(typeof AU!=='undefined'&&AU.c&&AU.c.state==='suspended')AU.c.resume()}catch(e){}
+  const FALL=GA&&GA.idl&&okL(GA.idl['fall_'+heroLook()])&&GA.idl['fall_'+heroLook()].length>=12?GA.idl['fall_'+heroLook()]:null;
+  const PORTAL=GA&&GA.idl&&okL(GA.idl.tt_portal)&&GA.idl.tt_portal.length>=4?GA.idl.tt_portal:null;
+  const TUN=GA&&GA.en&&okI(GA.en.tt_tunnel_cold)?[GA.en.tt_tunnel_cold,okI(GA.en.tt_tunnel_warm)?GA.en.tt_tunnel_warm:GA.en.tt_tunnel_cold]:null;
+  const SNOWB=GA&&GA.idl&&okL(GA.idl.tt_snow)&&GA.idl.tt_snow.length>=4?GA.idl.tt_snow:null;
   const fallFr=i=>FALL?FALL[Math.max(0,Math.min(FALL.length-1,i))]:null;
   const heroHurt=(()=>{try{return ctCharSprite(heroLook(),'down',0)}catch(e){return heroCv}})();
   /* the hero's place on the present picture is painted over with the floor beside it, so only the dragged figure is seen */

@@ -102,5 +102,5 @@ requestAnimationFrame(loop);
 
 /* reveal: wait until the screen has its real size and the title art is ready (at most 3 s), then fade the menu in */
 (function(){const t0=Date.now();const go=()=>{fit();requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('boot')))};
-  const wait=()=>{const ok=(typeof GEM_READY==='undefined'||GEM_READY)&&(typeof paintedBG!=='function'||paintedBG('cut_dusk'));
+  const wait=()=>{const ok=(typeof GEM_READY==='undefined'||GEM_READY)&&(typeof KYART_READY==='undefined'||KYART_READY)&&(typeof paintedBG!=='function'||paintedBG('cut_dusk'));
     if(ok||Date.now()-t0>3000)go();else setTimeout(wait,60)};wait()})();
