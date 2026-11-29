@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='7186b7c-202611282141';
+window.KEWUN_BUILD='378f9b1-202611282150';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -10721,70 +10721,82 @@ MAPS.k_winkul.sbt={t:['12,2','13,2','12,3'],boss:'ftrangli',flag:'ky_sb1',req:'k
    ============================================================ */
 let KY_HIDEHERO=false;
 {const _dch=drawChar;drawChar=function(c,look){if(KY_HIDEHERO&&look===heroLook())return;return _dch.apply(this,arguments)}}
-/* the sound of the journey: music and effects scheduled once on the WebAudio clock, in step with the five phases.
-   Everything runs through a hall reverb and a compressor so it sits as one piece rather than a row of blips.
-   pull: a low D pedal and wind, a heartbeat drum slowing the breath; shatter: a reverse swell into a deep impact;
-   tunnel: a driving kultrun pulse that quickens, a bass ostinato, swelling chords (Dm, Bb, Gm, A) with an arpeggio
-   and a slow melody over them, the chord turning warm when the ages turn; white-out: a riser and a crash into silence;
-   gathering: the resolution, D major, with a falling shimmer; landing: whistle, impact, crunch, wind dying away. */
+/* the sound of the journey: a metal score and effects scheduled once on the WebAudio clock, in step with the five phases.
+   Two amps (a heavy rhythm amp and a brighter lead amp: drive into a hard clipper, then cabinet EQ), a hall reverb and a compressor
+   glue it. pull: a feedback swell on the low D and a kick that quickens; shatter: a crash and a power-chord stab;
+   tunnel: a palm-muted riff in drop D (D D D F / D D D Eb, then the tritone bar) on a kit that goes from 150 to 215 bpm,
+   double kick from the warm half, power chords D5 Bb5 G5 A5 over it, a tremolo-picked lead carrying the melody, a china on the turn,
+   a blast and a riser into the white; gathering: one open D5 ringing out; landing: whistle, impact, the last crash, wind. */
 function kyTravelSound(P){
   if(typeof AU==='undefined'||!AU.c||AU.muted||!AU.sfx)return null;
   const c=AU.c,t0=c.currentTime+.05,nodes=[];
   const src=mk=>{const n=mk();nodes.push(n);return n};
-  /* bus: dry + hall reverb → compressor → the game's sfx bus */
-  const comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.01;comp.release.value=.25;comp.connect(AU.sfx);
-  const G=c.createGain();G.gain.value=1.4;G.connect(comp);
-  const rev=c.createConvolver();{const L=Math.floor(c.sampleRate*2.2),ir=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6)*(i<400?i/400:1)}rev.buffer=ir}
-  const wet=c.createGain();wet.gain.value=.4;G.connect(rev);rev.connect(wet);wet.connect(comp);
+  const comp=c.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=10;comp.ratio.value=5;comp.attack.value=.006;comp.release.value=.2;comp.connect(AU.sfx);
+  const G=c.createGain();G.gain.value=1.15;G.connect(comp);
+  const rev=c.createConvolver();{const L=Math.floor(c.sampleRate*1.8),ir=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3)*(i<300?i/300:1)}rev.buffer=ir}
+  const wet=c.createGain();wet.gain.value=.28;G.connect(rev);rev.connect(wet);wet.connect(comp);
+  const amp=(drive,hpF,midF,midG,lpF,out)=>{const pre=c.createGain();pre.gain.value=drive;const ws=c.createWaveShaper();{const n=2048,cv=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;cv[i]=Math.tanh(x*20+.15)*.85-Math.tanh(.15)*.85}ws.curve=cv;ws.oversample='2x'}
+    const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=hpF;const mid=c.createBiquadFilter();mid.type='peaking';mid.frequency.value=midF;mid.Q.value=.9;mid.gain.value=midG;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=lpF;lp.Q.value=.8;
+    const og=c.createGain();og.gain.value=out;pre.connect(ws);ws.connect(hp);hp.connect(mid);mid.connect(lp);lp.connect(og);og.connect(G);return pre};
+  const RH=amp(4,80,700,6,3800,.22),LD=amp(3,300,1800,7,5200,.14);
   const noise=(at,dur,vol,type,f0,f1,q,atk)=>{const n=src(()=>c.createBufferSource());n.buffer=AU.noise;n.loop=true;const f=c.createBiquadFilter();f.type=type||'lowpass';f.Q.value=q||.7;f.frequency.setValueAtTime(f0,at);if(f1)f.frequency.exponentialRampToValueAtTime(f1,at+dur);
     const g=c.createGain();g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(vol,at+(atk!==undefined?atk:Math.min(.4,dur*.3)));g.gain.setValueAtTime(vol,at+dur*.8);g.gain.exponentialRampToValueAtTime(.0001,at+dur);n.connect(f);f.connect(g);g.connect(G);n.start(at,Math.random()*.5);n.stop(at+dur+.05)};
-  const osc=(at,dur,vol,type,f0,f1,atk,vib,det,lp)=>{const o=src(()=>c.createOscillator());o.type=type;if(det)o.detune.value=det;o.frequency.setValueAtTime(f0,at);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,at+dur);
+  const osc=(at,dur,vol,type,f0,f1,atk,vib,det,lp,dest)=>{const o=src(()=>c.createOscillator());o.type=type;if(det)o.detune.value=det;o.frequency.setValueAtTime(f0,at);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,at+dur);
     const g=c.createGain();g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(vol,at+(atk||.05));g.gain.setValueAtTime(vol,at+dur*.8);g.gain.exponentialRampToValueAtTime(.0001,at+dur);
     if(vib){const l=src(()=>c.createOscillator()),lg=c.createGain();l.frequency.value=vib[0];lg.gain.value=vib[1];l.connect(lg);lg.connect(o.frequency);l.start(at);l.stop(at+dur+.05)}
-    let out=g;if(lp){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(lp[0],at);f.frequency.exponentialRampToValueAtTime(lp[1],at+dur);f.Q.value=1.5;o.connect(f);f.connect(g)}else o.connect(g);
-    out.connect(G);o.start(at);o.stop(at+dur+.05)};
-  /* a thick pad: each note as three detuned saws under a lowpass that opens with the swell */
-  const pad=(at,dur,notes,vol,lp0,lp1)=>{for(const f of notes)for(const d of[-9,0,9])osc(at,dur,vol/3,'sawtooth',f,f,Math.min(.6,dur*.3),null,d,[lp0||400,lp1||1800])};
-  const drum=(at,vol)=>{osc(at,.3,vol,'sine',130,38,.004);noise(at,.14,vol*.5,'lowpass',900,150,1,.004);noise(at,.05,vol*.25,'highpass',3000,3000,1,.002)};
+    if(lp){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(lp[0],at);f.frequency.exponentialRampToValueAtTime(lp[1],at+dur);f.Q.value=1.2;o.connect(f);f.connect(g)}else o.connect(g);
+    g.connect(dest||G);o.start(at);o.stop(at+dur+.05)};
+  /* the rhythm guitar: a power chord (root, fifth, octave) of detuned saws into the heavy amp; mute: short and choked by a closing filter */
+  const chord=(at,dur,f,vol,mute)=>{for(const r of[1,1.5,2])for(const d of[-6,6])osc(at,dur,vol*(r===1?.5:.3),'sawtooth',f*r,f*r,.004,null,d,mute?[2200,350]:[5000,2500],RH)};
+  const lead=(at,dur,f,vol)=>{for(const d of[-4,4])osc(at,dur,vol,'sawtooth',f,f,.004,[6,f*.01],d,null,LD)};
+  const kick=(at,vol)=>{osc(at,.22,vol,'sine',150,40,.002);noise(at,.03,vol*.4,'lowpass',2500,800,1,.001)};
+  const snare=(at,vol)=>{osc(at,.12,vol*.6,'triangle',210,120,.002);noise(at,.16,vol,'bandpass',1800,900,.8,.002);noise(at,.09,vol*.5,'highpass',5000,5000,1,.002)};
+  const hat=(at,vol,open)=>noise(at,open?.3:.05,vol,'highpass',7000,7000,1,.002);
   const crash=(at,vol,dur)=>{noise(at,dur||1.6,vol,'highpass',3500,6000,.8,.01);noise(at,(dur||1.6)*.6,vol*.6,'bandpass',5000,9000,1.5,.01)};
+  const china=(at,vol)=>{noise(at,.9,vol,'bandpass',3200,2200,.6,.004);noise(at,.5,vol*.7,'highpass',6000,8000,1,.004)};
   const boom=(at,vol)=>{osc(at,1.1,vol,'sine',95,26,.005);osc(at,.5,vol*.5,'triangle',60,30,.005);noise(at,.9,vol*.7,'lowpass',500,45,1,.005);noise(at+.01,.25,vol*.5,'highpass',1500,900,1,.002)};
-  const D2=73.42,A2=110,Bb2=116.54,G2=98,D3=146.83,F3=174.61,G3=196,A3=220,Bb3=233.08,Cs3=138.59,E3=164.81,C4=261.63,D4=293.66,E4=329.63,F4=349.23,Fs3=185,Fs4=369.99,G4=392,A4=440,Bb4=466.16,C5=523.25,D5=587.33,F5=698.46,A5=880;
+  const D1=36.71,D2=73.42,Eb2=77.78,F2=87.31,G2=98,Ab2=103.83,A2=110,Bb2=116.54,C3=130.81,D3=146.83,F3=174.61,G3=196,A3=220,Bb3=233.08,C4=261.63,D4=293.66,F4=349.23,G4=392,A4=440,Bb4=466.16,C5=523.25,D5=587.33,F5=698.46;
   const [p0,p1,p2,p3,p4]=P;
-  /* 0. the pull */
-  osc(t0,p0+.3,.26,'sine',36.7,36.7,1.5);pad(t0,p0+.4,[D2,A2,D3],.16,200,900);osc(t0+.2,p0,.06,'sawtooth',D3,D3,1.2,[.4,3],0,[300,1400]);
-  noise(t0,p0+.3,.12,'lowpass',200,2200,.7);noise(t0+p0*.4,p0*.65,.06,'bandpass',700,3000,2);
-  for(let i=0,tt=t0+.5;tt<t0+p0;i++){drum(tt,.22+i*.03);tt+=Math.max(.28,.75-i*.06)}   // the heartbeat quickens
-  noise(t0+p0-1.2,1.2,.3,'highpass',800,6000,.8,1.1);osc(t0+p0-1.2,1.2,.1,'sawtooth',A2,A3,1.1,null,0,[400,3000]);   // reverse swell into the break
-  /* 1. the shatter */
-  boom(t0+p0,.8);crash(t0+p0,.35,1.2);for(let i=0;i<22;i++)osc(t0+p0+Math.random()*.5,.25,.045,'triangle',2000+Math.random()*3500,700,.003);
-  osc(t0+p0+.1,1.2,.2,'sine',D2,D2*.5,.01);
-  /* 2. the tunnel: tempo from 132 to 200 bpm */
-  const T2=t0+p1,DUR=p2-p1,beats=[];{let tt=T2+.25;while(tt<T2+DUR-.4){beats.push(tt);const k=(tt-T2)/DUR;tt+=60/(132+k*68)/2}}
-  beats.forEach((bt,i)=>{const k=(bt-T2)/DUR;if(i%2===0)drum(bt,.28+k*.14);else noise(bt,.06,.08+k*.06,'highpass',4000,4000,1,.003);if(i%8===4)noise(bt,.12,.14,'bandpass',1800,1800,2,.003)});
-  const CH=[[D3,F3,A3],[Bb2,D3,F3],[G2,Bb2,D3],[A2,Cs3,E3]],ARP=[[D4,F4,A4,D5],[Bb3,D4,F4,Bb4],[G3,Bb3,D4,G4],[A3,Cs3*2,E4,A4]],cl=DUR/4;
-  CH.forEach((ch,i)=>{const at=T2+i*cl;pad(at,cl+.4,ch,.26,500+i*300,2200+i*500);osc(at,cl,.24,'sine',ch[0]/2,ch[0]/2,.03);osc(at,cl,.07,'sawtooth',ch[0]/2,ch[0]/2,.03,null,0,[200,600])});
-  let bi=0;beats.forEach((bt,i)=>{const k=(bt-T2)/DUR,ci=Math.min(3,Math.floor(k*4)),a=ARP[ci],n=a[i%4],hi=i%8>=4?2:1;osc(bt,.16,.075+k*.05,'square',n*hi/2,n*hi/2,.004,null,0,[1200+k*2500,800]);osc(bt+.02,.12,.05,'triangle',n*2,n*2,.004);
-    if(k>.5&&i%2===0)osc(bt,.2,.05,'sawtooth',n,n,.004,null,6,[1800,800])});
-  /* the slow melody over it all, sung by a soft lead with vibrato */
-  [[0,D5,1.6],[1.6,C5,.7],[2.3,A4,1.4],[3.7,F4,.9],[4.6,G4,.9],[5.5,A4,1.1],[6.6,D5,.8]].forEach(([o,f,d])=>{osc(T2+o,d,.22,'triangle',f,f,.08,[5.5,f*.012]);osc(T2+o,d,.05,'sawtooth',f,f,.1,[5.5,f*.012],5,[900,1600])});
-  noise(T2,DUR,.09,'lowpass',250,5000,.7);noise(T2,DUR,.035,'bandpass',500,4000,3);osc(T2,DUR,.1,'sawtooth',D2*.5,D2,2,[7,3],0,[80,500]);   // the whoosh under everything
-  /* the ages turn: a bright swell and a deep bell on the warm chord */
-  {const mid=T2+DUR*.5;crash(mid,.1,.7);osc(mid,1.8,.16,'sine',Bb3,Bb3,.01,[.3,2]);osc(mid,1.4,.08,'sine',Bb3*2.76,Bb3*2.76,.005);osc(mid,.9,.14,'sine',Bb2*.5,Bb2*.5,.02)}
-  /* the white-out: riser, drum roll, crash */
-  noise(T2+DUR-1.2,1.2,.22,'highpass',800,7000,.8,1.1);osc(T2+DUR-1.6,1.6,.16,'sawtooth',A3,A4*2,1.5,null,0,[500,5000]);
-  for(let i=0;i<14;i++)drum(T2+DUR-.9+i*i*.0046+i*.03,.18+i*.02);
-  crash(T2+DUR-.02,.5,2.4);boom(T2+DUR,.6);
-  /* 3. the past assembles: the resolution */
-  pad(t0+p2,p3-p2+1.2,[D3,Fs3,A3,D4],.22,1200,2600);osc(t0+p2,p3-p2+1.2,.18,'sine',D2,D2,.05);
-  [D5*2,A5,Fs4*2,D5,A4,Fs4,D4].forEach((f,i)=>{osc(t0+p2+.1+i*.2,.9,.08,'triangle',f,f,.005);osc(t0+p2+.1+i*.2,.6,.03,'sine',f*2,f*2,.005)});
-  noise(t0+p2,p3-p2,.05,'bandpass',3000,900,1.5);
+  /* 0. the pull: feedback swell and a quickening kick */
+  osc(t0,p0+.3,.3,'sine',D1,D1,1.5);chord(t0,p0+.5,D2,.25,false);osc(t0+.3,p0+.2,.12,'sawtooth',D3*2,D3*2*1.01,2.2,[5,4],0,null,LD);   // the note feeding back, drifting sharp
+  noise(t0,p0+.3,.1,'lowpass',200,2200,.7);
+  for(let i=0,tt=t0+.5;tt<t0+p0;i++){kick(tt,.4+i*.04);if(i%2)hat(tt,.08);tt+=Math.max(.24,.72-i*.06)}
+  noise(t0+p0-1.2,1.2,.3,'highpass',800,6000,.8,1.1);osc(t0+p0-1.2,1.2,.1,'sawtooth',A2,A3,1.1,null,0,[400,3000]);
+  /* 1. the shatter: crash and a stab */
+  boom(t0+p0,.8);crash(t0+p0,.45,1.4);chord(t0+p0,.9,D2,.5,false);kick(t0+p0,.6);snare(t0+p0+.01,.5);
+  for(let i=0;i<22;i++)osc(t0+p0+Math.random()*.5,.25,.04,'triangle',2000+Math.random()*3500,700,.003);
+  chord(t0+p0+1.1,.5,Eb2,.4,false);kick(t0+p0+1.1,.5);chord(t0+p0+1.55,.45,D2,.4,false);kick(t0+p0+1.55,.5);snare(t0+p0+1.55,.4);   // two stabs answer the break
+  /* 2. the tunnel: 16ths at 150 rising to 215 bpm */
+  const T2=t0+p1,DUR=p2-p1,st=[];{let tt=T2+.1;while(tt<T2+DUR-.35){st.push(tt);const k=(tt-T2)/DUR;tt+=60/(150+k*65)/4}}
+  const RIFF=[[D2,1],[D2,1],[D2,1],[F2,0],[D2,1],[D2,1],[D2,1],[Eb2,0],[D2,1],[D2,1],[D2,1],[G2,0],[D2,1],[D2,1],[Ab2,0],[G2,0]];
+  const ROOTS=[D2,Bb2,G2,A2];
+  st.forEach((bt,i)=>{const k=(bt-T2)/DUR,bar=Math.floor(i/16),n=RIFF[i%16],ci=Math.min(3,Math.floor(k*4)),v=.3+k*.15;
+    chord(bt,n[1]?.11:.2,n[0],v,!!n[1]);osc(bt,n[1]?.1:.18,.22,'square',n[0]/2,n[0]/2,.004,null,0,[300,120]);   // riff and the bass under it
+    if(i%16===0||i%16===8)chord(bt,60/(150+k*65)*2,ROOTS[ci]*(i%16===8&&ci===3?1.06:1),.14,false);   // the chord ringing behind, A5 pushing up to Bb5 on its back half
+    if(i%4===0)kick(bt,.55);else if(k>.5&&i%2===0)kick(bt,.45);   // double kick from the warm half
+    if(i%8===4)snare(bt,.5);if(i%2===0)hat(bt,.07+k*.04,false);if(i%16===14)hat(bt,.1,true);
+    if(bar>0&&i%16===15&&k>.5){kick(bt,.5)}
+  });
+  /* the lead: the melody, tremolo-picked in 16ths and 32nds as it speeds up */
+  const MEL=[[0,D4,1.6],[1.6,C4,.7],[2.3,A3,1.4],[3.7,F4,.9],[4.6,G4,.9],[5.5,A4,1.1],[6.6,D5,.8]];
+  MEL.forEach(([o,f,d])=>{const at=T2+o,k=o/DUR,step=60/(150+k*65)/(k>.5?8:4);for(let tt=0;tt<d-.02;tt+=step)lead(at+tt,step*1.1,f,.16+k*.06);osc(at,d,.08,'triangle',f*2,f*2,.05,[6,f*.02],0,null,LD)});
+  noise(T2,DUR,.07,'lowpass',250,5000,.7);osc(T2,DUR,.08,'sawtooth',D1,D2,2,[7,3],0,[80,500]);
+  /* the ages turn */
+  {const mid=T2+DUR*.5;china(mid,.4);chord(mid,.8,Bb2,.45,false);kick(mid,.6);osc(mid,1.4,.12,'sine',Bb3,Bb3,.01,[.3,2])}
+  /* the white-out: blast beat, riser, crash */
+  {const bs=T2+DUR-.95;for(let i=0;i<16;i++){const tt=bs+i*.055;kick(tt,.5);if(i%2)snare(tt,.45);hat(tt,.08,false)}
+    noise(T2+DUR-1.2,1.2,.22,'highpass',800,7000,.8,1.1);lead(T2+DUR-1.2,1.2,D5,.14);osc(T2+DUR-1.2,1.2,.1,'sawtooth',A3,A4*2,1.1,null,0,[500,5000],LD);
+    crash(T2+DUR-.02,.55,2.4);boom(T2+DUR,.7);china(T2+DUR,.3)}
+  /* 3. the past assembles: one open chord ringing out */
+  chord(t0+p2,p3-p2+1.4,D2,.3,false);osc(t0+p2,p3-p2+1.4,.2,'sine',D1,D1,.05);kick(t0+p2,.6);crash(t0+p2,.3,2);
+  [D5*2,A4*2,F4*2*1.0595,D5,A4,F4*1.0595,D4].forEach((f,i)=>lead(t0+p2+.15+i*.2,.5,f,.08));   // falling shimmer, in D major now
   /* 4. the landing */
   const L=t0+p3,fallD=(p4-p3)*.25;
-  noise(L,fallD,.3,'bandpass',500,3000,1.5,.05);osc(L,fallD,.12,'sine',1600,350,.02);osc(L,fallD,.06,'sawtooth',800,180,.02,null,0,[1500,600]);
-  boom(L+fallD,.9);noise(L+fallD+.02,.22,.35,'highpass',2000,2000,1,.002);noise(L+fallD+.05,.35,.18,'bandpass',1200,500,1,.01);   // impact and the crunch of snow
-  pad(L+fallD+.3,p4-p3-fallD+.6,[D3,A3],.08,300,700);noise(L+fallD+.3,p4-p3-fallD+.5,.07,'lowpass',600,220);
+  noise(L,fallD,.3,'bandpass',500,3000,1.5,.05);osc(L,fallD,.12,'sine',1600,350,.02);
+  boom(L+fallD,.9);kick(L+fallD,.7);crash(L+fallD,.35,1.6);chord(L+fallD,.7,D2,.35,false);noise(L+fallD+.02,.22,.35,'highpass',2000,2000,1,.002);noise(L+fallD+.05,.35,.18,'bandpass',1200,500,1,.01);
+  noise(L+fallD+.3,p4-p3-fallD+.5,.07,'lowpass',600,220);
   return {stop(fade){const t=c.currentTime;G.gain.cancelScheduledValues(t);G.gain.setValueAtTime(G.gain.value,t);G.gain.linearRampToValueAtTime(.0001,t+(fade||.25));wet.gain.linearRampToValueAtTime(.0001,t+(fade||.25)+1);for(const n of nodes){try{n.stop(t+(fade||.25)+.05)}catch(e){}}},
-    tick(){osc(c.currentTime,.04,.035,'square',2400,2400,.003)}}}
+    tick(){osc(c.currentTime,.04,.03,'square',2400,2400,.003)}}}
 function kyTimeTravel(done){
   const cvG=document.getElementById('cv'),rc=cvG.getBoundingClientRect();
   const ov=document.createElement('canvas');ov.width=LW;ov.height=LH;ov.id='kytt';
