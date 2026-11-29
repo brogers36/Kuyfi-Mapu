@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='2de8071-202611282109';
+window.KEWUN_BUILD='a61fe48-202611282119';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -10756,21 +10756,29 @@ function kyTimeTravel(done){
   const SH=16,shards=[];for(let y=0;y<LH;y+=SH)for(let x=0;x<LW;x+=SH)shards.push({x,y,a:Math.random()*Math.PI*2,d:Math.hypot(x+8-wx,y+8-wy),rot:(Math.random()-.5)*6,del:Math.random()*.35});
   const WORDS=['pukem','pewün','walüng','rimü','kütral','ruka','chillka','kuku','cheche','lof','mapu','kewün','nemül','dungun','ül','pire','mawün','antü','küyen','wünelfe','ngen','kimün','amuyu','küpange','kellueyu'];
   const fly=[];for(let i=0;i<26;i++)fly.push({w:WORDS[i%WORDS.length],a:Math.random()*Math.PI*2,z:Math.random(),sp:.004+Math.random()*.004});
+  const dust=[];for(let i=0;i<40;i++)dust.push({a:Math.random()*Math.PI*2,r:40+Math.random()*110,v:.5+Math.random()*.9,s:1+(Math.random()<.3?1:0),born:Math.floor(Math.random()*P0*.5)});
   const flakes=[];for(let i=0;i<90;i++)flakes.push({x:Math.random()*LW,y:Math.random()*LH,v:.2+Math.random()*.5,d:Math.random()*6});
+  const motes=[];for(let i=0;i<70;i++)motes.push({a:Math.random()*Math.PI*2,z:Math.random(),sp:.004+Math.random()*.008});
   const SEAS=['pukem','rimü','walüng','pewün'];   // the year, backwards
+  let lastYr=-1,yrPop=0;
   let past=null,landX=0,landY=0,puff=[];
   if(typeof sfx==='function')sfx('cast');
   function drawHeroAt(x,y,rot,sc,img){img=img||heroCv;if(!img)return;c.save();c.translate(x,y);c.rotate(rot);c.scale(sc,sc);c.drawImage(img,-img.width/2,-img.height/2);c.restore()}
   function frame(){if(fin)return;t++;
     c.clearRect(0,0,LW,LH);
     if(t<P0){ /* 0. the pull */
-      const k=t/P0,shake=Math.round(k*k*5);
-      c.drawImage(now,Math.round((Math.random()-.5)*shake),Math.round((Math.random()-.5)*shake));
-      c.drawImage(floor[0],hx0,hy0-2);
+      const k=t/P0,shake=k*k*5,ox=Math.round((Math.sin(t*1.7)*.7+Math.sin(t*4.3)*.3)*shake),oy=Math.round((Math.cos(t*2.1)*.7+Math.sin(t*5.1+1)*.3)*shake);
+      c.drawImage(now,ox,oy);
+      c.drawImage(floor[0],hx0+ox,hy0-2+oy);
+      /* the hall darkens from the edges in */
+      {const g=c.createRadialGradient(wx,wy,40,wx,wy,230);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(5,3,15,'+(.7*k)+')');c.fillStyle=g;c.fillRect(0,0,LW,LH)}
       /* the whirl grows and darkens the hall */
       const g=c.createRadialGradient(wx,wy,2,wx,wy,30+k*90);g.addColorStop(0,'rgba(40,20,70,'+(.75*k)+')');g.addColorStop(.5,'rgba(60,40,110,'+(.35*k)+')');g.addColorStop(1,'rgba(10,8,30,0)');c.fillStyle=g;c.fillRect(0,0,LW,LH);
-      if(PORTAL){const im=PORTAL[Math.floor(t/5)%PORTAL.length],sc=.45+k*.75,w=im.width*sc,h=im.height*sc;c.save();c.globalAlpha=Math.min(1,.4+k);c.drawImage(im,wx-w/2,wy-h/2,w,h);c.restore()}
+      if(PORTAL){const im=PORTAL[Math.floor(t/5)%PORTAL.length],sc=(.45+k*.75)*(1+.04*Math.sin(t*.2)),w=im.width*sc,h=im.height*sc;c.save();c.translate(wx,wy);c.rotate(-t*.01*(1+k));c.globalAlpha=Math.min(1,.4+k);c.drawImage(im,-w/2,-h/2,w,h);c.restore()}
       else for(let i=0;i<8;i++){const a=t*.09+i*Math.PI/4,r=6+i*5*k;c.strokeStyle='rgba(200,180,255,'+(.5*k)+')';c.lineWidth=1;c.beginPath();c.arc(wx,wy,r,a,a+2.2);c.stroke()}
+      /* dust and snow off the floor stream into the whirl along a spiral */
+      for(const d of dust){if(t<d.born)continue;d.r-=d.v*(1+k*2);d.a+=.06+k*.08;if(d.r<3){d.r=90+Math.random()*60;d.a=Math.random()*Math.PI*2}
+        const x=wx+Math.cos(d.a)*d.r,y=wy+Math.sin(d.a)*d.r*.7,al=Math.min(1,(150-d.r)/60)*k;c.fillStyle='rgba(225,215,245,'+(al*.8)+')';c.fillRect(Math.round(x),Math.round(y),d.s,d.s)}
       /* stolen endings spiral out of the whirl and are sucked back in */
       c.font='bold 8px monospace';c.textAlign='center';c.textBaseline='middle';
       for(const s of spir){if(t<s.born)continue;s.r+=s.v;s.a+=s.sp;if(s.r>70+Math.random()*30){s.r=0;s.a=Math.random()*Math.PI*2}
@@ -10778,13 +10786,15 @@ function kyTimeTravel(done){
       c.textAlign='start';
       /* the hero, dragged: first leaning back, then lifted off the floor and stretched toward the whirl */
       const pk=ease(Math.max(0,(k-.3)/.7)),x=lerp(hx0+8,wx,pk),y=lerp(hy0+8,wy,pk),dx=wx-x,dy=wy-y,ang=Math.atan2(dy,dx);
-      if(FALL&&pk>0){const im=fallFr(Math.floor(t/6)%4),sc=(1-.6*pk*pk);c.save();c.translate(x,y);c.rotate(ang-Math.PI/2);c.scale(sc,sc);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
+      if(FALL&&pk>0){const im=fallFr(Math.floor(t/6)%4),sc=(1-.6*pk*pk);c.save();c.translate(x,y);c.rotate(ang-Math.PI/2+Math.sin(t*.3)*.12*pk);c.scale(sc,sc);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
+      else if(FALL&&heroCv){c.save();c.translate(x+ox,y+oy);c.rotate(-k*.5+Math.sin(t*.4)*.03);c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
       else if(heroCv){c.save();c.translate(x,y);c.rotate(k<.3?-k*.4:ang-Math.PI/2+Math.sin(t*.3)*.15*pk);const sx=1-.35*pk,sy=1+.6*pk;c.scale(sx*(1-.6*pk*pk),sy*(1-.6*pk*pk));c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
       if(t===Math.round(P0*.3)&&typeof sfx==='function')sfx('bad');
       if(t===Math.round(P0*.8)&&typeof sfx==='function')sfx('swirl');
       if(k>.85){c.fillStyle='rgba(230,220,255,'+((k-.85)/.15)*.7+')';c.fillRect(0,0,LW,LH)}
     }else if(t<P1){ /* 1. the present shatters into the whirl */
       const k=(t-P0)/(P1-P0);c.fillStyle=mix([230,220,255],[12,18,52],Math.min(1,k*2));c.fillRect(0,0,LW,LH);
+      if(PORTAL){const im=PORTAL[Math.floor(t/4)%PORTAL.length],sc=1.1+ease(k)*1.4,w=im.width*sc,h=im.height*sc;c.save();c.translate(lerp(wx,LW/2,ease(k)),lerp(wy,LH/2,ease(k)));c.rotate(-t*.02);c.globalAlpha=.45+.3*k;c.drawImage(im,-w/2,-h/2,w,h);c.restore()}
       for(const s of shards){const kk=Math.max(0,Math.min(1,(k-s.del)/(1-s.del))),e=kk*kk;const x=lerp(s.x+8,wx,e),y=lerp(s.y+8,wy,e),sc=1-e*.95;if(sc<=.02)continue;
         c.save();c.translate(x,y);c.rotate(s.rot*e);c.scale(sc,sc);c.drawImage(now,s.x,s.y,SH,SH,-8,-8,SH,SH);c.restore()}
       if(t===P0+1&&typeof sfx==='function')sfx('cast');
@@ -10799,6 +10809,10 @@ function kyTimeTravel(done){
       if(TUN){const im=k<.5?TUN[0]:TUN[1];for(let L2=0;L2<3;L2++){const ph=((tw*.0045+L2/3)%1),sc=zoom(ph)*.9,w=im.width*sc,h=im.height*sc;c.save();c.translate(cx,cy);c.rotate(rot+L2*2.1+ph*.6*(L2%2?1:-1));c.globalAlpha=Math.sin(ph*Math.PI)*(.45+ph*.5);if('filter' in c)c.filter='saturate('+Math.round(35+ph*65)+'%) brightness('+Math.round(70+ph*40)+'%)';c.drawImage(im,-w/2,-h/2,w,h);c.restore()}
         if(k>.4&&k<.6){const im=TUN[1],a=(k-.4)/.2;c.save();c.translate(cx,cy);c.rotate(rot);c.globalAlpha=a*.8;c.drawImage(im,-im.width/2,-im.height/2);c.restore()}}
       {const g=c.createRadialGradient(cx,cy,0,cx,cy,120);g.addColorStop(0,k<.5?'rgba(40,60,120,.55)':'rgba(90,60,30,.55)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,LW,LH)}
+      /* the moment the ages turn: a ring of light sweeps out from the eye */
+      if(k>.48&&k<.62){const q=(k-.48)/.14,r=q*q*300;c.save();c.strokeStyle='rgba(255,236,200,'+(1-q)+')';c.lineWidth=6*(1-q)+1;c.beginPath();c.ellipse(cx,cy,r,r*.82,0,0,Math.PI*2);c.stroke();c.fillStyle='rgba(255,240,210,'+(.35*(1-q))+')';c.fillRect(0,0,LW,LH);c.restore()}
+      /* motes drifting past, nearer ones brighter */
+      for(const m of motes){m.z+=m.sp*spd;if(m.z>1){m.z=0;m.a=Math.random()*Math.PI*2}const r=6+m.z*m.z*180,ma=m.a+rot*1.5,x=cx+Math.cos(ma)*r,y=cy+Math.sin(ma)*r*.82;c.fillStyle=k<.5?'rgba(220,240,255,'+(m.z*.9)+')':'rgba(255,240,200,'+(m.z*.9)+')';c.fillRect(Math.round(x),Math.round(y),m.z>.7?2:1,m.z>.7?2:1)}
       /* rings of light: soft wobbling ellipses that swell out of the eye */
       for(let i=0;i<12;i++){const ph=((tw*.009+i/12)%1),r=4+(zoom(ph*2.2)-1)*60,al=.5*Math.sin(ph*Math.PI);c.strokeStyle=k<.5?'rgba(120,190,255,'+al+')':'rgba(255,214,140,'+al+')';
         c.lineWidth=.8+ph*3;c.beginPath();for(let a=0;a<=Math.PI*2+.02;a+=Math.PI/24){const rr=r*(1+.06*Math.sin(a*3+t*.05+i)+.04*Math.sin(a*5-t*.03)),x=cx+Math.cos(a+rot)*rr,y=cy+Math.sin(a+rot)*rr*.82;a?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
@@ -10811,11 +10825,13 @@ function kyTimeTravel(done){
       /* the seasons run backwards, faster and faster, and the years pile up */
       const yrs=Math.min(60,Math.floor(ease(Math.min(1,k/.9))*60)),sspd=.06+k*.5,si=Math.floor(t*sspd)%4;
       c.font='bold 9px monospace';c.fillStyle='rgba(255,236,190,'+(.4+.6*Math.min(1,k*4))+')';c.fillText(SEAS[si],LW/2,LH-30);
-      c.font='bold 16px monospace';c.fillStyle=k<.5?'rgba(220,240,255,.9)':'rgba(255,240,200,.9)';c.fillText(String(yrs),LW/2,LH-14);
+      if(yrs!==lastYr){lastYr=yrs;yrPop=1}yrPop*=.85;
+      c.save();c.translate(LW/2,LH-14);c.scale(1+yrPop*.35,1+yrPop*.35);c.font='bold 16px monospace';c.fillStyle='rgba(20,10,30,.6)';c.fillText(String(yrs),1,1);c.fillStyle=k<.5?'rgba(220,240,255,.9)':'rgba(255,240,200,.9)';c.fillText(String(yrs),0,0);c.restore();
       c.font='7px monospace';c.fillStyle='rgba(255,236,190,.7)';c.fillText('tripantu',LW/2+22,LH-13);
       c.textAlign='start';
-      if(FALL){const im=fallFr(Math.floor(t/7)%4),hx=cx+Math.sin(t*.021+1)*9,hy=cy+Math.cos(t*.016)*7;c.save();c.translate(hx,hy);c.rotate(t*.0085+Math.sin(t*.027)*.35+wob*.2);const s2=1.2*(1+.08*Math.sin(t*.05)+.04*Math.sin(t*.13));c.scale(s2,s2);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
+      if(FALL){const im=fallFr(Math.floor(tw/7)%4),hx=cx+Math.sin(t*.021+1)*9,hy=cy+Math.cos(t*.016)*7;c.save();c.translate(hx,hy);c.rotate(t*.0085+Math.sin(t*.027)*.35+wob*.2);const s2=1.2*(1+.08*Math.sin(t*.05)+.04*Math.sin(t*.13));c.scale(s2,s2);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
       else if(heroCv){c.save();c.translate(cx,cy);c.rotate(Math.sin(t*.05)*.5+t*.012);const s=2*(1+.15*Math.sin(t*.08));c.scale(s,s);c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
+      {const g=c.createRadialGradient(LW/2,LH/2,90,LW/2,LH/2,200);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');c.fillStyle=g;c.fillRect(0,0,LW,LH)}
       if(t%50===0&&typeof sfx==='function')sfx('move');
       if(k>.9){c.fillStyle='rgba(255,250,240,'+((k-.9)/.1)+')';c.fillRect(0,0,LW,LH)}
     }else if(t<P3){ /* 3. the past assembles itself */
@@ -10824,14 +10840,18 @@ function kyTimeTravel(done){
       c.fillStyle='#fff8ee';c.fillRect(0,0,LW,LH);
       for(const s of shards){const kk=Math.max(0,Math.min(1,(k-s.del*.6)/(1-s.del*.6))),e=1-(1-kk)*(1-kk);const x=lerp(landX,s.x+8,e),y=lerp(landY,s.y+8,e),sc=.05+e*.95;
         c.save();c.translate(x,y);c.rotate(s.rot*(1-e));c.scale(sc,sc);c.globalAlpha=Math.min(1,.2+e);c.drawImage(past,s.x,s.y,SH,SH,-8,-8,SH,SH);c.restore()}
+      {const g=c.createRadialGradient(landX,landY,0,landX,landY,60+k*40);g.addColorStop(0,'rgba(255,250,235,'+(.8*(1-k))+')');g.addColorStop(1,'rgba(255,250,235,0)');c.fillStyle=g;c.fillRect(0,0,LW,LH)}
       if(t===P2+1&&typeof sfx==='function')sfx('cast');
     }else if(t<P4){ /* 4. the landing */
-      const k=(t-P3)/(P4-P3);past=grab();c.drawImage(past,0,0);
+      const k=(t-P3)/(P4-P3);past=grab();
+      const since=k-.25,jolt=since>0&&since<.08?Math.round((1-since/.08)*4):0;c.drawImage(past,0,jolt?(t%2?jolt:-jolt):0);
       const fallT=.25,lieT=.78;
       if(k<fallT){const kk=k/fallT,e=kk*kk;const y=lerp(-30,landY,e),x=landX+Math.sin(kk*9)*4;
+        c.save();c.globalAlpha=.35*kk;c.fillStyle='#000';c.beginPath();c.ellipse(landX,landY+9,4+kk*8,2+kk*3,0,0,Math.PI*2);c.fill();c.restore();
         if(FALL){const im=fallFr(4+Math.floor(kk*4));c.drawImage(im,Math.round(x-im.width/2),Math.round(y-im.height/2))}else drawHeroAt(x,y,kk*7,2-e,heroCv);
         if(t===P3+1&&typeof sfx==='function')sfx('swirl')}
-      else{if(k<fallT+.02&&!puff.length){for(let i=0;i<26;i++)puff.push({x:landX,y:landY+6,vx:(Math.random()-.5)*3,vy:-Math.random()*2.5,t:0,life:20+Math.random()*20});if(typeof sfx==='function')sfx('hurt');if(typeof B==='undefined'||!B){}}
+      else{if(k<fallT+.04){c.fillStyle='rgba(255,255,255,'+(1-(k-fallT)/.04)*.6+')';c.fillRect(0,0,LW,LH)}
+        if(k<fallT+.02&&!puff.length){for(let i=0;i<36;i++)puff.push({x:landX,y:landY+6,vx:(Math.random()-.5)*3,vy:-Math.random()*2.5,t:0,life:20+Math.random()*20});if(typeof sfx==='function')sfx('hurt');if(typeof B==='undefined'||!B){}}
         const up=k>lieT?ease((k-lieT)/(1-lieT)):0;
         if(FALL){const im=fallFr(up<=0?8:up<.4?9:up<.8?10:11);c.drawImage(im,Math.round(landX-im.width/2),Math.round(landY+8-im.height))}else drawHeroAt(landX,landY+(1-up)*4,(Math.PI/2)*(1-up),1,heroHurt);
         if(SNOWB&&k<fallT+.3){const im=SNOWB[Math.min(SNOWB.length-1,Math.floor((k-fallT)/.3*SNOWB.length))];c.drawImage(im,Math.round(landX-im.width/2),Math.round(landY+10-im.height))}
