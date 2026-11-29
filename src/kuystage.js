@@ -8,9 +8,9 @@
    ============================================================ */
 
 /* ---------- the new wekufü (all of Pukem's are new: nothing from Game 1 walks the past) ---------- */
-ET.trangli={name:'trangliñ wekufü',hp:24,atk:7,xp:16,gold:[8,12],bs:44,snow:1,freeze:1};
+ET.trangli={name:'trangliñ wekufü',hp:24,atk:7,xp:16,gold:[8,12],bs:54,snow:1,freeze:1};
 ET.kuchifilu={name:'kuchifilu',hp:36,atk:8,xp:24,gold:[12,16],bs:52,armor:1,mud:1};
-ET.llufken={name:'llüfkeñ wekufü',hp:20,atk:8,xp:22,gold:[10,14],bs:46,fly:true,bolt:1};
+ET.llufken={name:'llüfkeñ wekufü',hp:20,atk:8,xp:22,gold:[10,14],bs:58,fly:true,bolt:1};
 ET.piretrewa={name:'pire trewa',hp:16,atk:5,xp:9,gold:[4,7],bs:42,pack:1};
 ET.kuruf={name:'kürüf wekufü',hp:18,atk:6,xp:12,gold:[6,9],bs:56,fly:true,gust:1};
 ET.tromu={name:'tromü wekufü',hp:22,atk:5,xp:11,gold:[6,9],bs:46,forget:1};
@@ -20,7 +20,7 @@ ET.pirepiru={name:'pire piru',hp:7,atk:3,xp:3,gold:[1,3],bs:32,snow:1,swarm:1};
 ET.fiura={name:'Fiura',hp:80,atk:9,xp:70,gold:[40,40],bs:60,mini:1,breath:1};
 ET.ngurufe={name:'Weñefe ngürü',hp:70,atk:8,xp:60,gold:[36,40],bs:58,mini:1,hide:1,thief:1};
 ET.ftrewa={name:'Fütra pire trewa',hp:85,atk:9,xp:75,gold:[42,46],bs:64,mini:1,pack:1,howl:1};
-ET.ifunche={name:'Ifünche',hp:130,atk:7,xp:160,gold:[90,90],boss:true,bs:84,spres:1};
+ET.ifunche={name:'Ifünche',hp:130,atk:7,xp:160,gold:[90,90],boss:true,bs:96,spres:1};
 ET.ftrangli={name:'Fütra trangliñ',hp:160,atk:12,xp:150,gold:[80,80],boss:true,bs:96,secret:1,snow:1,freeze:1,armor:1,spres:1};
 /* until their own art arrives, each borrows a Game 1 figure and is re-tinted (hue rotation, saturation, brightness, scale) */
 const KY_ART={trangli:{src:'pire',hue:200,sat:.6,br:1.25,k:1},kuchifilu:{src:'nguruvilu',hue:300,sat:.55,br:.8,k:1.05},llufken:{src:'mewlen',hue:40,sat:1.8,br:1.3,k:.95},

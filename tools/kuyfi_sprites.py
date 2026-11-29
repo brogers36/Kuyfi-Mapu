@@ -9,7 +9,7 @@ import sys, os, json, base64, io
 from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 SRC=os.path.join(ROOT,'art','kuyfi');OUT=os.path.join(ROOT,'src','kuyart.js')
-BS={'trangli':44,'kuchifilu':52,'llufken':46,'piretrewa':42,'kuruf':56,'tromu':46,'kilkil':40,'aliwen':74,'pirepiru':30,'fiura':60,'ngurufe':58,'ftrewa':64,'ifunche':84,'ftrangli':96}
+BS={'trangli':54,'kuchifilu':52,'llufken':58,'piretrewa':42,'kuruf':56,'tromu':46,'kilkil':40,'aliwen':74,'pirepiru':30,'fiura':60,'ngurufe':58,'ftrewa':64,'ifunche':96,'ftrangli':96}
 MAG=(255,0,255)
 def key_out(im):
     im=im.convert('RGBA');px=im.load();w,h=im.size
