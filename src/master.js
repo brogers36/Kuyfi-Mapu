@@ -112,7 +112,7 @@ function mBuild(c){
   return s}
 function mStart(c){auInit();S=mBuild(c);S.gloss=LANG;S.hp=maxHP();S.sp=SPMAX;$('title').style.display='none';mode='map';AU.name=null;loadMap(c.at[0],c.at[1],c.at[2]);persist();if(c.fight)setTimeout(()=>startBattle(c.fight,{boss:1}),400)}
 function mCheckpoints(back){
-  choose({es:'Maestro · ¿Desde dónde empiezas?',en:'Master · Where do you start?'},MCHK.map((c,i)=>({m:c.m,g:G(c),v:i})).concat([{m:LANG==='en'?'Back':'Volver',v:'x'}]),v=>{
+  choose({es:'Maestro '+(window.KEWUN_BUILD||'')+' · ¿Desde dónde empiezas?',en:'Master '+(window.KEWUN_BUILD||'')+' · Where do you start?'},MCHK.map((c,i)=>({m:c.m,g:G(c),v:i})).concat([{m:LANG==='en'?'Back':'Volver',v:'x'}]),v=>{
     if(v===null||v==='x')return back&&back();
     mStart(MCHK[v])},true);
 }

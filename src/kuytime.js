@@ -133,6 +133,8 @@ function kyTimeTravel(done){
   const prevSong=(typeof AU!=='undefined')?AU.name:null;try{if(typeof playSong==='function')playSong(null);if(typeof stopAmb==='function')stopAmb()}catch(e){}
   const SND=kyTravelSound([P0/FPS,P1/FPS,P2/FPS,P3/FPS,P4/FPS]);
   if(!SND&&typeof sfx==='function')sfx('cast');
+  /* master builds show what the sequence found, so a tester can report it */
+  const DIAG=window.KEWUN_MASTER?('art '+(FALL?'ok':'none')+(PORTAL?'':' no-portal')+(TUN?'':' no-tunnel')+' · sound '+(SND?'ok':(typeof AU==='undefined'||!AU.c)?'no-context':AU.muted?'muted':'none')+' · '+(typeof KYART_READY!=='undefined'&&KYART_READY?'art-loaded':'art-loading')+' · '+(window.KEWUN_BUILD||'')):'';
   function drawHeroAt(x,y,rot,sc,img){img=img||heroCv;if(!img)return;c.save();c.translate(x,y);c.rotate(rot);c.scale(sc,sc);c.drawImage(img,-img.width/2,-img.height/2);c.restore()}
   function frame(){if(fin)return;t++;
     c.clearRect(0,0,LW,LH);
@@ -230,5 +232,6 @@ function kyTimeTravel(done){
       for(const f of flakes){f.y+=f.v;f.x+=Math.sin((t+f.d*40)*.03)*.3;if(f.y>LH)f.y=-2;c.fillStyle='rgba(255,255,255,.8)';c.fillRect(Math.round(f.x),Math.round(f.y),1,1)}
       if(k<.2){c.fillStyle='rgba(255,248,238,'+(1-k/.2)+')';c.fillRect(0,0,LW,LH)}
     }else return end();
+    if(DIAG){c.font='7px monospace';c.textAlign='left';c.fillStyle='rgba(0,0,0,.6)';c.fillRect(0,0,c.measureText(DIAG).width+4,10);c.fillStyle='#ffe';c.fillText(DIAG,2,8)}
     requestAnimationFrame(frame)}
   requestAnimationFrame(frame)}
