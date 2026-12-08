@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='837a91a-202612071839';
+window.KEWUN_BUILD='655bf7e-202612072224';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -2929,7 +2929,7 @@ function wxNow(){const key=wxKey();if(!key)return null;S.wx=S.wx||{};let w=S.wx[
   return w.k}
 function wxAmbKey(){const w=wxNow();return ambFor(M.bg)+(w==='mawun'||w==='kuruf'?'|'+w:'')}
 function wxTick(){const key=wxKey(),w=wxNow();
-  if(key!==WXS.key||w!==WXS.last){const changed=key===WXS.key&&WXS.last&&w;WXS.key=key;WXS.last=w;
+  if(key!==WXS.key||w!==WXS.last){const changed=key===WXS.key&&WXS.last&&w;if(key!==WXS.key)WXS.toast=0;WXS.key=key;WXS.last=w;   // a new land: the old sky's name does not follow you in
     if(w&&(changed||!S.flags['wxs_'+key+w])){S.flags['wxs_'+key+w]=1;S.flags.wx_book=1;WXS.txt=WXL[w];WXS.toast=200}
     if(typeof playAmb==='function'&&mode==='map')playAmb(wxAmbKey())}
   if(WXS.toast>0)WXS.toast--}

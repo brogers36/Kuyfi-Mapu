@@ -18,7 +18,7 @@ function wxNow(){const key=wxKey();if(!key)return null;S.wx=S.wx||{};let w=S.wx[
   return w.k}
 function wxAmbKey(){const w=wxNow();return ambFor(M.bg)+(w==='mawun'||w==='kuruf'?'|'+w:'')}
 function wxTick(){const key=wxKey(),w=wxNow();
-  if(key!==WXS.key||w!==WXS.last){const changed=key===WXS.key&&WXS.last&&w;WXS.key=key;WXS.last=w;
+  if(key!==WXS.key||w!==WXS.last){const changed=key===WXS.key&&WXS.last&&w;if(key!==WXS.key)WXS.toast=0;WXS.key=key;WXS.last=w;   // a new land: the old sky's name does not follow you in
     if(w&&(changed||!S.flags['wxs_'+key+w])){S.flags['wxs_'+key+w]=1;S.flags.wx_book=1;WXS.txt=WXL[w];WXS.toast=200}
     if(typeof playAmb==='function'&&mode==='map')playAmb(wxAmbKey())}
   if(WXS.toast>0)WXS.toast--}
