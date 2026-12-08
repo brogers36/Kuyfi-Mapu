@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='395a0ed-202612072228';
+window.KEWUN_BUILD='51f35a4-202612072243';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -56,6 +56,23 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
 #menu,#dlg{z-index:20}#menu{display:none;max-height:50%;overflow:hidden;flex-direction:column}#menu::before,#menu::after{z-index:3}#menu .p{flex:0 1 auto;overflow-y:auto;min-height:1.6em}#menu .list{flex:1 1 auto;min-height:3.4em;overflow-y:auto;padding:2px 2px 4px}
 #menu .p{margin-bottom:.45em;position:relative}
 .hid{display:none!important}
+@keyframes lglow{0%,100%{box-shadow:0 0 0 0 rgba(255,207,106,.0)}50%{box-shadow:0 0 0 6px rgba(255,207,106,.45)}}
+#dlg:not(.hasrv) .ds{right:6px}
+#dlg.hasds .m,#dlg.hasds .who{padding-right:2.4em}#dlg.hasds.hasrv .m,#dlg.hasds.hasrv .who{padding-right:4.6em}#dlg.hasrv:not(.hasds) .m{padding-right:2.4em}
+@media (pointer:coarse){#dlg:not(.hasrv) .ds{right:4px}#dlg.hasds .m,#dlg.hasds .who{padding-right:3em}#dlg.hasds.hasrv .m,#dlg.hasds.hasrv .who{padding-right:6em}#dlg.hasrv:not(.hasds) .m{padding-right:3em}}
+#fbp{display:none;top:4%;bottom:auto;z-index:23;max-height:88%;overflow:auto;flex-direction:column;gap:.4em;padding:calc(3px*var(--s) + 10px) .9em}
+#fbp .hh{display:flex;align-items:center;gap:.5em}#fbp .hh b{color:#ffe48a;font-size:1.1em}#fbp .hx{margin-left:auto;flex:0 0 auto;padding:.25em .8em}
+#fbp .fq{font-size:.9em;color:#c8d2f0}#fbp textarea{font:inherit;font-size:16px;width:100%;box-sizing:border-box;border-radius:4px;border:2px solid #4a3d5c;background:#14101c;color:#fff;padding:.4em;resize:vertical}
+#fbp .fi{font:.72em ui-monospace,monospace;color:#9aa4c8;white-space:pre-wrap;margin:0}#fbp .fb{display:flex;gap:.5em}#fbp .fb .opt{flex:1 1 0}#fbp .fs{font-size:.85em;color:#a0e0b8;min-height:1em}
+#dlg.tourup{bottom:calc(3% + 3.6em)!important}
+#qbox{position:absolute;right:.7em;padding-right:.9em!important;top:21%;z-index:6;display:flex;align-items:center;gap:.35em;max-width:17em;font:inherit;font-size:.78em;line-height:1.15;padding:.35em .55em;border-radius:5px;border:2px solid #e2c27a;background:#2a2238c0;color:#f4ecd8;cursor:pointer;visibility:hidden;text-align:left}
+#qbox .ql{font-weight:bold;color:#ffe48a;flex:0 0 auto}
+#qbox .qt{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#c8d2f0;min-width:0}
+#qbox em{position:absolute;right:-.55em;top:-.6em;font:bold .9em ui-monospace,monospace;font-style:normal;background:#4a6a9e;color:#fff;border-radius:1em;padding:.1em .45em;border:2px solid #f4ecd8}
+#qbox em.new{background:#c0392b}
+#qbox.new{animation:lglow 1.2s ease-in-out infinite}
+@media (max-width:520px){#qbox{max-width:none;font-size:1em;padding-right:1.3em!important}#qbox .qt{display:none}}
+.tourhi{z-index:40!important;visibility:visible!important;outline:3px solid #ffcf6a!important;outline-offset:3px;animation:lglow .9s ease-in-out infinite!important}
 .ds{position:absolute;right:calc(10px + 1.9em);top:4px;z-index:4;width:1.9em;height:1.9em;border-radius:50%;border:2px solid #a0e0b8;background:#1a2a3a;color:#c8f0d8;font:bold 1em ui-monospace,monospace;cursor:pointer;padding:0}
 #desgp{display:none;bottom:31%;z-index:21;max-height:56%;overflow-y:auto;cursor:pointer;padding:.9em 1em .7em}#desgp .dw{margin:.15em 0 .7em}#desgp .dw b{color:#ffe48a;font-size:1.1em}#desgp .dilg{display:flex;flex-wrap:wrap;gap:.2em .1em;margin-top:.25em}#desgp .dilg span{display:flex;flex-direction:column;align-items:flex-start;padding-right:.25em}#desgp em{font-style:normal;font-weight:bold;color:#fff}#desgp i{color:#cfd8ff;font-size:.78em;max-width:9em;line-height:1.2}#desgp .dwarn{color:#ffb060}#desgp .dnote{color:#ffb060;font-size:.8em}
 .rv{position:absolute;right:6px;top:4px;z-index:4;width:1.9em;height:1.9em;border-radius:50%;border:2px solid #ffe8a0;background:#2a1a3a;color:#ffe8a0;font:bold 1em ui-monospace,monospace;cursor:pointer;padding:0}
@@ -130,6 +147,7 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
       <div id="menu" class="box"><div class="p"></div><div class="list"></div></div>
       <button id="skip">Saltar ▶▶</button>
       <button id="mbtn">☰</button>
+      <button id="qbox" title="Küdaw (K)"><svg viewBox="0 0 14 14" width="1.1em" height="1.1em" shape-rendering="crispEdges" aria-hidden="true"><path fill="#8a6a30" d="M2 1h9v2h1v10H3v-2H2z"/><path fill="#f4ecd8" d="M3 2h7v9H4v1H3z"/><path fill="#5a4a70" d="M4 4h5v1H4zM4 6h5v1H4zM4 8h3v1H4z"/><path fill="#c0392b" d="M10 10h2v2h-2z"/></svg><span class="ql">Küdaw</span><span class="qt"></span><em></em></button>
       <button id="fsbtn" title="Pantalla completa (F)" data-tes="Pantalla completa (F)" data-ten="Fullscreen (F)">⛶</button>
       <div id="title">
         <h1>Kuyfi Mapu</h1>
@@ -942,8 +960,11 @@ function say(lines,cb){
     rv.style.display=hid?'':'none';rv.onclick=e=>{e.stopPropagation();g.textContent=full;g.style.display='';rv.style.display='none';S.peek=(S.peek||0)+1};
     let ds=dlg.querySelector('.ds');if(!ds){ds=document.createElement('button');ds.className='ds';ds.textContent='÷';dlg.appendChild(ds)}
     const dw=desgWords(l.m);ds.style.display=dw.length?'':'none';ds.title=LANG==='es'?'Desglose de palabras':'Word breakdown';ds.onclick=e=>{e.stopPropagation();desgOpen(dw)};
-    dlg.style.display='block';SAYT=performance.now();if(l.fx)l.fx();};
-  active={kind:'say',a(){i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
+    dlg.classList.toggle('hasds',dw.length>0);dlg.classList.toggle('hasrv',!!hid);   // Dec 7 (Kewün beta): keep the ÷ and ? buttons off the words
+    dlg.style.display='block';SAYT=performance.now();if(l.fx)l.fx();
+    if(S&&S.autoAdv){const me=act,k=i,txt=(l.m||'')+' '+(full||''),ms=(S.autoAdv===2?700:1400)+txt.length*(S.autoAdv===2?28:50);
+      setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a()},ms)}};
+  const act=active={kind:'say',a(){i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
   show();
 }
 let SAYT=0;
@@ -2949,7 +2970,7 @@ function wxNow(){const key=wxKey();if(!key)return null;S.wx=S.wx||{};let w=S.wx[
 function wxAmbKey(){const w=wxNow();return ambFor(M.bg)+(w==='mawun'||w==='kuruf'?'|'+w:'')}
 function wxTick(){const key=wxKey(),w=wxNow();
   if(key!==WXS.key||w!==WXS.last){const changed=key===WXS.key&&WXS.last&&w;if(key!==WXS.key)WXS.toast=0;WXS.key=key;WXS.last=w;   // a new land: the old sky's name does not follow you in
-    if(w&&(changed||!S.flags['wxs_'+key+w])){S.flags['wxs_'+key+w]=1;S.flags.wx_book=1;WXS.txt=WXL[w];WXS.toast=200}
+    if(w&&(changed||!S.flags['wxs_'+key+w])){S.flags['wxs_'+key+w]=1;S.flags.wx_book=1;WXS.txt=WXL[w];WXS.toast=150}
     if(typeof playAmb==='function'&&mode==='map')playAmb(wxAmbKey())}
   if(WXS.toast>0)WXS.toast--}
 function wxSpawn(){const w=wxNow(),t=w&&WXE[w];if(!t||!ET[t]||!ents.some(e=>e.kind==='enemy'))return;if(ET[t].fly&&!S.roots.includes('nagtu'))return;
@@ -2959,21 +2980,21 @@ function wxBubble(e,txt){const w=WXS.last;if(!w||!WXB[w]||e.kind!=='npc')return 
 /* overworld: drawn inside atmos() in the map's own coordinates */
 function drawWxMap(c,w,ox,oy,W,H){
   const wrapX=x=>((x%W)+W)%W,wrapY=y=>((y%H)+H)%H,P2=(n,fn)=>{for(let k=0;k<n;k++)fn(k,((k*9301+49297)%233280)/233280)};
-  if(w==='mawun'){c.fillStyle='rgba(190,210,235,.5)';P2(70,(k,r)=>{const x=wrapX(r*W*9-frame*1.2-ox),y=VY+wrapY(frame*4.2+k*37-oy);c.fillRect(Math.round(x),Math.round(y),1,4)});
+  if(w==='mawun'){c.fillStyle='rgba(190,210,235,.38)';P2(55,(k,r)=>{const x=wrapX(r*W*9-frame*1.2-ox),y=VY+wrapY(frame*4.2+k*37-oy);c.fillRect(Math.round(x),Math.round(y),1,4)});
     P2(14,(k,r)=>{const t=(frame+k*23)%40;if(t<10){const x=wrapX(r*W*5-ox*1),y=VY+wrapY(k*61-oy);c.fillStyle='rgba(210,225,245,'+(.6-t*.05)+')';c.fillRect(Math.round(x)-Math.floor(t/3),Math.round(y),1+Math.floor(t/3)*2,1)}})}
   else if(w==='pire'){P2(46,(k,r)=>{const x=wrapX(r*W*7+Math.sin(frame/50+k)*14-ox),y=VY+wrapY(frame*(.35+r*.4)+k*31-oy);c.fillStyle='rgba(90,110,150,.45)';c.fillRect(Math.round(x)+1,Math.round(y)+1,1,1);c.fillStyle=r>.6?'#ffffff':'rgba(240,246,255,.9)';c.fillRect(Math.round(x),Math.round(y),r>.8?2:1,r>.8?2:1)})}
   else if(w==='kuruf'){P2(22,(k,r)=>{const x=wrapX(frame*(2.6+r*2)+r*W*6-ox),y=VY+wrapY(k*29+Math.sin(frame/14+k)*4-oy);c.fillStyle='rgba(235,240,250,.32)';c.fillRect(Math.round(x),Math.round(y),8+Math.round(r*10),1)});
     P2(8,(k,r)=>{const x=wrapX(frame*(3+r*2)+r*W*4-ox),y=VY+wrapY(k*53+Math.sin(frame/7+k)*6-oy);c.fillStyle=k%2?'#9a7a30':'#6a9a40';c.fillRect(Math.round(x),Math.round(y),2,1);c.fillRect(Math.round(x)+1,Math.round(y)-((frame>>2)+k)%2,1,1)})}
   else if(w==='tromu'){for(let k=0;k<3;k++){const cx=wrapX(frame*.18+k*W/3-ox*.6),cy=VY+40+k*55-((oy*.6)%60);
     const g=dRad(0,0,10,0,0,60);g.addColorStop(0,'rgba(20,24,40,.16)');g.addColorStop(1,'rgba(20,24,40,0)');c.save();c.translate(Math.round(cx-70),Math.round(cy-40));c.scale(1,.6);g.fill(c,-60,-60,140,140);c.restore()}}
-  if(w==='mawun'||w==='tromu'){c.fillStyle=w==='mawun'?'rgba(30,40,60,.16)':'rgba(30,36,52,.08)';c.fillRect(0,VY,W,H)}
+  if(w==='mawun'||w==='tromu'){c.fillStyle=w==='mawun'?'rgba(30,40,60,.10)':'rgba(30,36,52,.06)';c.fillRect(0,VY,W,H)}
   if(w==='pire'){c.fillStyle='rgba(220,230,250,.06)';c.fillRect(0,VY,W,H)}
   if(WXS.toast>0&&WXS.txt){const a=Math.min(1,WXS.toast/30),t2=WXS.txt,y=VY+52;
-    OV.push(()=>{ctx.save();ctx.globalAlpha=a;txt(t2[0],LW/2,y,'#ffffff',18,'center');txt(S.gloss==='en'?t2[2]:t2[1],LW/2,y+11,'#d4f0e2',12,'center');ctx.restore()})}
+    OV.push(()=>{ctx.save();ctx.globalAlpha=a*.55;ctx.fillStyle='#0c0a14';ctx.fillRect((LW/2-50)*2,(y-15)*2,200,62);ctx.globalAlpha=a;txt(t2[0],LW/2,y,'#ffffff',18,'center');txt(S.gloss==='en'?t2[2]:t2[1],LW/2,y+11,'#d4f0e2',12,'center');ctx.restore()})}
 }
 /* battle: over the painted backdrop */
 function wxBattle(c,w){
-  if(w==='mawun'){for(let k=0;k<60;k++){const x=((k*29-Math.floor(frame*1.2))%LW+LW)%LW,y=Math.floor((k*47+frame*4.2)%LH);R(c,x,y,1,4,'rgba(190,210,235,.5)')}c.fillStyle='rgba(30,40,60,.16)';c.fillRect(0,0,LW,LH)}
+  if(w==='mawun'){for(let k=0;k<60;k++){const x=((k*29-Math.floor(frame*1.2))%LW+LW)%LW,y=Math.floor((k*47+frame*4.2)%LH);R(c,x,y,1,4,'rgba(190,210,235,.38)')}c.fillStyle='rgba(30,40,60,.10)';c.fillRect(0,0,LW,LH)}
   else if(w==='pire'){for(let k=0;k<44;k++){const x=((k*53+Math.round(Math.sin(frame/40+k)*10))%LW+LW)%LW,y=Math.floor((k*31+frame*(.5+(k%5)*.1))%LH);R(c,x,y,k%4?1:2,k%4?1:2,'#ffffff')}}
   else if(w==='kuruf'){for(let k=0;k<20;k++){const x=((frame*(3+(k%4))+k*61)%(LW+40))-20,y=(k*37)%(LH-40);R(c,Math.round(x),y,10+(k%3)*4,1,'rgba(235,240,250,.3)')}}
   else if(w==='tromu'){c.fillStyle='rgba(30,36,52,.1)';c.fillRect(0,0,LW,LH)}
@@ -5330,11 +5351,13 @@ function openPause(){
     {m:'Küdaw',g:en?'Quest log':'Misiones y pistas',v:'kudaw'},
     {m:'Mapa',g:en?'Progress by land':'Avance por tierra',v:'mapa'},
     {m:'Kimeltun'+(missList().length?' · '+missList().length:''),g:en?'Practice, wekufü chillka, learning report':'Repaso, wekufü chillka, informe de aprendizaje',v:'kim'},
-    {m:'Trariwe · '+(S.pieces||[]).length+'/5',g:en?'Pieces of the ancient sash':'Pedazos del trariwe antiguo',v:'trariwe'},
+    ...(window.NO_TRARIWE?[]:[{m:'Trariwe · '+(S.pieces||[]).length+'/5',g:en?'Pieces of the ancient sash':'Pedazos del trariwe antiguo',v:'trariwe'}]),
     {m:en?'Settings':'Configuración',g:en?'Glosses, hints, grafemario, music':'Glosas, pistas, grafemario, música',v:'cfg'},
+    {m:en?'Report something':'Informar algo',g:en?'A note for the team: stuck, a bug, an idea':'Una nota para el equipo: atascado, un error, una idea',v:'fb'},
     {m:en?'Title screen':'Volver al inicio',g:en?'Your progress is saved':'Se guarda tu avance',v:'title'},
     {m:en?'Close':'Cerrar',v:'x'}],v=>{
     if(v==='title')return goTitle();
+    if(v==='fb')return openFeedback(openPause);
     if(v==='items'){choose({es:'Chemkün',en:'Items'},itemOpts().concat([{m:en?'Back':'Volver',v:'x'}]),k=>{if(!k||k==='x')return;if(S.flags.ngw_lock)return say([N('Aquí no: la niebla te tiene agarrado y no te deja recuperarte antes de la pelea.','Not here: the fog has hold of you and will not let you recover before the fight.')]);const l=useItem(k);persist();say([l])},true)}
     else if(v==='stats'){const g=Object.keys(GEAR).filter(k=>S.gear[k]).map(k=>GEAR[k].m).join(', ')||'∅';
       say([N(`${S.name} · kimün ${S.lvl} (${S.xp}/${xpNeed()}) · newen ${S.hp}/${maxHP()} · fuerza ${atk()} · defensa ${def()} · ngülliw ${numP(S.gold)} · piwke ${S.piwke%4}/4 · llaves ${S.keys||0}`+(S.curse?' · MALDICIÓN':'')+(S.kutran?' · WEDA KUTRAN':''),
@@ -5362,12 +5385,16 @@ function openCfg(){const en=S.gloss==='en';
     {m:'Re mapudungun: '+(S.nogloss?(en?'yes':'sí'):'no'),g:en?'Hide the translation of Mapudungun lines':'Ocultar la traducción de las líneas en mapudungun',v:'nogloss'},
     {m:'Grafemario: '+GRAF_NAME[GRAF],g:en?'Unificado → Azümchefe → Ragileo':'Unificado → Azümchefe → Ragileo',v:'graf'},
     {m:AU.muted?(en?'Music: off':'Música: no'):(en?'Music: on':'Música: sí'),g:en?'Turn the music on or off':'Encender o apagar la música',v:'mus'},
+    {m:en?'Auto-advance: '+['off','slow','fast'][S.autoAdv||0]:'Avance automático: '+['no','lento','rápido'][S.autoAdv||0],g:en?'Lines move on by themselves. Hold A (or a finger on the box) to run through them':'Las líneas avanzan solas. Mantén A (o el dedo en el cuadro) para pasarlas rápido',v:'adv'},
+    {m:en?"Liwen's tour":'Recorrido de Liwen',g:en?'See again how the screen works':'Ver otra vez cómo funciona la pantalla',v:'tour'},
     {m:en?'Back':'Volver',v:'x'}],v=>{
     if(v==='hints'){S.hints=!S.hints;persist();openCfg()}
     else if(v==='lang'){S.gloss=S.gloss==='en'?'es':'en';LANG=S.gloss;persist();openCfg()}
     else if(v==='nogloss'){S.nogloss=S.nogloss?0:1;persist();openCfg()}
     else if(v==='graf'){setGraf({u:'a',a:'r',r:'u'}[GRAF]);openCfg()}
     else if(v==='mus'){toggleMute();openCfg()}
+    else if(v==='adv'){S.autoAdv=((S.autoAdv||0)+1)%3;persist();openCfg()}
+    else if(v==='tour'){if(typeof screenTour==='function')screenTour()}
     else openPause()},true)}
 function openKim(){const en=S.gloss==='en',n=missList().length,b=Object.keys(S.beaten||{}).length;
   choose({m:'Kimeltun',es:'Aprender',en:'Learning'},[
@@ -5378,9 +5405,10 @@ function openKim(){const en=S.gloss==='en',n=missList().length,b=Object.keys(S.b
     if(v==='p')practice();else if(v==='b')openBestiary(openKim);else if(v==='r')openReport(openKim);else openPause()},true)}
 
 /* ---------- Küdaw: quest log ---------- */
+let QL=[];   // the quests as data (title, done, es, en), refreshed by every questLines() call
 function questLines(){
   const F=S.flags,ls=[],pcs=(S.pieces||[]).length;
-  const Q=(t,done,es,en)=>ls.push(L('',(done?'■ ':'▶ ')+t,(done?'(hecho) ':'')+es,(done?'(done) ':'')+en));
+  QL=[];const Q=(t,done,es,en)=>{QL.push({t,done:!!done,es,en});ls.push(L('',(done?'■ ':'▶ ')+t,(done?'(hecho) ':'')+es,(done?'(done) ':'')+en))};
   if(!F.pentukun)Q('Chalin',0,'Preséntate con el lonko del lof lafkenche.','Introduce yourself to the lonko of the Lafkenche lof.');
   if(F.sbAll&&!F.epu_won)Q('Epunamun',0,'El Epunamun espera a quien venció a los cinco males escondidos de las cinco tierras: un kona de dos caras, en el umbral de la niebla.','The Epunamun awaits the one who defeated the five hidden evils of the five lands: a two-faced warrior at the threshold of the fog.');
   if(F.pentukun&&!F.won){
@@ -6239,7 +6267,18 @@ const YEWEN_CALL={wenangkun:['la pena que se queda callada. Despiértala (nepe-)
   ayentufe:['la burla del patio. Se esconde entre la gente: hazlo salir (tripa-).','the schoolyard mockery. It hides in the crowd: make it come out (tripa-).'],
   profe:['la escuela que prohibió la lengua. Su regla es dura como piedra: quiébrala (trafo-).','the school that banned the language. Its rule is hard as stone: break it (trafo-).'],
   ngoysum:['el gran olvido en persona, que vuelve cuando la palabra se te escapa. Te roba las palabras: ¡háblale fuerte!','the great forgetting itself, back because the word slipped away. It steals your words: speak to it loudly!']};
-function mkEnemy(t){const k=progK(),bs=ET[t].boss?.5:1,hp0=Math.round(ET[t].hp*(1+.07*k*bs)*(S.hm?1+(heroMul()*Math.max(1,atk()/heroExp().atk)-1)*(ET[t].boss?.75:1):1));return{t,hp:hp0,max:hp0,gr:0,sl:0,hit:0,dead:false,fadeT:0,fear:0,stun:0,tall:t==='witranalwe'||ET[t].tower?1:0,armor:ET[t].armor?1:0,burn:ET[t].fire?1:0,hidden:ET[t].hide?1:0,dreaming:ET[t].dream?1:0,dreamT:0,down:0,seals:ET[t].seals?ET[t].seals.slice():null}}
+/* Dec 7 (from Kewün; Brandon: easier for beginners, not a walkover once you have every heart and secret). The wekufü are measured
+   against the hero each stage expects (its usual kimün, plus the hearts a player normally has by then) and against the hero who walks in:
+   their hits scale with your newen (a hero with fewer hearts than expected takes smaller hits, down to ×0.6; one with every heart
+   and secret takes bigger ones, up to ×1.5), and their own newen scales with your strength (×0.75 to ×1.5). Bosses move half as far;
+   the tutorial and weichafe mode are left alone. REGLV: the kimün a player usually has on reaching each stage of Kuyfi. */
+const REGLV={kpres:1,pukem:3};
+function regExp(){if(typeof M==='undefined'||!M||REGLV[M.region]==null)return null;const L=REGLV[M.region];return{hp:24+HPQ*(L-1),atk:5+(L-1)}}
+function balance(t){if(S.hm||(typeof B!=='undefined'&&B&&B.o&&B.o.kytut))return null;const X=regExp();if(!X)return null;
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),bs=ET[t].boss?.5:1;
+  return{dm:+Math.pow(cl(maxHP()/X.hp,.6,1.5),bs).toFixed(3),hm:+Math.pow(cl(atk()/X.atk,.75,1.5),bs).toFixed(3)}}
+function mkEnemy(t){const sc=mkEnemy0(t),bl=balance(t);if(bl){sc.hp=sc.max=Math.max(1,Math.round(sc.max*bl.hm));sc.am=bl.dm}return sc}
+function mkEnemy0(t){const k=progK(),bs=ET[t].boss?.5:1,hp0=Math.round(ET[t].hp*(1+.07*k*bs)*(S.hm?1+(heroMul()*Math.max(1,atk()/heroExp().atk)-1)*(ET[t].boss?.75:1):1));return{t,hp:hp0,max:hp0,gr:0,sl:0,hit:0,dead:false,fadeT:0,fear:0,stun:0,tall:t==='witranalwe'||ET[t].tower?1:0,armor:ET[t].armor?1:0,burn:ET[t].fire?1:0,hidden:ET[t].hide?1:0,dreaming:ET[t].dream?1:0,dreamT:0,down:0,seals:ET[t].seals?ET[t].seals.slice():null}}
 function startBattle(party,o){o=o||{};const bwx=(typeof wxNow==='function'&&M)?wxNow():null;
   let snap=null;try{snap=document.createElement('canvas');snap.width=LW;snap.height=LH;const sg=snap.getContext('2d');sg.imageSmoothingEnabled=false;sg.drawImage(cv,0,0,LW,LH)}catch(e){snap=null}
   if(typeof stopAmb==='function')stopAmb();
@@ -6254,7 +6293,7 @@ function startBattle(party,o){o=o||{};const bwx=(typeof wxNow==='function'&&M)?w
   if(bt){const bn=ET[bt].name;say([L('','Wefürkey '+bn+'!','¡Apareció '+bn+'!',bn+' appeared!')],battleMenu);return}
   const grp=[];for(const t of party){const g=grp.find(x=>x.t===t);if(g)g.n++;else grp.push({t,n:1})}
   const jn=(a,k)=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' '+k+' '+a[a.length-1];
-  const mw=jn(grp.map(g=>numW(g.n)+' '+ET[g.t].name),'ka'),me=jn(grp.map(g=>g.n+' '+ET[g.t].name),'y'),mn=jn(grp.map(g=>g.n+' '+ET[g.t].name),'and');
+  const mw=jn(grp.map(g=>numW(g.n)+' '+ET[g.t].name),'ka'),NW=(n,l)=>(l==='en'?['','a','two','three','four','five','six']:['','un','dos','tres','cuatro','cinco','seis'])[n]||String(n),enA=(n,w)=>n===1&&/^[aeiouü]/i.test(w)?'an':NW(n,'en'),me=jn(grp.map(g=>NW(g.n,'es')+' '+ET[g.t].name),'y'),mn=jn(grp.map(g=>enA(g.n,ET[g.t].name)+' '+ET[g.t].name),'and');
   const vb=alive===1?'Wefi':alive===2?'Wefyngu':'Wefyngün';
   say([L('',vb+' '+mw+'!',(alive>1?'¡Aparecieron ':'¡Apareció ')+me+'!',mn+' appeared!')],battleMenu);
 }
@@ -6539,7 +6578,7 @@ function enemyPhase(){
   const hitP=(e,mult,tag)=>{
     if(B.blocked&&B.blocked.has(e)){fx.push(e.label+': ¡bloqueado!');fxe.push(e.label+': blocked!');hitsFx.push(()=>{const p=epos(e);pop(p.x,p.y-10,'✋','#ffe080');sfx('block')});return}
     const T=ET[e.t],rush=B.rush&&B.rush.has(e);
-    let d=Math.max(1,Math.round((T.atk+Math.floor(progK()*(T.boss?.3:.6))+rnd(3)-1)*(mult||1)*(rush?1.5:1)*(e.fear>0?.5:1))-(S.hm?heroExp().def:def()));if(S.hm){const X=heroExp();if(S.hmDef0==null)S.hmDef0=def();d=Math.max(1,Math.round(Math.max(1.5,d)*heroMul()*maxHP()/X.hp*Math.min(1,Math.max(.4,1-.04*(def()-S.hmDef0)))))}/* weichafe: each defense point gained since the mode began takes 4% off (up to 60%) */if(B.o.tut)d=Math.min(3,Math.max(1,Math.round(d*.4)));if(typeof kyRedirect==='function'){const kr=kyRedirect(e,d,fx,fxe,hitsFx);if(kr.skip)return;d=kr.d}S.hp-=d;dmgTotal+=d;
+    let d=Math.max(1,Math.round((T.atk+Math.floor(progK()*(T.boss?.3:.6))+rnd(3)-1)*(mult||1)*(rush?1.5:1)*(e.fear>0?.5:1)*(e.am||1))-(S.hm?heroExp().def:def()));if(S.hm){const X=heroExp();if(S.hmDef0==null)S.hmDef0=def();d=Math.max(1,Math.round(Math.max(1.5,d)*heroMul()*maxHP()/X.hp*Math.min(1,Math.max(.4,1-.04*(def()-S.hmDef0)))))}/* weichafe: each defense point gained since the mode began takes 4% off (up to 60%) */if(B.o.tut)d=Math.min(3,Math.max(1,Math.round(d*.4)));if(typeof kyRedirect==='function'){const kr=kyRedirect(e,d,fx,fxe,hitsFx);if(kr.skip)return;d=kr.d}S.hp-=d;dmgTotal+=d;
     fx.push(e.label+(tag?tag.es:' te golpea')+' (−'+d+').');fxe.push(e.label+(tag?tag.en:' hits you')+' (−'+d+').');
     if(T.drain){const hl=Math.ceil(d/2);e.hp=Math.min(e.max,e.hp+hl);fx.push(e.label+' bebe tu fuerza (+'+hl+').');fxe.push(e.label+' drinks your strength (+'+hl+').');hitsFx.push(()=>{const p=epos(e);pop(p.x,p.y-10,'+'+hl,'#80ff90')})}
     hitsFx.push(()=>{const g=!ET[e.t].fly&&!ET[e.t].boss&&GEM_ON;e.lunge=g?22:16;e.lunge0=e.lunge;pop(60,30,'-'+d,'#ff6050')})};
@@ -8049,8 +8088,14 @@ function renderCut(){
 const CAM={x:0,y:0};
 const DYN=new Set(['Ł','@','^','Ñ','D','F','C','K','S','I','X','v','P','m','g','p','k','L','G','B','O','q','Q','N','J','H','E','A','j']);
 const BOB=new Set(['P','m','g','p','k']);
-function bubble(x,y,text){text=GRm(text);OV.push(()=>{ctx.font='bold 13px ui-monospace,Menlo,Consolas,monospace';const w=ctx.measureText(text).width+12,bx=Math.round(x*2-w/2),by=Math.round(y*2-26);
-  ctx.fillStyle='#181018';ctx.fillRect(bx-2,by-2,w+4,24);ctx.fillStyle='#fffaf0';ctx.fillRect(bx,by,w,20);ctx.fillStyle='#181018';ctx.fillRect(x*2-3,by+20,6,4);ctx.fillStyle='#fffaf0';ctx.fillRect(x*2-1,by+20,2,2);
+let BUBR=[];   // bubbles placed this frame: a bubble that would cover another moves up, and at most three show at once
+function bubble(x,y,text){text=GRm(text);if(BUBR.length>=3||(typeof WXS!=='undefined'&&WXS.toast>0&&mode==='map'))return;
+  ctx.font='bold 13px ui-monospace,Menlo,Consolas,monospace';const w=ctx.measureText(text).width+12,bx=Math.round(x*2-w/2),by0=Math.round(y*2-26);
+  let by=by0;const hit=yy=>BUBR.some(r=>bx<r[0]+r[2]+4&&bx+w+4>r[0]&&yy<r[1]+r[3]+2&&yy+26>r[1]);
+  for(let k=0;k<4&&hit(by);k++)by-=26;if(hit(by))return;BUBR.push([bx-2,by-2,w+4,24]);
+  OV.push(()=>{ctx.font='bold 13px ui-monospace,Menlo,Consolas,monospace';
+  if(by!==by0){ctx.fillStyle='#181018';ctx.fillRect(x*2-1,by+22,2,by0-by)}
+  ctx.fillStyle='#181018';ctx.fillRect(bx-2,by-2,w+4,24);ctx.fillStyle='#fffaf0';ctx.fillRect(bx,by,w,20);ctx.fillStyle='#181018';ctx.fillRect(x*2-3,by0+20,6,4);ctx.fillStyle='#fffaf0';ctx.fillRect(x*2-1,by0+20,2,2);
   ctx.fillStyle='#2a1a3a';ctx.textAlign='center';ctx.fillText(text,x*2,by+15);ctx.textAlign='left'})}
 function renderMap(){
   const c=lx;R(c,0,0,LW,LH,'#000');
@@ -8190,6 +8235,7 @@ function renderMap(){
     // the lip of the fall at the top of the gorge
     {const X=10*T-cx,Y=1*T-cy+VY;c.fillStyle='rgba(255,255,255,.5)';c.fillRect(X,Y-1,3*T,2)}
   }
+  if(typeof drawExits==='function'){drawExits(c,cx,cy);drawGuide(c,cx,cy)}   // Dec 7 (Kewün beta): gold chevrons at every way out, and the guide toward the main task
   // trawün rukas carry a small woven banner over the door so players find the lesson
   if(M.doors)for(const k in M.doors){if(!/_trawun$/.test(M.doors[k].to))continue;const [qx,qy]=k.split(',').map(Number),X=qx*T-cx+8,Y=(qy-1)*T-cy+VY-6;
     if(X<-30||X>LW+30||Y<-20||Y>LH)continue;const sw=Math.sin(frame/30)*.6;
@@ -8970,13 +9016,13 @@ function loopBody(ts){
   let steps=0;
   while(_acc>=1000/60&&steps<4){_acc-=1000/60;steps++;
     frame++;
-    if(frame%6===0){const mb=$('mbtn');if(mb){const v=(mode==='map'&&!active)?'':'hidden';if(mb.style.visibility!==v)mb.style.visibility=v}
+    if(frame%6===0){if(frame%30===0&&typeof qboxSync==='function')qboxSync();const mb=$('mbtn');if(mb){const v=(mode==='map'&&(!active||(typeof TOUR!=='undefined'&&TOUR&&TOUR.m)))?'':'hidden';if(mb.style.visibility!==v)mb.style.visibility=v}
       const fb=$('fsbtn');if(fb){const t=mode==='title',v=(t||!active)?'':'hidden';if(fb.style.visibility!==v)fb.style.visibility=v;if(fb.classList.contains('low')===t)fb.classList.toggle('low',!t)}}
     if(mode==='map'&&M)updateMap();
     else if(mode==='palin'&&PG)updatePalin();
   }
   if(!steps)return;
-  OV=[];
+  OV=[];BUBR=[];
   if(mode==='map'&&M)renderMap();
   else if(mode==='battle'&&B){renderBattle();if(B.lanScene){OV=[];drawLanScene(lx,B.lanScene)}}
   else if(mode==='palin'&&PG)renderPalin(lx);
@@ -11256,6 +11302,219 @@ function softenGround(){
     const n=vnoise(gx,gy,20,91),band=Math.sin(gx*.32+gy*.85+n*8);
     if(band>.9)c=mix(c,SH,.35);else if(band<-.96&&h2(gx,gy,95)<.6)c=mix(c,[255,255,255],.6);
     return c}})();
+
+/* ============================================================
+   KUYFI MAPU: the beta set from Kewün (Dec 7): the küdaw pill, exit chevrons, the guide toward the main task,
+   "report something", hold-to-skip, and the screen tour; plus Kuyfi's own küdaw list and guide targets.
+   ============================================================ */
+window.NO_TRARIWE=1;
+function enL(){return S&&S.gloss==='en'}
+/* ---- Kuyfi's küdaw: what the player has to do, present and past, in order of the story ---- */
+questLines=function(){const F=S.flags,ls=[];
+  QL=[];const Q=(t,done,es,en)=>{QL.push({t,done:!!done,es,en});ls.push(L('',(done?'■ ':'▶ ')+t,(done?'(hecho) ':'')+es,(done?'(done) ':'')+en))};
+  const past=!!F.ky_arrive;
+  if(!past){
+    if(!F.kp_task)Q('Kuku',0,'Tu kuku te espera junto al kütral del lof.','Your kuku is waiting by the lof\'s kütral.');
+    else if(!F.kp_sent){if(!F.kp_q_fire)Q('Kütral',0,'La cocinera necesita leña: ayúdala a avivar el fuego.','The cook needs firewood: help her stoke the fire.');
+      if(!F.kp_q_kids)Q('Pichikeche',0,'Los niños del lof: uno se escondió. Que salgan todos.','The children of the lof: one is hiding. Get them all out.');
+      if(!F.kp_q_dog)Q('Trewa',0,'El perro y la tejedora: que vengan.','The dog and the weaver: get them to come.')}
+    else if(!F.kp_heart)Q('Ngoyman mapu',0,'Tu kuku te mandó al oeste, a la cueva del olvido. Baja hasta su corazón.','Your kuku sent you west, to the cave of forgetting. Go down to its heart.');
+    else Q('Chi fütra ñam',0,'En el corazón de la cueva hay un remolino de páginas. Entra.','In the heart of the cave is a whirl of pages. Go in.');
+    if(F.kp_task){Q('Kimeltuchefe',F.kq_word_done,'Las tres piedras pintadas del maestro andan perdidas por el lof y el camino del mar.','The teacher\'s three painted stones are lost around the lof and the sea road.');
+      Q('Chachay ñi wiño',F.kq_wino_done,'El viejo palife escondió su wiño entre piedras, detrás de las rukas de arriba.','The old palife hid his wiño among rocks behind the upper rukas.');
+      if(F.kq_net_ask)Q('Ñeweñ',F.kq_pesc_done,'La red de la pescadora está enterrada en las dunas: sigue a su perro.','The fisherwoman\'s net is buried in the dunes: follow her dog.');
+      if(F.kq_dau_ask)Q('Epu ñawe',F.kq_dau_done,'Las dos hijas de la recolectora andan monte adentro, al este.','The gatherer\'s two daughters are deep in the forest, to the east.')}
+  }else{
+    if(!F.liwen)Q('Pukem',0,'Caíste en la nieve, en otro tiempo. Busca a alguien.','You fell into the snow, in another time. Find someone.');
+    else if(!F.kimke)Q('Kimche papay',0,'Liwen te lleva al lof: la papay sabia sabrá qué hacer contigo.','Liwen takes you to the lof: the wise papay will know what to do with you.');
+    else if(!F.ky_kom){Q('Epew',F.ky_q_epew,'El viejo de los epew tiene un cuento con -ke-: escúchalo y respóndele.','The old storyteller has a tale with -ke-: listen and answer him.');
+      Q('Foye',F.ky_q_foye,'La lawentuchefe necesita foye del humedal helado.','The lawentuchefe needs foye from the frozen wetland.');
+      Q('Ufisa',F.ky_q_sheep,'Al pastor se le escaparon tres ovejas hacia el monte nevado.','Three of the shepherd\'s sheep ran off into the snowy forest.')}
+    else if(!F.ky_ifun)Q('Ifünche',0,'El lof se juntó. El que se traga las palabras vive en la cueva más allá del lago helado: iñchiñ.','The lof has gathered. The swallower of words lives in the cave past the frozen lake: iñchiñ.');
+    else Q('Wüño',0,'El Ifünche cayó. Vuelve al lof: las palabras vuelven con el tiempo.','The Ifünche has fallen. Go back to the lof: the words come back with time.');
+    if(F.liwen){Q('Ngürü',F.kq_hunt_done,'El cazador de la llanura del sur sigue a un zorro ladrón: lee sus huellas.','The hunter on the southern plain is after a thieving fox: read its tracks.');
+      if(F.kq_dye_ask)Q('Küla kolü',F.kq_dye_done,'La hija de la tejedora necesita relfün, michay y külon.','The weaver\'s daughter needs relfün, michay and külon.');
+      if(F.kq_wood_ask)Q('Mamüll',F.kq_wood_done,'Tres atados de leña para el kona: monte, loma y llanura.','Three bundles of firewood for the kona: forest, hill and plain.');
+      if(F.kq_hid_ask)Q('Epu peñi',F.kq_hid_done,'Los dos hermanos de la niña se esconden detrás de las rukas de arriba.','The girl\'s two brothers are hiding behind the upper rukas.');
+      if(F.kq_lonko_ask)Q('Lonko ñi dungu',F.kq_lonko_done,'Lleva la palabra del lonko a los palife: ¡jueguen!','Carry the lonko\'s word to the palin players: play!');
+      if(F.ky_kom)Q('Ülkantun',F.kq_gran_done,'La abuela que hila quiere que cante todo el lof.','The spinning grandmother wants the whole lof to sing.')}
+  }
+  if(!ls.length)ls.push(N('No tienes tareas pendientes.','You have no pending tasks.'));return ls};
+/* ---- where the guide points: the main task's map ---- */
+function guideTarget(){const F=S.flags;
+  if(!F.ky_arrive){
+    if(!F.kp_task||!F.kp_sent)return{map:'kp_lof',q:'Kuku',es:'Tu kuku y sus encargos están en el lof.',en:'Your kuku and her errands are in the lof.'};
+    if(!F.kp_heart)return{map:'kp_ngoyman',q:'Ngoyman mapu',es:'La cueva del olvido está al oeste del camino del mar.',en:'The cave of forgetting is west of the sea road.'};
+    return{map:'kp_heart',q:'Chi fütra ñam',es:'El remolino está en el corazón de la cueva.',en:'The whirl is in the heart of the cave.'}}
+  if(!F.liwen)return{map:'k_mawida',q:'Pukem',es:'Alguien tararea cerca, en el monte nevado.',en:'Someone is humming nearby, in the snowy forest.'};
+  if(!F.ky_kom)return{map:'k_lof',q:'Pukem lof',es:'Las tareas del lof: el viejo de los epew, la lawentuchefe, el pastor.',en:'The lof\'s tasks: the storyteller, the lawentuchefe, the shepherd.'};
+  if(!F.ky_ifun)return{map:'kd_den',q:'Ifünche',es:'Por la loma al lago helado, y de ahí a la cueva.',en:'Over the hill to the frozen lake, and from there into the cave.'};
+  return{map:'k_lof',q:'Wüño',es:'Vuelve al lof.',en:'Go back to the lof.'}}
+
+/* ============================================================
+   KÜDAW ON SCREEN (Dec 7, beta feedback): a small pill on the right edge of the
+   map shows the first pending task and how many are pending. The number turns
+   red, and the pill glows, when a task appears that the player has not looked at;
+   tapping it (or K) opens the full Küdaw list and marks them seen.
+   ============================================================ */
+let TOUR=null;   // set while Kuku's orientation is on screen, so the buttons she points at stay visible
+const qKey=t=>String(t).replace(/\s+[\d·].*$/,'').trim();
+function questPending(){questLines();return QL.filter(q=>!q.done)}
+function qboxSync(){const b=$('qbox');if(!b||!S||!S.flags)return;
+  const show=(mode==='map'&&(!active||(TOUR&&TOUR.q)))&&(S.flags.intro||S.flags.kp_task||S.flags.ky_arrive||TOUR);
+  b.style.visibility=show?'visible':'hidden';if(!show)return;
+  const P=questPending(),seen=new Set(S.qSeen||[]),nw=P.filter(q=>!seen.has(qKey(q.t)));
+  if(!S.qSeen){S.qSeen=TOUR?[]:P.map(q=>qKey(q.t));persist();if(!TOUR)return}   // older saves start with everything marked seen; a new game shows its first task as new
+  const n=P.length,t=n?P[0].t:'',en=enL(),g=n?(en?P[0].en:P[0].es):'';
+  const tt=b.querySelector('.qt'),bd=b.querySelector('em');
+  if(tt.textContent!==t)tt.textContent=t;b.title=g;
+  bd.textContent=n?String(nw.length||n):'';bd.style.display=n?'':'none';bd.classList.toggle('new',nw.length>0);b.classList.toggle('new',nw.length>0)}
+function qboxOpen(){if(!S||mode!=='map'||active)return;sfx('ok');const P=questPending();S.qSeen=[...new Set((S.qSeen||[]).concat(P.map(q=>qKey(q.t))))];persist();qboxSync();const ls=questLines();ls.push(guideHint(true));say(ls)}
+(function(){const b=$('qbox');if(b)b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(typeof auInit==='function')auInit();qboxOpen()});
+  addEventListener('keydown',e=>{if((e.key==='k'||e.key==='K')&&!e.repeat&&mode==='map'&&!active){e.preventDefault();qboxOpen()}})})();
+
+/* ============================================================
+   EXITS (Dec 7, beta feedback: players could not see where to leave an area).
+   Every opening on a map edge that leads somewhere gets bobbing gold chevrons
+   pointing out, and the name of the land beyond appears as you come near.
+   Closed ways (a flag or the trariwe still missing) show grey chevrons.
+   Doors into rukas get a small arrow above them when you are close.
+   ============================================================ */
+let EXC={k:'',ops:[]};
+function exitOpenings(){
+  const k=CUR+'|'+grid.map(r=>r[0]+r[r.length-1]).join('')+grid[0].join('')+grid[M.h-1].join('');
+  if(EXC.k===k)return EXC.ops;const ops=[];
+  const run=(d,cells)=>{let cur=[];const flush=()=>{if(cur.length)ops.push({d,cells:cur});cur=[]};
+    for(const [x,y] of cells){if(walk(x,y))cur.push([x,y]);else flush()}flush()};
+  const E=M.edges||{};
+  if(E.up)run('up',[...Array(M.w).keys()].map(x=>[x,0]));
+  if(E.down)run('down',[...Array(M.w).keys()].map(x=>[x,M.h-1]));
+  if(E.left)run('left',[...Array(M.h).keys()].map(y=>[0,y]));
+  if(E.right)run('right',[...Array(M.h).keys()].map(y=>[M.w-1,y]));
+  EXC={k,ops};return ops}
+function exitName(E){const m=MAPS[E.to];if(!m)return '';return GR(m.name||'')}
+function drawExits(c,cx,cy){
+  if(!M||!M.edges||M.noExitMarks)return;
+  for(const o of exitOpenings()){const E=M.edges[o.d];
+    const shut=(E.need&&(S.pieces||[]).length<E.need&&!S.flags.ngoy_open)||(E.req&&!S.flags[E.req]);
+    const mid=o.cells[o.cells.length>>1],X=mid[0]*T-cx+T/2,Y=mid[1]*T-cy+VY+T/2;
+    if(X<-40||X>LW+40||Y<-40||Y>LH+40)continue;
+    const [dx,dy]=DV[o.d],bob=shut?0:(Math.sin(frame/9)+1)*2.2,near=Math.abs(P.x-mid[0])+Math.abs(P.y-mid[1]);
+    const col=shut?'rgba(170,170,180,.75)':'rgba(255,214,110,'+(.78+.2*Math.sin(frame/9)).toFixed(2)+')';
+    // a soft glow on the opening itself
+    if(!shut){c.save();c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,200,90,'+(.10+.06*Math.sin(frame/12)).toFixed(2)+')';
+      for(const [x,y] of o.cells)c.fillRect(x*T-cx,y*T-cy+VY,T,T);c.restore()}
+    // two chevrons pointing out of the map
+    c.save();c.translate(X-dx*(9-bob),Y-dy*(9-bob));c.rotate(Math.atan2(dy,dx));c.scale(1.5,1.5);
+    for(let k=0;k<2;k++){const ox=k*5-4;c.beginPath();c.moveTo(ox-3,-6);c.lineTo(ox+3,0);c.lineTo(ox-3,6);
+      c.lineWidth=4;c.strokeStyle='rgba(30,20,40,.75)';c.stroke();c.lineWidth=2;c.strokeStyle=col;c.stroke()}
+    c.restore();
+    {const nm=exitName(E),fa=near<=7?1:.6;if(nm){const lx=Math.max(34,Math.min(LW-34,X-dx*30)),ly=Math.max(14,Math.min(LH-8,Y-dy*26+(dy?0:-13)));
+      OV.push(()=>{ctx.save();ctx.globalAlpha=fa;txt(nm,lx+1,ly+1,'rgba(20,14,30,.8)',9,'center');txt(nm,lx,ly,shut?'#c8c8d0':'#ffe7a8',9,'center');ctx.restore()})}}
+  }
+  if(M.doors&&!M.urban)for(const k in M.doors){const D=M.doors[k];if(/_(trawun|nemulwe|weichawe)$/.test(D.to))continue;
+    const [qx,qy]=k.split(',').map(Number);if(Math.abs(P.x-qx)+Math.abs(P.y-qy)>5)continue;
+    const X=qx*T-cx+T/2,Y=qy*T-cy+VY-4-(Math.sin(frame/9)+1)*2;
+    c.beginPath();c.moveTo(X-5,Y-6);c.lineTo(X,Y);c.lineTo(X+5,Y-6);c.lineWidth=4;c.strokeStyle='rgba(30,20,40,.75)';c.stroke();c.lineWidth=2;c.strokeStyle='rgba(255,214,110,.9)';c.stroke()}
+}
+
+/* ============================================================
+   WHERE DO I GO? (Dec 7, beta feedback). Opening the Küdaw list ends with a hint for the main task and
+   turns on a guide: the way out of this map toward it gets big pulsing arrows (and an arrow on the screen
+   edge when that exit is off screen), map after map, until you arrive. Double tap or hold the Küdaw tab
+   to get just the hint.
+   ============================================================ */
+let GUIDE=null;   // {map, dir?, q, es, en}
+function guideNext(){if(!GUIDE)return null;if(CUR===GUIDE.map)return GUIDE.dir?{dir:GUIDE.dir}:null;
+  // breadth-first over map edges and doors, from here to the target
+  const prev={[CUR]:null},q=[CUR];
+  while(q.length){const id=q.shift();if(id===GUIDE.map)break;const m=MAPS[id];if(!m)continue;
+    for(const d in (m.edges||{})){const t=m.edges[d].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,dir:d};q.push(t)}}
+    for(const k in (m.doors||{})){const t=m.doors[k].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,door:k};q.push(t)}}}
+  if(!(GUIDE.map in prev))return null;let t=GUIDE.map;while(prev[t]&&prev[t].from!==CUR)t=prev[t].from;return prev[t]?Object.assign({to:t},prev[t]):null}
+function guideHint(start){const g=guideTarget(),en=enL();if(!g)return N('Pista: sigue las tareas de tu küdaw; las flechas doradas marcan las salidas.','Hint: follow the tasks in your küdaw; the gold arrows mark the ways out.');
+  if(start)GUIDE=g;const nx=guideNext(),here=CUR===g.map&&!g.dir;
+  const tail=here?(en?' You are there.':' Ya estás ahí.'):(en?' Follow the big gold arrows.':' Sigue las flechas doradas grandes.');
+  return N('Pista · '+g.q+': '+g.es+tail,'Hint · '+g.q+': '+g.en+tail)}
+let GNX=null,GNXk='';
+function guideStep(){if(!GUIDE)return null;const k=CUR+'>'+GUIDE.map;if(k!==GNXk){GNXk=k;GNX=guideNext();if(CUR===GUIDE.map&&!GUIDE.dir){const g=GUIDE;GUIDE=null;GNX=null;
+    setTimeout(()=>{if(mode==='map'&&!active)showBanner(g.q,enL()?'You have arrived':'Llegaste')},600)}}return GNX}
+function drawGuide(c,cx,cy){const g=guideStep();if(!g)return;let X,Y,dx=0,dy=0;
+  if(g.dir){const o=exitOpenings().find(o=>o.d===g.dir);if(!o)return;const mid=o.cells[o.cells.length>>1];X=mid[0]*T-cx+T/2;Y=mid[1]*T-cy+VY+T/2;[dx,dy]=DV[g.dir]}
+  else if(g.door){const [qx,qy]=g.door.split(',').map(Number);X=qx*T-cx+T/2;Y=qy*T-cy+VY;dy=-1}else return;
+  const pul=(Math.sin(frame/6)+1)/2,on=X>8&&X<LW-8&&Y>8&&Y<LH-8;
+  if(on){c.save();c.strokeStyle='rgba(255,236,150,'+(.5+.5*pul).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.arc(X,Y,10+6*pul,0,6.283);c.stroke();c.restore();return}
+  // off screen: an arrow on the screen edge pointing at it
+  const ang=Math.atan2(Y-LH/2,X-LW/2),r=Math.min((LW/2-14)/Math.abs(Math.cos(ang)||1e-6),(LH/2-14)/Math.abs(Math.sin(ang)||1e-6));
+  const ax=LW/2+Math.cos(ang)*r,ay=LH/2+Math.sin(ang)*r;
+  c.save();c.translate(ax,ay);c.rotate(ang);c.scale(1+.15*pul,1+.15*pul);c.beginPath();c.moveTo(9,0);c.lineTo(-5,-7);c.lineTo(-2,0);c.lineTo(-5,7);c.closePath();
+  c.fillStyle='rgba(255,214,110,.95)';c.strokeStyle='rgba(30,20,40,.85)';c.lineWidth=2;c.fill();c.stroke();c.restore()}
+(function(){const b=$('qbox');if(!b)return;let t0=0,hold=null;
+  b.addEventListener('pointerdown',()=>{const now=performance.now();if(now-t0<350){clearTimeout(hold);hold=null;return guideOnly()}t0=now;hold=setTimeout(()=>{hold=null;guideOnly()},550)});
+  b.addEventListener('pointerup',()=>{if(hold){clearTimeout(hold);hold=null}});
+  function guideOnly(){if(mode!=='map')return;if(active&&active.kind==='say'){dlg.style.display='none';active=null}sfx('ok');say([guideHint(true)])}})();
+
+/* ============================================================
+   REPORT SOMETHING (Dec 7, beta feedback): from the menu, a note for the team with where the player is,
+   copied or sent by e-mail. Notes are also kept on this device (kw_fb).
+   ============================================================ */
+const FB_EMAIL='';   // the beta inbox, when Brandon gives one
+function fbInfo(){const P=questPending(),en=enL();
+  return ['Kuyfi Mapu · '+(window.KEWUN_BUILD||'')+(window.KEWUN_MASTER?' · MAESTRO':''),
+    (en?'Place: ':'Lugar: ')+CUR+' ('+P_x()+','+P_y()+') · '+(M&&M.name?M.name:''),
+    (en?'Hero: ':'Héroe: ')+(S.hero||'')+' · kimün '+S.lvl+' · newen '+S.hp+'/'+maxHP()+' · piwke '+(S.piwke||0),
+    (en?'Task: ':'Küdaw: ')+(P[0]?P[0].t:'—'),
+    (en?'Gloss: ':'Glosa: ')+S.gloss+' · '+GRAF+' · '+(matchMedia('(pointer:coarse)').matches?'touch':'keys')+' · '+innerWidth+'×'+innerHeight,
+    (()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())})()].join('\n')}
+function P_x(){return P?P.x:'?'}function P_y(){return P?P.y:'?'}
+function openFeedback(back){const en=enL();let p=$('fbp');if(!p){p=document.createElement('div');p.id='fbp';p.className='box';dlg.parentNode.appendChild(p)}
+  const info=fbInfo();
+  p.innerHTML='<div class="hh"><b>'+esc(en?'Report something':'Informar algo')+'</b><button class="opt hx">'+esc(en?'Close':'Cerrar')+'</button></div>'
+    +'<div class="fq">'+esc(en?'What happened? (stuck, a bug, a word that looks wrong, an idea)':'¿Qué pasó? (te quedaste atascado, un error, una palabra que se ve mal, una idea)')+'</div>'
+    +'<textarea rows="4" maxlength="1500"></textarea><pre class="fi">'+esc(info)+'</pre>'
+    +'<div class="fb"><button class="opt fc">'+esc(en?'Copy':'Copiar')+'</button><button class="opt fm">'+esc(en?'E-mail':'Correo')+'</button></div><div class="fs"></div>';
+  p.style.display='flex';const ta=p.querySelector('textarea'),st=p.querySelector('.fs');
+  ta.addEventListener('keydown',e=>e.stopPropagation());ta.addEventListener('keyup',e=>e.stopPropagation());setTimeout(()=>ta.focus(),50);
+  const body=()=>ta.value.trim()+'\n\n'+info;
+  const keep=()=>{try{const a=JSON.parse(localStorage.getItem('kw_fb')||'[]');a.push(body());localStorage.setItem('kw_fb',JSON.stringify(a.slice(-30)))}catch(_){}};
+  const close=()=>{p.style.display='none';active=null;ta.blur();back&&back()};
+  p.querySelector('.hx').onclick=e=>{e.stopPropagation();close()};
+  p.querySelector('.fc').onclick=e=>{e.stopPropagation();keep();const ok=()=>{st.textContent=en?'Copied. Paste it in a message to the team.':'Copiado. Pégalo en un mensaje al equipo.'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(body()).then(ok,()=>{ta.value=body();ta.select();try{document.execCommand('copy');ok()}catch(_){st.textContent=en?'Select the text and copy it.':'Selecciona el texto y cópialo.'}});
+    else{ta.value=body();ta.select();try{document.execCommand('copy');ok()}catch(_){}}};
+  p.querySelector('.fm').onclick=e=>{e.stopPropagation();keep();const u='mailto:'+FB_EMAIL+'?subject='+encodeURIComponent('Kuyfi Mapu beta')+'&body='+encodeURIComponent(body());
+    let w=null;try{w=window.open(u,'_blank')}catch(_){}if(!w)try{location.href=u}catch(_){}
+    st.textContent=en?'If no e-mail opened, use Copy.':'Si no se abrió el correo, usa Copiar.'};
+  active={kind:'fb',a(){},b(){close()}}}
+
+/* hold A (Z, Enter, Space) or hold a finger on the dialogue box to run through the lines quickly */
+addEventListener('keydown',e=>{if(!e.repeat||!active||active.kind!=='say')return;if(!['z','Z','Enter',' ','x','X'].includes(e.key))return;
+  if(performance.now()-SAYT>130){e.preventDefault();active.a()}});
+(function(){let iv=null,to=null;const stop=()=>{clearTimeout(to);clearInterval(iv);to=iv=null};
+  dlg.addEventListener('pointerdown',()=>{stop();to=setTimeout(()=>{iv=setInterval(()=>{if(active&&active.kind==='say'&&dlg.style.display!=='none')active.a();else stop()},170)},500)});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>dlg.addEventListener(ev,stop))})();
+
+/* ============================================================
+   THE SCREEN TOUR (from Kewün's kuku tour): after the first fight beside Liwen, she points at each thing on the screen in turn.
+   The button she is talking about glows; it can be seen again from Configuración.
+   ============================================================ */
+function screenTour(done){const touch=matchMedia('(hover:none),(pointer:coarse)').matches;
+  const st=[
+    [null,L('Liwen','Ka kiñe dungu, '+nm()+'.','Una cosa más, '+nm()+'.','One more thing, '+nm()+'.')],
+    [null,touch?N('Camina con las flechas del pad. Para hablar con alguien o mirar algo, ponte frente a él y toca A.','Walk with the arrows on the pad. To talk to someone or look at something, face it and tap A.')
+              :N('Camina con las flechas. Para hablar con alguien o mirar algo, ponte frente a él y presiona Z o Enter.','Walk with the arrow keys. To talk to someone or look at something, face it and press Z or Enter.')],
+    [null,N('Los caminos a otras tierras están marcados con flechas doradas en el borde del mapa. Al acercarte aparece el nombre de la tierra. Si las flechas están grises, ese camino todavía está cerrado.','The roads to other lands are marked with gold arrows at the edge of the map. As you come close, the name of the land appears. If the arrows are grey, that road is still closed.')],
+    ['qbox',N('A la derecha está tu küdaw: lo que tienes pendiente. Cuando aparece algo nuevo, el número se pone rojo. Tócalo'+(touch?'':' (o presiona K)')+' para ver la lista; mantenlo apretado para que te muestre el camino.','On the right is your küdaw: what you still have to do. When something new appears, the number turns red. Tap it'+(touch?'':' (or press K)')+' to see the list; hold it to be shown the way.'),'q'],
+    [touch?'mbtn':null,N('En el menú'+(touch?' (☰)':' (M)')+' están tus cosas, tu estado, tus palabras, tu küdaw y la configuración.','In the menu'+(touch?' (☰)':' (M)')+' are your things, your status, your words, your küdaw and the settings.'),'m'],
+    [null,N('Tu avance se guarda solo. Cuando una palabra en un diálogo está subrayada, tócala para ver cómo se arma.','Your progress saves itself. When a word in a dialogue is underlined, tap it to see how it is built.')]];
+  let i=0;const clr=()=>{document.querySelectorAll('.tourhi').forEach(e=>e.classList.remove('tourhi'))};
+  const step=()=>{clr();if(i>=st.length){TOUR=null;dlg.classList.remove('tourup');S.flags.tour_done=1;persist();return done&&done()}
+    const [id,line]=st[i++];TOUR={q:1,m:1};if(typeof qboxSync==='function')qboxSync();
+    const el=id&&$(id);if(el)el.classList.add('tourhi');dlg.classList.toggle('tourup',id==='mbtn');say([line],step)};
+  step()}
+/* after Liwen's first fight and the exchange of names, the tour */
+{const _am=kyAfterMeet;kyAfterMeet=function(){const _say=say;let n=0;say=function(lines,cb){n++;if(n===1){const cb2=()=>{say=_say;if(S.flags.tour_done)return cb&&cb();screenTour(cb)};return _say.call(this,lines,cb2)}return _say.apply(this,arguments)};
+  try{return _am.apply(this,arguments)}finally{if(n===0)say=_say}}}
 
 /* ============================================================
    BOOT

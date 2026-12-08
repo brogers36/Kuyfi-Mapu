@@ -115,8 +115,14 @@ function renderCut(){
 const CAM={x:0,y:0};
 const DYN=new Set(['Ł','@','^','Ñ','D','F','C','K','S','I','X','v','P','m','g','p','k','L','G','B','O','q','Q','N','J','H','E','A','j']);
 const BOB=new Set(['P','m','g','p','k']);
-function bubble(x,y,text){text=GRm(text);OV.push(()=>{ctx.font='bold 13px ui-monospace,Menlo,Consolas,monospace';const w=ctx.measureText(text).width+12,bx=Math.round(x*2-w/2),by=Math.round(y*2-26);
-  ctx.fillStyle='#181018';ctx.fillRect(bx-2,by-2,w+4,24);ctx.fillStyle='#fffaf0';ctx.fillRect(bx,by,w,20);ctx.fillStyle='#181018';ctx.fillRect(x*2-3,by+20,6,4);ctx.fillStyle='#fffaf0';ctx.fillRect(x*2-1,by+20,2,2);
+let BUBR=[];   // bubbles placed this frame: a bubble that would cover another moves up, and at most three show at once
+function bubble(x,y,text){text=GRm(text);if(BUBR.length>=3||(typeof WXS!=='undefined'&&WXS.toast>0&&mode==='map'))return;
+  ctx.font='bold 13px ui-monospace,Menlo,Consolas,monospace';const w=ctx.measureText(text).width+12,bx=Math.round(x*2-w/2),by0=Math.round(y*2-26);
+  let by=by0;const hit=yy=>BUBR.some(r=>bx<r[0]+r[2]+4&&bx+w+4>r[0]&&yy<r[1]+r[3]+2&&yy+26>r[1]);
+  for(let k=0;k<4&&hit(by);k++)by-=26;if(hit(by))return;BUBR.push([bx-2,by-2,w+4,24]);
+  OV.push(()=>{ctx.font='bold 13px ui-monospace,Menlo,Consolas,monospace';
+  if(by!==by0){ctx.fillStyle='#181018';ctx.fillRect(x*2-1,by+22,2,by0-by)}
+  ctx.fillStyle='#181018';ctx.fillRect(bx-2,by-2,w+4,24);ctx.fillStyle='#fffaf0';ctx.fillRect(bx,by,w,20);ctx.fillStyle='#181018';ctx.fillRect(x*2-3,by0+20,6,4);ctx.fillStyle='#fffaf0';ctx.fillRect(x*2-1,by0+20,2,2);
   ctx.fillStyle='#2a1a3a';ctx.textAlign='center';ctx.fillText(text,x*2,by+15);ctx.textAlign='left'})}
 function renderMap(){
   const c=lx;R(c,0,0,LW,LH,'#000');
@@ -256,6 +262,7 @@ function renderMap(){
     // the lip of the fall at the top of the gorge
     {const X=10*T-cx,Y=1*T-cy+VY;c.fillStyle='rgba(255,255,255,.5)';c.fillRect(X,Y-1,3*T,2)}
   }
+  if(typeof drawExits==='function'){drawExits(c,cx,cy);drawGuide(c,cx,cy)}   // Dec 7 (Kewün beta): gold chevrons at every way out, and the guide toward the main task
   // trawün rukas carry a small woven banner over the door so players find the lesson
   if(M.doors)for(const k in M.doors){if(!/_trawun$/.test(M.doors[k].to))continue;const [qx,qy]=k.split(',').map(Number),X=qx*T-cx+8,Y=(qy-1)*T-cy+VY-6;
     if(X<-30||X>LW+30||Y<-20||Y>LH)continue;const sw=Math.sin(frame/30)*.6;
@@ -1036,13 +1043,13 @@ function loopBody(ts){
   let steps=0;
   while(_acc>=1000/60&&steps<4){_acc-=1000/60;steps++;
     frame++;
-    if(frame%6===0){const mb=$('mbtn');if(mb){const v=(mode==='map'&&!active)?'':'hidden';if(mb.style.visibility!==v)mb.style.visibility=v}
+    if(frame%6===0){if(frame%30===0&&typeof qboxSync==='function')qboxSync();const mb=$('mbtn');if(mb){const v=(mode==='map'&&(!active||(typeof TOUR!=='undefined'&&TOUR&&TOUR.m)))?'':'hidden';if(mb.style.visibility!==v)mb.style.visibility=v}
       const fb=$('fsbtn');if(fb){const t=mode==='title',v=(t||!active)?'':'hidden';if(fb.style.visibility!==v)fb.style.visibility=v;if(fb.classList.contains('low')===t)fb.classList.toggle('low',!t)}}
     if(mode==='map'&&M)updateMap();
     else if(mode==='palin'&&PG)updatePalin();
   }
   if(!steps)return;
-  OV=[];
+  OV=[];BUBR=[];
   if(mode==='map'&&M)renderMap();
   else if(mode==='battle'&&B){renderBattle();if(B.lanScene){OV=[];drawLanScene(lx,B.lanScene)}}
   else if(mode==='palin'&&PG)renderPalin(lx);

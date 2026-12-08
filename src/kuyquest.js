@@ -1,0 +1,212 @@
+/* ============================================================
+   KUYFI MAPU: the beta set from Kewün (Dec 7): the küdaw pill, exit chevrons, the guide toward the main task,
+   "report something", hold-to-skip, and the screen tour; plus Kuyfi's own küdaw list and guide targets.
+   ============================================================ */
+window.NO_TRARIWE=1;
+function enL(){return S&&S.gloss==='en'}
+/* ---- Kuyfi's küdaw: what the player has to do, present and past, in order of the story ---- */
+questLines=function(){const F=S.flags,ls=[];
+  QL=[];const Q=(t,done,es,en)=>{QL.push({t,done:!!done,es,en});ls.push(L('',(done?'■ ':'▶ ')+t,(done?'(hecho) ':'')+es,(done?'(done) ':'')+en))};
+  const past=!!F.ky_arrive;
+  if(!past){
+    if(!F.kp_task)Q('Kuku',0,'Tu kuku te espera junto al kütral del lof.','Your kuku is waiting by the lof\'s kütral.');
+    else if(!F.kp_sent){if(!F.kp_q_fire)Q('Kütral',0,'La cocinera necesita leña: ayúdala a avivar el fuego.','The cook needs firewood: help her stoke the fire.');
+      if(!F.kp_q_kids)Q('Pichikeche',0,'Los niños del lof: uno se escondió. Que salgan todos.','The children of the lof: one is hiding. Get them all out.');
+      if(!F.kp_q_dog)Q('Trewa',0,'El perro y la tejedora: que vengan.','The dog and the weaver: get them to come.')}
+    else if(!F.kp_heart)Q('Ngoyman mapu',0,'Tu kuku te mandó al oeste, a la cueva del olvido. Baja hasta su corazón.','Your kuku sent you west, to the cave of forgetting. Go down to its heart.');
+    else Q('Chi fütra ñam',0,'En el corazón de la cueva hay un remolino de páginas. Entra.','In the heart of the cave is a whirl of pages. Go in.');
+    if(F.kp_task){Q('Kimeltuchefe',F.kq_word_done,'Las tres piedras pintadas del maestro andan perdidas por el lof y el camino del mar.','The teacher\'s three painted stones are lost around the lof and the sea road.');
+      Q('Chachay ñi wiño',F.kq_wino_done,'El viejo palife escondió su wiño entre piedras, detrás de las rukas de arriba.','The old palife hid his wiño among rocks behind the upper rukas.');
+      if(F.kq_net_ask)Q('Ñeweñ',F.kq_pesc_done,'La red de la pescadora está enterrada en las dunas: sigue a su perro.','The fisherwoman\'s net is buried in the dunes: follow her dog.');
+      if(F.kq_dau_ask)Q('Epu ñawe',F.kq_dau_done,'Las dos hijas de la recolectora andan monte adentro, al este.','The gatherer\'s two daughters are deep in the forest, to the east.')}
+  }else{
+    if(!F.liwen)Q('Pukem',0,'Caíste en la nieve, en otro tiempo. Busca a alguien.','You fell into the snow, in another time. Find someone.');
+    else if(!F.kimke)Q('Kimche papay',0,'Liwen te lleva al lof: la papay sabia sabrá qué hacer contigo.','Liwen takes you to the lof: the wise papay will know what to do with you.');
+    else if(!F.ky_kom){Q('Epew',F.ky_q_epew,'El viejo de los epew tiene un cuento con -ke-: escúchalo y respóndele.','The old storyteller has a tale with -ke-: listen and answer him.');
+      Q('Foye',F.ky_q_foye,'La lawentuchefe necesita foye del humedal helado.','The lawentuchefe needs foye from the frozen wetland.');
+      Q('Ufisa',F.ky_q_sheep,'Al pastor se le escaparon tres ovejas hacia el monte nevado.','Three of the shepherd\'s sheep ran off into the snowy forest.')}
+    else if(!F.ky_ifun)Q('Ifünche',0,'El lof se juntó. El que se traga las palabras vive en la cueva más allá del lago helado: iñchiñ.','The lof has gathered. The swallower of words lives in the cave past the frozen lake: iñchiñ.');
+    else Q('Wüño',0,'El Ifünche cayó. Vuelve al lof: las palabras vuelven con el tiempo.','The Ifünche has fallen. Go back to the lof: the words come back with time.');
+    if(F.liwen){Q('Ngürü',F.kq_hunt_done,'El cazador de la llanura del sur sigue a un zorro ladrón: lee sus huellas.','The hunter on the southern plain is after a thieving fox: read its tracks.');
+      if(F.kq_dye_ask)Q('Küla kolü',F.kq_dye_done,'La hija de la tejedora necesita relfün, michay y külon.','The weaver\'s daughter needs relfün, michay and külon.');
+      if(F.kq_wood_ask)Q('Mamüll',F.kq_wood_done,'Tres atados de leña para el kona: monte, loma y llanura.','Three bundles of firewood for the kona: forest, hill and plain.');
+      if(F.kq_hid_ask)Q('Epu peñi',F.kq_hid_done,'Los dos hermanos de la niña se esconden detrás de las rukas de arriba.','The girl\'s two brothers are hiding behind the upper rukas.');
+      if(F.kq_lonko_ask)Q('Lonko ñi dungu',F.kq_lonko_done,'Lleva la palabra del lonko a los palife: ¡jueguen!','Carry the lonko\'s word to the palin players: play!');
+      if(F.ky_kom)Q('Ülkantun',F.kq_gran_done,'La abuela que hila quiere que cante todo el lof.','The spinning grandmother wants the whole lof to sing.')}
+  }
+  if(!ls.length)ls.push(N('No tienes tareas pendientes.','You have no pending tasks.'));return ls};
+/* ---- where the guide points: the main task's map ---- */
+function guideTarget(){const F=S.flags;
+  if(!F.ky_arrive){
+    if(!F.kp_task||!F.kp_sent)return{map:'kp_lof',q:'Kuku',es:'Tu kuku y sus encargos están en el lof.',en:'Your kuku and her errands are in the lof.'};
+    if(!F.kp_heart)return{map:'kp_ngoyman',q:'Ngoyman mapu',es:'La cueva del olvido está al oeste del camino del mar.',en:'The cave of forgetting is west of the sea road.'};
+    return{map:'kp_heart',q:'Chi fütra ñam',es:'El remolino está en el corazón de la cueva.',en:'The whirl is in the heart of the cave.'}}
+  if(!F.liwen)return{map:'k_mawida',q:'Pukem',es:'Alguien tararea cerca, en el monte nevado.',en:'Someone is humming nearby, in the snowy forest.'};
+  if(!F.ky_kom)return{map:'k_lof',q:'Pukem lof',es:'Las tareas del lof: el viejo de los epew, la lawentuchefe, el pastor.',en:'The lof\'s tasks: the storyteller, the lawentuchefe, the shepherd.'};
+  if(!F.ky_ifun)return{map:'kd_den',q:'Ifünche',es:'Por la loma al lago helado, y de ahí a la cueva.',en:'Over the hill to the frozen lake, and from there into the cave.'};
+  return{map:'k_lof',q:'Wüño',es:'Vuelve al lof.',en:'Go back to the lof.'}}
+
+/* ============================================================
+   KÜDAW ON SCREEN (Dec 7, beta feedback): a small pill on the right edge of the
+   map shows the first pending task and how many are pending. The number turns
+   red, and the pill glows, when a task appears that the player has not looked at;
+   tapping it (or K) opens the full Küdaw list and marks them seen.
+   ============================================================ */
+let TOUR=null;   // set while Kuku's orientation is on screen, so the buttons she points at stay visible
+const qKey=t=>String(t).replace(/\s+[\d·].*$/,'').trim();
+function questPending(){questLines();return QL.filter(q=>!q.done)}
+function qboxSync(){const b=$('qbox');if(!b||!S||!S.flags)return;
+  const show=(mode==='map'&&(!active||(TOUR&&TOUR.q)))&&(S.flags.intro||S.flags.kp_task||S.flags.ky_arrive||TOUR);
+  b.style.visibility=show?'visible':'hidden';if(!show)return;
+  const P=questPending(),seen=new Set(S.qSeen||[]),nw=P.filter(q=>!seen.has(qKey(q.t)));
+  if(!S.qSeen){S.qSeen=TOUR?[]:P.map(q=>qKey(q.t));persist();if(!TOUR)return}   // older saves start with everything marked seen; a new game shows its first task as new
+  const n=P.length,t=n?P[0].t:'',en=enL(),g=n?(en?P[0].en:P[0].es):'';
+  const tt=b.querySelector('.qt'),bd=b.querySelector('em');
+  if(tt.textContent!==t)tt.textContent=t;b.title=g;
+  bd.textContent=n?String(nw.length||n):'';bd.style.display=n?'':'none';bd.classList.toggle('new',nw.length>0);b.classList.toggle('new',nw.length>0)}
+function qboxOpen(){if(!S||mode!=='map'||active)return;sfx('ok');const P=questPending();S.qSeen=[...new Set((S.qSeen||[]).concat(P.map(q=>qKey(q.t))))];persist();qboxSync();const ls=questLines();ls.push(guideHint(true));say(ls)}
+(function(){const b=$('qbox');if(b)b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(typeof auInit==='function')auInit();qboxOpen()});
+  addEventListener('keydown',e=>{if((e.key==='k'||e.key==='K')&&!e.repeat&&mode==='map'&&!active){e.preventDefault();qboxOpen()}})})();
+
+/* ============================================================
+   EXITS (Dec 7, beta feedback: players could not see where to leave an area).
+   Every opening on a map edge that leads somewhere gets bobbing gold chevrons
+   pointing out, and the name of the land beyond appears as you come near.
+   Closed ways (a flag or the trariwe still missing) show grey chevrons.
+   Doors into rukas get a small arrow above them when you are close.
+   ============================================================ */
+let EXC={k:'',ops:[]};
+function exitOpenings(){
+  const k=CUR+'|'+grid.map(r=>r[0]+r[r.length-1]).join('')+grid[0].join('')+grid[M.h-1].join('');
+  if(EXC.k===k)return EXC.ops;const ops=[];
+  const run=(d,cells)=>{let cur=[];const flush=()=>{if(cur.length)ops.push({d,cells:cur});cur=[]};
+    for(const [x,y] of cells){if(walk(x,y))cur.push([x,y]);else flush()}flush()};
+  const E=M.edges||{};
+  if(E.up)run('up',[...Array(M.w).keys()].map(x=>[x,0]));
+  if(E.down)run('down',[...Array(M.w).keys()].map(x=>[x,M.h-1]));
+  if(E.left)run('left',[...Array(M.h).keys()].map(y=>[0,y]));
+  if(E.right)run('right',[...Array(M.h).keys()].map(y=>[M.w-1,y]));
+  EXC={k,ops};return ops}
+function exitName(E){const m=MAPS[E.to];if(!m)return '';return GR(m.name||'')}
+function drawExits(c,cx,cy){
+  if(!M||!M.edges||M.noExitMarks)return;
+  for(const o of exitOpenings()){const E=M.edges[o.d];
+    const shut=(E.need&&(S.pieces||[]).length<E.need&&!S.flags.ngoy_open)||(E.req&&!S.flags[E.req]);
+    const mid=o.cells[o.cells.length>>1],X=mid[0]*T-cx+T/2,Y=mid[1]*T-cy+VY+T/2;
+    if(X<-40||X>LW+40||Y<-40||Y>LH+40)continue;
+    const [dx,dy]=DV[o.d],bob=shut?0:(Math.sin(frame/9)+1)*2.2,near=Math.abs(P.x-mid[0])+Math.abs(P.y-mid[1]);
+    const col=shut?'rgba(170,170,180,.75)':'rgba(255,214,110,'+(.78+.2*Math.sin(frame/9)).toFixed(2)+')';
+    // a soft glow on the opening itself
+    if(!shut){c.save();c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,200,90,'+(.10+.06*Math.sin(frame/12)).toFixed(2)+')';
+      for(const [x,y] of o.cells)c.fillRect(x*T-cx,y*T-cy+VY,T,T);c.restore()}
+    // two chevrons pointing out of the map
+    c.save();c.translate(X-dx*(9-bob),Y-dy*(9-bob));c.rotate(Math.atan2(dy,dx));c.scale(1.5,1.5);
+    for(let k=0;k<2;k++){const ox=k*5-4;c.beginPath();c.moveTo(ox-3,-6);c.lineTo(ox+3,0);c.lineTo(ox-3,6);
+      c.lineWidth=4;c.strokeStyle='rgba(30,20,40,.75)';c.stroke();c.lineWidth=2;c.strokeStyle=col;c.stroke()}
+    c.restore();
+    {const nm=exitName(E),fa=near<=7?1:.6;if(nm){const lx=Math.max(34,Math.min(LW-34,X-dx*30)),ly=Math.max(14,Math.min(LH-8,Y-dy*26+(dy?0:-13)));
+      OV.push(()=>{ctx.save();ctx.globalAlpha=fa;txt(nm,lx+1,ly+1,'rgba(20,14,30,.8)',9,'center');txt(nm,lx,ly,shut?'#c8c8d0':'#ffe7a8',9,'center');ctx.restore()})}}
+  }
+  if(M.doors&&!M.urban)for(const k in M.doors){const D=M.doors[k];if(/_(trawun|nemulwe|weichawe)$/.test(D.to))continue;
+    const [qx,qy]=k.split(',').map(Number);if(Math.abs(P.x-qx)+Math.abs(P.y-qy)>5)continue;
+    const X=qx*T-cx+T/2,Y=qy*T-cy+VY-4-(Math.sin(frame/9)+1)*2;
+    c.beginPath();c.moveTo(X-5,Y-6);c.lineTo(X,Y);c.lineTo(X+5,Y-6);c.lineWidth=4;c.strokeStyle='rgba(30,20,40,.75)';c.stroke();c.lineWidth=2;c.strokeStyle='rgba(255,214,110,.9)';c.stroke()}
+}
+
+/* ============================================================
+   WHERE DO I GO? (Dec 7, beta feedback). Opening the Küdaw list ends with a hint for the main task and
+   turns on a guide: the way out of this map toward it gets big pulsing arrows (and an arrow on the screen
+   edge when that exit is off screen), map after map, until you arrive. Double tap or hold the Küdaw tab
+   to get just the hint.
+   ============================================================ */
+let GUIDE=null;   // {map, dir?, q, es, en}
+function guideNext(){if(!GUIDE)return null;if(CUR===GUIDE.map)return GUIDE.dir?{dir:GUIDE.dir}:null;
+  // breadth-first over map edges and doors, from here to the target
+  const prev={[CUR]:null},q=[CUR];
+  while(q.length){const id=q.shift();if(id===GUIDE.map)break;const m=MAPS[id];if(!m)continue;
+    for(const d in (m.edges||{})){const t=m.edges[d].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,dir:d};q.push(t)}}
+    for(const k in (m.doors||{})){const t=m.doors[k].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,door:k};q.push(t)}}}
+  if(!(GUIDE.map in prev))return null;let t=GUIDE.map;while(prev[t]&&prev[t].from!==CUR)t=prev[t].from;return prev[t]?Object.assign({to:t},prev[t]):null}
+function guideHint(start){const g=guideTarget(),en=enL();if(!g)return N('Pista: sigue las tareas de tu küdaw; las flechas doradas marcan las salidas.','Hint: follow the tasks in your küdaw; the gold arrows mark the ways out.');
+  if(start)GUIDE=g;const nx=guideNext(),here=CUR===g.map&&!g.dir;
+  const tail=here?(en?' You are there.':' Ya estás ahí.'):(en?' Follow the big gold arrows.':' Sigue las flechas doradas grandes.');
+  return N('Pista · '+g.q+': '+g.es+tail,'Hint · '+g.q+': '+g.en+tail)}
+let GNX=null,GNXk='';
+function guideStep(){if(!GUIDE)return null;const k=CUR+'>'+GUIDE.map;if(k!==GNXk){GNXk=k;GNX=guideNext();if(CUR===GUIDE.map&&!GUIDE.dir){const g=GUIDE;GUIDE=null;GNX=null;
+    setTimeout(()=>{if(mode==='map'&&!active)showBanner(g.q,enL()?'You have arrived':'Llegaste')},600)}}return GNX}
+function drawGuide(c,cx,cy){const g=guideStep();if(!g)return;let X,Y,dx=0,dy=0;
+  if(g.dir){const o=exitOpenings().find(o=>o.d===g.dir);if(!o)return;const mid=o.cells[o.cells.length>>1];X=mid[0]*T-cx+T/2;Y=mid[1]*T-cy+VY+T/2;[dx,dy]=DV[g.dir]}
+  else if(g.door){const [qx,qy]=g.door.split(',').map(Number);X=qx*T-cx+T/2;Y=qy*T-cy+VY;dy=-1}else return;
+  const pul=(Math.sin(frame/6)+1)/2,on=X>8&&X<LW-8&&Y>8&&Y<LH-8;
+  if(on){c.save();c.strokeStyle='rgba(255,236,150,'+(.5+.5*pul).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.arc(X,Y,10+6*pul,0,6.283);c.stroke();c.restore();return}
+  // off screen: an arrow on the screen edge pointing at it
+  const ang=Math.atan2(Y-LH/2,X-LW/2),r=Math.min((LW/2-14)/Math.abs(Math.cos(ang)||1e-6),(LH/2-14)/Math.abs(Math.sin(ang)||1e-6));
+  const ax=LW/2+Math.cos(ang)*r,ay=LH/2+Math.sin(ang)*r;
+  c.save();c.translate(ax,ay);c.rotate(ang);c.scale(1+.15*pul,1+.15*pul);c.beginPath();c.moveTo(9,0);c.lineTo(-5,-7);c.lineTo(-2,0);c.lineTo(-5,7);c.closePath();
+  c.fillStyle='rgba(255,214,110,.95)';c.strokeStyle='rgba(30,20,40,.85)';c.lineWidth=2;c.fill();c.stroke();c.restore()}
+(function(){const b=$('qbox');if(!b)return;let t0=0,hold=null;
+  b.addEventListener('pointerdown',()=>{const now=performance.now();if(now-t0<350){clearTimeout(hold);hold=null;return guideOnly()}t0=now;hold=setTimeout(()=>{hold=null;guideOnly()},550)});
+  b.addEventListener('pointerup',()=>{if(hold){clearTimeout(hold);hold=null}});
+  function guideOnly(){if(mode!=='map')return;if(active&&active.kind==='say'){dlg.style.display='none';active=null}sfx('ok');say([guideHint(true)])}})();
+
+/* ============================================================
+   REPORT SOMETHING (Dec 7, beta feedback): from the menu, a note for the team with where the player is,
+   copied or sent by e-mail. Notes are also kept on this device (kw_fb).
+   ============================================================ */
+const FB_EMAIL='';   // the beta inbox, when Brandon gives one
+function fbInfo(){const P=questPending(),en=enL();
+  return ['Kuyfi Mapu · '+(window.KEWUN_BUILD||'')+(window.KEWUN_MASTER?' · MAESTRO':''),
+    (en?'Place: ':'Lugar: ')+CUR+' ('+P_x()+','+P_y()+') · '+(M&&M.name?M.name:''),
+    (en?'Hero: ':'Héroe: ')+(S.hero||'')+' · kimün '+S.lvl+' · newen '+S.hp+'/'+maxHP()+' · piwke '+(S.piwke||0),
+    (en?'Task: ':'Küdaw: ')+(P[0]?P[0].t:'—'),
+    (en?'Gloss: ':'Glosa: ')+S.gloss+' · '+GRAF+' · '+(matchMedia('(pointer:coarse)').matches?'touch':'keys')+' · '+innerWidth+'×'+innerHeight,
+    (()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())})()].join('\n')}
+function P_x(){return P?P.x:'?'}function P_y(){return P?P.y:'?'}
+function openFeedback(back){const en=enL();let p=$('fbp');if(!p){p=document.createElement('div');p.id='fbp';p.className='box';dlg.parentNode.appendChild(p)}
+  const info=fbInfo();
+  p.innerHTML='<div class="hh"><b>'+esc(en?'Report something':'Informar algo')+'</b><button class="opt hx">'+esc(en?'Close':'Cerrar')+'</button></div>'
+    +'<div class="fq">'+esc(en?'What happened? (stuck, a bug, a word that looks wrong, an idea)':'¿Qué pasó? (te quedaste atascado, un error, una palabra que se ve mal, una idea)')+'</div>'
+    +'<textarea rows="4" maxlength="1500"></textarea><pre class="fi">'+esc(info)+'</pre>'
+    +'<div class="fb"><button class="opt fc">'+esc(en?'Copy':'Copiar')+'</button><button class="opt fm">'+esc(en?'E-mail':'Correo')+'</button></div><div class="fs"></div>';
+  p.style.display='flex';const ta=p.querySelector('textarea'),st=p.querySelector('.fs');
+  ta.addEventListener('keydown',e=>e.stopPropagation());ta.addEventListener('keyup',e=>e.stopPropagation());setTimeout(()=>ta.focus(),50);
+  const body=()=>ta.value.trim()+'\n\n'+info;
+  const keep=()=>{try{const a=JSON.parse(localStorage.getItem('kw_fb')||'[]');a.push(body());localStorage.setItem('kw_fb',JSON.stringify(a.slice(-30)))}catch(_){}};
+  const close=()=>{p.style.display='none';active=null;ta.blur();back&&back()};
+  p.querySelector('.hx').onclick=e=>{e.stopPropagation();close()};
+  p.querySelector('.fc').onclick=e=>{e.stopPropagation();keep();const ok=()=>{st.textContent=en?'Copied. Paste it in a message to the team.':'Copiado. Pégalo en un mensaje al equipo.'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(body()).then(ok,()=>{ta.value=body();ta.select();try{document.execCommand('copy');ok()}catch(_){st.textContent=en?'Select the text and copy it.':'Selecciona el texto y cópialo.'}});
+    else{ta.value=body();ta.select();try{document.execCommand('copy');ok()}catch(_){}}};
+  p.querySelector('.fm').onclick=e=>{e.stopPropagation();keep();const u='mailto:'+FB_EMAIL+'?subject='+encodeURIComponent('Kuyfi Mapu beta')+'&body='+encodeURIComponent(body());
+    let w=null;try{w=window.open(u,'_blank')}catch(_){}if(!w)try{location.href=u}catch(_){}
+    st.textContent=en?'If no e-mail opened, use Copy.':'Si no se abrió el correo, usa Copiar.'};
+  active={kind:'fb',a(){},b(){close()}}}
+
+/* hold A (Z, Enter, Space) or hold a finger on the dialogue box to run through the lines quickly */
+addEventListener('keydown',e=>{if(!e.repeat||!active||active.kind!=='say')return;if(!['z','Z','Enter',' ','x','X'].includes(e.key))return;
+  if(performance.now()-SAYT>130){e.preventDefault();active.a()}});
+(function(){let iv=null,to=null;const stop=()=>{clearTimeout(to);clearInterval(iv);to=iv=null};
+  dlg.addEventListener('pointerdown',()=>{stop();to=setTimeout(()=>{iv=setInterval(()=>{if(active&&active.kind==='say'&&dlg.style.display!=='none')active.a();else stop()},170)},500)});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>dlg.addEventListener(ev,stop))})();
+
+/* ============================================================
+   THE SCREEN TOUR (from Kewün's kuku tour): after the first fight beside Liwen, she points at each thing on the screen in turn.
+   The button she is talking about glows; it can be seen again from Configuración.
+   ============================================================ */
+function screenTour(done){const touch=matchMedia('(hover:none),(pointer:coarse)').matches;
+  const st=[
+    [null,L('Liwen','Ka kiñe dungu, '+nm()+'.','Una cosa más, '+nm()+'.','One more thing, '+nm()+'.')],
+    [null,touch?N('Camina con las flechas del pad. Para hablar con alguien o mirar algo, ponte frente a él y toca A.','Walk with the arrows on the pad. To talk to someone or look at something, face it and tap A.')
+              :N('Camina con las flechas. Para hablar con alguien o mirar algo, ponte frente a él y presiona Z o Enter.','Walk with the arrow keys. To talk to someone or look at something, face it and press Z or Enter.')],
+    [null,N('Los caminos a otras tierras están marcados con flechas doradas en el borde del mapa. Al acercarte aparece el nombre de la tierra. Si las flechas están grises, ese camino todavía está cerrado.','The roads to other lands are marked with gold arrows at the edge of the map. As you come close, the name of the land appears. If the arrows are grey, that road is still closed.')],
+    ['qbox',N('A la derecha está tu küdaw: lo que tienes pendiente. Cuando aparece algo nuevo, el número se pone rojo. Tócalo'+(touch?'':' (o presiona K)')+' para ver la lista; mantenlo apretado para que te muestre el camino.','On the right is your küdaw: what you still have to do. When something new appears, the number turns red. Tap it'+(touch?'':' (or press K)')+' to see the list; hold it to be shown the way.'),'q'],
+    [touch?'mbtn':null,N('En el menú'+(touch?' (☰)':' (M)')+' están tus cosas, tu estado, tus palabras, tu küdaw y la configuración.','In the menu'+(touch?' (☰)':' (M)')+' are your things, your status, your words, your küdaw and the settings.'),'m'],
+    [null,N('Tu avance se guarda solo. Cuando una palabra en un diálogo está subrayada, tócala para ver cómo se arma.','Your progress saves itself. When a word in a dialogue is underlined, tap it to see how it is built.')]];
+  let i=0;const clr=()=>{document.querySelectorAll('.tourhi').forEach(e=>e.classList.remove('tourhi'))};
+  const step=()=>{clr();if(i>=st.length){TOUR=null;dlg.classList.remove('tourup');S.flags.tour_done=1;persist();return done&&done()}
+    const [id,line]=st[i++];TOUR={q:1,m:1};if(typeof qboxSync==='function')qboxSync();
+    const el=id&&$(id);if(el)el.classList.add('tourhi');dlg.classList.toggle('tourup',id==='mbtn');say([line],step)};
+  step()}
+/* after Liwen's first fight and the exchange of names, the tour */
+{const _am=kyAfterMeet;kyAfterMeet=function(){const _say=say;let n=0;say=function(lines,cb){n++;if(n===1){const cb2=()=>{say=_say;if(S.flags.tour_done)return cb&&cb();screenTour(cb)};return _say.call(this,lines,cb2)}return _say.apply(this,arguments)};
+  try{return _am.apply(this,arguments)}finally{if(n===0)say=_say}}}
