@@ -49,6 +49,7 @@ g.ruka(2,6)                              # a family ruka, door (3,7)
 g.ruka(18,11)                            # the palin players' ruka, door (19,12)
 g.ruka(30,9)                             # the trader's ruka, door (31,10)
 g.put(31,4,'.')
+g.vline(17,9,13,'=');g.put(17,14,'.')    # south, to the snowy plain (lelfün)
 M['k_lof']=g.rows()
 
 # ---- Pire mawida, the snow forest: 32x15. exits: south (cols 16-17) -> lof, east (row 7) -> the hill
@@ -117,6 +118,30 @@ for cy,row in enumerate(_r):
             adj=[_s.get((cx+dx,cy+dy)) for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)] if _s.get((cx+dx,cy+dy)) is not None]
             assert adj,'chest unreachable at %d,%d'%(cx,cy)
             print('k_lafken chest',cx,cy,'moves',min(adj))
+
+# ---- Pire lelfün, the snowy plain: 32x13. exits: north (cols 16-17) -> lof, east (row 6) -> the cliff (lil)
+g=Grid(32,13);g.border()
+g.put(16,0,'.');g.put(17,0,'.');g.vline(16,1,5,'=');g.vline(17,1,5,'=');g.hline(6,16,31,'=')
+for (x,y,w,h) in [(9,1,4,2),(20,1,3,3),(2,6,3,2),(12,10,4,2),(28,9,2,2),(6,4,2,2)]:g.rect(x,y,x+w-1,y+h-1,'T')
+g.rect(2,1,6,4,'#');g.rect(3,2,5,3,'.');g.put(4,4,'E');g.put(4,2,'C')        # the circle's door: a nook with a prize
+g.put(6,9,'N');g.put(8,10,'N');g.put(10,9,'N');g.put(8,8,'I')                 # the stone circle, three stones and a carved stone
+g.rect(24,8,28,11,'#');g.rect(25,9,27,10,'.');g.put(26,11,'K');g.put(26,9,'C')  # a riddle door guards a second nook
+g.put(14,4,'F')                                                                # a kütral: rest and save
+for (x,y) in [(20,3),(23,2),(27,3)]:g.put(x,y,'x')                             # the fox's tracks
+g.put(12,3,'y');g.put(20,10,'y');g.put(3,11,'M')                               # firewood, and a michay bush for the dyer
+g.scatter('"',12,61)
+g.put(29,2,'"')                                                                # where the tracks end: dig here
+M['k_lelfun']=g.rows()
+# ---- Lil, the cliff: 24x11. exit: west (row 5) -> the plain. Two stones on two plates lift the gate.
+g=Grid(24,11);g.border()
+g.hline(5,0,14,'.');g.put(0,5,'=')
+g.rect(1,1,13,9,'.');g.rect(1,1,3,2,'#');g.rect(11,1,13,1,'#');g.rect(1,9,4,9,'#');g.rect(12,9,13,9,'#')
+g.rect(15,1,22,9,'#');g.rect(16,2,21,8,'.');g.put(15,5,'G')                  # the walled nook behind the gate
+g.put(6,3,'B');g.put(6,7,'B');g.put(10,3,'O');g.put(10,7,'O')
+g.put(20,3,'C');g.put(20,7,'C');g.put(18,2,'I')
+g.scatter('"',5,71,(1,1,13,9))
+for (x,y) in [(7,3),(8,3),(9,3),(7,7),(8,7),(9,7),(5,3),(5,7),(4,3),(4,7)]:g.put(x,y,'.')   # the blocks' lanes stay clear
+M['k_lil']=g.rows()
 
 # ---- the Kolokolo's burrow: three new floors and the den
 def dg(w,h):

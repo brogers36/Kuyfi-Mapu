@@ -9,9 +9,9 @@ WXT.pukem=[['pire',6],['tromu',3],['kuruf',1]];
 SONGSET.pukem=SONGSET.pewenche;
 WARPS.pukem=[{m:'Ifünche ñi lolo',es:'Entrada de la cueva (la ruka vacía)',en:'Cave entrance (the empty ruka)',to:['k_ruka2',7,5]},{m:'Pukem lof',es:'El lof de los antiguos',en:'The ancestors\' lof',to:['k_lof',14,6]},{m:'Winkul',es:'El kütral de la loma',en:'The kütral on the hill',to:['k_winkul',15,6]}];
 const KYK1={q:L('Konew','Pukem mew küpakey; lig ngey, wütreley. Chem am ta tatey?','Suele venir en invierno; es blanca, está fría. ¿Qué será?','It usually comes in winter; it is white, it is cold. What could it be?'),
-  o:['pire','kütral','antü'],a:'pire',reward:'piwke'};
+  opts:[{m:'pire',es:'nieve',en:'snow',ok:1},{m:'kütral',es:'fuego',en:'fire'},{m:'antü',es:'sol',en:'sun'},{m:'kura',es:'piedra',en:'stone'}],reward:'piwke'};
 const KYK3={q:L('Konew','Epu che amuyu, kiñe che amuchi, küla che amuiñ. Chem am ta -yu?','Dos personas: amuyu; una: amuchi; tres: amuiñ. ¿Qué dice -yu?','Two people: amuyu; one: amuchi; three: amuiñ. What does -yu say?'),
-  o:['tú y yo','yo solo','todos'],a:'tú y yo',reward:'piwke'};
+  opts:[{m:'-yu',es:'tú y yo',en:'you and I',ok:1},{m:'-chi',es:'yo solo',en:'just me'},{m:'-iñ',es:'todos nosotros',en:'all of us'},{m:'-mu',es:'ustedes dos',en:'you two'}],reward:'piwke'};
 STONES.ke={intro:[L('Kura','Kiñe wirintungechi kura pi: «Chem dungu rumel femkey?»','Una piedra tallada pregunta: «¿Qué es lo que pasa siempre?»','A carved stone asks: "What is it that always happens?"'),
     N('-ke- dice lo que pasa siempre, la costumbre: küpakey «suele venir».','-ke- says what always happens, the habit: küpakey "it usually comes".')],
   qs:[{q:N('Pukem mew, pire ___ (suele venir la nieve).','In winter, the snow ___ (usually comes).'),o:['küpay','küpakey','küpaken'],a:'küpakey'},
@@ -194,7 +194,7 @@ function kyKomCheck(){const F=S.flags;if(F.ky_kom||!(F.ky_q_sheep&&F.ky_q_foye&&
     L('Kimche papay','Kom iñchiñ. Mütrümmuiñ, küpaiñ.','Todos nosotros. Llámennos, y vendremos.','All of us. Call us, and we will come.'),
     N('-iñ es «todos nosotros», tres o más: wirarüiñ «gritemos todos», kewaiñ «peleemos todos». En las peleas aparece «Iñchiñ»: una vez por pelea, el lof entero viene corriendo.','-iñ is "all of us", three or more: wirarüiñ "let\'s all shout", kewaiñ "let\'s all fight". In battle «Iñchiñ» appears: once per fight, the whole lof comes running.')])}
 {const _lm=loadMap;loadMap=function(id){kyKit();const r=_lm.apply(this,arguments);
-  if(id==='k_lof'){const w=()=>{if(active)return setTimeout(w,300);kyKomCheck()};setTimeout(w,600)}
+  if(id==='k_lof'){const w=()=>{if(active)return setTimeout(w,300);if(CUR==='k_lof')kyKomCheck()};setTimeout(w,600)}
   if(id==='kp_heart'){const w=()=>{if(active)return setTimeout(w,200);if(!S.flags.kp_heart)kpHeartEnter();else kpPagesDone()};setTimeout(w,400)}return r}}
 function kyOpening(){
   $('title').style.display='none';mode='map';S.wtime=Math.round(.15*43200);
