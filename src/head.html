@@ -40,7 +40,7 @@ html,body{margin:0;height:100%;background:#0d0b10;color:#f4ecd8;font-family:ui-m
 /* while the game is still loading, show only a soft pulsing name; the menu fades in once it is laid out at its real size */
 body>*{transition:opacity .45s ease}
 body.boot>*{opacity:0!important}
-body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#e8b860;font:bold 18px ui-monospace,Menlo,monospace;letter-spacing:3px;animation:bootp 1.1s ease-in-out infinite alternate;pointer-events:none}
+body.boot::after{content:'Kuyfi Mapu';position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#e8b860;font:bold 18px ui-monospace,Menlo,monospace;letter-spacing:3px;animation:bootp 1.1s ease-in-out infinite alternate;pointer-events:none}
 @keyframes bootp{from{opacity:.2}to{opacity:.85}}
 #screen{position:relative;--s:3;--lw:256;width:calc(var(--lw)*1px*var(--s));height:calc(224px*var(--s));box-shadow:0 0 0 3px #2b2433,0 8px 30px #000;overflow:hidden}
 #cv{width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#000}
@@ -151,7 +151,7 @@ body.boot::after{content:'Kewün Newen';position:fixed;inset:0;display:flex;alig
       <button id="fsbtn" title="Pantalla completa (F)" data-tes="Pantalla completa (F)" data-ten="Fullscreen (F)">⛶</button>
       <div id="title">
         <h1>Kuyfi Mapu</h1>
-        <div class="sub" data-es="Prototipo · Lafkenche, Nagche, Pewenche y Williche" data-en="Prototype · Lafkenche, Nagche, Pewenche and Williche">Prototipo · Lafkenche, Nagche, Pewenche y Williche</div>
+        <div class="sub" data-es="Kewün Newen II · Prototipo · El lof, hoy y en el pasado" data-en="Kewün Newen II · Prototype · The lof, today and in the past">Kewün Newen II · Prototipo · El lof, hoy y en el pasado</div>
         <div class="row">
           <button class="hero on" id="hM"><canvas width="32" height="48"></canvas><span>Millaray</span></button>
           <button class="hero" id="hA"><canvas width="32" height="48"></canvas><span>Ayelen</span></button>
