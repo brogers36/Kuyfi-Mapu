@@ -38,3 +38,7 @@ Engine: a fork of the Kewün Newen engine, kept in step with it (last sync: Kew�
     python3 build.py --master  # testing copy  -> master/index.html
 
 © 2026 Brandon M. A. Rogers. All rights reserved.
+
+## Title picture
+
+`art/kuyfi/title_bg.png` is the title-screen picture drawn by Gemini (the lof at dusk, Ngoymatulfe over the hills, the carved stone); `tools/kuyfi_title.py` scales it to 1360 px, stores it as WebP in `src/kuyttl.js`, and boot sets it as the backdrop of the title screen under a dark gradient so the menu stays legible.
