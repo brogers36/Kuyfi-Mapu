@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='9e01072-202612101612';
+window.KEWUN_BUILD='c29ba72-202612101618';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -2448,29 +2448,29 @@ ngoyman:{region:'ngoyman',name:'Ngoyman mapu',g:{es:'La tierra del olvido: el um
    {id:'epuwar',kind:'npc',look:'kona',x:4,y:8,dir:'right',fixed:1,req:'sbAll',talk:()=>epunamunTalk(),bub:['Newen...','Epu ange...']}]},
 g_lafken:{region:'ngoyman',name:'Ngoyman lafken',g:{es:'La costa robada',en:'The stolen coast'},floor:'.',bg:'coast',song:'ngoy',pal:'ngoylaf',fog:1,
  edges:{right:{to:'ngoyman',x:1,y:6},left:{to:'g_nag',x:30,y:7}},konew:{'24,3':K18},dive:{'6,10':'piwke'},digs:{'15,8':{}},
- ents:[{id:'cap1',kind:'npc',look:'child',x:10,y:4,dir:'down',fixed:1,flag:'gm1',talk:()=>gLafTalk(),bub:['...','Kellumuchi!']},
+ ents:[{id:'cap1',kind:'npc',look:'child',x:10,y:4,dir:'down',fixed:1,flag:'gm1',talk:()=>gLafTalk(),bub:['...','Kelluen!']},
    {kind:'enemy',x:16,y:3,party:['nidol','ngoyam']},{kind:'enemy',x:24,y:8,party:['piwichen','nidol']},{kind:'enemy',x:8,y:8,party:['ngoyam','ngoyam','piwichen']}]},
 g_nag:{region:'ngoyman',name:'Ngoyman lelfün',g:{es:'Los llanos robados',en:'The stolen lowlands'},floor:',',bg:'field',song:'ngoy',pal:'ngoynag',trees:'koyam',fog:1,
  tablets:{'25,10':'rakizuam'},
  edges:{right:{to:'g_lafken',x:1,y:7},left:{to:'g_pewen',x:30,y:7}},chests:{'6,3':'mawgift','28,2':'piwke'},digs:{'24,10':{}},
- ents:[{id:'cap2',kind:'npc',look:'fisher',x:20,y:8,dir:'down',fixed:1,flag:'gm2',talk:()=>gNagTalk(),bub:['...','Kellumuchi!']},
+ ents:[{id:'cap2',kind:'npc',look:'fisher',x:20,y:8,dir:'down',fixed:1,flag:'gm2',talk:()=>gNagTalk(),bub:['...','Kelluen!']},
    {kind:'enemy',x:10,y:3,party:['fkolokolo','ngoyam']},{kind:'enemy',x:25,y:8,party:['nguruvilu','fkolokolo']},{kind:'enemy',x:13,y:9,party:['ngoyam','nguruvilu','fkolokolo']}]},
 g_pewen:{region:'ngoyman',name:'Ngoyman pire',g:{es:'La cordillera robada',en:'The stolen heights'},floor:'.',bg:'mount',song:'ngoy',pal:'ngoypew',trees:'pewen',fog:1,
  edges:{right:{to:'g_nag',x:1,y:7},left:{to:'g_wil',x:30,y:7}},chests:{'28,2':'puelgift'},digs:{'14,9':{}},
  pz:{kind:'N',tiles:{'22,3':{lab:'kiñe warangka',i:0},'24,3':{lab:'epu warangka',i:1},'26,3':{lab:'kechu warangka',i:2}}},
  signs:{'22,5':[N('Una piedra tallada: «de lo menor a lo mayor». Tres piedras heladas esperan.','A carved stone: «from the smallest to the largest». Three frozen stones wait.')]},
- ents:[{id:'cap3',kind:'npc',look:'gatherer',fem:1,x:7,y:8,dir:'down',fixed:1,flag:'gm3',talk:()=>gPewTalk(),bub:['...','Kellumuchi!']},
+ ents:[{id:'cap3',kind:'npc',look:'gatherer',fem:1,x:7,y:8,dir:'down',fixed:1,flag:'gm3',talk:()=>gPewTalk(),bub:['...','Kelluen!']},
    {kind:'enemy',x:12,y:3,party:['fkura','ngoyam']},{kind:'enemy',x:26,y:9,party:['nirivilu','fkura']},{kind:'enemy',x:16,y:10,party:['fkura','nirivilu','ngoyam']}]},
 g_wil:{region:'ngoyman',name:'Ngoyman mawida',g:{es:'El bosque robado',en:'The stolen rainforest'},floor:',',bg:'rainforest',song:'ngoy',pal:'ngoywil',trees:'lawal',fog:1,
  edges:{right:{to:'g_pewen',x:1,y:7},left:{to:'g_puel',x:30,y:7}},chests:{'27,9':'numgift'},
  pz:{kind:'J',tiles:{'6,3':{lab:'kelü',col:'#d84040',i:0},'8,3':{lab:'lig',col:'#f0ead8',i:1},'10,3':{lab:'kurü',col:'#303030',i:2}}},
  signs:{'8,4':[L('','Kiñe wirintungechi kura pi: «Kelü, lig, kurü». Müley tami lüpümafiel küla frasero.','Una piedra tallada dice: «rojo, blanco, negro». Tienes que encender tres braseros.','A carved stone says: «red, white, black». You have to light three braziers.')]},
- ents:[{id:'cap4',kind:'npc',look:'fisherw',fem:1,x:16,y:6,dir:'down',fixed:1,flag:'gm4',talk:()=>gWilTalk(),bub:['...','Kellumuchi!']},
+ ents:[{id:'cap4',kind:'npc',look:'fisherw',fem:1,x:16,y:6,dir:'down',fixed:1,flag:'gm4',talk:()=>gWilTalk(),bub:['...','Kelluen!']},
    {kind:'enemy',x:11,y:8,party:['kamawetu','ngoyam']},{kind:'enemy',x:23,y:3,party:['basilisko','kamawetu']},{kind:'enemy',x:5,y:10,party:['ngoyam','basilisko','kamawetu']}]},
 g_puel:{region:'ngoyman',name:'Ngoyman chadi',g:{es:'La pampa robada',en:'The stolen plain'},floor:',',bg:'pampa',song:'ngoy',pal:'ngoypuel',trees:'chacay',fog:1,
  edges:{right:{to:'g_wil',x:1,y:7},left:{to:'g_wulngin',x:16,y:7}},digs:{'6,9':{}},
  sbt:{t:['22,8','23,8','24,8','22,9','23,9','24,9'],boss:'kalku',flag:'sb6',req:'gm_all'},
- ents:[{id:'cap5',kind:'npc',look:'walker',x:10,y:5,dir:'down',fixed:1,flag:'gm5',talk:()=>gPuelTalk(),bub:['...','Kellumuchi!']},
+ ents:[{id:'cap5',kind:'npc',look:'walker',x:10,y:5,dir:'down',fixed:1,flag:'gm5',talk:()=>gPuelTalk(),bub:['...','Kelluen!']},
    {kind:'enemy',x:16,y:3,party:['fmewlen','ngoyam']},{kind:'enemy',x:26,y:4,party:['kurutoro','fmewlen']},{kind:'enemy',x:14,y:10,party:['kurutoro','ngoyam','fmewlen']}]},
 g_wulngin:{region:'ngoyman',name:'Ngoyman ñi wülngiñ',g:{es:'La puerta del gran olvido',en:'The gate of the great forgetting'},floor:'_',bg:'fjord',song:'ngoy',dungeon:1,pal:'ngoycave',fog:1,
  edges:{right:{to:'g_puel',x:1,y:7}},stairs:{to:'g_ngoyman',x:8,y:10,req:'gm_all',reqMsg:[N('Una puerta de niebla sólida, fría como la piedra. Dentro de ella giran cinco sombras: un niño de la costa, un pescador, una recolectora, una pescadora del sur y un werken.','A door of solid fog, cold as stone. Inside it five shadows turn: a child of the coast, a fisherman, a gatherer, a fisherwoman of the south and a werken.'),
@@ -10514,7 +10514,7 @@ kyMap('k_lof',Object.assign({},KYOUT,{name:'Pukem lof',g:{es:'El lof del pasado,
 kyMap('k_mawida',Object.assign({},KYOUT,{name:'Pire mawida',g:{es:'El monte nevado',en:'The snowy forest'},song:'pew',
   edges:{down:{to:'k_lof',x:16,y:1,req:'ky_meet',reqMsg:[N('Alguien sigue cantando entre los árboles, al oeste. Y gritó pidiendo ayuda.','Someone is still singing among the trees, to the west. And cried out for help.')]},right:{to:'k_winkul',x:1,y:7,req:'ky_meet',reqMsg:[N('Alguien sigue cantando entre los árboles, al oeste. Y gritó pidiendo ayuda.','Someone is still singing among the trees, to the west. And cried out for help.')]}},
   chests:{'4,6':'lawen1','28,2':'piwke'},konew:{'28,4':KYK1},
-  ents:[{id:'ky_liwen_m',kind:'npc',look:'liwen',fem:1,x:8,y:7,dir:'right',fixed:1,flag:'ky_meet',talk:()=>kyLiwenMeet(),bub:['♪ ...','Kellumuchi!']},
+  ents:[{id:'ky_liwen_m',kind:'npc',look:'liwen',fem:1,x:8,y:7,dir:'right',fixed:1,flag:'ky_meet',talk:()=>kyLiwenMeet(),bub:['♪ ...','Kelluen!']},
     {kind:'enemy',x:19,y:5,party:['piretrewa','piretrewa'],req:'ky_meet'},{kind:'enemy',x:12,y:8,party:['kilkil','kilkil'],req:'ky_meet'},
     {kind:'enemy',x:24,y:8,party:['aliwen','trangli'],req:'ky_meet'},{kind:'enemy',x:6,y:13,party:['piretrewa','piretrewa','piretrewa'],req:'ky_meet'},
     {id:'ky_sh1',kind:'animal',look:'ofisa',x:3,y:2,pen:[2,2,3,2],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)},
@@ -10680,7 +10680,7 @@ function kyArrival(){if(S.flags.ky_woke)return;S.flags.ky_woke=1;persist();
     say([N('Despiertas en la nieve, en un monte que no conoces. Hace frío: es pukem, el invierno.','You wake in the snow, in a forest you do not know. It is cold: it is pukem, winter.'),
       N('Entre los árboles alguien canta... la misma canción que tu kuku. Y alguien grita.','Somewhere among the trees someone is singing... the same song as your kuku. And someone cries out.')])};go()}
 function kyLiwenMeet(){const n=nm();
-  say([L('Liwen','Kellumuchi!','¡Ayúdame!','Help me!'),
+  say([L('Liwen','Kelluen!','¡Ayúdame!','Help me!'),
     N('Una muchacha con un atado de leña está rodeada de dos perros blancos de ojos helados: pire trewa. Toma una rama.','A girl with a bundle of firewood is surrounded by two white dogs with frozen eyes: pire trewa. She grabs a branch.'),
     Object.assign(N('Ella se pone a tu lado.','She stands beside you.'),{fx:()=>{S.flags.liwen=1;persist()}})],
     ()=>startBattle(['piretrewa','piretrewa'],{kytut:1,ent:{post:()=>kyAfterMeet()}}))}

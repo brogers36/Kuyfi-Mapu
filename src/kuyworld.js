@@ -52,7 +52,7 @@ kyMap('k_lof',Object.assign({},KYOUT,{name:'Pukem lof',g:{es:'El lof del pasado,
 kyMap('k_mawida',Object.assign({},KYOUT,{name:'Pire mawida',g:{es:'El monte nevado',en:'The snowy forest'},song:'pew',
   edges:{down:{to:'k_lof',x:16,y:1,req:'ky_meet',reqMsg:[N('Alguien sigue cantando entre los árboles, al oeste. Y gritó pidiendo ayuda.','Someone is still singing among the trees, to the west. And cried out for help.')]},right:{to:'k_winkul',x:1,y:7,req:'ky_meet',reqMsg:[N('Alguien sigue cantando entre los árboles, al oeste. Y gritó pidiendo ayuda.','Someone is still singing among the trees, to the west. And cried out for help.')]}},
   chests:{'4,6':'lawen1','28,2':'piwke'},konew:{'28,4':KYK1},
-  ents:[{id:'ky_liwen_m',kind:'npc',look:'liwen',fem:1,x:8,y:7,dir:'right',fixed:1,flag:'ky_meet',talk:()=>kyLiwenMeet(),bub:['♪ ...','Kellumuchi!']},
+  ents:[{id:'ky_liwen_m',kind:'npc',look:'liwen',fem:1,x:8,y:7,dir:'right',fixed:1,flag:'ky_meet',talk:()=>kyLiwenMeet(),bub:['♪ ...','Kelluen!']},
     {kind:'enemy',x:19,y:5,party:['piretrewa','piretrewa'],req:'ky_meet'},{kind:'enemy',x:12,y:8,party:['kilkil','kilkil'],req:'ky_meet'},
     {kind:'enemy',x:24,y:8,party:['aliwen','trangli'],req:'ky_meet'},{kind:'enemy',x:6,y:13,party:['piretrewa','piretrewa','piretrewa'],req:'ky_meet'},
     {id:'ky_sh1',kind:'animal',look:'ofisa',x:3,y:2,pen:[2,2,3,2],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)},
@@ -218,7 +218,7 @@ function kyArrival(){if(S.flags.ky_woke)return;S.flags.ky_woke=1;persist();
     say([N('Despiertas en la nieve, en un monte que no conoces. Hace frío: es pukem, el invierno.','You wake in the snow, in a forest you do not know. It is cold: it is pukem, winter.'),
       N('Entre los árboles alguien canta... la misma canción que tu kuku. Y alguien grita.','Somewhere among the trees someone is singing... the same song as your kuku. And someone cries out.')])};go()}
 function kyLiwenMeet(){const n=nm();
-  say([L('Liwen','Kellumuchi!','¡Ayúdame!','Help me!'),
+  say([L('Liwen','Kelluen!','¡Ayúdame!','Help me!'),
     N('Una muchacha con un atado de leña está rodeada de dos perros blancos de ojos helados: pire trewa. Toma una rama.','A girl with a bundle of firewood is surrounded by two white dogs with frozen eyes: pire trewa. She grabs a branch.'),
     Object.assign(N('Ella se pone a tu lado.','She stands beside you.'),{fx:()=>{S.flags.liwen=1;persist()}})],
     ()=>startBattle(['piretrewa','piretrewa'],{kytut:1,ent:{post:()=>kyAfterMeet()}}))}
