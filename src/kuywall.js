@@ -55,7 +55,7 @@ function kqWallRead(i){const W=KQ_WALLS[i],F=S.flags;KQW.show=i;
 const KQW={show:-1};
 /* the picture over the dialogue while a wall is being read: Gemini's panel when it is in, a scratched slab until then */
 function OVW(c){if(KQW.show<0||!active)return;const i=KQW.show,im=(typeof GEMI!=='undefined'&&GEMI.en&&GEMI.en['wall_'+i]);
-    const PW=150,PH=92,px=Math.round((LW-PW)/2),py=10;c.save();c.fillStyle='rgba(10,8,16,.85)';c.fillRect(px-3,py-3,PW+6,PH+6);
+    const PW=150,PH=118,px=Math.round((LW-PW)/2),py=8;c.save();c.fillStyle='rgba(10,8,16,.85)';c.fillRect(px-3,py-3,PW+6,PH+6);
     if(im&&im.complete&&im.naturalWidth){const s=Math.min(PW/im.naturalWidth,PH/im.naturalHeight),w=Math.round(im.naturalWidth*s),h=Math.round(im.naturalHeight*s);c.drawImage(im,px+Math.round((PW-w)/2),py+Math.round((PH-h)/2),w,h)}
     else{R(c,px,py,PW,PH,'#56504a');R(c,px+3,py+3,PW-6,PH-6,'#6e665c');c.strokeStyle='#2e2a26';c.lineWidth=2;c.beginPath();
       const seed=i*7+3;for(let k=0;k<9;k++){const a=(k*2.4+seed)%6.28,r=14+((k*37+seed*5)%26),cx=px+PW/2+Math.cos(a)*(PW/3),cy=py+PH/2+Math.sin(a)*(PH/3);c.moveTo(cx-r/2,cy);c.lineTo(cx+r/2,cy+((k%3)-1)*6)}c.stroke();
