@@ -34,6 +34,7 @@ questLines=function(){const F=S.flags,ls=[];
       if(F.kq_lonko_ask)Q('Lonko ñi dungu',F.kq_lonko_done,'Lleva la palabra del lonko a los palife: ¡jueguen!','Carry the lonko\'s word to the palin players: play!');
       if(F.ky_kom)Q('Ülkantun',F.kq_gran_done,'La abuela que hila quiere que cante todo el lof.','The spinning grandmother wants the whole lof to sing.')}
   }
+  if(F.kq_wall_0&&typeof KQ_WALLS!=='undefined')Q('Wirin kura · '+(F.kq_walls||0)+'/'+KQ_WALLS.length,(F.kq_walls||0)>=KQ_WALLS.length,'Las piedras talladas que cuentan lo que es el gran olvido: una en la sala en ruinas, las otras repartidas por el pasado.','The carved stones that tell what the great forgetting is: one in the ruined hall, the rest scattered through the past.');
   if(!ls.length)ls.push(N('No tienes tareas pendientes.','You have no pending tasks.'));return ls};
 /* ---- where the guide points: the main task's map ---- */
 function guideTarget(){const F=S.flags;

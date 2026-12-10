@@ -117,6 +117,7 @@ function interact(){
   if(c==='I'&&M.signs&&M.signs[k])return typeof M.signs[k]==='function'?M.signs[k]():say(M.signs[k]);
   if(c==='C')return openChest(tx,ty,M.chests&&M.chests[k]);
   if(c==='K'&&M.konew&&M.konew[k])return konew(tx,ty,M.konew[k]);
+  if(typeof TILEX!=='undefined'&&TILEX[c]&&TILEX[c].act)return TILEX[c].act(tx,ty);
   if(c==='Ł'&&M.tablets&&M.tablets[k])return tabletTalk(M.tablets[k]);
   if(c==='L')return unlock(tx,ty);
   if((c==='N'||c==='J')&&M.pz&&M.pz.tiles[k])return pzTouch(tx,ty);

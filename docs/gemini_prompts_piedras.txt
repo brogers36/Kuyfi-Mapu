@@ -1,0 +1,64 @@
+Kuyfi Mapu · the seven carved stones · prompts for Gemini (see docs/Kuyfi_Mapu_piedras_Gemini.docx)
+
+==============================================================================
+wall_0 · The present: the first stone (the ruined hall)
+==============================================================================
+Create a picture of a carved stone panel, as a game illustration shown over a dialogue box. The panel fills the whole image: a slab of grey-brown stone, weathered and cracked, photographed straight on. The picture on it is cut into the stone in the manner of Mapuche petroglyphs and the stepped geometry of trarikan weaving: thick grooves, stepped lines, lozenges and zigzags, no shading inside the figures, no perspective, figures shown flat and frontal. The grooves are darker than the stone, with a thin lighter edge where light catches the rim. No colour except the stone itself and, if asked, one accent of red ochre rubbed into a few grooves. No text, no letters, no numbers, no frame, no border, nothing outside the slab. The composition must read at 150 pixels wide, so: few figures, large, with empty stone around them.
+
+The carving: A family walking away toward distant square buildings (a city); a schoolhouse; a large human face with a hand pressed over its mouth. From all of these, wavy lines of fog rise and gather at the top into one figure: a horned head made of fog, its antlers branching, its mouth a dark cave. Below everything, a short ladder of rectangles (pages) going down out of the picture. One accent: red ochre in the mouth of the horned figure.
+
+The stone: worn and half covered: cut the lower left corner of the slab with a crack and rubble, as if buried.
+
+==============================================================================
+wall_1 · The snow forest: the servants
+==============================================================================
+Create a picture of a carved stone panel, as a game illustration shown over a dialogue box. The panel fills the whole image: a slab of grey-brown stone, weathered and cracked, photographed straight on. The picture on it is cut into the stone in the manner of Mapuche petroglyphs and the stepped geometry of trarikan weaving: thick grooves, stepped lines, lozenges and zigzags, no shading inside the figures, no perspective, figures shown flat and frontal. The grooves are darker than the stone, with a thin lighter edge where light catches the rim. No colour except the stone itself and, if asked, one accent of red ochre rubbed into a few grooves. No text, no letters, no numbers, no frame, no border, nothing outside the slab. The composition must read at 150 pixels wide, so: few figures, large, with empty stone around them.
+
+The carving: A small child figure with a mouth stitched shut by a zigzag line; two dogs with raised hackles; two birds with jagged, icy wings; all walking the same way. Behind them, taller than all, a faceless shadow figure with its arms out, pushing them forward. Snow in the grooves: a few of the grooves are filled white.
+
+The stone: standing stone among trees, snow caught in the top grooves.
+
+==============================================================================
+wall_2 · The hill: long in time
+==============================================================================
+Create a picture of a carved stone panel, as a game illustration shown over a dialogue box. The panel fills the whole image: a slab of grey-brown stone, weathered and cracked, photographed straight on. The picture on it is cut into the stone in the manner of Mapuche petroglyphs and the stepped geometry of trarikan weaving: thick grooves, stepped lines, lozenges and zigzags, no shading inside the figures, no perspective, figures shown flat and frontal. The grooves are darker than the stone, with a thin lighter edge where light catches the rim. No colour except the stone itself and, if asked, one accent of red ochre rubbed into a few grooves. No text, no letters, no numbers, no frame, no border, nothing outside the slab. The composition must read at 150 pixels wide, so: few figures, large, with empty stone around them.
+
+The carving: One long horizontal line carved from edge to edge of the slab. Along it, many knots (small lozenges), and at every knot a tiny standing figure with a hand over its mouth. The line is thin at the left (the past), thickens toward the right (the future), and at the far right it swells into the horned fog head. One accent: red ochre on the thickest knot.
+
+The stone: a stone on a hillside, lichen on one side.
+
+==============================================================================
+wall_3 · The frozen lake: the oath
+==============================================================================
+Create a picture of a carved stone panel, as a game illustration shown over a dialogue box. The panel fills the whole image: a slab of grey-brown stone, weathered and cracked, photographed straight on. The picture on it is cut into the stone in the manner of Mapuche petroglyphs and the stepped geometry of trarikan weaving: thick grooves, stepped lines, lozenges and zigzags, no shading inside the figures, no perspective, figures shown flat and frontal. The grooves are darker than the stone, with a thin lighter edge where light catches the rim. No colour except the stone itself and, if asked, one accent of red ochre rubbed into a few grooves. No text, no letters, no numbers, no frame, no border, nothing outside the slab. The composition must read at 150 pixels wide, so: few figures, large, with empty stone around them.
+
+The carving: A woman standing with two small children at her sides; her two hands cover their two mouths. From her own mouth a single line goes down, then turns into a tower of three stepped tiers built of small standing figures, and at the top of the tower the same woman again, alone, arms reaching down. Carved more carefully than the other stones: finer grooves, even lines. One accent: red ochre on her headband.
+
+The stone: a stone by water, frost at its base.
+
+==============================================================================
+wall_4 · The plain: the two faces
+==============================================================================
+Create a picture of a carved stone panel, as a game illustration shown over a dialogue box. The panel fills the whole image: a slab of grey-brown stone, weathered and cracked, photographed straight on. The picture on it is cut into the stone in the manner of Mapuche petroglyphs and the stepped geometry of trarikan weaving: thick grooves, stepped lines, lozenges and zigzags, no shading inside the figures, no perspective, figures shown flat and frontal. The grooves are darker than the stone, with a thin lighter edge where light catches the rim. No colour except the stone itself and, if asked, one accent of red ochre rubbed into a few grooves. No text, no letters, no numbers, no frame, no border, nothing outside the slab. The composition must read at 150 pixels wide, so: few figures, large, with empty stone around them.
+
+The carving: Two pictures, one above the other, separated by a carved band of lozenges. Above: the horned fog head over three people whose open hands let small lozenges (words) fall. Below: a tower of three tiers built of small grey figures, and a single figure at the top. A thin vertical line joins the fog above to the tower below.
+
+The stone: a wide stone in open snow.
+
+==============================================================================
+wall_5 · The cave: keep speaking
+==============================================================================
+Create a picture of a carved stone panel, as a game illustration shown over a dialogue box. The panel fills the whole image: a slab of grey-brown stone, weathered and cracked, photographed straight on. The picture on it is cut into the stone in the manner of Mapuche petroglyphs and the stepped geometry of trarikan weaving: thick grooves, stepped lines, lozenges and zigzags, no shading inside the figures, no perspective, figures shown flat and frontal. The grooves are darker than the stone, with a thin lighter edge where light catches the rim. No colour except the stone itself and, if asked, one accent of red ochre rubbed into a few grooves. No text, no letters, no numbers, no frame, no border, nothing outside the slab. The composition must read at 150 pixels wide, so: few figures, large, with empty stone around them.
+
+The carving: A circle of people around a fire seen from above (the fire a stepped sun shape in the centre), every figure with its mouth open, shown as a small lozenge at each face. Outside the circle, thin wavy fog lines drawing away from it. Carved into a cave wall: roots cross the slab at two corners. One accent: red ochre in the fire.
+
+The stone: set in a cave wall among roots, damp.
+
+==============================================================================
+wall_6 · The cliff: toward tomorrow
+==============================================================================
+Create a picture of a carved stone panel, as a game illustration shown over a dialogue box. The panel fills the whole image: a slab of grey-brown stone, weathered and cracked, photographed straight on. The picture on it is cut into the stone in the manner of Mapuche petroglyphs and the stepped geometry of trarikan weaving: thick grooves, stepped lines, lozenges and zigzags, no shading inside the figures, no perspective, figures shown flat and frontal. The grooves are darker than the stone, with a thin lighter edge where light catches the rim. No colour except the stone itself and, if asked, one accent of red ochre rubbed into a few grooves. No text, no letters, no numbers, no frame, no border, nothing outside the slab. The composition must read at 150 pixels wide, so: few figures, large, with empty stone around them.
+
+The carving: A city of very tall, narrow stepped towers, taller than anything in the other stones, and above it the horned fog head, enormous, filling the top third of the slab, whole and unhurt. At the foot of the city, one small figure looking up. The right third of the slab is bare, uncarved rock, as if the carver stopped.
+
+The stone: the most worn of all; the right edge of the picture is uncarved rock.
