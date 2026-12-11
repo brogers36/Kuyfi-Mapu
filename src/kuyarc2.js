@@ -40,7 +40,7 @@ Object.assign(KY_HABIT,{trufkenw:{r:'tripa',pre:'Kütral mew ',es:'Del fuego sue
   if(T.ash){e.kt=(e.kt||0)+1;const rd=aliveE().filter(x=>x.read>0);if(e.kt%3===0&&rd.length){const x=rd[rnd(rd.length)];x.read=0;   // Dec 10: one reading, not all
       fx.push(e.label+' te sopla ceniza en los ojos: se te borra lo que sabías de '+x.label+'.');fxe.push(e.label+' blows ash in your eyes: what you knew of '+x.label+' is wiped away.');hitsFx.push(()=>{spark(LW-60,100,'#a8a0a0',14);sfx('bad')});return true}
     return false}
-  if(T.ember){e.kt=(e.kt||0)+1;if(e.kt%2===1){hitP(e,1.4,{es:' te quema con una brasa',en:' burns you with an ember'});hitsFx.push(()=>{B.flash=8});return true}return false}
+  if(T.ember){e.kt=(e.kt||0)+1;if(e.kt%2===1){hitP(e,1.2,{es:' te quema con una brasa',en:' burns you with an ember'});hitsFx.push(()=>{B.flash=8});return true}return false}
   if(e.t==='trufken'){e.kt=(e.kt||0)+1;
     if(e.hidden){e.hidden=0;hitP(e,1.4,{es:' vuelve a juntarse de golpe y te cae encima, ardiendo por dentro',en:' gathers itself all at once and falls on you, burning inside'});hitsFx.push(()=>{B.shake=12});return true}
     if(e.kt%2===0&&e.hp<e.max/2&&e.read>0){e.read=0;   // Dec 10: only below half, and only its own reading

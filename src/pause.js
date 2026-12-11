@@ -48,7 +48,7 @@ function openCfg(){const en=S.gloss==='en';
     {m:en?'Auto-advance: '+['off','slow','fast'][S.autoAdv||0]:'Avance automático: '+['no','lento','rápido'][S.autoAdv||0],g:en?'Lines move on by themselves. Hold A (or a finger on the box) to run through them':'Las líneas avanzan solas. Mantén A (o el dedo en el cuadro) para pasarlas rápido',v:'adv'},
     {m:en?"Liwen's tour":'Recorrido de Liwen',g:en?'See again how the screen works':'Ver otra vez cómo funciona la pantalla',v:'tour'},
     {m:en?'Back':'Volver',v:'x'}],v=>{
-    if(v==='hints'){S.hints=!S.hints;persist();openCfg()}
+    if(v==='hints'){S.hints=!S.hints;S.hintsUser=1;persist();openCfg()}
     else if(v==='lang'){S.gloss=S.gloss==='en'?'es':'en';LANG=S.gloss;persist();openCfg()}
     else if(v==='nogloss'){S.nogloss=S.nogloss?0:1;persist();openCfg()}
     else if(v==='graf'){setGraf({u:'a',a:'r',r:'u'}[GRAF]);openCfg()}
