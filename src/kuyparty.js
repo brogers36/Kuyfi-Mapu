@@ -10,7 +10,7 @@
    Hints (the glosses under each choice) go off by default from Pukem's second arc on, unless the player turned them on.
    ============================================================ */
 const KY_PARTY=()=>!!(B&&B.pt&&B.pt.hp>0);
-{const _st=kyStart;kyStart=function(){_st.apply(this,arguments);if(B&&M&&M.solo)B.pt=null;if(B){B.promise=null;B.coverHero=0;B.coverPt=0}}}
+{const _st=kyStart;kyStart=function(){if(typeof kyRetireHorns==='function')kyRetireHorns();_st.apply(this,arguments);if(B&&M&&M.solo)B.pt=null;if(B){B.promise=null;B.coverHero=0;B.coverPt=0}}}
 function kyMenuKeep(v){if(!KY_PARTY())return true;return v!=='d'&&v!=='s'}
 function kyMenuOpts(en){const o=[],F=S.flags||{};
   if(KY_PARTY()){
@@ -204,10 +204,13 @@ function kyTurnHUD(c,px,py,pw,ph){if(!B||!B.turnOf||!(S.flags&&S.flags.ky_open)|
 
 /* ---------- the instruments: each servant of Ngoymatulfe holds a sound spirit prisoner; freed, it gives the pair an instrument,
    and Liwen's song grows with each one. With all eight, the full song (the end of Kuyfi Mapu, at the fall into the future). ---------- */
-const KY_PULLU={es:'rakiñ püllü',en:'rakiñ püllü'};   // Brandon's name for the sound spirits (⚠ to confirm); one constant so it can change
+const KY_PULLU={es:'awkiñ püllü',en:'awkiñ püllü'};   // the sound spirits (Brandon, Dec 10); one constant so it can change
 const KY_INST=[{k:'kultrun',boss:'Ifünche',es:'el kultrun',en:'the kultrun',fx:['el kultrun marca el pulso: sanan más, y se van la escarcha y el silencio','the kultrun keeps the beat: you heal more, and the frost and the silence go']},
   {k:'pifilka',boss:'Trufken',es:'la pifilka',en:'the pifilka',fx:['la pifilka silba: ganan newen y los que corrían se detienen','the pifilka whistles: you gain newen and those that were running stop']},
-  {k:'trutruka',boss:'Mangiñ'},{k:'kaskawilla',boss:'Koylatufe'},{k:'trompe',boss:'Lüpümfe'},{k:'küllküll',boss:'Fitruñ'},{k:'wada',boss:'Fütra llalliñ'},{k:'ñolkiñ',boss:'Awkiñ'}];
+  {k:'trutruka',boss:'Mangiñ'},{k:'kaskawilla',boss:'Koylatufe'},{k:'trompe',boss:'Lüpümfe'},{k:'küllküll',boss:'Fitruñ'},{k:'wada',boss:'Fütra llalliñ'},{k:'ñolkiñ',boss:'Weda Awkiñ'}];
+/* Game 1's trutruka and the kullkull are retired from Kuyfi's items (Dec 10): they come back as two of the spirits' instruments
+   (trutruka: the song makes every wekufü lose a turn, once per fight; küllküll: Liwen gets up by herself once per fight) */
+function kyRetireHorns(){if(S&&S.flags&&S.flags.ky_open&&S.gear){delete S.gear.trutruka;delete S.gear.kullkull}}
 const kyHas=k=>!!(S.flags&&S.flags['inst_'+k]);
 function kySong(fx,fxe,al,pt){const add=[],adde=[];
   if(kyHas('kultrun')){const a=Math.ceil(maxHP()*.1),b=Math.ceil(pt.max*.1);S.hp=Math.min(maxHP(),S.hp+a);pt.hp=Math.min(pt.max,pt.hp+b);B.kyFrozen=0;pt.mute=0;add.push('El kultrun marca el pulso: +'+a+' y +'+b+' más; se van la escarcha y el silencio.');adde.push('The kultrun keeps the beat: +'+a+' and +'+b+' more; the frost and the silence go.')}

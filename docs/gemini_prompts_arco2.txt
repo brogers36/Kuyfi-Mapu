@@ -155,11 +155,11 @@ Size: about 90 px tall.
 Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
 
 ==============================================================================
-awkin · Awkiñ, the Echo (boss) · Rimü 2
+awkin · Weda Awkiñ, the bad echo (boss) · Rimü 2
 ==============================================================================
 Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-The creature (Awkiñ, the Echo (boss)): A figure made of the player's own shadow and storm fog: a dark grey, featureless human silhouette, slightly taller than a person, with the outline blurred and breaking into fog at the edges, and the beginnings of antlers (two short branching stubs) rising from its head. Where its mouth should be there are three or four small pale lozenges floating out, like words leaving. Two faint pale eyes. Colours: dark greys and blue-greys, pale lavender lozenges, almost no other colour. In the second cell the silhouette has shifted a little, as if a step behind the first, and the lozenges have moved.
+The creature (Weda Awkiñ, the bad echo (boss)): A figure made of the player's own shadow and storm fog: a dark grey, featureless human silhouette, slightly taller than a person, with the outline blurred and breaking into fog at the edges, and the beginnings of antlers (two short branching stubs) rising from its head. Where its mouth should be there are three or four small pale lozenges floating out, like words leaving. Two faint pale eyes. Colours: dark greys and blue-greys, pale lavender lozenges, almost no other colour. In the second cell the silhouette has shifted a little, as if a step behind the first, and the lozenges have moved.
 
 Size: about 96 px tall.
 

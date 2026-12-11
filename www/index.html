@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='d4e07ab-202612102331';
+window.KEWUN_BUILD='f64f5b7-202612102338';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -10565,7 +10565,7 @@ kyMap('k_winkul',Object.assign({},KYOUT,{name:'Winkul',g:{es:'La loma',en:'The h
   ents:[{kind:'enemy',x:8,y:5,party:['kuruf','kilkil']},{kind:'enemy',x:22,y:9,party:['kuruf','llufken']},{kind:'enemy',x:5,y:12,party:['trangli','trangli']},{kind:'enemy',x:20,y:4,party:['llufken','llufken']}]}));
 MAPS.k_winkul.rows=MAPS.k_winkul.rows.map((r,y)=>y===5?r.slice(0,7)+'I'+r.slice(8):r);
 kyMap('k_lafken',Object.assign({},KYOUT,{name:'Pire lafken',g:{es:'El lago helado: en el hielo se resbala',en:'The frozen lake: on the ice you slide'},song:'pew',
-  edges:{down:{to:'k_winkul',x:4,y:1}},chests:{'19,5':'kullkull','27,3':'murke2'},
+  edges:{down:{to:'k_winkul',x:4,y:1}},chests:{'19,5':'piwke','27,3':'murke2'},   // the kullkull is retired (Dec 10): it returns as a spirit's instrument
   ents:[{kind:'enemy',x:12,y:11,party:['trangli','llufken']},{kind:'enemy',x:24,y:11,party:['pirepiru','pirepiru','trangli']},
     {id:'ky_ftrewa',kind:'enemy',x:3,y:11,party:['ftrewa','piretrewa'],fixed:1,mini:1,flag:'ky_ftrewa',pre:[N('En la orilla del lago, un perro blanco enorme, de ojos helados, se levanta de la nieve. Detrás de él aúlla la jauría.','On the lake shore a huge white dog with frozen eyes rises out of the snow. Behind it the pack howls.'),L('Liwen','Fütra pire trewa! Awkantuyu: rumel lefkey.','¡El gran perro de nieve! Juguemos, tú y yo: siempre corre.','The great snow dog! Let\'s play, you and I: it always runs.')],post:()=>{S.gold+=30;persist();sfx('lvl');say([N('El gran perro de nieve se sacude, gime y se pierde ventisca adentro con su jauría. En la nieve quedan küla mari (30) ngülliw.','The great snow dog shakes itself, whines and vanishes into the blizzard with its pack. Left in the snow: küla mari (30) ngülliw.')])}}]}));
 kyMap('k_ruka1',Object.assign({},MAPS.l_ruka1,{region:'pukem',era:'past',name:'Liwen ñi ruka',g:{es:'La ruka de Liwen',en:'Liwen\'s ruka'},chests:{},edges:{down:{to:'k_lof',x:3,y:4}},ents:[]}));
@@ -10687,7 +10687,7 @@ function kyKit(){if(!S||S.flags.ky_kit)return;S.flags.ky_kit=1;for(const r of Ob
 function kyKomCheck(){const F=S.flags;if(F.ky_kom||!(F.ky_q_sheep&&F.ky_q_foye&&F.ky_q_epew))return;F.ky_kom=1;persist();sfx('lvl');
   say([N('Al volver al lof, la gente te rodea: el pastor, la lawentuchefe, el viejo de los epew, los jóvenes del palín. La papay sabia habla por todos.','When you come back to the lof the people gather round you: the shepherd, the herbalist, the old man of the epew, the palin players. The wise papay speaks for them all.'),
     L('Kimche papay','Kom iñchiñ. Mütrümmuiñ, küpaiñ.','Todos nosotros. Llámennos, y vendremos.','All of us. Call us, and we will come.'),
-    N('-iñ es «todos nosotros», tres o más: wirarüiñ «gritemos todos», kewaiñ «peleemos todos». En las peleas aparece «Iñchiñ»: una vez por pelea, el lof entero viene corriendo.','-iñ is "all of us", three or more: wirarüiñ "let\'s all shout", kewaiñ "let\'s all fight". In battle «Iñchiñ» appears: once per fight, the whole lof comes running.')])}
+    N('-iñ es «todos nosotros», tres o más: wirarüiñ «gritemos todos», kewaiñ «peleemos todos». En las peleas, en «-yu · Femyu», la terminación -iñ trae al lof entero, una vez por pelea.','-iñ is "all of us", three or more: wirarüiñ "let\'s all shout", kewaiñ "let\'s all fight". In battle, in «-yu · Femyu», the ending -iñ brings the whole lof, once per fight.')])}
 {const _lm=loadMap;loadMap=function(id){kyKit();const r=_lm.apply(this,arguments);
   if(id==='k_lof'){const w=()=>{if(active)return setTimeout(w,300);if(CUR==='k_lof')kyKomCheck()};setTimeout(w,600)}
   if(id==='kp_heart'){const w=()=>{if(active)return setTimeout(w,200);if(!S.flags.kp_heart)kpHeartEnter();else kpPagesDone()};setTimeout(w,400)}return r}}
@@ -11929,7 +11929,7 @@ function kyTrufWon(){sfx('lvl');S.flags.ky_truf=1;S.flags.ky_pukem2_done=1;persi
    Hints (the glosses under each choice) go off by default from Pukem's second arc on, unless the player turned them on.
    ============================================================ */
 const KY_PARTY=()=>!!(B&&B.pt&&B.pt.hp>0);
-{const _st=kyStart;kyStart=function(){_st.apply(this,arguments);if(B&&M&&M.solo)B.pt=null;if(B){B.promise=null;B.coverHero=0;B.coverPt=0}}}
+{const _st=kyStart;kyStart=function(){if(typeof kyRetireHorns==='function')kyRetireHorns();_st.apply(this,arguments);if(B&&M&&M.solo)B.pt=null;if(B){B.promise=null;B.coverHero=0;B.coverPt=0}}}
 function kyMenuKeep(v){if(!KY_PARTY())return true;return v!=='d'&&v!=='s'}
 function kyMenuOpts(en){const o=[],F=S.flags||{};
   if(KY_PARTY()){
@@ -12123,10 +12123,13 @@ function kyTurnHUD(c,px,py,pw,ph){if(!B||!B.turnOf||!(S.flags&&S.flags.ky_open)|
 
 /* ---------- the instruments: each servant of Ngoymatulfe holds a sound spirit prisoner; freed, it gives the pair an instrument,
    and Liwen's song grows with each one. With all eight, the full song (the end of Kuyfi Mapu, at the fall into the future). ---------- */
-const KY_PULLU={es:'rakiñ püllü',en:'rakiñ püllü'};   // Brandon's name for the sound spirits (⚠ to confirm); one constant so it can change
+const KY_PULLU={es:'awkiñ püllü',en:'awkiñ püllü'};   // the sound spirits (Brandon, Dec 10); one constant so it can change
 const KY_INST=[{k:'kultrun',boss:'Ifünche',es:'el kultrun',en:'the kultrun',fx:['el kultrun marca el pulso: sanan más, y se van la escarcha y el silencio','the kultrun keeps the beat: you heal more, and the frost and the silence go']},
   {k:'pifilka',boss:'Trufken',es:'la pifilka',en:'the pifilka',fx:['la pifilka silba: ganan newen y los que corrían se detienen','the pifilka whistles: you gain newen and those that were running stop']},
-  {k:'trutruka',boss:'Mangiñ'},{k:'kaskawilla',boss:'Koylatufe'},{k:'trompe',boss:'Lüpümfe'},{k:'küllküll',boss:'Fitruñ'},{k:'wada',boss:'Fütra llalliñ'},{k:'ñolkiñ',boss:'Awkiñ'}];
+  {k:'trutruka',boss:'Mangiñ'},{k:'kaskawilla',boss:'Koylatufe'},{k:'trompe',boss:'Lüpümfe'},{k:'küllküll',boss:'Fitruñ'},{k:'wada',boss:'Fütra llalliñ'},{k:'ñolkiñ',boss:'Weda Awkiñ'}];
+/* Game 1's trutruka and the kullkull are retired from Kuyfi's items (Dec 10): they come back as two of the spirits' instruments
+   (trutruka: the song makes every wekufü lose a turn, once per fight; küllküll: Liwen gets up by herself once per fight) */
+function kyRetireHorns(){if(S&&S.flags&&S.flags.ky_open&&S.gear){delete S.gear.trutruka;delete S.gear.kullkull}}
 const kyHas=k=>!!(S.flags&&S.flags['inst_'+k]);
 function kySong(fx,fxe,al,pt){const add=[],adde=[];
   if(kyHas('kultrun')){const a=Math.ceil(maxHP()*.1),b=Math.ceil(pt.max*.1);S.hp=Math.min(maxHP(),S.hp+a);pt.hp=Math.min(pt.max,pt.hp+b);B.kyFrozen=0;pt.mute=0;add.push('El kultrun marca el pulso: +'+a+' y +'+b+' más; se van la escarcha y el silencio.');adde.push('The kultrun keeps the beat: +'+a+' and +'+b+' more; the frost and the silence go.')}

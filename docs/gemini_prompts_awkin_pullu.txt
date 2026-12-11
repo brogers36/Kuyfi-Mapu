@@ -1,0 +1,241 @@
+Kuyfi Mapu · awkiñ püllü · prompts for Gemini (see docs/Kuyfi_Mapu_awkin_pullu_Gemini.docx)
+
+##############################################################################
+PART 1 · THE EIGHT SPIRITS (SPRITES)
+##############################################################################
+
+==============================================================================
+pullu_kultrun · the kultrun spirit
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a small spirit for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: chunky pixels, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours, a simple silhouette that reads at a glance. The spirit glows, but the glow is drawn as a ring of solid lighter pixels around it, not as a blur or gradient. No anti-aliasing, no gradients, no blur.
+
+The spirit (the kultrun spirit): A small round spirit shaped like a hand drum seen from the front: a wide shallow bowl of warm brown wood for a body, the drumhead a pale taut skin with no painted design on it (leave it plain), two small dark eyes and a soft mouth set into the rim of the wood. Two tiny hands tap its own drumhead. Around it, three short pixel arcs like ripples, the beat. Colours: warm wood browns, pale cream skin, a soft ochre-gold glow ring.
+
+Size: about 40 pixels tall in the game, so keep the shapes simple and bold.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Two cells side by side, the same spirit at the same size in both: left cell, floating; right cell, the same spirit a moment later, bobbed two or three pixels higher, with its sound marks (the small pixel arcs around it) moved outward, for a two-frame hovering animation. It faces the viewer, turned slightly to the LEFT. Leave empty magenta around each figure; nothing may touch the edges or the other figure.
+
+==============================================================================
+pullu_pifilka · the pifilka spirit
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a small spirit for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: chunky pixels, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours, a simple silhouette that reads at a glance. The spirit glows, but the glow is drawn as a ring of solid lighter pixels around it, not as a blur or gradient. No anti-aliasing, no gradients, no blur.
+
+The spirit (the pifilka spirit): A slender spirit shaped like a short carved wooden whistle standing upright: a smooth brown wooden body a little taller than wide, with a waist tied by a thin red wool cord; its one sounding hole at the top is its open mouth, and a little curl of white breath comes out of it. Two small dark eyes. Frost flakes around it. Colours: honey and dark browns, red cord, white breath, a pale icy-blue glow ring.
+
+Size: about 40 pixels tall in the game, so keep the shapes simple and bold.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Two cells side by side, the same spirit at the same size in both: left cell, floating; right cell, the same spirit a moment later, bobbed two or three pixels higher, with its sound marks (the small pixel arcs around it) moved outward, for a two-frame hovering animation. It faces the viewer, turned slightly to the LEFT. Leave empty magenta around each figure; nothing may touch the edges or the other figure.
+
+==============================================================================
+pullu_trutruka · the trutruka spirit
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a small spirit for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: chunky pixels, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours, a simple silhouette that reads at a glance. The spirit glows, but the glow is drawn as a ring of solid lighter pixels around it, not as a blur or gradient. No anti-aliasing, no gradients, no blur.
+
+The spirit (the trutruka spirit): A long thin spirit shaped like a colihue cane horn: a straight segmented cane body wrapped in a band of dark wool, curving at the top into a cow-horn bell that opens like a singing mouth, with two eyes above the bell. Water droplets fall from it. It floats at a slant, the bell up and to the left. Colours: pale green-yellow cane, dark brown wrapping, cream horn, a river-green glow ring.
+
+Size: about 40 pixels tall in the game, so keep the shapes simple and bold.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Two cells side by side, the same spirit at the same size in both: left cell, floating; right cell, the same spirit a moment later, bobbed two or three pixels higher, with its sound marks (the small pixel arcs around it) moved outward, for a two-frame hovering animation. It faces the viewer, turned slightly to the LEFT. Leave empty magenta around each figure; nothing may touch the edges or the other figure.
+
+==============================================================================
+pullu_kaskawilla · the kaskawilla spirit
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a small spirit for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: chunky pixels, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours, a simple silhouette that reads at a glance. The spirit glows, but the glow is drawn as a ring of solid lighter pixels around it, not as a blur or gradient. No anti-aliasing, no gradients, no blur.
+
+The spirit (the kaskawilla spirit): A small swirl of little round bronze bells strung on a red woven cord, looping like a tiny comet; the biggest bell, in front, has two eyes and a smile in its slot. The other bells trail behind it. Colours: bronze and gold bells, a red and black woven cord, a warm golden glow ring.
+
+Size: about 40 pixels tall in the game, so keep the shapes simple and bold.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Two cells side by side, the same spirit at the same size in both: left cell, floating; right cell, the same spirit a moment later, bobbed two or three pixels higher, with its sound marks (the small pixel arcs around it) moved outward, for a two-frame hovering animation. It faces the viewer, turned slightly to the LEFT. Leave empty magenta around each figure; nothing may touch the edges or the other figure.
+
+==============================================================================
+pullu_trompe · the trompe spirit
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a small spirit for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: chunky pixels, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours, a simple silhouette that reads at a glance. The spirit glows, but the glow is drawn as a ring of solid lighter pixels around it, not as a blur or gradient. No anti-aliasing, no gradients, no blur.
+
+The spirit (the trompe spirit): A small spirit shaped like a jaw harp: a thin silver-iron horseshoe frame standing upright, with a fine quivering tongue down its middle that ends in a little curled tip; at the top of the frame two small eyes. The tongue is shown mid-vibration as two or three ghost positions. Colours: iron greys and silver, a warm summer-orange glow ring.
+
+Size: about 40 pixels tall in the game, so keep the shapes simple and bold.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Two cells side by side, the same spirit at the same size in both: left cell, floating; right cell, the same spirit a moment later, bobbed two or three pixels higher, with its sound marks (the small pixel arcs around it) moved outward, for a two-frame hovering animation. It faces the viewer, turned slightly to the LEFT. Leave empty magenta around each figure; nothing may touch the edges or the other figure.
+
+==============================================================================
+pullu_kullkull · the küllküll spirit
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a small spirit for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: chunky pixels, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours, a simple silhouette that reads at a glance. The spirit glows, but the glow is drawn as a ring of solid lighter pixels around it, not as a blur or gradient. No anti-aliasing, no gradients, no blur.
+
+The spirit (the küllküll spirit): A spirit shaped like a curled cow horn: a cream and brown horn curling round once, its wide end a round open mouth that calls, two eyes near the narrow tip; a loop of grey wool cord hangs from it. Small pewen needles drift around it. Colours: cream, tan and dark brown horn, grey wool, a pewen-green glow ring with a touch of smoke grey.
+
+Size: about 40 pixels tall in the game, so keep the shapes simple and bold.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Two cells side by side, the same spirit at the same size in both: left cell, floating; right cell, the same spirit a moment later, bobbed two or three pixels higher, with its sound marks (the small pixel arcs around it) moved outward, for a two-frame hovering animation. It faces the viewer, turned slightly to the LEFT. Leave empty magenta around each figure; nothing may touch the edges or the other figure.
+
+==============================================================================
+pullu_wada · the wada spirit
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a small spirit for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: chunky pixels, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours, a simple silhouette that reads at a glance. The spirit glows, but the glow is drawn as a ring of solid lighter pixels around it, not as a blur or gradient. No anti-aliasing, no gradients, no blur.
+
+The spirit (the wada spirit): A round spirit shaped like a gourd rattle: a dry yellow-brown gourd body with a short handle pointing down like a tail, a small crack across its middle like a grin through which seeds show like teeth, two dark eyes above it. Little seed shapes bounce around it. Colours: gourd yellows and browns, pale seeds, an autumn russet glow ring.
+
+Size: about 40 pixels tall in the game, so keep the shapes simple and bold.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Two cells side by side, the same spirit at the same size in both: left cell, floating; right cell, the same spirit a moment later, bobbed two or three pixels higher, with its sound marks (the small pixel arcs around it) moved outward, for a two-frame hovering animation. It faces the viewer, turned slightly to the LEFT. Leave empty magenta around each figure; nothing may touch the edges or the other figure.
+
+==============================================================================
+pullu_nolkin · the ñolkiñ spirit
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a small spirit for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: chunky pixels, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours, a simple silhouette that reads at a glance. The spirit glows, but the glow is drawn as a ring of solid lighter pixels around it, not as a blur or gradient. No anti-aliasing, no gradients, no blur.
+
+The spirit (the ñolkiñ spirit): A very slender spirit shaped like a long hollow dry stem, taller than wide by far, with a small flower-like head at the top (a dry thistle flower, purple-grey) that has two eyes in it; the lower end of the stem is open. Tiny pale lozenges drift up past it, like words coming back. Colours: straw and grey-green stem, purple-grey flower head, a violet glow ring.
+
+Size: about 40 pixels tall in the game, so keep the shapes simple and bold.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Two cells side by side, the same spirit at the same size in both: left cell, floating; right cell, the same spirit a moment later, bobbed two or three pixels higher, with its sound marks (the small pixel arcs around it) moved outward, for a two-frame hovering animation. It faces the viewer, turned slightly to the LEFT. Leave empty magenta around each figure; nothing may touch the edges or the other figure.
+
+##############################################################################
+PART 2 · THE BOSSES' ENDINGS (ILLUSTRATIONS)
+##############################################################################
+
+==============================================================================
+ilu_ifunche_out · The Ifünche: the spirit breaks out · Pukem I
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (The Ifünche: the spirit breaks out): The bottom of a cave lit by a small fire, floor scattered with bones and hanks of wool and red thread. The Ifünche (see its sprite) is staggering on its one leg, head twisted, mouth sewn with red thread; the red thread is snapping, and out of its chest bursts a small round glowing spirit, the kultrun spirit (see the spirit sprite), trailing ripples of light like a drumbeat. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. She stands to one side with her hands opening towards the spirit, singing.
+
+Attach: style.png, liwen.png, ifunche.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_ifunche_end · The Ifünche: defeated · Pukem I
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (The Ifünche: defeated): The same cave, a moment later and quieter. The Ifünche is on its knees, small and twisted, shrinking towards a crack in the rock; the cut red thread lies on the floor, and faint pale lozenges (stolen words) are drifting up and away into the dark like sparks. In front, on the stone floor, lies a plain hand drum (a kultrun with an unpainted head), still faintly glowing; the small spirit circles above it. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. She kneels by the drum.
+
+Attach: style.png, liwen.png, ifunche.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_trufken_out · Trufken: the spirit breaks out · Pukem II
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Trufken: the spirit breaks out): The den of the Ash: a huge dead stone hearth in a cave, grey ash everywhere, a few embers. Trufken (see its sprite), a stooped giant of ash with ember eyes, is breaking apart, ash pouring off him; out of his chest bursts a small slender glowing spirit, the pifilka spirit (see the spirit sprite), with a curl of white breath and a pale icy light. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. She stands at the edge of the hearth, hands raised, singing.
+
+Attach: style.png, liwen.png, trufken.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_trufken_end · Trufken: defeated · Pukem II
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Trufken: defeated): The same den, quiet. Trufken has collapsed into a long low heap of ash; his ember eyes have rolled out and are going dark one by one, each giving off a thin rising thread of pale light. On a hearthstone in front lies a short carved wooden whistle on a red cord, faintly glowing, the small spirit beside it. In the background, through the cave mouth, a warm firelight is coming back. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. She is picking up the whistle.
+
+Attach: style.png, liwen.png, trufken.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_mangin_out · Mangiñ: the spirit breaks out · Pewün I (planned)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Mangiñ: the spirit breaks out): A river in spring flood under grey rain. Mangiñ (see its sprite), the rearing wave full of branches and mud, is collapsing back into the river; out of its crest bursts a long thin glowing spirit, the trutruka spirit (see the spirit sprite), shedding water drops, river-green light. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. She is on the bank, holding a willow branch, singing.
+
+Attach: style.png, liwen.png, mangin.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_mangin_end · Mangiñ: defeated · Pewün I (planned)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Mangiñ: defeated): The same river, calm and clear after the flood, morning light, the water back in its bed. On the wet stones of the bank lies a long colihue cane horn with a cow-horn bell (a trutruka), glowing faintly, the spirit hovering above it. Broken branches the flood left behind. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero.
+
+Attach: style.png, liwen.png, mangin.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_koylatufe_out · Koylatufe: the spirit breaks out · Pewün II (planned)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Koylatufe: the spirit breaks out): A spring barter gathering (trafkintu) among ruka, blankets of goods on the grass. Koylatufe (see his sprite), the trader with the painted smiling mask, is coming apart: the mask is cracking and the grey fog inside his cloak spills out; out of the fog bursts a little comet of bronze bells on a red cord, the kaskawilla spirit (see the spirit sprite). Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. Behind her, at a distance, people of the gathering watching.
+
+Attach: style.png, liwen.png, koylatufe.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_koylatufe_end · Koylatufe: defeated · Pewün II (planned)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Koylatufe: defeated): The same gathering, the fog gone. On the grass lies Koylatufe's empty cloak and the split wooden mask, painted smile broken in two. Beside them, a strap of small bronze bells (a kaskawilla), glowing faintly. People are coming back to their blankets of goods. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero.
+
+Attach: style.png, liwen.png, koylatufe.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_lupumfe_out · Lüpümfe: the spirit breaks out · Walüng I (planned)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Lüpümfe: the spirit breaks out): A wheat field at summer harvest, part of it scorched black, smoke rising. Lüpümfe (see its sprite), the walking straw figure with a torch for a head, is crumpling, its fire going out; out of its straw chest springs a small silver jaw-harp spirit, the trompe spirit (see the spirit sprite), humming with an orange light. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. She stands among the unburnt wheat, singing.
+
+Attach: style.png, liwen.png, lupumfe.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_lupumfe_end · Lüpümfe: defeated · Walüng I (planned)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Lüpümfe: defeated): The same field at evening, the smoke thinning. A heap of blackened straw where Lüpümfe fell, cold. On a sheaf of golden wheat lies a small iron jaw harp (a trompe), glowing faintly. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. Harvesters with sickles in the distance.
+
+Attach: style.png, liwen.png, lupumfe.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_fitrun_out · Fitruñ: the spirit breaks out · Walüng II (planned)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Fitruñ: the spirit breaks out): A high summer pasture under pewen (araucaria) trees, horses and sheep in the distance, a thick brown smoke column. Fitruñ (see its sprite), the smoke with a puma's face, is tearing apart in the mountain wind; out of it curls a cow-horn spirit, the küllküll spirit (see the spirit sprite), with a pewen-green light. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. She stands on a rock, singing into the wind.
+
+Attach: style.png, liwen.png, fitrun.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_fitrun_end · Fitruñ: defeated · Walüng II (planned)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Fitruñ: defeated): The same pasture, clear air, the smouldering pewen cone at its base gone out. On the grass lies a curled cow horn on a wool cord (a küllküll), glowing faintly. The animals are grazing again. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero.
+
+Attach: style.png, liwen.png, fitrun.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_llallin_out · Fütra llalliñ: the spirit breaks out · Rimü I (planned)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Fütra llalliñ: the spirit breaks out): Autumn evening among the ruka, a great grey web strung between two ruka, small pale open-mouth shapes (stolen stories) caught in it. Fütra llalliñ (see its sprite), the giant spider with the woven-blanket pattern, is shrivelling and dropping from the web; out of its body bursts a round gourd spirit, the wada spirit (see the spirit sprite), seeds rattling, russet light. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero.
+
+Attach: style.png, liwen.png, fllallin.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_llallin_end · Fütra llalliñ: defeated · Rimü I (planned)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Fütra llalliñ: defeated): The same place by firelight: the web hangs torn, the caught stories flying free as little pale lights towards the ruka doors. The spider is a dry curled husk on the ground. On a stone lies a gourd rattle (a wada), glowing faintly. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero.
+
+Attach: style.png, liwen.png, fllallin.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_wedaawkin_out · Weda Awkiñ: the spirit breaks out · Rimü II (planned)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Weda Awkiñ: the spirit breaks out): A storm front over the hills at night, lightning, the sky torn open with a cold light. Weda Awkiñ (see its sprite, named Awkiñ there), the dark silhouette with the beginnings of antlers and words leaking from its mouth, is breaking into fog; out of its chest rises a very slender stem spirit with a flower head, the ñolkiñ spirit (see the spirit sprite), violet light, pale lozenges streaming up after it. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. Show her small in the frame, from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. Around her, faintly, the seven spirits already freed are circling.
+
+Attach: style.png, liwen.png, awkin.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_wedaawkin_end · Weda Awkiñ: defeated, and the full song · Rimü II (planned)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Weda Awkiñ: defeated, and the full song): The same hills, the storm breaking up. Where Weda Awkiñ stood only its shadow remains on the grass, thinning. In a ring around Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. shown from behind, centred, arms open, singing Do not show any other hero. the eight instruments float in the air, each with its glowing spirit: a plain-headed hand drum, a wooden whistle, a cane horn, a strap of bells, a jaw harp, a curled cow horn, a gourd rattle and a long dry stem. Rings of light spread out from them across the hills, and in the torn sky above a cold light is opening, the way to the future.
+
+Attach: style.png, liwen.png, awkin.png, and the spirit's sprite if it exists. Keep the boss and the spirit recognisably the same as their sprites, painted into the scene at a larger size. No text, no letters, no logos anywhere in the picture.
