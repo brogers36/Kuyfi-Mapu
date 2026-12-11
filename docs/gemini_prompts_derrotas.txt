@@ -1,0 +1,337 @@
+Kuyfi Mapu · the defeat sequences · prompts for Gemini (see docs/Kuyfi_Mapu_derrotas_Gemini.docx)
+
+##############################################################################
+PART 1 · DEFEAT FRAMES (def_<boss>.png)
+##############################################################################
+
+==============================================================================
+def_ifunche · Ifünche · Pukem I
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Ifünche, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the red thread that sews its mouth shut snaps; tiny pale lozenge shapes (stolen words) and a small ball of white-gold light burst out of its chest; pieces of its grey skin flake away.
+4 (bottom right) What is left: a small crooked old figure kneeling on the ground, head bowed, mouth free, the cut red thread lying beside it; greyer and smaller, no longer menacing.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_ftrangli · Fütra trangli, the ice giant (secret) · Pukem I
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra trangli, the ice giant (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the ice body splits along its plates and shatters outward in shards and frost sparkles.
+4 (bottom right) What is left: a low heap of broken ice shards, half melted, with a small puddle around it.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_trufken · Trufken, the Ash · Pukem II
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Trufken, the Ash, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: its ash body bursts in a cloud; embers fly out; a small ball of white-gold light bursts out of its chest.
+4 (bottom right) What is left: a low heap of grey ash with two small dying embers in it where the eyes were.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_ftromu · Fütra tromü, the great fog (secret) · Pukem II
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra tromü, the great fog (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the fog tears apart into long wisps blowing outward; the face stretches and thins.
+4 (bottom right) What is left: a thin strip of low mist on the ground, two faint pale-blue glints fading in it.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_mangin · Mangiñ, the Flood · Pewün I
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Mangiñ, the Flood, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the standing wave collapses in a great splash; broken branches fly; a small ball of white-gold light bursts out of its crest.
+4 (bottom right) What is left: a muddy puddle with a few broken branches and some foam.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fkuchifilu · Fütra kuchifilu, elder of the mud (secret) · Pewün I
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra kuchifilu, elder of the mud (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the dry mud crust cracks all over and falls away in chunks.
+4 (bottom right) What is left: a pile of cracked dry mud with grass and roots sticking out of it.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_koylatufe · Koylatufe, the Liar · Pewün II
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Koylatufe, the Liar, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the smiling wooden mask cracks down the middle; the cloak billows open and is empty inside; a small ball of white-gold light bursts out of the cloak.
+4 (bottom right) What is left: the empty cloak and the wide hat lying on the ground, the wooden mask split in two halves beside them.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fkuruf · Fütra kürüf, the great wind (secret) · Pewün II
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra kürüf, the great wind (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the column of wind unravels into loose streaks; leaves and petals scatter outward.
+4 (bottom right) What is left: a small swirl of leaves and petals settling on the ground.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_lupumfe · Lüpümfe, the Burner · Walüng I
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Lüpümfe, the Burner, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the fire at its hands and head gutters out in smoke; the straw body sags and splits; a small ball of white-gold light bursts out of its chest.
+4 (bottom right) What is left: a heap of charred black straw with a thin thread of grey smoke rising from it.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fllufken · Fütra llüfkeñ, dry summer lightning (secret) · Walüng I
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra llüfkeñ, dry summer lightning (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the bolts break into short fragments with a white flash.
+4 (bottom right) What is left: a dark scorch mark on the ground and the small storm cloud above it breaking up.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fitrun · Fitruñ, the Smoke · Walüng II
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fitruñ, the Smoke, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the smoke thins and is blown apart; the puma face stretches and fades; a small ball of white-gold light bursts out of the smoke.
+4 (bottom right) What is left: the smouldering pewen cone alone on the ground, one thin wisp of smoke rising from it.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_faliwen · Fütra aliwen, the great tree (secret) · Walüng II
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra aliwen, the great tree (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: thin lines of gold light crack across its bark; the frowning face goes slack; roots dig back into the ground.
+4 (bottom right) What is left: an old pewen tree standing still and rooted, the face in its trunk calm with closed eyes, no longer walking.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fllallin · Fütra llalliñ, the Spider · Rimü I
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra llalliñ, the Spider, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: its legs fold in; the woven pattern of its abdomen splits open; a small ball of white-gold light bursts out of it.
+4 (bottom right) What is left: its grey legs curled up on the ground beside a loose tangle of red and black thread.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fkilkil · Fütra kilkil, the owl of the long nights (secret) · Rimü I
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra kilkil, the owl of the long nights (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: its feathers burst outward and turn into dry leaves in the air.
+4 (bottom right) What is left: a pile of dry russet leaves with one owl feather lying on top.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_awkin · Weda Awkiñ, the bad echo ⚠ · Rimü II
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Weda Awkiñ, the bad echo, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: its shadow body tears into fog; pale lozenge shapes (words) fly out of its mouth; a small ball of white-gold light bursts out of its chest.
+4 (bottom right) What is left: a faint patch of low fog with two short broken antler shapes lying in it, fading.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_ktrapial · Kurü trapial, the black puma of the storm (secret) · Rimü II
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Kurü trapial, the black puma of the storm (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the puma dissolves into streaks of rain from the tail forward.
+4 (bottom right) What is left: a black puddle on the ground with rain rings in it.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+##############################################################################
+PART 2 · THE LIGHT BECOMING THE SPIRIT (rel_<spirit>.png)
+##############################################################################
+
+==============================================================================
+rel_kultrun · the kultrun spirit
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the kultrun spirit, a small round hand-drum spirit (plain, unpainted drumhead), exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_pifilka · the pifilka spirit
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the pifilka spirit, a carved wooden whistle spirit with a red cord, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_trutruka · the trutruka spirit
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the trutruka spirit, a cane horn spirit with a cow-horn bell, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_kaskawilla · the kaskawilla spirit
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the kaskawilla spirit, a woven strap of small open-mouthed bronze bells, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_trompe · the trompe spirit
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the trompe spirit, an iron jaw-harp spirit, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_kullkull · the küllküll spirit
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the küllküll spirit, a curled cow-horn spirit, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_wada · the wada spirit
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the wada spirit, a gourd rattle spirit, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_nolkin · the ñolkiñ spirit
+==============================================================================
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the ñolkiñ spirit, a tall hollow thistle-stem spirit, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+##############################################################################
+PART 3 · THE EIGHT INSTRUMENTS (inst_all.png)
+##############################################################################
+Create a sheet of 16-bit, SNES-era pixel-art item sprites for a Chrono Trigger-style RPG: chunky pixels, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour. No anti-aliasing, no gradients, no blur. These are real Mapuche instruments as objects lying on the ground, seen from a three-quarter view above, with no faces and no glow; each matches the colours of its spirit in the attached sprites.
+
+1 Kultrun: a shallow round wooden drum, the drumhead plain, pale and unpainted, with a short wooden drumstick beside it.
+2 Pifilka: a short carved wooden whistle with one hole at the top and a thin red wool cord tied around its waist.
+3 Trutruka: a long colihue cane horn, wrapped in a band of dark wool, ending in a cow-horn bell; lying diagonally.
+4 Kaskawilla: a woven red and black wool strap with small open-mouthed bronze bells sewn along it (little cups, not round sleigh bells), lying in a loose curve.
+5 Trompe: a small iron jaw harp, a horseshoe frame with a thin tongue down its middle.
+6 Küllküll: a curled cow horn, cream and brown, with a loop of grey wool cord.
+7 Wada: a dry yellow-brown gourd rattle with a short wooden handle.
+8 Ñolkiñ: a long thin hollow dry stem, straw and grey-green, lying diagonally.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 4 x 2 grid of eight equal cells, in the order above (top row 1 to 4 from left to right, bottom row 5 to 8). Each object fills about two thirds of its cell; nothing may touch the edge of its cell.

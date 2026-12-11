@@ -3,6 +3,7 @@ Input : art/kuyfi/<key>.png   one 1024x1024 sheet per creature on flat #FF00FF m
                                (left: standing pose, right: the breathing/second pose), creature facing LEFT.
 Output: src/kuyart.js           KYART = {en, idl, mp, mm, sz} data URIs that the game loads into GEMI at start-up
                                (the placeholders in src/kuystage.js step aside for any key found here).
+Also  : rel_<spirit>.png (2 x 2, the light becoming the spirit) and inst_all.png (4 x 2, the eight instruments), Dec 11.
 Usage : python3 tools/kuyfi_sprites.py            (all sheets)   |   python3 tools/kuyfi_sprites.py ifunche fiura
 Keys and battle heights (ET[key].bs): see BS below and src/kuystage.js."""
 import sys, os, json, base64, io
@@ -91,6 +92,13 @@ def fit(im,height):
         for x in range(w):
             c=px[x,y];a=255 if c[3]>110 else 0;px[x,y]=(c[0]&~7,c[1]&~7,c[2]&~7,a)
     return r
+INST=['kultrun','pifilka','trutruka','kaskawilla','trompe','kullkull','wada','nolkin']
+def crisp(im):
+    px=im.load();w,h=im.size
+    for y in range(h):
+        for x in range(w):
+            c=px[x,y];px[x,y]=(c[0]&~7,c[1]&~7,c[2]&~7,255 if c[3]>110 else 0)
+    return im
 def uri(im):
     b=io.BytesIO();im.save(b,'PNG',optimize=True);return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
 def main(keys):
@@ -103,6 +111,21 @@ def main(keys):
         f=os.path.join(SRC,k+'.png')
         if not os.path.exists(f):print('missing',f);continue
         g=next((v for pfx,v in GRID.items() if k.startswith(pfx)),None)
+        if k.startswith('rel_'):   # the light turning into a spirit (Dec 11): four frames on a 2 x 2 sheet, cut to one common box so they stay in register;
+            # the last frame is the whole spirit, scaled to the spirit sprite's height, and the other three are scaled with it
+            im=key_out(Image.open(f));w,h=im.size;cw,ch=w//2,h//2;cs=[im.crop((c*cw,r*ch,(c+1)*cw,(r+1)*ch)) for r in range(2) for c in range(2)]
+            bbs=[c.getbbox() for c in cs]
+            if None in bbs:print('empty cell in',f);continue
+            U=(min(b[0] for b in bbs),min(b[1] for b in bbs),max(b[2] for b in bbs),max(b[3] for b in bbs));sc=BS.get('pullu_'+k[4:],48)/(bbs[3][3]-bbs[3][1])
+            fr=[crisp(c.crop(U).resize((max(1,round((U[2]-U[0])*sc)),max(1,round((U[3]-U[1])*sc))),Image.LANCZOS)) for c in cs]
+            data['en'][k]=uri(fr[-1]);data['idl'][k]=[uri(x) for x in fr];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':fr[0].width+6,'ch':fr[0].height+4,'bw':fr[0].width,'bh':fr[0].height}
+            print(k,'release frames',len(fr),fr[0].size);continue
+        if k=='inst_all':   # the eight instruments lying on the ground (Dec 11): a 4 x 2 sheet in KY_INST order, each to 34 px on its longer side
+            for j,c in enumerate(grid_cells(Image.open(f),4,2,None,False)):
+                if c is None or j>=len(INST):continue
+                q=34/max(c.size);ic=crisp(c.resize((max(1,round(c.width*q)),max(1,round(c.height*q))),Image.LANCZOS));kk='inst_'+INST[j]
+                data['en'][kk]=uri(ic);data['idl'][kk]=[];data['mp'][kk]=data['en'][kk];data['mm'][kk]=data['en'][kk];data['sz'][kk]={'cw':ic.width+6,'ch':ic.height+4,'bw':ic.width,'bh':ic.height};print(kk,ic.size)
+            continue
         if k.startswith('wall_'):   # a carved-wall picture: the whole image, 150 px wide, shown over the dialogue when the stone is read
             im=Image.open(f).convert('RGB');im=im.resize((150,round(im.height*150/im.width)),Image.LANCZOS);data['en'][k]=uri(im);data['idl'][k]=[];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':im.width,'ch':im.height,'bw':im.width,'bh':im.height};print(k,'wall picture',im.size);continue
         if k.startswith('tt_tunnel'):
@@ -128,4 +151,5 @@ def main(keys):
     open(OUT,'w',encoding='utf-8').write(js);print('wrote',OUT,sum(len(v) for v in data['en'].values())//1024,'KB')
 if __name__=='__main__':
     ks=sys.argv[1:] or [os.path.splitext(f)[0] for f in sorted(os.listdir(SRC))] if os.path.isdir(SRC) else sys.argv[1:]
+    ks=[k for k in ks if not k.startswith(('def_','ilu_','title'))]   # defeat sheets and panels have their own tools
     main(ks)
