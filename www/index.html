@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='40d47c4-202612102018';
+window.KEWUN_BUILD='79d89de-202612102022';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -11603,7 +11603,8 @@ for(const W of KQ_WALLS){const m=MAPS[W.map];if(!m)continue;m.rows=m.rows.map((r
    go out by themselves: Trufken, the Ash, Ngoymatulfe's second servant of the winter, lives under a burnt ruka there.
    - four new overworld maps east of the frozen wetland: the winter road, the pass, the dark forest, Wente lof
    - the Ash's cave: two floors and the den
-   - two new regulars (trufken wekufü, ayliñ wekufü), the boss (Trufken) and the secret wekufü of the arc (Fütra tromü)
+   - two new regulars (trufken wekufü, ayliñ wekufü) mixed with Game 1's old wekufü (pire, kura, mewlen, ko, ngürüfilu, kurü trewa,
+     chonchon, trawko, laftrache, kolokolo, kütral, dewü), the boss (Trufken) and the secret wekufü of the arc (Fütra tromü)
    - three chains that cross the maps: the salt (the trader's brother, snowed in at the pass), the makuñ (wool from
      the shepherd, kolü from the dark forest, woven for the lonko of Wente lof, who then opens the burnt ruka), the
      three cold hearths (firewood from the road, the pass and the forest)
@@ -11622,6 +11623,13 @@ Object.assign(KY_ART,{trufkenw:{src:'mawek',hue:0,sat:.05,br:.7,k:.9},ayling:{sr
 for(const t of ['trufkenw','ayling','trufken','ftromu']){const a=KY_ART[t];
   if(typeof SPR2!=='undefined'&&SPR2[a.src]){SPR2[t]=SPR2[a.src];if(SPR2[a.src+'@b'])SPR2[t+'@b']=SPR2[a.src+'@b']}
   if(typeof GEMD!=='undefined'&&GEMD.sz&&GEMD.sz[a.src]&&!GEMD.sz[t]){const z=GEMD.sz[a.src];GEMD.sz[t]={cw:Math.round(z.cw*a.k),ch:Math.round(z.ch*a.k),bw:Math.round(z.bw*a.k),bh:Math.round(z.bh*a.k)}}}
+/* the old wekufü of the land walk the second arc beside the new ones (Dec 10): Ngoymatulfe's servants wake what was always here */
+Object.assign(KY_HABIT,{pire:{r:'küpa',pre:'Pukem mew ',es:'En invierno suele venir.',en:'In winter it usually comes.'},kura:{r:'trana',pre:'Winkul mew ',es:'Del cerro suele caerse.',en:'It usually tumbles down the hill.'},
+  kowek:{r:'tripa',pre:'Leufü mew ',es:'Del río suele salir.',en:'It usually comes out of the river.'},nguruvilu:{r:'tripa',pre:'Ko mew ',es:'Del agua suele salir.',en:'It usually comes out of the water.'},
+  mewlen:{r:'ñam',pre:'',es:'Suele desaparecer.',en:'It usually vanishes.'},kurutrewa:{r:'lef',pre:'Pun mew ',es:'De noche suele correr.',en:'At night it usually runs.'},
+  chonchon:{r:'nagtu',pre:'Pun mew ',es:'De noche suele bajar.',en:'At night it usually comes down.'},trawko:{r:'tripa',pre:'Mawida mew ',es:'Del monte suele salir.',en:'It usually comes out of the forest.'},
+  laftrache:{r:'tripa',pre:'Mawida mew ',es:'Del monte suele salir.',en:'It usually comes out of the forest.'},kolokolo:{r:'küpa',pre:'Pun mew ',es:'De noche suele venir.',en:'It usually comes at night.'},
+  kutral:{r:'tripa',pre:'Trufken mew ',es:'De la ceniza suele salir.',en:'It usually comes out of the ash.'},dewu:{r:'lef',pre:'Lolo mew ',es:'En la cueva suele correr.',en:'In the cave it usually runs.'}});
 Object.assign(KY_HABIT,{trufkenw:{r:'tripa',pre:'Kütral mew ',es:'Del fuego suele salir.',en:'It usually comes out of the fire.'},
   ayling:{r:'tripa',pre:'Trufken mew ',es:'De la ceniza suele salir.',en:'It usually comes out of the ash.'},
   trufken:{r:'tripa',pre:'Kütral mew ',es:'Del fuego suele salir.',en:'It usually comes out of the fire.'},
@@ -11701,17 +11709,17 @@ kyMap('k_rupu2',Object.assign({},KYOUT,{name:'Pire rüpü',g:{es:'El camino de i
       say([N('Un saco de cuero tirado en la nieve, roto: sal, desparramada y medio derretida. Hay huellas de un hombre que cojea, hacia el este.','A leather sack dropped in the snow, torn: salt, spilled and half melted. There are tracks of a limping man, heading east.'),
         L('Liwen','Chadi! Trafkintufe ñi peñi ñi chadi.','¡Sal! La sal del hermano del trafkintufe.','Salt! The salt of the trader\'s brother.')])},
     '5,12':kqFogStone(1,['Kiñe wirintungechi kura pi: «Tromü puliwen küpakey, antü mew ñamkey.»','Una piedra tallada: «La niebla suele venir de madrugada y con el sol se va.»','A carved stone: "The fog usually comes at dawn and leaves with the sun."'])},
-  ents:[{kind:'enemy',x:7,y:2,party:['trufkenw','kilkil']},{kind:'enemy',x:16,y:4,party:['tromu','tromu','trufkenw']},{kind:'enemy',x:26,y:7,party:['kuruf','llufken']},{kind:'enemy',x:14,y:11,party:['ayling','pirepiru','pirepiru']},{kind:'enemy',x:24,y:12,party:['kuchifilu','trufkenw']}]}));
+  ents:[{kind:'enemy',x:7,y:2,party:['trufkenw','pire']},{kind:'enemy',x:16,y:4,party:['tromu','kowek','trufkenw']},{kind:'enemy',x:26,y:7,party:['kuruf','nguruvilu']},{kind:'enemy',x:14,y:11,party:['ayling','pirepiru','pirepiru']},{kind:'enemy',x:24,y:12,party:['kuchifilu','pire','trufkenw']}]}));
 kyMap('k_wechun',Object.assign({},KYOUT,{name:'Wechun',g:{es:'El paso: un derrumbe, dos losas',en:'The pass: a slide, two slabs'},song:'pew',
   edges:{left:{to:'k_rupu2',x:32,y:6},up:{to:'k_kmawida',x:16,y:11},right:{to:'k_wlof',x:1,y:7}},chests:{'29,2':'kq_foye2','25,11':'kq_gold2'},
   signs:{'4,5':kqFogStone(2,['Kiñe wirintungechi kura pi: «Tromü mew, che ñamkey; dungu ka ñamkey.»','Una piedra tallada: «En la niebla la gente se pierde; las palabras también se pierden.»','A carved stone: "In the fog people get lost; words get lost too."'])},
   sbt:{t:['2,1','3,1','4,1','5,1','6,1'],boss:'ftromu',flag:'ky_sb2',req:'kq_fog3'},
   ents:[{id:'kq_peni',kind:'npc',look:'seller',x:17,y:6,dir:'right',fixed:1,talk:()=>kqPeniTalk(),bub:['Chadi...','Tañi namun!']},
-    {kind:'enemy',x:12,y:2,party:['trangli','trufkenw']},{kind:'enemy',x:12,y:12,party:['piretrewa','piretrewa','ayling']},{kind:'enemy',x:25,y:7,party:['llufken','kuruf','tromu']},{kind:'enemy',x:5,y:8,party:['trufkenw','trufkenw']}]}));
+    {kind:'enemy',x:12,y:2,party:['trangli','kura']},{kind:'enemy',x:12,y:12,party:['piretrewa','kurutrewa','ayling']},{kind:'enemy',x:25,y:7,party:['mewlen','kuruf','tromu']},{kind:'enemy',x:5,y:8,party:['trufkenw','pire','pire']}]}));
 kyMap('k_kmawida',Object.assign({},KYOUT,{name:'Kurü mawida',g:{es:'El monte oscuro: aquí no llega la escarcha',en:'The dark forest: the frost does not reach here'},song:'pew',
   edges:{down:{to:'k_wechun',x:16,y:1}},chests:{'25,2':'piwke','26,2':'murke2'},konew:{'25,4':KYK6},
   signs:{'12,3':kqFogStone(3,['Kiñe wirintungechi kura pi: «Fütra tromü wechun mew umawtukey. Küla kura dungule, nepekey.»','Una piedra tallada: «La gran niebla suele dormir en el paso. Cuando hablan tres piedras, despierta.»','A carved stone: "The great fog usually sleeps on the pass. When three stones speak, it wakes."'])},
-  ents:[{kind:'enemy',x:5,y:3,party:['kilkil','kilkil','tromu']},{kind:'enemy',x:16,y:3,party:['aliwen','trufkenw']},{kind:'enemy',x:9,y:9,party:['ayling','ayling']},{kind:'enemy',x:22,y:8,party:['tromu','kilkil','trufkenw']},{kind:'enemy',x:3,y:8,party:['aliwen','aliwen']}]}));
+  ents:[{kind:'enemy',x:5,y:3,party:['kilkil','chonchon','tromu']},{kind:'enemy',x:16,y:3,party:['aliwen','trawko']},{kind:'enemy',x:9,y:9,party:['ayling','ayling','laftrache']},{kind:'enemy',x:22,y:8,party:['chonchon','kilkil','trufkenw']},{kind:'enemy',x:3,y:8,party:['aliwen','trawko']}]}));
 kyMap('k_wlof',Object.assign({},KYOUT,{name:'Wente lof',g:{es:'El lof de arriba: los fogones se apagan solos',en:'The upper lof: the hearths go out by themselves'},song:'pewLof',
   doors:{'5,3':{to:'k_wruka1',x:6,y:7},'15,3':{to:'k_wruka2',x:6,y:7},'25,3':{to:'k_wruka3',x:6,y:7},'5,11':{to:'k_wruka4',x:6,y:7},
     '27,11':{to:'k_bruka',x:6,y:7,req:'kq_makun_done',reqMsg:[N('La ruka quemada. Un kona del lonko está parado en la puerta y niega con la cabeza: aquí no entra nadie sin la palabra del lonko.','The burnt ruka. One of the lonko\'s kona stands in the doorway and shakes his head: no one goes in here without the lonko\'s word.')]}},
@@ -11740,11 +11748,11 @@ kyMap('kt1',Object.assign({},KYD,{name:'Trufken ñi lolo · 1',g:{es:'La cueva d
   edges:{left:{to:'k_bruka',x:7,y:5}},stairs:{to:'kt2',x:1,y:5},chests:{'3,8':'lawen1','20,1':'piwke','11,9':'murke2'},konew:{'11,8':KYK7},
   pz:{kind:'J',tiles:{'11,2':{lab:'puliwen',col:'#ffe090',i:0},'14,2':{lab:'rangiantü',col:'#ffb040',i:1},'17,2':{lab:'pun',col:'#8090ff',i:2}}},
   signs:{'13,8':[L('Kura','Kiñe wirintungechi kura pi: «Puliwen, rangiantü, pun.»','Una piedra tallada: «mañana, mediodía, noche». El día camina en orden. Tres braseros esperan su fuego.','A carved stone: "morning, midday, night". The day walks in order. Three braziers wait for their fire.')]},
-  ents:[{kind:'enemy',x:4,y:3,party:['trufkenw','trufkenw']},{kind:'enemy',x:13,y:5,party:['ayling','tromu']},{kind:'enemy',x:16,y:7,party:['kilkil','ayling','trufkenw']}]}));
+  ents:[{kind:'enemy',x:4,y:3,party:['trufkenw','kolokolo']},{kind:'enemy',x:13,y:5,party:['ayling','kutral']},{kind:'enemy',x:16,y:7,party:['dewu','dewu','trufkenw']}]}));
 kyMap('kt2',Object.assign({},KYD,{name:'Trufken ñi lolo · 2',g:{es:'La cueva de la Ceniza (piso 2)',en:'The Ash\'s cave (floor 2)'},
   edges:{left:{to:'kt1',x:19,y:9}},stairs:{to:'kt_den',x:19,y:6},chests:{'13,2':'lawen1','19,1':'piwke'},stones:{'14,5':'ke2'},
   signs:{'16,8':[N('Rayado en la pared, con un dedo de ceniza: «Lo que la gente hace siempre, la Ceniza se lo come primero».','Scratched on the wall with an ashy finger: "What people always do, the Ash eats first".')]},
-  ents:[{kind:'enemy',x:5,y:2,party:['trufkenw','ayling','ayling']},{kind:'enemy',x:12,y:8,party:['tromu','tromu','trufkenw']},
+  ents:[{kind:'enemy',x:5,y:2,party:['kutral','ayling','dewu']},{kind:'enemy',x:12,y:8,party:['kolokolo','kolokolo','trufkenw']},
     {id:'ktmini',kind:'enemy',x:16,y:3,party:['ayling','ayling','ayling'],fixed:1,mini:1,flag:'ktmini',pre:[N('Tres brasas grandes cuidan la bajada: ayliñ wekufü, encendidos por dentro.','Three big embers guard the way down: ayliñ wekufü, burning inside.')]}]}));
 kyMap('kt_den',Object.assign({},KYD,{name:'Trufken ñi ruka',g:{es:'La cueva de la Ceniza',en:'The Ash\'s den'},
   stairs:{to:'kt2',x:19,y:6},
