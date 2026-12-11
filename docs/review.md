@@ -595,3 +595,17 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 - ⚠ **Füta palin** («gran palin»), el torneo entre los lof. ¿Hay un término tradicional para un palin entre comunidades?
 - ⚠ **Füta palin müley!** («¡Hay un gran palin!»).
 - ⚠ **Newen wiño** («wiño de fuerza»), el premio del torneo.
+
+## Secretos nuevos de Pukem I y II (11 dic.)
+Mapudungun nuevo en `src/kuysecrets.js`, todo por revisar:
+- ⚠ **Tañi kuyfi chillka!** («¡Mi dibujo de antes!»), Liwen al encontrar su dibujo de niña bajo la piedra del fogón. ¿Mejor **wirin** que **chillka** para un dibujo?
+- ⚠ **Feyti! Chaltu may, (nombre).** («¡Eso era! Gracias»), Liwen al desenterrar su trarilonko.
+- ⚠ El epew del zorro y el puma, en tres hojas: **Kiñe antü, ngürü ka pangi pingu: «Kintuyu iyael.»** · **Pangi lefkey, ngürü rakiduamkey. Ngürü pi: «Kiñewün amuyu.»** · **Kiñe ufisa ñi longko pefingu. Pangi pi: «Iyu.»** (dual de tercera persona -ngu en la narración, -yu en lo que dicen; ¿«iyu» para «comamos los dos»?).
+- ⚠ **Tañi epew! Pire kürüf yey.** («¡Mi epew! El viento de nieve se lo llevó.»), el epewtufe.
+- ⚠ **Epu: ngürü ka pangi. Fey mew -yu.** («Dos: el zorro y el puma. Por eso -yu.»).
+- ⚠ Konew de las estrellas: **Pun mew pengekey, antü mew pengekelay. Wenu mew fentren mülekey.** Respuesta **wangülen**.
+- ⚠ El eco del lago helado: **amuchi / amuyu**, **ülkantuyu**, **wiñotuchi**.
+- ⚠ **Kuyfi, fey mew trawükefuy pu che.** («Hace mucho, aquí solía juntarse la gente.»), el fogón viejo del monte oscuro (-ke- con -fu-).
+- ⚠ Las figuras de la poza helada (-le-): **Ngürü kuduley**, **Kiñe üñüm witraley**, **Kilkil anüley**; y Liwen: **Chem am tati?**, **Nentuyu!** («¡Los sacamos, tú y yo!»).
+- ⚠ Las palabras en la ceniza (-a-): **Wüle Wente lof mew amuan**, **Pun mew Liwen ülkantuay**, **Eymi wüle wiñotuaymi**.
+- ⚠ El hermano del trafkintufe: **Chaltu may... welu tañi kuchillu ngelay.** · **Tañi kuchillu! Chaltu may.** (kuchillu, préstamo).
