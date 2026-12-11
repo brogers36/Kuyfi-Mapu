@@ -1,0 +1,177 @@
+Kuyfi Mapu · the servants of the eight arcs · prompts for Gemini (see docs/Kuyfi_Mapu_arco2_Gemini.docx)
+
+==============================================================================
+trufkenw · trufken wekufü · Pukem 2
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (trufken wekufü): A wisp of grey ash the size of a child, loosely human: a hunched torso and two long arms that end in trailing flakes, no legs (it tapers into a drift of ash on the ground). Two small ember-orange eyes deep in the grey. Flakes of ash float off its shoulders. Colours: three greys (dark slate, mid grey, pale ash) and one orange for the eyes; a few black flecks. In the second cell it leans forward and puffs a small cloud of ash from where a mouth would be.
+
+Size: about 48 px tall: between the small creatures and the hero.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+ayling · ayliñ wekufü · Pukem 2
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (ayliñ wekufü): A live ember with legs: a jagged lump of charcoal, black and cracked, with orange-red fire glowing through every crack, two stubby charcoal legs and no arms. One crack across the top glows like a grin. Small sparks rise from it. Colours: black and dark brown charcoal, cracks in orange and yellow, a few pale yellow sparks. In the second cell the cracks glow brighter and the sparks have moved.
+
+Size: about 44 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+trufken · Trufken, the Ash (boss) · Pukem 2
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Trufken, the Ash (boss)): A stooped old man made entirely of grey ash, two heads taller than a person: broad shoulders, a long bowed back, arms too long, hands open and drooping. No face except two large embers for eyes, deep in a hollow, and a faint ember line for a mouth. His whole body sheds ash: flakes drift off his back and shoulders and there is a low ring of ash around his feet, which are only a heap. A few embers still glow inside his chest, seen through gaps. Colours: ash greys from near-black to pale, embers in red-orange, no other colour. In the second cell he draws a slow breath: the chest embers brighten, the eye-embers flare, more ash falls.
+
+Size: about 96 px tall: twice the small creatures, taller than the hero.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+ftromu · Fütra tromü, the great fog (secret wekufü) · Pukem 2
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Fütra tromü, the great fog (secret wekufü)): A great bank of fog with a face: a wide, soft, rounded grey-white mass, wider than tall, trailing wisps at the bottom instead of a body or feet (it floats). In the mass, a broad calm face: two large round pale-blue eyes like still water, no mouth, no nose, heavy brows of thicker fog. Thin threads of fog curl off its sides. Colours: cold whites and pale grey-blues, the eyes a clearer blue, a hint of lavender in the shadows. In the second cell the face drifts a little to one side and the trailing wisps have changed shape.
+
+Size: about 96 px tall, wide.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+mangin · Mangiñ, the Flood (boss) · Pewün 1
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Mangiñ, the Flood (boss)): A wave standing up like a rearing horse, brown-green river water full of broken branches and mud, with the suggestion of a long head and a gaping mouth at the crest where the foam breaks. Two round eyes of dark water. Uprooted plants and a drowned fence post are carried inside its body. Colours: muddy browns, dark green, white foam, a little grey for the debris. In the second cell the crest curls further forward and the foam has shifted.
+
+Size: about 96 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+fkuchifilu · Fütra kuchifilu, elder of the mud (secret wekufü) · Pewün 1
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Fütra kuchifilu, elder of the mud (secret wekufü)): A huge pig-snake of the spring mud, three times the size of the ordinary kuchifilu: a long, thick serpent body plastered in cracked dry mud, with a pig's head, a flat snout and small tusks, tiny eyes. Grass and roots grow out of the mud on its back. Colours: mud browns and ochres, pink inside the snout, green sprouts. In the second cell it lifts its snout and opens its mouth a little.
+
+Size: about 96 px long, low and wide.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+koylatufe · Koylatufe, the Liar (boss) · Pewün 2
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Koylatufe, the Liar (boss)): A tall thin trader in a wide-brimmed hat and a long cloak, with a bundle of goods on his back, all painted in cheerful colours, but his face is a smooth wooden mask with a painted smile and no eyes, and where the cloak opens there is only grey fog inside. He holds out one hand as if offering something. Colours: red, yellow and blue stripes on the cloak and bundle, a pale wooden mask, grey fog inside. In the second cell the mask tilts and the offered hand opens wider.
+
+Size: about 80 px tall: a human figure.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+fkuruf · Fütra kürüf, the great wind (secret wekufü) · Pewün 2
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Fütra kürüf, the great wind (secret wekufü)): A towering column of wind shown as curved streaks of pale blue and white, with leaves, petals and small branches caught in it, and a narrow angry face high up made of the streaks themselves: two slanted eye-gaps, a howling mouth-gap. It tapers to a point at the bottom. Colours: pale blues and whites, with spring greens and pink petals caught in the wind. In the second cell the column leans and the caught leaves have moved around it.
+
+Size: about 96 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+lupumfe · Lüpümfe, the Burner (boss) · Walüng 1
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Lüpümfe, the Burner (boss)): A gaunt figure of blackened wheat straw walking upright, like a scarecrow come alive, with fire burning at both hands and at the top of the head instead of a face: the head is a torch. Its straw body is scorched at the edges and smokes. It drags a burning stalk like a staff. Colours: straw yellows and burnt browns, black char, fire in orange and yellow, thin grey smoke. In the second cell the head-flame leans and the staff-fire flares.
+
+Size: about 96 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+fllufken · Fütra llüfkeñ, dry summer lightning (secret wekufü) · Walüng 1
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Fütra llüfkeñ, dry summer lightning (secret wekufü)): A great jagged being of lightning hanging in the air: a crooked body of branching white-violet bolts, two arms that fork into smaller bolts, a head that is a single bright flash with two black eye-dots. A small dark storm cloud sits on its shoulders. Colours: white and violet for the bolts, a pale yellow core, a dark purple-grey cloud. In the second cell the branching pattern of the bolts is different, as if it flickered.
+
+Size: about 96 px tall, airborne.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+fitrun · Fitruñ, the Smoke (boss) · Walüng 2
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Fitruñ, the Smoke (boss)): A thick brown-grey column of smoke rising from a smouldering pewen cone at its base; inside the smoke, half-hidden, a long animal face with a wide muzzle and narrow white eyes, like a puma made of smoke, and two forepaws that reach out of the column. Colours: browns and warm greys for the smoke, a red glow at the base, white eyes. In the second cell the face has shifted deeper into the smoke and one paw has moved.
+
+Size: about 96 px tall, wide.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+faliwen · Fütra aliwen, the great tree (secret wekufü) · Walüng 2
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Fütra aliwen, the great tree (secret wekufü)): An old pewen (araucaria) tree walking on its roots, with a frowning face in the trunk: two deep knot-holes for eyes, a split in the bark for a mouth. Its branches are the umbrella-shaped layers of a pewen, with cones. Moss hangs from it. Colours: dark bark browns and greys, deep pewen green, a few brown cones, grey-green moss. In the second cell one root lifts as if stepping and the branches sway.
+
+Size: about 110 px tall: the tallest of the set.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+fllallin · Fütra llalliñ, the Spider (boss) · Rimü 1
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Fütra llalliñ, the Spider (boss)): A great grey spider as big as a ruka door, with eight banded legs and a round abdomen patterned like a woven blanket (stepped lozenges in red and black on grey). Eight small eyes in two rows. From its spinnerets hangs a thread with small pale shapes caught in it (stolen stories, drawn as tiny open mouths). Colours: grey body, red and black weaving pattern, pale thread. In the second cell the front legs lift and the thread swings.
+
+Size: about 96 px wide, low.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+fkilkil · Fütra kilkil, the owl of the long nights (secret wekufü) · Rimü 1
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Fütra kilkil, the owl of the long nights (secret wekufü)): A huge owl standing on a branch, feathers the colour of dead leaves (russet, brown, ochre), with a heart-shaped pale face and enormous dark eyes with a yellow ring; one wing half open. Small dry leaves are caught in its plumage. Colours: autumn browns and oranges, a pale face, black and yellow eyes. In the second cell the head turns a little and the open wing rises.
+
+Size: about 90 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+awkin · Awkiñ, the Echo (boss) · Rimü 2
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Awkiñ, the Echo (boss)): A figure made of the player's own shadow and storm fog: a dark grey, featureless human silhouette, slightly taller than a person, with the outline blurred and breaking into fog at the edges, and the beginnings of antlers (two short branching stubs) rising from its head. Where its mouth should be there are three or four small pale lozenges floating out, like words leaving. Two faint pale eyes. Colours: dark greys and blue-greys, pale lavender lozenges, almost no other colour. In the second cell the silhouette has shifted a little, as if a step behind the first, and the lozenges have moved.
+
+Size: about 96 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+ktrapial · Kurü trapial, the black puma of the storm (secret wekufü) · Rimü 2
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (Kurü trapial, the black puma of the storm (secret wekufü)): A big black puma crouched low, muscles drawn in a few highlights of dark blue, with pale green eyes and bared white teeth; rain streaks and a flicker of lightning light its back. Its tail lashes. Colours: black and very dark blue, pale green eyes, white teeth, a thin white lightning highlight. In the second cell the ears flatten and the tail has moved.
+
+Size: about 96 px long.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, eyes or flames moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.

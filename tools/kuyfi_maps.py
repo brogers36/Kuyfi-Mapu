@@ -183,6 +183,106 @@ M['k_ruka1']=G1['l_ruka1'];M['k_ruka3']=G1['l_trawun']
 r2=[list(r) for r in G1['l_ruka2']]
 r2[3][7]='S'   # a hole in the floor: down into the Kolokolo's burrow
 M['k_ruka2']=[''.join(r) for r in r2]
+
+# ============================================================
+# PUKEM, SECOND ARC: the winter road upriver, the pass, the dark forest, the upper lof and the Ash's cave
+# ============================================================
+# ---- Pire rüpü, the winter road: 34x14. exits: west (row 6) -> the frozen wetland, east (row 6) -> the pass
+g=Grid(34,14);g.border()
+g.hline(6,0,33,'=')
+g.rect(1,9,32,10,'~');g.put(15,9,'i');g.put(15,10,'i')                        # the frozen river, crossed on one ice bridge
+g.hline(8,1,32,'.');g.hline(11,1,32,'.');g.hline(12,1,32,'.')
+for (x,y,w,h) in [(2,1,4,3),(12,1,3,4),(20,4,3,2),(28,1,4,2),(6,4,2,2)]:g.rect(x,y,x+w-1,y+h-1,'T')
+g.rect(23,1,27,3,'#');g.rect(24,2,26,2,'.');g.put(25,3,'K');g.put(25,2,'C')    # a riddle door guards a nook on the north bank
+g.put(9,4,'I')                                                                  # the trader's dropped sack
+g.put(5,12,'I')                                                                 # the first fog stone, on the south bank
+g.put(29,12,'C');g.put(27,12,'#');g.put(28,12,'#');g.put(28,11,'#');g.put(30,11,'#');g.put(30,12,'#')   # a chest walled on the south bank, reached from above
+g.put(29,11,'.');g.put(29,9,'i');g.put(29,10,'i')                                 # a second, narrower ice crossing straight to it
+g.put(18,3,'y');g.put(10,12,'y')                                                # firewood for the cold hearths
+g.put(21,12,'"');g.scatter('"',10,81,(1,1,32,5));g.scatter('"',6,82,(1,11,32,12))
+M['k_rupu2']=g.rows()
+# ---- Wechun, the pass: 32x15. exits: west (row 7) -> the road, north (cols 16-17) -> the dark forest, east (row 7) -> the upper lof (behind the gate)
+g=Grid(32,15);g.border()
+g.hline(7,0,31,'=')
+g.vline(16,1,6,'=');g.vline(17,1,6,'=');g.put(16,0,'.');g.put(17,0,'.')
+g.rect(19,5,19,9,'#');g.put(19,7,'G')                                           # the slide of stones that closed the pass; two slabs lift it
+g.rect(8,2,15,4,'.');g.put(10,3,'B');g.put(14,3,'O')                            # north shelf: a block and its plate
+g.rect(8,10,15,12,'.');g.put(10,11,'B');g.put(14,11,'O')                        # south shelf
+for (x,y) in [(9,3),(11,3),(12,3),(13,3),(9,11),(11,11),(12,11),(13,11)]:g.put(x,y,'.')
+g.rect(2,1,6,2,'.');g.rect(2,3,6,3,'#');g.put(4,3,'.');g.put(3,1,'"');g.put(5,1,'"')   # the fog ledge at the top: the secret wekufü wakes here
+g.put(4,5,'I')                                                                  # the second fog stone
+g.put(6,10,'F')                                                                 # a kütral: rest and save
+g.rect(21,1,30,5,'~');g.rect(22,2,29,4,'i');g.put(22,5,'i');g.put(22,6,'.')     # a frozen pool: slide to the chest
+for (x,y) in [(25,2),(27,4),(24,4)]:g.put(x,y,'#')
+g.put(29,2,'C')
+g.rect(22,9,29,13,'T');g.rect(24,10,27,12,'.');g.put(22,11,'.');g.put(23,11,'.');g.put(25,11,'C');g.put(24,10,'y')   # a grove behind the gate, with a chest and firewood
+g.rect(2,10,4,13,'T');g.rect(27,1,27,1,'~')
+g.scatter('"',8,91,(1,1,15,13))
+for (x,y) in [(8,3),(9,3),(11,3),(12,3),(13,3),(8,11),(9,11),(11,11),(12,11),(13,11)]:g.put(x,y,'.')   # the blocks' lanes stay clear
+M['k_wechun']=g.rows()
+_r=M['k_wechun'];_s=slides(_r,(22,6))
+assert any(_s.get((29+dx,2+dy)) is not None for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]),'pass chest unreachable'
+# ---- Kurü mawida, the dark forest: 30x13. exit: south (cols 16-17) -> the pass
+g=Grid(30,13,'T');g.border()
+g.rect(14,1,19,11,'.');g.put(16,12,'.');g.put(17,12,'.')                        # the main clearing, in from the south
+g.rect(2,2,13,4,'.');g.rect(2,5,5,10,'.');g.rect(6,8,13,10,'.');g.rect(20,6,27,10,'.');g.rect(20,2,22,5,'.')
+g.rect(23,1,28,4,'#');g.rect(24,2,27,3,'.');g.put(25,4,'K');g.put(25,5,'.');g.put(25,2,'C');g.put(26,2,'C')   # the hidden grove behind a riddle door
+g.put(5,9,'M')                                                                  # the külon of the dark forest
+g.put(12,3,'I')                                                                 # the third fog stone
+g.put(26,9,'y');g.put(3,4,'m')
+g.put(8,3,'T');g.put(9,9,'T');g.put(23,8,'T');g.put(16,5,'T');g.put(17,8,'T')
+g.scatter('"',10,101,(1,1,28,11))
+M['k_kmawida']=g.rows()
+# ---- Wente lof, the upper lof: 34x15. exit: west (row 7) -> the pass
+g=Grid(34,15);g.border()
+g.hline(7,0,20,'=');g.rect(20,5,30,9,'.')
+g.ruka(4,2);g.ruka(14,2);g.ruka(24,2);g.ruka(4,10);g.ruka(26,10)                # weaver, lonko, old woman, a family, the burnt ruka (doors at x+1,y+1)
+g.put(5,3,'R');g.put(15,3,'R');g.put(25,3,'R');g.put(5,11,'R');g.put(27,11,'R')
+g.put(7,3,'Z');g.put(21,10,'U')
+g.put(9,7,'h');g.put(19,6,'h');g.put(29,7,'h')                                  # three cold hearths
+g.rect(29,12,32,13,'T');g.rect(1,12,2,13,'T');g.rect(18,12,22,13,'T')
+g.rect(30,1,32,3,'T');g.put(31,2,'C');g.put(31,3,'.');g.put(31,4,'.')           # a chest in the trees, reached by a gap from below
+g.put(12,11,'#');g.put(22,1,'#');g.put(8,13,'"')
+g.scatter('"',9,111,(1,9,33,13));g.scatter('"',4,112,(1,1,29,5))
+g.put(27,12,'.');g.put(5,12,'.')
+M['k_wlof']=g.rows()
+# ---- the Ash's cave under the burnt ruka: two floors and the den
+# floor 1: the day's three fires, lit in order (puliwen, rangiantü, pun), open the stone door
+g=dg(22,11)
+g.rect(1,1,6,9,'_');g.hline(5,0,9,'_')
+g.rect(10,1,17,9,'_')
+g.rect(19,1,20,9,'_');g.put(18,5,'E')
+g.put(1,1,'F');g.put(20,1,'C');g.put(20,9,'S');g.put(3,8,'C')
+g.put(11,2,'J');g.put(14,2,'J');g.put(17,2,'J');g.put(13,8,'I')
+g.rect(10,9,12,9,'%');g.put(11,9,'C');g.put(11,8,'K')                            # a riddle door guards a nook
+M['kt1']=g.rows()
+# floor 2: the -ke- stone of the habits opens the last door; two blocks hold a gate
+g=dg(22,11)
+g.rect(1,1,9,9,'_');g.hline(5,0,1,'_')
+g.put(3,3,'B');g.put(7,3,'B');g.put(3,7,'O');g.put(7,7,'O')
+g.put(10,5,'G');g.rect(11,1,17,9,'_')
+g.put(13,2,'C');g.put(14,5,'H');g.put(18,5,'E');g.rect(19,1,20,9,'_');g.put(20,9,'S');g.put(19,1,'C')
+g.put(16,8,'I')
+M['kt2']=g.rows()
+M['kt_den']=M['kd_den']
+M['k_bruka']=M['k_ruka2']
+M['k_wruka1']=G1['l_ruka1'];M['k_wruka2']=G1['l_trawun'];M['k_wruka3']=G1['l_trawun'];M['k_wruka4']=G1['l_ruka1']
+# reachability of the new overworld maps: every chest, sign, riddle door, fire and exit must be walkable-adjacent from the entry
+def reach(rows,start,extra=''):
+    W,H=len(rows[0]),len(rows);walk=set('.,"=_iymgpkSFxhMBOK')|set(extra);seen={start};q=[start]
+    while q:
+        x,y=q.pop(0)
+        for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]:
+            nx,ny=x+dx,y+dy
+            if 0<=nx<W and 0<=ny<H and rows[ny][nx] in walk and (nx,ny) not in seen:seen.add((nx,ny));q.append((nx,ny))
+    return seen
+for k,start,extra in [('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE')]:
+    r=M[k];seen=reach(r,start,extra)
+    for cy,row in enumerate(r):
+        for cx,ch in enumerate(row):
+            if ch in 'CIKEhHJ':
+                assert any((cx+dx,cy+dy) in seen for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]),'%s: %s at %d,%d unreachable'%(k,ch,cx,cy)
+    print(k,'ok',len(seen),'tiles')
 open(OUT,'w',encoding='utf-8').write('const KYROWS='+json.dumps(M,ensure_ascii=False)+';\n')
 for k in ['kd1','kd2','kd3']:
     print(k);[print('%2d'%i,r) for i,r in enumerate(M[k])]

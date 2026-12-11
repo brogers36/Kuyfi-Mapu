@@ -26,7 +26,14 @@ questLines=function(){const F=S.flags,ls=[];
       Q('Foye',F.ky_q_foye,'La lawentuchefe necesita foye del humedal helado.','The lawentuchefe needs foye from the frozen wetland.');
       Q('Ufisa',F.ky_q_sheep,'Al pastor se le escaparon tres ovejas hacia el monte nevado.','Three of the shepherd\'s sheep ran off into the snowy forest.')}
     else if(!F.ky_ifun)Q('Ifünche',0,'El lof se juntó. El que se traga las palabras vive en la cueva más allá del lago helado: iñchiñ.','The lof has gathered. The swallower of words lives in the cave past the frozen lake: iñchiñ.');
-    else Q('Wüño',0,'El Ifünche cayó. Vuelve al lof: las palabras vuelven con el tiempo.','The Ifünche has fallen. Go back to the lof: the words come back with time.');
+    else if(!F.kq_arc2)Q('Wüño',0,'El Ifünche cayó. Vuelve al lof: la papay sabia te espera junto al kütral.','The Ifünche has fallen. Go back to the lof: the wise papay is waiting for you by the kütral.');
+    else if(!F.ky_truf){if(!F.kq_makun_ask)Q('Wente lof',0,'Río arriba, al este del humedal: el camino de invierno, el paso y el lof de arriba, donde los fogones se apagan solos.','Upriver, east of the wetland: the winter road, the pass and the upper lof, where the hearths go out by themselves.');
+      else{Q('Makuñ',F.kq_makun_done,'Lana del pastor del lof de abajo y kolü del külon del monte oscuro; la tejedora de Wente lof teje el makuñ; el lonko abre la ruka quemada.','Wool from the shepherd of the lower lof and kolü from the külon of the dark forest; the weaver of Wente lof weaves the makuñ; the lonko opens the burnt ruka.');
+        if(F.kq_makun_done)Q('Trufken',0,'Bajo la ruka quemada de Wente lof está la cueva de la Ceniza. Lee la piedra de las costumbres.','Under the burnt ruka of Wente lof is the Ash\'s cave. Read the stone of the habits.')}
+      if(F.kq_peni_ask)Q('Chadi',F.kq_salt_done,'El hermano del trafkintufe no volvió de Wente lof: su saco está en el camino; él, en el paso. La sal es para la cocinera del fogón grande.','The trader\'s brother did not come back from Wente lof: his sack is on the road; he is on the pass. The salt is for the cook at the big hearth.');
+      if(F.kq_hearth_ask)Q('Küla kütral',F.kq_hearth_done,'Tres fogones apagados en Wente lof: leña del camino, del paso y del monte oscuro.','Three dead hearths in Wente lof: firewood from the road, the pass and the dark forest.');
+      if(F.kq_fogn)Q('Tromü ñi kura · '+(F.kq_fogn||0)+'/3',F.ky_sb2,'Tres piedras de la niebla: camino, paso, monte oscuro. Cuando hablen las tres, algo despierta en la cornisa del paso.','Three fog stones: road, pass, dark forest. When all three have spoken, something wakes on the ledge of the pass.')}
+    else Q('Pewün',0,'Pukem terminó. Pewün, la primavera, se está construyendo.','Pukem is over. Pewün, spring, is being built.');
     if(F.liwen){Q('Ngürü',F.kq_hunt_done,'El cazador de la llanura del sur sigue a un zorro ladrón: lee sus huellas.','The hunter on the southern plain is after a thieving fox: read its tracks.');
       if(F.kq_dye_ask)Q('Küla kolü',F.kq_dye_done,'La hija de la tejedora necesita relfün, michay y külon.','The weaver\'s daughter needs relfün, michay and külon.');
       if(F.kq_wood_ask)Q('Mamüll',F.kq_wood_done,'Tres atados de leña para el kona: monte, loma y llanura.','Three bundles of firewood for the kona: forest, hill and plain.');
@@ -45,7 +52,10 @@ function guideTarget(){const F=S.flags;
   if(!F.liwen)return{map:'k_mawida',q:'Pukem',es:'Alguien tararea cerca, en el monte nevado.',en:'Someone is humming nearby, in the snowy forest.'};
   if(!F.ky_kom)return{map:'k_lof',q:'Pukem lof',es:'Las tareas del lof: el viejo de los epew, la lawentuchefe, el pastor.',en:'The lof\'s tasks: the storyteller, the lawentuchefe, the shepherd.'};
   if(!F.ky_ifun)return{map:'kd_den',q:'Ifünche',es:'Por la loma al lago helado, y de ahí a la cueva.',en:'Over the hill to the frozen lake, and from there into the cave.'};
-  return{map:'k_lof',q:'Wüño',es:'Vuelve al lof.',en:'Go back to the lof.'}}
+  if(!F.kq_arc2)return{map:'k_lof',q:'Wüño',es:'Vuelve al lof.',en:'Go back to the lof.'};
+  if(!F.kq_makun_done)return{map:'k_wlof',q:'Wente lof',es:'Por el humedal al este, río arriba: el camino, el paso, el lof de arriba.',en:'Through the wetland to the east, upriver: the road, the pass, the upper lof.'};
+  if(!F.ky_truf)return{map:'kt_den',q:'Trufken',es:'Bajo la ruka quemada de Wente lof.',en:'Under the burnt ruka of Wente lof.'};
+  return{map:'k_wlof',q:'Pewün',es:'Pukem terminó.',en:'Pukem is over.'}}
 
 /* ============================================================
    KÜDAW ON SCREEN (Dec 7, beta feedback): a small pill on the right edge of the
