@@ -108,7 +108,7 @@ const KY_SHOT={
     else{if(!sh._land){sh._land=1;kyCPuff(300,base-30,26,'#fff2c8',110);if(typeof sfx==='function')try{sfx('heal')}catch(e){}}
       const q=t-land;g.save();g.globalCompositeOperation='lighter';g.strokeStyle='rgba('+m.glow+','+Math.max(0,1-q/1.2).toFixed(2)+')';g.lineWidth=3;g.beginPath();g.ellipse(300,base-4,20+q*180,(20+q*180)*.22,0,0,Math.PI*2);g.stroke();g.restore();
       kyCGlow(g,300,base-36,Math.max(30,90-q*30),m.glow,Math.max(.25,1-q*.5));
-      const I=kyCSpr('inst_'+(sh.k||''));if(I&&q>1.4){const a=Math.min(1,(q-1.4)/.6);kyCDraw(g,I,300,base+2,2,false,a)}
+      const I=kyCSpr('inst_'+(sh.k||''));if(I&&q>1.4){const a=Math.min(1,(q-1.4)/.6);kyCDraw(g,I,348,base+4,2,false,a)}
       const rel=kyCFrames('rel_'+(sh.sp||'').replace('pullu_',''));
       if(rel&&q<1.6){const f=rel[Math.min(rel.length-1,Math.floor(q/1.6*rel.length))];kyCDraw(g,f,300,base-24,2,false,1)}
       else{const a=rel?1:kyCE(q/1);g.save();g.globalAlpha=a;KY_SHOT.spirit(g,q,{sp:sh.sp,boss:sh.boss,small:1,x:300,base:base-24},0,true);g.restore()}}},

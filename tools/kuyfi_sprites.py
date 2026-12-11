@@ -117,7 +117,14 @@ def main(keys):
             bbs=[c.getbbox() for c in cs]
             if None in bbs:print('empty cell in',f);continue
             U=(min(b[0] for b in bbs),min(b[1] for b in bbs),max(b[2] for b in bbs),max(b[3] for b in bbs));sc=BS.get('pullu_'+k[4:],48)/(bbs[3][3]-bbs[3][1])
-            fr=[crisp(c.crop(U).resize((max(1,round((U[2]-U[0])*sc)),max(1,round((U[3]-U[1])*sc))),Image.LANCZOS)) for c in cs]
+            def despill(im):   # light drawn see-through over the magenta comes out pink: turn it back to pale gold
+                px=im.load();w,h=im.size
+                for y in range(h):
+                    for x in range(w):
+                        r,g,bb,al=px[x,y]
+                        if al and r>200 and g>110 and r-g>50 and bb>=g:g=min(r,(r+g+bb)//3+30);px[x,y]=(r,g,int(g*.75),al)
+                return im
+            fr=[despill(crisp(c.crop(U).resize((max(1,round((U[2]-U[0])*sc)),max(1,round((U[3]-U[1])*sc))),Image.LANCZOS))) for c in cs]
             data['en'][k]=uri(fr[-1]);data['idl'][k]=[uri(x) for x in fr];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':fr[0].width+6,'ch':fr[0].height+4,'bw':fr[0].width,'bh':fr[0].height}
             print(k,'release frames',len(fr),fr[0].size);continue
         if k=='inst_all':   # the eight instruments lying on the ground (Dec 11): a 4 x 2 sheet in KY_INST order, each to 34 px on its longer side
