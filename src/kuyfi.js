@@ -202,6 +202,8 @@ function kyDrawPanel(c,px,py,pw){const pt=B&&B.pt;if(!pt)return;const en=S.gloss
   if(pt.mute>0)tags.push([(en?'mute: no -yu · ':'muda: sin -yu · ')+T(pt.mute),'#ff9a8a']);
   if(B.kyGone){const g=Object.keys(B.kyGone).filter(r=>B.kyGone[r]>0);if(g.length)tags.push([(en?'swallowed: ':'tragada: ')+g.map(r=>r+'-').join(' '),'#ff9a8a'])}
   if(S.curse)tags.push([en?'cursed: strength −2':'maldición: fuerza −2','#ff9a8a']);
+  if(B.promise)tags.push(['-a-: '+kyAF(B.promise.r,B.promise.e)+(en?' (next turn)':' (próximo turno)'),'#ffe890']);
+  if(B.coverHero>0)tags.push(['kelluaeyu · '+T(B.coverHero),'#ffe890']);if(B.coverPt>0)tags.push(['kelluaen · '+T(B.coverPt),'#ffe890']);
   if(S.flags&&S.flags.ky_kom)tags.push([B.komUsed?(en?'-iñ: the lof came':'-iñ: el lof ya vino'):(en?'-iñ: the lof is ready':'-iñ: el lof está listo'),B.komUsed?'#a8a0b8':'#a8e8b0']);
   const ph=Math.max(16,8+Math.ceil(Math.min(16,Math.ceil(pt.max/HPQ))/8)*8+4)+(tags.length?tags.length*8+2:0);R(c,px-1,py-1,pw+2,ph+2,'#000');ctWin(c,px,py,pw,ph);
   const hearts=Math.min(16,Math.ceil(pt.max/HPQ)),hp=Math.max(0,pt.hp),per=8;
