@@ -63,3 +63,19 @@ Row 3, frames 9 to 12: just landed, face down and sprawled flat, limbs out; push
 Layout: a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image (each cell 256 wide and 341 tall), one frame centred in each cell, in the order above, read left to right and top to bottom. The character is the same size in every frame (about 74 pixels tall when standing, as in the reference) and the same drawing in every frame: same face, hair, clothes and colours.
 
 Background: flat, solid #FF00FF magenta everywhere, in every cell, and nothing else. No ground, no snow, no shadow, no splash, no patch or shape of any colour under or behind the character, no motion lines, no text, no numbers, no cell borders, no frame. In the landing frames the character lies and kneels on nothing: the game draws the snow. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+fall_lienkura · Lienkura (added Dec 11, from Kewün Newen)
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sprites exactly: the same chunky pixel size (the heroes are 74 pixels tall in their battle pose), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Lienkura, the hero in the attached sheet (ref_lienkura.png shows her walking twice and standing in battle). Keep the exact design, face, hair, her sky-blue küpam and short cape, green trariwe (sash) and silver trarilonko (headband), colours and proportions of the reference in every frame.
+
+Draw a sprite sheet of twelve frames of Lienkura falling through a vortex and landing, as the frames of a game animation.
+Row 1, frames 1 to 4: a slow tumble in mid-air, the whole body rotating a quarter turn per frame (upright, lying sideways, upside down, lying sideways the other way), arms and legs loose, hair and clothes trailing behind the turn.
+Row 2, frames 5 to 8: falling feet first, seen from the front, arms thrown up over the head, hair and clothes blown straight upward, eyes wide, mouth open; the four frames differ only in small movements of the arms, hair and clothes.
+Row 3, frames 9 to 12: just landed, face down and sprawled flat, limbs out; pushing up on both hands, head lifting; kneeling upright, shaking the head, eyes closed; standing dazed, brushing a shoulder with one hand.
+
+Layout: a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image (each cell 256 wide and 341 tall), one frame centred in each cell, in the order above, read left to right and top to bottom. The character is the same size in every frame (about 74 pixels tall when standing, as in the reference) and the same drawing in every frame: same face, hair, clothes and colours.
+
+Background: flat, solid #FF00FF magenta everywhere, in every cell, and nothing else. No ground, no snow, no shadow, no splash, no patch or shape of any colour under or behind the character, no motion lines, no text, no numbers, no cell borders, no frame. In the landing frames the character lies and kneels on nothing: the game draws the snow. Nothing may touch the edge of the image or cross into another cell.
