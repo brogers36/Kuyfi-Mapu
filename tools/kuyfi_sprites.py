@@ -24,7 +24,7 @@ def grid_cells(im,cols,rows,boxrow=None,solo=False):
             out.append(cell.crop(bb) if bb else None)
     return out
 BS={'trangli':54,'kuchifilu':52,'llufken':58,'piretrewa':42,'kuruf':56,'tromu':46,'kilkil':40,'aliwen':74,'pirepiru':30,'fiura':60,'ngurufe':58,'ftrewa':64,'ifunche':96,'ftrangli':96,
-    'trufkenw':48,'ayling':44,'trufken':96,'ftromu':96,
+    'trufkenw':48,'ayling':44,'trufken':96,'ftromu':96,'mangin':100,'fkuchifilu':96,
     'pullu_kultrun':44,'pullu_pifilka':48,'pullu_trutruka':48,'pullu_kaskawilla':40,'pullu_trompe':48,'pullu_kullkull':40,'pullu_wada':44,'pullu_nolkin':52}   # the awkiñ püllü (Dec 11)   # Pukem 2 (Dec 10); the twelve later bosses wait in art/kuyfi until their arcs exist
 MAG=(255,0,255)
 NOBOX={'fall_millaray'}   # her shirt is white: the box flood would eat it, so her landing keeps its pale patch

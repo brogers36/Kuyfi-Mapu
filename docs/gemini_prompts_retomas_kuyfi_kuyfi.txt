@@ -1,0 +1,97 @@
+Kuyfi Mapu · retakes and the time before · prompts for Gemini (see docs/Kuyfi_Mapu_retomas_y_kuyfi_kuyfi_Gemini.docx)
+
+##############################################################################
+PART A · THE FOUR RETAKES
+##############################################################################
+
+==============================================================================
+ilu_trufken_out · Trufken breaking out (retake)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Trufken breaking out (retake)): The den of the Ash: a huge cold hearth on the cave floor: an open ring of blackened stones full of grey ash, no flames, no chimney, no masonry, grey ash everywhere, a few embers. Trufken (see its sprite), a stooped giant of ash with ember eyes, is breaking apart, ash pouring off him; out of his chest bursts a small slender glowing spirit, the pifilka spirit (see the spirit sprite), with a curl of white breath and a pale icy light. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. She is an adult of about 18 with adult height and proportions, never a child; keep her a little back in the scene so the boss dominates, seen from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. She stands at the edge of the hearth, hands raised, singing.
+
+Liwen is a young woman of about 18, adult height, never a small child. Fixes: no fireplace, no chimney, no masonry. The hearth is a wide ring of blackened stones on the cave floor, open, COLD: grey ash, no flames, only two or three dying embers. Liwen a young woman of about 18, adult height.
+
+Attach: style.png, liwen.png, the boss sprite, the spirit sprites, and the earlier version of this picture with the note "keep everything else, fix only what is listed". No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_lupumfe_out · Lüpümfe breaking out (retake)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Lüpümfe breaking out (retake)): A wheat field at summer harvest, part of it scorched black, smoke rising. Lüpümfe (see its sprite), the walking straw figure with a torch for a head, is crumpling, its fire going out; out of its straw chest springs a small silver jaw-harp spirit, the trompe spirit (see the spirit sprite), humming with an orange light. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. She is an adult of about 18 with adult height and proportions, never a child; keep her a little back in the scene so the boss dominates, seen from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. She stands among the unburnt wheat, singing. Nothing modern anywhere in the picture: no machines, vehicles, wire or poles; this is centuries ago.
+
+Liwen is a young woman of about 18, adult height, never a small child. Fixes: nothing modern anywhere: no machines, no tractors, no vehicles, no fences of wire, no power lines. Only fields, hills, trees, a few ruka far off. Liwen a young woman of about 18, adult height.
+
+Attach: style.png, liwen.png, the boss sprite, the spirit sprites, and the earlier version of this picture with the note "keep everything else, fix only what is listed". No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+pullu_kaskawilla · The kaskawilla spirit (retake)
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a small spirit for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: chunky pixels, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours, a simple silhouette that reads at a glance. The spirit glows, but the glow is drawn as a ring of solid lighter pixels around it, not as a blur or gradient. No anti-aliasing, no gradients, no blur.
+
+The spirit: A small spirit made of a short woven wool strap, red and black, curving like a ribbon in the air, with six or seven small bronze bells sewn along it; each bell is a little open cup hanging mouth-down with a tiny clapper, NOT a round sleigh bell. The biggest bell, at the front of the strap, has two eyes on its side and a smile at its rim. Colours: bronze and gold bells, red and black wool, a warm golden glow ring.
+
+Size: about 40 pixels tall in the game, so keep the shapes simple and bold.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Two cells side by side, the same spirit at the same size in both: left cell, floating; right cell, the same spirit a moment later, bobbed two or three pixels higher, with its sound marks (the small pixel arcs around it) moved outward, for a two-frame hovering animation. It faces the viewer, turned slightly to the LEFT. Leave empty magenta around each figure; nothing may touch the edges or the other figure.
+
+==============================================================================
+ilu_wedaawkin_out · Weda Awkiñ breaking out (retake)
+==============================================================================
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (Weda Awkiñ breaking out (retake)): A storm front over the hills at night, lightning, the sky torn open with a cold light. Weda Awkiñ (see its sprite, named Awkiñ there), a person-shaped shadow of fog with no hood and no robe, its outline breaking into mist, short branching antlers and words leaking from its mouth, is breaking into fog; out of its chest rises a very slender stem spirit with a flower head, the ñolkiñ spirit (see the spirit sprite), violet light, pale lozenges streaming up after it. Liwen, a young Mapuche woman (see the attached reference, the figure in black): long black hair, a green headband, a black top with a silver pendant, a dark skirt and boots, a dark makuñ (wool cloak) over her shoulders. She is an adult of about 18 with adult height and proportions, never a child; keep her a little back in the scene so the boss dominates, seen from the side or three-quarters behind, never facing the viewer full on. Do not show any other hero. Around her circle the seven spirits already freed, each the small glowing instrument spirit of its sprite (drum, wooden whistle, cane horn, strap of bells, jaw harp, curled horn, gourd rattle), not human-shaped ghosts.
+
+Liwen is a young woman of about 18, adult height, never a small child. Fixes: the seven spirits already freed around Liwen are the instrument spirits (attach their sprites): a little drum, a wooden whistle, a cane horn, a strap of bells, a jaw harp, a curled horn and a gourd rattle, each glowing; NOT human-shaped ghosts. Weda Awkiñ less like a hooded reaper: a person-shaped shadow of fog without a hood or robe, its outline breaking into mist, short branching antlers, pale lozenges leaking from its mouth. Liwen a young woman of about 18, adult height.
+
+Attach: style.png, liwen.png, the boss sprite, the spirit sprites, and the earlier version of this picture with the note "keep everything else, fix only what is listed". No text, no letters, no logos anywhere in the picture.
+
+##############################################################################
+PART B · THE TIME BEFORE
+##############################################################################
+
+==============================================================================
+ilu_kz_river · The lof by the river, long ago
+==============================================================================
+Attach: style.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (The lof by the river, long ago): A small Mapuche lof of three ruka beside a wide, calm river on a hot summer afternoon, dry golden grass, smoke from a fire. In the river shallows two children, Antü and Ayün, splash and shout to each other, laughing, mouths wide open. Their mother Kallfüray stands at the door of her ruka with a half-finished loom, looking toward them, worried. Far away across the river, small, stands a house of wooden boards with a cross and a bell on the roof, empty, no people. Kallfüray, a young Mapuche mother of about 25: long black hair in two braids, a dark blue küpam (wrapped dress) with a woven red and black belt (trariwe), bare feet or simple sandals, no silver jewellery; a gentle, tired face. Her son Antü, about 9, in a plain shirt and trousers; her daughter Ayün, about 6, in a small dark küpam, hair loose.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_kz_oath · The oath
+==============================================================================
+Attach: style.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (The oath): Night inside a ruka, lit only by the fire in the middle. Kallfüray kneels in front of her two children, one hand gently over each child's mouth, her face full of love and fear, eyes wet. Antü hides his hands behind his back; Ayün looks up at her mother. Show no violence and no injury: the hurt is only in the faces and the hidden hands. Shadows on the woven walls. Kallfüray, a young Mapuche mother of about 25: long black hair in two braids, a dark blue küpam (wrapped dress) with a woven red and black belt (trariwe), bare feet or simple sandals, no silver jewellery; a gentle, tired face. Her son Antü, about 9, in a plain shirt and trousers; her daughter Ayün, about 6, in a small dark küpam, hair loose.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_kz_fog · The fog takes her shape
+==============================================================================
+Attach: style.png and langum.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (The fog takes her shape): The same ruka at night. From Kallfüray's mouth, as she speaks, a dark fog streams out, curling upward, and above her it gathers into a tall woman of black smoke with a white, mask-like face and a woven red and black cord wound around her body (see the attached sprite, Langümkewünfe). Kallfüray does not see it; she is looking at her children. The fire leans away from the fog. Kallfüray, a young Mapuche mother of about 25: long black hair in two braids, a dark blue küpam (wrapped dress) with a woven red and black belt (trariwe), bare feet or simple sandals, no silver jewellery; a gentle, tired face. Her son Antü, about 9, in a plain shirt and trousers; her daughter Ayün, about 6, in a small dark küpam, hair loose.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_kz_tower · The tower and the thread
+==============================================================================
+Attach: style.png and futra_langum.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, dusk and firelight lighting, visible pixel clusters, no smooth gradients, no photographic detail, no text. Widescreen 16:9, 2048 x 1152.
+
+The scene (The tower and the thread): The fog-woman has become a towering figure of dark stone rings and bands, many rings wound one on top of another (see the attached picture, Fütra Langümkewünfe), filling the ruka and rising out through the roof into the night; at its centre, in a ring of pale violet light, is Kallfüray's face, mouth open as if still speaking. In the corner of the ruka, small, lit by the last of the fire, Ayün sits with her mouth closed and her fist closed around a red and black woven cord with a knot at the end, her lips moving silently. Kallfüray, a young Mapuche mother of about 25: long black hair in two braids, a dark blue küpam (wrapped dress) with a woven red and black belt (trariwe), bare feet or simple sandals, no silver jewellery; a gentle, tired face. Her son Antü, about 9, in a plain shirt and trousers; her daughter Ayün, about 6, in a small dark küpam, hair loose.
+
+No text, no letters, no logos anywhere in the picture.

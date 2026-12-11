@@ -4,7 +4,7 @@ Usage: python3 tools/kuyfi_panels.py"""
 import os, io, base64, json
 from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
-PANELS=['ilu_ifunche_out','ilu_ifunche_end','ilu_trufken_end']   # ilu_trufken_out waits for a retake (a cold kütral, no chimney)
+PANELS=['ilu_ifunche_out','ilu_ifunche_end','ilu_trufken_end','ilu_mangin_out','ilu_mangin_end']   # ilu_trufken_out waits for a retake (a cold kütral, no chimney)
 out={}
 for k in PANELS:
     im=Image.open(os.path.join(ROOT,'art','kuyfi',k+'.png')).convert('RGB');im=im.resize((640,round(im.height*640/im.width)),Image.LANCZOS)

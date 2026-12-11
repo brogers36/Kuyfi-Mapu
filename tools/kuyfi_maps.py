@@ -267,6 +267,62 @@ M['kt2']=g.rows()
 M['kt_den']=M['kd_den']
 M['k_bruka']=M['k_ruka2']
 M['k_wruka1']=G1['l_ruka1'];M['k_wruka2']=G1['l_trawun'];M['k_wruka3']=G1['l_trawun'];M['k_wruka4']=G1['l_ruka1']
+# ============================================================
+# PEWÜN, FIRST ARC (Dec 11): the fields, the river in flood, the wet forest, Mangiñ's flooded cave; and the time before
+# ============================================================
+_lel=[list(r) for r in M['k_lelfun']];_lel[12][16]='.';_lel[12][17]='.';M['k_lelfun']=[''.join(r) for r in _lel]   # spring opens a way south
+# ---- Ketrawe, the fields: 34x15. exits: north (cols 16-17) -> the plain, east (row 7) -> the river, south (cols 16-17) -> the wet forest
+g=Grid(34,15);g.border()
+g.vline(16,0,14,'=');g.vline(17,0,14,'=');g.hline(7,17,33,'=')
+g.ruka(3,2);g.ruka(10,2)                                                       # the farmer family's ruka (door 4,3) and Antünao's (door 11,3)
+g.rect(20,9,31,12,',');g.rect(2,9,12,12,',')                                    # ploughed furrows
+g.rect(25,1,28,3,'T');g.rect(1,6,3,7,'T');g.rect(13,11,14,13,'T')
+g.put(8,5,'F');g.put(13,5,'I');g.put(29,5,'I');g.put(6,3,'Z')                  # the fire; the first mud eye; the weather stone of the fields
+g.scatter('"',14,91,(1,1,32,13));g.put(16,14,'.');g.put(17,14,'.')
+M['kv_kellu']=g.rows()
+# ---- Füta leufü, the river in flood: 34x14; and the same river at low water. exit: west (row 7) -> the fields
+def river(low):
+    g=Grid(34,14);g.border()
+    g.rect(1,1,4,12,'.');g.rect(5,1,32,2,'.')                                   # the west bank and the high road
+    g.rect(5,3,32,12,'~')
+    if low:
+        g.rect(5,3,32,5,'.');g.rect(5,8,32,12,'.');g.rect(5,6,32,7,'~')         # the water falls to one channel
+        for x in (10,11,22,23):g.put(x,6,'.');g.put(x,7,'.')                     # two fords
+        g.put(20,11,'S')                                                        # a mouth in the riverbed: Mangiñ's cave
+        g.put(24,10,'x')                                                        # the seed bag on a sandbank
+        g.rect(29,9,32,12,'T');g.rect(30,10,31,11,'.');g.put(31,11,'C');g.put(29,11,'.')   # a chest behind the alders, reached from the riverbed
+    g.rect(15,6,17,8,'.') if low else g.rect(16,7,16,7,'.')                     # the islet (where the ox waits)
+    g.put(2,2,'I')                                                              # the rain stone on the west bank
+    g.put(30,1,'I')                                                             # the second mud eye, on the high road
+    g.hline(7,0,0,'=');g.put(0,7,'=')
+    g.scatter('"',8,93,(1,1,4,12))
+    return g.rows()
+M['kv_leufu']=river(False);M['kv_leufu_low']=river(True)
+# ---- Mawün mawida, the wet forest: 32x13. exit: north (cols 16-17) -> the fields
+g=Grid(32,13);g.border()
+g.vline(16,0,6,'=');g.vline(17,0,6,'=')
+for (x,y,w,h) in [(2,1,5,3),(9,2,4,3),(20,1,4,2),(3,8,4,3),(11,8,5,3),(22,8,3,2)]:g.rect(x,y,x+w-1,y+h-1,'T')
+g.rect(25,1,29,4,'#');g.rect(26,2,28,3,'.');g.put(27,4,'K');g.put(27,2,'C')      # a riddle door guards a nook
+g.rect(4,4,8,6,',')                                                             # the mud pit (Fütra kuchifilu sleeps under it)
+g.put(19,9,'I');g.put(28,10,'m');g.put(13,6,'M')
+g.scatter('"',16,95,(1,1,30,11))
+M['kv_mawida']=g.rows()
+# ---- Mangiñ's flooded cave: one floor and the den
+g=dg(22,11)
+g.rect(1,1,8,9,'_');g.hline(5,0,13,'_');g.rect(11,1,17,9,'_');g.rect(19,1,20,9,'_')
+g.put(14,5,'H');g.put(18,5,'E');g.put(20,9,'S');g.put(20,1,'C');g.put(2,2,'C');g.put(1,8,'F')
+g.rect(12,2,13,3,'~');g.rect(15,7,16,8,'~');g.rect(3,6,5,7,'~')
+M['kv1']=g.rows()
+M['kv_den']=M['kd_den'];M['kv_ruka1']=G1['l_ruka1'];M['kv_ruka2']=G1['l_trawun']
+# ---- Kuyfi kuyfi: the lof by the river, long before (the woman of the first oath): 32x14, and her ruka
+g=Grid(32,14);g.border()
+g.rect(1,11,30,12,'~');g.rect(1,10,30,10,'.')
+g.ruka(4,3);g.ruka(13,2);g.ruka(23,3)                                           # her ruka (door 5,4), the elder's, a neighbour's
+g.put(15,6,'F');g.put(28,2,'I');g.put(8,4,'Z');g.put(20,9,'U')
+g.rect(28,5,30,7,'T');g.rect(1,1,2,2,'T')
+g.scatter('"',12,97,(1,1,30,9))
+M['kz_lof']=g.rows();M['kz_ruka']=G1['l_ruka1']
+
 # reachability of the new overworld maps: every chest, sign, riddle door, fire and exit must be walkable-adjacent from the entry
 def reach(rows,start,extra=''):
     W,H=len(rows[0]),len(rows);walk=set('.,"=_iymgpkSFxhMBOK')|set(extra);seen={start};q=[start]
@@ -276,7 +332,7 @@ def reach(rows,start,extra=''):
             nx,ny=x+dx,y+dy
             if 0<=nx<W and 0<=ny<H and rows[ny][nx] in walk and (nx,ny) not in seen:seen.add((nx,ny));q.append((nx,ny))
     return seen
-for k,start,extra in [('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE')]:
+for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE')]:
     r=M[k];seen=reach(r,start,extra)
     for cy,row in enumerate(r):
         for cx,ch in enumerate(row):

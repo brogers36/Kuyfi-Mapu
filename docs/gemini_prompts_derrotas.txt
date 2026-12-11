@@ -187,7 +187,7 @@ The creature: Fütra kilkil, the owl of the long nights (secret), exactly as in 
 Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
 
 ==============================================================================
-def_awkin · Weda Awkiñ, the bad echo ⚠ · Rimü II
+def_awkin · Weda Awkiñ, the bad echo · Rimü II
 ==============================================================================
 Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
 
