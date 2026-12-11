@@ -62,11 +62,11 @@ function battleMenu(){
   const en=S.gloss==='en';B.cursor=null;
   choose({es:'¿Qué haces? (Hay '+aliveE().length+')',en:'What do you do? ('+aliveE().length+' left)'},[
     ...(B.lanBoon?[{m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this turn only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo este turno)',v:'ww'}]:[]),
-    {m:'Dungun',g:en?'Speak to the wekufü: a command (-nge, -mu, -mün)':'Hablarles a los wekufü: una orden (-nge, -mu, -mün)',v:'d'},
+    {m:'Dungun',g:en?'an order: -nge · -mu · -mün':'una orden: -nge · -mu · -mün',v:'d'},
     ...(typeof kyMenuOpts==='function'?kyMenuOpts(en):[]),
-    {m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:en?'Special ability (costs 2)':'Habilidad especial (cuesta 2)',v:'s',dis:(S.sp||0)<2},
-    {m:'Chemkün',g:en?'Items'+(S.gear.trutruka?' and trutruka':''):'Cosas'+(S.gear.trutruka?' y trutruka':''),v:'i'},
-    {m:'Lef',g:en?'Run away':'Huir',v:'r'}].map(o=>B.kyOnly&&o.v!==B.kyOnly?Object.assign(o,{dis:true}):o),v=>{
+    {m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:en?'special (costs 2)':'especial (cuesta 2)',v:'s',dis:(S.sp||0)<2},
+    {m:'Chemkün',g:en?'items'+(S.gear.trutruka?', trutruka':''):'cosas'+(S.gear.trutruka?', trutruka':''),v:'i'},
+    {m:'Lef',g:en?'run away':'huir',v:'r'}].map(o=>B.kyOnly&&o.v!==B.kyOnly?Object.assign(o,{dis:true}):o),v=>{
     if(v!=='ww')B.lanBoon=0;
     if(typeof kyMenuPick==='function'&&kyMenuPick(v))return;
     if(v==='ww'){B.lanBoon=0;const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
@@ -106,13 +106,16 @@ function pickRoot(){
   const en=S.gloss==='en';
   if(B.o.tut&&!B.tut.r){B.tut.r=1;return say([L('Kuku','Amutu- pingey.','"amutu- quiere decir «irse de aquí». Es la primera raíz de tu chillka. Elígela."','"amutu- means «go away from here». It is the first root in your chillka. Choose it."')],pickRoot)}
   const opts=S.roots.map(r=>({m:ROOTS[r].m,g:(B.kyGone&&B.kyGone[r]>0)?(en?'(swallowed by the Ifünche)':'(tragada por el Ifünche)'):G(ROOTS[r]),v:r,dis:!!(B.kyGone&&B.kyGone[r]>0)}));opts.push({m:en?'Back':'Volver',v:'x'});
+  /* Dec 10 (Kuyfi): -kil- is a switch at the top of the list, not a question after every root */
+  const kil=S.runes.includes('kil'),kon=kil&&!!B.kilOn;
+  if(kon)for(const o of opts)if(o.v!=='x'&&ROOTS[o.v])o.m=ROOTS[o.v].m.replace(/-$/,'')+'kil-';
+  if(kil)opts.unshift({m:kon?'-kil- ✓':'-kil- ·',g:kon?(en?"on: don't...! (tap to turn off)":'activado: ¡no...! (toca para quitarlo)'):(en?"off: tap to add don't...!":'desactivado: toca para agregar ¡no...!'),v:'__kil'});
   if(B.last&&ROOTS[B.last.r])opts.unshift({m:'↻ '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more, the same verb':'Otra vez el mismo verbo',v:'__again'});
   choose({m:'___',es:'Elige la raíz del verbo.',en:'Choose the verb root.'},opts,r=>{
     if(!r||r==='x')return battleMenu();
     if(r==='__again')return pickTarget(B.last.r,B.last.k);
-    if(S.runes.includes('kil'))choose({m:ROOTS[r].m+'___',es:'¿Agregas -kil- (prohibición)?',en:'Add -kil- (prohibition)?'},
-      [{m:'∅',g:en?'no -kil-':'sin -kil-',v:0},{m:'-kil-',g:en?"don't...!":'¡no...!',v:1}],k=>{if(k===null)return pickRoot();pickTarget(r,k)},true);
-    else pickTarget(r,0);
+    if(r==='__kil'){B.kilOn=!B.kilOn;sfx('move');return pickRoot()}
+    pickTarget(r,kon?1:0);
   },true);
 }
 function pickTarget(r,k){
@@ -161,7 +164,7 @@ function doSpecial(k,tgt){
     let burnT=0;for(const e of targets){if(e.hidden&&k!=='wino2'){fx.push(e.label+' está escondido en la niebla: no lo alcanzas.');fxe.push(e.label+' is hidden in the fog: you cannot reach it.');continue}if(k!=='wino2'&&bossBlock(e)){fx.push(e.label+' se cubre: ¡bloquea tu newen!');fxe.push(e.label+' guards: it blocks your newen!');continue}let d=k==='wino2'?(atk()*3+rnd(3))*2:k==='wino'?atk()*3+rnd(3):Math.round(atk()*1.5)+rnd(3);if(k!=='wino2'){if(e.tall)d=Math.max(1,Math.round(d/3));if(e.armor)d=Math.max(1,Math.round(d/2));if(ET[e.t].spres){d=Math.max(1,Math.round(d/2));fx.push(e.label+' resiste tu newen.');fxe.push(e.label+' resists your newen.')}}if(ET[e.t].thick)d=Math.max(1,Math.round(d/2));if(e.seals&&e.seals.length)d=Math.min(2,d);if(e.dreaming){d=Math.min(1,d);fx.push(e.label+' duerme caminando: hay que despertarlo.');fxe.push(e.label+' sleeps as it walks: it must be woken.')}if(e.down){d+=4;e.down=0}if(e.burn)burnT+=2;if(k==='kuruf'&&ET[e.t].fly)e.gr=3;e.pend=d;e.hp-=d;
       fx.push(e.label+' −'+d+(e.hp<=0?(quizPend(e)?' (se tambalea)':(B.o.chain==='llufu'&&ET[e.t].boss?' (cambia de forma)':' (se va)')):'')+'.');fxe.push(e.label+' −'+d+(e.hp<=0?(quizPend(e)?' (staggers)':(B.o.chain==='llufu'&&ET[e.t].boss?' (shifts form)':' (gone)')):'')+'.')}
     if(burnT){S.hp=Math.max(1,S.hp-burnT);fx.push('¡Te quemas! (−'+burnT+')');fxe.push('You get burned! (−'+burnT+')')}}
-  const eff=N(fx.join(' '),fxe.join(' '));
+  const eff=N(fx.join('\n'),fxe.join('\n'));
   eff.fx=()=>{for(const e of targets){const p=epos(e);spark(p.x,p.y,k==='kuruf'?'#e8f4ff':'#ffd060',16);if(e.pend){e.hit=14;pop(p.x,p.y-10,'-'+e.pend,'#ffffff');sfx('hit');if(e.hp<=0&&!quizPend(e)){e.dead=true;e.fadeT=20}e.pend=0}}};
   say([head,eff],()=>{for(const e of targets)if(e.hp<=0&&!e.dead&&!quizPend(e)){e.dead=true;e.fadeT=20}bossSweep();if(!aliveE().some(x=>x.hp>0))return victory();enemyPhase()});
 }
@@ -312,7 +315,7 @@ function resolve(r,kil,tg,ei){
       if(!T.boss&&Math.random()<(coll?.6:.85)){e.stun=1;fx.push(e.label+' retrocede y pierde su turno.');fxe.push(e.label+' steps back and loses its turn.')}else{fx.push(e.label+' se tambalea, pero sigue ahí.');fxe.push(e.label+' staggers, but stays put.')}}}
   else if(r==='wüñotreka'){fx.push('Les dijiste que no retrocedieran. Se quedan firmes.');fxe.push('You told them not to go back. They hold their ground.')}
   if(burnT){S.hp=Math.max(1,S.hp-burnT);fx.push('¡Te quemas con su fuego! (−'+burnT+')');fxe.push('You get burned by its fire! (−'+burnT+')')}
-  const eff=L('',pr.m+(S.sp>=2?'  ✦'+S.sp:''),fx.join(' '),fxe.join(' '));
+  const eff=L('',pr.m+(S.sp>=2?'  ✦'+S.sp:''),fx.join('\n'),fxe.join('\n'));
   eff.fx=()=>{if(r==='trafo')for(const e of targets)trafoFx(e);for(const e of targets){const p=epos(e);spark(p.x,p.y,r==='amutu'?'#fff6a0':r==='umawtu'?'#a0c8ff':r==='nagtu'?'#ffe080':'#ffffff',10);
       if(e.pend){e.hit=12;pop(p.x,p.y-10,'-'+e.pend,'#ffffff');sfx('hit');if(e.hp<=0&&!quizPend(e)){e.dead=true;e.fadeT=20}e.pend=0}
       else if(e.miss){pop(p.x,p.y-10,'MISS','#a0c0ff');e.miss=0}
@@ -515,7 +518,7 @@ function enemyPhase(){
   if(S.gear.lafkenkura&&S.hp>0&&S.hp<maxHP()){S.hp=Math.min(maxHP(),S.hp+2)}
   B.blocked=null;B.rush=null;B.turn++;if(typeof kyEnemyPost==='function')kyEnemyPost();
   const lines=[];
-  if(fx.length){const l=N(fx.join(' '),fxe.join(' '));l.fx=()=>{hitsFx.forEach(f=>f());if(dmgTotal){B.pendHurt=aliveE().some(e=>e.lunge0===22&&e.lunge>0)?10:1}};lines.push(l)}
+  if(fx.length){const l=N(fx.join('\n'),fxe.join('\n'));l.fx=()=>{hitsFx.forEach(f=>f());if(dmgTotal){B.pendHurt=aliveE().some(e=>e.lunge0===22&&e.lunge>0)?10:1}};lines.push(l)}
   const bossE=aliveE().find(x=>ET[x.t].boss),bn=bossE?ET[bossE.t].name:'';
   if(B.tele&&bossE)lines.push(L(bn,'Küpaley '+bn+'!','¡'+bn+' viene!',bn+' is coming!'));
   if(bossE&&bossE.hidden&&!B.hideHint&&B.turn>=1&&S.roots.includes('tripa')){B.hideHint=1;lines.push(N('Pista: escondido en la niebla, nada lo alcanza. Quizás si le dices que salga...','Hint: hidden in the fog, nothing reaches it. Maybe if you tell it to come out...'))}

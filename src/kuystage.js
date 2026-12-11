@@ -40,7 +40,7 @@ function kyTintArt(im,a){if(!im)return im;const w=Math.max(1,Math.round(im.width
 
 /* what each of them does in the enemy phase (returns true when it acted on its own) */
 function kyEnemyAct(e,fx,fxe,hitsFx,hitP){const T=ET[e.t];
-  if(T.freeze&&B.turn>0&&B.turn%3===1&&!B.kyFrozen){B.kyFrozen=2;fx.push(e.label+' sopla escarcha sobre ustedes: por dos turnos no pueden hablar juntos (Iñchiw).');fxe.push(e.label+' breathes frost over you: for two turns you cannot speak together (Iñchiw).');
+  if(T.freeze&&B.turn>0&&B.turn%3===1&&!B.kyFrozen){B.kyFrozen=2;fx.push(e.label+' sopla escarcha sobre ustedes: por dos turnos no pueden hablar juntos (-yu).');fxe.push(e.label+' breathes frost over you: for two turns you cannot speak together (-yu).');
     hitsFx.push(()=>{spark(LW-60,100,'#c8f0ff',14);sfx('bad')});return true}
   if(T.mud&&!e.armor&&Math.random()<.35){e.armor=1;fx.push(e.label+' se revuelca en el barro helado: su costra vuelve a endurecerse.');fxe.push(e.label+' rolls in the frozen mud: its crust hardens again.');return true}
   if(T.bolt&&B.turn%2===1){hitP(e,1.5,{es:' cae como un rayo',en:' strikes like lightning'});hitsFx.push(()=>{B.flash=12;B.shake=6});return true}
@@ -57,7 +57,7 @@ function kyEnemyAct(e,fx,fxe,hitsFx,hitP){const T=ET[e.t];
     if(e.hidden){e.hidden=0;fx.push('El zorro asoma el hocico otra vez.');fxe.push('The fox pokes its snout out again.');return true}return false}
   if(T.howl&&B.turn>0&&B.turn%3===0&&B.en.length<4){const ne=mkEnemy('piretrewa');B.en.push(ne);relabel();fx.push(e.label+' aúlla y otro pire trewa sale de la ventisca.');fxe.push(e.label+' howls and another pire trewa comes out of the blizzard.');hitsFx.push(()=>sfx('enc'));return true}
   if(e.t==='ifunche'){e.kt=(e.kt||0)+1;
-    if(e.kt%3===0&&B.pt&&B.pt.hp>0&&!(e.read>0)){B.pt.mute=2;fx.push('El Ifünche se lleva la mano a la boca cosida y tira del hilo: a '+B.pt.name+' se le cierra la boca. Por dos turnos no hay Iñchiw.');fxe.push('The Ifünche touches its sewn mouth and pulls the thread: '+B.pt.name+'\'s mouth closes. No Iñchiw for two turns.');
+    if(e.kt%3===0&&B.pt&&B.pt.hp>0&&!(e.read>0)){B.pt.mute=2;fx.push('El Ifünche se lleva la mano a la boca cosida y tira del hilo: a '+B.pt.name+' se le cierra la boca. Por dos turnos no hay -yu.');fxe.push('The Ifünche touches its sewn mouth and pulls the thread: '+B.pt.name+'\'s mouth closes. No -yu for two turns.');
       hitsFx.push(()=>{sfx('bad');B.pt.hit=10});return true}
     if(e.kt%4===0&&B.last&&ROOTS[B.last.r]){B.kyGone=B.kyGone||{};B.kyGone[B.last.r]=2;fx.push('El Ifünche traga tu última palabra: '+ROOTS[B.last.r].m+' se te olvida por dos turnos.');fxe.push('The Ifünche swallows your last word: '+ROOTS[B.last.r].m+' slips your mind for two turns.');
       hitsFx.push(()=>{pop(60,30,'−'+ROOTS[B.last.r].m,'#c0b8ff');sfx('bad')});return true}
@@ -77,10 +77,7 @@ Object.assign(KY_HABIT,{trangli:{r:'küpa',pre:'Pun mew ',es:'De noche suele ven
   ifunche:{r:'küpa',pre:'Pun mew ',es:'De noche suele venir.',en:'It usually comes at night.'}});
 /* counters: the frost and the Ifünche's thread wear off */
 {const _post=kyEnemyPost;kyEnemyPost=function(){if(B.kyFrozen>0)B.kyFrozen--;if(B.pt&&B.pt.mute>0)B.pt.mute--;if(B.kyGone)for(const r in B.kyGone)if(B.kyGone[r]>0)B.kyGone[r]--;return _post.apply(this,arguments)}}
-{const _opts=kyMenuOpts;kyMenuOpts=function(en){const o=_opts.apply(this,arguments);
-  for(const x of o)if(x.v==='kyyu'){if(B.kyFrozen>0){x.dis=true;x.g=en?'Frozen: '+B.kyFrozen+' more turn'+(B.kyFrozen>1?'s':''):'Congelados: '+B.kyFrozen+' turno'+(B.kyFrozen>1?'s':'')+' más'}
-    else if(B.pt&&B.pt.mute>0){x.dis=true;x.g=en?B.pt.name+' cannot speak: '+B.pt.mute+' more turn'+(B.pt.mute>1?'s':''):B.pt.name+' no puede hablar: '+B.pt.mute+' turno'+(B.pt.mute>1?'s':'')+' más'}}
-  return o}}
+/* frozen and mute now disable only -yu in the Iñchiw · Iñchiñ ending menu (kyYuWhy in kuyfi.js); -chi stays */
 {const _start=kyStart;kyStart=function(){_start.apply(this,arguments);if(B){B.kyFrozen=0;B.kyGone={};B.kull=0}}}
 
 /* the thief fox gives everything back when it loses */

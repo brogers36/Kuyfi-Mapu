@@ -37,14 +37,14 @@ Object.assign(KY_HABIT,{trufkenw:{r:'tripa',pre:'Kütral mew ',es:'Del fuego sue
   ftromu:{r:'ñam',pre:'Puliwen ',es:'De madrugada suele desaparecer.',en:'At dawn it usually vanishes.'}});
 /* what they do in the enemy phase */
 {const _act=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){const T=ET[e.t];
-  if(T.ash){e.kt=(e.kt||0)+1;if(e.kt%3===0&&aliveE().some(x=>x.read>0)){for(const x of aliveE())x.read=0;
-      fx.push(e.label+' te sopla ceniza en los ojos: se te borra lo que sabías de sus costumbres.');fxe.push(e.label+' blows ash in your eyes: what you knew of their habits is wiped away.');hitsFx.push(()=>{spark(LW-60,100,'#a8a0a0',14);sfx('bad')});return true}
+  if(T.ash){e.kt=(e.kt||0)+1;const rd=aliveE().filter(x=>x.read>0);if(e.kt%3===0&&rd.length){const x=rd[rnd(rd.length)];x.read=0;   // Dec 10: one reading, not all
+      fx.push(e.label+' te sopla ceniza en los ojos: se te borra lo que sabías de '+x.label+'.');fxe.push(e.label+' blows ash in your eyes: what you knew of '+x.label+' is wiped away.');hitsFx.push(()=>{spark(LW-60,100,'#a8a0a0',14);sfx('bad')});return true}
     return false}
   if(T.ember){e.kt=(e.kt||0)+1;if(e.kt%2===1){hitP(e,1.4,{es:' te quema con una brasa',en:' burns you with an ember'});hitsFx.push(()=>{B.flash=8});return true}return false}
   if(e.t==='trufken'){e.kt=(e.kt||0)+1;
     if(e.hidden){e.hidden=0;hitP(e,1.4,{es:' vuelve a juntarse de golpe y te cae encima, ardiendo por dentro',en:' gathers itself all at once and falls on you, burning inside'});hitsFx.push(()=>{B.shake=12});return true}
-    if(e.kt%2===0&&(aliveE().some(x=>x.read>0)||(B.pt&&B.pt.guard>0))){for(const x of aliveE())x.read=0;if(B.pt)B.pt.guard=0;
-      fx.push('Trufken se derrama sobre el fuego del lof: la ceniza apaga lo que sabías de él'+(B.pt?' y '+B.pt.name+' deja de cubrirte':'')+'.');fxe.push('Trufken pours itself over the lof\'s fire: the ash puts out what you knew of it'+(B.pt?' and '+B.pt.name+' stops covering you':'')+'.');
+    if(e.kt%2===0&&e.hp<e.max/2&&e.read>0){e.read=0;   // Dec 10: only below half, and only its own reading
+      fx.push('Trufken se derrama sobre el fuego: la ceniza apaga lo que sabías de él.');fxe.push('Trufken pours itself over the fire: the ash puts out what you knew of it.');
       hitsFx.push(()=>{spark(LW-60,100,'#a8a0a0',18);sfx('bad')});return true}
     if(e.kt%3===0&&!(e.read>0)){e.hidden=1;e.hideT=0;fx.push('Trufken se deshace en una nube de ceniza: no se ve dónde está.');fxe.push('Trufken scatters into a cloud of ash: you cannot see where it is.');return true}
     if(e.kt%5===0&&B.en.length<3){const ne=mkEnemy('ayling');B.en.push(ne);relabel();fx.push('Una brasa salta de la ceniza y se levanta: un ayliñ wekufü.');fxe.push('An ember leaps out of the ash and rises: an ayliñ wekufü.');hitsFx.push(()=>sfx('enc'));return true}
