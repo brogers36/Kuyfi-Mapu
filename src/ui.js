@@ -47,9 +47,10 @@ function say(lines,cb){
     const dw=desgWords(l.m);ds.style.display=dw.length?'':'none';ds.title=LANG==='es'?'Desglose de palabras':'Word breakdown';ds.onclick=e=>{e.stopPropagation();desgOpen(dw)};
     dlg.classList.toggle('hasds',dw.length>0);dlg.classList.toggle('hasrv',!!hid);   // Dec 7 (Kewün beta): keep the ÷ and ? buttons off the words
     dlg.style.display='block';SAYT=performance.now();if(l.fx)l.fx();
-    if(S&&S.autoAdv){const me=act,k=i,txt=(l.m||'')+' '+(full||''),ms=(S.autoAdv===2?700:1400)+txt.length*(S.autoAdv===2?28:50);
+    if(S&&S.autoAdv){const me=act,k=i,txt=(l.m||'')+' '+(full||''),ms=Math.max((S.autoAdv===2?700:1400)+txt.length*(S.autoAdv===2?28:50),(l.hold||0)+200);
       setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a()},ms)}};
-  const act=active={kind:'say',a(){i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
+  const act=active={kind:'say',a(){const hl=lines[i];if(hl&&hl.hold&&performance.now()-SAYT<hl.hold)return;   // a line that must stay up while its picture finishes (Kuyfi: the spirit forming)
+    i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
   show();
 }
 let SAYT=0;
