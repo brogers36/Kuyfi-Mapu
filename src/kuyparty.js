@@ -216,13 +216,28 @@ function kySong(fx,fxe,al,pt){const add=[],adde=[];
   if(kyHas('kultrun')){const a=Math.ceil(maxHP()*.1),b=Math.ceil(pt.max*.1);S.hp=Math.min(maxHP(),S.hp+a);pt.hp=Math.min(pt.max,pt.hp+b);B.kyFrozen=0;pt.mute=0;add.push('El kultrun marca el pulso: +'+a+' y +'+b+' más; se van la escarcha y el silencio.');adde.push('The kultrun keeps the beat: +'+a+' and +'+b+' more; the frost and the silence go.')}
   if(kyHas('pifilka')){S.sp=Math.min(SPMAX,(S.sp||0)+1);for(const e of al)e.now=null;add.push('La pifilka silba: +1 newen, y los que corrían se detienen.');adde.push('The pifilka whistles: +1 newen, and those that were running stop.')}
   fx.push(...add);fxe.push(...adde)}
-function kyGiveInst(k,then){const I=KY_INST.find(x=>x.k===k);if(!I||kyHas(k))return then&&then();S.flags['inst_'+k]=1;S.flags.inst_n=(S.flags.inst_n||0)+1;persist();
-  const P=KY_PULLU.es;
-  say([N('El wekufü se tambalea. De su pecho se escapa un sonido delgado, encerrado, que golpea por dentro como un pájaro en una mano cerrada.','The wekufü staggers. Out of its chest slips a thin sound, shut in, beating from inside like a bird in a closed hand.'),
-    L('Liwen','Kiñe '+P+'! Ñamlay: trarüngey.','¡Un '+P+'! No se perdió: estaba amarrado.','A '+P+'! It was not lost: it was tied up.'),
-    N('Liwen abre las manos y canta bajito. El zumbido se suelta: una lucecita que suena, que da una vuelta alrededor de los dos y se posa en el suelo. Donde se posó queda '+I.es+'.','Liwen opens her hands and sings softly. The hum comes loose: a small light that sounds, that circles the two of you and settles on the ground. Where it settled lies '+I.en+'.'),
-    Object.assign(L('',I.k[0].toUpperCase()+I.k.slice(1),'Desde ahora, cuando cantan juntos (ülkantuyu), '+I.fx[0]+'. Instrumentos: '+S.flags.inst_n+' de '+KY_INST.length+'.','From now on, when you sing together (ülkantuyu), '+I.fx[1]+'. Instruments: '+S.flags.inst_n+' of '+KY_INST.length+'.'),{fx:()=>sfx('lvl')}),
-    ...(S.flags.inst_n===1?[L('Liwen','Kom chi ül ka kom chi '+P+' trawüle... fütra ül ngeay.','Si se juntan todos los sonidos y todos los '+P+'... será un canto enorme.','If all the sounds and all the '+P+' come together... it will be an enormous song.')]:[])],then)}
-{const _iw=kyIfunWon;kyIfunWon=function(){const self=this,a=arguments;kyGiveInst('kultrun',()=>_iw.apply(self,a))}}
-{const _tw=kyTrufWon;kyTrufWon=function(){const self=this,a=arguments;kyGiveInst('pifilka',()=>_tw.apply(self,a))}}
+/* the panel over the scene: a Gemini illustration if the arc has one, otherwise the freed spirit itself, large, on the dark */
+function kyPanEl(){let c=document.getElementById('kypan');if(!c){c=document.createElement('canvas');c.id='kypan';c.width=640;c.height=360;document.body.appendChild(c)}return c}
+function kyShowPanel(key,spirit){const c=kyPanEl(),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#0d0b10';g.fillRect(0,0,640,360);
+  const im=typeof KYPAN!=='undefined'&&key&&KYPAN[key];
+  if(im&&im.complete&&im.naturalWidth)g.drawImage(im,0,0,640,360);
+  else if(spirit){const sp=typeof GEMI!=='undefined'&&GEMI.en&&GEMI.en[spirit];const rg=g.createRadialGradient(320,180,10,320,180,200);rg.addColorStop(0,'#3a3248');rg.addColorStop(1,'#0d0b10');g.fillStyle=rg;g.fillRect(0,0,640,360);
+    if(sp&&sp.width){const k=Math.floor(Math.min(220/sp.height,300/sp.width));g.drawImage(sp,Math.round(320-sp.width*k/2),Math.round(180-sp.height*k/2),sp.width*k,sp.height*k)}}
+  else return kyHidePanel();
+  c.style.display='block';requestAnimationFrame(()=>c.classList.add('on'))}
+function kyHidePanel(){const c=document.getElementById('kypan');if(c){c.classList.remove('on');c.style.display='none'}}
+{const _lm=loadMap;loadMap=function(){kyHidePanel();return _lm.apply(this,arguments)}}
+{const _sb=startBattle;startBattle=function(){kyHidePanel();return _sb.apply(this,arguments)}}
+function kyGiveInst(k,then,pan){const I=KY_INST.find(x=>x.k===k);if(!I||kyHas(k))return then&&then();S.flags['inst_'+k]=1;S.flags.inst_n=(S.flags.inst_n||0)+1;persist();
+  const P=KY_PULLU.es,sp='pullu_'+k.replace('ü','u').replace('ñ','n');pan=pan||{};
+  const l1=N('El wekufü se tambalea. De su pecho se escapa un sonido delgado, encerrado, que golpea por dentro como un pájaro en una mano cerrada.','The wekufü staggers. Out of its chest slips a thin sound, shut in, beating from inside like a bird in a closed hand.');
+  l1.fx=()=>kyShowPanel(pan.out,sp);
+  const l3=N('Liwen abre las manos y canta bajito. El zumbido se suelta: una lucecita que suena, que da una vuelta alrededor de los dos y se posa en el suelo. Donde se posó queda '+I.es+'.','Liwen opens her hands and sings softly. The hum comes loose: a small light that sounds, that circles the two of you and settles on the ground. Where it settled lies '+I.en+'.');
+  l3.fx=()=>kyShowPanel(pan.out,sp);
+  const l4=Object.assign(L('',I.k[0].toUpperCase()+I.k.slice(1),'Desde ahora, cuando cantan juntos (ülkantuyu), '+I.fx[0]+'. Instrumentos: '+S.flags.inst_n+' de '+KY_INST.length+'.','From now on, when you sing together (ülkantuyu), '+I.fx[1]+'. Instruments: '+S.flags.inst_n+' of '+KY_INST.length+'.'),{fx:()=>{sfx('lvl');kyShowPanel(pan.end,sp)}});
+  say([l1,L('Liwen','Kiñe '+P+'! Ñamlay: trarüngey.','¡Un '+P+'! No se perdió: estaba amarrado.','A '+P+'! It was not lost: it was tied up.'),l3,l4,
+    ...(S.flags.inst_n===1?[L('Liwen','Kom chi ül ka kom chi '+P+' trawüle... fütra ül ngeay.','Si se juntan todos los sonidos y todos los '+P+'... será un canto enorme.','If all the sounds and all the '+P+' come together... it will be an enormous song.')]:[])],
+    ()=>{if(pan.end)kyShowPanel(pan.end,sp);else kyHidePanel();then&&then()})}
+{const _iw=kyIfunWon;kyIfunWon=function(){const self=this,a=arguments;kyGiveInst('kultrun',()=>_iw.apply(self,a),{out:'ilu_ifunche_out',end:'ilu_ifunche_end'})}}
+{const _tw=kyTrufWon;kyTrufWon=function(){const self=this,a=arguments;kyGiveInst('pifilka',()=>_tw.apply(self,a),{out:null,end:'ilu_trufken_end'})}}   // ilu_trufken_out waits for a retake
 {const _pc=kyPickCombo;kyPickCombo=function(){const r=_pc.apply(this,arguments);try{const ins=KY_INST.filter(I=>kyHas(I.k)).map(I=>I.k);if(ins.length){const b=[...document.querySelectorAll('button.opt')].find(b=>b.innerText.split('\n')[0].trim()==='ülkantu-');if(b){const g=b.querySelector('.g')||b.lastElementChild;if(g)g.textContent+=' · + '+ins.join(', ')}}}catch(e){}return r}}
