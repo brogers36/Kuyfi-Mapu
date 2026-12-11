@@ -77,7 +77,7 @@ function kyPromEnd(r){const en=S.gloss==='en',h=!!S.hints;
     if(r==='kewa')return kyPickTarget(go);
     go(null)},true)}
 /* the promise is kept when your next turn begins: a free act, then you choose as usual */
-function kyKeepPromise(){const P0=B.promise;B.promise=null;B.ptUsed=1;const en=S.gloss==='en',pt=B.pt,fx=[],fxe=[];let tg=P0.tg>=0?B.en[P0.tg]:null;
+function kyKeepPromise(){const P0=B.promise;B.promise=null;B.ptUsed=1;B.turnOf='both';const en=S.gloss==='en',pt=B.pt,fx=[],fxe=[];let tg=P0.tg>=0?B.en[P0.tg]:null;
   if(tg&&(tg.dead||tg.hp<=0))tg=aliveE()[0]||null;
   if(P0.e!=='an'&&!KY_PARTY()){return say([N('La promesa queda en el aire: '+(pt?pt.name:'Liwen')+' no puede cumplirla ahora.','The promise hangs in the air: '+(pt?pt.name:'Liwen')+' cannot keep it now.')],battleMenu)}
   if(P0.r==='kewa'){if(!tg)return battleMenu();const m={an:1.7,ayu:2.6,aymi:1.3}[P0.e];kyHit(tg,Math.round((atk()+rnd(4)+2)*m),fx,fxe);
@@ -136,8 +136,8 @@ function kyEnemyTags(e,x,y,left){if(!B||e.dead||e.hp<=0)return;const en=S.gloss=
 
 /* ---------- Liwen's own turn: after yours, unless your act used her ---------- */
 {const _ep=enemyPhase;enemyPhase=function(){
-  if(B&&KY_PARTY()&&!B.ptUsed&&!B.ptActed&&aliveE().some(e=>e.hp>0)){B.ptActed=1;return kyLiwenTurn()}
-  return _ep.apply(this,arguments)}}
+  if(B&&KY_PARTY()&&!B.ptUsed&&!B.ptActed&&aliveE().some(e=>e.hp>0)){B.ptActed=1;B.turnOf='pt';return kyLiwenTurn()}
+  if(B)B.turnOf='en';return _ep.apply(this,arguments)}}
 function kyLiwenTurn(){const pt=B.pt,fx=[],fxe=[];
   if(B.kyFrozen>0)return say([N(pt.name+' tirita: la escarcha no la deja moverse.',pt.name+' shivers: the frost will not let her move.')],enemyPhase);
   const low=S.hp<maxHP()*.4?'hero':pt.hp<pt.max*.4?'pt':null;
@@ -149,8 +149,8 @@ function kyLiwenTurn(){const pt=B.pt,fx=[],fxe=[];
   const l=N(fx.join('\n'),fxe.join('\n'));l.fx=()=>{kyHitFx();if(pt)pt.hit=0};kyAfterHits([l])}
 {const _post2=kyEnemyPost;kyEnemyPost=function(){if(B){B.ptUsed=0;B.ptActed=0;if(B.ptHealCd>0)B.ptHealCd--}return _post2.apply(this,arguments)}}
 /* acts that use Liwen take her turn */
-{const _cd=kyComboDo;kyComboDo=function(){B.ptUsed=1;return _cd.apply(this,arguments)}}
-{const _kk=kyKom;kyKom=function(){B.ptUsed=1;return _kk.apply(this,arguments)}}
+{const _cd=kyComboDo;kyComboDo=function(){B.ptUsed=1;B.turnOf='both';return _cd.apply(this,arguments)}}
+{const _kk=kyKom;kyKom=function(){B.ptUsed=1;B.turnOf='both';return _kk.apply(this,arguments)}}
 
 /* ---------- the first fight with Liwen, rewritten for the party menu ---------- */
 function kyTutStep(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,es,en);
@@ -193,3 +193,33 @@ MAPS.k_lafken.solo=1;MAPS.k_kmawida.solo=1;
 {const _kt=kyKimcheTalk;kyKimcheTalk=function(){const F=S.flags,was=F.kq_arc2;const r=_kt.apply(this,arguments);
   if(!was&&F.kq_arc2&&!F.ky_hints_off){F.ky_hints_off=1;if(!S.hintsUser){S.hints=false;persist();
     const w=()=>{if(active)return setTimeout(w,200);say([N('Desde ahora las pistas bajo cada opción van apagadas: ya sabes leer las terminaciones. Puedes encenderlas en Configuración.','From now on the hints under each choice are off: you can read the endings now. You can turn them back on in Settings.')])};setTimeout(w,300)}}return r}}
+
+/* ---------- whose turn it is: a banner at the top, and a pulsing gold frame round the one who acts ---------- */
+function kyTurnHUD(c,px,py,pw,ph){if(!B||!B.turnOf||!(S.flags&&S.flags.ky_open)||!aliveE().some(e=>e.hp>0))return;const en=S.gloss==='en',t=B.turnOf,pt=B.pt,pn=pt?pt.name:'Liwen';
+  const glow=(x,y,w,h)=>{const a=.55+.45*Math.sin(frame*.18),col='rgba(255,214,90,'+a.toFixed(2)+')';R(c,x-3,y-3,w+6,2,col);R(c,x-3,y+h+1,w+6,2,col);R(c,x-3,y-3,2,h+6,col);R(c,x+w+1,y-3,2,h+6,col)};
+  if(t==='hero'||t==='both')glow(px,py,pw,ph);if((t==='pt'||t==='both')&&B.ptBox)glow(B.ptBox.x,B.ptBox.y,B.ptBox.w,B.ptBox.h);
+  const lab=t==='hero'?(en?'▶ '+S.name+"'s turn":'▶ Turno de '+S.name):t==='pt'?(en?'▶ '+pn+"'s turn":'▶ Turno de '+pn):t==='both'?(en?'▶ '+S.name+' and '+pn+', together':'▶ '+S.name+' y '+pn+', juntos'):(en?'The wekufü':'Turno de los wekufü');
+  const col=t==='en'?'#ff9a8a':'#ffe890',w=Math.min(LW-px-20,lab.length*6+16),x=Math.max(6,Math.round((px-w)/2));
+  R(c,x-1,5,w+2,15,'#000');ctWin(c,x,6,w,13);OV.push(()=>txt(lab,x+w/2,16,col,11,'center'))}
+
+/* ---------- the instruments: each servant of Ngoymatulfe holds a sound spirit prisoner; freed, it gives the pair an instrument,
+   and Liwen's song grows with each one. With all eight, the full song (the end of Kuyfi Mapu, at the fall into the future). ---------- */
+const KY_PULLU={es:'rakiñ püllü',en:'rakiñ püllü'};   // Brandon's name for the sound spirits (⚠ to confirm); one constant so it can change
+const KY_INST=[{k:'kultrun',boss:'Ifünche',es:'el kultrun',en:'the kultrun',fx:['el kultrun marca el pulso: sanan más, y se van la escarcha y el silencio','the kultrun keeps the beat: you heal more, and the frost and the silence go']},
+  {k:'pifilka',boss:'Trufken',es:'la pifilka',en:'the pifilka',fx:['la pifilka silba: ganan newen y los que corrían se detienen','the pifilka whistles: you gain newen and those that were running stop']},
+  {k:'trutruka',boss:'Mangiñ'},{k:'kaskawilla',boss:'Koylatufe'},{k:'trompe',boss:'Lüpümfe'},{k:'küllküll',boss:'Fitruñ'},{k:'wada',boss:'Fütra llalliñ'},{k:'ñolkiñ',boss:'Awkiñ'}];
+const kyHas=k=>!!(S.flags&&S.flags['inst_'+k]);
+function kySong(fx,fxe,al,pt){const add=[],adde=[];
+  if(kyHas('kultrun')){const a=Math.ceil(maxHP()*.1),b=Math.ceil(pt.max*.1);S.hp=Math.min(maxHP(),S.hp+a);pt.hp=Math.min(pt.max,pt.hp+b);B.kyFrozen=0;pt.mute=0;add.push('El kultrun marca el pulso: +'+a+' y +'+b+' más; se van la escarcha y el silencio.');adde.push('The kultrun keeps the beat: +'+a+' and +'+b+' more; the frost and the silence go.')}
+  if(kyHas('pifilka')){S.sp=Math.min(SPMAX,(S.sp||0)+1);for(const e of al)e.now=null;add.push('La pifilka silba: +1 newen, y los que corrían se detienen.');adde.push('The pifilka whistles: +1 newen, and those that were running stop.')}
+  fx.push(...add);fxe.push(...adde)}
+function kyGiveInst(k,then){const I=KY_INST.find(x=>x.k===k);if(!I||kyHas(k))return then&&then();S.flags['inst_'+k]=1;S.flags.inst_n=(S.flags.inst_n||0)+1;persist();
+  const P=KY_PULLU.es;
+  say([N('El wekufü se tambalea. De su pecho se escapa un sonido delgado, encerrado, que golpea por dentro como un pájaro en una mano cerrada.','The wekufü staggers. Out of its chest slips a thin sound, shut in, beating from inside like a bird in a closed hand.'),
+    L('Liwen','Kiñe '+P+'! Ñamlay: trarüngey.','¡Un '+P+'! No se perdió: estaba amarrado.','A '+P+'! It was not lost: it was tied up.'),
+    N('Liwen abre las manos y canta bajito. El zumbido se suelta: una lucecita que suena, que da una vuelta alrededor de los dos y se posa en el suelo. Donde se posó queda '+I.es+'.','Liwen opens her hands and sings softly. The hum comes loose: a small light that sounds, that circles the two of you and settles on the ground. Where it settled lies '+I.en+'.'),
+    Object.assign(L('',I.k[0].toUpperCase()+I.k.slice(1),'Desde ahora, cuando cantan juntos (ülkantuyu), '+I.fx[0]+'. Instrumentos: '+S.flags.inst_n+' de '+KY_INST.length+'.','From now on, when you sing together (ülkantuyu), '+I.fx[1]+'. Instruments: '+S.flags.inst_n+' of '+KY_INST.length+'.'),{fx:()=>sfx('lvl')}),
+    ...(S.flags.inst_n===1?[L('Liwen','Kom chi ül ka kom chi '+P+' trawüle... fütra ül ngeay.','Si se juntan todos los sonidos y todos los '+P+'... será un canto enorme.','If all the sounds and all the '+P+' come together... it will be an enormous song.')]:[])],then)}
+{const _iw=kyIfunWon;kyIfunWon=function(){const self=this,a=arguments;kyGiveInst('kultrun',()=>_iw.apply(self,a))}}
+{const _tw=kyTrufWon;kyTrufWon=function(){const self=this,a=arguments;kyGiveInst('pifilka',()=>_tw.apply(self,a))}}
+{const _pc=kyPickCombo;kyPickCombo=function(){const r=_pc.apply(this,arguments);try{const ins=KY_INST.filter(I=>kyHas(I.k)).map(I=>I.k);if(ins.length){const b=[...document.querySelectorAll('button.opt')].find(b=>b.innerText.split('\n')[0].trim()==='ülkantu-');if(b){const g=b.querySelector('.g')||b.lastElementChild;if(g)g.textContent+=' · + '+ins.join(', ')}}}catch(e){}return r}}

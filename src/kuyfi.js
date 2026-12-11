@@ -117,7 +117,7 @@ function kyComboDo(r,tg){
   head.fx=()=>{sfx('cast');B.flash=10;B.heroA=16;spark(LW-40,110,'#ffe890',14)};
   S.sp=Math.min(SPMAX,(S.sp||0)+1);
   if(r==='ülkantu'){const h1=Math.ceil(maxHP()*.25),h2=Math.ceil(pt.max*.25);S.hp=Math.min(maxHP(),S.hp+h1);pt.hp=Math.min(pt.max,pt.hp+h2);for(const e of al)e.fear=Math.max(e.fear||0,1);
-    fx.push('El ül los envuelve: tú +'+h1+', '+pt.name+' +'+h2+'. Los wekufü se aquietan.');fxe.push('The ül wraps around you: you +'+h1+', '+pt.name+' +'+h2+'. The wekufü settle.')}
+    fx.push('El ül los envuelve: tú +'+h1+', '+pt.name+' +'+h2+'. Los wekufü se aquietan.');fxe.push('The ül wraps around you: you +'+h1+', '+pt.name+' +'+h2+'. The wekufü settle.');if(typeof kySong==='function')kySong(fx,fxe,al,pt)}
   else if(r==='trawü'){pt.guard=2;fx.push('Se ponen hombro con hombro: por dos turnos se reparten los golpes.');fxe.push('You stand shoulder to shoulder: for two turns you share the blows.')}
   else if(r==='wüñotreka'){B.back=2;fx.push('Los dos dan un paso atrás: los que no vuelan pegan la mitad por dos turnos.');fxe.push('You both step back: those that do not fly hit for half, for two turns.')}
   else if(r==='awkantu'){let n=0;for(const e of al){if(Math.random()<(ET[e.t].boss?.3:.6)){e.stun=1;n++}}
@@ -205,7 +205,7 @@ function kyDrawPanel(c,px,py,pw){const pt=B&&B.pt;if(!pt)return;const en=S.gloss
   if(B.promise)tags.push(['-a-: '+kyAF(B.promise.r,B.promise.e)+(en?' (next turn)':' (próximo turno)'),'#ffe890']);
   if(B.coverHero>0)tags.push(['kelluaeyu · '+T(B.coverHero),'#ffe890']);if(B.coverPt>0)tags.push(['kelluaen · '+T(B.coverPt),'#ffe890']);
   if(S.flags&&S.flags.ky_kom)tags.push([B.komUsed?(en?'-iñ: the lof came':'-iñ: el lof ya vino'):(en?'-iñ: the lof is ready':'-iñ: el lof está listo'),B.komUsed?'#a8a0b8':'#a8e8b0']);
-  const ph=Math.max(16,8+Math.ceil(Math.min(16,Math.ceil(pt.max/HPQ))/8)*8+4)+(tags.length?tags.length*8+2:0);R(c,px-1,py-1,pw+2,ph+2,'#000');ctWin(c,px,py,pw,ph);
+  const ph=Math.max(16,8+Math.ceil(Math.min(16,Math.ceil(pt.max/HPQ))/8)*8+4)+(tags.length?tags.length*8+2:0);R(c,px-1,py-1,pw+2,ph+2,'#000');ctWin(c,px,py,pw,ph);B.ptBox={x:px,y:py,w:pw,h:ph};
   const hearts=Math.min(16,Math.ceil(pt.max/HPQ)),hp=Math.max(0,pt.hp),per=8;
   for(let i=0;i<hearts;i++){const q=Math.max(0,Math.min(4,hp-i*HPQ)),col=i%per,row=Math.floor(i/per);drawHeart(c,px+34+col*8,py+4+row*8,q)}
   OV.push(()=>{txt(pt.name,px+4,py+11,pt.hp<=0?'#a08080':'#ffffff',10);

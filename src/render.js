@@ -891,6 +891,7 @@ function renderBattle(){
   OV.push(()=>{txt(S.name,px+26,py+10,'#ffffff',11);txt(Math.max(0,S.hp)+'/'+mx,px+pw-13,py+10,'#c8d0ff',10,'right')});
   if(S.hp/mx<=.25&&frame%30<15){R(c,px,py,pw,1,'#ff4040');R(c,px,py+ph-1,pw,1,'#ff4040')}
   if(typeof kyDrawPanel==='function')kyDrawPanel(c,px,py+ph+3,pw);
+  if(typeof kyTurnHUD==='function')kyTurnHUD(c,px,py,pw,ph);
   }
   B.pops=B.pops.filter(p=>p.t>0);for(const p of B.pops){p.t--;const pp=p;OV.push(()=>pp.metal?metalTxt(pp.txt,pp.x,pp.y-(50-pp.t)*.3,Math.round(pp.sz*(pp.t>44?1+(pp.t-44)*.09:1)),pp.t):txt(pp.txt,pp.x,pp.y-(50-pp.t)*.45,pp.col,pp.sz?Math.round(pp.sz*(pp.t>44?1+(pp.t-44)*.08:1)):20,'center'))}
   if(B.flash>0){c.fillStyle='rgba(255,255,255,'+(B.flash/16)+')';c.fillRect(0,0,LW,LH);B.flash--}

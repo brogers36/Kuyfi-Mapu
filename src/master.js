@@ -116,7 +116,7 @@ function mBuild(c){
   s.gold=60*c.lvl;s.save={map:c.at[0],x:c.at[1],y:c.at[2]};
   if(/jefe|secreto|Epunamun|Yewen/.test(c.m))s.items.mate=25;   // boss checkpoints: plenty of mate for testing
   return s}
-function mStart(c){auInit();S=mBuild(c);S.gloss=LANG;S.hp=maxHP();S.sp=SPMAX;$('title').style.display='none';mode='map';AU.name=null;loadMap(c.at[0],c.at[1],c.at[2]);persist();if(c.fight)setTimeout(()=>startBattle(c.fight,{boss:1}),400)}
+function mStart(c){auInit();S=mBuild(c);S.gloss=LANG;S.hp=maxHP();S.sp=SPMAX;$('title').style.display='none';mode='map';AU.name=null;loadMap(c.at[0],c.at[1],c.at[2]);persist();if(c.fight)setTimeout(()=>{const e=ents.find(x=>x.kind==='enemy'&&x.party&&x.party[0]===c.fight[0]);if(e&&typeof engage==='function'){grace=0;engage(e)}else startBattle(c.fight,{boss:1})},400)}   // a boss on the map is engaged as itself, so its own ending plays
 function mCheckpoints(back){
   choose({es:'Maestro '+(window.KEWUN_BUILD||'')+' · ¿Desde dónde empiezas?',en:'Master '+(window.KEWUN_BUILD||'')+' · Where do you start?'},MCHK.map((c,i)=>({m:c.m,g:G(c),v:i})).concat([{m:LANG==='en'?'Back':'Volver',v:'x'}]),v=>{
     if(v===null||v==='x')return back&&back();
