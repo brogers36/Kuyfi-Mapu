@@ -627,3 +627,18 @@ Mapudungun nuevo en `src/kuypewun.js` y `src/kuyoath.js`, todo por revisar:
 - ⚠ La vecina: **Fey chi ruka mew, pu pichikeche dungulay. Dungule, trawatrawngekey.** (¿verbo para «les pegan»?)
 - ⚠ El viejo: **Kuyfi mew, kom che dungukefuy.** · **Dungun fün reke ngey.** · **Amulepe.**
 - ⚠ Los niños: **Inche dungun! Inche ka ülkantun!** · **Ñuke? Feley!** · **Wüle kimeltuwe mew amuan...** · **Chem am tami pu dungu?**
+
+## La pelea en equipo, híbrida (11 dic.)
+Mapudungun nuevo en `src/kuyhybrid.js`, todo por revisar:
+- ⚠ Las palabras de cada uno: **Amutunge!** (el héroe, «¡vete!», a un wekufü) · **Ütrüftun!** (Liwen, «tiro») · **Ülkantun.** (Liwen, «canto»).
+- ⚠ Los nombres de las opciones: **Trawün** (hablar juntos), **Weupin** (contestarle al jefe), **Newen**.
+- ⚠ Weupin, lo que dice cada jefe → la respuesta correcta (y los dos distractores):
+  - genérico: **Dungulaymi.** → **Dungun.** (Dungulan. / Dunguy.)
+  - Kolokolo: **Umawtuaymi.** → **Umawtulayan.** (Umawtuan. / Umawtulayaymi.)
+  - Ifünche: **Ngoymaymi tami dungun.** → **Ngoymalan.** (Ngoyman. / Ngoymalaymi.)
+  - Fütra trangliñ: **Kisu müleymi.** → **Kisu mülelan.** (Kisu mülen. / Kisu mülelaymi.)
+  - Trufken: **Chongi tami kütral.** → **Chonglay.** (Chongi. / Chonglan.) (¿chongi o chongüy?)
+  - Fütra tromü: **Pelaymi.** → **Pen.** (Pelan. / Pey.)
+  - Mangiñ: **Kom yeafiñ.** → **Yelayaymi.** (Yelayan. / Yeaymi.) (¿hace falta -fi- en la respuesta: yelayafimi?)
+  - Fütra kuchifilu: **Llükaymi.** → **Llükalan.** (Llükan. / Llükalaymi.)
+  - Kallfüray (la pelea del juramento, sin respuesta posible): **Dungulayay ñi pichikeche.** (¿tañi en su boca: «mis niños no hablarán»?)
