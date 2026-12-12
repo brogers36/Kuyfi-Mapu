@@ -323,6 +323,87 @@ g.rect(28,5,30,7,'T');g.rect(1,1,2,2,'T')
 g.scatter('"',12,97,(1,1,30,9))
 M['kz_lof']=g.rows();M['kz_ruka']=G1['l_ruka1']
 
+# ============================================================
+# PEWÜN II, WALÜNG I-II, RIMÜ I-II (Dec 12): the trafkintu; the harvest; the veranada; the epew evenings; the storm front
+# ============================================================
+_k=[list(r) for r in M['kv_kellu']]
+for x in range(0,4):_k[7][x]='='
+M['kv_kellu']=[''.join(r) for r in _k]                                          # the fields open west, to the trafkintu ground
+def dfloor(seed):                                                               # one dungeon floor in the shape of Mangiñ's cave
+    g=dg(22,11)
+    g.rect(1,1,8,9,'_');g.hline(5,0,13,'_');g.rect(11,1,17,9,'_');g.rect(19,1,20,9,'_')
+    g.put(14,5,'H');g.put(18,5,'E');g.put(20,9,'S');g.put(20,1,'C');g.put(2,2,'C');g.put(1,8,'F')
+    r=random.Random(seed)
+    for (x0,y0) in [(12,2),(15,7),(3,6)]:g.rect(x0,y0,x0+1,y0+1,'%' if r.random()<.5 else '_')
+    return g.rows()
+# ---- Trafkintuwe, the trafkintu ground: 34x15. exits: east (row 7) -> the fields, west (row 7) -> the coast
+g=Grid(34,15);g.border()
+g.hline(7,0,33,'=')
+g.ruka(4,2);g.ruka(24,2);g.ruka(10,10)                                         # stalls; Koylatufe's tent (door 25,3); a ruka of the mountain people (door 11,11)
+g.put(16,4,'F');g.put(30,12,'I');g.put(20,11,'I');g.put(2,12,'C')
+g.rect(1,1,2,3,'T');g.rect(30,1,32,3,'T');g.rect(27,10,28,12,'T')
+g.scatter('"',10,101,(1,1,32,13))
+M['kf_traf']=g.rows()
+# ---- Lafken mapu, the coast: 34x14. exit: east (row 7) -> the trafkintu ground
+g=Grid(34,14);g.border()
+g.rect(1,1,6,12,'~');g.rect(7,1,7,12,'.')
+g.hline(7,8,33,'=')
+g.rect(9,9,15,12,',')                                                           # the salt pans
+g.rect(25,1,31,4,'#');g.rect(26,2,28,3,'.');g.put(27,4,'K');g.put(27,2,'C')      # a riddle door guards a nook in the cliff
+g.put(10,2,'I');g.put(18,11,'I');g.rect(29,9,32,12,'T');g.rect(30,10,31,11,'.');g.put(31,11,'C');g.put(29,11,'.')
+g.scatter('"',6,103,(8,1,32,12))
+M['kf_lafken']=g.rows()
+M['kf1']=dfloor(105);M['kf_den']=M['kd_den']
+# ---- Walüng: the wheat fields (34x15; north -> the wet forest, east -> the dry plain) and Nawel's family ruka
+g=Grid(34,15);g.border()
+g.vline(16,0,7,'=');g.vline(17,0,7,'=');g.hline(7,17,33,'=')
+g.rect(2,8,14,13,',');g.rect(20,9,31,13,',')                                     # ripe wheat
+g.ruka(3,2);g.put(10,4,'F');g.put(24,3,'I');g.put(8,10,'I');g.put(28,11,'I')       # Nawel's family ruka (door 4,3); the threshing fire; three burning patches
+g.rect(26,1,28,3,'T');g.rect(11,1,13,2,'T')
+g.scatter('"',8,107,(1,1,32,7))
+M['kw_kellu']=g.rows()
+# the dry plain: 34x14. exit west (row 7) -> the wheat; the burnt hollow (stairs) where Lüpümfe sleeps
+g=Grid(34,14);g.border()
+g.hline(7,0,20,'=')
+g.rect(22,4,30,10,',');g.put(26,9,'S')
+g.rect(2,1,6,3,'#');g.rect(3,2,5,2,'.');g.put(4,3,'K');g.put(4,2,'C')             # a riddle door in the rocks
+g.put(12,2,'I');g.put(31,12,'C');g.rect(8,10,10,12,'T')
+g.scatter('"',10,109,(1,1,32,12))
+M['kw_pampa']=g.rows()
+M['kw1']=dfloor(111);M['kw_den']=M['kd_den'];M['kw_ruka']=G1['l_ruka1']
+# the veranada under the pewen: 34x15. exit south (cols 16-17) -> the dry plain's north... reached from the plain's east (row 7)
+g=Grid(34,15);g.border()
+g.hline(7,0,8,'=');g.vline(8,7,13,'=')
+for (x,y,w,h) in [(2,1,4,3),(12,2,3,3),(22,1,5,2),(27,8,4,4),(11,10,3,3)]:g.rect(x,y,x+w-1,y+h-1,'T')
+g.ruka(18,4);g.put(20,8,'F')                                                   # the shepherds' hut (door 19,5)
+g.put(30,3,'I');g.put(4,12,'I');g.put(24,12,'I');g.put(15,6,'S')                # three smoke marks; the smoke hole
+g.rect(1,12,2,13,'T');g.put(32,13,'C')
+g.scatter('"',12,113,(1,1,32,13))
+M['kw_pewen']=g.rows()
+M['kw2']=dfloor(115);_r=[list(r) for r in M['kw2']];_r[8][3]='I';M['kw2']=[''.join(r) for r in _r];M['kw2_den']=M['kd_den'];M['kw_ruka2']=G1['l_trawun']
+_p=[list(r) for r in M['kw_pampa']]
+for x in range(21,34):_p[7][x]='='
+M['kw_pampa']=[''.join(r) for r in _p]
+# ---- Rimü: the autumn lof of the long evenings (34x15) with four ruka; the storm hills (34x14)
+g=Grid(34,15);g.border()
+g.hline(7,0,33,'=')
+g.ruka(3,2);g.ruka(12,2);g.ruka(21,2);g.ruka(28,10)                             # four tellers (doors 4,3 / 13,3 / 22,3 / 29,11)
+g.put(16,10,'F');g.put(8,11,'I');g.put(31,4,'I');g.put(2,13,'S')                # the fire; two web marks; the spider's hole
+g.rect(18,10,20,12,'T');g.rect(5,9,6,10,'T')
+g.scatter('"',10,117,(1,1,32,13))
+M['kr_lof']=g.rows()
+for i,b in enumerate(['l_ruka1','l_trawun','l_ruka1','l_trawun']):M['kr_ruka%d'%(i+1)]=G1[b]
+M['kr1']=dfloor(119);_r=[list(r) for r in M['kr1']];_r[8][3]='I';M['kr1']=[''.join(r) for r in _r];M['kr_den']=M['kd_den']
+g=Grid(34,14);g.border()
+g.hline(7,0,14,'=');g.vline(14,2,7,'=');g.hline(2,14,30,'=')
+for (x,y,w,h) in [(2,1,3,2),(20,4,4,3),(4,9,5,3),(24,9,3,3),(16,10,3,2)]:g.rect(x,y,x+w-1,y+h-1,'T')
+g.put(30,3,'S');g.put(8,4,'I');g.put(28,12,'I');g.put(12,12,'I');g.put(2,12,'C')
+g.rect(26,5,31,7,'#');g.rect(27,6,30,6,'.');g.put(28,7,'K');g.put(30,6,'C')
+g.scatter('"',8,121,(1,1,32,12))
+M['kr_kuru']=g.rows()
+M['kr2']=dfloor(123);M['kr2_den']=M['kd_den']
+_l=[list(r) for r in M['kr_lof']];_l[0][16]='=';_l[0][17]='=';M['kr_lof']=[''.join(r) for r in _l]   # north (cols 16-17) -> the storm hills
+
 # reachability of the new overworld maps: every chest, sign, riddle door, fire and exit must be walkable-adjacent from the entry
 def reach(rows,start,extra=''):
     W,H=len(rows[0]),len(rows);walk=set('.,"=_iymgpkSFxhMBOK')|set(extra);seen={start};q=[start]
@@ -332,7 +413,7 @@ def reach(rows,start,extra=''):
             nx,ny=x+dx,y+dy
             if 0<=nx<W and 0<=ny<H and rows[ny][nx] in walk and (nx,ny) not in seen:seen.add((nx,ny));q.append((nx,ny))
     return seen
-for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE')]:
+for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]:
     r=M[k];seen=reach(r,start,extra)
     for cy,row in enumerate(r):
         for cx,ch in enumerate(row):

@@ -642,3 +642,41 @@ Mapudungun nuevo en `src/kuyhybrid.js`, todo por revisar:
   - Mangiñ: **Kom yeafiñ.** → **Yelayaymi.** (Yelayan. / Yeaymi.) (¿hace falta -fi- en la respuesta: yelayafimi?)
   - Fütra kuchifilu: **Llükaymi.** → **Llükalan.** (Llükan. / Llükalaymi.)
   - Kallfüray (la pelea del juramento, sin respuesta posible): **Dungulayay tañi pichikeche.** («mis niños no hablarán»)
+
+## Pewün II, el trafkintu (12 dic.)
+Mapudungun nuevo en `src/kuytraf.js`, todo por revisar:
+- ⚠ La gramática del arco, -a- con persona: **eluaeyu** (te daré), **eluaen** (me darás), **eluafiñ** (le daré). Rayen: **Küla wayaka fün eluaeyu.** (¿«wayaka» para «bolsa», o «külko»/«saku»?)
+- ⚠ Los tratos: **Chadi eluaeyu. Fün eluaen?** (Millakura) · **Kal eluaeyu. Fün eluaen?** (Ñanku) · respuesta **Fün eluaeyu.** · **Fey ta. Chadi eluaeyu.**
+- ⚠ El lonko: **Küla mapu trawüy. Chem eluaen?** → **Kom eluaeyu.** · **Trafkintu mew, küla mapu trawükey.**
+- ⚠ Koylatufe («el mentiroso»; ¿koylatufe o koylatuchefe?): **Küme dungu, küme dungu! Kiñe dungu eluaeyu, kiñe newen eluaen...** · Liwen: **Koylatufe! Ñi dungu koylakey. Kewayayu!** · **Ngillalayu! Kewayayu!**
+- ⚠ Weupin de Koylatufe: **Ngillaymi tañi dungu.** → **Ngillalan.** (Ngillan. / Ngillalaymi.) (¿hace falta -fi-: ngillafin?)
+- ⚠ La piedra -a-: **Chem eluaymi?** · kelluaeyu / kelluaen / kelluafiñ.
+- ⚠ El konew de la costa: **Ko mew müley, antü mew tripakey, iyael mew konkey. Chem am ta tatey?** → chadi.
+- ⚠ Los nudos de viento: **Kürüf trarüngey.** («el viento está amarrado»; ¿trarüngey o trarüley?)
+- ⚠ El final: **Dungu wiñotuy.** · **Chaltu may. Kiñe makuñ eluaeyu.** · Los confundidos: **Chadi... kal... fün... Chem am pingey?** · **Eluaen... eluaeyu... Ngoymafiñ.**
+- Nombres nuevos por confirmar: Millakura (el salinero), Ñanku (la tejedora pewenche), Koylatufe.
+
+## Walüng y Rimü (12 dic.)
+Mapudungun nuevo en `src/kuyseason.js`, todo por revisar:
+- ⚠ Nawel (el cheche joven): ¿el nombre sirve? Su palabra de pelea: **Pengenge!** («¡déjate ver!»), el doble contra los que se esconden. (¿pengenge o pengelnge?)
+- ⚠ Las estaciones: **Pewün amuy. Walüng küpay.** · **Walüng amuy. Rimü küpay.** · **Pun mew, kiñe che lüpümkey kachilla.** · **Rimü mew epewkeiñ.**
+- ⚠ -yu / -iñ: **Fewla küla ngeiñ.** · **Amuiñ!** (vs amuyu) · **Kintuiñ!** · **Kewaiñ!** · **Iñche ka amuan.** · **Iñche ka amulean. Inchiñ küla.**
+- ⚠ -fu-: **Kuyfi walüng mew, kachilla küme tremfuy.** · **Kuyfi, tañi chaw ka faw amufuy, kulliñ yeal.** · **Tañi chaw ñamfuy. Iñche ñamlan.** · **Tami chaw ayüafuy tami pengen.** (¿«le habría gustado verte» así?)
+- ⚠ -nge-pe y -we-la-: **Pengepe!** («que se vea») · **Ofisa / Kawellu / Waka ñamwelay.** («ya no está perdido») · **Kachilla lüpümwelay!** · piedra: allküngepe, llükawelay, pengepe.
+- ⚠ Los jefes y su Weupin:
+  - Lüpümfe: **Kom lüpümafiñ. Pukem mew, ngüñüaymün.** · Weupin **Kom lüpümafiñ.** → **Lüpümlayaymi.** (Lüpümlayan. / Lüpümaymi.) (¿ngüñüaymün para «van a pasar hambre»?)
+  - Fitruñ: **Nawel... Küpange, faw müley tami chaw.** · Weupin **Ñamaymi, tami chaw reke.** → **Ñamlayan.** (Ñaman. / Ñamlayaymi.) · Nawel: **Koylay. Kewaiñ!**
+  - Fütra llalliñ: Weupin **Tripalayan.** → **Tripapange.** (Tripange. / Tripapan.)
+  - Weda Awkiñ: Weupin **Wiñotulayaymi.** → **Wiñotuan.** (Wiñotulayan. / Wiñotuaymi.) · la última voz: **Fewla kom ül... Kuyfi kuyfi mew pewayiñ.**
+- ⚠ Los cuatro epew, con -rke- (la respuesta es la forma con -rke-):
+  - **Kiñe ngürü kiñe pangi ñi ruka mew amurkey...** / **Pangi umawkerkey; ngürü kom iyerkey ñi iyael.**
+  - **Kiñe chiñura kiñe lafken mew ülkanturkey...** / **Lafken ñi pu challwa allküfiyerkey; kom tripapayerkey.**
+  - **Kiñe choyke küyen mew trekarkey...** / **Küyen ñi lig mew wiñotuyerkey, ka ñi kalül ligkülerkey.**
+  - **Kiñe weñefe kiñe pewen mew pürarkey...** / **Pewen ñi ngülliw mew ñamrkey, ka fewla pewen ñi rayen ngey.** (¿ñamrkey o ñamürkey?)
+  - Liwen: **Kiñe llalliñ nentuy ñi dungu. Pengengey ñi ruka: lof ñi ngulu püle, kiñe lolo mew.** · **Epew ñi afkeñ wiñotuy.** (¿«afkeñ» para «final»? ¿mejor «afmatun» o «afel»?)
+- ⚠ -me- / -pa- / -chi: **Kintumeiñ!** (vs kintupaiñ, kintuiñ) · piedra: tripapange, ülkantumeiñ, adkintuchi.
+- ⚠ Los ecos (negación en cada persona): **Ngoymaymi tami kuku.** → **Ngoymalan.** · **Liwen ngoymay tami üy.** → **Ngoymalay.** · **Kom ngoymaiñ.** → **Ngoymalaiñ.**
+- ⚠ La piedra -rke-: **Chem dungu allküfimi?** · küparkey, küpalaymi, ngoymalayaiñ.
+- ⚠ Los konew: **Antü mew umawkey, pun mew trepekey; lig ngey, wenu mew müley.** → küyen · **Kütral ñi püñeñ, wenu püle amukey; nüngelay, ka pengekey.** → fitruñ · **Rimü mew aliwen mew lüykey; karü ngekelay, chod ngey.** → tapül · **Wenu mew wirarükey; kiñe rume pengekelay, welu kom che allkükefi.** → tralkan.
+- ⚠ El final del otoño: **Pura instrumento... Kom ül ngey.** · **Kom ülkantuaiñ.**
+- Nombres nuevos por confirmar: Nawel, Laku (su abuelo), Kamañ (el pastor; ¿es nombre o «pastor»?), Papay Ayelwe, Chachay Kurüwal, Ñuke Millaneri, Papay Amuyen; los lugares Kachilla mapu, Lüpümngechi lelfün, Rimü lof, Kurü mawida.

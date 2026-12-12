@@ -62,3 +62,11 @@ Engine: a fork of the Kewün Newen engine, kept in step with it (last sync: Kew�
 ## Title picture
 
 `art/kuyfi/title_bg.png` is the title-screen picture drawn by Gemini (the lof at dusk, Ngoymatulfe over the hills, the carved stone); `tools/kuyfi_title.py` scales it to 1360 px, stores it as WebP in `src/kuyttl.js`, and boot sets it as the backdrop of the title screen under a dark gradient so the menu stays legible.
+
+## Pewün II, Walüng, Rimü (12 dic.)
+- **Pewün II · el trafkintu** (`src/kuytraf.js`): -a- con persona (eluaeyu / eluaen / eluafiñ). Rayen, la costa (Millakura), Trafkintuwe (Ñanku, el lonko); Koylatufe, el que vende palabras falsas → la kaskawilla. Secreto: tres nudos de viento → Fütra kürüf.
+- **Walüng I · la cosecha** (`src/kuyseason.js`): Nawel, el cheche joven, se une (tercero en la pelea, atrás; su palabra «Pengenge»; con él, -iñ cada cuatro turnos). Lüpümfe → el trompe. Secreto: Fütra llüfkeñ.
+- **Walüng II · la veranada**: -nge-pe (pengepe) y -we-la- (ñamwelay); la historia del padre de Nawel. Fitruñ → el küllküll. Secreto: Fütra aliwen.
+- **Rimü I · las tardes largas**: cuatro epew, contados de nuevo con -rke-; -me-, -pa-, -chi. Fütra llalliñ → la wada. Secreto: Fütra kilkil.
+- **Rimü II · la tormenta**: los ecos, negación en cada persona. Weda Awkiñ, la primera cara de Ngoymatulfe → el ñolkiñ (8/8). Secreto: Kurü trapial. Se detiene antes del final.
+- Al sur de Pire lelfün se llega a la estación del momento (primavera, verano u otoño); los viajes rápidos de Pewün, Trafkintu, Walüng y Rimü se abren con cada estación.

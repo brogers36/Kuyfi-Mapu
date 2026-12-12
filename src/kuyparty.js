@@ -223,7 +223,7 @@ function kyHidePanel(){if(typeof kyCStop==='function')kyCStop();const c=document
 {const _lm=loadMap;loadMap=function(){kyHidePanel();return _lm.apply(this,arguments)}}
 {const _sb=startBattle;startBattle=function(){kyHidePanel();return _sb.apply(this,arguments)}}
 function kyGiveInst(k,then,pan){const I=KY_INST.find(x=>x.k===k);if(!I||kyHas(k))return then&&then();S.flags['inst_'+k]=1;S.flags.inst_n=(S.flags.inst_n||0)+1;persist();
-  const P=KY_PULLU.es,sp='pullu_'+k.replace('ü','u').replace('ñ','n');pan=pan||{};
+  const P=KY_PULLU.es,sp='pullu_'+k.replace(/ü/g,'u').replace(/ñ/g,'n');pan=pan||{};
   const l1=N('El wekufü se tambalea. De su pecho se escapa un sonido delgado, encerrado, que golpea por dentro como un pájaro en una mano cerrada.','The wekufü staggers. Out of its chest slips a thin sound, shut in, beating from inside like a bird in a closed hand.');
   const mo=typeof kyCMood==='function'?kyCMood(pan.boss).mote:'motes',kk=sp.slice(6);
   l1.fx=()=>kyCine(kyCImg(pan.out)?{kind:'still',img:pan.out,boss:pan.boss,mood:'motes',dir:1}:{kind:'brk',boss:pan.boss,sp,mood:mo});
