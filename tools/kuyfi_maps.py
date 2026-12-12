@@ -461,6 +461,31 @@ g.put(32,1,'C');g.rect(31,11,32,12,'T')
 g.scatter('"',6,137,(1,1,32,12))
 M['kw_manke']=g.rows()
 
+# ============================================================
+# RIMÜ, MORE TO FIND (Dec 12): the ravine of the fox, the pewen forest (the piñoneo), the old pewen
+# ============================================================
+g=Grid(34,12);g.border()
+g.rect(1,1,32,3,'#');g.rect(1,9,32,10,'#')                                        # the ravine's walls
+g.hline(6,0,33,'.');g.rect(1,4,32,8,'.')
+for x in (12,20,27):g.vline(x,4,8,'#');g.put(x,6,'K')                            # three riddle doors, one after another
+g.rect(4,1,5,3,'.');g.put(4,0,'=');g.put(5,0,'=')                                 # the path up to the pewen forest
+g.put(30,5,'C');g.put(8,8,'I');g.put(16,4,'I')                                   # the fox's den; fox tracks; a heap of leaves
+g.scatter('"',6,141,(1,4,11,8))
+M['kr_rupu']=[r[::-1] for r in g.rows()]                                          # mirrored: you come in from the lof on the east
+g=Grid(34,14);g.border()
+g.vline(4,10,13,'=');g.vline(5,10,13,'=');g.hline(10,4,16,'=');g.vline(16,1,10,'=');g.vline(17,1,10,'=');g.put(16,0,'=');g.put(17,0,'=')
+for (x,y,w,h) in [(2,2,3,3),(8,6,3,2),(21,2,4,3),(26,7,3,3),(11,1,3,2),(29,2,3,2),(20,10,3,2),(8,11,2,2)]:g.rect(x,y,x+w-1,y+h-1,'T')
+g.put(15,11,'I');g.put(7,4,'I');g.put(25,5,'I');g.put(30,10,'I')                  # the asking place; three places where cones fall
+g.put(2,12,'C')
+g.scatter('"',10,143,(1,1,32,12))
+M['kr_pewen']=g.rows()
+g=Grid(24,12);g.border()
+g.vline(11,8,11,'=');g.vline(12,8,11,'=')
+g.rect(9,2,14,5,'T')                                                              # the old pewen
+for (x,y) in [(1,1),(2,1),(21,1),(22,1),(1,10),(22,10)]:g.put(x,y,'T')
+g.put(15,6,'I');g.put(8,6,'I')                                                    # the cords in its branches; the store at its roots
+M['kr_kuyfi']=g.rows()
+
 # reachability of the new overworld maps: every chest, sign, riddle door, fire and exit must be walkable-adjacent from the entry
 def reach(rows,start,extra=''):
     W,H=len(rows[0]),len(rows);walk=set('.,"=_iymgpkSFxhMBOK')|set(extra);seen={start};q=[start]
@@ -470,7 +495,7 @@ def reach(rows,start,extra=''):
             nx,ny=x+dx,y+dy
             if 0<=nx<W and 0<=ny<H and rows[ny][nx] in walk and (nx,ny) not in seen:seen.add((nx,ny));q.append((nx,ny))
     return seen
-for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kw_pilwa',(1,5),'L'),('kw_manke',(8,13),''),('kw_kellu',(21,6),''),('kw_pewen',(8,1),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]:
+for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kr_rupu',(32,6),'K'),('kr_pewen',(4,13),''),('kr_kuyfi',(11,11),''),('kw_pilwa',(1,5),'L'),('kw_manke',(8,13),''),('kw_kellu',(21,6),''),('kw_pewen',(8,1),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]:
     r=M[k];seen=reach(r,start,extra)
     for cy,row in enumerate(r):
         for cx,ch in enumerate(row):

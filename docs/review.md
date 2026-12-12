@@ -701,3 +701,15 @@ Mapudungun nuevo en `src/kuywalung2.js`, todo por revisar:
 - ⚠ La anciana que no habla: **Dungunolu papay ñi trarin.** («el nudo de la anciana que no habla») · Nawel: **Iñche ka.**
 - ⚠ Los jefes secretos: **Fütra dewü! Kom kachilla iyey. Kewaiñ!** · **Fütra mañke! Kewaiñ!**
 - Nombres y lugares nuevos: Kalfüleo, Kurümañ; Pilwa (el granero; ¿pilwa es la palabra?), Mañke ñi kura.
+
+## Rimü, más para encontrar: el pewen (12 dic.)
+Mapudungun nuevo en `src/kuyrimu2.js`, todo por revisar. El tema sale de lo que Brandon envió sobre por qué el pewen es sagrado (pedir permiso, no gritar, dejar comida, recoger solo lo que cae; el invierno de hambre y la palabra del anciano; los años grandes; el hombre del saco de lagartijas):
+- ⚠ El permiso al pewen (la gramática del arco: -a- con persona otra vez): **Pewen, kiñe kofke eluaeyu.** · **Pewen, ngülliw eluaen.** · **Chaltu may.** ¿Se le habla así al pewen, o hay una fórmula propia (con ngillatu-, o mañumtu-)? Si hay una fórmula de verdad, prefiero usarla.
+- ⚠ Ñanku: **Fewla tripantu, pewen ngülliw elulay.** · **Pewen mawida mew amuaymi.** · **Pichin müten.** · **Ayün ñi ngülliw mew, pukem mew ngüñülayiñ.**
+- ⚠ Liwen: **Petu! Pewen mew ngillatulaymi.** · **Ngelay!** · **Chuchu?** · **Pu pichikeche ka pu kuyfikeche, pukem mew ngüñülayay.** · **Kiñe wekufü koyam mew konpay! Llükalaiñ!**
+- ⚠ El hombre del saco: **Aliwen müten.** · **Kom ngülliw lagartija ngey! Chem dewmayan?** (préstamo «lagartija» a propósito; ¿cuál es la palabra mapuche?) · **Pewen mew ngillatuken.**
+- ⚠ Los konew de la quebrada: **Trewa reke ngey, welu trewa ngelay. Epew mew rumel koylakey. Iney am?** · **Kachilla mew tripay, kütral mew afüy. Ngürü ka iñche ayükefiyu.** · **Pewen ñi püñeñ; rimü mew mapu mew müley.**
+- ⚠ Fütra ngürü: **Kiñe epew nütramkayu?**
+- ⚠ Ayün: la revelación se hace casi toda en castellano/inglés a propósito (ella no habla). Revisar si el tono es el correcto, y si «setenta años» calza con la cronología.
+- Nombres y lugares: Ngürü ñi rüpü (la quebrada del zorro), Pewen mawida, Kuyfi pewen (el pewen viejo). En el pewen viejo no se pelea ni se recoge.
+- Cambio: Fütra aliwen (Walüng II) ya no es un pewen; ahora es un koyam muerto con un wekufü dentro (nuevo arte pendiente, prompt en gemini_prompts_secretos.txt).
