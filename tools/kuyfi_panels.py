@@ -6,7 +6,7 @@ from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 PANELS=['ilu_ifunche_out','ilu_ifunche_end','ilu_trufken_end','ilu_mangin_out','ilu_mangin_end',
   'ilu_kz_river','ilu_kz_oath','ilu_kz_fog','ilu_kz_tower',   # Kuyfi kuyfi (Dec 12)
-  'ilu_koylatufe_out','ilu_koylatufe_end','ilu_lupumfe_end','ilu_fitrun_out','ilu_fitrun_end','ilu_llallin_out','ilu_llallin_end','ilu_wedaawkin_end']   # later arcs (Dec 12); lupumfe_out and wedaawkin_out wait for retakes   # ilu_trufken_out waits for a retake (a cold kütral, no chimney)
+  'ilu_koylatufe_out','ilu_koylatufe_end','ilu_lupumfe_end','ilu_fitrun_out','ilu_fitrun_end','ilu_llallin_out','ilu_llallin_end','ilu_wedaawkin_end','ilu_trufken_out','ilu_lupumfe_out','ilu_wedaawkin_out']   # later arcs and the retakes (Dec 12)
 out={}
 for k in PANELS:
     im=Image.open(os.path.join(ROOT,'art','kuyfi',k+'.png')).convert('RGB');im=im.resize((640,round(im.height*640/im.width)),Image.LANCZOS)
