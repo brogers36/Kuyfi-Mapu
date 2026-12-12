@@ -18,7 +18,7 @@ SONGSET.pewun=SONGSET.pukem;
 /* ---------- spring: the Pukem maps turn green once the papay has seen the snow go ---------- */
 {const _lm=loadMap;loadMap=function(id){const F=S&&S.flags,m=MAPS[id];
   if(m&&m.era==='past'&&m.region==='pukem'&&!m.interior&&!m.dungeon&&m.wxk){if(!m._pk)m._pk={pal:m.pal,wxk:m.wxk,trees:m.trees,bg:m.bg};
-    if(F&&F.ky_pewun)Object.assign(m,{pal:'nagche',wxk:'pewun',trees:'koyam',bg:'field'});else Object.assign(m,m._pk)}
+    if(F&&F.ky_pewun)Object.assign(m,typeof kySeasonLook==='function'?kySeasonLook(F):{pal:'nagche',wxk:'pewun',trees:'koyam',bg:'field'});else Object.assign(m,m._pk)}
   if(id==='kv_leufu'&&MAPS.kv_leufu)MAPS.kv_leufu.rows=KYROWS[F&&F.kv_low?'kv_leufu_low':'kv_leufu'];
   const r=_lm.apply(this,arguments);
   if(F){if(F.kv_ox)ents=ents.filter(e=>e.id!=='kv_ox');else ents=ents.filter(e=>e.id!=='kv_ox2')}
