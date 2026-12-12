@@ -12,3 +12,7 @@ Paths to the two repos are set at the top of `ext.py`, `maps.js` and `sheets.py`
 ## The art bin page (claude.ai artifact "Kuyfi Mapu art bin", slug b9bccdf7-9a2e-4d4a-8983-56dd4971d25a)
 
 After steps 1 and 2 above, `python3 site.py` writes `site/` (`items.json`, `hero.webp`, `i/*.png|webp`); copy `site_index.html` to `site/index.html` and republish the folder to the same artifact (publish_files, mode patch, at most 256 files per call).
+
+
+## Republishing (Dec 12)
+After site.py, run `python3 stable.py PREV_items.json PREV_files.json` with the published items.json (read_file) and the list_files output. It keeps each unchanged image's old file name, so the republish sends only new or changed files (listed in /tmp/artbin_send.json) and removes only the ones no longer used (/tmp/artbin_remove.json). An artifact version holds at most 512 files.

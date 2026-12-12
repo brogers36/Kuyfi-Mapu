@@ -16,11 +16,11 @@
        asks for her. At its roots, her store of ngülliw from the last great year: enough for the children and the elders.
        No fighting and no gathering here.
    Also: Fütra aliwen (Walüng II) was drawn as a walking pewen. The pewen is sacred, so it is now a dead, lightning-burnt
-   koyam with a wekufü in its hollow; until the new art comes it uses the dead-tree sprite.
+   koyam with a wekufü in its hollow (new art in).
    ============================================================ */
 
 /* ---------- Fütra aliwen is no longer a pewen ---------- */
-if(typeof KYART!=='undefined')for(const sec in KYART){const S0=KYART[sec];if(S0&&typeof S0==='object'&&S0.faliwen&&S0.aliwen)S0.faliwen=S0.aliwen}
+/* (its new art, a dead lightning-burnt koyam, came in Dec 12) */
 {const _sbw=sbossWake;sbossWake=function(sb){if(sb.boss==='faliwen')return say([N('Un koyam muerto, quemado por un rayo hace muchos años, cruje entre los pewen. Algo se metió en su tronco hueco: se arranca las raíces de la tierra y da un paso hacia ustedes.','A dead koyam, burnt by lightning many years ago, creaks among the pewen. Something has crept into its hollow trunk: it pulls its roots from the earth and takes a step toward you.'),L('Liwen','Kiñe wekufü koyam mew konpay! Llükalaiñ!','¡Un wekufü se metió en el koyam! ¡No tenemos miedo!','A wekufü has got into the koyam! We are not afraid!')],()=>startBattle([sb.boss],{boss:1,sflag:sb.flag}));return _sbw.apply(this,arguments)}}
 
 /* ---------- the two secret wekufü ---------- */
