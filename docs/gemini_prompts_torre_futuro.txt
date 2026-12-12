@@ -8,3 +8,135 @@ Create a pixel-art illustration in exactly the style of the attached title pictu
 The scene (The tower over Santiago): Night over a Santiago de Chile of the future: dense glass and steel towers with glowing windows and blank lit panels, elevated roads, the Mapocho river running through the middle, the snowy Andes behind everything under a dark violet sky. Rising out of the city, taller than every building, is the figure in the attached picture (Fütra Langümkewünfe), grown to the size of the city: a colossus of dark stone and dull bronze rings wound one over another, with purple cracks and small violet flames at the shoulders. Its lower rings coil through the streets like an elevated highway, circling whole blocks, and its base is a spiral of rings sunk into the river. Its two huge arms come down onto two hills in the city: one stone hand closed over a small rocky hill with old stone terraces, the other spread across the side of a larger wooded hill, fingers longer than avenues. High above the skyscrapers, at cloud level, the great bronze rings of its crown turn like an enormous armillary sphere, and at their centre, in a ring of pale violet light, is a white mask-like woman's face with its mouth open, looking down at the city. Three cracked spheres circle the colossus, each as wide as a city square: a pale cracked moon, a cracked gold crescent and a cracked violet crystal, shedding fragments. The city lights reflect on its bronze bands. Very small at the bottom, on a lit street at the foot of the first coil, two tiny figures look up: an old Mapuche woman and a young person beside her. Mood: awe and dread, the scale overwhelming.
 
 No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+THE CLIMB · battle sprites for the five stages (approved Dec 11)
+Attach to every sprite prompt: futra_langum_front.png, futra_langum_34left.png, battle_ifunche.png, battle_ftrangli.png (all in docs/refs_torre/)
+==============================================================================
+
+==============================================================================
+tw_coil · the coils (stage 1, the base)
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering. It is one part of the colossus in the attached picture (Fütra Langümkewünfe): use exactly its materials and colours (dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, glowing purple cracks, small violet flames, pale violet light).
+
+The figure (the coils (stage 1, the base)): A section of the colossus's lowest coil, bursting up out of broken asphalt: two thick stone-and-bronze rings rising in an arch, their ends shaped like a pair of jaws facing left, purple light glowing in the gap between them, chunks of road and a bent street lamp caught in the rings. In the second cell the jaws open a little wider and the purple light brightens.
+
+Size: about 110 px tall, wider than tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame, no logo. Two cells side by side, each with the whole figure at the same size: left cell, still; right cell, the same figure a moment later (as described) for a two-frame idle animation. The figure faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+tw_hand_grab · the grabbing hand (stage 2, Cerro Santa Lucía)
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering. It is one part of the colossus in the attached picture (Fütra Langümkewünfe): use exactly its materials and colours (dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, glowing purple cracks, small violet flames, pale violet light).
+
+The figure (the grabbing hand (stage 2, Cerro Santa Lucía)): One colossal stone hand coming up from the bottom of the cell at the wrist, fingers curled and reaching forward to grab, bronze bands around the wrist and two knuckles, purple cracks across the back of the hand, small stones and old terrace blocks crumbling from between the fingers. In the second cell the fingers close a little and dust falls.
+
+Size: about 112 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame, no logo. Two cells side by side, each with the whole figure at the same size: left cell, still; right cell, the same figure a moment later (as described) for a two-frame idle animation. The figure faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+tw_hand_crush · the crushing hand (stage 2, Cerro San Cristóbal)
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering. It is one part of the colossus in the attached picture (Fütra Langümkewünfe): use exactly its materials and colours (dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, glowing purple cracks, small violet flames, pale violet light).
+
+The figure (the crushing hand (stage 2, Cerro San Cristóbal)): One colossal stone hand seen palm-down from the side, raised high and about to slam down, fingers spread flat, bronze bands around the wrist, purple cracks glowing in the palm lines, a few broken tree trunks and clumps of earth hanging from it. In the second cell it is raised a little higher and the palm cracks glow brighter.
+
+Size: about 112 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame, no logo. Two cells side by side, each with the whole figure at the same size: left cell, still; right cell, the same figure a moment later (as described) for a two-frame idle animation. The figure faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+tw_vent · the shoulder fire (stage 3)
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering. It is one part of the colossus in the attached picture (Fütra Langümkewünfe): use exactly its materials and colours (dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, glowing purple cracks, small violet flames, pale violet light).
+
+The figure (the shoulder fire (stage 3)): A spirit of violet fire rising out of a cracked stone shoulder slab bound with a bronze band: a tall flickering flame shape with a vague, hollow face (two dark eye-holes, no mouth), its edges breaking into small violet sparks; the slab under it is part of the figure. In the second cell the flame leans forward and the sparks have moved.
+
+Size: about 100 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame, no logo. Two cells side by side, each with the whole figure at the same size: left cell, still; right cell, the same figure a moment later (as described) for a two-frame idle animation. The figure faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+tw_sphere · a sphere carrying an oath away (stage 4)
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering. It is one part of the colossus in the attached picture (Fütra Langümkewünfe): use exactly its materials and colours (dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, glowing purple cracks, small violet flames, pale violet light).
+
+The figure (a sphere carrying an oath away (stage 4)): The pale cracked moon from the attached picture: a stone sphere, pale silver-grey, cracked open on one side, fragments floating off it in a short trail, and inside the crack a ring of pale violet light with a faint bronze band wound in it. In the second cell more fragments have broken away and the inner light is brighter, as if it is about to leave.
+
+Size: about 96 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame, no logo. Two cells side by side, each with the whole figure at the same size: left cell, still; right cell, the same figure a moment later (as described) for a two-frame idle animation. The figure faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+tw_crown · the crown (stage 5, the last fight)
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering. It is one part of the colossus in the attached picture (Fütra Langümkewünfe): use exactly its materials and colours (dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, glowing purple cracks, small violet flames, pale violet light).
+
+The figure (the crown (stage 5, the last fight)): The top of the colossus: the great bronze crown rings around the head, turning like an armillary sphere, and in the centre, in a ring of pale violet light, the white mask-like woman's face from the attached picture with its mouth open; below it only the top of the stone chest and shoulders with violet flames, no arms (the arms have fallen). In the second cell the crown rings have turned a little and the violet light pulses.
+
+Size: about 128 px tall: the largest sprite in the game.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame, no logo. Two cells side by side, each with the whole figure at the same size: left cell, still; right cell, the same figure a moment later (as described) for a two-frame idle animation. The figure faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+THE CLIMB · battle backgrounds, one per stage
+Attach to every background prompt: style.png and futra_langum_front.png (docs/refs_torre/)
+==============================================================================
+
+==============================================================================
+bg_tw_coil · The coils
+==============================================================================
+Attach: style.png and futra_langum_front.png
+
+Create a pixel-art battle background in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen, 1600 x 896. It is the backdrop behind a side-view battle: no creatures, no people, no figures anywhere; the lower third is open, fairly flat ground where the fighters will stand, and the most important shapes are in the upper two thirds. Night over a Santiago de Chile of the future (glass towers with glowing windows and blank lit panels, violet sky, the snowy Andes far behind), seen from on or inside the colossus in the attached picture (Fütra Langümkewünfe), which is as big as the city. Its materials: dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, purple cracks, small violet flames.
+
+The place (The coils): A city street at night with the colossus's lowest coil passing over it like an elevated highway of stone and bronze rings; broken asphalt, toppled street lamps, the river with the spiral base rising out of it in the background.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+bg_tw_hands · The hands
+==============================================================================
+Attach: style.png and futra_langum_front.png
+
+Create a pixel-art battle background in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen, 1600 x 896. It is the backdrop behind a side-view battle: no creatures, no people, no figures anywhere; the lower third is open, fairly flat ground where the fighters will stand, and the most important shapes are in the upper two thirds. Night over a Santiago de Chile of the future (glass towers with glowing windows and blank lit panels, violet sky, the snowy Andes far behind), seen from on or inside the colossus in the attached picture (Fütra Langümkewünfe), which is as big as the city. Its materials: dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, purple cracks, small violet flames.
+
+The place (The hands): The top of a small rocky city hill with old stone terraces and balustrades, half crushed under a colossal stone fist; across the valley, a larger wooded hill with an enormous stone hand spread over its slope; the lit city in between.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+bg_tw_arm · The arm and the shoulder
+==============================================================================
+Attach: style.png and futra_langum_front.png
+
+Create a pixel-art battle background in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen, 1600 x 896. It is the backdrop behind a side-view battle: no creatures, no people, no figures anywhere; the lower third is open, fairly flat ground where the fighters will stand, and the most important shapes are in the upper two thirds. Night over a Santiago de Chile of the future (glass towers with glowing windows and blank lit panels, violet sky, the snowy Andes far behind), seen from on or inside the colossus in the attached picture (Fütra Langümkewünfe), which is as big as the city. Its materials: dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, purple cracks, small violet flames.
+
+The place (The arm and the shoulder): Standing on top of a colossal stone arm bound with bronze bands, high above the city; the arm runs up into the distance toward a huge cracked shoulder leaking violet flames; skyscraper tops far below.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+bg_tw_spheres · The spheres
+==============================================================================
+Attach: style.png and futra_langum_front.png
+
+Create a pixel-art battle background in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen, 1600 x 896. It is the backdrop behind a side-view battle: no creatures, no people, no figures anywhere; the lower third is open, fairly flat ground where the fighters will stand, and the most important shapes are in the upper two thirds. Night over a Santiago de Chile of the future (glass towers with glowing windows and blank lit panels, violet sky, the snowy Andes far behind), seen from on or inside the colossus in the attached picture (Fütra Langümkewünfe), which is as big as the city. Its materials: dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, purple cracks, small violet flames.
+
+The place (The spheres): High on the colossus's chest, a ledge of stone and bronze; above and around, three enormous cracked spheres (a pale moon, a gold crescent, a violet crystal) swing past in a wide orbit, shedding fragments that stream upward into the sky and vanish in thin lines of light.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+bg_tw_crown · The crown
+==============================================================================
+Attach: style.png and futra_langum_front.png
+
+Create a pixel-art battle background in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen, 1600 x 896. It is the backdrop behind a side-view battle: no creatures, no people, no figures anywhere; the lower third is open, fairly flat ground where the fighters will stand, and the most important shapes are in the upper two thirds. Night over a Santiago de Chile of the future (glass towers with glowing windows and blank lit panels, violet sky, the snowy Andes far behind), seen from on or inside the colossus in the attached picture (Fütra Langümkewünfe), which is as big as the city. Its materials: dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, purple cracks, small violet flames.
+
+The place (The crown): Among clouds at the very top of the colossus: gigantic bronze rings turning slowly overhead like an armillary sphere, violet light pouring down from the centre (the face itself is not shown, only its light), the city far below as a carpet of lights, the Andes snowy on the horizon.
+
+No text, no letters, no logos anywhere in the picture.
+
