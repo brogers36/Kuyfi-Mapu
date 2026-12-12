@@ -95,3 +95,35 @@ Create a pixel-art illustration in exactly the style of the attached title pictu
 The scene (The tower and the thread): The fog-woman has become a towering figure of dark stone rings and bands, many rings wound one on top of another (see the attached picture, Fütra Langümkewünfe), filling the ruka and rising out through the roof into the night; at its centre, in a ring of pale violet light, is Kallfüray's face, mouth open as if still speaking. In the corner of the ruka, small, lit by the last of the fire, Ayün sits with her mouth closed and her fist closed around a red and black woven cord with a knot at the end, her lips moving silently. Kallfüray, a young Mapuche mother of about 25: long black hair in two braids, a dark blue küpam (wrapped dress) with a woven red and black belt (trariwe), bare feet or simple sandals, no silver jewellery; a gentle, tired face. Her son Antü, about 9, in a plain shirt and trousers; her daughter Ayün, about 6, in a small dark küpam, hair loose.
 
 No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+SECOND RETAKES (Dec 12)
+==============================================================================
+
+==============================================================================
+tw_hand_crush · the crushing hand (RETAKE 2, Dec 12)
+==============================================================================
+Attach: futra_langum_front.png, battle_ifunche.png, battle_ftrangli.png (docs/refs_torre/) and tw_hand_grab.png (art/kuyfi/)
+
+Create a 16-bit, SNES-era pixel-art sprite for a Chrono Trigger-style RPG, matching the attached battle sprites exactly in finish: the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, no anti-aliasing, no gradients, no blur, no painterly rendering. It is one part of the stone colossus in the attached picture (Fütra Langümkewünfe): use exactly its materials and colours (dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, glowing violet cracks, pale violet light).
+
+The figure: ONE colossal CLOSED FIST of cracked grey stone, raised high and about to smash straight DOWN. The knuckles point at the bottom of the image; the thumb is folded over the front of the fingers; the wrist rises straight UP out of the top of the figure, wrapped in a wide bronze band. The fist is a heavy, compact block, wider than it is tall, like a boulder. Violet light glows only in the cracks between the stone blocks. Under the knuckles, a few clods of earth, small rocks and one snapped tree trunk are falling, torn from the hillside. In the second cell it is the same fist pulled a little higher, the cracks glowing brighter and the falling earth further down.
+
+It must look completely different from the attached grabbing hand: NO open hand, NO spread fingers, NO claws, NO roots dangling, NOT horizontal. Vertical, closed, heavy, coming down.
+
+Size: about 112 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame, no lines between the cells, no logo. Exactly two cells side by side, each with the whole figure at the same size: left cell, still; right cell, the same figure a moment later (as described). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta in the figure itself (the glow is violet).
+
+==============================================================================
+ilu_kz_tower · The tower and the thread (RETAKE, Dec 12)
+==============================================================================
+Attach: style.png and futra_langum_front.png (docs/refs_torre/)
+
+Create a pixel-art illustration in exactly the style of the attached title picture: a detailed 16-bit-era pixel painting, rich but slightly muted colours, night and dying firelight, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152.
+
+The scene: Inside a Mapuche ruka at night (round thatched house, wooden posts, baskets and woven cloths, a low fire in a ring of stones). In the centre, rising from the floor and breaking out through the thatched roof into the night sky, is a tower made ONLY of huge stone rings and bronze bands wound one on top of another, like the coils of the colossus in the attached picture: loose spiralling rings with gaps between them, violet light glowing in their cracks, thin violet smoke drifting between the rings. There is NO woman's body anywhere. The only human thing in the tower is a single pale face, like a calm mask, set in a ring of pale violet light in the middle of the coils, eyes closed, mouth open as if still speaking. Woven red and black bands wind through the rings, pulled tight.
+
+In the lower right corner, small and half in shadow, lit only by the last red embers: a little girl of about 6 (Ayün) sitting on the floor with her knees drawn up, in a small dark blue küpam, long loose black hair. Her mouth is shut tight. Her right fist is closed hard around a red and black woven cord with a knot at the end, held against her chest. She is looking up at the face in the tower. Behind her, against the wall, her brother of about 9 (Antü) in a plain shirt and trousers is curled up asleep or hiding his face in his arms. Nobody is pulling the cord, nobody is reaching for the tower, nobody is fighting or being rescued: the tower has already won, and the girl is quietly keeping the cord.
+
+No text, no letters, no logos anywhere in the picture.
