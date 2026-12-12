@@ -76,3 +76,12 @@ def sizeord(n):return 2 if n.endswith('· map') else 3 if n.endswith('map small'
 items.sort(key=lambda x:(ORDER.index(x['g']) if x['g'] in ORDER else 99,x['p'],nat(re.sub(r' · (map small|map)$','',x['n'])),sizeord(x['n'])))
 missing={x['g'] for x in items}-set(ORDER);print('groups not ordered:',missing)
 json.dump(items,open('site/items.json','w'),ensure_ascii=False,separators=(',',':'))
+
+# an artifact version holds at most 512 files: images under 4 KB go inline in items.json as data URIs (the page reads either)
+import base64
+_it=json.load(open('site/items.json'))
+for x in _it:
+    p='site/i/'+x['f']
+    if not x['f'].startswith('data:') and os.path.getsize(p)<4000:
+        x['f']='data:image/%s;base64,'%x['f'].rsplit('.',1)[1]+base64.b64encode(open(p,'rb').read()).decode();os.remove(p)
+json.dump(_it,open('site/items.json','w'),separators=(',',':'))

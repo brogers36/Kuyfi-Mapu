@@ -123,7 +123,7 @@ function render(){
 }
 function card(x,i){const wide=x.w>x.h*1.3;
   const st=x.st?`<span class="tag ${x.st==='waiting'?'wt':'ok'}">${esc(x.st)}</span>`:'';
-  return `<button class="card${x.px?' px':''}" data-i="${i}"><div class="thumb${wide?' wide':''}${x.px&&Math.max(x.w,x.h)<40?' sm':''}"><img loading="lazy" src="i/${esc(x.f)}" alt="${esc(x.n)}"></div><span class="nm">${esc(x.n)}</span>${st}</button>`}
+  return `<button class="card${x.px?' px':''}" data-i="${i}"><div class="thumb${wide?' wide':''}${x.px&&Math.max(x.w,x.h)<40?' sm':''}"><img loading="lazy" src="${x.f.startsWith('data:')?x.f:'i/'+esc(x.f)}" alt="${esc(x.n)}"></div><span class="nm">${esc(x.n)}</span>${st}</button>`}
 document.addEventListener('click',e=>{
   const t=e.target.closest('.tab');if(t){location.hash=t.dataset.p==='all'?'':t.dataset.p;if(t.dataset.p==='all')route();return}
   const c=e.target.closest('.chip');if(c){group=group===c.dataset.g?null:c.dataset.g;render();return}
@@ -133,7 +133,7 @@ $('wait').addEventListener('change',render);
 $('zoom').addEventListener('input',e=>{document.documentElement.style.setProperty('--z',e.target.value+'px');try{localStorage.setItem('kmab_zoom',e.target.value)}catch(x){}});
 function frames(x){return x.a?ITEMS.filter(y=>y.a===x.a&&y.g===x.g):[]}
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
-function show(x){const b=$('big');b.src='i/'+x.f;b.alt=x.n;b.className=x.px?'px':'';
+function show(x){const b=$('big');b.src=x.f.startsWith('data:')?x.f:'i/'+x.f;b.alt=x.n;b.className=x.px?'px':'';
   const sc=x.px?Math.max(1,Math.min(6,Math.floor(520/Math.max(x.w,x.h)))):1;b.style.width=x.px?x.w*sc+'px':'';b.style.height='auto'}
 function open(i){stop();cur=i;const x=shown[i];$('ln').textContent=x.n;show(x);
   const fr=frames(x);$('play').hidden=fr.length<2;
