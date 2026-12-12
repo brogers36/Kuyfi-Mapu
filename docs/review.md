@@ -680,3 +680,15 @@ Mapudungun nuevo en `src/kuyseason.js`, todo por revisar:
 - ⚠ Los konew: **Antü mew umawkey, pun mew trepekey; lig ngey, wenu mew müley.** → küyen · **Kütral ñi püñeñ, wenu püle amukey; nüngelay, ka pengekey.** → fitruñ · **Rimü mew aliwen mew lüykey; karü ngekelay, chod ngey.** → tapül · **Wenu mew wirarükey; kiñe rume pengekelay, welu kom che allkükefi.** → tralkan.
 - ⚠ El final del otoño: **Pura instrumento... Kom ül ngey.** · **Kom ülkantuaiñ.**
 - Nombres nuevos por confirmar: Nawel, Laku (su abuelo), Kamañ (el pastor; ¿es nombre o «pastor»?), Papay Ayelwe, Chachay Kurüwal, Ñuke Millaneri, Papay Amuyen; los lugares Kachilla mapu, Lüpümngechi lelfün, Rimü lof, Kurü mawida.
+
+## Pewün, más para encontrar (12 dic.)
+Mapudungun nuevo en `src/kuypewun2.js`, todo por revisar:
+- ⚠ Ñamku (el aprendiz de Antünao): **Iñche Antünao reke ngenean.** · **Petu? Menoko mew.** · **Antünao mew, pewün ñi dungu kimeltuan.**
+- ⚠ Las tres señales, con -ke-: **Pewün mew, llüngki ülkantukey.** (¿llüngki para «rana»?) · **Pewün mew, pillmaykeñ wiñokey.** · **Pewün mew, rayen tripakey.**
+- ⚠ Las flores del prado, con -pe: mawünpe, antüpe, kürüftupe (ya revisadas antes).
+- ⚠ El mensajero (3 → 2, «te dará»): **Wenumañ kiñe challwa eluaeymi.** · **Ayllapan kiñe rayen eluaeymi.** (distractores eluafiy, eluaeyu). ¿Es eluaeymi la forma correcta para «él te dará»?
+- ⚠ Wenumañ: **Ayllapan mew, kiñe challwa eluafiñ.** · **Ayllapan mew amuaymi?** · **Ayllapan ka iñche, kiñe trafkintu dewmaiñ.** (¿dewmayu, porque son dos?)
+- ⚠ Ayllapan: **Iñche ka kiñe rayen eluafiñ. Fey pinge.** · **Wenumañ küpay. Kiñe challwa iyiñ.** (¿iyiñ o iyiyu, si son dos?)
+- ⚠ Liwen ante el cordón del menoko: **Fey trarin... tañi chuchu ka feyti trarin ngülamkefi.** (¿ngülamkefi está bien para «hacer un nudo»? quizá trarikefi)
+- ⚠ Los jefes secretos: **Fütra koypu! Kom rüpü kachüyey. Kewayayu!** (¿«se come las orillas»?) · **Fütra pinda! Kewayayu!**
+- Nombres nuevos: Ñamku, Wenumañ, Ayllapan; los lugares Menoko, Koypu ñi lolo, Rayen lelfün.

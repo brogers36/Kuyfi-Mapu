@@ -404,6 +404,39 @@ M['kr_kuru']=g.rows()
 M['kr2']=dfloor(123);M['kr2_den']=M['kd_den']
 _l=[list(r) for r in M['kr_lof']];_l[0][16]='=';_l[0][17]='=';M['kr_lof']=[''.join(r) for r in _l]   # north (cols 16-17) -> the storm hills
 
+# ============================================================
+# PEWÜN, MORE TO FIND (Dec 12): the spring wetland and the coypu's lodge (Pewün I); the flowering meadow (Pewün II)
+# ============================================================
+_m=[list(r) for r in M['kv_mawida']]
+for x in range(25,32):_m[7][x]='='
+M['kv_mawida']=[''.join(r) for r in _m]                                          # the wet forest opens east, to the wetland
+g=Grid(34,14);g.border()
+g.hline(7,0,9,'=')
+g.rect(10,2,30,11,'~')                                                            # the spring and its reed beds
+for (x,y) in [(10,7),(11,7),(12,6),(13,6),(14,6),(15,7),(16,7),(17,8),(18,8),(19,8),(20,7),(21,7),(22,7),(23,6),(24,6)]:g.put(x,y,'.')   # stepping stones out to the lodge island
+g.rect(25,5,28,8,'.');g.put(26,6,'S')                                             # the island; the lodge's entrance
+g.rect(12,2,14,3,'"');g.rect(20,10,23,11,'"')                                     # reed islets
+g.put(4,3,'I');g.put(7,11,'I');g.put(13,2,'I');g.put(22,11,'I')                  # frogs' pool, the swallows' post, the first flower; the old cord
+g.put(2,2,'C');g.rect(31,1,32,3,'T')
+g.put(12,3,'.');g.put(21,9,'.');g.put(22,9,'.');g.put(22,10,'.')                  # paths onto the islets
+g.scatter('"',8,131,(1,1,9,12))
+M['kv_menoko']=g.rows()
+g=dg(22,11)                                                                       # the coypu's lodge: three logs onto three plates open the gnawed gate
+g.rect(1,1,6,9,'_');g.hline(5,0,7,'_');g.rect(8,1,14,9,'_');g.vline(7,4,7,'_')
+g.rect(16,1,20,9,'_');g.put(15,5,'G')
+g.put(3,3,'B');g.put(3,7,'O');g.put(10,4,'B');g.put(10,2,'O');g.put(12,6,'B');g.put(12,8,'O')
+g.put(20,1,'C');g.put(1,1,'C')
+M['kv_koypu']=g.rows()
+_t=[list(r) for r in M['kf_traf']];_t[0][16]='=';_t[0][17]='=';_t[1][16]='.';_t[1][17]='.';M['kf_traf']=[''.join(r) for r in _t]   # the trafkintu ground opens north
+g=Grid(34,14);g.border()
+g.vline(16,9,13,'=');g.vline(17,9,13,'=')
+g.rect(3,2,30,8,'"')                                                              # the meadow in flower
+g.put(8,4,'I');g.put(17,3,'I');g.put(26,5,'I')                                    # three closed flowers
+g.put(30,11,'I');g.put(2,12,'C')                                                  # the messenger's post
+g.rect(1,1,2,3,'T');g.rect(31,1,32,4,'T');g.rect(4,10,7,12,'T');g.rect(24,10,27,12,'T')
+g.scatter('"',10,133,(1,9,32,12))
+M['kf_rayen']=g.rows()
+
 # reachability of the new overworld maps: every chest, sign, riddle door, fire and exit must be walkable-adjacent from the entry
 def reach(rows,start,extra=''):
     W,H=len(rows[0]),len(rows);walk=set('.,"=_iymgpkSFxhMBOK')|set(extra);seen={start};q=[start]
@@ -413,7 +446,7 @@ def reach(rows,start,extra=''):
             nx,ny=x+dx,y+dy
             if 0<=nx<W and 0<=ny<H and rows[ny][nx] in walk and (nx,ny) not in seen:seen.add((nx,ny));q.append((nx,ny))
     return seen
-for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]:
+for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]:
     r=M[k];seen=reach(r,start,extra)
     for cy,row in enumerate(r):
         for cx,ch in enumerate(row):
