@@ -1,0 +1,127 @@
+Kuyfi Mapu · the wekufü of each season (three each for Pewün, Walüng and Rimü) · prompts for Gemini (Dec 12)
+Attach to every prompt: battle_ifunche.png and battle_ftrangli.png (docs/refs_torre/)
+They are in the game now with placeholder art (re-tinted Game 1 figures). Send the sheets back with these names:
+kachu.png, trayenko.png, kollof.png, fillkun.png, kachilla.png, chakay.png, tapul.png, changle.png, foki.png
+
+#################### PEWÜN (spring) ####################
+
+==============================================================================
+kachu · kachu wekufü, the grass that grows overnight · Pewün I: the fields, the wet forest, the wetland; Pewün II: the meadow
+==============================================================================
+Game note (not part of the prompt): It grows back a little every turn, and once it sows its seeds and another one sprouts. Cut it down fast.
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (kachu wekufü, the grass that grows overnight): A clump of wild spring grass that has stood up and walks: a body of long, thick green blades bundled like a sheaf, two stubby legs of matted roots with clods of wet earth, two arms of twisted grass ending in grabbing tufts. Two small round dark eyes peer out from deep in the blades, and a wide, toothless mouth. Seed heads nod on top like a crown, and a few loose seeds float off it. Colours: fresh spring greens, yellow-green tips, brown roots and earth, pale gold seeds. In the second cell the blades sway the other way and more seeds have blown off.
+
+Size: about 50 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (as described) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta anywhere in the creature.
+
+==============================================================================
+trayenko · trayenko wekufü, the spring torrent · Pewün I: the flooded river, the fields, Mangiñ's cave; Pewün II: Koylatufe's hollow
+==============================================================================
+Game note (not part of the prompt): A torrent of meltwater with a face. When it is cut to half its strength it parts like water against a stone and runs on as two.
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (trayenko wekufü, the spring torrent): A small, upright rush of brown-green floodwater shaped like a leaning wave, foaming white at the top like a crest of hair, with a face in the water: two round white eyes and a wide open mouth pouring water. Its body is full of things the flood carries: a twig, a leaf, a pebble, a little fish. At the bottom it splashes outward instead of having feet. Colours: muddy teal and brown-green water, white foam, pale blue highlights, dark brown twig. In the second cell the wave has curled further forward and the splash has changed.
+
+Size: about 54 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (as described) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta anywhere in the creature.
+
+==============================================================================
+kollof · kollof wekufü, the tangle of cochayuyo · Pewün II: the coast of the trafkintu, Koylatufe's hollow
+==============================================================================
+Game note (not part of the prompt): A tangle of the thick brown kelp of the Chilean coast. It coils around Liwen and drags her out of cover.
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (kollof wekufü, the tangle of cochayuyo): A heaving tangle of cochayuyo (the thick, rubbery, olive-brown bull kelp of the Chilean coast): long, flat, leathery straps knotted into a rough body with a round holdfast "head" of root-like grips, two long straps reaching forward like arms, the ends frayed. Two small yellow eyes glint from between the straps. Wet sand, a broken shell and a strand of foam cling to it. Colours: olive, dark amber and brown kelp, wet highlights, yellow eyes, pale sand. In the second cell the two arm-straps have lashed forward and curled.
+
+Size: about 56 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (as described) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta anywhere in the creature.
+
+#################### WALÜNG (summer) ####################
+
+==============================================================================
+fillkun · fillkun wekufü, the lizard of the hot stones · Walüng I: the fields, the dry plain; Walüng II: the veranada, the crag
+==============================================================================
+Game note (not part of the prompt): It darts under a stone and comes out biting; when the sun shines, it basks and heals.
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (fillkun wekufü, the lizard of the hot stones): A long, lean lizard the size of a dog, raised on its front legs on a flat warm stone: scaly back in green-bronze with a row of small spines, a pale yellow belly, a long whip of a tail curled behind, a pointed head with a gold eye and a flicking forked tongue. Heat shimmers off the stone under it (the stone is part of the figure). Colours: green-bronze and olive scales, yellow belly, gold eye, grey stone. In the second cell it has lowered its head and its tail has flicked.
+
+Size: about 40 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (as described) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta anywhere in the creature.
+
+==============================================================================
+kachilla · kachilla wekufü, the sheaf from the burnt fields · Walüng I: the fields, the dry plain, Lüpümfe's hollow; Walüng II: Fitruñ's chimney
+==============================================================================
+Game note (not part of the prompt): A sheaf of wheat from the fields the Burner set alight. It shakes its smouldering chaff over you, and the chaff burns for three turns.
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (kachilla wekufü, the sheaf from the burnt fields): A tall, bound sheaf of golden wheat that walks: ears of grain bowing over the top like a shaggy head, the band of straw around its middle like a belt, the stalks spread at the bottom into two legs. The ears at the top are charred black and glow orange at the edges, with thin smoke and a few sparks of burning chaff drifting off them. Two ember-orange eyes under the bowed ears. Colours: wheat gold and straw yellow, black char, glowing orange and red embers, grey smoke. In the second cell it has shaken itself and more sparks fly.
+
+Size: about 58 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (as described) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta anywhere in the creature.
+
+==============================================================================
+chakay · chakay wekufü, the ball of thorns · Walüng I: the dry plain; Walüng II: the veranada, the condor's crag
+==============================================================================
+Game note (not part of the prompt): A ball of chacay branches that rolls with the hot wind. Strike it and its thorns strike back.
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (chakay wekufü, the ball of thorns): A round, rolling ball of dry, grey-brown thorny branches (the chacay shrub of the Andean steppe), like a tumbleweed bristling with long sharp spines, with a few tiny hard green leaves and small pale flowers still on it. Deep inside the tangle, two narrow white eyes. Dust kicks up behind it as if it has just rolled in. Colours: grey-brown and silver branches, dark thorns, a little green, pale cream flowers, sandy dust. In the second cell it has rolled a little (the branches turned) and the dust has moved.
+
+Size: about 46 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (as described) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta anywhere in the creature.
+
+#################### RIMÜ (autumn) ####################
+
+==============================================================================
+tapul · tapül wekufü, the swirl of dead leaves · Rimü II: the storm hills, the bad echo's passage
+==============================================================================
+Game note (not part of the prompt): A swirl of autumn leaves. It flies; when it is struck, it scatters into leaves for a turn and then gathers again.
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (tapül wekufü, the swirl of dead leaves): A whirling column of dead autumn leaves (red, orange, yellow and brown) spinning upward into a vague, hooded shape, with a long thin face sketched in the swirl: two slanted dark eye-holes and a howling mouth. Twigs and a few acorn-like seeds caught in it; long trailing wisps of leaves instead of legs. It hovers; nothing touches the ground. Colours: rust red, orange, gold, brown, a pale grey wind between the leaves. In the second cell the leaves have turned in the spin and some have flown off.
+
+Size: about 48 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (as described) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta anywhere in the creature.
+
+==============================================================================
+changle · changle wekufü, the mushroom of the rains · Rimü I: the lof, Llalliñ's passage; Rimü: the ravine, the pewen forest; Rimü II
+==============================================================================
+Game note (not part of the prompt): A mushroom of the autumn rains. Its spores bring sleep: Liwen yawns and her mouth closes (no -yu for two turns).
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (changle wekufü, the mushroom of the rains): A squat, walking mushroom with a wide, pale coral-and-cream cap branched like a small coral (the changle of the southern forests), a thick white stalk for a body, two stubby root feet, and a sleepy face on the stalk: heavy-lidded eyes and a small open yawning mouth. A soft cloud of glittering pale spores drifts off the cap. Damp moss and a fallen leaf at its feet (part of the figure). Colours: coral, cream and pale orange cap, white stalk, soft lilac and white spores, green moss. In the second cell it has yawned wider and the spore cloud is bigger.
+
+Size: about 44 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (as described) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta anywhere in the creature.
+
+==============================================================================
+foki · foki wekufü, the knot of voqui vine · Rimü I: the lof, Llalliñ's passage; Rimü: the ravine, the pewen forest
+==============================================================================
+Game note (not part of the prompt): A knot of voqui vine that drops from the trees. It binds your arms, and your blows lose strength for two turns.
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The creature (foki wekufü, the knot of voqui vine): A living knot of voqui (the long, tough climbing vine of the southern forest that baskets are woven from): many dark brown and grey-green vines twisted together into a hunched body, hanging from a loop of vine above it as if it has just dropped from a branch, with two long vines reaching forward ending in curling tendrils like grabbing fingers. Small leaves on the vines turned autumn yellow. Two pale green eyes in the knot. Colours: dark brown and grey-green vines, autumn yellow leaves, pale green eyes. In the second cell the two reaching vines have curled tighter and the body has swung.
+
+Size: about 60 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (as described) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta anywhere in the creature.
