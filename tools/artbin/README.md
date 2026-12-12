@@ -8,3 +8,7 @@ Every picture in Kuyfi Mapu, on contact sheets, in the format of Kewün Newen's 
 4. `NODE_PATH=... node build.js`: writes `Kuyfi_Mapu_arte.docx` (green Arial).
 
 Paths to the two repos are set at the top of `ext.py`, `maps.js` and `sheets.py`.
+
+## The art bin page (claude.ai artifact "Kuyfi Mapu art bin", slug b9bccdf7-9a2e-4d4a-8983-56dd4971d25a)
+
+After steps 1 and 2 above, `python3 site.py` writes `site/` (`items.json`, `hero.webp`, `i/*.png|webp`); copy `site_index.html` to `site/index.html` and republish the folder to the same artifact (publish_files, mode patch, at most 256 files per call).
