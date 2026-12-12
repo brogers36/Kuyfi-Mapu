@@ -13,6 +13,8 @@ Status: Brandon's outline, written down. Nothing here is built yet. Items marked
 - **The kuku comes along** (Brandon, Dec 11): she grabs the hero as they pass through the present and is carried into the future with them. Her song shields the hero from Ngoymatulfe's attacks in time while they travel through the passage between times.
 - **The kuku says "Dungupe"** (Brandon, Dec 11). She is the daughter of Ayün's daughter, the one the revelation in Kuyfi kuyfi names, so the line in `kzTruth` stays as written. The hero's part is to get the kuku to where she has to be to speak.
 - **Kallfüray is the ninth voice** (Brandon, Dec 11).
+- **The huge boss is the tower, Fütra Langümkewünfe, the size of the city** (Brandon, Dec 11). The players climb it and fight its parts to bring it down; the climb is what gives Ngoymatulfe time to scatter the oaths.
+- **The kuku is an oracle in the third game** (Brandon, Dec 11): the one the player consults about time, not a party member.
 - **The ending sets up the third game** (Brandon, Dec 11): in future Santiago, Ngoymatulfe doesn't fight the pair itself. It sends a huge boss at them, and while they fight it, it scatters the oaths through time, spreading its influence so that it can't be beaten in any single period.
 
 ## The sequence
@@ -23,14 +25,29 @@ Status: Brandon's outline, written down. Nothing here is built yet. Items marked
 4. **The first form.** A fog that has not yet taken shape, so it changes its battle form; it has no voice yet; the full song beats it.
 5. **Gone from the past and the present.** Ngoymatulfe no longer exists in the distant past or in the player's present. The oaths it moved hold it in the future, and that pulls the player toward future Santiago.
 6. **The pass through the present.** The kuku is singing the song, and it pulls the player in just long enough for them to see that Liwen is their kuku. She grabs hold of them and is torn into the future with them. Her song shields the hero from Ngoymatulfe's attacks along the way.
-7. **Future Santiago.** The hero and the kuku confront Ngoymatulfe. It sends a huge boss at them instead of fighting.
-8. **The scattering.** During that fight Ngoymatulfe scatters the oaths through time.
+7. **Future Santiago.** The hero and the kuku confront Ngoymatulfe. Instead of fighting, it raises the tower over the city.
+8. **The climb and the scattering.** The pair climb the tower and break it part by part (below). All the while, Ngoymatulfe is scattering the oaths through time, and the player can see it happen.
 9. **Dungupe and the ninth voice.** ⚠ Placement to confirm (see below): the kuku says "Dungupe" to Kallfüray, whose voice is freed and joins the song as the ninth voice.
 10. **The end of Kuyfi Mapu.** Ngoymatulfe survives, spread through time: the third game.
 
 ## Open questions
 
 - ⚠ **Where Dungupe falls, and what it wins.** The revelation says that if Kallfüray's voice answered, "the centre ring would come loose, and all those wound on top of it". If Dungupe came before the scattering, it would undo every oath at once and end Ngoymatulfe in Kuyfi, which the third game can't allow. A reading that fits: the scattering is Ngoymatulfe's answer to exactly that danger. It strips the other oaths off the centre ring and flings them through time, so when the kuku reaches the ring and says "Dungupe", only Kallfüray's oath comes loose. Her voice is freed and becomes the ninth voice, and Ngoymatulfe loses the only voice it ever had, but the scattered oaths are no longer wound on hers. That gives Kuyfi a real victory (Kallfüray freed, the song whole) and leaves the third game its task (each scattered oath must be answered in its own time, by its own family). Order within the last act: the huge boss is fought → the scattering happens during it → the hero gets the kuku to the centre ring → Dungupe → the ninth voice.
-- ⚠ **The huge boss.** Not yet named. One option already drawn: the tower, Fütra Langümkewünfe, grown city-sized in the future (Gemini art exists). Using her would put Kallfüray's face at the top of the fight and make the hero's goal literal: get the kuku up the tower. The alternative is a new boss with no tie to the oath, which keeps the tower for the third game.
-- ⚠ **The kuku in the third game:** temporal consultant (oracle) or permanent party member. As a party member she brings the song as a battle role (a shield against attacks in time, which the hybrid system can carry as her role word or Newen) and keeps the trilogy's first relationship on screen. As an oracle she stays the one who knows, and her voice stays precious instead of a combat resource; it also leaves room for a younger party. Brandon to choose; either fits what Kuyfi sets up.
 - ⚠ **How the attacks in time play.** Step 6 could be a short sequence in the passage between times: Ngoymatulfe's attacks come in, and the kuku's song keeps the hero whole. If it is a battle, it could be a fight where the hero acts and the kuku sings each turn (her shield as a standing effect), without the risk of a game over.
+
+## The tower over future Santiago (proposal for Brandon)
+
+**What it looks like.** The same figure as the Gemini sheet (`art/unplaced/futra_langum_front.png`), scaled up until it is the skyline. Its lower coils wind through the city like an elevated highway, ringing whole blocks, and its base is a spiral of stone and bronze rings sunk into the Mapocho. The two arms come down on the hills: one hand closed over Cerro Santa Lucía, the other spread across the side of San Cristóbal, fingers longer than avenues. The torso stands above the glass towers, taller than the tallest of them, with violet fire leaking from the cracks at its shoulders and the city's lights reflected in its bronze bands. The great rings of the crown turn slowly above the clouds, like an armillary sphere the size of a neighbourhood, and in the centre, in its violet ring, Kallfüray's face, mouth open, looking down at the city. The three cracked spheres of the sheet (the pale moon, the gold crescent, the violet crystal) circle it, each wide as a plaza. The Andes, snowy, behind everything. Every ring is inscribed; seen up close, the inscriptions are the oaths.
+
+**What the climb is.** A vertical dungeon in five stages, each a map plus a fight with one part of the tower:
+1. **The coils (the base).** Walk the rings that wind through the streets. Fight: the lowest rings, which close like jaws. Breaking them makes the tower lean.
+2. **The hands.** Climb Santa Lucía and San Cristóbal to the two hands. Each hand is a fight (one grabs, one crushes); when both let go, the arms become the bridges up to the body.
+3. **The arms and shoulders.** Cross the arms through the bronze bands. Fight: the violet fire at the shoulder vents.
+4. **The spheres.** On the way up the spheres pass close. Each one is an oath being carried off into time: when the pair reach one, it cracks open and is gone. This stage is where the player sees the scattering happen and can't stop it. One sphere could be fought and still escape, so the loss is felt.
+5. **The crown.** The rings around the face. The last fight, while the kuku sings to keep the hero whole; it ends when the hero brings her to the centre ring and she says "Dungupe".
+
+**Fitting it to the lore** ⚠. Kuyfi kuyfi says fighting the tower doesn't work, because she still means what she said and the fog gathers again. That holds for Kallfüray's oath, and the climb doesn't need to contradict it: as Ngoymatulfe pulls the other oaths out to scatter them, the body they leave behind is stone without an oath in it, and stone can be broken. The fights break that hollow body; only "Dungupe" frees the centre. Each part that falls is one the player saw empty out.
+
+**The kuku in the climb.** She can't fight; the hero fights and she sings every turn (a standing shield in the party menu), which also carries her shield through the passage between times into the climb.
+
+**Art this needs.** One establishing illustration (prompt in `docs/gemini_prompts_torre_futuro.txt`), then, once the climb is approved: battle sprites for the five parts (coil ring, two hands, shoulder fire, a sphere, the crown) and a city-tower tileset for the five maps.
