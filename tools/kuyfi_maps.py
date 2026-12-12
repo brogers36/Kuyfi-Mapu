@@ -486,6 +486,30 @@ for (x,y) in [(1,1),(2,1),(21,1),(22,1),(1,10),(22,10)]:g.put(x,y,'T')
 g.put(15,6,'I');g.put(8,6,'I')                                                    # the cords in its branches; the store at its roots
 M['kr_kuyfi']=g.rows()
 
+
+# ============================================================
+# EACH SEASON PROPERLY DEVELOPED (Dec 12): more people in summer and autumn; a second floor for each later dungeon
+# ============================================================
+_k=[list(r) for r in M['kw_kellu']]
+for (x0,y0) in [(7,2),(29,4)]:
+    for dy in range(2):
+        for dx in range(3):_k[y0+dy][x0+dx]='R'                                   # two more family rukas (doors 8,3 and 30,5)
+M['kw_kellu']=[''.join(r) for r in _k];M['kw_ruka3']=G1['l_trawun'];M['kw_ruka4']=G1['l_ruka1']
+_l=[list(r) for r in M['kr_lof']]
+for dy in range(2):
+    for dx in range(3):_l[4+dy][25+dx]='R'                                        # a family getting ready for winter (door 26,5)
+M['kr_lof']=[''.join(r) for r in _l];M['kr_ruka5']=G1['l_trawun']
+def sfloor(seed):                                                               # the second floor: two blocks onto two plates raise a gate; a word opens the last door
+    r=random.Random(seed);g=dg(22,11)
+    g.rect(1,1,9,9,'_');g.hline(5,0,10,'_');g.rect(11,1,17,9,'_');g.rect(19,1,20,9,'_')
+    xs=r.sample([2,3,4,6,7,8],2)
+    for x in xs:g.put(x,3,'B');g.put(x,7,'O')
+    g.put(10,5,'G');g.put(18,5,'K');g.put(20,9,'S');g.put(20,1,'C');g.put(13,2,'C')
+    for (x0,y0) in [(12,6),(15,3)]:
+        if r.random()<.6:g.rect(x0,y0,x0+1,y0+1,'%')
+    return g.rows()
+for i,k in enumerate(['kv1b','kf1b','kw1b','kw2b','kr1b','kr2b']):M[k]=sfloor(151+2*i)
+
 # reachability of the new overworld maps: every chest, sign, riddle door, fire and exit must be walkable-adjacent from the entry
 def reach(rows,start,extra=''):
     W,H=len(rows[0]),len(rows);walk=set('.,"=_iymgpkSFxhMBOK')|set(extra);seen={start};q=[start]
@@ -495,7 +519,7 @@ def reach(rows,start,extra=''):
             nx,ny=x+dx,y+dy
             if 0<=nx<W and 0<=ny<H and rows[ny][nx] in walk and (nx,ny) not in seen:seen.add((nx,ny));q.append((nx,ny))
     return seen
-for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kr_rupu',(32,6),'K'),('kr_pewen',(4,13),''),('kr_kuyfi',(11,11),''),('kw_pilwa',(1,5),'L'),('kw_manke',(8,13),''),('kw_kellu',(21,6),''),('kw_pewen',(8,1),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]:
+for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kr_rupu',(32,6),'K'),('kr_pewen',(4,13),''),('kr_kuyfi',(11,11),''),('kw_pilwa',(1,5),'L'),('kw_manke',(8,13),''),('kw_kellu',(21,6),''),('kw_pewen',(8,1),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]+[(k,(1,5),'GK') for k in ['kv1b','kf1b','kw1b','kw2b','kr1b','kr2b']]+[('kw_kellu',(16,1),''),('kr_lof',(33,7),'')]:
     r=M[k];seen=reach(r,start,extra)
     for cy,row in enumerate(r):
         for cx,ch in enumerate(row):
