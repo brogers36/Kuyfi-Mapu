@@ -692,3 +692,12 @@ Mapudungun nuevo en `src/kuypewun2.js`, todo por revisar:
 - ⚠ Liwen ante el cordón del menoko: **Fey trarin... tañi chuchu ka feyti trarin ngülamkefi.** (¿ngülamkefi está bien para «hacer un nudo»? quizá trarikefi)
 - ⚠ Los jefes secretos: **Fütra koypu! Kom rüpü kachüyey. Kewayayu!** (¿«se come las orillas»?) · **Fütra pinda! Kewayayu!**
 - Nombres nuevos: Ñamku, Wenumañ, Ayllapan; los lugares Menoko, Koypu ñi lolo, Rayen lelfün.
+
+## Walüng, más para encontrar (12 dic.)
+Mapudungun nuevo en `src/kuywalung2.js`, todo por revisar:
+- ⚠ Kalfüleo y los números: **Kachilla ngünenmay...** («el trigo me engañó»; ¿ngünenmaenew?) · **Tunten?** · **Kom, tunten?** · kechu, pura, mari epu, epu mari kechu · **Epu mari kechu! Kimeyu ta.** · **Mari kofke ngelay, pero kom kofke küme ngey.**
+- ⚠ Kurümañ, -we-la- y petu: **Iñche pürawelan.** · **Kurümañ pürawelay.** · **Iñche petu püran.** · **Fey mew, mañke ñi kura mew amuaymi.** · **Tañi chaw ñi pichun... petu müley tañi ruka mew.** · **Tañi chaw feyti kura mew pürakefuy. Iñche ka, kuyfi.**
+- ⚠ Las cuatro caras: **Kiñe antü: liwen, rangi antü, konün antü, pun.** (¿rangi antü y konün antü como se dicen en la zona?)
+- ⚠ La anciana que no habla: **Dungunolu papay ñi trarin.** («el nudo de la anciana que no habla») · Nawel: **Iñche ka.**
+- ⚠ Los jefes secretos: **Fütra dewü! Kom kachilla iyey. Kewaiñ!** · **Fütra mañke! Kewaiñ!**
+- Nombres y lugares nuevos: Kalfüleo, Kurümañ; Pilwa (el granero; ¿pilwa es la palabra?), Mañke ñi kura.

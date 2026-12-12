@@ -437,6 +437,30 @@ g.rect(1,1,2,3,'T');g.rect(31,1,32,4,'T');g.rect(4,10,7,12,'T');g.rect(24,10,27,
 g.scatter('"',10,133,(1,9,32,12))
 M['kf_rayen']=g.rows()
 
+# ============================================================
+# WALÜNG, MORE TO FIND (Dec 12): the granary (Walüng I); the condor's crag (Walüng II)
+# ============================================================
+_k=[list(r) for r in M['kw_kellu']]
+for (x,y) in [(20,4),(21,4),(22,4),(20,5),(21,5),(22,5)]:_k[y][x]='R'                 # the granary, by the road (door 21,5)
+for (x,y,c) in [(30,2,'I'),(14,6,'I'),(32,9,'I')]:_k[y][x]=c                          # three piles of sheaves to count
+M['kw_kellu']=[''.join(r) for r in _k]
+g=dg(22,11)                                                                           # the granary: two keys, two locks, one sack to shove
+g.rect(1,1,6,9,'_');g.hline(5,0,6,'_');g.put(7,5,'L')
+g.rect(8,1,14,9,'_');g.put(15,5,'L');g.rect(16,1,20,9,'_')
+g.put(1,1,'k');g.put(12,9,'%');g.put(14,9,'%');g.put(13,8,'B');g.put(13,9,'k')        # the second key, in a nook behind a sack
+g.put(3,8,'B');g.put(10,2,'B')                                                        # sacks lying about
+g.put(20,1,'C');g.put(16,9,'C')
+M['kw_pilwa']=g.rows()
+_p=[list(r) for r in M['kw_pewen']];_p[0][8]='=';_p[0][9]='=';_p[5][6]='I'            # the veranada opens north, to the crag; an empty shelter
+M['kw_pewen']=[''.join(r) for r in _p]
+g=Grid(34,14);g.border()
+g.vline(8,10,13,'=');g.vline(9,10,13,'=')
+for (x,y,w,h) in [(1,1,5,3),(12,7,5,3),(20,9,6,3),(26,1,5,3),(2,11,3,2)]:g.rect(x,y,x+w-1,y+h-1,'#')
+g.put(29,8,'I');g.put(16,2,'I');g.put(3,6,'I');g.put(12,11,'I')                      # the four faces: morning, noon, sunset, night
+g.put(32,1,'C');g.rect(31,11,32,12,'T')
+g.scatter('"',6,137,(1,1,32,12))
+M['kw_manke']=g.rows()
+
 # reachability of the new overworld maps: every chest, sign, riddle door, fire and exit must be walkable-adjacent from the entry
 def reach(rows,start,extra=''):
     W,H=len(rows[0]),len(rows);walk=set('.,"=_iymgpkSFxhMBOK')|set(extra);seen={start};q=[start]
@@ -446,7 +470,7 @@ def reach(rows,start,extra=''):
             nx,ny=x+dx,y+dy
             if 0<=nx<W and 0<=ny<H and rows[ny][nx] in walk and (nx,ny) not in seen:seen.add((nx,ny));q.append((nx,ny))
     return seen
-for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]:
+for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kw_pilwa',(1,5),'L'),('kw_manke',(8,13),''),('kw_kellu',(21,6),''),('kw_pewen',(8,1),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]:
     r=M[k];seen=reach(r,start,extra)
     for cy,row in enumerate(r):
         for cx,ch in enumerate(row):
