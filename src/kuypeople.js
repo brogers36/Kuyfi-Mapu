@@ -129,3 +129,18 @@ for(const a in KY_FLOOR2){const f=KY_FLOOR2[a],A=MAPS[a];if(!A||!KYROWS[f.b])con
 for(const a in KY_FLOOR2)KY_FLOOR2[a].k.gram=1;
 /* two enemies of the summer maps were standing inside trees */
 for(const [id,x0,y0,x1,y1] of [['kw_kellu',26,2,24,2],['kw_pewen',12,12,14,12]]){const e=(MAPS[id].ents||[]).find(e=>e.kind==='enemy'&&e.x===x0&&e.y===y0);if(e){e.x=x1;e.y=y1}}
+
+/* ---------------- the secrets of each chapter, counted in Küdaw as Pukem's are ---------------- */
+{const f=k=>()=>!!ksF()[k];
+Object.assign(KS_LIST,{
+  'Pewün I':['ky_sb3','ky_sb9','t:kv_mawida:27,2','t:kv_leufu:31,11','t:kv_menoko:2,2','kv_fstone','kv_appr_done'].map(f),
+  'Pewün II':['ky_sb4','ky_sb10','t:kf_lafken:27,2','t:kf_rayen:2,12','kf_msg_done'].map(f),
+  'Walüng I':['ky_sb5','ky_sb11','t:kw_pampa:4,2','t:kw_pampa:31,12','kw_count_done','kw_bread_done','kw_birds_done'].map(f),
+  'Walüng II':['ky_sb6','ky_sb12','t:kw_pewen:32,13','kw_herder_done','kw_kid_done'].map(f),
+  'Rimü I':['ky_sb7','ky_sb13','t:kr_ruka1:11,2','t:kr_ruka3:11,2','t:kr_rupu:3,5','kr_roof_done','kr_help_done'].map(f),
+  'Rimü II':['ky_sb8','ky_sb14','t:kr_kuru:30,6','t:kr_kuru:2,12','t:kr_pewen:2,12','kr_lizard_done','kr_pewen_done'].map(f)})}
+var KS_SHOW={'Pewün I':F=>!!F.ky_pewun,'Pewün II':F=>!!F.ky_pewun1_done,'Walüng I':F=>!!F.ky_walung,'Walüng II':F=>!!F.ky_walung1_done,'Rimü I':F=>!!F.ky_rimu,'Rimü II':F=>!!F.ky_rimu1_done};
+/* the seasons' quest lists are built fresh (src/kuypewun.js), which dropped the secrets line after winter: add it back at the end */
+{const _ql=questLines;questLines=function(){const ls=_ql.apply(this,arguments);const F=ksF();if(!F.liwen||ls.some(l=>l&&/Secretos/.test(l.m||'')))return ls;
+  const parts=Object.keys(KS_LIST).filter(ch=>ch==='Pukem I'||(KS_SHOW[ch]?KS_SHOW[ch](F):ch==='Pukem II'&&F.kq_arc2)).map(ch=>{const [n,t]=ksCount(ch);return ch+' '+n+'/'+t});
+  const G2=[];for(let i=0;i<parts.length;i+=2)G2.push(parts.slice(i,i+2).join(' · '));G2.forEach((g,i)=>ls.push(L('',(i?'✦ ':'✦ Secretos · ')+g,'Cosas escondidas: nichos, cofres, cosas enterradas, voces, gente que necesita ayuda. No todas se ven a la primera.','Hidden things: nooks, chests, buried things, voices, people who need help. Not all of them show at first sight.')));return ls}}

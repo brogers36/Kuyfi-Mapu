@@ -159,5 +159,5 @@ const KS_LIST={
     ()=>ksF()['t:k_wlof:31,2'],()=>ksF()['t:kt1:11,9'],()=>ksF().ks_5,()=>ksF().ks_6,()=>ksF().ks_7,()=>ksF().ks_8,()=>ksF().ks_9]};
 function ksCount(ch){const l=KS_LIST[ch];return [l.filter(f=>f()).length,l.length]}
 {const _ql=questLines;questLines=function(){const ls=_ql.apply(this,arguments);const F=ksF();if(!F.liwen)return ls;
-  const parts=Object.keys(KS_LIST).filter(ch=>ch==='Pukem I'||F.kq_arc2).map(ch=>{const [n,t]=ksCount(ch);return ch+' '+n+'/'+t});
+  const parts=Object.keys(KS_LIST).filter(ch=>ch==='Pukem I'||(typeof KS_SHOW!=='undefined'&&KS_SHOW[ch]?KS_SHOW[ch](F):ch==='Pukem II'&&F.kq_arc2)).map(ch=>{const [n,t]=ksCount(ch);return ch+' '+n+'/'+t});
   ls.push(L('','✦ Secretos · '+parts.join(' · '),'Cosas escondidas: nichos, cofres, cosas enterradas, voces. No todas se ven a la primera.','Hidden things: nooks, chests, buried things, voices. Not all of them show at first sight.'));return ls}}

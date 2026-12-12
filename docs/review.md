@@ -713,3 +713,19 @@ Mapudungun nuevo en `src/kuyrimu2.js`, todo por revisar. El tema sale de lo que 
 - ⚠ Ayün: la revelación se hace casi toda en castellano/inglés a propósito (ella no habla). Revisar si el tono es el correcto, y si «setenta años» calza con la cronología.
 - Nombres y lugares: Ngürü ñi rüpü (la quebrada del zorro), Pewen mawida, Kuyfi pewen (el pewen viejo). En el pewen viejo no se pelea ni se recoge.
 - Cambio: Fütra aliwen (Walüng II) ya no es un pewen; ahora es un koyam muerto con un wekufü dentro (nuevo arte pendiente, prompt en gemini_prompts_secretos.txt).
+
+## Cada estación bien desarrollada (12 dic.)
+Cuatro cambios: (1) nueve wekufü nuevos, tres por estación (`src/kuywekufu.js`); (2) los dos lof de Pukem cambian con el año (`src/kuylof.js`); (3) más gente en Walüng y Rimü, y un segundo piso con una puerta de gramática en las seis cuevas de los jefes (`src/kuypeople.js`); (4) Küdaw cuenta los secretos de cada capítulo. Todo el Mapudungun nuevo está por revisar.
+- ⚠ Los nombres de los wekufü: **kachu** (pasto), **trayenko** (torrente), **kollof** (cochayuyo), **fillkun** (lagartija), **kachilla** (trigo), **chakay** (el arbusto), **tapül** (hoja), **changle** (el hongo), **foki** (el voqui). ¿Están bien como nombres de wekufü, y la grafía?
+- ⚠ Sus costumbres para Kimün (-ke-): **Mapu mew tripakey** · **Leufü mew lefkey** · **Lafken mew tripakey** · **Kura mew tripakey** · **Antü mew küpakey** · **Kürüf mew lefkey** · **Rimü mew nagtukey** · **Mawün mew tripakey** · **Aliwen mew nagtukey**.
+- ⚠ Los lof en el año (una línea por persona y estación). Las formas nuevas: **Wütrelay!** («ya no hace frío»; ¿o wütrewelay?) · **Pukem küpayay.** · **Fentren antü! / Fentren kachilla! / Fentren lawen!** · **We kofke.** · **Rayen! / Tapül!** · **Pewün mew epewkelan.** (¿se dice que los epew no se cuentan en primavera y verano? lo escribí como costumbre; revisar si es correcto culturalmente) · **Rimü küpay. Epewaiñ!** · **Ufisa koñiy.** (¿koñi para «parir» de animales?) · **Ufisa amuay. / Ufisa wiñotuy.** · **Ülkantuaiñ.** · **Kümelkalen!** · **Tañi füta epewkey / kudawkey / dungukey.** · **Tañi ñuke ngürekakey.** · **Küme rüpü!** · **Kütral wiñotuy.** · **Mawün mew / Leufü mew / Tapül mew awkantuken!** · **Wau!**
+- ⚠ Walüng I, la panadera (-iñ): **We kofke!** · **iyaiñ** (distractores iyayu, iyan, iyay).
+- ⚠ Walüng I, los niños y los tordos (-mün y -mu): **Üñüm! Fentren üñüm!** · **amumün**, luego **amumu** · **Üñüm amuy!** (¿üñüm para «pájaro»?)
+- ⚠ Walüng I, el viejo que trenza: **Kuyfi kom kudawkeiñ.** · La madre: **Tañi füta kachilla trülkey.** (¿trülkey para «trillar»? no estoy seguro de la palabra) · La abuela: **Walüng mew rume antü.**
+- ⚠ Walüng II, la niña del cabrito (-we-la- y petu): **Tañi pichi kapüra kutrani.** (kapüra, préstamo) · **kutranwelay** (distractores **petu kutrani**, **kutranlay**).
+- ⚠ Walüng II: **Tromü pengey.** · **Pun mew wangülen pengekey.**
+- ⚠ Rimü, el techo (-pa-): **Mawüayay...** (¿o mawüñmayay?) · **tripapange** (distractores tripamenge, tripange, tripapan) · **Mawüle, küme!**
+- ⚠ Rimü, la abuela y la nieta (-chi): **Ngülliw katrüaiñ.** (¿katrü- para «pelar»? creo que no; buscar el verbo) · **kelluchi** (distractores kellunge, kelluiñ, kellun).
+- ⚠ Rimü: **Ngülliw!** · **We ruka.** · **Pukem küpayay.**
+- ⚠ Las puertas de gramática de los segundos pisos: **Mawün ngelay.** (mawünpe) · **Trafkintuaiñ.** (eluaeyu) · **Liwen, Nawel ka eymi.** (amuiñ) · **Pengelay ti rüpü.** (pengepe) · **Kiñe epew...** (ngürü küparkey) · **Kom dungu wiñotukey.** (küpalan).
+- Nombres nuevos: Kofkefe (la panadera), la ruka de Kalfüleo, «Kiñe papay ñi ruka», «Kiñe familia ñi ruka».
