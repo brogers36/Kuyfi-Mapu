@@ -87,7 +87,7 @@ const KY_WP={
 const kyWpBoss=()=>!!(B&&S.flags&&S.flags.ky_open&&aliveE().find(e=>ET[e.t].boss&&e.hp>0));
 function kyWpOpt(en){const cd=B.wpCd>0;return{m:'Weupin',g:cd?(en?'it is still answering: '+B.wpCd+' more turn'+(B.wpCd>1?'s':''):'todavía contesta: '+B.wpCd+' turno'+(B.wpCd>1?'s':'')+' más'):(en?'answer what the wekufü says':'contéstale lo que dice el wekufü'),v:'kywp',dis:cd}}
 function kyWeupin(){const en=S.gloss==='en',bo=aliveE().find(e=>ET[e.t].boss&&e.hp>0),back=()=>B.actor==='pt'?kyLiwenMenu():battleMenu();if(!bo)return back();
-  if(bo.t==='langum'){B.wpCd=2;return say([L('Kallfüray','Dungulayay ñi pichikeche.','…','…'),N('Le contestas, pero no te oye. Su juramento no es contigo: es con ella misma, con sus hijos.','You answer her, but she does not hear you. Her oath is not with you: it is with herself, with her children.')],enemyPhase)}
+  if(bo.t==='langum'){B.wpCd=2;return say([L('Kallfüray','Dungulayay tañi pichikeche.','…','…'),N('Le contestas, pero no te oye. Su juramento no es contigo: es con ella misma, con sus hijos.','You answer her, but she does not hear you. Her oath is not with you: it is with herself, with her children.')],enemyPhase)}
   const W=KY_WP[bo.t]||KY_WP._,h=!!S.hints,spk=B.actor==='pt'?B.pt.name:S.name;
   const opts=kyShuf([W.a,...W.w]).map(x=>({m:x,g:h?W.g[x][en?1:0]:'',v:x}));
   say([Object.assign(L(bo.label,W.c,h?W.ce[0]:'',h?W.ce[1]:''),{fx:()=>{bo.lunge=10;sfx('bad')}})],()=>choose({m:W.c,es:'Contéstale, por ti.',en:'Answer it, for yourself.'},opts,x=>{B.wpCd=2;

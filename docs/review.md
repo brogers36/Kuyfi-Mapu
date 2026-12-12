@@ -641,4 +641,4 @@ Mapudungun nuevo en `src/kuyhybrid.js`, todo por revisar:
   - Fütra tromü: **Pelaymi.** → **Pen.** (Pelan. / Pey.)
   - Mangiñ: **Kom yeafiñ.** → **Yelayaymi.** (Yelayan. / Yeaymi.) (¿hace falta -fi- en la respuesta: yelayafimi?)
   - Fütra kuchifilu: **Llükaymi.** → **Llükalan.** (Llükan. / Llükalaymi.)
-  - Kallfüray (la pelea del juramento, sin respuesta posible): **Dungulayay ñi pichikeche.** (¿tañi en su boca: «mis niños no hablarán»?)
+  - Kallfüray (la pelea del juramento, sin respuesta posible): **Dungulayay tañi pichikeche.** («mis niños no hablarán»)
