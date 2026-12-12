@@ -1,0 +1,42 @@
+Kuyfi Mapu · Nawel's own sprites · prompts for Gemini (Dec 12)
+Do them in order, each in a new Gemini chat: first the walking sheet, then the battle sheet with the walking sheet attached.
+Send them back as nawel_walk.png and nawel_battle.png.
+
+==============================================================================
+1 · nawel_walk.png · the walking sheet
+==============================================================================
+Attach: ref_walk_hero.png (the hero's walking sheet: the size, proportions and finish to match).
+
+Draw ONE image: Nawel's walking sheet.
+LAYOUT: 1024 x 768 pixels, 4 columns x 3 rows of equal 256 x 256 cells. The figure is the same size in all twelve cells, about 60% of the cell's height, centred, with its feet on the same line in every cell of a row.
+ROW 1: walking toward the viewer (front view), a four-frame walk cycle: left foot forward, standing, right foot forward, standing.
+ROW 2: walking away from the viewer (back view), the same four-frame cycle. The wrist cord and the sling still show at his sides.
+ROW 3: walking toward the LEFT (side view), the same four-frame cycle; his left wrist with the cord is the one nearest the viewer.
+
+CHARACTER: Nawel, a Mapuche boy of about 13 from a wheat-farming lof, long ago (no modern clothes or objects). Slimmer and a little shorter than the attached hero, with the same proportions and finish. A quick, friendly grin; bright dark eyes; sun-browned skin.
+COSTUME LOCK (copy exactly, in every frame): black hair cut just above the shoulders, a little messy, held back from his face by a narrow band of undyed cream wool (NOT red, NOT checked); a sleeveless tunic of undyed cream-beige wool to mid-thigh with one dark brown stripe at the hem; a woven belt in wheat-gold and dark brown zigzag, with a small leather pouch of sling stones hanging at his right hip; a knee-length dark brown wrap (chiripa) under the tunic; bare lower legs; plain leather sandals; on his LEFT wrist a thin red-and-black knotted cord; his sling (a braided cord of cream and brown wool with a small leather cradle) coiled around his right hand when he is not using it.
+COLOURS: cream, wheat gold, earth brown, dark brown; red only in the wrist cord. No blue, no teal, no purple anywhere on him.
+
+STYLE: 16-bit SNES pixel art like Chrono Trigger's sprites, matching the attached hero sprites exactly in finish and scale: crisp hard pixels, a dark 1-pixel outline, three-step shading lit from the upper left, at most 24 colours. No blur, no gradients, no anti-aliasing, no painterly rendering.
+RULES: flat pure magenta (#FF00FF) background edge to edge. No text, labels, numbers, grid lines, borders or floor shadows. Every figure at least 16 px from its cell edges. No magenta or pink inside the figure.
+Before you answer, check that all twelve frames show the same boy in the same costume, at the same size.
+
+==============================================================================
+2 · nawel_battle.png · the battle sheet
+==============================================================================
+Attach, in this order: IMAGE 1 = Nawel's walking sheet (the one Gemini just drew, saved as nawel_walk.png); IMAGE 2 = ref_battle_heroes.png (two heroes' battle poses: the size, proportions and finish to match).
+
+Draw ONE image: Nawel's battle sheet, in the costume of IMAGE 1.
+LAYOUT: 1024 x 1024 pixels, 2 columns x 2 rows of equal 512 x 512 cells. In every cell he faces LEFT, toward the enemy, three-quarters view, the same height as the heroes in IMAGE 2 relative to their cells, feet on the same line in all four cells.
+CELL 1 (top left), READY: standing light on his feet, knees a little bent, the sling hanging from his right hand with a stone in its cradle, his left hand open in front of him.
+CELL 2 (top right), THROW: his word "Pengenge!" (let yourself be seen): his right arm whipping forward over his shoulder, the sling cord stretched out, a small grey stone flying away to the left with two short motion lines, his weight on his front foot.
+CELL 3 (bottom left), CALL: his left hand cupped at his mouth, shouting, his right arm pointing forward to the left, the sling coiled in that hand.
+CELL 4 (bottom right), HURT: knocked half a step back, flinching, one arm raised in front of his face, eyes squeezed shut.
+
+CHARACTER: Nawel, a Mapuche boy of about 13 from a wheat-farming lof, long ago (no modern clothes or objects). Slimmer and a little shorter than the attached hero, with the same proportions and finish. A quick, friendly grin; bright dark eyes; sun-browned skin.
+COSTUME LOCK (copy exactly, in every frame): black hair cut just above the shoulders, a little messy, held back from his face by a narrow band of undyed cream wool (NOT red, NOT checked); a sleeveless tunic of undyed cream-beige wool to mid-thigh with one dark brown stripe at the hem; a woven belt in wheat-gold and dark brown zigzag, with a small leather pouch of sling stones hanging at his right hip; a knee-length dark brown wrap (chiripa) under the tunic; bare lower legs; plain leather sandals; on his LEFT wrist a thin red-and-black knotted cord; his sling (a braided cord of cream and brown wool with a small leather cradle) coiled around his right hand when he is not using it.
+COLOURS: cream, wheat gold, earth brown, dark brown; red only in the wrist cord. No blue, no teal, no purple anywhere on him.
+
+STYLE: 16-bit SNES pixel art like Chrono Trigger's sprites, matching the attached hero sprites exactly in finish and scale: crisp hard pixels, a dark 1-pixel outline, three-step shading lit from the upper left, at most 24 colours. No blur, no gradients, no anti-aliasing, no painterly rendering.
+RULES: flat pure magenta (#FF00FF) background edge to edge. No text, labels, numbers, grid lines, borders or floor shadows. Every figure at least 16 px from its cell edges. No magenta or pink inside the figure.
+Before you answer, check that all four frames show the costume of IMAGE 1: the cream band in his hair (not red), the cream tunic, the gold-and-brown belt, the red-and-black cord on his left wrist, and no blue anywhere.

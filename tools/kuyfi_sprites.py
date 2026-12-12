@@ -136,6 +136,14 @@ def main(keys):
             continue
         if k.startswith('wall_'):   # a carved-wall picture: the whole image, 150 px wide, shown over the dialogue when the stone is read
             im=Image.open(f).convert('RGB');im=im.resize((150,round(im.height*150/im.width)),Image.LANCZOS);data['en'][k]=uri(im);data['idl'][k]=[];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':im.width,'ch':im.height,'bw':im.width,'bh':im.height};print(k,'wall picture',im.size);continue
+        if k in('nawel_walk','nawel_battle'):   # Nawel's own sheets (Dec 12): 4 x 3 walking (down, up, left) at 31 px, 2 x 2 battle (idle, throw, call, hurt) with the idle at 54 px;
+            # one scale for the whole sheet, taken from the first frame, so the poses keep their sizes against each other
+            cols,rows,hh=(4,3,31) if k=='nawel_walk' else (2,2,54)
+            cs=grid_cells(Image.open(f),cols,rows,None,True)
+            if any(c is None for c in cs):print('empty cell in',f);continue
+            sc=hh/cs[0].height;fr=[crisp(c.resize((max(1,round(c.width*sc)),max(1,round(c.height*sc))),Image.LANCZOS)) for c in cs]
+            data['en'][k]=uri(fr[0]);data['idl'][k]=[uri(c) for c in fr];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':fr[0].width+6,'ch':fr[0].height+4,'bw':fr[0].width,'bh':fr[0].height}
+            print(k,'frames',len(fr),[c.size for c in fr]);continue
         if k.startswith('tt_tunnel'):
             im=Image.open(f).convert('RGBA');im=im.resize((max(256,round(im.width*224/im.height)),224),Image.LANCZOS);data['en'][k]=uri(im);data['idl'][k]=[];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':im.width,'ch':im.height,'bw':im.width,'bh':im.height};print(k,'backdrop',im.size);continue
         if g:

@@ -54,9 +54,7 @@ function kyNawelMenu(){if(!B||!kyNw()){if(B)B.actor=null;return enemyPhase()}
   if(w&&kyNw()&&B.komUsed&&S.flags.ky_kom&&KY_KOM[r]&&r!=='wirarü'){if(B.nwCd>0)return en?'the three of you again in '+B.nwCd+(B.nwCd>1?' turns':' turn'):'los tres otra vez en '+B.nwCd+(B.nwCd>1?' turnos':' turno');return ''}
   return w}}
 {const _kk=kyKom;kyKom=function(){if(kyNw()){B.nwUsed=1;if(B.komUsed)B.nwCd=4}return _kk.apply(this,arguments)}}
-{const _dp=kyDrawPartner;kyDrawPartner=function(c){_dp.apply(this,arguments);if(!kyNw())return;
-  try{const cv=ctCharSpriteBig('kona','left',Math.floor(frame/30)%2?1:0),x=LW-126+(B.intro>0?Math.round(B.intro*1.4):0),base=118;
-    ell(c,x+cv.width/2,base,cv.width*.4,3,'rgba(0,0,14,.3)');c.save();if(B.actor==='nw'&&frame%40<20)c.globalAlpha=.85;c.drawImage(cv,x,Math.round(base-cv.height));c.restore()}catch(e){}}}
+{const _dp=kyDrawPartner;kyDrawPartner=function(c){if(kyNw()&&typeof kyDrawNawel==='function')kyDrawNawel(c);_dp.apply(this,arguments)}}   /* Nawel's figure: src/kuynawel.js (Dec 12) */
 
 /* ============================================================ the bosses ============================================================ */
 Object.assign(ET,{
