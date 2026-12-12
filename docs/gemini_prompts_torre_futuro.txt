@@ -81,6 +81,17 @@ Size: about 128 px tall: the largest sprite in the game.
 Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame, no logo. Two cells side by side, each with the whole figure at the same size: left cell, still; right cell, the same figure a moment later (as described) for a two-frame idle animation. The figure faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
 
 ==============================================================================
+tw_hand_crush · the crushing hand (RETAKE, Dec 11)
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering. It is one part of the colossus in the attached picture (Fütra Langümkewünfe): use exactly its materials and colours (dark grey stone in cracked blocks, dull bronze bands with faint engraved marks, glowing purple cracks, small violet flames, pale violet light).
+
+The figure (the crushing hand, stage 2, Cerro San Cristóbal): One colossal stone hand, PALM DOWN, seen from the side and raised high, about to slam down: the back of the hand faces the viewer and the top of the image, the fingers are spread flat and point LEFT and slightly down, the wrist comes in from the right edge of the cell, wrapped in a wide bronze band. Purple cracks glow across the back of the hand. A few broken tree trunks and clumps of earth with roots hang from under the palm and fingers, torn from the hillside. In the second cell the hand is the same but raised a little higher, with more earth falling and the cracks glowing brighter. It must NOT look like a grabbing or reaching hand: flat, heavy, coming down.
+
+Size: about 112 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame, no lines between the cells, no logo. Exactly two cells side by side, each with the whole figure at the same size: left cell, still; right cell, the same figure a moment later (as described) for a two-frame idle animation. Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. Do not use pink or magenta in the figure itself (the glow is violet).
+
+==============================================================================
 THE CLIMB · battle backgrounds, one per stage
 Attach to every background prompt: style.png and futra_langum_front.png (docs/refs_torre/)
 ==============================================================================
