@@ -197,3 +197,12 @@ Checked: party, solo, boss (Weupin), Nawel, tutorial fights; the tower to the sp
 - Second pass (Dec 13, Brandon: "it is supposed to be a learner game"): the verbs done with others are chosen as verb, then ending. The verb's line says in plain words who can do what; the ending decides who does it (-nge Liwen alone, free; -yu the two of you, 1 newen; -a- a promise, 2 newen; alone -chi). Distractors beside the right endings (-mu, -n, -an, kelluayu; alone -yu, -nge), shuffled; a wrong ending loses the round with the reason (in the first party fight you try again). Liwen's stone and song are now ütrüftunge / ülkantunge (she answers "Ütrüftun!" / "Ülkantun."); ütrüftuyu is the stronger joint throw. Pengenge (Nawel), amutu- and the order roots are as before.
   Checked: every ending path in party and solo, promises kept, the tutorial, the metro play-through, the tower to the spiral, 65 checkpoints.
   New forms to verify: ütrüftunge, ülkantunge (as orders to Liwen), ütrüftuyu, kewan/kewamu/ütrüftumu/ülkantumu/trawün/kintun/awkantun as distractors.
+
+## The tower's own wekufü (Dec 13)
+Brandon: what happened to the summoning section (pangi, chiñe)? Answer: those are Petu Mongeleiñ's pifillka companions; Kuyfi never had them. He chose to keep them in Petu only.
+Brandon: the tower should have more enemies and some new ones. src/kuytwfoe.js:
+- Four new: tw_kutral kallfü kütral (violet fire, flies, burns, fire: wütre puts it out), tw_filu pañilwe filu (bronze band, walks, mutes Liwen two rounds; on the climb squeezes your legs), tw_dungu pichi dungu (small oath-sphere, flies, takes a newen every other turn), tw_kura kura changüll (stone finger, walks, armour, crushes). Kimün habits and bestiary lines.
+- Stand-in art: three re-tinted Game 1 figures (cherrufe, nguruvilu, kura); the pichi dungu is the painted giant's violet sphere. Real sheets: docs/Kuyfi_Mapu_torre_wekufu_Gemini.docx (refs in docs/refs_twfoe), cut by tools/kuyfi_sprites.py (BS added).
+- Groups: kx1 4, kx2 4, kx3 5, kx4 5, kx5 4 (was 1, 1, 1, 0, 0). Each tower boss has an escort (coil + kura changüll, grab + pañilwe filu, crush + kura changüll, vent + kallfü kütral, sphere + two pichi dungu); when the boss is beaten its escort crumbles.
+- Names to verify: kallfü kütral, pañilwe filu, pichi dungu, kura changüll.
+- Checked: a fight with all four; boss with escort ends when the boss falls; the tower to the spiral; 65 checkpoints.
