@@ -4,7 +4,8 @@ Usage: python3 tools/kuyfi_panels.py"""
 import os, io, base64, json
 from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
-PANELS=['ilu_ifunche_out','ilu_ifunche_end','ilu_trufken_end','ilu_mangin_out','ilu_mangin_end',
+PANELS=['ilu_barrier','ilu_deep',   # the finale (Dec 12)
+  'ilu_ifunche_out','ilu_ifunche_end','ilu_trufken_end','ilu_mangin_out','ilu_mangin_end',
   'ilu_kz_river','ilu_kz_oath','ilu_kz_fog','ilu_kz_tower',   # Kuyfi kuyfi (Dec 12)
   'ilu_koylatufe_out','ilu_koylatufe_end','ilu_lupumfe_end','ilu_fitrun_out','ilu_fitrun_end','ilu_llallin_out','ilu_llallin_end','ilu_wedaawkin_end','ilu_trufken_out','ilu_lupumfe_out','ilu_wedaawkin_out']   # later arcs and the retakes (Dec 12)
 out={}
