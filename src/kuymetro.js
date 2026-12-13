@@ -182,6 +182,8 @@ function kmRaiseAnim(done){
   if(!KRC.dust){
     KRC.dust=(()=>{const e=mk(160,160),g=e.getContext('2d');for(let i=0;i<14;i++){const x=80+(hh(i,1)-.5)*70,y=80+(hh(i,2)-.5)*60,r=28+hh(i,3)*30,gr=g.createRadialGradient(x,y,0,x,y,r);
       gr.addColorStop(0,'rgba(66,56,86,.2)');gr.addColorStop(1,'rgba(66,56,86,0)');g.fillStyle=gr;g.fillRect(0,0,160,160)}return e})();
+    KRC.dustT=(()=>{const e=mk(160,160),g=e.getContext('2d');for(let i=0;i<10;i++){const x=80+(hh(i,1)-.5)*50,y=80+(hh(i,2)-.5)*40,r=22+hh(i,3)*20,gr=g.createRadialGradient(x,y,0,x,y,r);
+      gr.addColorStop(0,'rgba(168,146,116,.3)');gr.addColorStop(1,'rgba(168,146,116,0)');g.fillStyle=gr;g.fillRect(0,0,160,160)}return e})();   // painted-dust brown, for the painted backdrop
     KRC.glowV=spr(64,[[0,'rgba(220,170,255,.9)'],[.35,'rgba(150,80,255,.35)'],[1,'rgba(120,60,255,0)']]);
     KRC.glowW=spr(16,[[0,'rgba(255,250,255,1)'],[.4,'rgba(230,200,255,.6)'],[1,'rgba(200,150,255,0)']]);
     KRC.glowA=spr(8,[[0,'rgba(255,214,150,1)'],[1,'rgba(255,180,90,0)']]);
@@ -263,14 +265,15 @@ function kmRaiseAnim(done){
   /* the shots: Gemini's keyframes where they exist (art/kuyfi/ilu_rise_0N), the live giant in between.
      01-02 under the street, 03-04 the street and the glass towers, then live from the pull-back (the hands land on the hills), then 06 above the clouds.
      05 (the arms on the hills) is not used: it shows the two watching from a lookout, but they are still on the platform. */
-  const PIC={};for(const q of ['01','02','03','04','06']){const im=pan('ilu_rise_'+q);if(im)PIC[q]=im}
+  const PIC={};for(const q of ['01','02','03','04','05','06','plate']){const im=pan('ilu_rise_'+q);if(im)PIC[q]=im}
   const FH=Math.min(H,W*9/16),FW=FH*16/9,FX=(W-FW)/2,FY=(H-FH)/2;
   const SEG=[];
   if(PIC['01']||PIC['02']){if(PIC['01'])SEG.push({pic:'01',d:130,mv:'push',fx:.72,fy:.42});if(PIC['02'])SEG.push({pic:'02',d:125,mv:'shake',fx:.62,fy:.35,boom:1})}else SEG.push({ug:1,d:UG});
   const early=!!(PIC['03']||PIC['04']);
   if(PIC['03'])SEG.push({pic:'03',d:135,mv:'up',boom:1,sh:3});
   if(PIC['04'])SEG.push({pic:'04',d:135,mv:'up',z:1.3,sh:5,deb:1,boom:1});
-  {const L0=early?300:0,L1=PIC['06']?700:EX;SEG.push({live:1,from:L0,d:L1-L0,last:!PIC['06']})}
+  {const L0=early?300:0,L1=PIC['05']?560:PIC['06']?700:EX;SEG.push({live:1,from:L0,d:L1-L0,last:!PIC['05']&&!PIC['06']})}
+  if(PIC['05'])SEG.push({pic:'05',d:170,mv:'hit',boom:1});   // the hands land: the painted moment, the two of them painted out
   if(PIC['06'])SEG.push({pic:'06',d:240,mv:'up',z:1.16,fin:1});
   let TOT=0;for(const q of SEG){q.t0=TOT;TOT+=q.d}
   const t0=performance.now();let last=-1;
@@ -285,14 +288,14 @@ function kmRaiseAnim(done){
   function drawSeg(sg,lt,al,step){if(sg.ug)return under(lt,step);if(sg.live)return above(sg.from+lt,step,lt,sg);
     const im=PIC[sg.pic],k=cl(lt/sg.d,0,1),e=ease(k);
     c.fillStyle=al>=1?'#000':'rgba(0,0,0,'+al+')';if(al>=1)c.fillRect(0,0,W,H);else{c.fillRect(0,0,W,FY);c.fillRect(0,FY+FH,W,H-FY-FH)}
-    let z=1.04,ax=.5,ay=.5;if(sg.mv==='push'){z=lerp(1.02,1.15,e);ax=lerp(.5,sg.fx,e);ay=lerp(.5,sg.fy,e)}else if(sg.mv==='shake'){z=lerp(1.13,1.04,e);ax=sg.fx;ay=sg.fy}else if(sg.mv==='up'){z=sg.z||1.24;ay=lerp(1,0,e)}
-    const sc=Math.max(FW/im.naturalWidth,FH/im.naturalHeight)*z,w=im.naturalWidth*sc,h=im.naturalHeight*sc,amp=(sg.sh||0)+(sg.mv==='shake'?14*(1-k):0);
+    let z=1.04,ax=.5,ay=.5;if(sg.mv==='push'){z=lerp(1.02,1.15,e);ax=lerp(.5,sg.fx,e);ay=lerp(.5,sg.fy,e)}else if(sg.mv==='shake'){z=lerp(1.13,1.04,e);ax=sg.fx;ay=sg.fy}else if(sg.mv==='up'){z=sg.z||1.24;ay=lerp(1,0,e)}else if(sg.mv==='hit'){z=lerp(1.07,1.0,eout(k))}
+    const sc=Math.max(FW/im.naturalWidth,FH/im.naturalHeight)*z,w=im.naturalWidth*sc,h=im.naturalHeight*sc,amp=(sg.sh||0)+(sg.mv==='shake'?14*(1-k):0)+(sg.mv==='hit'?22*Math.pow(1-k,2):0);
     c.save();c.beginPath();c.rect(FX,FY,FW,FH);c.clip();c.globalAlpha=al;c.drawImage(im,FX+(FW-w)*ax+(Math.random()-.5)*amp,FY+(FH-h)*ay+(Math.random()-.5)*amp,w,h);c.globalAlpha=1;
     if(al>=1){
       if(step){const fl=Math.floor(lt);if(fl===0&&sg.boom)try{sfx('shatter')}catch(e){}if(fl%45===20&&!sg.fin)try{sfx('bad')}catch(e){}
         if(sg.deb)for(let j=0;j<3;j++)fall.push([FX+Math.random()*FW,FY-10,3+Math.random()*4,3+Math.random()*7,Math.random()<.5]);
         for(const d of fall){d[1]+=d[2];d[2]+=.3}while(fall.length&&fall[0][1]>H)fall.shift()}
-      for(const d of fall){c.fillStyle=d[4]?'rgba(180,220,255,.8)':'#3a3644';c.fillRect(d[0],d[1],d[3],d[3]*(d[4]?1.8:1))}
+      if(sg.deb)for(const d of fall){c.fillStyle=d[4]?'rgba(180,220,255,.8)':'#3a3644';c.fillRect(d[0],d[1],d[3],d[3]*(d[4]?1.8:1))}
       if(sg.mv==='shake'&&lt<14){c.fillStyle='rgba(240,225,255,'+(.75*(1-lt/14))+')';c.fillRect(FX,FY,FW,FH)}}
     c.restore();
     if(al>=1){c.drawImage(KRC.vig,0,0);
@@ -333,45 +336,55 @@ function kmRaiseAnim(done){
     const Rr=1080*(1-eout(Te/520));                                  // how far below the street the giant still is
     const arm=Te<470?AUP:Te<560?lerp(AUP,AF,Math.pow((Te-470)/90,2)):AF+.035*Math.sin((Te-560)*.35)*Math.exp(-(Te-560)/22);
     const imp=Te>=560&&Te<640?(1-(Te-560)/80):0;
+    /* PM: over Gemini's ilu_rise_plate (picture 5 without the giant). The giant is fitted to the one painted in picture 5:
+       crown top y 95, ground under the coil (695,560), 0.352 picture px per source px (1400-wide picture); the hands end on the two hills. */
+    const PM=!!(PIC.plate&&sg.live);let pA=null;
+    if(PM){const pl=PIC.plate,pw=pl.naturalWidth,ph=pl.naturalHeight,bb=FW/pw,e2=ease((Te-sg.from)/sg.d),Zp=lerp(1.3,1,e2),Zg=Math.pow(Zp,1.2),ax=.4964*pw,ay=.7116*ph;
+      pA={pl,pw,ph,bb,Zp,ax,ay,Ax:FX+ax*bb,Ay:FY+ay*bb,m:.352*(pw/1400)*bb*Zg}}
+    const armAt=af=>Te<470?AUP:Te<560?lerp(AUP,af,Math.pow((Te-470)/90,2)):af+.035*Math.sin((Te-560)*.35)*Math.exp(-(Te-560)/22);
+    const aL=PM?armAt(.06):arm,aR=PM?armAt(.2):arm;
+    const HL=PM?[[-1,.06],[1,.2]].map(([sg2,af])=>{const t=tipAt(sg2,af);return {x:(t[0]-1024)*SS,top:(t[1]-1560)*SS,hw:220,sg:sg2}}):HILL;
     const sh=(Te<110?16*(1-Te/110)+4:Te<520?4:0)+22*imp,shx=(Math.random()-.5)*sh,shy=(Math.random()-.5)*sh;
     if(step){const fT=Math.floor(Te);if(fT===0||fT===562)try{sfx('shatter')}catch(e){}if(fT===564)try{sfx('hit')}catch(e){}if(fT>30&&fT<520&&fT%45===0)try{sfx('bad')}catch(e){}}
-    const pr=(x,y,z)=>{const d=z-cm.z,k=f/d;return [W/2+(x-cm.x)*k+shx,cm.hz*H+(y-cm.y)*k+shy,k,d]};
+    const pr=PM?(x,y,z)=>{const k=pA.m/SS;return [pA.Ax+x*k+shx,pA.Ay+y*k+shy,k,1000]}:(x,y,z)=>{const d=z-cm.z,k=f/d;return [W/2+(x-cm.x)*k+shx,cm.hz*H+(y-cm.y)*k+shy,k,d]};
     const Yh=cm.hz*H+shy;                                            // the horizon
+    const rw=60+Te*16;let gr;
+    if(PM){c.fillStyle='#000';c.fillRect(0,0,W,H);c.save();c.beginPath();c.rect(FX,FY,FW,FH);c.clip();c.drawImage(pA.pl,pA.Ax-pA.ax*pA.bb*pA.Zp+shx,pA.Ay-pA.ay*pA.bb*pA.Zp+shy,pA.pw*pA.bb*pA.Zp,pA.ph*pA.bb*pA.Zp);c.restore()}
+    else{
     /* sky */
-    let gr=c.createLinearGradient(0,0,0,Yh);gr.addColorStop(0,'#05040f');gr.addColorStop(.6,'#140d2a');gr.addColorStop(1,'#3a2244');c.fillStyle=gr;c.fillRect(0,0,W,H);
+    gr=c.createLinearGradient(0,0,0,Yh);gr.addColorStop(0,'#05040f');gr.addColorStop(.6,'#140d2a');gr.addColorStop(1,'#3a2244');c.fillStyle=gr;c.fillRect(0,0,W,H);
     for(const s of stars){if(s[1]>Yh-20)continue;c.fillStyle='rgba(235,230,255,'+s[2]+')';c.fillRect(s[0],s[1],s[3],s[3])}
     for(let i=0;i<9;i++){const [X,Y,k]=pr(((hh(i,60)*2-1)*7000+Te*.8)%9000,-1500-hh(i,61)*700,7000+hh(i,62)*9000);const im=KRC.cloud[i%3];c.globalAlpha=.8;c.drawImage(im,X-im.width*k*4,Y-im.height*k*2,im.width*k*8,im.height*k*4);c.globalAlpha=1}
     {const [X,Y,k]=pr(0,0,60000),im=KRC.mtn,mw=150000*k,mh=9500*k;c.drawImage(im,X-mw/2,Y-mh*.92,mw,mh)}
     /* the ground, its street lights, the shock going out across them */
     gr=c.createLinearGradient(0,Yh,0,H);gr.addColorStop(0,'#2a1c34');gr.addColorStop(.08,'#0d0a16');gr.addColorStop(1,'#06050a');c.fillStyle=gr;c.fillRect(0,Yh,W,H-Yh);
-    const rw=60+Te*16;c.globalCompositeOperation='lighter';
+    c.globalCompositeOperation='lighter';
     for(const l of lamps){const d=l[1]-cm.z;if(d<30)continue;const k=f/d,X=W/2+(l[0]-cm.x)*k+shx;if(X<-4||X>W+4)continue;const Y=Yh+(-cm.y)*k;if(Y>H+4)continue;
       const dd=Math.hypot(l[0],l[1]-TZ),out=dd<rw&&l[2]<.35;if(out)continue;const fl=Math.abs(dd-rw)<180?.3:1,s=Math.min(5,Math.max(1,3*k));
       c.globalAlpha=Math.min(1,.35+3*k)*fl;if(s>2.5){c.drawImage(KRC.glowA,X-s*1.5,Y-s*1.5,s*3,s*3)}else{c.fillStyle=l[2]<.1?'#bfe8ff':'#ffc888';c.fillRect(X-s/2,Y-s/2,s,s)}}
     c.globalAlpha=1;
     if(Te<260){c.strokeStyle='rgba(190,130,255,'+(.55*(1-Te/260))+')';c.lineWidth=3;c.beginPath();let st=0;for(let i=0;i<=64;i++){const th=i/64*6.283,[X,Y,k,d]=pr(Math.cos(th)*rw,0,TZ+Math.sin(th)*rw);if(d<30){st=0;continue}if(!st){c.moveTo(X,Y);st=1}else c.lineTo(X,Y)}c.stroke()}
-    c.globalCompositeOperation='source-over';
+    c.globalCompositeOperation='source-over';}
     /* buildings behind the giant */
     const bld=(bb)=>{const [X,Yb,k,d]=pr(bb.x,0,bb.z);if(d<40)return;const w=bb.w*k,h=bb.h*k;if(X>W||X+w<0||Yb-h>H)return;
       c.globalAlpha=cl((d-40)/380,0,1);c.drawImage(bb.e,X,Yb-h,w,h);
       const hz=cl((d-1200)/13000,0,.62),flk=Math.abs(bb.d-rw)<160&&Te<300,off=bb.off&&bb.d<rw;
       if(hz>0||flk||off){c.fillStyle=flk?'rgba(10,8,20,'+(.3+Math.random()*.5)+')':off?'rgba(10,9,22,.6)':'rgba(30,22,52,'+hz+')';c.fillRect(X,Yb-h,w,h);if((off||flk)&&hz>0){c.fillStyle='rgba(30,22,52,'+hz+')';c.fillRect(X,Yb-h,w,h)}}
       if(bb.ant&&Math.floor(Te/30)%2){c.fillStyle='#ff3030';const s=Math.max(2,4*k);c.fillRect(X+w/2-s/2,Yb-h-s,s,s)}c.globalAlpha=1};
-    for(const bb of city)if(bb.z>=TZ)bld(bb);
+    if(!PM)for(const bb of city)if(bb.z>=TZ)bld(bb);
     /* the hills: Santa Lucía on the left, San Cristóbal on the right */
-    for(let i=0;i<2;i++){const hl=HILL[i],im=KRC.hills[i],[X,Y,k]=pr(hl.x-hl.hw-20,20,TZ-30);c.drawImage(im,X,Y-im.height*k,im.width*k,im.height*k)}
+    if(!PM)for(let i=0;i<2;i++){const hl=HILL[i],im=KRC.hills[i],[X,Y,k]=pr(hl.x-hl.hw-20,20,TZ-30);c.drawImage(im,X,Y-im.height*k,im.width*k,im.height*k)}
     /* the giant, part by part, cut off at the street */
-    const k=f/(TZ-cm.z),m=SS*k,X0=W/2+(-1024*SS-cm.x)*k+shx,Y0=cm.hz*H+(-1560*SS+Rr-cm.y)*k+shy,Yg=cm.hz*H+(-cm.y)*k+shy;
-    tg.setTransform(1,0,0,1,0,0);tg.globalCompositeOperation='source-over';tg.clearRect(0,0,W,H);tg.save();tg.beginPath();tg.rect(0,0,W,Yg);tg.clip();
+    const k=PM?pA.m/SS:f/(TZ-cm.z),m=PM?pA.m:SS*k,X0=PM?pA.Ax-1024*m+shx:W/2+(-1024*SS-cm.x)*k+shx,Y0=PM?pA.Ay+(-1560+Rr/SS)*m+shy:cm.hz*H+(-1560*SS+Rr-cm.y)*k+shy,Yg=PM?pA.Ay+shy:cm.hz*H+(-cm.y)*k+shy;
+    tg.setTransform(1,0,0,1,0,0);tg.globalCompositeOperation='source-over';tg.clearRect(0,0,W,H);
     const dp=(key,ang,pv,ox,oy)=>{const p=P[key],im=KRI[key];if(!ok(im))return;if(!ang){tg.drawImage(im,X0+(p.x+(ox||0))*m,Y0+(p.y+(oy||0))*m,p.w*m,p.h*m);return}
       tg.save();tg.translate(X0+pv[0]*m,Y0+pv[1]*m);tg.rotate(ang);tg.drawImage(im,(p.x-pv[0])*m,(p.y-pv[1])*m,p.w*m,p.h*m);tg.restore()};
-    if(P){dp('armL',arm,P.pivL);dp('armR',-arm,P.pivR);dp('body');
+    if(P){if(PM){dp('armL',aL,P.pivL);dp('armR',-aR,P.pivR)}tg.save();tg.beginPath();tg.rect(0,0,W,Yg);tg.clip();if(!PM){dp('armL',aL,P.pivL);dp('armR',-aR,P.pivR)}dp('body');
       ['s_moon','s_sun','s_violet'].forEach((key,i)=>{const p=P[key],cx=p.x+p.w/2-1024,cy=p.y+p.h/2-640,th=.22*Math.sin(Te*.007+i*2.1),
-        nx=cx*Math.cos(th)-cy*Math.sin(th)*.4,ny=cy+cx*Math.sin(th)*.3+14*Math.sin(Te*.03+i);tg.globalAlpha=cl((Te-170-i*25)/70,0,1);dp(key,0,null,nx-cx,ny-cy);tg.globalAlpha=1})}   // the spheres gather once the head is up
-    tg.restore();
+        nx=cx*Math.cos(th)-cy*Math.sin(th)*.4,ny=cy+cx*Math.sin(th)*.3+14*Math.sin(Te*.03+i);tg.globalAlpha=cl((Te-170-i*25)/70,0,1);dp(key,0,null,nx-cx,ny-cy);tg.globalAlpha=1});tg.restore()}   // the spheres gather once the head is up
     tg.globalCompositeOperation='source-atop';tg.fillStyle='rgba(8,6,24,.3)';tg.fillRect(0,0,W,H);
     const th=1000*k;gr=tg.createLinearGradient(0,Yg,0,Yg-th*.45);gr.addColorStop(0,'rgba(150,80,255,.32)');gr.addColorStop(1,'rgba(150,80,255,0)');tg.fillStyle=gr;tg.fillRect(0,0,W,H);
-    const hz=cl((TZ-cm.z-1500)/9000,0,.25);if(hz>0){tg.fillStyle='rgba(40,30,70,'+hz+')';tg.fillRect(0,0,W,H)}
+    const hz=PM?.08:cl((TZ-cm.z-1500)/9000,0,.25);if(hz>0){tg.fillStyle='rgba(40,30,70,'+hz+')';tg.fillRect(0,0,W,H)}
     c.drawImage(tc,0,0);
     /* her face glows, and the base burns */
     c.globalCompositeOperation='lighter';
@@ -380,16 +393,16 @@ function kmRaiseAnim(done){
     c.globalAlpha=1;c.globalCompositeOperation='source-over';
     /* dust from the crater and from the hills, stones off its sides */
     if(step){if(Te<420&&Math.floor(Te)%2===0){const sd=Math.random()<.5?-1:1;dust.push({x:sd*(240+Math.random()*260),y:-4-Math.random()*14,z:TZ+(Math.random()-.5)*240,vx:sd*(.5+Math.random()*.8),r:30+Math.random()*40,l:0,L:150+Math.random()*60})}
-      if(Math.floor(Te)===561)for(const hl of HILL)for(let i=0;i<7;i++)dust.push({x:hl.x+(Math.random()-.5)*hl.hw*.6,y:hl.top*(.6+Math.random()*.5),z:TZ-60,vx:(Math.random()-.5)*2.4,r:24+Math.random()*30,l:0,L:110+Math.random()*50});
+      if(Math.floor(Te)===561)for(const hl of HL)for(let i=0;i<7;i++)dust.push({x:hl.x+(Math.random()-.5)*hl.hw*.6,y:hl.top*(.6+Math.random()*.5),z:TZ-60,vx:(Math.random()-.5)*2.4,r:24+Math.random()*30,l:0,L:110+Math.random()*50});
       if(Te<500&&Math.floor(Te)%2===0){const sd=Math.random()<.5?-1:1,hy=-Math.random()*Math.min(600,Math.max(0,1000-Rr))*.6;rocks.push({x:sd*(300+Math.random()*160),y:hy,z:TZ-20,vx:sd*(1+Math.random()*3.5),vy:-1-Math.random()*5,s:5+Math.random()*13,r:Math.random()*6,i:Math.floor(Math.random()*4)})}
-      if(Math.floor(Te)===561)for(const hl of HILL)for(let i=0;i<14;i++)rocks.push({x:hl.x+(Math.random()-.5)*200,y:hl.top,z:TZ-60,vx:(Math.random()-.5)*7,vy:-3-Math.random()*6,s:5+Math.random()*12,r:Math.random()*6,i:i%4});
+      if(Math.floor(Te)===561)for(const hl of HL)for(let i=0;i<14;i++)rocks.push({x:hl.x+(Math.random()-.5)*200,y:hl.top,z:TZ-60,vx:(Math.random()-.5)*7,vy:-3-Math.random()*6,s:5+Math.random()*12,r:Math.random()*6,i:i%4});
       if(Te>430&&Te<740&&Math.floor(Te)%2===0){const an=-Math.PI*Math.random(),sp=5+Math.random()*8;oaths.push({x:0,y:(700-1560)*SS+Rr,z:TZ,vx:Math.cos(an)*sp*1.3,vy:Math.sin(an)*sp-2,vz:(Math.random()-.5)*14,l:0})}
       for(const d of dust){d.x+=d.vx;d.l++;d.r+=.7}for(const r of rocks){r.x+=r.vx;r.y+=r.vy;r.vy+=.3;r.r+=.08}for(const o of oaths){o.x+=o.vx;o.y+=o.vy;o.z+=o.vz;o.vy-=.02;o.l++}
       while(dust.length&&dust[0].l>dust[0].L)dust.shift();for(let i=rocks.length-1;i>=0;i--)if(rocks[i].y>40)rocks.splice(i,1);while(oaths.length>260||oaths.length&&oaths[0].l>170)oaths.shift()}
-    for(const d of dust){const [X,Y,kk]=pr(d.x,d.y,d.z),r=d.r*kk*2;c.globalAlpha=Math.sin(Math.PI*d.l/d.L)*.75;c.drawImage(KRC.dust,X-r,Y-r*.7,r*2,r*1.1)}c.globalAlpha=1;
+    for(const d of dust){const [X,Y,kk]=pr(d.x,d.y,d.z),r=d.r*kk*2;if(PM&&d.l%1===0&&(d.x*7|0)%3===0)continue;c.globalAlpha=Math.sin(Math.PI*d.l/d.L)*(PM?.35:.75);c.drawImage(PM?KRC.dustT:KRC.dust,X-r,Y-r*(PM?.9:.7),r*2,r*(PM?1.5:1.1))}c.globalAlpha=1;
     for(const r of rocks){const [X,Y,kk]=pr(r.x,r.y,r.z),s=r.s*kk*2;if(Y>Yg+4)continue;c.save();c.translate(X,Y);c.rotate(r.r);c.drawImage(KRC.rocks[r.i],-s/2,-s/2,s,s);c.restore()}
     /* the city in front of it */
-    for(const bb of city)if(bb.z<TZ)bld(bb);
+    if(!PM)for(const bb of city)if(bb.z<TZ)bld(bb);
     /* the oaths leave the crown, each a small light, to every side of the sky */
     c.globalCompositeOperation='lighter';
     for(const o of oaths){const [X,Y,kk,d]=pr(o.x,o.y,o.z);if(d<50)continue;const [X2,Y2]=pr(o.x-o.vx*7,o.y-o.vy*7,o.z-o.vz*7),al=Math.min(1,o.l/10)*(1-o.l/170);
@@ -397,6 +410,7 @@ function kmRaiseAnim(done){
     c.globalCompositeOperation='source-over';
     /* rain, light; the vignette; the name; white */
     c.strokeStyle='rgba(170,180,220,.16)';c.lineWidth=1.5;c.beginPath();for(const r of rain){if(step){r[1]+=34;r[0]+=7;if(r[1]>H){r[1]-=H+40;r[0]=Math.random()*W}}c.moveTo(r[0],r[1]);c.lineTo(r[0]-7,r[1]-30)}c.stroke();
+    if(PM){c.fillStyle='#000';c.fillRect(0,0,W,FY);c.fillRect(0,FY+FH,W,H-FY-FH)}   // letterboxed like the pictures it sits between
     c.drawImage(KRC.vig,0,0);
     if(lt<34){c.fillStyle='rgba(248,242,255,'+(1-lt/34)+')';c.fillRect(0,0,W,H)}
     if(sg.last&&Te>600&&Te<770){const bh=H*.08;c.globalAlpha=cl((Te-600)/30,0,1);c.fillStyle='rgba(8,6,18,.72)';c.fillRect(0,H-bh,W,bh);c.fillStyle='#f3ead2';c.font='bold '+Math.round(H*.042)+'px serif';c.textAlign='center';c.textBaseline='middle';

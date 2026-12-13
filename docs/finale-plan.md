@@ -175,3 +175,9 @@ The rising now cuts: 01 push-in on Ngoymatulfe -> 02 the floor splits (shake, fl
 05 is kept in art/ but not used: it shows the hero and the kuku watching from a lookout above the city while the story has them still on the platform; the live shot covers that moment.
 Missing pictures fall back shot by shot (no 01/02: the drawn platform; no 03/04: live from the street; no 06: live to the end).
 Checked: frames reviewed, metro play-through to kx1, 65 checkpoints BAD 0.
+
+## Picture 5 in; a painted city for the live shot (Dec 13)
+Brandon: "put pic 5 in but remove the kuku and the player. The Santiago skyline needs to match the quality of the rest of the shot."
+- ilu_rise_05: the hero and the kuku painted out (the city above the guardrail cloned from the left, the rail and road from the right along the rail's slope; original in git history). It now plays after the live part as the moment the hands land (shake on entry), then 06.
+- Live part shortened to the pull-back and the arms swinging down (Te 300-560), so less of the code city is on screen.
+- The skyline: code cannot paint a city at the level of the pictures, so the live shot now has a backdrop mode: Gemini's edit of picture 5 with the giant removed (ilu_rise_plate, prompt in docs/Kuyfi_Mapu_torre_plate_Gemini.docx). The live giant is fitted to the painted one in picture 5 (crown top y 95, ground at (695,560), 0.352 px per source px, hands angled onto the two hills), the backdrop zooms out from 1.3 with the giant zooming a little more (parallax), letterboxed like the pictures, dust in painted brown. Tested with picture 5 itself as a stand-in backdrop: the live giant lands on the painted one. Until the plate arrives the code city stays.
