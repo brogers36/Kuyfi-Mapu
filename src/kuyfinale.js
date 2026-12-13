@@ -355,57 +355,59 @@ function kfRaise(){const F=S.flags;if(F.ky_raised)return;
     N('«Lo que queda atrás es piedra sin juramento. La piedra se rompe. Tú la rompes, y yo canto. Y cuando lleguemos arriba, hablo yo.»','"What is left behind is stone with no oath in it. Stone breaks. You break it, and I sing. And when we reach the top, I am the one who speaks."')],()=>
     kyAsk({m:'püra___!',es:'«¡Subamos, los dos!» (tu kuku y tú)',en:'"Let\'s climb, the two of us!" (your kuku and you)'},[['pürayu','subamos los dos','let\'s climb, the two of us'],['püraiñ','subamos todos','let\'s all climb'],['pürange','sube (tú)','climb (you)']],'pürayu',
       {püraiñ:['-iñ son tres o más. Son tu kuku y tú: -yu.','-iñ is three or more. It is your kuku and you: -yu.'],_:['-nge la manda a ella sola. Suben juntos: -yu.','-nge sends her alone. You climb together: -yu.']},
-      ()=>{F.ky_raised=1;persist();kyHidePanel();say([L(S.name,'Pürayu!','¡Subamos, los dos!','Let\'s climb, the two of us!')],()=>loadMap('kx1',1,5,true))}))}
+      ()=>{F.ky_raised=1;persist();kyHidePanel();say([L(S.name,'Pürayu!','¡Subamos, los dos!','Let\'s climb, the two of us!')],()=>loadMap('kx1',10,38,true))}))}
 function kfKukuStgo(){const F=S.flags;if(!F.ky_raised)return kfRaise();
   if(F.ky_done)return say([L('Kuku','Allküfiñ.','Los oigo.','I hear them.'),N('«Cada juramento, en su año. Los oigo como se oye llover lejos.»','"Each oath, in its year. I hear them the way you hear rain far off."')],()=>choose({es:'¿Vuelven al lof?',en:'Go back to the lof?'},[{m:'Wiñotuyu',g:G({es:'volvamos los dos',en:'let\'s go back, the two of us'}),v:1},{m:'Mülekayu faw',g:G({es:'quedémonos aquí',en:'let\'s stay here'}),v:0}],v=>{if(v)loadMap('kp_lof',17,9,true)},true));
   const n=Math.min(5,kfStage()+1);
-  say([L('Kuku','Pürayu, kuku.','Subamos, kuku.','Let\'s climb, kuku.')],()=>choose({es:'¿Suben?',en:'Climb?'},[{m:'Pürayu',g:G({es:'subir a la torre (parte '+n+')',en:'climb the tower (part '+n+')'}),v:1},{m:'Mülekayu faw',g:G({es:'quedarse aquí',en:'stay here'}),v:0}],v=>{if(v)loadMap('kx'+n,1,5,true)},true))}
+  say([L('Kuku','Pürayu, kuku.','Subamos, kuku.','Let\'s climb, kuku.')],()=>choose({es:'¿Suben?',en:'Climb?'},[{m:'Pürayu',g:G({es:'subir a la torre (parte '+n+')',en:'climb the tower (part '+n+')'}),v:1},{m:'Mülekayu faw',g:G({es:'quedarse aquí',en:'stay here'}),v:0}],v=>{if(v)loadMap('kx'+n,10,38,true)},true))}
 
 /* ---------------- the five floors ---------------- */
-const KF_KUKU=(i)=>({id:'kx_kuku'+i,kind:'npc',look:'kuku',fem:1,x:2,y:4,dir:'down',fixed:1,bub:['♪ ...'],talk:()=>say([L('Kuku','♪ ...','(canta)','(she sings)'),{...N(['Tu kuku canta bajito, con la mano en la piedra. «Está hueca. ¿La oyes?»','«Estas manos agarraron mucho. Ya no tienen qué sostener.»','«Por esas grietas se le va el fuego. Y los juramentos.»','«Míralos irse. Cada uno a su año. No los podemos parar, kuku. Todavía no.»','«Aquí está. La abuela de mi chuchu. Llévame hasta ella.»'][i-1],['Your kuku sings softly, her hand on the stone. "It is hollow. Can you hear it?"','"These hands held a great deal. They have nothing left to hold."','"Through those cracks its fire is leaving. And the oaths."','"Watch them go. Each to its own year. We cannot stop them, kuku. Not yet."','"Here she is. My chuchu\'s grandmother. Take me to her."'][i-1]),fx:()=>{if(S.hp<maxHP()){S.hp=maxHP();sfx('heal')}}}])});
+const KF_KUKU=(i,x,y)=>({id:'kx_kuku'+i,kind:'npc',look:'kuku',fem:1,x,y,dir:'down',fixed:1,bub:['♪ ...'],talk:()=>say([L('Kuku','♪ ...','(canta)','(she sings)'),{...N(['Tu kuku canta bajito, con la mano en la piedra. «Está hueca. ¿La oyes?»','«Estas manos agarraron mucho. Ya no tienen qué sostener.»','«Por esas grietas se le va el fuego. Y los juramentos.»','«Míralos irse. Cada uno a su año. No los podemos parar, kuku. Todavía no.»','«Aquí está. La abuela de mi chuchu. Llévame hasta ella.»'][i-1],['Your kuku sings softly, her hand on the stone. "It is hollow. Can you hear it?"','"These hands held a great deal. They have nothing left to hold."','"Through those cracks its fire is leaving. And the oaths."','"Watch them go. Each to its own year. We cannot stop them, kuku. Not yet."','"Here she is. My chuchu\'s grandmother. Take me to her."'][i-1]),fx:()=>{if(S.hp<maxHP()){S.hp=maxHP();sfx('heal')}}}])});
+const KX_RING={kx1:'10,11',kx2:'10,31',kx3:'5,13',kx4:'10,21',kx5:'10,33'};
 const kfRing=(no,yes,es,en,w1,w2)=>({gram:1,q:L('Kura',no+'.','Un anillo de piedra con un juramento tallado: «'+es[0]+'». Contéstale: «'+es[1]+'».','A ring of stone with an oath carved on it: "'+en[0]+'". Answer it: "'+en[1]+'".'),
   opts:[{m:yes,es:es[1],en:en[1],ok:1},{m:no,es:es[0],en:en[0]},{m:w1[0],es:w1[1],en:w1[2]},{m:w2[0],es:w2[1],en:w2[2]}]});
-const KXD={floor:'_',bg:'cave',fog:1,song:'pewCave',pal:'ngoycave',dungeon:1,era:'future',region:'future',kuku:1,chests:{'23,3':'lawen1','2,8':'murke2'}};
+const KXD={floor:'_',bg:'cave',song:'pewCave',pal:'ngoycave',era:'future',region:'future',kuku:1};
+const kxCh=(a,b)=>({[a]:'lawen1',[b]:'murke2'});
 const kfBoss=(t,flag,x,y,pre,post)=>({id:'kx_'+t,kind:'enemy',x,y,party:[t],fixed:1,boss:1,flag,pre,post});
 function kfWon(flag,lines,then){S.flags[flag]=1;persist();say(lines,then)}
 const KF_NO=[N('Los anillos de arriba no dejan pasar. Primero hay que romper lo que la torre tiene aquí.','The rings above will not let you through. First what the tower has here must be broken.')];
 kyMap('kx1',Object.assign({},KXD,{pbg:'tw_coil',name:'Langüm ñi wechun',g:{es:'La torre: los anillos de abajo, enrollados por las calles',en:'The tower: the lowest rings, wound through the streets'},
-  edges:{left:{to:'kf_stgo',x:17,y:4}},stairs:{to:'kx2',x:1,y:5,req:'tw_coil',reqMsg:KF_NO},
-  konew:{'9,5':kfRing('Ülkantulayay','Ülkantupe',['no cantarán','que canten'],['they will not sing','let them sing'],['Ülkantuyu','cantemos los dos','let\'s sing, the two of us'],['Ülkantun','canté','I sang'])},
-  ents:[KF_KUKU(1),{kind:'enemy',x:12,y:4,party:['kuruf','tromu']},
-    kfBoss('tw_coil','tw_coil',15,5,[N('El anillo más bajo se levanta del asfalto y se abre en dos, como una boca. Adentro no hay luz. Lo que tenía, ya se lo llevaron.','The lowest ring lifts out of the asphalt and opens in two, like a mouth. There is no light inside. What it held has already been taken.')],
+  climb:1,chests:kxCh('3,34','18,22'),edges:{down:{to:'kf_stgo',x:17,y:4},up:{to:'kx2',x:10,y:38,req:'tw_coil',reqMsg:KF_NO}},
+  konew:{'10,11':kfRing('Ülkantulayay','Ülkantupe',['no cantarán','que canten'],['they will not sing','let them sing'],['Ülkantuyu','cantemos los dos','let\'s sing, the two of us'],['Ülkantun','canté','I sang'])},
+  ents:[KF_KUKU(1,12,37),{kind:'enemy',x:10,y:23,party:['kuruf','tromu']},
+    kfBoss('tw_coil','tw_coil',10,3,[N('El anillo más bajo se levanta del asfalto y se abre en dos, como una boca. Adentro no hay luz. Lo que tenía, ya se lo llevaron.','The lowest ring lifts out of the asphalt and opens in two, like a mouth. There is no light inside. What it held has already been taken.')],
       ()=>kfWon('tw_coil',[N('El anillo se parte, y toda la torre se inclina un poco hacia el río. Arriba, otra luz sale volando hacia otro año.','The ring splits, and the whole tower leans a little toward the river. Above, another light flies off toward another year.')]))]}));
 kyMap('kx2',Object.assign({},KXD,{pbg:'tw_hands',name:'Epu kuwü',g:{es:'La torre: las dos manos, sobre los cerros',en:'The tower: the two hands, on the hills'},
-  edges:{left:{to:'kx1',x:23,y:5}},stairs:{to:'kx3',x:1,y:5,req:'tw_hands',reqMsg:KF_NO},
-  konew:{'9,5':kfRing('Nütramkalayay','Nütramkape',['no conversarán','que conversen'],['they will not talk together','let them talk together'],['Nütramkayu','conversemos los dos','let\'s talk, the two of us'],['Nütramkan','conversé','I talked'])},
-  ents:[KF_KUKU(2),
-    kfBoss('tw_hand_grab','tw_grab',15,3,[N('La mano del Santa Lucía se abre sobre ti. Cada dedo es más largo que una calle.','The hand of Santa Lucía opens over you. Each finger is longer than a street.')],
+  climb:2,chests:kxCh('7,19','13,19'),edges:{down:{to:'kx1',x:10,y:1},up:{to:'kx3',x:10,y:38,req:'tw_hands',reqMsg:KF_NO}},
+  konew:{'10,31':kfRing('Nütramkalayay','Nütramkape',['no conversarán','que conversen'],['they will not talk together','let them talk together'],['Nütramkayu','conversemos los dos','let\'s talk, the two of us'],['Nütramkan','conversé','I talked'])},
+  ents:[KF_KUKU(2,11,36),{kind:'enemy',x:10,y:27,party:['tromu','kuruf']},
+    kfBoss('tw_hand_grab','tw_grab',4,15,[N('La mano del Santa Lucía se abre sobre ti. Cada dedo es más largo que una calle.','The hand of Santa Lucía opens over you. Each finger is longer than a street.')],
       ()=>kfWon('tw_grab',[N('La mano suelta el cerro y queda abierta, quieta, como un puente.','The hand lets go of the hill and lies open and still, like a bridge.')],kfHands)),
-    kfBoss('tw_hand_crush','tw_crush',15,7,[N('La mano del San Cristóbal se cierra en puño y se levanta.','The hand of San Cristóbal closes into a fist and rises.')],
+    kfBoss('tw_hand_crush','tw_crush',16,15,[N('La mano del San Cristóbal se cierra en puño y se levanta.','The hand of San Cristóbal closes into a fist and rises.')],
       ()=>kfWon('tw_crush',[N('El puño se abre. Adentro no había nada.','The fist opens. There was nothing inside.')],kfHands))]}));
 function kfHands(){const F=S.flags;if(F.tw_grab&&F.tw_crush&&!F.tw_hands){F.tw_hands=1;persist();say([N('Las dos manos soltaron. Los brazos quedan tendidos hacia arriba: ahora son el camino.','Both hands have let go. The arms lie stretched upward: now they are the way.')])}}
 kyMap('kx3',Object.assign({},KXD,{pbg:'tw_arm',name:'Lipang',g:{es:'La torre: los brazos y los hombros',en:'The tower: the arms and the shoulders'},
-  edges:{left:{to:'kx2',x:23,y:5}},stairs:{to:'kx4',x:1,y:5,req:'tw_vent',reqMsg:KF_NO},
-  konew:{'9,5':kfRing('Kimlayay','Kimpe',['no sabrán','que sepan'],['they will not know','let them know'],['Kimyu','sepamos los dos','let us two know'],['Kimün','supe','I knew'])},
-  ents:[KF_KUKU(3),{kind:'enemy',x:12,y:7,party:['tromu','kuruf','tromu']},
-    kfBoss('tw_vent','tw_vent',15,5,[N('En el hombro, entre las bandas de bronce, una grieta respira fuego violeta.','At the shoulder, between the bronze bands, a crack breathes violet fire.')],
+  climb:3,chests:kxCh('16,33','18,5'),edges:{down:{to:'kx2',x:10,y:1},up:{to:'kx4',x:10,y:38,req:'tw_vent',reqMsg:KF_NO}},
+  konew:{'5,13':kfRing('Kimlayay','Kimpe',['no sabrán','que sepan'],['they will not know','let them know'],['Kimyu','sepamos los dos','let us two know'],['Kimün','supe','I knew'])},
+  ents:[KF_KUKU(3,12,37),{kind:'enemy',x:9,y:29,party:['tromu','kuruf','tromu']},
+    kfBoss('tw_vent','tw_vent',10,3,[N('En el hombro, entre las bandas de bronce, una grieta respira fuego violeta.','At the shoulder, between the bronze bands, a crack breathes violet fire.')],
       ()=>kfWon('tw_vent',[N('La grieta se apaga. Por un momento, desde aquí arriba, ves toda la ciudad a oscuras, y en una ventana, una sola, alguien prende una luz.','The crack goes dark. For a moment, from up here, you see the whole city in darkness, and in one window, just one, someone turns on a light.')]))]}));
 kyMap('kx4',Object.assign({},KXD,{pbg:'tw_spheres',name:'Fütrake dungu',g:{es:'La torre: las esferas, los juramentos que se van',en:'The tower: the spheres, the oaths as they leave'},
-  edges:{left:{to:'kx3',x:23,y:5}},stairs:{to:'kx5',x:1,y:5,req:'tw_sphere',reqMsg:KF_NO},
-  konew:{'9,5':kfRing('Wiñolayay','Wiñope',['no volverán','que vuelvan'],['they will not come back','let them come back'],['Wiñoyu','volvamos los dos','let\'s go back, the two of us'],['Wiñon','volví','I came back'])},
-  signs:{'12,1':()=>kfSphere(1),'17,9':()=>kfSphere(2)},
-  ents:[KF_KUKU(4),
-    kfBoss('tw_sphere','tw_sphere',15,5,[N('Una esfera pasa tan cerca que podrías tocarla. Adentro hay una voz, una sola frase, dicha una vez en una cocina. Si la alcanzas...','A sphere passes so close you could touch it. Inside there is a voice, a single sentence, said once in a kitchen. If you can reach it...')],
+  climb:4,chests:kxCh('5,6','15,19'),edges:{down:{to:'kx3',x:10,y:1},up:{to:'kx5',x:10,y:38,req:'tw_sphere',reqMsg:KF_NO}},
+  konew:{'10,21':kfRing('Wiñolayay','Wiñope',['no volverán','que vuelvan'],['they will not come back','let them come back'],['Wiñoyu','volvamos los dos','let\'s go back, the two of us'],['Wiñon','volví','I came back'])},
+  signs:{'2,28':()=>kfSphere(1),'18,24':()=>kfSphere(2)},
+  ents:[KF_KUKU(4,12,37),
+    kfBoss('tw_sphere','tw_sphere',10,3,[N('Una esfera pasa tan cerca que podrías tocarla. Adentro hay una voz, una sola frase, dicha una vez en una cocina. Si la alcanzas...','A sphere passes so close you could touch it. Inside there is a voice, a single sentence, said once in a kitchen. If you can reach it...')],
       ()=>kfWon('tw_sphere',[{...N('La esfera se raja bajo tus golpes. Y está vacía. La luz que tenía adentro ya va lejos, hacia un año que no conoces. Rompiste la cáscara. El juramento se fue.','The sphere cracks under your blows. And it is empty. The light it held is already far off, heading for a year you do not know. You broke the shell. The oath is gone.'),fx:()=>kzPan('ilu_scatter')},
         L('Kuku','Amuy.','Se fue.','It is gone.'),
         N('Alrededor, todas las demás se sueltan a la vez. Docenas de luces, cada una hacia su tiempo: una a un lof con nieve, una a un trigal, una a una sala de clases. En la corona queda un solo anillo.','All around, the others tear loose at once. Dozens of lights, each toward its own time: one to a lof in snow, one to a wheat field, one to a classroom. In the crown a single ring is left.')],()=>kyHidePanel()))]}));
 function kfSphere(n){const k='kx_sph'+n;if(S.flags[k])return say([N('Aquí pasó una esfera. Ya no está.','A sphere passed here. It is gone.')]);S.flags[k]=1;persist();
   say([N(n===1?'Una esfera pálida pasa flotando. Estiras la mano. Se raja como un huevo, sale una luz, y la luz se va por el aire hacia otro año. No alcanzaste ni a oír qué decía.':'Otra esfera, oscura, con una grieta violeta. Corres. Antes de que llegues se abre sola, y lo que tenía adentro se va. Tu kuku te pone la mano en el hombro.',n===1?'A pale sphere drifts past. You reach out. It cracks like an egg, a light comes out, and the light goes off through the air toward another year. You did not even hear what it said.':'Another sphere, dark, with a violet crack. You run. Before you reach it, it opens by itself, and what it held is gone. Your kuku lays her hand on your shoulder.')])}
 kyMap('kx5',Object.assign({},KXD,{pbg:'tw_crown',name:'Rangiñ',g:{es:'La torre: la corona, y el anillo del centro',en:'The tower: the crown, and the centre ring'},
-  edges:{left:{to:'kx4',x:23,y:5}},stairs:{to:'kf_stgo',x:17,y:4,req:'ky_done',reqMsg:[N('No hay más arriba. Solo el anillo del centro.','There is nothing higher. Only the centre ring.')]},
-  konew:{'9,5':kfRing('Tukulpalayay','Tukulpape',['no recordarán','que recuerden'],['they will not remember','let them remember'],['Tukulpayu','recordemos los dos','let us two remember'],['Tukulpan','recordé','I remembered'])},
-  ents:[KF_KUKU(5),
-    kfBoss('tw_crown','tw_crown',15,5,[N('Los anillos de la corona giran alrededor de ustedes, lentos, enormes. En el centro, en su círculo violeta, la cara de Kallfüray con la boca abierta. Es el único juramento que queda. El primero.','The rings of the crown turn around you, slow and enormous. At the centre, in its violet circle, Kallfüray\'s face with her mouth open. It is the only oath left. The first.'),
+  climb:5,chests:kxCh('2,4','18,4'),edges:{down:{to:'kx4',x:10,y:1}},stairs:{to:'kf_stgo',x:17,y:4,req:'ky_done',reqMsg:[N('No hay más arriba. Solo el anillo del centro.','There is nothing higher. Only the centre ring.')]},
+  konew:{'10,33':kfRing('Tukulpalayay','Tukulpape',['no recordarán','que recuerden'],['they will not remember','let them remember'],['Tukulpayu','recordemos los dos','let us two remember'],['Tukulpan','recordé','I remembered'])},
+  ents:[KF_KUKU(5,8,37),
+    kfBoss('tw_crown','tw_crown',10,15,[N('Los anillos de la corona giran alrededor de ustedes, lentos, enormes. En el centro, en su círculo violeta, la cara de Kallfüray con la boca abierta. Es el único juramento que queda. El primero.','The rings of the crown turn around you, slow and enormous. At the centre, in its violet circle, Kallfüray\'s face with her mouth open. It is the only oath left. The first.'),
       L('Kuku','Rangiñ mew amuyu.','Vamos al centro, los dos.','Let\'s go to the centre, the two of us.')],()=>kfEnd())]}));
 /* the painted backdrops, once loaded (the cave stands in until then) */
 {const _lm=loadMap;loadMap=function(id){const m=MAPS[id];if(m&&m.pbg&&typeof paintedBG==='function'&&paintedBG(m.pbg)){m.bg=m.pbg;m.fog=0}return _lm.apply(this,arguments)}}
@@ -435,9 +437,9 @@ function kfEnd(){const F=S.flags;F.tw_crown=1;F.ky_done=1;F.ky_ninth=1;persist()
 setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
   MSET.kypass=s=>{for(const f of ['ky_pass','ky_kuku_known'])s.flags[f]=1};
   MSET.kyraised=s=>{s.flags.ky_raised=1};
-  MSET.kytw4=s=>{for(const f of ['tw_coil','tw_grab','tw_crush','tw_hands','tw_vent','tw_sphere'])s.flags[f]=1;for(const m of ['kx1','kx2','kx3','kx4'])s.flags['t:'+m+':9,5']=1};
+  MSET.kytw4=s=>{for(const f of ['tw_coil','tw_grab','tw_crush','tw_hands','tw_vent','tw_sphere'])s.flags[f]=1;for(const m of ['kx1','kx2','kx3','kx4'])s.flags['t:'+m+':'+KX_RING[m]]=1};
   const B0=['intro','pentu','kyarc2','kywlof','kymakun','kytruf','kypewun','kvlow','kypewun1','kytraf','kypewun2','kywal1','kywal1d','kywal2d','kyrim','kyrim1d','kyecho','kybar0','kybar','kyfirst','kypass'];
   MCHK.push({m:'Kuyfi · Final 4 · la torre se levanta',es:'Santiago: Ngoymatulfe levanta la torre',en:'Santiago: Ngoymatulfe raises the tower',lvl:26,at:['kf_stgo',17,4],set:B0},
-    {m:'Kuyfi · Final 4 · la subida',es:'El primer piso de la torre',en:'The first floor of the tower',lvl:26,at:['kx1',1,5],set:B0.concat(['kyraised'])},
-    {m:'Kuyfi · Final 5 · la corona',es:'El último piso: la corona y Dungupe',en:'The last floor: the crown and Dungupe',lvl:28,at:['kx5',1,5],set:B0.concat(['kyraised','kytw4'])},
-    {m:'Kuyfi · Final 5 · Fütra Langümkewünfe',es:'Prueba: la corona',en:'Test: the crown',lvl:28,at:['kx5',12,5],set:B0.concat(['kyraised','kytw4']),fight:['tw_crown']})},0);
+    {m:'Kuyfi · Final 4 · la subida',es:'El pie de la torre: los anillos de abajo',en:'The foot of the tower: the lowest rings',lvl:26,at:['kx1',10,38],set:B0.concat(['kyraised'])},
+    {m:'Kuyfi · Final 5 · la corona',es:'Lo más alto: la corona y Dungupe',en:'The very top: the crown and Dungupe',lvl:28,at:['kx5',10,38],set:B0.concat(['kyraised','kytw4'])},
+    {m:'Kuyfi · Final 5 · Fütra Langümkewünfe',es:'Prueba: la corona',en:'Test: the crown',lvl:28,at:['kx5',10,27],set:B0.concat(['kyraised','kytw4']),fight:['tw_crown']})},0);

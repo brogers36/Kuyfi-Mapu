@@ -81,3 +81,14 @@ Status: Brandon's outline, written down. Nothing here is built yet. Items marked
 - **Dungupe.** Below a third of the crown's strength the hero gets *Kuku!*: brings her to the centre ring; Kallfüray says the whole oath; the player chooses *Dungupe* (against *Dungulayay*, *Dunguyu*, *Dungun*) and the kuku says *Dungupe, Kallfüray. Dungupe tami pu püñeñ.* The centre ring comes loose.
 - **The ending.** Kallfüray, in her own voice: *Dungupe tañi pu püñeñ. Dungupe, ka ñi pu püñeñ ñi pu püñeñ.* She sings: the ninth voice (ilu_dungupe). The kuku tells her who she is. The tower is left without a face and comes apart into fog; Ngoymatulfe has no voice now, and goes thin along every thread at once, into every year where it left an oath. Back in today's lof before dawn, the kuku can hear where each oath fell (*Allküfiñ.*): each must be answered by someone of its own thread; she can say where, and the hero can go. Flags `ky_done`, `ky_ninth`. "KUYFI MAPU · Fin."
 - Tools: `tools/kuyfi_sprites.py` takes the tower frames cut by `tools/kuyfi_tower.py`; `tools/kuyfi_bgs.py` embeds the five tower backdrops and registers each in PAINTBG.
+
+## Rebuilt, Dec 12 (later): the climb is outside, on the tower's body
+
+Brandon's picture: the player goes up the exterior, sees the body the whole time, dodges, and meets bosses at the critical points (Shadow of the Colossus).
+
+- kx1-kx5 are now tall maps (21 x 40, tools/kuyfi_maps.py `tclimb`): the coil, the hands and wrists, the arm and shoulder, the neck and head with the spheres beside it, the crown's rings. In at the bottom (10,38), out at the top (10,0); `edges.up` carries the old stairs' condition.
+- src/kuyclimb.js paints the body in place of cave tiles (stone plates, bronze bands, violet cracks, a moonlit rim where stone meets sky), the sky and the city behind it (cut from the crown backdrop, sinking as you climb, the crown's rings overhead from the arm up), and the falling stones (half a heart, never the last; two steps down).
+- Each ring stands in a one-tile neck; each boss in another above it, except the two hands (on their palms) and the crown (in the spoke that leads to the centre).
+- Music (src/kuymetal.js): the climb plays Petu Mongeleiñ's battle song as metal, now through the gentler amps; the tower's parts have their own slower, darker song.
+
+Not done: the body is drawn by code, not painted; the hero walks on it as on ground (no climbing pose); the bosses are still their 40 px map figures standing on the part they belong to, not the part itself.

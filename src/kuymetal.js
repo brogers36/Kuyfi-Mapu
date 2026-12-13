@@ -4,7 +4,8 @@
    (its 12-step bars, E minor: E E D B A G D E). What is new is around them: two guitars through the heavy amp
    (a gallop on the root, fifths over it), the tune itself through the same amp, and a drum kit under the kultrun.
    - kxMetal: the five floors and their ordinary fights (the song does not restart when a fight begins)
-   - kxMetalBoss: the tower's parts: faster, both feet on the kick the whole way, the tune in thirds
+   - kxMetalBoss: the tower's parts have a song of their own (below)
+   Less distortion than the first version (Brandon): the guitars go through the gentler amp, the tune through the light one.
    ============================================================ */
 {const R=['E2','E2','D3','B2','A2','G2','D3','E2'],F5={E2:'B2',D3:'A3',B2:'F#3',A2:'E3',G2:'D3'};
   const bars=f=>R.map((r,i)=>f(r,i)).join(' | ');
@@ -26,27 +27,43 @@
   const CR='c . . . . . . . . . . . | . . . . . . . . . . . . | . . . . . . . . . . . . | . . . . . . . . . . . . | c . . . . . . . . . . . | . . . . . . . . . . . . | . . . . . . . . . . . . | . . . . . . . . . . . .';
   const two=(a,b)=>a+' | '+b;
   SONGS.kxMetal=mkSong({bpm:212,loop:1,ch:[
-    {w:'sawtooth',v:.11,dist:2,det:9,t:two(gallop,chug)},
-    {w:'sawtooth',v:.07,dist:2,det:-7,t:two(held,stab)},
-    {w:'square',v:.085,dist:2,t:TUNE},
-    {w:'square',v:.045,dist:1,t:two(REST,THIRDS)},
-    {w:'triangle',v:.5,t:BASS},
+    {w:'sawtooth',v:.075,dist:2,soft:1,det:9,t:two(gallop,chug)},
+    {w:'sawtooth',v:.05,dist:2,soft:1,det:-7,t:two(held,stab)},
+    {w:'square',v:.075,dist:1,soft:1,t:TUNE},
+    {w:'square',v:.04,t:two(REST,THIRDS)},
+    {w:'triangle',v:.55,t:BASS},
     {w:'trut',v:.085,t:TRUT},
     {d:1,v:.5,t:PIF},
     {d:1,v:.95,kul:1,lite:1,t:KUL},
     {d:1,v:.5,t:two(kit(KIT),kit(KIT2))},
-    {d:1,v:.42,t:CR}]});
-  SONGS.kxMetalBoss=mkSong({bpm:228,loop:1,ch:[
-    {w:'sawtooth',v:.11,dist:2,det:9,t:chug},
-    {w:'sawtooth',v:.07,dist:2,det:-7,t:two(stab,held)},
-    {w:'square',v:.085,dist:2,t:TUNE},
-    {w:'square',v:.05,dist:1,t:THIRDS},
-    {w:'triangle',v:.5,t:BASS},
-    {w:'trut',v:.085,t:TRUT},
-    {d:1,v:.5,t:PIF},
-    {d:1,v:.95,kul:1,lite:1,t:KUL},
-    {d:1,v:.52,t:kit(KIT2)},
     {d:1,v:.42,t:CR}]})}
+/* The tower's parts (the coils, the hands, the vent, a sphere, the crown): a song of their own, not Petu Mongeleiñ's.
+   Slower and lower, in E with the flat second and the tritone (E F A#): a stalking riff, a bell that tolls the tritone,
+   a slow middle where the guitars hold and a horn drones under a shivering lead, then the riff back with both feet on the kick.
+   Sixteen bars of eight steps. The kultrun still marks each bar. */
+{const j=a=>a.join(' | '),R4=j(Array(4).fill('. . . . . . . .'));
+  const RA=['E2 E2 . E2 F2 . E2 E2','E2 E2 . E2 A#2 - A2 .','E2 E2 . E2 F2 . E2 E2','G2 - F#2 - F2 - B1 C2'];
+  const RA5=['B2 B2 . B2 C3 . B2 B2','B2 B2 . B2 E3 - D#3 .','B2 B2 . B2 C3 . B2 B2','D3 - C#3 - C3 - F#2 G2'];
+  const RB=['E2 - - - - - E2 E2','F2 - - - - - F2 F2','A#1 - - - - - A#1 A#1','B1 - - - C2 - D#2 -'];
+  const RB5=['B2 - - - - - B2 B2','C3 - - - - - C3 C3','E2 - - - - - E2 E2','F#2 - - - G2 - A#2 -'];
+  const LA='E5 - - - F5 - E5 - | D#5 - - - B4 - - - | E5 - - - F5 - G#5 - | A5 - G#5 - F5 - D#5 -';
+  const LA8='E6 - - - F6 - E6 - | D#6 - - - B5 - - - | E6 - - - F6 - G#6 - | A6 - G#6 - F6 - D#6 -';
+  const LB='B5 B5 B5 B5 C6 C6 B5 B5 | C6 C6 C6 C6 D#6 D#6 C6 C6 | A#5 A#5 A#5 A#5 B5 B5 A#5 A#5 | B5 - - - D#6 - F#6 -';
+  const DA='k . k h s . k h | k k . h s . k k | k . k h s . k h | k k s k s s s s';
+  const DB='k . . . s . . . | k . . k s . . . | k . . . s . . k | k . k . s s s s';
+  const DC='k k k k s k k k | k k k k s k k k | k k k k s k k k | k k s s s s s s';
+  const CR4='c . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . .';
+  SONGS.kxMetalBoss=mkSong({bpm:176,loop:1,ch:[
+    {w:'sawtooth',v:.085,dist:2,soft:1,det:8,t:j([j(RA),j(RA),j(RB),j(RA)])},
+    {w:'sawtooth',v:.055,dist:2,soft:1,det:-6,t:j([j(RA5),j(RA5),j(RB5),j(RA5)])},
+    {w:'triangle',v:.55,t:j([j(RA),j(RA),j(RB),j(RA)])},
+    {w:'square',v:.07,dist:1,soft:1,t:j([R4,LA,LB,LA8])},
+    {w:'square',v:.035,t:j([R4,R4,R4,LA])},
+    {w:'sine',v:.075,t:'E6 - - - . . . . | . . . . . . . . | A#5 - - - . . . . | . . . . . . . .'},
+    {w:'trut',v:.09,t:j([R4,R4,'E3 - - - - - - - | F3 - - - - - - - | E3 - - - - - - - | B2 - - - - - - -',R4])},
+    {d:1,v:.9,kul:1,lite:1,t:'K . . . . . u .'},
+    {d:1,v:.52,t:j([DA,DA,DB,DC])},
+    {d:1,v:.42,t:CR4}]})}
 for(const id of ['kx1','kx2','kx3','kx4','kx5'])if(MAPS[id])MAPS[id].song='kxMetal';
 {const _sb=startBattle;startBattle=function(party,o){
   if(/^kx[1-5]$/.test(CUR)&&!(o&&o.song))o=Object.assign({},o,{song:o&&o.boss?'kxMetalBoss':'kxMetal'});

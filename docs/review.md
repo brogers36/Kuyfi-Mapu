@@ -753,3 +753,11 @@ Mapudungun nuevo en `src/kuyfinale.js`, todo por revisar:
 - ⚠ En batalla: la kuku **Witrange!** («¡levántate!») · la etiqueta **♪ ülkantuley** · el botón **Kuku!** · la kuku **Rangiñ mew amuyu.** · en la esfera **Amuy.**
 - ⚠ Dungupe: la kuku **Dungupe, Kallfüray. Dungupe tami pu püñeñ.** · Kallfüray **Dungupe.** · **Dungupe tañi pu püñeñ. Dungupe, ka ñi pu püñeñ ñi pu püñeñ.** (tu juramento, vuelto en -pe) · la kuku **Kallfüray... Iñche Liwen. Ayün ñi koñi ñi koñi.** (¿koñi para «hija de mujer»?) · al final **Allküfiñ.** («los oigo») · **Kelluaeyu, kuku.** · **Pürayu, kuku.**
 - Para decidir: el tono del final (Kallfüray sonríe y se va cantando; la kuku «oye» dónde cayó cada juramento, lo que prepara su papel de oráculo en el tercer juego).
+
+## La subida por fuera de la torre (12 dic, más tarde)
+
+Texto nuevo para revisar:
+- Al pisar la torre por primera vez: «Están parados en el cuerpo de la torre. La piedra está tibia y late despacio, como algo dormido. Abajo, Santiago; arriba, muy arriba, los anillos de la corona.» Kuku: **Pürayu. Wenu püle.** (Subamos, los dos. Hacia arriba.) *wenu püle* sin verificar.
+- Primera piedra: «Una piedra suelta te da de lleno y te baja dos pasos. La torre se sacude y las suelta: cuando veas venir una, hazte a un lado.»
+
+Lo demás (anillos, jefes, la kuku) es el mismo texto, en otro lugar del mapa.

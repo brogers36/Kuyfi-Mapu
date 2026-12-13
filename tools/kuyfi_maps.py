@@ -538,7 +538,35 @@ def tfloor(seed,spheres=0):
     if spheres:
         for (x,y) in [(12,1),(17,9)]:g.put(x,y,'I')
     return g.rows()
-M['kx1']=tfloor(171);M['kx2']=tfloor(173);M['kx3']=tfloor(175);M['kx4']=tfloor(177,1);M['kx5']=tfloor(179)
+# The climb, rebuilt (Dec 12, later): the outside of the tower. Each part is a tall map (21 x 40) whose walkable
+# tiles ARE the body: you come in at the bottom (10,38) and leave by the top (10,0). '%' touching the border is sky;
+# '%' enclosed by body is a raised plate. A ring ('K') stands in a one-tile neck, and the part's boss in another.
+def tclimb(spans,solid=(),put=()):
+    g=dg(21,40)
+    for (x0,y0,x1,y1) in spans:g.rect(x0,y0,x1,y1,'_')
+    for (x0,y0,x1,y1) in solid:g.rect(x0,y0,x1,y1,'%')
+    for (x,y,ch) in put:g.put(x,y,ch)
+    return g.rows()
+M['kx1']=tclimb([(9,39,11,39),(3,34,17,38),(15,31,17,33),(2,28,18,30),(2,25,4,27),(2,22,18,24),(16,19,18,21),(2,16,18,18),(9,13,11,15),(10,10,10,12),(7,5,13,9),(10,0,10,4)],
+    [(6,36,6,36),(10,36,10,36),(14,36,14,36),(8,29,8,29),(12,23,12,23),(6,17,6,17)],[(10,11,'K'),(3,34,'C'),(18,22,'C')])
+M['kx2']=tclimb([(9,33,11,39),(10,30,10,32),(3,26,17,29),(3,20,6,25),(1,12,7,19),(14,20,17,25),(13,12,19,19),(9,2,11,25),(10,0,10,1)]
+    +[(x,8,x,11) for x in (1,3,5,7,13,15,17,19)],[(10,14,10,14),(10,20,10,20)],[(10,31,'K'),(7,19,'C'),(13,19,'C')])
+M['kx3']=tclimb([(9,39,11,39),(10,32,16,38),(7,26,13,32),(4,20,10,26),(2,15,8,20),(5,12,5,14),(2,5,18,11),(10,0,10,4)],
+    [(13,35,13,35),(10,29,10,29),(7,23,7,23),(8,8,8,8),(13,8,13,8)],[(5,13,'K'),(16,33,'C'),(18,5,'C')])
+M['kx4']=tclimb([(9,39,11,39),(8,23,12,38),(2,28,5,31),(6,30,7,30),(15,24,18,27),(13,26,14,26),(10,20,10,22),(5,6,15,19),(10,0,10,5)],
+    [(10,33,10,33),(9,28,9,28),(11,26,11,26),(8,12,8,12),(12,12,12,12),(10,15,10,15)],[(10,21,'K'),(2,28,'I'),(18,24,'I'),(5,6,'C'),(15,19,'C')])
+M['kx5']=tclimb([(9,39,11,39),(8,35,12,38),(10,32,10,34),(2,4,18,31),(10,10,10,15),(9,16,11,19)],
+    [(4,6,16,29)],[])
+_g=[list(r) for r in M['kx5']]
+for y in range(8,28):
+    for x in range(6,15):_g[y][x]='_'
+for y in range(10,26):
+    for x in range(8,13):_g[y][x]='%'
+for (x0,y0,x1,y1) in [(4,17,5,17),(15,17,16,17),(10,10,10,15),(9,16,11,19)]:
+    for y in range(y0,y1+1):
+        for x in range(x0,x1+1):_g[y][x]='_'
+for (x,y,ch) in [(10,33,'K'),(2,4,'C'),(18,4,'C'),(12,36,'S')]:_g[y][x]=ch
+M['kx5']=[''.join(r) for r in _g]
 
 # reachability of the new overworld maps: every chest, sign, riddle door, fire and exit must be walkable-adjacent from the entry
 def reach(rows,start,extra=''):
@@ -549,13 +577,20 @@ def reach(rows,start,extra=''):
             nx,ny=x+dx,y+dy
             if 0<=nx<W and 0<=ny<H and rows[ny][nx] in walk and (nx,ny) not in seen:seen.add((nx,ny));q.append((nx,ny))
     return seen
-for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kr_rupu',(32,6),'K'),('kr_pewen',(4,13),''),('kr_kuyfi',(11,11),''),('kw_pilwa',(1,5),'L'),('kw_manke',(8,13),''),('kw_kellu',(21,6),''),('kw_pewen',(8,1),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]+[(k,(1,5),'GK') for k in ['kv1b','kf1b','kw1b','kw2b','kr1b','kr2b']]+[(k,(1,5),'K') for k in ['kx1','kx2','kx3','kx4','kx5']]+[('kw_kellu',(16,1),''),('kr_lof',(33,7),''),('kd_deep',(1,7),'')]:
+for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kr_rupu',(32,6),'K'),('kr_pewen',(4,13),''),('kr_kuyfi',(11,11),''),('kw_pilwa',(1,5),'L'),('kw_manke',(8,13),''),('kw_kellu',(21,6),''),('kw_pewen',(8,1),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]+[(k,(1,5),'GK') for k in ['kv1b','kf1b','kw1b','kw2b','kr1b','kr2b']]+[('kw_kellu',(16,1),''),('kr_lof',(33,7),''),('kd_deep',(1,7),'')]:
     r=M[k];seen=reach(r,start,extra)
     for cy,row in enumerate(r):
         for cx,ch in enumerate(row):
             if ch in 'CIKEhHJ':
                 assert any((cx+dx,cy+dy) in seen for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]),'%s: %s at %d,%d unreachable'%(k,ch,cx,cy)
     print(k,'ok',len(seen),'tiles')
+for k,goals in [('kx1',[(10,0),(10,3)]),('kx2',[(10,0),(4,15),(16,15)]),('kx3',[(10,0),(10,3)]),('kx4',[(10,0),(10,3)]),('kx5',[(10,15),(10,18)])]:
+    r=M[k];seen=reach(r,(10,38),'K')
+    for g in goals:assert g in seen,'%s: %s unreachable'%(k,g)
+    for cy,row in enumerate(r):
+        for cx,ch in enumerate(row):
+            if ch in 'CIKS':assert any((cx+dx,cy+dy) in seen for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]),'%s: %s at %d,%d unreachable'%(k,ch,cx,cy)
+    print(k,'climb ok',len(seen),'tiles')
 open(OUT,'w',encoding='utf-8').write('const KYROWS='+json.dumps(M,ensure_ascii=False)+';\n')
 for k in ['kd1','kd2','kd3']:
     print(k);[print('%2d'%i,r) for i,r in enumerate(M[k])]
