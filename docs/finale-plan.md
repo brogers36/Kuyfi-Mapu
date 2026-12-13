@@ -160,3 +160,11 @@ The avenue had inherited Game 1's stairwell (metroGate), which led into s_metro 
 
 ## The tower rises, drawn (Dec 13)
 Six Gemini keyframes, ilu_rise_01 to 06 (docs/Kuyfi_Mapu_torre_sube_Gemini.docx, refs in docs/refs_rise/): on the platform it sinks; the floor splits; through the street; past the glass towers; the arms come down on the two hills; above the clouds. kmRaiseAnim plays them once at least four are in (push-in, shake with a flash, tilt up, pull back, tilt up and hold with the title; 18-frame dissolves; falling debris over 2 to 4; fade to white), about 30 s with Saltar. Until then the code-drawn cutaway stays. Tested with stand-in pictures: the sequence ends and the story carries on to kx1.
+
+## The tower rises, animated (Dec 13, later)
+Brandon: the tower in the rise animation should look like the actual tower and more realistic. kmRaiseAnim is rebuilt:
+- tools/kuyfi_rise.py cuts tw_giant_front.png into body, two arms (each swings at its shoulder boulder) and three spheres -> src/kuyrise.js (webp, ~360 KB).
+- Drawn at 4x the game's resolution. Under the street (about 3 s): Ngoymatulfe sinks between glowing rails, the floor cracks, the crown breaks up through the track, white.
+- Above (about 13 s): a pinhole camera starts on the street and pulls back and up over ~700 buildings at real depths, street lights, the Andes; the giant rises out of the crater with its arms raised, dust and stones off its sides, a shock ring that knocks out lights; the arms swing down onto Santa Lucía and San Cristóbal (placed under where the fingertips land); the spheres gather; the oaths stream off the crown; the name; white.
+- Of the six Gemini keyframes only ilu_rise_01/02 (under the street) are still used, optionally; the doc is cut to those two.
+- Checked: frames reviewed; metro play-through to kx1 passes; ~40 fps in the headless test browser.
