@@ -134,7 +134,7 @@ function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk
   s.fillStyle=g;s.fillRect(vx,cy,vw,LH);s.restore();
   /* the sky, bent the other way beforehand so that it comes out straight */
   const [skv,skc]=kxTmp('sky');kxSky(skc,0,0,LW);s.save();s.globalCompositeOperation='destination-over';
-  for(let sx=Math.max(0,vx-cx);sx<Math.min(LW,vx-cx+vw);sx++){const th=(sx-hx)/R;if(th<=-1.5707||th>=1.5707)continue;const dy=KX_BOW*(1-Math.cos(th)),k=LH/(LH+dy);s.drawImage(skv,Math.max(0,Math.min(LW-1,Math.round(LW/2+R*Math.sin(th)))),0,1,LH,cx+sx,cy+dy*k,1,LH*k)}
+  for(let sx=Math.max(0,vx-cx);sx<Math.min(LW,vx-cx+vw);sx+=2){const th=(sx+.5-hx)/R;if(th<=-1.5707||th>=1.5707)continue;const dy=KX_BOW*(1-Math.cos(th)),k=LH/(LH+dy);s.drawImage(skv,Math.max(0,Math.min(LW-2,Math.round(LW/2+R*Math.sin(th))-1)),0,2,LH,cx+sx,cy+dy*k,2,LH*k)}   // two columns at a time: half the work
   s.restore();
   const free=mode==='map'&&!active;if(free){KX.t++;if(KX.inv>0)KX.inv--}
   if(free)for(const o of KX.hz){const y=kxHzY(o);if(y<o.y0-.6||y>o.y1+.8)continue;
@@ -152,7 +152,9 @@ function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.h
     for(const o of KX.hz){const y=kxHzY(o);if(y<o.y0-.6||y>o.y1+.8)continue;const X=o.x*T-cx,Y=Math.round(y*T)-cy+VY;if(X>-T&&X<LW&&Y>-T&&Y<LH)kxDrawStone(c,X,Y,o)}
     if(KX.burst&&KX.burst[2]>0){const q=KX.burst;q[2]--;if(kxReady()&&KXA.burst){const im=KXA.burst;c.globalAlpha=Math.min(1,q[2]/8);c.drawImage(im,q[0]*T-cx+8-(im.width>>1),q[1]*T-cy+VY+4-(im.height>>1));c.globalAlpha=1}}
     const [av,ac]=kxTmp('a'),[skv]=kxTmp('sky');ac.clearRect(0,0,LW,LH);ac.drawImage(LO,0,0);c.drawImage(skv,0,0);
-    for(let x=X0-R+1;x<X0+R;x++){const u=(x-X0)/R,sx=Math.round(hx+R*Math.asin(u));if(sx<0||sx>=LW)continue;const dy=KX_BOW*(1-Math.sqrt(1-u*u));c.drawImage(av,sx,0,1,LH,x,-dy,1,LH+dy)}
+    /* in the middle, where the stone hardly turns, four screen columns are copied at once; one at a time only near the edges */
+    for(let x=X0-R+1;x<X0+R;){const w=Math.abs(x-X0)<R*.6?4:Math.abs(x-X0)<R*.85?2:1,u0=(x-X0)/R,u1=Math.min(.9999,(x+w-X0)/R),s0=hx+R*Math.asin(u0),s1=hx+R*Math.asin(u1),um=(u0+u1)/2,dy=KX_BOW*(1-Math.sqrt(1-um*um));
+      if(s1>0&&s0<LW){const a=Math.max(0,s0),b2=Math.min(LW,s1);if(b2-a>.2)c.drawImage(av,a,0,b2-a,LH,x+(a-s0)/(s1-s0)*w,-dy,w*(b2-a)/(s1-s0),LH+dy)}x+=w}
     if(KX.flash>0){KX.flash--;c.fillStyle='rgba(190,120,255,'+(KX.flash/14*.3)+')';c.fillRect(0,0,LW,LH)}
     kxInset(c)}catch(e){}}
   return _dh.apply(this,arguments)}}

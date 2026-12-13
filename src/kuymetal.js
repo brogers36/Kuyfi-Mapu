@@ -26,17 +26,19 @@
   const kit=k=>bars((r,i)=>turn(i)?FILL:k);
   const CR='c . . . . . . . . . . . | . . . . . . . . . . . . | . . . . . . . . . . . . | . . . . . . . . . . . . | c . . . . . . . . . . . | . . . . . . . . . . . . | . . . . . . . . . . . . | . . . . . . . . . . . .';
   const two=(a,b)=>a+' | '+b;
-  SONGS.kxMetal=mkSong({bpm:212,loop:1,ch:[
-    {w:'sawtooth',v:.075,dist:2,soft:1,det:9,t:two(gallop,chug)},
-    {w:'sawtooth',v:.05,dist:2,soft:1,det:-7,t:two(held,stab)},
+  /* Dec 13: "the music glitches on the tower climb". Nothing restarts it (checked), so the likely cause is weight: this song
+     was starting about seventy sounds a second while the climb's drawing kept the phone busy. Lighter now: one string per guitar
+     (no doubled, detuned second one), no second lead, the crash folded into the kit, hats on the off-beats only, and Petu's own tempo. */
+  const KITL='k . k s . k k . k s . k',KITL2='k k . s k k k . k s k k',kitc=k=>bars((r,i)=>turn(i)?FILL:(i%4===0?'c'+k.slice(1):k));
+  SONGS.kxMetal=mkSong({bpm:200,loop:1,ch:[
+    {w:'sawtooth',v:.09,dist:2,soft:1,t:two(gallop,chug)},
+    {w:'sawtooth',v:.055,dist:2,soft:1,t:two(held,stab)},
     {w:'square',v:.075,dist:1,soft:1,t:TUNE},
-    {w:'square',v:.04,t:two(REST,THIRDS)},
     {w:'triangle',v:.55,t:BASS},
     {w:'trut',v:.085,t:TRUT},
     {d:1,v:.5,t:PIF},
     {d:1,v:.95,kul:1,lite:1,t:KUL},
-    {d:1,v:.5,t:two(kit(KIT),kit(KIT2))},
-    {d:1,v:.42,t:CR}]})}
+    {d:1,v:.5,t:two(kitc(KITL),kitc(KITL2))}]})}
 /* The tower's parts (the coils, the hands, the vent, a sphere, the crown): a song of their own, not Petu Mongeleiñ's.
    Slower and lower, in E with the flat second and the tritone (E F A#): a stalking riff, a bell that tolls the tritone,
    a slow middle where the guitars hold and a horn drones under a shivering lead, then the riff back with both feet on the kick.
@@ -54,8 +56,8 @@
   const DC='k k k k s k k k | k k k k s k k k | k k k k s k k k | k k s s s s s s';
   const CR4='c . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . . . . .';
   SONGS.kxMetalBoss=mkSong({bpm:176,loop:1,ch:[
-    {w:'sawtooth',v:.085,dist:2,soft:1,det:8,t:j([j(RA),j(RA),j(RB),j(RA)])},
-    {w:'sawtooth',v:.055,dist:2,soft:1,det:-6,t:j([j(RA5),j(RA5),j(RB5),j(RA5)])},
+    {w:'sawtooth',v:.095,dist:2,soft:1,t:j([j(RA),j(RA),j(RB),j(RA)])},
+    {w:'sawtooth',v:.06,dist:2,soft:1,t:j([j(RA5),j(RA5),j(RB5),j(RA5)])},
     {w:'triangle',v:.55,t:j([j(RA),j(RA),j(RB),j(RA)])},
     {w:'square',v:.07,dist:1,soft:1,t:j([R4,LA,LB,LA8])},
     {w:'square',v:.035,t:j([R4,R4,R4,LA])},

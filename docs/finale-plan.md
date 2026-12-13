@@ -124,3 +124,16 @@ Battle menu (Brandon: "still confusing"): plain words first on every choice, a h
 ## Dec 13: every hero climbs
 
 From Kuyfi_Mapu_Complete_Asset_Compilation.docx: climbing sheets for Millaray and Lienkura (alone and with the kuku), and for Ayelen and Kallfürüngi alone. The two "with the kuku" sheets for Ayelen and Kallfürüngi came back as copies of Llanka's (blue tunic, short hair), so they are in art/unplaced and not used: those two heroes climb alone and the kuku waits at the foot of each part. The other fourteen pictures in the document are ones already in the game.
+
+## Dec 13: the chase through Santiago, before the tower
+
+Brandon: confront Ngoymatulfe before he raises the tower; expand Santiago; mini fights with his forms as he runs, throws obstacles and threatens people; cyberpunk music.
+
+- src/kuychase.js. Four districts on Game 1's street maps, restyled by kuycyber: kf_stgo (plaza), kf_calle (avenue), kf_feria (market), kf_torres (between the blocks). The climb now starts from kf_torres.
+- Three forms (ng_ad1-3, flags kn1-3), drawn with the first fog's three figures until they have art of their own. Each runs when beaten; the next exit opens.
+- Two walls of blank signs (grammar doors): Dungulayaymi / Dunguan; Amulayaymu / Amuayu.
+- Two caged people (kn_h1, kn_h2): kelluaeyu; tripapange. Optional. They stand behind you at the end.
+- Flung signs on the avenue and in the market until that district's form has run.
+- Cornered at kf_torres he raises the tower (the old kfRaise scene, reworded).
+- Music: kfCyber (streets), kfChase (the three fights). Fight backdrop: Game 1's painted street turned to night by code.
+- Tower song lightened (fewer voices, 200 bpm) and the climb's bending made cheaper, for the reported glitch. Not reproduced here.

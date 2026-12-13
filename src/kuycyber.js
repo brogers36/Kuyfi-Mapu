@@ -55,8 +55,8 @@ function kcOver(c){const cx=CAM.x,cy=CAM.y-VY,W=LW,H=LH,mw=M.w*T;c.save();
     c.globalCompositeOperation='lighter';c.fillStyle='rgba('+n.join(',')+','+.16*fl+')';c.fillRect(X-3,Y-3,w+6,h+6);c.globalCompositeOperation='source-over';
     c.fillStyle='rgba('+n.join(',')+','+fl*.9+')';
     if(vert)for(let i=0;i<4;i++)c.fillRect(X+2,Y+3+i*6,w-4-((i+k)%3),3);else for(let i=0;i<4;i++){const bw=5+((i*3+k)%4)*2;c.fillRect(X+3+i*((w-6)/4),Y+3,Math.min(bw,(w-6)/4-2),h-6)}};
-  [1,7,13,19,26,32].forEach((tx,k)=>sign(tx*T+2,30-(k%2)*9,42,10,k,0));
-  [2,8,13,19,25,31].forEach((tx,k)=>sign(tx*T+3,M.h*T-58-(k%2)*4,9,28,k+2,1));
+  [1,7,13,19,26,32,37].forEach((tx,k)=>{if(M.rows[1]&&M.rows[1][tx]==='h'&&M.rows[1][tx+2]==='h')sign(tx*T+2,30-(k%2)*9,42,10,k,0)});   // only where there is a block to hang them on
+  [2,8,13,19,25,31,36].forEach((tx,k)=>{const r=M.rows[M.h-2];if(r&&r[tx]==='h')sign(tx*T+3,M.h*T-58-(k%2)*4,9,28,k+2,1)});
   /* holograms over the lawns: a voice-line that runs flat, and a mouth that says nothing */
   const holo=(x,y,kind)=>{const X=Math.round(x-cx),Y=Math.round(y-cy+Math.sin(frame/30+x)*2),w=56,h=30;if(X<-w||X>W||Y<-h-20||Y>H)return;
     c.fillStyle='rgba(90,240,255,.10)';c.beginPath();c.moveTo(X+w/2-3,Y+h+16);c.lineTo(X+2,Y+h);c.lineTo(X+w-2,Y+h);c.lineTo(X+w/2+3,Y+h+16);c.fill();
@@ -65,7 +65,7 @@ function kcOver(c){const cx=CAM.x,cy=CAM.y-VY,W=LW,H=LH,mw=M.w*T;c.save();
     c.strokeStyle='rgba(200,255,255,.95)';c.beginPath();
     if(kind){const ph=(frame%240)/240;for(let i=0;i<=w-8;i++){const amp=ph<.25?Math.sin(i*.7+frame*.3)*7*(1-ph*4)*Math.sin(i/(w-8)*3.14):0;i?c.lineTo(X+4+i,Y+h/2+amp):c.moveTo(X+4+i,Y+h/2+amp)}c.stroke()}
     else{const o=3+3*Math.abs(Math.sin(frame/26));c.ellipse(X+w/2,Y+h/2,9,o,0,0,6.3);c.stroke();c.fillStyle='rgba(200,255,255,.8)';for(let i=0;i<3;i++)if((frame>>4)%4>i)c.fillRect(X+w/2+14+i*4,Y+h/2-1,2,2)}};
-  holo(9.5*T+20,6*T-26,1);holo(20.5*T+20,6*T-26,0);
+  for(const [hx,hy,hk] of (M.holo||[[9.5,6,1],[20.5,6,0]]))holo(hx*T+20,hy*T-26,hk);
   /* traffic overhead, and its shadow on the plaza */
   for(const k of KC.cars){k.x+=k.v;if(k.x>mw+140)k.x=-140;if(k.x<-140)k.x=mw+140;const X=Math.round(k.x-cx),Y=Math.round(k.y-cy),d=k.v>0?1:-1;if(X<-70||X>W+70||Y<-12||Y>H+24)continue;
     c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(X,Y+20,9,3,0,0,6.3);c.fill();
