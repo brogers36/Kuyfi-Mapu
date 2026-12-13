@@ -149,3 +149,11 @@ The avenue had inherited Game 1's stairwell (metroGate), which led into s_metro 
 - Chase order now: plaza (kn1), avenue (kn2, the swarm pours down the metro), metro (kn4), market (kn3), towers. The avenue's right edge and the market's form wait for kn4. The towers' stairwell is gone; the market has one down to the platform.
 - The kuku in battle is cut from the cast picture at full size, outlined; no longer her map sprite doubled.
 - Tower: bosses about half again as much life, +3 attack, tricks every second turn; the crown calls down a sphere while still strong (they fall with it at Dungupe). Stones take a full heart and knock you three steps; more of them, faster. The kuku, riding on your back, restores you on reaching each part.
+
+## Dec 13 (noon): the metro last, the tower rises out of it
+
+- Chase order: plaza (kn1), avenue (kn2), market (kn3; the veil drains down the market's stairwell), metro (kn4). The market has no way on to the towers; the only way is through the metro.
+- After Fütra Ngoymatulfe is beaten it sinks between the rails and the tower rises (kmRaise / kmRaiseAnim in src/kuymetro.js): a code-drawn cutaway from the platform up through the street, the camera pulling back until the whole tower stands over the city, arms on the two hills, spheres, the crown above the clouds. Skippable. The platform is left with a shaft of violet light; the emergency stairs lead to kf_torres.
+- kf_torres: kmReveal (Gemini's ilu_future_tower, the freed people, the kuku's words, pürayu) and the climb. kf_torres has a stairwell back down to the platform. The old cornering scene in kuychase is switched off.
+- The wounded form faces you in every battle frame (the turning frames are no longer used). The kuku in battle is read on her true pixel grid (24 x 36), drawn 1.5x, facing left, outlined. Her own battle sheet (docs/Kuyfi_Mapu_kuku_batalla_Gemini.docx) drops in as art/kuyfi/kuku_battle.png through tools/kuyfi_extra.py.
+- Checkpoints: Santiago la feria, Santiago el metro, la torre se levanta (starts the rising), la superficie (the reveal), la subida.

@@ -1,0 +1,24 @@
+Kuyfi Mapu · the kuku battle sheet · prompt for Gemini (Dec 13)
+References: docs/refs_subida/.
+
+==============================================================================
+kuku_battle · The kuku in battle
+==============================================================================
+Attach: layout_battle_nawel.png, ref_kuku.png, kuku_face_example.png
+
+Three pictures are attached.
+1. layout_battle_nawel.png is the LAYOUT and the finish to match: a battle sheet already drawn for another character in this game, four cells in a 2 x 2 grid. Copy its layout, its size of figure and its level of detail. Do NOT copy that character.
+2. ref_kuku.png is the KUKU, the character to draw: a small old Mapuche woman, white hair in a bun under a white headscarf, warm brown skin, a deep purple dress to the ankles and a dark purple shawl with red edging, a little stooped. This reference is tiny and blocky: draw her again properly, at the detail of the layout sheet.
+3. kuku_face_example.png shows her face and hair at a better size (she is the old woman carried on the climber's back): white bun, kind wrinkled face.
+
+STYLE: 16-bit SNES pixel art, crisp hard pixels, a dark one-pixel outline, no blur, no smooth gradients, no anti-aliasing. The same finish and the same figure height as layout_battle_nawel.png.
+
+DIRECTION: in every cell she faces to the LEFT of the picture, in three-quarter view (the enemies are on the left). Her face is seen.
+
+LAYOUT: 2 columns x 2 rows of equal cells, one figure per cell, the same size in every cell, feet on the same line:
+CELL 1 (top left): standing, hands folded in front of her, calm.
+CELL 2 (top right): the same, breathing: shoulders a pixel or two lower, eyes half closed.
+CELL 3 (bottom left): singing to heal: head lifted, mouth open, one hand raised, three or four small gold musical notes rising from her.
+CELL 4 (bottom right): struck: bent forward, one hand to her chest, eyes shut.
+
+BACKGROUND: flat pure magenta (#FF00FF) edge to edge and nothing else. No ground, no shadow, no text, no grid lines. No magenta or pink inside the figure.

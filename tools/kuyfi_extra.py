@@ -17,15 +17,32 @@ def crop(im):return im.crop(im.getchannel('A').point(lambda v:255 if v>40 else 0
 D={}
 st=Image.open(os.path.join(A,'ng_wound_strip.png')).convert('RGBA');fw=st.size[0]//5
 fr=[crop(st.crop((i*fw,0,(i+1)*fw,st.size[1]))) for i in range(5)]
-D['bat']=[url(small(fr[3],128)),url(small(fr[4],128))];D['map']=url(small(fr[4],44))
+f4=small(fr[4],128);e=np.array(f4).astype(int);red=(e[...,0]>150)&(e[...,1]<90)&(e[...,2]<110)&(e[...,3]>0)
+e2=e.copy();e2[red,0]=255;e2[red,1]=np.minimum(255,e[red,1]+70);e2[red,2]=np.minimum(255,e[red,2]+60)
+D['bat']=[url(f4),url(Image.fromarray(e2.astype('uint8'),'RGBA'))]   # it faces you in both: the turning frames are not used
+D['map']=url(small(fr[4],44))
 cl=Image.open(os.path.join(A,'ng_wound_close.png')).convert('RGBA');D['close']=url(cl)
-c=Image.open(os.path.join(R,'docs','refs_subida','cast.png')).convert('RGBA');a=np.array(c)
-mag=(a[...,0]>190)&(a[...,2]>190)&(a[...,1]<90);a[...,3]=np.where(mag,0,255);c=Image.fromarray(a,'RGBA').crop((1030,150,1130,295));c=crop(c)
-k=small(c,54);a=np.array(k);al=a[...,3]>0;o=np.zeros_like(al)
-for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):o|=np.roll(np.roll(al,dy,0),dx,1)
-pad=Image.new('RGBA',(k.size[0]+2,k.size[1]+2),(0,0,0,0));pa=np.array(pad);al2=np.zeros(pa.shape[:2],bool);al2[1:-1,1:-1]=al
-o2=np.zeros_like(al2)
-for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):o2|=np.roll(np.roll(al2,dy,0),dx,1)
-pa[o2&~al2]=(22,12,34,255);pa[1:-1,1:-1][al]=a[al];D['kuku']=url(Image.fromarray(pa,'RGBA'))   # a dark one-pixel outline: she reads against any backdrop
+# the kuku: the cast picture is a small sprite drawn four times larger. Read it back on its own pixel grid (no resampling
+# blur), then draw it one and a half times, nearest-neighbour, facing LEFT (toward the wekufü), with a dark outline.
+c=Image.open(os.path.join(R,'docs','refs_subida','cast.png')).convert('RGB').crop((1030,150,1130,295));ca=np.array(c).astype(int)
+best=None
+for ox in range(4):
+    for oy in range(4):
+        b=ca[oy:oy+(ca.shape[0]-oy)//4*4,ox:ox+(ca.shape[1]-ox)//4*4].reshape((ca.shape[0]-oy)//4,4,(ca.shape[1]-ox)//4,4,3);v=b.var(axis=(1,3)).sum()
+        if best is None or v<best[0]:best=(v,ox,oy)
+_,ox,oy=best;g=ca[oy+2::4,ox+2::4].astype('uint8');mag=(g[...,0]>190)&(g[...,2]>190)&(g[...,1]<90)
+k=np.dstack([g,np.where(mag,0,255).astype('uint8')]);k=Image.fromarray(k,'RGBA');k=k.crop(k.getchannel('A').getbbox()).transpose(Image.FLIP_LEFT_RIGHT)
+k=k.resize((round(k.size[0]*1.5),round(k.size[1]*1.5)),Image.NEAREST);a=np.array(k);al=a[...,3]>0
+pad=np.zeros((a.shape[0]+2,a.shape[1]+2,4),'uint8');al2=np.zeros(pad.shape[:2],bool);al2[1:-1,1:-1]=al;o=np.zeros_like(al2)
+for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):o|=np.roll(np.roll(al2,dy,0),dx,1)
+pad[o&~al2]=(22,12,34,255);pad[1:-1,1:-1][al]=a[al];D['kuku']=url(Image.fromarray(pad,'RGBA'));print('kuku native grid',g.shape[1],'x',g.shape[0],'drawn',pad.shape[1],'x',pad.shape[0])
+# her own battle sheet, when Gemini has drawn it (art/kuyfi/kuku_battle.png, 2 x 2 on magenta): idle, breathing, singing, struck
+kb=os.path.join(A,'kuku_battle.png')
+if os.path.exists(kb):
+    im=Image.open(kb).convert('RGB');a=np.array(im).astype(int);mag=(a[...,0]>150)&(a[...,2]>150)&(a[...,1]<a[...,0]*.55)
+    im=Image.fromarray(np.dstack([a,np.where(mag,0,255)]).astype('uint8'),'RGBA');W2,H2=im.size;cells=[]
+    for r in range(2):
+        for q in range(2):cells.append(crop(im.crop((q*W2//2,r*H2//2,(q+1)*W2//2,(r+1)*H2//2))))
+    h0=cells[0].size[1];D['kukub']=[url(small(x,round(54*x.size[1]/h0))) for x in cells];print('kuku battle sheet cut')
 open(OUT,'w').write('/* built by tools/kuyfi_extra.py: the wounded Ngoymatulfe of Kewün\'s credits, and the kuku at full size */\nconst KXE='+json.dumps(D)+';\n')
 print('kuyextra.js',os.path.getsize(OUT)//1024,'KB')

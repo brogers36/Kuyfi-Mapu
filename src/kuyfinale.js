@@ -356,8 +356,8 @@ if(typeof BEST!=='undefined'){const b=(es,en)=>[es,en];
 /* the kuku in the climb: no partner turn; she stands by you and sings */
 {const _st=kyStart;kyStart=function(){_st.apply(this,arguments);if(B&&M&&M.kuku){const mx=Math.max(8,Math.round(maxHP()*.8));B.pt={name:'Kuku',look:'kuku',ow:'kuku',max:mx,hp:mx,guard:0,hit:0};B.kuku=1;B.coverHero=99}}}
 /* her turn: she sings (no menu). You stand in front of her, always: nothing reaches her */
-{const _lm=kyLiwenMenu;kyLiwenMenu=function(){if(B&&B.kuku){B.actor=null;B.coverHero=99;if(S.hp>0&&S.hp<maxHP()){const h=Math.min(12,maxHP()-S.hp);S.hp+=h;pop(LW-70,70,'♪ +'+h,'#ffe890');sfx('heal')}return enemyPhase()}return _lm.apply(this,arguments)}}
-{const _dp=kyDrawPartner;kyDrawPartner=function(c){if(B&&B.kuku){try{const big=typeof KXEI!=='undefined'&&KXEI.kuku&&KXEI.kuku.naturalWidth?KXEI.kuku:null,cv=big||ctCharSprite('kuku','left',Math.floor(frame/24)%2?1:0),k=big?1:2,w=cv.width*k,h=cv.height*k,x=LW-92+(B.intro>0?Math.round(B.intro*1.2):0),base=134,bob=big&&Math.floor(frame/30)%2?1:0;
+{const _lm=kyLiwenMenu;kyLiwenMenu=function(){if(B&&B.kuku){B.actor=null;B.coverHero=99;if(S.hp>0&&S.hp<maxHP()){const h=Math.min(12,maxHP()-S.hp);S.hp+=h;B.kukuSing=70;pop(LW-70,70,'♪ +'+h,'#ffe890');sfx('heal')}return enemyPhase()}return _lm.apply(this,arguments)}}
+{const _dp=kyDrawPartner;kyDrawPartner=function(c){if(B&&B.kuku){try{const KB=typeof KXEI!=='undefined'&&KXEI.kukub&&KXEI.kukub.every(i=>i.naturalWidth)?KXEI.kukub:null,big=KB?(B.kukuSing>0?KB[2]:KB[Math.floor(frame/40)%2]):typeof KXEI!=='undefined'&&KXEI.kuku&&KXEI.kuku.naturalWidth?KXEI.kuku:null,cv=big||ctCharSprite('kuku','left',Math.floor(frame/24)%2?1:0),k=big?1:2,w=cv.width*k,h=cv.height*k,x=LW-92+(B.intro>0?Math.round(B.intro*1.2):0),base=134,bob=big&&!KB&&Math.floor(frame/30)%2?1:0;if(B.kukuSing>0)B.kukuSing--;
       ell(c,x+w/2,base,w*.4,3,'rgba(0,0,14,.3)');c.save();c.imageSmoothingEnabled=false;c.drawImage(cv,0,0,cv.width,cv.height,x,base-h+bob,w,h-bob);
       c.strokeStyle='rgba(255,232,150,'+(.25+.15*Math.sin(frame/8))+')';c.lineWidth=1;for(let i=0;i<3;i++){c.beginPath();c.arc(x+w/2,base-h*.75,10+i*5+((frame/3+i*4)%12),-2.6,-.5);c.stroke()}c.restore()}catch(e){}return}
   return _dp.apply(this,arguments)}}
@@ -501,6 +501,7 @@ setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
   MSET.kytw4=s=>{for(const f of ['tw_coil','tw_grab','tw_crush','tw_hands','tw_vent','tw_sphere'])s.flags[f]=1;for(const m of ['kx1','kx2','kx3','kx4'])s.flags['t:'+m+':'+KX_RING[m]]=1};
   const B0=['intro','pentu','kyarc2','kywlof','kymakun','kytruf','kypewun','kvlow','kypewun1','kytraf','kypewun2','kywal1','kywal1d','kywal2d','kyrim','kyrim1d','kyecho','kybar0','kybar','kyfirst','kypass'];
   MCHK.push({m:'Kuyfi · Final 4 · la torre se levanta',es:'Santiago: Ngoymatulfe levanta la torre',en:'Santiago: Ngoymatulfe raises the tower',lvl:26,at:['kf_stgo',17,4],set:B0},
-    {m:'Kuyfi · Final 4 · la subida',es:'El pie de la torre: los anillos de abajo',en:'The foot of the tower: the lowest rings',lvl:26,at:['kx1',10,38],set:B0.concat(['kyraised'])},
+    {m:'Kuyfi · Final 4 · la superficie',es:'Arriba, en la calle: la torre entera, por primera vez',en:'Up in the street: the whole tower, for the first time',lvl:26,at:['kf_torres',3,10],set:B0.concat(['kyraised'])},
+    {m:'Kuyfi · Final 4 · la subida',es:'El pie de la torre: los anillos de abajo',en:'The foot of the tower: the lowest rings',lvl:26,at:['kx1',10,38],set:B0.concat(['kyraised','kmrev'])},
     {m:'Kuyfi · Final 5 · la corona',es:'Lo más alto: la corona y Dungupe',en:'The very top: the crown and Dungupe',lvl:28,at:['kx5',10,38],set:B0.concat(['kyraised','kytw4'])},
     {m:'Kuyfi · Final 5 · Fütra Langümkewünfe',es:'Prueba: la corona',en:'Test: the crown',lvl:28,at:['kx5',10,27],set:B0.concat(['kyraised','kytw4']),fight:['tw_crown']})},0);
