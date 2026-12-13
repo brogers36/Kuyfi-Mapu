@@ -761,3 +761,19 @@ Texto nuevo para revisar:
 - Primera piedra: «Una piedra suelta te da de lleno y te baja dos pasos. La torre se sacude y las suelta: cuando veas venir una, hazte a un lado.»
 
 Lo demás (anillos, jefes, la kuku) es el mismo texto, en otro lugar del mapa.
+
+## El final nuevo (12 dic, noche): todo esto es mío y está sin verificar
+
+- Kallfüray: **Kimün chew ñi mülen.** (Sé dónde están.)
+- **Ülkantulayay amuy kiñe lof mew, pire mew.** («No cantarán» se fue a un lof, en la nieve.)
+- **Nütramkalayay amuy kiñe kachilla lelfün mew.** (a un trigal)
+- **Kimlayay amuy kiñe chillkatuwe ruka mew.** (a una escuela)
+- **Wiñolayay amuy waria mew.** (a la ciudad)
+- **Tukulpalayay amuy kiñe ñüküf ruka mew.** (a una casa callada; *ñüküf* dudoso)
+- **Kiñe müten.** (Solo una.)
+- Kuku: **Eymi amuaymi. Iñche mülekayan faw.** (Tú irás. Yo me quedo aquí.)
+- Kuku: **Ülkantuan. Allkütuaen.** (Voy a cantar. Me vas a escuchar.)
+- Héroe: **Ka pewayu, kuku!** · Kuku: **Ka pewayu.** · Kallfüray: **Amunge!**
+- En la espiral: **Kiñe lof, pire mew.**
+
+Decisiones mías que conviene revisar: qué juramento fue a qué lugar, que no se nombren años, y que el primero sea el lof en la nieve.

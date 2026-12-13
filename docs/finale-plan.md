@@ -92,3 +92,12 @@ Brandon's picture: the player goes up the exterior, sees the body the whole time
 - Music (src/kuymetal.js): the climb plays Petu Mongeleiñ's battle song as metal, now through the gentler amps; the tower's parts have their own slower, darker song.
 
 Not done: the body is drawn by code, not painted; the hero walks on it as on ground (no climbing pose); the bosses are still their 40 px map figures standing on the part they belong to, not the part itself.
+
+## Dec 12 (night): the ending changed, the tunnel redrawn, future Santiago as a neon city
+
+- Ending (Brandon): Kallfüray does not dissolve. She steps down, tells where the five oaths went (she was inside Ngoymatulfe), and with what is left of her opens a door for one. The kuku stays on the hollow crown and guides by song; the hero alone spirals down the years toward the first oath. This replaces the return to the lof of today.
+  - Destinations as written (mine, for review): Ülkantulayay, a lof in the snow; Nütramkalayay, a wheat field; Kimlayay, a school; Wiñolayay, the city; Tukulpalayay, a quiet house. No years are named.
+  - After "Fin" the save stays on the crown before the centre ring (flag ky_cleared); ky_done is no longer set.
+- src/kuyvortex.js: a per-pixel tunnel (angle and depth looked up in a texture cut from Gemini's tunnel pictures). Used by the journey to the past (its tunnel phase), the pull, the passage and the ending's spiral.
+- src/kuycyber.js: kf_stgo recoloured and lit at load, with signs, holograms, traffic and rain drawn over it. Every sign is lit and empty.
+- Prompts: docs/Kuyfi_Mapu_subida_Gemini.docx (climb illustrations, climb game art, ending panels, future Santiago).

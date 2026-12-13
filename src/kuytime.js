@@ -127,7 +127,7 @@ function kyTimeTravel(done){
   const flakes=[];for(let i=0;i<90;i++)flakes.push({x:Math.random()*LW,y:Math.random()*LH,v:.2+Math.random()*.5,d:Math.random()*6});
   const motes=[];for(let i=0;i<70;i++)motes.push({a:Math.random()*Math.PI*2,z:Math.random(),sp:.004+Math.random()*.008});
   const SEAS=['pukem','rimü','walüng','pewün'];   // the year, backwards
-  let lastYr=-1,yrPop=0;
+  let lastYr=-1,yrPop=0,KZ=0;
   let past=null,landX=0,landY=0,puff=[];
   /* the game's music and ambience step aside for the journey's own sound bed */
   const prevSong=(typeof AU!=='undefined')?AU.name:null;try{if(typeof playSong==='function')playSong(null);if(typeof stopAmb==='function')stopAmb()}catch(e){}
@@ -178,9 +178,11 @@ function kyTimeTravel(done){
       const shk=(k*k)*2.4,sx=(Math.sin(t*1.9)*.6+Math.sin(t*3.7+1)*.4)*shk,sy=(Math.cos(t*2.3)*.6+Math.sin(t*4.1+2)*.4)*shk;
       const cx=LW/2+Math.sin(t*.013)*14+Math.sin(t*.0047+2)*9+sx,cy=LH/2+Math.cos(t*.0097)*10+Math.sin(t*.0061+1)*6+sy,rot=t*.004+wob*.25;
       const zoom=ph=>Math.exp(ph*1.25);
-      if(TUN){const im=k<.5?TUN[0]:TUN[1];for(let L2=0;L2<3;L2++){const ph=((tw*.0045+L2/3)%1),sc=zoom(ph)*.9,w=im.width*sc,h=im.height*sc;c.save();c.translate(cx,cy);c.rotate(rot+L2*2.1+ph*.6*(L2%2?1:-1));c.globalAlpha=Math.sin(ph*Math.PI)*(.45+ph*.5);if('filter' in c)c.filter='saturate('+Math.round(35+ph*65)+'%) brightness('+Math.round(70+ph*40)+'%)';c.drawImage(im,-w/2,-h/2,w,h);c.restore()}
-        if(k>.4&&k<.6){const im=TUN[1],a=(k-.4)/.2;c.save();c.translate(cx,cy);c.rotate(rot);c.globalAlpha=a*.8;c.drawImage(im,-im.width/2,-im.height/2);c.restore()}}
-      {const g=c.createRadialGradient(cx,cy,0,cx,cy,120);g.addColorStop(0,k<.5?'rgba(40,60,120,.55)':'rgba(90,60,30,.55)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,LW,LH)}
+      /* the tunnel itself (src/kuyvortex.js): walls that stream past and twist, cold turning warm as the ages turn; it surges, and lightning runs along it */
+      {const surge=1+.9*Math.pow(Math.max(0,Math.sin(t*.021)),6);KZ+=1.5*surge*(.7+k*1.9);const ex=cx-LW/2,ey=cy-LH/2,cool=k<.5;
+        kyVortex(c,LW,LH,{a:'cold',b:'warm',mix:(k-.4)/.2,z:KZ,rot:rot,twist:.1+.08*Math.sin(t*.008),ex,ey,glow:cool?[205,235,255]:[255,238,200],eye:.17+.03*Math.sin(t*.05),blur:.35+k*.65});
+        kvStreaks(c,LW,LH,ex,ey,t,.8+k*1.6,cool?'190,230,255':'255,236,190',54);
+        const bs=Math.floor(t/46),bl=1-(t%46)/13;if(bl>0&&bs%3!==1)kvBolt(c,LW,LH,ex,ey,bs,bl,cool?'200,235,255':'255,225,170')}
       /* the moment the ages turn: a ring of light sweeps out from the eye */
       if(k>.48&&k<.62){const q=(k-.48)/.14,r=q*q*300;c.save();c.strokeStyle='rgba(255,236,200,'+(1-q)+')';c.lineWidth=6*(1-q)+1;c.beginPath();c.ellipse(cx,cy,r,r*.82,0,0,Math.PI*2);c.stroke();c.fillStyle='rgba(255,240,210,'+(.35*(1-q))+')';c.fillRect(0,0,LW,LH);c.restore()}
       /* motes drifting past, nearer ones brighter */
@@ -188,9 +190,6 @@ function kyTimeTravel(done){
       /* rings of light: soft wobbling ellipses that swell out of the eye */
       for(let i=0;i<12;i++){const ph=((tw*.009+i/12)%1),r=4+(zoom(ph*2.2)-1)*60,al=.5*Math.sin(ph*Math.PI);c.strokeStyle=k<.5?'rgba(120,190,255,'+al+')':'rgba(255,214,140,'+al+')';
         c.lineWidth=.8+ph*3;c.beginPath();for(let a=0;a<=Math.PI*2+.02;a+=Math.PI/24){const rr=r*(1+.06*Math.sin(a*3+t*.05+i)+.04*Math.sin(a*5-t*.03)),x=cx+Math.cos(a+rot)*rr,y=cy+Math.sin(a+rot)*rr*.82;a?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
-      /* streaks curve into a spiral as they rush past */
-      for(let i=0;i<60;i++){const a0=i*2.39996+rot*2,ph=((tw*.016+i*.137)%1),r0=10+(zoom(ph*2)-1)*70,r1=r0+6+ph*26,al=.5*Math.sin(ph*Math.PI);c.strokeStyle=k<.5?'rgba(190,230,255,'+al+')':'rgba(255,236,190,'+al+')';c.lineWidth=1;
-        c.beginPath();c.moveTo(cx+Math.cos(a0)*r0,cy+Math.sin(a0)*r0*.82);c.quadraticCurveTo(cx+Math.cos(a0+.12)*(r0+r1)/2,cy+Math.sin(a0+.12)*(r0+r1)/2*.82,cx+Math.cos(a0+.25)*r1,cy+Math.sin(a0+.25)*r1*.82);c.stroke()}
       c.textAlign='center';c.textBaseline='middle';
       for(const f of (TUN?fly.slice(0,9):fly)){f.z+=f.sp;if(f.z>1){f.z=0;f.a=Math.random()*Math.PI*2}const r=10+f.z*f.z*200,fa=f.a+rot*2+f.z*.9,x=cx+Math.cos(fa)*r,y=cy+Math.sin(fa)*r*.82,sz=Math.round(5+f.z*12);
         c.font='bold '+sz+'px monospace';c.fillStyle=k<.5?'rgba(220,240,255,'+(f.z*(TUN?.6:.9))+')':'rgba(255,240,200,'+(f.z*(TUN?.6:.9))+')';c.fillText(f.w,x,y)}
