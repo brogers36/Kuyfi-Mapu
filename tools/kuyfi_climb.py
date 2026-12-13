@@ -2,7 +2,7 @@
 """The climb's painted pieces (Gemini, Dec 13) cut for the game -> src/kuyclimbart.js (KXAD).
    climb_bronze (the band, a seamless strip), climb_pieces (4 cracks of light, 4 raised plates),
    climb_stones (a stone in 4 turns; a fire jet, a broken ring, a clinging wekufü, a burst),
-   climb_hero / climb_hero_kuku (4 x 3: up, sideways, cling/look/struck/slip; Llanka's sheets),
+   climb_hero_<hero> / climb_hero_kuku_<hero> (4 x 3: up, sideways, cling/look/struck/slip; one pair per hero),
    tw_map_parts (five landmarks in a row: the coil's basin, the two hands, the coiled arm, the crown)."""
 import os,io,base64,json
 from PIL import Image
@@ -34,9 +34,13 @@ b=key(Image.open(os.path.join(A,'climb_bronze.png')));bb=bbox(b);b=b.crop((0,bb[
 D['bronze']=url(small(b,round(b.size[0]*k),12))
 pc=cells('climb_pieces',4,2);D['cracks']=[url(fit(x,30)) for x in pc[:4]];D['plates']=[url(small(pc[4],16,16)),url(small(pc[7],16,16))]
 st=cells('climb_stones',4,2);D['stones']=[url(fit(x,18)) for x in st[:4]];D['ring']=url(fit(st[5],18));D['burst']=url(fit(st[7],28));D['jet']=url(fit(st[4],30))
-for nm,k2 in (('climb_hero','hero'),('climb_hero_kuku','herok')):
-    fr=cells(nm,4,3);hh=fr[8].size[1];s=31/hh                      # the clinging pose stands as tall as the walking hero
-    D[k2]={'llanka':[url(small(x,round(x.size[0]*s),round(x.size[1]*s))) for x in fr]}
+# one pair of sheets per hero, picked up by name: climb_hero_<hero>.png and climb_hero_kuku_<hero>.png
+D['hero']={};D['herok']={}
+for hero in ('millaray','ayelen','llanka','kallfurungi','lienkura'):
+    for nm,k2 in (('climb_hero_'+hero,'hero'),('climb_hero_kuku_'+hero,'herok')):
+        if not os.path.exists(os.path.join(A,nm+'.png')):continue
+        fr=cells(nm,4,3);assert all(fr),nm+': an empty cell';hh=fr[8].size[1];s=31/hh        # the clinging pose stands as tall as the walking hero
+        D[k2][hero]=[url(small(x,round(x.size[0]*s),round(x.size[1]*s))) for x in fr]
 # the landmarks: split the row where the columns are empty
 p=key(Image.open(os.path.join(A,'tw_map_parts.png')));bb=bbox(p);p=p.crop(bb);col=np.array(p.getchannel('A')).max(axis=0)>40
 segs=[];x=0

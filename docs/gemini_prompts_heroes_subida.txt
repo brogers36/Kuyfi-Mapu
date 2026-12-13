@@ -1,0 +1,154 @@
+Kuyfi Mapu · the other heroes' climbing sheets · prompts for Gemini (Dec 13)
+References: docs/refs_subida/. Send each picture back with the name in its heading.
+
+#################### Millaray ####################
+
+==============================================================================
+climb_hero_millaray · Millaray climbing
+==============================================================================
+Attach: ref_walk_millaray.png, layout_climb_llanka.png
+
+Two pictures are attached. ref_walk_millaray.png is the CHARACTER: Millaray, a girl in a deep magenta dress and shawl, long black hair, a dark red headband (the middle row of that sheet shows them from behind). layout_climb_llanka.png is the LAYOUT and the poses to copy: it is the same sheet already drawn for another character.
+
+STYLE: 16-bit SNES pixel art: crisp hard pixels, visible pixel clusters, a dark one-pixel outline, no blur, no smooth gradients, no anti-aliasing. The same finish as the attached layout sheet.
+
+Draw ONE image: Millaray's CLIMBING sheet. Take every pose, the cell layout and the size of the figure from layout_climb_llanka.png, but draw Millaray: the hair, headband, clothes and colours of ref_walk_millaray.png, seen from BEHIND in every cell (we never see the face), pressed to a wall and climbing. Long hair and the hem of a dress or shawl swing a little with the movement.
+
+LAYOUT (exactly as in the attached layout sheet): 1400 x 1050, 4 columns x 3 rows of equal cells; one figure per cell, centred, about 60% of the cell's height, the same size in all twelve cells.
+ROW 1, climbing UP, a four-frame cycle: right hand and left foot reach up; the body pulls up; left hand and right foot reach up; the body pulls up.
+ROW 2, moving SIDEWAYS to the left along the wall, a four-frame cycle: hands and feet crossing.
+ROW 3: CELL 1 clinging still, both hands up; CELL 2 clinging and looking down over one shoulder; CELL 3 struck, one hand torn loose, the body swinging out; CELL 4 slipping down, both hands scraping the wall.
+
+Flat pure magenta (#FF00FF) background edge to edge and nothing else: no ground, no wall, no shadow, no text, no grid lines, no frame. No magenta or pink inside the figures.
+
+==============================================================================
+climb_hero_kuku_millaray · Millaray climbing with the kuku on their back
+==============================================================================
+Attach: ref_walk_millaray.png, layout_climb_kuku_llanka.png, cast.png
+
+Three pictures are attached. ref_walk_millaray.png is the CHARACTER: Millaray, a girl in a deep magenta dress and shawl, long black hair, a dark red headband. layout_climb_kuku_llanka.png is the LAYOUT and the poses to copy: the same sheet already drawn for another character, carrying the old woman. cast.png shows the kuku: an old Mapuche woman, white hair in a bun, dark dress and shawl.
+
+STYLE: 16-bit SNES pixel art: crisp hard pixels, visible pixel clusters, a dark one-pixel outline, no blur, no smooth gradients, no anti-aliasing. The same finish as the attached layout sheet.
+
+Draw ONE image: Millaray's climbing sheet WITH THE KUKU ON THEIR BACK. Take every pose, the cell layout and the sizes from layout_climb_kuku_llanka.png, but the climber is Millaray (hair, headband, clothes and colours of ref_walk_millaray.png, seen from behind). The kuku is tied on with a wide woven sash across both of them, her arms round Millaray's shoulders, her head turned a little to one side, singing (a few gold pixels near her). She is small, as in the layout sheet, and the same in all twelve cells.
+
+LAYOUT (exactly as in the attached layout sheet): 1400 x 1050, 4 columns x 3 rows of equal cells; one figure per cell, centred, about 60% of the cell's height, the same size in all twelve cells.
+ROW 1, climbing UP, a four-frame cycle: right hand and left foot reach up; the body pulls up; left hand and right foot reach up; the body pulls up.
+ROW 2, moving SIDEWAYS to the left along the wall, a four-frame cycle: hands and feet crossing.
+ROW 3: CELL 1 clinging still, both hands up; CELL 2 clinging and looking down over one shoulder; CELL 3 struck, one hand torn loose, the body swinging out; CELL 4 slipping down, both hands scraping the wall.
+
+Flat pure magenta (#FF00FF) background edge to edge and nothing else: no ground, no wall, no shadow, no text, no grid lines, no frame. No magenta or pink inside the figures.
+
+#################### Ayelen ####################
+
+==============================================================================
+climb_hero_ayelen · Ayelen climbing
+==============================================================================
+Attach: ref_walk_ayelen.png, layout_climb_llanka.png
+
+Two pictures are attached. ref_walk_ayelen.png is the CHARACTER: Ayelen, a girl in a dark dress, long black hair, a red headband (the middle row of that sheet shows them from behind). layout_climb_llanka.png is the LAYOUT and the poses to copy: it is the same sheet already drawn for another character.
+
+STYLE: 16-bit SNES pixel art: crisp hard pixels, visible pixel clusters, a dark one-pixel outline, no blur, no smooth gradients, no anti-aliasing. The same finish as the attached layout sheet.
+
+Draw ONE image: Ayelen's CLIMBING sheet. Take every pose, the cell layout and the size of the figure from layout_climb_llanka.png, but draw Ayelen: the hair, headband, clothes and colours of ref_walk_ayelen.png, seen from BEHIND in every cell (we never see the face), pressed to a wall and climbing. Long hair and the hem of a dress or shawl swing a little with the movement.
+
+LAYOUT (exactly as in the attached layout sheet): 1400 x 1050, 4 columns x 3 rows of equal cells; one figure per cell, centred, about 60% of the cell's height, the same size in all twelve cells.
+ROW 1, climbing UP, a four-frame cycle: right hand and left foot reach up; the body pulls up; left hand and right foot reach up; the body pulls up.
+ROW 2, moving SIDEWAYS to the left along the wall, a four-frame cycle: hands and feet crossing.
+ROW 3: CELL 1 clinging still, both hands up; CELL 2 clinging and looking down over one shoulder; CELL 3 struck, one hand torn loose, the body swinging out; CELL 4 slipping down, both hands scraping the wall.
+
+Flat pure magenta (#FF00FF) background edge to edge and nothing else: no ground, no wall, no shadow, no text, no grid lines, no frame. No magenta or pink inside the figures.
+
+==============================================================================
+climb_hero_kuku_ayelen · Ayelen climbing with the kuku on their back
+==============================================================================
+Attach: ref_walk_ayelen.png, layout_climb_kuku_llanka.png, cast.png
+
+Three pictures are attached. ref_walk_ayelen.png is the CHARACTER: Ayelen, a girl in a dark dress, long black hair, a red headband. layout_climb_kuku_llanka.png is the LAYOUT and the poses to copy: the same sheet already drawn for another character, carrying the old woman. cast.png shows the kuku: an old Mapuche woman, white hair in a bun, dark dress and shawl.
+
+STYLE: 16-bit SNES pixel art: crisp hard pixels, visible pixel clusters, a dark one-pixel outline, no blur, no smooth gradients, no anti-aliasing. The same finish as the attached layout sheet.
+
+Draw ONE image: Ayelen's climbing sheet WITH THE KUKU ON THEIR BACK. Take every pose, the cell layout and the sizes from layout_climb_kuku_llanka.png, but the climber is Ayelen (hair, headband, clothes and colours of ref_walk_ayelen.png, seen from behind). The kuku is tied on with a wide woven sash across both of them, her arms round Ayelen's shoulders, her head turned a little to one side, singing (a few gold pixels near her). She is small, as in the layout sheet, and the same in all twelve cells.
+
+LAYOUT (exactly as in the attached layout sheet): 1400 x 1050, 4 columns x 3 rows of equal cells; one figure per cell, centred, about 60% of the cell's height, the same size in all twelve cells.
+ROW 1, climbing UP, a four-frame cycle: right hand and left foot reach up; the body pulls up; left hand and right foot reach up; the body pulls up.
+ROW 2, moving SIDEWAYS to the left along the wall, a four-frame cycle: hands and feet crossing.
+ROW 3: CELL 1 clinging still, both hands up; CELL 2 clinging and looking down over one shoulder; CELL 3 struck, one hand torn loose, the body swinging out; CELL 4 slipping down, both hands scraping the wall.
+
+Flat pure magenta (#FF00FF) background edge to edge and nothing else: no ground, no wall, no shadow, no text, no grid lines, no frame. No magenta or pink inside the figures.
+
+#################### Kallfürüngi ####################
+
+==============================================================================
+climb_hero_kallfurungi · Kallfürüngi climbing
+==============================================================================
+Attach: ref_walk_kallfurungi.png, layout_climb_llanka.png
+
+Two pictures are attached. ref_walk_kallfurungi.png is the CHARACTER: Kallfürüngi, a boy in a dark tunic with white bands, short black hair, a white headband (the middle row of that sheet shows them from behind). layout_climb_llanka.png is the LAYOUT and the poses to copy: it is the same sheet already drawn for another character.
+
+STYLE: 16-bit SNES pixel art: crisp hard pixels, visible pixel clusters, a dark one-pixel outline, no blur, no smooth gradients, no anti-aliasing. The same finish as the attached layout sheet.
+
+Draw ONE image: Kallfürüngi's CLIMBING sheet. Take every pose, the cell layout and the size of the figure from layout_climb_llanka.png, but draw Kallfürüngi: the hair, headband, clothes and colours of ref_walk_kallfurungi.png, seen from BEHIND in every cell (we never see the face), pressed to a wall and climbing. Long hair and the hem of a dress or shawl swing a little with the movement.
+
+LAYOUT (exactly as in the attached layout sheet): 1400 x 1050, 4 columns x 3 rows of equal cells; one figure per cell, centred, about 60% of the cell's height, the same size in all twelve cells.
+ROW 1, climbing UP, a four-frame cycle: right hand and left foot reach up; the body pulls up; left hand and right foot reach up; the body pulls up.
+ROW 2, moving SIDEWAYS to the left along the wall, a four-frame cycle: hands and feet crossing.
+ROW 3: CELL 1 clinging still, both hands up; CELL 2 clinging and looking down over one shoulder; CELL 3 struck, one hand torn loose, the body swinging out; CELL 4 slipping down, both hands scraping the wall.
+
+Flat pure magenta (#FF00FF) background edge to edge and nothing else: no ground, no wall, no shadow, no text, no grid lines, no frame. No magenta or pink inside the figures.
+
+==============================================================================
+climb_hero_kuku_kallfurungi · Kallfürüngi climbing with the kuku on their back
+==============================================================================
+Attach: ref_walk_kallfurungi.png, layout_climb_kuku_llanka.png, cast.png
+
+Three pictures are attached. ref_walk_kallfurungi.png is the CHARACTER: Kallfürüngi, a boy in a dark tunic with white bands, short black hair, a white headband. layout_climb_kuku_llanka.png is the LAYOUT and the poses to copy: the same sheet already drawn for another character, carrying the old woman. cast.png shows the kuku: an old Mapuche woman, white hair in a bun, dark dress and shawl.
+
+STYLE: 16-bit SNES pixel art: crisp hard pixels, visible pixel clusters, a dark one-pixel outline, no blur, no smooth gradients, no anti-aliasing. The same finish as the attached layout sheet.
+
+Draw ONE image: Kallfürüngi's climbing sheet WITH THE KUKU ON THEIR BACK. Take every pose, the cell layout and the sizes from layout_climb_kuku_llanka.png, but the climber is Kallfürüngi (hair, headband, clothes and colours of ref_walk_kallfurungi.png, seen from behind). The kuku is tied on with a wide woven sash across both of them, her arms round Kallfürüngi's shoulders, her head turned a little to one side, singing (a few gold pixels near her). She is small, as in the layout sheet, and the same in all twelve cells.
+
+LAYOUT (exactly as in the attached layout sheet): 1400 x 1050, 4 columns x 3 rows of equal cells; one figure per cell, centred, about 60% of the cell's height, the same size in all twelve cells.
+ROW 1, climbing UP, a four-frame cycle: right hand and left foot reach up; the body pulls up; left hand and right foot reach up; the body pulls up.
+ROW 2, moving SIDEWAYS to the left along the wall, a four-frame cycle: hands and feet crossing.
+ROW 3: CELL 1 clinging still, both hands up; CELL 2 clinging and looking down over one shoulder; CELL 3 struck, one hand torn loose, the body swinging out; CELL 4 slipping down, both hands scraping the wall.
+
+Flat pure magenta (#FF00FF) background edge to edge and nothing else: no ground, no wall, no shadow, no text, no grid lines, no frame. No magenta or pink inside the figures.
+
+#################### Lienkura ####################
+
+==============================================================================
+climb_hero_lienkura · Lienkura climbing
+==============================================================================
+Attach: ref_walk_lienkura.png, layout_climb_llanka.png
+
+Two pictures are attached. ref_walk_lienkura.png is the CHARACTER: Lienkura, a girl in a pale blue dress and shawl, long black hair, a silver headband (the middle row of that sheet shows them from behind). layout_climb_llanka.png is the LAYOUT and the poses to copy: it is the same sheet already drawn for another character.
+
+STYLE: 16-bit SNES pixel art: crisp hard pixels, visible pixel clusters, a dark one-pixel outline, no blur, no smooth gradients, no anti-aliasing. The same finish as the attached layout sheet.
+
+Draw ONE image: Lienkura's CLIMBING sheet. Take every pose, the cell layout and the size of the figure from layout_climb_llanka.png, but draw Lienkura: the hair, headband, clothes and colours of ref_walk_lienkura.png, seen from BEHIND in every cell (we never see the face), pressed to a wall and climbing. Long hair and the hem of a dress or shawl swing a little with the movement.
+
+LAYOUT (exactly as in the attached layout sheet): 1400 x 1050, 4 columns x 3 rows of equal cells; one figure per cell, centred, about 60% of the cell's height, the same size in all twelve cells.
+ROW 1, climbing UP, a four-frame cycle: right hand and left foot reach up; the body pulls up; left hand and right foot reach up; the body pulls up.
+ROW 2, moving SIDEWAYS to the left along the wall, a four-frame cycle: hands and feet crossing.
+ROW 3: CELL 1 clinging still, both hands up; CELL 2 clinging and looking down over one shoulder; CELL 3 struck, one hand torn loose, the body swinging out; CELL 4 slipping down, both hands scraping the wall.
+
+Flat pure magenta (#FF00FF) background edge to edge and nothing else: no ground, no wall, no shadow, no text, no grid lines, no frame. No magenta or pink inside the figures.
+
+==============================================================================
+climb_hero_kuku_lienkura · Lienkura climbing with the kuku on their back
+==============================================================================
+Attach: ref_walk_lienkura.png, layout_climb_kuku_llanka.png, cast.png
+
+Three pictures are attached. ref_walk_lienkura.png is the CHARACTER: Lienkura, a girl in a pale blue dress and shawl, long black hair, a silver headband. layout_climb_kuku_llanka.png is the LAYOUT and the poses to copy: the same sheet already drawn for another character, carrying the old woman. cast.png shows the kuku: an old Mapuche woman, white hair in a bun, dark dress and shawl.
+
+STYLE: 16-bit SNES pixel art: crisp hard pixels, visible pixel clusters, a dark one-pixel outline, no blur, no smooth gradients, no anti-aliasing. The same finish as the attached layout sheet.
+
+Draw ONE image: Lienkura's climbing sheet WITH THE KUKU ON THEIR BACK. Take every pose, the cell layout and the sizes from layout_climb_kuku_llanka.png, but the climber is Lienkura (hair, headband, clothes and colours of ref_walk_lienkura.png, seen from behind). The kuku is tied on with a wide woven sash across both of them, her arms round Lienkura's shoulders, her head turned a little to one side, singing (a few gold pixels near her). She is small, as in the layout sheet, and the same in all twelve cells.
+
+LAYOUT (exactly as in the attached layout sheet): 1400 x 1050, 4 columns x 3 rows of equal cells; one figure per cell, centred, about 60% of the cell's height, the same size in all twelve cells.
+ROW 1, climbing UP, a four-frame cycle: right hand and left foot reach up; the body pulls up; left hand and right foot reach up; the body pulls up.
+ROW 2, moving SIDEWAYS to the left along the wall, a four-frame cycle: hands and feet crossing.
+ROW 3: CELL 1 clinging still, both hands up; CELL 2 clinging and looking down over one shoulder; CELL 3 struck, one hand torn loose, the body swinging out; CELL 4 slipping down, both hands scraping the wall.
+
+Flat pure magenta (#FF00FF) background edge to edge and nothing else: no ground, no wall, no shadow, no text, no grid lines, no frame. No magenta or pink inside the figures.
