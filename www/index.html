@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='00e8e19-202612131053';
+window.KEWUN_BUILD='97a9df6-202612131206';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -15740,7 +15740,8 @@ MAPS.kf_torres.metroGate={x:19,y:6,w:2,to:'kf_m1',tx:28,ty:10};   // back down t
    THE TOWER RISES OUT OF THE METRO (Dec 13). Brandon: "have the tower be raised out of the metro. Let's also have an
    animation of the raising. The players have to leave the metro to the surface, where they see the full extent of the
    tower and then begin the climb."
-   kmRaise: the last words, then kmRaiseAnim, a cutaway drawn by code: the platform underground with the two of you, it
+   kmRaise: the last words, then kmRaiseAnim: Gemini's six painted keyframes (ilu_rise_01-06) once at least four are in,
+   with camera moves, shake, debris and dissolves; until then a cutaway drawn by code: the platform underground with the two of you, it
    sinking between the rails; the floor splits; the first ring breaks up through the platform and the street; the camera
    rises with it past the lit blocks, the arms come down on the two hills, the spheres, the clouds, the crown with
    Kallfüray's face. Skippable. Then the platform is a ruin with a shaft of violet light, and the emergency stairs are open.
@@ -15773,6 +15774,24 @@ function kmRaiseAnim(done){
   document.body.appendChild(ov);const c=ov.getContext('2d');c.imageSmoothingEnabled=false;const en=S.gloss==='en';
   const sk=document.createElement('button');sk.textContent=en?'Skip ▶':'Saltar ▶';sk.style.cssText='position:fixed;right:'+(innerWidth-rc.right+8)+'px;top:'+(rc.top+8)+'px;z-index:9001;font:12px monospace;background:#1a1230;color:#ffe890;border:1px solid #6a5aa0;padding:3px 8px';document.body.appendChild(sk);
   let t=0,fin=false;const end=()=>{if(fin)return;fin=true;ov.remove();sk.remove();try{playSong(mapSong())}catch(e){}if(done)done()};sk.onclick=end;
+  /* the painted version, once Gemini's six keyframes are in (docs/Kuyfi_Mapu_torre_sube_Gemini.docx): each held a moment with its own camera move */
+  {const pi=k=>typeof KYPAN!=='undefined'&&KYPAN[k]&&KYPAN[k].complete&&KYPAN[k].naturalWidth?KYPAN[k]:null;
+    const SH=[['ilu_rise_01',150,'push',0],['ilu_rise_02',115,'shake',5],['ilu_rise_03',135,'up',4],['ilu_rise_04',135,'up',3],['ilu_rise_05',150,'out',2],['ilu_rise_06',200,'up',1]].filter(q=>pi(q[0]));
+    if(SH.length>=4){try{sfx('boom');playSong('kfDread')}catch(e){}let si=0,st=0;const deb=[],TOT=SH.reduce((a,q)=>a+q[1],0);
+      const draw=(q,k,al)=>{const im=pi(q[0]),iw=im.naturalWidth,ih=im.naturalHeight,s0=Math.max(W/iw,H/ih),e=k*k*(3-2*k);
+        let z=1.04,ox=0,oy=0;if(q[2]==='push')z=1.02+.14*e;else if(q[2]==='shake')z=1.08-.03*e;else if(q[2]==='up')z=1.22;else if(q[2]==='out')z=1.24-.2*e;
+        const s=s0*z,w=iw*s,h=ih*s;let x=(W-w)/2,y=(H-h)/2;if(q[2]==='up')y=(H-h)*(1-e);
+        const sh=q[3]*(1-k*.6);x+=(Math.random()-.5)*sh;y+=(Math.random()-.5)*sh;c.globalAlpha=al;c.imageSmoothingEnabled=true;c.drawImage(im,Math.round(x),Math.round(y),Math.round(w),Math.round(h));c.imageSmoothingEnabled=false;c.globalAlpha=1};
+      (function f(){if(fin)return;t++;st++;const q=SH[si],k=st/q[1];c.fillStyle='#05030a';c.fillRect(0,0,W,H);draw(q,Math.min(1,k),1);
+        if(si+1<SH.length&&st>q[1]-18)draw(SH[si+1],0,(st-(q[1]-18))/18);   // each shot dissolves into the next
+        if(q[3]>=3&&t%3===0)deb.push({x:Math.random()*W,y:-6,v:1.5+Math.random()*3,s:1+Math.random()*3});
+        for(const d of deb){d.y+=d.v;c.fillStyle='rgba(40,36,52,.9)';c.fillRect(Math.round(d.x),Math.round(d.y),Math.ceil(d.s),Math.ceil(d.s))}while(deb.length&&deb[0].y>H)deb.shift();
+        if(st<14&&si===1){c.fillStyle='rgba(235,220,255,'+(1-st/14)+')';c.fillRect(0,0,W,H)}
+        if(st===1)try{sfx(si===0?'enc':'bad')}catch(e){}
+        if(si===SH.length-1&&k>.35){c.globalAlpha=Math.min(1,(k-.35)*4);c.fillStyle='rgba(8,6,18,.7)';c.fillRect(0,H-22,W,22);c.fillStyle='#f3ead2';c.font='bold 12px serif';c.textAlign='center';c.fillText('Fütra Langümkewünfe',W/2,H-7);c.globalAlpha=1}
+        if(si===SH.length-1&&k>.8){c.fillStyle='rgba(246,240,255,'+Math.min(1,(k-.8)*5)+')';c.fillRect(0,0,W,H)}
+        if(st>=q[1]){si++;st=0;if(si>=SH.length)return end()}
+        requestAnimationFrame(f)})();return}}
   const hh=(a,b)=>{let h=(a*374761393+b*668265263)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967296};
   const ease=k=>k<0?0:k>1?1:k*k*(3-2*k),cx=W/2,HILL=300;
   /* the camera pulls back as it rises, so that at the end the whole tower stands over the whole city */

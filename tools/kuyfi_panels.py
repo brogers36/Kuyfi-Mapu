@@ -4,7 +4,8 @@ Usage: python3 tools/kuyfi_panels.py"""
 import os, io, base64, json
 from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
-PANELS=['ilu_finale_song_01','ilu_finale_song_02','ilu_finale_dawn','ilu_epilogue_city_walk','ilu_epilogue_mate_overlook','ilu_epilogue_ngillatun','ilu_epilogue_starlight',   # the crown and the epilogue (Dec 13)
+PANELS=['ilu_rise_01','ilu_rise_02','ilu_rise_03','ilu_rise_04','ilu_rise_05','ilu_rise_06',   # the tower rising out of the metro (Dec 13, prompts in docs/Kuyfi_Mapu_torre_sube_Gemini.docx)
+  'ilu_finale_song_01','ilu_finale_song_02','ilu_finale_dawn','ilu_epilogue_city_walk','ilu_epilogue_mate_overlook','ilu_epilogue_ngillatun','ilu_epilogue_starlight',   # the crown and the epilogue (Dec 13)
   'ilu_future_tower','ilu_barrier','ilu_deep','ilu_first_end','ilu_kuku_reveal','ilu_future_street','ilu_scatter','ilu_dungupe',   # the finale (Dec 12)
   'ilu_kz_tower_frantic','ilu_kz_tower_quiet',   # the ruka retakes: the children trying, and the silence after
   'ilu_ifunche_out','ilu_ifunche_end','ilu_trufken_end','ilu_mangin_out','ilu_mangin_end',
@@ -12,6 +13,7 @@ PANELS=['ilu_finale_song_01','ilu_finale_song_02','ilu_finale_dawn','ilu_epilogu
   'ilu_koylatufe_out','ilu_koylatufe_end','ilu_lupumfe_end','ilu_fitrun_out','ilu_fitrun_end','ilu_llallin_out','ilu_llallin_end','ilu_wedaawkin_end','ilu_trufken_out','ilu_lupumfe_out','ilu_wedaawkin_out']   # later arcs and the retakes (Dec 12)
 out={}
 for k in PANELS:
+    if not os.path.exists(os.path.join(ROOT,'art','kuyfi',k+'.png')):print(k,'not drawn yet');continue   # listed ahead of the art, picked up when it arrives
     im=Image.open(os.path.join(ROOT,'art','kuyfi',k+'.png')).convert('RGB');im=im.resize((640,round(im.height*640/im.width)),Image.LANCZOS)
     b=io.BytesIO();im.save(b,'WEBP',quality=72,method=6);out[k]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
     print(k,len(b.getvalue())//1024,'KB')

@@ -1,0 +1,100 @@
+Kuyfi Mapu · the tower rises out of the metro · six keyframes for Gemini (Dec 13)
+References: docs/refs_rise/.
+
+==============================================================================
+ilu_rise_01 · 1 · On the platform: it sinks
+==============================================================================
+Attach: style.png, cast.png, ngoymatulfe_wounded.png, ngoymatulfe_eyes.png, metro_platform_now.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+This picture is one of six keyframes of a single animated moment, played one after another with slow camera moves: the tower rising out of the metro. Keep the colossus, the colours and the light the same across all six.
+
+THE TWO: the hero (seen from behind, never the face) and the kuku from cast.png, an old Mapuche woman, white hair in a bun under a white headscarf, a dark purple dress and shawl. They are small in the picture.
+
+The scene: an underground metro platform of the future, lit by thin lines of cyan and amber light, blank glowing boards on the walls (metro_platform_now.png shows the layout: a platform, the track pit, the dark mouth of a tunnel). The two stand on the platform at the left, seen from behind, the hero's arm across the kuku. At the far end, at the mouth of the tunnel, Fütra Ngoymatulfe (ngoymatulfe_wounded.png: a hooded, horned figure in black rags with red cracks across its chest like a wound, floating, no legs, a tail of smoke) is sinking down between the rails as if into water, already half gone, its red eyes (ngoymatulfe_eyes.png) still looking at them. The rails glow violet where it sinks. Fine cracks are spreading across the platform floor toward the viewer.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_rise_02 · 2 · The floor splits
+==============================================================================
+Attach: style.png, cast.png, futra_langum_front.png, metro_platform_now.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+This picture is one of six keyframes of a single animated moment, played one after another with slow camera moves: the tower rising out of the metro. Keep the colossus, the colours and the light the same across all six.
+
+THE COLOSSUS, the same in every picture (see futra_langum_front.png and ilu_future_tower.jpg): a giant the size of a city, made of dark grey cracked stone plates bound with broad bands of dull carved bronze, violet light glowing in the cracks. From the ground a coil of stone rings winds up into a torso; two enormous arms with stone hands; round the head hang cracked spheres like moons; above them a crown of great interlocked bronze rings with a violet circle at the centre. It is night.
+
+THE TWO: the hero (seen from behind, never the face) and the kuku from cast.png, an old Mapuche woman, white hair in a bun under a white headscarf, a dark purple dress and shawl. They are small in the picture.
+
+The scene: the same platform a moment later, seen a little lower and closer. Ngoymatulfe is gone. The track bed has burst open from below: a blinding column of violet light pours up out of the ground, and through it the edge of the first enormous curved ring of stone and bronze is shoving upward, tearing the rails up and throwing tiles, sleepers and sparks into the air. The ceiling is cracking. The hero shields the kuku with one arm, both of them leaning away from the light. Strong violet light from below, deep shadows above.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_rise_03 · 3 · Through the street
+==============================================================================
+Attach: style.png, futra_langum_front.png, neon_street_now.png, layout_cutaway_platform.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+This picture is one of six keyframes of a single animated moment, played one after another with slow camera moves: the tower rising out of the metro. Keep the colossus, the colours and the light the same across all six.
+
+THE COLOSSUS, the same in every picture (see futra_langum_front.png and ilu_future_tower.jpg): a giant the size of a city, made of dark grey cracked stone plates bound with broad bands of dull carved bronze, violet light glowing in the cracks. From the ground a coil of stone rings winds up into a torso; two enormous arms with stone hands; round the head hang cracked spheres like moons; above them a crown of great interlocked bronze rings with a violet circle at the centre. It is night.
+
+THE CITY is Santiago de Chile far in the future, at night, in light rain: glass towers much taller than today's, their faces covered in neon panels of cyan, magenta and amber, holograms, elevated rails, wet black streets. Every sign, panel and hologram is lit but EMPTY: bars and blocks of light where writing would be (see neon_street_now.png for the colours). The snowy Andes behind.
+
+The scene: street level, on a wide neon avenue above the metro. The asphalt erupts upward in a ring of broken slabs, and out of the hole rises the top of the colossus's lowest coil, huge rings of stone and bronze still climbing, violet light flooding out from underneath. Cars and blank signs are thrown aside; a metro entrance is torn in two. On the pavements, small silent people stand and stare, none of them running. Rain, steam, sparks. Seen from street level looking slightly up.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_rise_04 · 4 · Past the glass towers
+==============================================================================
+Attach: style.png, futra_langum_front.png, neon_street_now.png, layout_cutaway_street.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+This picture is one of six keyframes of a single animated moment, played one after another with slow camera moves: the tower rising out of the metro. Keep the colossus, the colours and the light the same across all six.
+
+THE COLOSSUS, the same in every picture (see futra_langum_front.png and ilu_future_tower.jpg): a giant the size of a city, made of dark grey cracked stone plates bound with broad bands of dull carved bronze, violet light glowing in the cracks. From the ground a coil of stone rings winds up into a torso; two enormous arms with stone hands; round the head hang cracked spheres like moons; above them a crown of great interlocked bronze rings with a violet circle at the centre. It is night.
+
+THE CITY is Santiago de Chile far in the future, at night, in light rain: glass towers much taller than today's, their faces covered in neon panels of cyan, magenta and amber, holograms, elevated rails, wet black streets. Every sign, panel and hologram is lit but EMPTY: bars and blocks of light where writing would be (see neon_street_now.png for the colours). The snowy Andes behind.
+
+The scene: a steep low angle looking straight up between two glass skyscrapers. The colossus's body (rings of stone and bronze, violet light in the cracks) is rising past them, already taller than they are, scraping their glass, which shatters and falls toward the viewer in glittering pieces with chunks of stone. Its blank neon panels flicker. Above, the night sky and the underside of the cloud.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_rise_05 · 5 · The arms come down
+==============================================================================
+Attach: style.png, futra_langum_front.png, ilu_future_tower.jpg, layout_cutaway_whole.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+This picture is one of six keyframes of a single animated moment, played one after another with slow camera moves: the tower rising out of the metro. Keep the colossus, the colours and the light the same across all six.
+
+THE COLOSSUS, the same in every picture (see futra_langum_front.png and ilu_future_tower.jpg): a giant the size of a city, made of dark grey cracked stone plates bound with broad bands of dull carved bronze, violet light glowing in the cracks. From the ground a coil of stone rings winds up into a torso; two enormous arms with stone hands; round the head hang cracked spheres like moons; above them a crown of great interlocked bronze rings with a violet circle at the centre. It is night.
+
+THE CITY is Santiago de Chile far in the future, at night, in light rain: glass towers much taller than today's, their faces covered in neon panels of cyan, magenta and amber, holograms, elevated rails, wet black streets. Every sign, panel and hologram is lit but EMPTY: bars and blocks of light where writing would be (see neon_street_now.png for the colours). The snowy Andes behind.
+
+The scene: a wide shot of the whole city at night from a distance, the Andes behind. The colossus stands in the middle of Santiago, risen out of the ground, as tall as a mountain. Its two arms are swinging down, and its two giant stone hands are just landing on the two hills in the city (Cerro Santa Lucía, small and rocky, and Cerro San Cristóbal, larger and wooded), throwing up clouds of dust and rubble. The city lights flicker around the impacts. Small lights, like sparks, are flying off from the rings of its body and streaking away into the sky in every direction.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_rise_06 · 6 · Above the clouds
+==============================================================================
+Attach: style.png, futra_langum_front.png, ilu_future_tower.jpg
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+This picture is one of six keyframes of a single animated moment, played one after another with slow camera moves: the tower rising out of the metro. Keep the colossus, the colours and the light the same across all six.
+
+THE COLOSSUS, the same in every picture (see futra_langum_front.png and ilu_future_tower.jpg): a giant the size of a city, made of dark grey cracked stone plates bound with broad bands of dull carved bronze, violet light glowing in the cracks. From the ground a coil of stone rings winds up into a torso; two enormous arms with stone hands; round the head hang cracked spheres like moons; above them a crown of great interlocked bronze rings with a violet circle at the centre. It is night.
+
+The scene: above a floor of dark cloud, with the lights of the city showing through a few gaps far below. The colossus's head rises through the cloud, with its cracked stone spheres turning round it like moons, and above it the crown: great interlocked bronze rings, wider than a stadium, slowly turning, and in the centre a circle of violet light with the faint face of a Mapuche woman of long ago in it, her mouth open, eyes closed (Kallfüray). Many small lights are leaving the crown and the rings and flying off into the night, each one a thin streak. Stars. No people.
+
+No text, no letters, no logos anywhere in the picture.
