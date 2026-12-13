@@ -207,6 +207,7 @@ function kyDrawPanel(c,px,py,pw){const pt=B&&B.pt;if(!pt)return;const en=S.gloss
   if(S.flags&&S.flags.ky_kom&&!B.kuku)tags.push([B.komUsed?(en?'-iñ: the lof came':'-iñ: el lof ya vino'):(en?'-iñ: the lof is ready':'-iñ: el lof está listo'),B.komUsed?'#a8a0b8':'#a8e8b0']);
   /* Dec 12: the panel sat under the hero's, right over Liwen's and the hero's heads. Now it is a compact strip on the top row,
      to the left of the hero's panel: her name, a life bar and the tags, so nothing covers the party */
+  if(B._wantTags){B._tags=tags;return}
   pw=92;px=px-pw-4;py=4;
   const ph=14+(tags.length?tags.length*8+1:0);R(c,px-1,py-1,pw+2,ph+2,'#000');ctWin(c,px,py,pw,ph);B.ptBox={x:px,y:py,w:pw,h:ph};
   {const bx=px+34,bw=pw-40,k=Math.max(0,Math.min(1,pt.hp/pt.max));R(c,bx-1,py+4,bw+2,6,'#181018');R(c,bx,py+5,bw,4,'#3a1a20');R(c,bx,py+5,Math.round(bw*k),4,k>.3?'#e04848':'#ff8040');R(c,bx,py+5,Math.round(bw*k),1,'#ff9a9a')}

@@ -767,6 +767,7 @@ function renderBattle(){
     else if(tall){cx=Math.round(104+(oi+1)*(LW-184)/(others.length+1));bse=138}
     else if(fi>=0){cx=150+fi*Math.max(30,sz+8);bse=98}
     else{const gm=grd.length,m=Math.max(1,gm-1),sp=Math.min(14,Math.round(14/m));cx=148+gi*20;bse=(gm===1?136:126)+gi*sp}
+    if(typeof kyFit==='function')cx=kyFit(cx,cvs.width,!!Tt.boss);
     const gnd=!Tt.fly&&(!Tt.boss||e.t==='ngoyngoyun');   // walkers (and the walking machine Ngoyngoyün) stay planted on the ground (no bob) with a contact shadow
     let y=bse-cvs.height+4+(gnd?0:Math.round(Math.sin(frame/16+i)));if(y<4)y=4+(gnd?0:Math.round(Math.sin(frame/16+i)));
     if(Tt.fly&&e.gr<=0)y-=(Tt.boss?10:26)+Math.round(Math.sin(frame/9+i)*3);
@@ -835,7 +836,7 @@ function renderBattle(){
     const col=!tall&&!ET[e.t].boss&&(bossI<0?n>1:others.length>1)&&!(fi>=0&&bossI<0&&!grd.length);
     const bw2=col?28:bw,bx2=col?Math.round(cx+sz/2+6):bx,by2=col?bse-10:by;
     if(!window.FILM&&!inDef){R(c,bx2-1,by2-1,bw2+2,5,'#181018');R(c,bx2,by2,bw2,3,'#4a1a1f');R(c,bx2,by2,Math.max(0,Math.round(bw2*e.hp/e.max)),3,'#f07028');R(c,bx2,by2,Math.max(0,Math.round(bw2*e.hp/e.max)),1,'#ffb070');}
-    if(!window.FILM&&!inDef){if(col)OV.push(()=>txt(e.label,bx2,by2-3,'#ffffff',e.label.length>11?9:12,'left'));else OV.push(()=>txt(e.label,cx,by2+13,'#ffffff',13,'center'))}
+    if(!window.FILM&&!inDef){if(col)OV.push(()=>txt(e.label,bx2,by2-3,'#ffffff',e.label.length>11?9:12,'left'));else{const crowd=!!(B.pt&&S.flags&&S.flags.ky_open&&B.en.filter(x=>!x.dead).length>=3),lab=crowd?e.label.replace(' wekufü',''):e.label,ly=by2+13+(crowd&&B.en.indexOf(e)%2?9:0);OV.push(()=>txt(lab,cx,ly,'#ffffff',crowd?11:13,'center'))}}   /* Dec 12: in a crowd, short names on two levels */
     if(!window.FILM&&!inDef&&typeof kyEnemyTags==='function')kyEnemyTags(e,col?bx2:cx,col?by2+10:by2+24,col);
     const tg=B.cursor==='all'||B.cursor===B.en.indexOf(e);
     if(tg&&frame%20<15){const ay=y-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,cx-5+k,ay+k,11-k*2,1,'#ffe040');R(c,cx-6+k,ay+k,1,1,'#181018');R(c,cx+5-k,ay+k,1,1,'#181018')}R(c,cx-6,ay-1,13,1,'#181018')}
@@ -881,6 +882,7 @@ function renderBattle(){
     if(B.wipe<=0)B.snap=null}
   if(!window.FILM){   // FILM: the credits recorder hides the HUD
   // hero panel (LttP-style box)
+  if(typeof kyPartyPanel==='function'&&kyPartyPanel(c)){/* Kuyfi: one panel for the whole party (src/kuyhud.js) */}else{
   const hrows=Math.ceil(Math.min(40,Math.ceil(maxHP()/HPQ))/8);
   const pw=100,ph=Math.max(32,hrows*8+18),px=LW-pw-4,py=4; // compact, top-right above the hero; grows with the heart rows
   R(c,px-1,py-1,pw+2,ph+2,'#000');ctWin(c,px,py,pw,ph);
@@ -892,7 +894,7 @@ function renderBattle(){
   if(S.hp/mx<=.25&&frame%30<15){R(c,px,py,pw,1,'#ff4040');R(c,px,py+ph-1,pw,1,'#ff4040')}
   if(typeof kyDrawPanel==='function')kyDrawPanel(c,px,py+ph+3,pw);
   if(typeof kyTurnHUD==='function')kyTurnHUD(c,px,py,pw,ph);
-  }
+  }}
   B.pops=B.pops.filter(p=>p.t>0);for(const p of B.pops){p.t--;const pp=p;OV.push(()=>pp.metal?metalTxt(pp.txt,pp.x,pp.y-(50-pp.t)*.3,Math.round(pp.sz*(pp.t>44?1+(pp.t-44)*.09:1)),pp.t):txt(pp.txt,pp.x,pp.y-(50-pp.t)*.45,pp.col,pp.sz?Math.round(pp.sz*(pp.t>44?1+(pp.t-44)*.08:1)):20,'center'))}
   if(B.flash>0){c.fillStyle='rgba(255,255,255,'+(B.flash/16)+')';c.fillRect(0,0,LW,LH);B.flash--}
   if(B.dust&&B.dust.length){for(const d of B.dust){d.t++;d.x+=d.vx;d.y-=.18;const a=Math.max(0,1-d.t/d.life);if(a<=0)continue;
