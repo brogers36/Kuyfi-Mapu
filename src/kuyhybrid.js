@@ -10,16 +10,26 @@
 const kyKind=t=>{const T=ET[t]||{};if(T.fly)return'fly';if(T.hide||T.thick||T.dream||T.forget)return'fog';return'walk'};
 const KY_ROLE={hero:{m:'Amutunge',kind:'walk',es:'«¡vete!» · el doble a los que caminan',en:'"go away!" · double on those that walk'},
   pt:{m:'Ütrüftun',kind:'fly',es:'«tiro» · el doble a los que vuelan; los baja',en:'"I throw" · double on those that fly; brings them down'}};
+/* Dec 13 (Brandon: "the battle system is still confusing"): every choice now says in plain words what it does, first.
+   - an attack word reads "Atacar", and is starred when something in front of you takes it double (it names how many)
+   - the heading says what you are facing and how each one moves, since that decides whose word counts double
+   The Mapudungun word stays as the button's name; its meaning is still heard when it is said. */
+const KY_KW={walk:['camina','caminan','walks','walk'],fly:['vuela','vuelan','flies','fly'],fog:['se esconde','se esconden','hides','hide']};
+function kyRoleGloss(r,en){const R=KY_ROLE[r],n=B&&B.en?B.en.filter(e=>!e.dead&&kyKind(e.t)===R.kind).length:0,w=KY_KW[R.kind];
+  return n?(en?'Attack ★ double: '+n+' '+(n>1?w[3]:w[2]):'Atacar ★ doble: '+n+' '+(n>1?w[1]:w[0])):(en?'Attack · double only if it '+w[2]:'Atacar · doble solo si '+w[0])}
+function kyFront(en){if(!B||!B.en||!KY_PARTY())return '';const al=B.en.filter(e=>!e.dead);if(!al.length)return '';
+  if(al.length<=2)return al.map(e=>String(e.label||'').replace(/ wekufü$/,'')+' '+KY_KW[kyKind(e.t)][en?2:0]).join(' · ');
+  const c={walk:0,fly:0,fog:0};for(const e of al)c[kyKind(e.t)]++;return Object.keys(c).filter(k=>c[k]).map(k=>c[k]+' '+KY_KW[k][(en?2:0)+(c[k]>1?1:0)]).join(' · ')}
 const kyPtCan=()=>KY_PARTY()&&!B.ptUsed&&!B.ptActed;
 
 /* the hero's menu, with Liwen beside you */
 {const _mo=kyMenuOpts;kyMenuOpts=function(en){if(!KY_PARTY())return _mo.apply(this,arguments);
   const F=S.flags||{},o=[],R=KY_ROLE.hero,yw=typeof kyYuWhy==='function'?kyYuWhy(en):'';
-  o.push({m:R.m,g:en?R.en:R.es,v:'kyrole'});
-  o.push({m:'Trawün',g:yw||(en?'together: -yu the two of you · -iñ the whole lof':'juntos: -yu los dos · -iñ todo el lof'),v:'kyyu',dis:!!yw});
-  const ab=kyHeroAb(en);o.push({m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:ab.length?ab.map(a=>a.m.split(' · ')[1]||a.m).join(' · '):(en?'nothing learned yet':'nada aprendido todavía'),v:'kyab',dis:!ab.length});
+  o.push({m:R.m,g:kyRoleGloss('hero',en),v:'kyrole'});
+  o.push({m:'Trawün',g:yw||(en?'Attack together (-yu, -iñ)':'Atacar juntos (-yu, -iñ)'),v:'kyyu',dis:!!yw});
+  const ab=kyHeroAb(en);o.push({m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:ab.length?(en?'Powers: ':'Poderes: ')+ab.map(a=>a.m.split(' · ')[1]||a.m).join(', '):(en?'Powers: none learned yet':'Poderes: ninguno todavía'),v:'kyab',dis:!ab.length});
   if(kyWpBoss())o.push(kyWpOpt(en));
-  o.push({m:'?',g:en?'what each choice does':'qué hace cada opción',v:'kyq'});
+  o.push({m:'?',g:en?'Help: what each one does':'Ayuda: qué hace cada una',v:'kyq'});
   return o}}
 function kyHeroAb(en){const F=S.flags||{},o=[];
   if(F.kimke)o.push({m:F.ky_le?'-ke- -le- · Kimün':'-ke- · Kimün',g:F.ky_le?(en?'its habit, or what it is doing · +1 newen':'su costumbre, o lo que hace ahora · +1 newen'):(en?'its habit · +1 newen':'su costumbre · +1 newen'),v:'kyke'});
@@ -51,11 +61,12 @@ function kyLiwenAb(en){const F=S.flags||{},pt=B.pt,o=[],mute=pt.mute>0;
   return o}
 function kyLiwenMenu(){if(!B||!KY_PARTY()){if(B)B.actor=null;return enemyPhase()}
   const en=S.gloss==='en',pt=B.pt,R=KY_ROLE.pt,ab=kyLiwenAb(en);B.turnOf='pt';B.cursor=null;
-  const o=[{m:R.m,g:en?R.en:R.es,v:'kyrole'},
-    {m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:ab.map(a=>a.m.split(' · ')[0]).join(' · '),v:'kyab',dis:!ab.some(a=>!a.dis)}];
+  const o=[{m:R.m,g:kyRoleGloss('pt',en),v:'kyrole'},
+    {m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:(en?'Powers: ':'Poderes: ')+ab.map(a=>a.m.split(' · ')[0]).join(', '),v:'kyab',dis:!ab.some(a=>!a.dis)}];
   if(kyWpBoss())o.push(kyWpOpt(en));
-  o.push({m:'?',g:en?'what each choice does':'qué hace cada opción',v:'kyq'});
-  choose({es:pt.name+' · ¿Qué hace '+pt.name+'?',en:pt.name+' · What does '+pt.name+' do?'},o,v=>{
+  o.push({m:'?',g:en?'Help: what each one does':'Ayuda: qué hace cada una',v:'kyq'});
+  const fr=kyFront(en);
+  choose({es:pt.name+' · '+(fr||'¿Qué hace '+pt.name+'?'),en:pt.name+' · '+(fr||'What does '+pt.name+' do?')},o,v=>{
     if(v==='kyrole')return kyRoleWord('pt');
     if(v==='kywp')return kyWeupin();
     if(v==='kyq')return kyHelp();
@@ -85,7 +96,7 @@ const KY_WP={
   mangin:{c:'Kom yeafiñ.',ce:['Me lo voy a llevar todo.','I will carry it all off.'],a:'Yelayaymi.',w:['Yelayan.','Yeaymi.'],g:{'Yelayaymi.':['No te lo vas a llevar.','You will not carry it off.'],'Yelayan.':['No me lo voy a llevar.','I will not carry it off.'],'Yeaymi.':['Te lo vas a llevar.','You will carry it off.']}},
   fkuchifilu:{c:'Llükaymi.',ce:['Tienes miedo.','You are afraid.'],a:'Llükalan.',w:['Llükan.','Llükalaymi.'],g:{'Llükalan.':['No tengo miedo.','I am not afraid.'],'Llükan.':['Tengo miedo.','I am afraid.'],'Llükalaymi.':['No tienes miedo.','You are not afraid.']}}};
 const kyWpBoss=()=>!!(B&&S.flags&&S.flags.ky_open&&aliveE().find(e=>ET[e.t].boss&&e.hp>0));
-function kyWpOpt(en){const cd=B.wpCd>0;return{m:'Weupin',g:cd?(en?'it is still answering: '+B.wpCd+' more turn'+(B.wpCd>1?'s':''):'todavía contesta: '+B.wpCd+' turno'+(B.wpCd>1?'s':'')+' más'):(en?'answer what the wekufü says':'contéstale lo que dice el wekufü'),v:'kywp',dis:cd}}
+function kyWpOpt(en){const cd=B.wpCd>0;return{m:'Weupin',g:cd?(en?'it is still answering: '+B.wpCd+' more turn'+(B.wpCd>1?'s':''):'todavía contesta: '+B.wpCd+' turno'+(B.wpCd>1?'s':'')+' más'):(en?'Answer it in words':'Responderle con palabras'),v:'kywp',dis:cd}}
 function kyWeupin(){const en=S.gloss==='en',bo=aliveE().find(e=>ET[e.t].boss&&e.hp>0),back=()=>B.actor==='pt'?kyLiwenMenu():battleMenu();if(!bo)return back();
   if(bo.t==='langum'){B.wpCd=2;return say([L('Kallfüray','Dungulayay tañi pichikeche.','…','…'),N('Le contestas, pero no te oye. Su juramento no es contigo: es con ella misma, con sus hijos.','You answer her, but she does not hear you. Her oath is not with you: it is with herself, with her children.')],enemyPhase)}
   const W=KY_WP[bo.t]||KY_WP._,h=!!S.hints,spk=B.actor==='pt'?B.pt.name:S.name;
@@ -100,7 +111,8 @@ function kyWeupin(){const en=S.gloss==='en',bo=aliveE().find(e=>ET[e.t].boss&&e.
 /* ---------- ? : what each choice does ---------- */
 function kyHelp(){const back=()=>B.actor==='pt'?kyLiwenMenu():battleMenu(),pt=B.pt?B.pt.name:'Liwen';
   if(!KY_PARTY())return say([N('Estás solo. «Dungun»: una orden al wekufü (-nge a uno, -mu a dos, -mün a tres o más). «-chi · Femchi»: lo que haces tú, «déjame...». «Newen»: tu golpe especial, 2 newen.','You are alone. «Dungun»: an order to the wekufü (-nge to one, -mu to two, -mün to three or more). «-chi · Femchi»: what you do yourself, "let me...". «Newen»: your special strike, 2 newen.')],back);
-  say([N('Cada uno tiene su turno: primero tú, después '+pt+', después los wekufü.','Each of you has a turn: first you, then '+pt+', then the wekufü.'),
+  say([N('En corto: cada uno ataca con su palabra, y la palabra vale el doble contra un tipo de wekufü. Arriba del menú dice qué tienes enfrente; la opción con ★ es la que vale el doble ahora.','In short: each of you attacks with their own word, and the word counts double against one kind of wekufü. The top of the menu says what you are facing; the choice with ★ is the one that counts double right now.'),
+    N('Cada uno tiene su turno: primero tú, después '+pt+', después los wekufü.','Each of you has a turn: first you, then '+pt+', then the wekufü.'),
     N('«Amutunge» es tu palabra: a los que caminan los empuja el doble. «Ütrüftun» es la de '+pt+': a los que vuelan les pega el doble y los baja al suelo.','«Amutunge» is your word: those that walk it pushes back twice as hard. «Ütrüftun» is '+pt+'\'s: those that fly it hits twice as hard, and brings them down.'),
     N('«Trawün»: hablan juntos y usan los dos turnos. Eliges el verbo, y la terminación dice quiénes: -yu, los dos; -iñ, todo el lof (tres o más, una vez por pelea).','«Trawün»: you speak together and use both turns. You choose the verb, and the ending says who: -yu, the two of you; -iñ, the whole lof (three or more, once per fight).'),
     N('«Newen» es lo que aprendieron, y el newen es de los dos. Tú: Kimün (-ke-, -le-) y Femayu (-a-, una promesa). '+pt+': su canto (Ülkantun) y el clima (-pe).','«Newen» is what you have learned, and the newen belongs to both of you. You: Kimün (-ke-, -le-) and Femayu (-a-, a promise). '+pt+': her song (Ülkantun) and the weather (-pe).'),

@@ -61,13 +61,14 @@ function battleMenu(){
   if(B&&B.llawPending){const le=B.llawPending;B.llawPending=null;if(!le.dead&&le.hp>0)return llawKewun(le)}
   const en=S.gloss==='en';B.cursor=null;
   const KT=S.flags&&S.flags.ky_open?S.name+' · ':'';if(B)B.turnOf='hero';
-  choose({es:KT+'¿Qué haces? (Hay '+aliveE().length+')',en:KT+'What do you do? ('+aliveE().length+' left)'},[
+  const KFR=typeof kyFront==='function'?kyFront(en):'';
+  choose({es:KT+(KFR||'¿Qué haces? (Hay '+aliveE().length+')'),en:KT+(KFR||'What do you do? ('+aliveE().length+' left)')},[
     ...(B.lanBoon?[{m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this turn only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo este turno)',v:'ww'}]:[]),
     {m:'Dungun',g:en?'an order: -nge · -mu · -mün':'una orden: -nge · -mu · -mün',v:'d'},
     ...(typeof kyMenuOpts==='function'?kyMenuOpts(en):[]),
     {m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:en?'special (costs 2)':'especial (cuesta 2)',v:'s',dis:(S.sp||0)<2},
-    {m:'Chemkün',g:en?'items'+(S.gear.trutruka?', trutruka':''):'cosas'+(S.gear.trutruka?', trutruka':''),v:'i'},
-    {m:'Lef',g:en?'run away':'huir',v:'r'}].filter(o=>typeof kyMenuKeep!=='function'||kyMenuKeep(o.v)).map(o=>B.kyOnly&&o.v!==B.kyOnly?Object.assign(o,{dis:true}):o),v=>{
+    {m:'Chemkün',g:en?'Items'+(S.gear.trutruka?', trutruka':''):'Cosas'+(S.gear.trutruka?', trutruka':''),v:'i'},
+    {m:'Lef',g:en?'Run away':'Huir',v:'r'}].filter(o=>typeof kyMenuKeep!=='function'||kyMenuKeep(o.v)).map(o=>B.kyOnly&&o.v!==B.kyOnly?Object.assign(o,{dis:true}):o),v=>{
     if(v!=='ww')B.lanBoon=0;
     if(typeof kyMenuPick==='function'&&kyMenuPick(v))return;
     if(v==='ww'){B.lanBoon=0;const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}

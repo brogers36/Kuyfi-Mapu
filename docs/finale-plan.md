@@ -101,3 +101,16 @@ Not done: the body is drawn by code, not painted; the hero walks on it as on gro
 - src/kuyvortex.js: a per-pixel tunnel (angle and depth looked up in a texture cut from Gemini's tunnel pictures). Used by the journey to the past (its tunnel phase), the pull, the passage and the ending's spiral.
 - src/kuycyber.js: kf_stgo recoloured and lit at load, with signs, holograms, traffic and rain drawn over it. Every sign is lit and empty.
 - Prompts: docs/Kuyfi_Mapu_subida_Gemini.docx (climb illustrations, climb game art, ending panels, future Santiago).
+
+## Dec 13: the climb's painted pieces, the crown pictures, the epilogue
+
+Received (Kuyfi_Mapu_Climbing_Finale_Epilogue_Assets.docx) and cut in:
+- climb_bronze, climb_pieces, climb_stones (tools/kuyfi_climb.py -> src/kuyclimbart.js): the bands, the cracks of light, the raised plates, the falling stones and broken rings, the burst when one hits. The fire jet and the clinging wekufü are cut but not used yet.
+- climb_hero, climb_hero_kuku (the revised one): Llanka climbing, with the kuku on their back. Only Llanka: the other four heroes still walk, with the kuku waiting at the foot of each part.
+- tw_map_parts: five landmarks stand where their bosses wait (the coil's basin, the two hands, the coiled arm for the vent, the crown). The sphere keeps its old figure.
+- ilu_finale_song_01, _02, ilu_finale_dawn: shown in the ending (the ring opens; Dungupe; the hollow crown).
+- ilu_epilogue_* (four): Gemini drew the hero and the kuku together afterwards, which the ending no longer has. They are shown after the spiral as what the kuku sings toward ("not what happened, what is to come").
+
+Not received: climb_stone (the body's stone is still drawn by code), sky_climb, the three climb illustrations, ilu_kallfuray_tells, ilu_door, ilu_kuku_stays, ilu_spiral, the cyberpunk street and battle background.
+
+Battle menu (Brandon: "still confusing"): plain words first on every choice, a heading that says what you face and how it moves, a star on the attack that counts double, no "Lef" where you cannot run (six choices always fit).

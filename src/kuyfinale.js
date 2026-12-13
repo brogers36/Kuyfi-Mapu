@@ -215,7 +215,7 @@ function kfOverlay(kind,done){
       if(t<D*.5)cap(en?'Liwen holds on to your hand.':'Liwen te tiene de la mano.');else cap('«Ka pewayu!»',hints?(en?'we will see each other again, the two of us':'nos volveremos a ver, los dos'):'');
       if(t>=D)return end();requestAnimationFrame(loop)})();return}
   /* the ending: Kallfüray's door. The kuku lets go and stays; the hero alone spirals down the years toward the first oath, a lof in the snow */
-  if(kind==='spiral'){const D=17*60,CARD=5*60,ease=k=>k*k*(3-2*k),fallA=GA&&GA.idl&&GA.idl['fall_'+heroLook()],FALL=fallA&&fallA.length>=4&&fallA.every(okI)?fallA:null;
+  if(kind==='spiral'){const D=17*60,ease=k=>k*k*(3-2*k),fallA=GA&&GA.idl&&GA.idl['fall_'+heroLook()],FALL=fallA&&fallA.length>=4&&fallA.every(okI)?fallA:null;
     const MEM=['ilu_kuku_reveal','ilu_barrier','ilu_first_end','ilu_scatter','ilu_dungupe'].map(k=>typeof kyCImg==='function'?kyCImg(k):null).filter(Boolean);
     const trail=[],flakes=[];for(let i=0;i<110;i++)flakes.push({a:Math.random()*6.283,z:Math.random(),sp:.006+Math.random()*.012});
     try{if(typeof sfx==='function')sfx('swirl')}catch(e){}
@@ -239,11 +239,14 @@ function kfOverlay(kind,done){
         else if(k<.34)cap('Kuku: «♪ Allkütuaen.»',hints?(en?'you will listen to me':'me vas a escuchar'):'','#ffe890');
         else if(k>.4&&k<.6)cap('Ülkantulayay',hints?(en?'the first oath: "they will not sing"':'el primer juramento: «no cantarán»'):'','#d8c8ff');
         else if(k>.66&&k<.92)cap('Kiñe lof, pire mew.',hints?(en?'a lof, in the snow':'un lof, en la nieve'):'','#eaf4ff')}
-      else{const u=Math.min(1,(t-D)/90),v=Math.max(0,Math.min(1,(t-D-40)/60));c.fillStyle='rgb('+Math.round(246-230*u)+','+Math.round(250-238*u)+','+Math.round(255-225*u)+')';c.fillRect(0,0,W,H);
-        c.fillStyle='#fff';for(const f of flakes){f.z=(f.z+f.sp*.4)%1;c.globalAlpha=.5*u;c.fillRect(Math.round((f.a/6.283*W+f.z*30)%W),Math.round(f.z*H),1,1)}c.globalAlpha=1;
-        c.save();c.textAlign='center';c.globalAlpha=v;c.fillStyle='#f3ead2';c.font='bold 18px serif';c.fillText('KUYFI MAPU',W/2,H/2-14);c.font='bold 11px sans-serif';c.fillStyle='#ffe890';c.fillText(en?'The end':'Fin',W/2,H/2+6);
-        c.font='10px sans-serif';c.fillStyle='#c8c0e0';c.fillText(en?'The story goes on.':'La historia sigue.',W/2,H/2+24);c.restore()}
-      if(t>=D+CARD)return end();requestAnimationFrame(loop)})();return}
+      else{c.fillStyle='#f6faff';c.fillRect(0,0,W,H)}
+      if(t>=D+30)return end();requestAnimationFrame(loop)})();return}
+  /* the last card */
+  if(kind==='fin'){const fl=[];for(let i=0;i<90;i++)fl.push([Math.random()*W,Math.random()*H,.3+Math.random()*.7]);
+    (function loop(){if(fin)return;t++;const v=Math.max(0,Math.min(1,(t-200)/70)),w0=Math.max(0,1-Math.max(0,t-110)/80);c.fillStyle='#10121e';c.fillRect(0,0,W,H);if(w0>0){c.fillStyle='rgba(240,246,255,'+w0+')';c.fillRect(0,0,W,H);c.save();c.textAlign='center';c.globalAlpha=Math.min(1,t/30)*Math.min(1,w0*2);c.fillStyle='#26304a';c.font='italic 12px serif';c.fillText(en?'You open your eyes. Snow.':'Abres los ojos. Nieve.',W/2,H/2);c.restore()}c.fillStyle='#fff';for(const f of fl){f[1]=(f[1]+f[2]*.6)%H;f[0]=(f[0]+f[2]*.2)%W;c.globalAlpha=.25+.4*f[2];c.fillRect(Math.round(f[0]),Math.round(f[1]),1,1)}c.globalAlpha=1;
+      c.save();c.textAlign='center';c.globalAlpha=v;c.fillStyle='#f3ead2';c.font='bold 18px serif';c.fillText('KUYFI MAPU',W/2,H/2-14);c.font='bold 11px sans-serif';c.fillStyle='#ffe890';c.fillText(en?'The end':'Fin',W/2,H/2+6);
+      c.font='10px sans-serif';c.fillStyle='#c8c0e0';c.fillText(en?'The story goes on.':'La historia sigue.',W/2,H/2+24);c.restore();
+      if(t>=9*60)return end();requestAnimationFrame(loop)})();return}
   /* the passage: dodge what Ngoymatulfe throws while the kuku sings */
   const DUR=40*60,SIDES={up:['Wenu!',en?'above':'arriba'],down:['Minche!',en?'below':'abajo'],left:['Wele!',en?'from the left':'por la izquierda'],right:['Man!',en?'from the right':'por la derecha']};
   let px=W/2,py=H/2,ptr=null,next=90,warn=null,flash=0,inv=0;const hz=[];
@@ -449,12 +452,12 @@ kyMap('kx5',Object.assign({},KXD,{pbg:'tw_crown',name:'Rangiñ',g:{es:'La torre:
 
 /* ---------------- the ending ---------------- */
 function kfEnd(){const F=S.flags;try{playSong(SONGS.ending?'ending':'ngen')}catch(e){}
-  say([{...N('El anillo violeta se abre como una mano. De adentro sale una mujer de luz, con su makuñ oscuro, la boca todavía abierta. Y por primera vez en más de cien años, de esa boca sale su propia voz.','The violet ring opens like a hand. Out of it comes a woman of light, in her dark makuñ, her mouth still open. And for the first time in more than a hundred years, out of that mouth comes her own voice.'),fx:()=>{kzPan('ilu_dungupe');sfx('lvl')}},
-    L('Kallfüray','Dungupe.','Que hablen.','Let them speak.'),
+  say([{...N('El anillo violeta se abre como una mano. De adentro sale una mujer de luz, con su makuñ oscuro, la boca todavía abierta. Y por primera vez en más de cien años, de esa boca sale su propia voz.','The violet ring opens like a hand. Out of it comes a woman of light, in her dark makuñ, her mouth still open. And for the first time in more than a hundred years, out of that mouth comes her own voice.'),fx:()=>{kzPan('ilu_finale_song_01');sfx('lvl')}},
+    {...L('Kallfüray','Dungupe.','Que hablen.','Let them speak.'),fx:()=>kzPan('ilu_finale_song_02')},
     L('Kallfüray','Dungupe tañi pu püñeñ. Dungupe, ka ñi pu püñeñ ñi pu püñeñ.','Que hablen mis hijos. Que hablen, y los hijos de mis hijos.','Let my children speak. Let them speak, and my children\'s children.'),
     N('Y canta. No es ninguno de los ocho. Es una voz de mujer, sola, que entra en el canto como si siempre le hubieran guardado el lugar. El canto tiene nueve voces.','And she sings. It is none of the eight. It is a woman\'s voice, alone, that enters the song as if its place had always been kept for it. The song has nine voices.'),
     L('Kuku','Kallfüray... Iñche Liwen. Ayün ñi koñi ñi koñi.','Kallfüray... Yo soy Liwen. La hija de la hija de Ayün.','Kallfüray... I am Liwen. The daughter of Ayün\'s daughter.'),
-    N('Kallfüray la mira. Mira el cordón rojo y negro en su muñeca, y el de la tuya. Sonríe. Y no se deshace: baja del anillo y pisa la piedra, una mujer de luz, con los bordes que se le van como humo.','Kallfüray looks at her. She looks at the red and black cord on her wrist, and at the one on yours. She smiles. And she does not come apart: she steps down from the ring onto the stone, a woman of light, her edges drifting off like smoke.'),
+    {...N('Kallfüray la mira. Mira el cordón rojo y negro en su muñeca, y el de la tuya. Sonríe. Y no se deshace: baja del anillo y pisa la piedra, una mujer de luz, con los bordes que se le van como humo.','Kallfüray looks at her. She looks at the red and black cord on her wrist, and at the one on yours. She smiles. And she does not come apart: she steps down from the ring onto the stone, a woman of light, her edges drifting off like smoke.'),fx:()=>kzPan('ilu_dungupe')},
     N('La torre se queda sin cara. Piedra y bronce, nada más. Empieza a deshacerse en niebla, anillo por anillo, desde arriba.','The tower is left without a face. Stone and bronze, nothing more. It begins to come apart into fog, ring by ring, from the top.'),
     N('Y de la niebla sale un sonido que no es una voz. Ngoymatulfe abre lo que tiene por boca, y no le sale nada. La única voz que tuvo era la de ella, y ella se la llevó.','And out of the fog comes a sound that is not a voice. Ngoymatulfe opens what it has for a mouth, and nothing comes out. The only voice it ever had was hers, and she has taken it with her.'),
     N('Pero no se acaba. Lo ves irse, delgado, por todos los hilos a la vez: hacia cada año donde dejó un juramento. Ya no está en un solo tiempo. Está en todos, un poco.','But it does not end. You see it go, thin, along all the threads at once: toward every year where it left an oath. It is no longer in one time. It is in all of them, a little.'),
@@ -470,12 +473,20 @@ function kfEnd(){const F=S.flags;try{playSong(SONGS.ending?'ending':'ngen')}catc
     L('Kallfüray','Kiñe müten.','Solo una.','Only one.'),
     N('Tu kuku no lo piensa. Te toma la cara con las dos manos.','Your kuku does not stop to think. She takes your face in both hands.'),
     L('Kuku','Eymi amuaymi. Iñche mülekayan faw.','Tú irás. Yo me quedo aquí.','You will go. I am staying here.'),
-    N('«Esta corona está hueca ahora. Desde aquí se oyen todos los años, como se oye un valle desde un cerro. Yo me siento en el centro y canto. Donde estés vas a oír el canto, y en el canto te voy a decir por dónde.»','"This crown is hollow now. From here every year can be heard, the way a valley is heard from a hill. I will sit at the centre and sing. Wherever you are you will hear the song, and in the song I will tell you which way."'),
+    {...N('«Esta corona está hueca ahora. Desde aquí se oyen todos los años, como se oye un valle desde un cerro. Yo me siento en el centro y canto. Donde estés vas a oír el canto, y en el canto te voy a decir por dónde.»','"This crown is hollow now. From here every year can be heard, the way a valley is heard from a hill. I will sit at the centre and sing. Wherever you are you will hear the song, and in the song I will tell you which way."'),fx:()=>kzPan('ilu_finale_dawn')},
     L('Kuku','Ülkantuan. Allkütuaen.','Voy a cantar. Me vas a escuchar.','I will sing. You will listen to me.'),
     {...N('Kallfüray junta las manos y las abre. Entre ellas el aire se raja de arriba abajo, y del otro lado sopla un viento frío que huele a leña y a nieve.','Kallfüray brings her hands together and opens them. Between them the air splits from top to bottom, and from the other side blows a cold wind that smells of firewood and snow.'),fx:()=>{sfx('swirl')}},
     L(S.name,'Ka pewayu, kuku!','¡Nos vamos a volver a ver, kuku!','We will see each other again, kuku!'),
     L('Kuku','Ka pewayu.','Nos vamos a volver a ver.','We will see each other again.'),
-    L('Kallfüray','Amunge!','¡Ve!','Go!')],()=>{kyHidePanel();kfOverlay('spiral',()=>kfAfter())})}
+    L('Kallfüray','Amunge!','¡Ve!','Go!')],()=>{kyHidePanel();kfOverlay('spiral',()=>kfEpilogue())})}
+/* what the kuku sings as you fall: not what happened, what is to come (Gemini's four epilogue pictures, Dec 13) */
+function kfEpilogue(){const pan=k=>()=>kzPan(k);
+  say([{...N('Caes. Y por encima del viento oyes a tu kuku, que canta desde la corona. No canta lo que pasó. Canta lo que viene, para que sepas hacia dónde vas.','You fall. And over the wind you hear your kuku, singing from the crown. She is not singing what happened. She is singing what is to come, so that you know what you are going toward.'),fx:pan('ilu_epilogue_city_walk')},
+    N('Una mañana, ustedes dos caminando junto al Mapocho. La torre, dormida, es un cerro más.','A morning, the two of you walking beside the Mapocho. The tower, asleep, is one more hill.'),
+    {...N('Una tarde de mate frente al valle, sin apuro.','An afternoon of mate looking out over the valley, in no hurry.'),fx:pan('ilu_epilogue_mate_overlook')},
+    {...N('Un día en que la gente se junta otra vez, y todos tienen algo que decir.','A day when the people gather again, and everyone has something to say.'),fx:pan('ilu_epilogue_ngillatun')},
+    {...N('Y una noche de estrellas en que apuntas hacia allá y dices: ahí fue.','And a night of stars when you point over there and say: that is where it was.'),fx:pan('ilu_epilogue_starlight')},
+    L('Kuku','Ka pewayu.','Nos vamos a volver a ver.','We will see each other again.')],()=>{kyHidePanel();kfOverlay('fin',()=>kfAfter())})}
 /* after the ending the game stays where the story can be picked up again: on the crown, before the centre ring */
 function kfAfter(){const F=S.flags;F.ky_cleared=1;persist();try{AU.name=null}catch(e){}loadMap('kx5',10,30,true);
   setTimeout(()=>{if(!active)say([N('(Fin de Kuyfi Mapu. Tu partida queda aquí, en la corona, antes del anillo del centro, por si quieres ver el final otra vez o seguir buscando secretos.)','(The end of Kuyfi Mapu. Your game stays here, on the crown, before the centre ring, in case you want to see the ending again or go on looking for secrets.)')])},700)}

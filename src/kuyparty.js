@@ -11,7 +11,8 @@
    ============================================================ */
 const KY_PARTY=()=>!!(B&&B.pt&&B.pt.hp>0);
 {const _st=kyStart;kyStart=function(){if(typeof kyRetireHorns==='function')kyRetireHorns();_st.apply(this,arguments);if(B&&M&&M.solo)B.pt=null;if(B){B.promise=null;B.coverHero=0;B.coverPt=0}}}
-function kyMenuKeep(v){if(!KY_PARTY())return true;return v!=='d'&&v!=='s'}
+function kyMenuKeep(v){if(!KY_PARTY())return true;if(v==='r'&&B&&B.o&&(B.o.boss||B.o.mini))return false;   /* Dec 13: no "Lef" where you cannot run, so the six choices always fit on the screen */
+  return v!=='d'&&v!=='s'}
 function kyMenuOpts(en){const o=[],F=S.flags||{};
   if(KY_PARTY()){
     o.push({m:'-yu · Femyu',g:en?'now, together':'ahora, juntos',v:'kyyu'});

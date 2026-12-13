@@ -777,3 +777,9 @@ Lo demás (anillos, jefes, la kuku) es el mismo texto, en otro lugar del mapa.
 - En la espiral: **Kiñe lof, pire mew.**
 
 Decisiones mías que conviene revisar: qué juramento fue a qué lugar, que no se nombren años, y que el primero sea el lof en la nieve.
+
+## El epílogo (13 dic): texto mío, sin mapudungun nuevo
+
+Después de la espiral, sobre los cuatro dibujos del epílogo: «Caes. Y por encima del viento oyes a tu kuku... Canta lo que viene, para que sepas hacia dónde vas.» · «Una mañana, ustedes dos caminando junto al Mapocho...» · «Una tarde de mate frente al valle, sin apuro.» · «Un día en que la gente se junta otra vez, y todos tienen algo que decir.» · «Y una noche de estrellas en que apuntas hacia allá y dices: ahí fue.» · Kuku: **Ka pewayu.** · «Abres los ojos. Nieve.»
+
+Para decidir: el tercer dibujo (ilu_epilogue_ngillatun) muestra un rewe y una ceremonia. El texto lo llama solo una junta de la gente. Si no debe mostrarse en el juego, se quita una línea.

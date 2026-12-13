@@ -35,10 +35,11 @@ function kyNawelWord(){kyPickTarget(tg=>{const fx=[],fxe=[],dbl=kyKind(tg.t)==='
   kyHit(tg,d,fx,fxe);const eff=N(fx.join('\n'),fxe.join('\n'));eff.fx=kyHitFx;kyAfterHits([head,eff])})}
 function kyNawelMenu(){if(!B||!kyNw()){if(B)B.actor=null;return enemyPhase()}
   const en=S.gloss==='en',R=KY_ROLE.nw;B.actor='nw';B.turnOf='nw';B.cursor=null;
-  const o=[{m:R.m,g:en?R.en:R.es,v:'kyrole'}];
+  const o=[{m:R.m,g:kyRoleGloss('nw',en),v:'kyrole'}];
   if(kyWpBoss())o.push(kyWpOpt(en));
-  o.push({m:'?',g:en?'what each choice does':'qué hace cada opción',v:'kyq'});
-  choose({es:'Nawel · ¿Qué hace Nawel?',en:'Nawel · What does Nawel do?'},o,v=>{
+  o.push({m:'?',g:en?'Help: what each one does':'Ayuda: qué hace cada una',v:'kyq'});
+  const fr=kyFront(en);
+  choose({es:'Nawel · '+(fr||'¿Qué hace Nawel?'),en:'Nawel · '+(fr||'What does Nawel do?')},o,v=>{
     if(v==='kyrole')return kyNawelWord();
     if(v==='kywp')return kyWeupin();
     if(v==='kyq')return say([N('Nawel está atrás: los wekufü no lo alcanzan. «Pengenge» vale el doble contra los que se esconden (niebla, sueño, olvido) y los saca de su escondite. Con él, el «-iñ» de Trawün (todos nosotros) se puede decir otra vez cada cuatro turnos.','Nawel stands at the back: the wekufü cannot reach him. "Pengenge" counts double against those that hide (fog, dream, forgetting) and brings them out. With him there, Trawün\'s "-iñ" (all of us) can be said again every four turns.')],kyNawelMenu);
