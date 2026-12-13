@@ -136,6 +136,11 @@ def main(keys):
             continue
         if k.startswith('wall_'):   # a carved-wall picture: the whole image, 150 px wide, shown over the dialogue when the stone is read
             im=Image.open(f).convert('RGB');im=im.resize((150,round(im.height*150/im.width)),Image.LANCZOS);data['en'][k]=uri(im);data['idl'][k]=[];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':im.width,'ch':im.height,'bw':im.width,'bh':im.height};print(k,'wall picture',im.size);continue
+        if k.startswith('tw_'):   # the parts of the tower (Dec 12): frames already cut and keyed by tools/kuyfi_tower.py (art/kuyfi/cut/)
+            cd=os.path.join(os.path.dirname(f),'cut');fr=[Image.open(os.path.join(cd,'%s_%d.png'%(k,i))).convert('RGBA') for i in (0,1)]
+            data['en'][k]=uri(fr[0]);data['idl'][k]=[uri(c) for c in fr];sm=crisp(fit(fr[0],40));data['mp'][k]=uri(sm);data['mm'][k]=uri(sm);   # on the map, a small figure
+            data['sz'][k]={'cw':sm.width,'ch':sm.height,'bw':fr[0].width,'bh':fr[0].height}
+            print(k,'frames',[c.size for c in fr]);continue
         if k=='tt_attacks':   # Ngoymatulfe's three throws in the passage (Dec 12): a broken ring, a thread, a hollow, each at its own size
             cs=grid_cells(Image.open(f),3,1,None,True)
             if any(c is None for c in cs):print('empty cell in',f);continue

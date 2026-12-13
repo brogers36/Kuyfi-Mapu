@@ -523,6 +523,23 @@ g.put(2,5,'I');g.put(20,4,'I')                                                  
 g.scatter('"',12,161,(1,1,25,13))
 M['kd_deep']=g.rows()
 
+
+# ============================================================
+# THE FINALE, STAGES 4-5 (Dec 12): the climb of the tower over Santiago, five floors of stone and bronze rings
+# ============================================================
+def tfloor(seed,spheres=0):
+    r=random.Random(seed);g=dg(26,11)
+    g.rect(1,2,7,8,'_');g.hline(5,0,8,'_')                       # where you come up (west, row 5); the kuku waits here
+    g.put(9,5,'K')                                               # a ring carved with a "will not": it opens to its answer
+    g.rect(10,1,19,9,'_')                                        # the hall of this part of the tower
+    g.hline(5,20,21,'_');g.rect(22,3,24,7,'_');g.put(24,5,'S')   # the way up
+    g.put(23,3,'C');g.put(2,8,'C')
+    for (x,y) in r.sample([(11,2),(18,2),(11,8),(18,8),(13,5),(16,5)],3):g.put(x,y,'%')
+    if spheres:
+        for (x,y) in [(12,1),(17,9)]:g.put(x,y,'I')
+    return g.rows()
+M['kx1']=tfloor(171);M['kx2']=tfloor(173);M['kx3']=tfloor(175);M['kx4']=tfloor(177,1);M['kx5']=tfloor(179)
+
 # reachability of the new overworld maps: every chest, sign, riddle door, fire and exit must be walkable-adjacent from the entry
 def reach(rows,start,extra=''):
     W,H=len(rows[0]),len(rows);walk=set('.,"=_iymgpkSFxhMBOK')|set(extra);seen={start};q=[start]
@@ -532,7 +549,7 @@ def reach(rows,start,extra=''):
             nx,ny=x+dx,y+dy
             if 0<=nx<W and 0<=ny<H and rows[ny][nx] in walk and (nx,ny) not in seen:seen.add((nx,ny));q.append((nx,ny))
     return seen
-for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kr_rupu',(32,6),'K'),('kr_pewen',(4,13),''),('kr_kuyfi',(11,11),''),('kw_pilwa',(1,5),'L'),('kw_manke',(8,13),''),('kw_kellu',(21,6),''),('kw_pewen',(8,1),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]+[(k,(1,5),'GK') for k in ['kv1b','kf1b','kw1b','kw2b','kr1b','kr2b']]+[('kw_kellu',(16,1),''),('kr_lof',(33,7),''),('kd_deep',(1,7),'')]:
+for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kr_rupu',(32,6),'K'),('kr_pewen',(4,13),''),('kr_kuyfi',(11,11),''),('kw_pilwa',(1,5),'L'),('kw_manke',(8,13),''),('kw_kellu',(21,6),''),('kw_pewen',(8,1),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]+[(k,(1,5),'GK') for k in ['kv1b','kf1b','kw1b','kw2b','kr1b','kr2b']]+[(k,(1,5),'K') for k in ['kx1','kx2','kx3','kx4','kx5']]+[('kw_kellu',(16,1),''),('kr_lof',(33,7),''),('kd_deep',(1,7),'')]:
     r=M[k];seen=reach(r,start,extra)
     for cy,row in enumerate(r):
         for cx,ch in enumerate(row):

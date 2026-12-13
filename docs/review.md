@@ -745,3 +745,11 @@ Mapudungun nuevo en `src/kuyfinale.js`, todo por revisar:
 - ⚠ El paso: las direcciones **Wenu!** (arriba), **Minche!** (abajo), **Wele!** (izquierda), **Man!** (derecha). ¿Wele y man solos sirven para «por la izquierda / por la derecha», o mejor wele püle / man püle?
 - ⚠ Nombres: **Santiago · ka antü** (Santiago en otro tiempo).
 - Cultural: el lof de hoy, de día, con la gente de siempre alrededor; la kuku canta el canto entero junto al kütral. Revisar si la escena del reconocimiento (cordón, nombre) tiene el tono que buscas.
+
+## El final, etapas 4 y 5 (12 dic., noche)
+- ⚠ La plaza: Ngoymatulfe **Dungulayay.** · Kuku **Kallfüray ñi dungun...** · **Rangiñ mew müley Kallfüray. Wenu mew.** · la respuesta **pürayu** (distractores püraiñ, pürange).
+- ⚠ Los anillos (un juramento en -la-a-y y su respuesta en -pe): **Ülkantulayay / Ülkantupe** · **Nütramkalayay / Nütramkape** · **Kimlayay / Kimpe** · **Wiñolayay / Wiñope** · **Tukulpalayay / Tukulpape**. Distractores en -yu y -n (Ülkantuyu, Ülkantun, Nütramkayu, Nütramkan, Kimyu, Kimün, Wiñoyu, Wiñon, Tukulpayu, Tukulpan).
+- ⚠ Nombres de las partes de la torre (inventados, los menos seguros de todo): **Langüm ñi wechun** (los anillos de abajo), **Nüfe kuwü** (la mano que agarra), **Trawaw kuwü** (la mano que aplasta), **Kütral wechod** (la grieta de fuego), **Kiñe fütra dungu** (la esfera, un juramento), **Fütra Langümkewünfe**. Nombres de los pisos: **Epu kuwü**, **Lipang**, **Fütrake dungu**, **Rangiñ**.
+- ⚠ En batalla: la kuku **Witrange!** («¡levántate!») · la etiqueta **♪ ülkantuley** · el botón **Kuku!** · la kuku **Rangiñ mew amuyu.** · en la esfera **Amuy.**
+- ⚠ Dungupe: la kuku **Dungupe, Kallfüray. Dungupe tami pu püñeñ.** · Kallfüray **Dungupe.** · **Dungupe tañi pu püñeñ. Dungupe, ka ñi pu püñeñ ñi pu püñeñ.** (tu juramento, vuelto en -pe) · la kuku **Kallfüray... Iñche Liwen. Ayün ñi koñi ñi koñi.** (¿koñi para «hija de mujer»?) · al final **Allküfiñ.** («los oigo») · **Kelluaeyu, kuku.** · **Pürayu, kuku.**
+- Para decidir: el tono del final (Kallfüray sonríe y se va cantando; la kuku «oye» dónde cayó cada juramento, lo que prepara su papel de oráculo en el tercer juego).
