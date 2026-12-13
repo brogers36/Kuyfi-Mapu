@@ -120,3 +120,7 @@ Battle menu (Brandon: "still confusing"): plain words first on every choice, a h
 - The part you are on is bent round a column whose middle is always under the hero (src/kuyclimb.js, "ROUNDED LIMBS"): the flat scene is copied to the screen column by column through asin, darkened toward the edges, with the bands bowed like hoops. The sky is put in pre-bent so it comes out straight. Nothing about the maps, the rings, the bosses or the stones changed.
 - An inset at the lower left shows the whole giant (art/kuyfi/tw_giant_front.png) with a light on the part under your hands.
 - Limits: every part is the same kind of column (the hands and the crown too); the map does not wrap, so you cannot go all the way round; sprites near the edge are squeezed with the stone.
+
+## Dec 13: every hero climbs
+
+From Kuyfi_Mapu_Complete_Asset_Compilation.docx: climbing sheets for Millaray and Lienkura (alone and with the kuku), and for Ayelen and Kallfürüngi alone. The two "with the kuku" sheets for Ayelen and Kallfürüngi came back as copies of Llanka's (blue tunic, short hair), so they are in art/unplaced and not used: those two heroes climb alone and the kuku waits at the foot of each part. The other fourteen pictures in the document are ones already in the game.
