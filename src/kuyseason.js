@@ -26,7 +26,7 @@ const KYDN=(o)=>Object.assign({},KYD,o);
 /* He stands in the back row: the wekufü do not reach him. His turn comes after Liwen's.
    Pengenge («let yourself be seen»): his word, ×2 on those that hide in fog, dream or forgetting, and it brings the hidden out.
    With him there, -iñ (all of us) is not only the lof's call once per fight: the three of you can say it again every four turns. */
-const kyNw=()=>!!(B&&B.pt&&S.flags.ky_nawel&&MAPS[CUR]&&MAPS[CUR].era==='past');
+const kyNw=()=>!!(B&&B.pt&&S.flags.ky_nawel&&!S.flags.ky_nawel_stay&&MAPS[CUR]&&MAPS[CUR].era==='past');   /* ky_nawel_stay: he stays in his time (the finale) */
 KY_ROLE.nw={m:'Pengenge',kind:'fog',es:'«¡déjate ver!» · el doble a los que se esconden en niebla, sueño u olvido; los saca',en:'"let yourself be seen!" · double on those that hide in fog, dream or forgetting; brings them out'};
 function kyNawelWord(){kyPickTarget(tg=>{const fx=[],fxe=[],dbl=kyKind(tg.t)==='fog';let d=Math.max(1,Math.round(atk()*.45+rnd(3)));if(dbl)d*=2;
   const head=L('Nawel','Pengenge!','¡Déjate ver!','Let yourself be seen!');head.fx=()=>sfx('cast');
@@ -321,7 +321,7 @@ function kyAwkinWon(){const F=S.flags;F.ky_awkin=1;persist();
     setTimeout(()=>say([N('La tormenta se abre. Por un momento, en el hueco entre las nubes, no se ve cielo: se ve otra cosa, muy lejos, que parece agua quieta, o niebla, o tiempo.','The storm tears open. For a moment, in the gap between the clouds, there is no sky: there is something else, far away, that looks like still water, or fog, or time.'),
       L('Liwen','Pura instrumento... Kom ül ngey.','Ocho instrumentos... Es todo el canto.','Eight instruments... It is the whole song.'),
       L('Nawel','Kom ülkantuaiñ.','Todos vamos a cantar.','We will all sing.'),
-      N('Con los ocho, el canto está entero. Lo que sigue (la barrera hacia lo muy antiguo) todavía se está construyendo.','With the eight, the song is whole. What comes next (the barrier into the very old time) is still being built.')]),600)})}
+      N('Con los ocho, el canto está entero. Nawel se queda mirando el cielo roto, callado.','With the eight, the song is whole. Nawel stands looking at the torn sky, silent.')]),600)})}
 {const _w=kyAwkinWon;kyAwkinWon=function(){const self=this,a=arguments;kyGiveInst('ñolkiñ',()=>_w.apply(self,a),{out:'ilu_wedaawkin_out',end:'ilu_wedaawkin_end',boss:'awkin'})}}
 
 /* ============================================================ quests, guide, warps, secrets, master ============================================================ */

@@ -510,6 +510,19 @@ def sfloor(seed):                                                               
     return g.rows()
 for i,k in enumerate(['kv1b','kf1b','kw1b','kw2b','kr1b','kr2b']):M[k]=sfloor(151+2*i)
 
+
+# ============================================================
+# THE FINALE, STAGES 1-2 (Dec 12): the land of the very old time, when the forgetting was only weather
+# ============================================================
+g=Grid(34,15);g.border()
+g.hline(7,0,5,'.');g.put(0,7,'=')                                               # where the song set you down (west)
+g.vline(11,1,13,'~');g.put(11,7,'=');g.put(11,6,'=')                            # a river with a ford
+for (x,y) in [(5,2),(7,11),(15,3),(18,12),(22,2),(24,11),(14,9)]:g.put(x,y,'#')     # standing stones, no marks on them
+g.rect(26,3,32,11,'#');g.rect(27,4,31,10,'.');g.put(26,7,'.');g.put(26,6,'.')   # a ring of stones where the fog first holds together
+g.put(2,5,'I');g.put(20,4,'I')                                                  # the way back through the song; a stone with no marks yet
+g.scatter('"',12,161,(1,1,25,13))
+M['kd_deep']=g.rows()
+
 # reachability of the new overworld maps: every chest, sign, riddle door, fire and exit must be walkable-adjacent from the entry
 def reach(rows,start,extra=''):
     W,H=len(rows[0]),len(rows);walk=set('.,"=_iymgpkSFxhMBOK')|set(extra);seen={start};q=[start]
@@ -519,7 +532,7 @@ def reach(rows,start,extra=''):
             nx,ny=x+dx,y+dy
             if 0<=nx<W and 0<=ny<H and rows[ny][nx] in walk and (nx,ny) not in seen:seen.add((nx,ny));q.append((nx,ny))
     return seen
-for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kr_rupu',(32,6),'K'),('kr_pewen',(4,13),''),('kr_kuyfi',(11,11),''),('kw_pilwa',(1,5),'L'),('kw_manke',(8,13),''),('kw_kellu',(21,6),''),('kw_pewen',(8,1),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]+[(k,(1,5),'GK') for k in ['kv1b','kf1b','kw1b','kw2b','kr1b','kr2b']]+[('kw_kellu',(16,1),''),('kr_lof',(33,7),'')]:
+for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_low',(1,7),''),('kv_mawida',(16,1),''),('kv1',(1,5),'E'),('kz_lof',(15,7),''),('k_rupu2',(1,6),''),('k_wechun',(1,7),'G'),('k_kmawida',(16,11),''),('k_wlof',(1,7),''),('kt1',(1,5),'E'),('kt2',(1,5),'GE'),('kv_menoko',(0,7),''),('kr_rupu',(32,6),'K'),('kr_pewen',(4,13),''),('kr_kuyfi',(11,11),''),('kw_pilwa',(1,5),'L'),('kw_manke',(8,13),''),('kw_kellu',(21,6),''),('kw_pewen',(8,1),''),('kv_koypu',(1,5),'G'),('kf_rayen',(16,13),''),('kv_mawida',(31,7),''),('kf_traf',(16,0),''),('kv_kellu',(0,7),''),('kf_traf',(33,7),''),('kf_lafken',(33,7),''),('kw_kellu',(16,1),''),('kw_pampa',(0,7),''),('kw_pewen',(0,7),''),('kr_lof',(33,7),''),('kr_kuru',(0,7),'')]+[(k,(1,5),'E') for k in ['kf1','kw1','kw2','kr1','kr2']]+[(k,(1,5),'GK') for k in ['kv1b','kf1b','kw1b','kw2b','kr1b','kr2b']]+[('kw_kellu',(16,1),''),('kr_lof',(33,7),''),('kd_deep',(1,7),'')]:
     r=M[k];seen=reach(r,start,extra)
     for cy,row in enumerate(r):
         for cx,ch in enumerate(row):

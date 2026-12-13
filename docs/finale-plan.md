@@ -59,3 +59,9 @@ Status: Brandon's outline, written down. Nothing here is built yet. Items marked
 - **The attacks in time:** a dodge sequence in the wormhole, with the kuku's song keeping the hero whole.
 - **Nawel stays in the past.** He does not cross the barrier; a goodbye scene before it opens.
 - **Kallfüray's oath:** confirmed as written: *Dungulayay tañi pu püñeñ. Dungulayay, ka ñi pu püñeñ ñi pu püñeñ.*
+
+## Built, Dec 12: stages 1 and 2 (`src/kuyfinale.js`)
+- **Kom ül.** After Weda Awkiñ, Nawel waits on the summit of the storm hills. His goodbye: *Iñche mülekayan faw* (Brandon's ruling), a sling stone (*Kiñe kura eluaeyu*), and the player says *pewkallal* (distractors *amuaiñ*, *mülekayan*). Then *ülkantuiñ* (Nawel sings from his side), the eight instruments together, the barrier opens. Far off, a sound of rings coming loose and voices dragged forward (the anchor, not yet explained). From here on Nawel no longer fights (flag `ky_nawel_stay`).
+- **Tromü mapu** (`kd_deep`, era `deep`, drawn pale and foggy): the very old time. An old man loses the word *ruka* in the passing fog and the player gives it back; a child chases the fog. In a ring of stones, **Wüne tromü**, the first form: it changes shape every two turns (walks, flies, thins to a veil: Amutunge, Ütrüftun, or neither), steals a newen now and then, and meets Weupin with silence. Below a third of its strength the hero gets **Kom ül** (with Liwen: *ülkantuyu*, since Nawel stayed), which undoes it. It goes not backward but forward, a grey thread pulled toward what has not happened yet.
+- The place where the song set them down takes them back to the storm hills; stage 3 (the pull into the future, the passage, the kuku in the present) is next.
+- Art: prompts in `docs/gemini_prompts_final.txt` / `docs/Kuyfi_Mapu_final_Gemini.docx`, references in `docs/refs_final/`.

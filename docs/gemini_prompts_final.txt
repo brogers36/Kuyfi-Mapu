@@ -1,0 +1,152 @@
+Kuyfi Mapu · the finale · prompts for Gemini (Dec 12)
+References: docs/refs_final/ (style.png, cast.png, battle_ifunche.png, battle_ftrangli.png) and docs/refs_torre/futra_langum_front.png.
+Send the pictures back with the names in the headings (ilu_barrier.png, bg_deep.png, nf_walk.png ...).
+
+#################### STAGE 1 · Kom ül, the whole song (in the game now, with stand-ins) ####################
+
+==============================================================================
+ilu_barrier · The song opens the barrier
+==============================================================================
+Attach: style.png, cast.png (the cast: the hero, Liwen in teal, Nawel in cream, the kuku)
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+The scene: The bare summit of a range of storm hills at the end of autumn, dark rocks and wind-flattened grass, the storm clouds torn open overhead in a great round gap like an eye. Through the gap there is no sky: only a deep, still, pale mist, older than everything, glowing faintly. On the summit, eight Mapuche instruments lie in a circle on the ground (a kultrun drum, a pifilka whistle, a long trutruka horn, a kaskawilla bell strap, a trompe mouth harp, a küllküll horn, a wada gourd rattle, a ñolkiñ), with faint rings of light rising from them like sound. In the middle ground, seen from behind, the hero and Liwen (the girl in teal in cast.png) stand looking up into the gap, Liwen with her hand on the kultrun. At the far edge of the summit, small and to one side, Nawel (the boy in cream in cast.png) stays behind with his hand raised in farewell, the wind pulling at his hair. Mood: awe and a bittersweet goodbye.
+
+No text, no letters, no logos anywhere in the picture.
+
+#################### STAGE 2 · Tromü mapu, the very old time, and the first fog (in the game now, with stand-ins) ####################
+
+==============================================================================
+ilu_deep · The very old time
+==============================================================================
+Attach: style.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+The scene: A wide grey plain long, long ago, before any of the lofs the player knows: low hills, a thin river with a ford of flat stones, a few tall standing stones with no carvings on them, tufts of pale grass. Mist comes and goes over it in soft banks, like the weather of an ordinary day; in some places the sun breaks through. Far away, past a hill, a single thin line of hearth smoke. To the east, a ring of standing stones where the mist does not leave: it gathers there, slowly turning. Two small figures, the hero and Liwen, seen from behind on the edge of the plain. The fog in this story is not smoke and not a ghost: it is pale grey-white mist with a faint cold blue in it, soft but with clear pixel clusters, and when it gathers into a shape it has no face, only hollows where a face would be. It never has a mouth or a voice.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+bg_deep · Battle background: the very old time
+==============================================================================
+Attach: style.png
+
+Create a pixel-art battle background in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen, 1600 x 896. It is the backdrop behind a side-view battle: no creatures, no people, no figures anywhere; the lower third is open, fairly flat ground where the fighters will stand, and the most important shapes are in the upper two thirds.
+
+The place: The grey plain of the very old time: low misty hills, standing stones with no carvings, pale grass, soft banks of mist drifting across, a pale sky with the sun a dull white disc behind thin cloud. Cold, quiet colours: greys, pale blue-grey, muted green-grey grass. The fog in this story is not smoke and not a ghost: it is pale grey-white mist with a faint cold blue in it, soft but with clear pixel clusters, and when it gathers into a shape it has no face, only hollows where a face would be. It never has a mouth or a voice.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+nf_walk · Wüne tromü, the first fog: walking form
+==============================================================================
+Attach: battle_ifunche.png, battle_ftrangli.png
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites (battle_ifunche.png, battle_ftrangli.png) exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, a silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The figure: The first time the forgetting ever held together: a great mass of mist that has spilled downward and grown two heavy legs and long trailing arms, hunched, about twice the hero's height. It has no face: only two dark hollows where eyes would be, and no mouth at all. Its edges keep fraying into wisps. The fog in this story is not smoke and not a ghost: it is pale grey-white mist with a faint cold blue in it, soft but with clear pixel clusters, and when it gathers into a shape it has no face, only hollows where a face would be. It never has a mouth or a voice. In the second cell it has leaned forward a step and the wisps have moved.
+
+Size: about 104 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame, no logo. Two cells side by side, each with the whole figure at the same size: left cell, still; right cell, the same figure a moment later (as described) for a two-frame idle animation. It faces LEFT in both cells. Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta anywhere in the figure.
+
+==============================================================================
+nf_fly · Wüne tromü, the first fog: flying form
+==============================================================================
+Attach: battle_ifunche.png, battle_ftrangli.png
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites (battle_ifunche.png, battle_ftrangli.png) exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, a silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The figure: The same first fog, risen off the ground into ragged wisps that hold the rough shape of a huge bird or a cloak in the wind: two long torn wings of mist, a hollow where a head would be (two dark hollows, no mouth, no beak), long trailing streamers below instead of legs. It hovers; nothing touches the ground. The fog in this story is not smoke and not a ghost: it is pale grey-white mist with a faint cold blue in it, soft but with clear pixel clusters, and when it gathers into a shape it has no face, only hollows where a face would be. It never has a mouth or a voice. In the second cell the wings have beaten down and the streamers have curled.
+
+Size: about 100 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame, no logo. Two cells side by side, each with the whole figure at the same size: left cell, still; right cell, the same figure a moment later (as described) for a two-frame idle animation. It faces LEFT in both cells. Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta anywhere in the figure.
+
+==============================================================================
+nf_veil · Wüne tromü, the first fog: veil form
+==============================================================================
+Attach: battle_ifunche.png, battle_ftrangli.png
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites (battle_ifunche.png, battle_ftrangli.png) exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, a silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+The figure: The same first fog thinned to a tall hanging veil, like a curtain of mist with a vague human outline pressed into it from behind: shoulders, a head with two dark hollows, no mouth. You can almost see through it: the far parts are only a few scattered pale pixels. The fog in this story is not smoke and not a ghost: it is pale grey-white mist with a faint cold blue in it, soft but with clear pixel clusters, and when it gathers into a shape it has no face, only hollows where a face would be. It never has a mouth or a voice. In the second cell the veil has rippled as if a wind passed through it.
+
+Size: about 104 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame, no logo. Two cells side by side, each with the whole figure at the same size: left cell, still; right cell, the same figure a moment later (as described) for a two-frame idle animation. It faces LEFT in both cells. Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure. No pink or magenta anywhere in the figure.
+
+==============================================================================
+ilu_first_end · The first fog comes apart
+==============================================================================
+Attach: style.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+The scene: Inside a ring of standing stones on a grey plain, the first fog bursting apart like a fist opening, its mist streaming outward in every direction, lit from inside by a warm light (the song). From its centre, one long grey thread runs away to the right, out of the ring and out of the picture, pulled taut toward the horizon as if someone very far away were winding it in. Small, in the foreground, the hero and Liwen seen from behind, Liwen holding a kultrun. The fog in this story is not smoke and not a ghost: it is pale grey-white mist with a faint cold blue in it, soft but with clear pixel clusters, and when it gathers into a shape it has no face, only hollows where a face would be. It never has a mouth or a voice.
+
+No text, no letters, no logos anywhere in the picture.
+
+#################### STAGE 3 AND AFTER · for the parts still to be built (generate them whenever you like) ####################
+
+==============================================================================
+bg_passage · Battle background: the passage between times
+==============================================================================
+Attach: style.png
+
+Create a pixel-art battle background in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen, 1600 x 896. It is the backdrop behind a side-view battle: no creatures, no people, no figures anywhere; the lower third is open, fairly flat ground where the fighters will stand, and the most important shapes are in the upper two thirds.
+
+The place: A tunnel between the times: a long curving passage of pale light and mist, its walls made of thousands of faint scenes from different years passing by like reflections on water (a lof in snow, a wheat field, a city street, a ruka at night), all washed out and moving. Thin grey threads run along the walls toward the far end, where the light turns violet. The floor is a path of pale light. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+tt_attacks · Ngoymatulfe's attacks in the passage (three objects to dodge)
+==============================================================================
+Attach: battle_ifunche.png, battle_ftrangli.png
+
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites (battle_ifunche.png, battle_ftrangli.png) exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, a silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Three separate objects, each in its own cell, on one 1536 x 512 image (three 512 x 512 cells), flat #FF00FF magenta background, nothing touching the edges: CELL 1, a broken arc of a dark stone and dull bronze ring with faint engraved marks and violet light in its cracks, spinning (about 48 px). CELL 2, a long lashing grey thread of fog with a frayed end, curled like a whip (about 56 px long). CELL 3, a round grey cloud with a small dark open hollow in the middle that pulls everything in (about 40 px). No faces, no text.
+
+==============================================================================
+ilu_kuku_reveal · The kuku in the present
+==============================================================================
+Attach: style.png, cast.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+The scene: Inside a ruka of today at night (a wood stove, a calendar on the wall, a thermos and mate, plastic chairs beside the old woven makuñ), an old Mapuche woman, the kuku from cast.png, white-haired, in a dark dress and shawl, sits singing with her eyes closed and her hand on an old kultrun. The air around her is full of faint rings of light. In the middle of the room, as if passing through a waterfall of light, the hero (seen from behind, half transparent) is being pulled past her, and the kuku has opened her eyes and is reaching out to grab the hero's wrist. On the shelf behind her, a faded old photograph and a knotted red and black cord. Mood: recognition, love, urgency.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_future_street · Future Santiago, street level
+==============================================================================
+Attach: style.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+The scene: A street in a Santiago de Chile of the future, at dusk, before anything happens: glass and steel towers with glowing windows and blank lit panels, elevated roads, a few people far off, the Mapocho river in its channel, the snowy Andes behind. Everything is quiet and a little grey, as if the colours had been turned down. The kuku (the old woman from cast.png) and the hero stand small in the foreground, seen from behind, the kuku leaning on the hero's arm. In the sky, very faint, a pale violet ring of mist slowly turning. No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_scatter · The scattering
+==============================================================================
+Attach: style.png, futra_langum_front.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+The scene: High on the colossus of stone and bronze rings over future Santiago (as in futra_langum_front.png, grown to the size of the city), at night: from its great crown, dozens of glowing rings and cracked spheres tear loose and fly off in every direction, each one trailing light, and as each flies away it fades into a different time: one into a snowy old lof, one into a wheat field, one into a street of the 1900s, one into a classroom. At the centre of the crown only one ring is left, violet, with a white mask-like woman's face in it. The hero and the kuku, very small, on a bronze band below, looking up. Mood: loss, scale.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_dungupe · Dungupe: the ninth voice
+==============================================================================
+Attach: style.png, cast.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+The scene: At the centre ring of the crown, the old kuku from cast.png stands with her hand on the violet ring and speaks: her mouth open in one word. The ring cracks open with light, and out of it rises, made of warm light, a woman of long ago in a dark makuñ (Kallfüray), her mouth open too, singing for the first time in a hundred years; around her, faint rings of sound join the circle of eight instruments as a ninth. The hero, seen from behind, holds the kuku's other arm. Mood: release, grief and joy together.
+
+No text, no letters, no logos anywhere in the picture.

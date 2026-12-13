@@ -729,3 +729,12 @@ Cuatro cambios: (1) nueve wekufü nuevos, tres por estación (`src/kuywekufu.js`
 - ⚠ Rimü: **Ngülliw!** · **We ruka.** · **Pukem küpayay.**
 - ⚠ Las puertas de gramática de los segundos pisos: **Mawün ngelay.** (mawünpe) · **Trafkintuaiñ.** (eluaeyu) · **Liwen, Nawel ka eymi.** (amuiñ) · **Pengelay ti rüpü.** (pengepe) · **Kiñe epew...** (ngürü küparkey) · **Kom dungu wiñotukey.** (küpalan).
 - Nombres nuevos: Kofkefe (la panadera), la ruka de Kalfüleo, «Kiñe papay ñi ruka», «Kiñe familia ñi ruka».
+
+## El final, etapas 1 y 2 (12 dic.)
+Mapudungun nuevo en `src/kuyfinale.js`, todo por revisar:
+- ⚠ La despedida de Nawel: **Kom ül ngey. Ülkantuaiñ.** (Liwen) · **Iñche mülekayan faw.** (tu forma) · **Kiñe kura eluaeyu.** · la respuesta **pewkallal** (distractores amuaiñ, mülekayan) · **Pewkallal, Nawel.** ¿Pewkallal es la despedida que quieres enseñar, o prefieres otra (pewkayal...)?
+- ⚠ El canto: **Kom!** · **ülkantuiñ** (distractores ülkantuyu, ülkantun) · en lo muy antiguo, Liwen: **Kuyfi kuyfi... Kallfüray petu llegulay.** (¿llegulay para «todavía no ha nacido»?)
+- ⚠ Tromü mapu: **Tromü küpay, tromü amuy!** · el anciano: **Tañi... tañi...** · **Tami ___** (ruka, distractores kütral, mapu) · **Ruka! Fey! Tañi ruka.**
+- ⚠ La primera niebla, Liwen: **Fey ta... ñi wüne ngen.** (¿«su primera forma»? ngen tiene otro sentido; quizá mejor otra palabra) · **Kom ül mew! Petu dungulay: ülkantuyu!** · después: **Ngoymatulfe... kuyfi mew ngelay, fewla mew ka ngelay. Ka antü mew müley.** (¿«ka antü» para «otro tiempo»?)
+- ⚠ Nombres: **Tromü mapu** (la tierra de lo muy antiguo), **Wüne tromü** (la primera niebla). El botón **Kom ül** en batalla, con **ülkantuyu** (son dos: Nawel se quedó).
+- ⚠ Volver: **Wiñotuyu** / **Mülekayu faw**.
