@@ -136,6 +136,12 @@ def main(keys):
             continue
         if k.startswith('wall_'):   # a carved-wall picture: the whole image, 150 px wide, shown over the dialogue when the stone is read
             im=Image.open(f).convert('RGB');im=im.resize((150,round(im.height*150/im.width)),Image.LANCZOS);data['en'][k]=uri(im);data['idl'][k]=[];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':im.width,'ch':im.height,'bw':im.width,'bh':im.height};print(k,'wall picture',im.size);continue
+        if k=='tt_attacks':   # Ngoymatulfe's three throws in the passage (Dec 12): a broken ring, a thread, a hollow, each at its own size
+            cs=grid_cells(Image.open(f),3,1,None,True)
+            if any(c is None for c in cs):print('empty cell in',f);continue
+            fr=[crisp(fit(c,h)) for c,h in zip(cs,(30,36,26))]
+            data['idl'][k]=[uri(c) for c in fr];data['en'][k]=data['mp'][k]=data['mm'][k]=data['idl'][k][0];data['sz'][k]={'cw':fr[0].width,'ch':fr[0].height,'bw':fr[0].width,'bh':fr[0].height}   # en: the loader only fetches idl frames of keys it knows
+            print(k,'frames',[c.size for c in fr]);continue
         if k in('nawel_walk','nawel_battle'):   # Nawel's own sheets (Dec 12): 4 x 3 walking (down, up, left) at 31 px, 2 x 2 battle (idle, throw, call, hurt) with the idle at 54 px;
             # one scale for the whole sheet, taken from the first frame, so the poses keep their sizes against each other
             cols,rows,hh=(4,3,31) if k=='nawel_walk' else (2,2,54)

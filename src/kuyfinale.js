@@ -95,7 +95,7 @@ const kfSongReady=()=>{const bo=B&&aliveE().find(e=>ET[e.t]&&ET[e.t].first&&e.hp
       const eff=N('Liwen toca el kultrun y tú cantas, y uno por uno los ocho vuelven a sonar: la pifilka, la trutruka, la kaskawilla, la trompe, el küllküll, la wada, el ñolkiñ. La niebla trata de cambiar de forma y no puede: el canto la llena entera, por dentro, como la luz llena un cuarto.','Liwen plays the kultrun and you sing, and one by one the eight sound again: the pifilka, the trutruka, the kaskawilla, the trompe, the küllküll, the wada, the ñolkiñ. The fog tries to change its shape and cannot: the song fills it all, from inside, as light fills a room.');
       eff.fx=kyHitFx;kyAfterHits([head,eff])});return true}}
 function kfFirstWon(){const F=S.flags;F.ky_first=1;persist();
-  say([N('La primera niebla se abre como un puño que se suelta. Adentro no hay nada: ni cara, ni voz, ni nombre. Solo un frío que se va.','The first fog opens like a fist letting go. Inside there is nothing: no face, no voice, no name. Only a cold that leaves.'),
+  say([{...N('La primera niebla se abre como un puño que se suelta. Adentro no hay nada: ni cara, ni voz, ni nombre. Solo un frío que se va.','The first fog opens like a fist letting go. Inside there is nothing: no face, no voice, no name. Only a cold that leaves.'),fx:()=>kzPan('ilu_first_end')},
     N('Pero no se va hacia atrás. Se va hacia adelante: un hilo gris, larguísimo, que tira hacia lo que todavía no ha pasado, como si alguien lo estuviera enrollando desde muy lejos.','But it does not go backward. It goes forward: a grey thread, endlessly long, pulling toward what has not happened yet, as if someone were winding it in from very far away.'),
     L('Liwen','Ngoymatulfe... kuyfi mew ngelay, fewla mew ka ngelay. Ka antü mew müley.','Ngoymatulfe... no está en lo antiguo, y tampoco en el ahora. Está en otro tiempo.','Ngoymatulfe... it is not in the old time, and not in the now either. It is in another time.')],()=>kfPull())}
 
@@ -154,16 +154,16 @@ function kfPresent(){const F=S.flags,n=nm();
     kyAsk({m:'amu___!',es:'Contéstale como le contestabas en el lof antiguo',en:'Answer her as you did in the old lof'},[['amuyu','vamos los dos','let\'s go, the two of us'],['amuiñ','vamos todos','let\'s all go'],['amun','me voy','I go']],'amuyu',
       {amuiñ:['-iñ son tres o más. Esta vez son dos: ella y tú.','-iñ is three or more. This time it is two: her and you.'],_:['-n eres tú solo. Ella viene contigo.','-n is you alone. She is coming with you.']},
       ()=>{F.ky_kuku_known=1;persist();
-        say([L(S.name,'Amuyu!','¡Vamos, los dos!','Let\'s go, the two of us!'),N('Tu kuku te agarra de la muñeca, fuerte, como agarraba Liwen. El hilo tira, y esta vez arrastra a tu kuku contigo.','Your kuku grabs your wrist, hard, the way Liwen did. The thread pulls, and this time it drags your kuku along with you.'),
+        say([L(S.name,'Amuyu!','¡Vamos, los dos!','Let\'s go, the two of us!'),{...N('Tu kuku te agarra de la muñeca, fuerte, como agarraba Liwen. El hilo tira, y esta vez arrastra a tu kuku contigo.','Your kuku grabs your wrist, hard, the way Liwen did. The thread pulls, and this time it drags your kuku along with you.'),fx:()=>kzPan('ilu_kuku_reveal')},
           N('(En el paso entre los tiempos, Ngoymatulfe les va a tirar lo que tenga. Tu kuku canta y te avisa de dónde viene cada cosa: wenu, arriba; minche, abajo; wele, a la izquierda; man, a la derecha. Muévete con las flechas, o arrastrando.)','(In the passage between the times Ngoymatulfe will throw whatever it has at you. Your kuku sings and warns you where each thing comes from: wenu, above; minche, below; wele, from the left; man, from the right. Move with the arrows, or by dragging.)')],
           ()=>kfOverlay('dodge',r=>kfArrive(r)))})),500)}
 function kfArrive(r){const F=S.flags;F.ky_pass=1;F.ky_pass_hits=r&&r.hits||0;persist();
   loadMap('kf_stgo',17,3,true);P.dir='down';
-  setTimeout(()=>say([N('Salen del túnel a una calle de Santiago. Es Santiago, pero no es el de hoy: las torres son más altas, los letreros brillan en blanco, sin palabras, y la gente camina rápido, callada, sin mirarse.','You come out of the tunnel onto a street in Santiago. It is Santiago, but not the Santiago of today: the towers are taller, the signs glow white with no words on them, and people walk fast, silent, not looking at each other.'),
+  setTimeout(()=>say([{...N('Salen del túnel a una calle de Santiago. Es Santiago, pero no es el de hoy: las torres son más altas, los letreros brillan en blanco, sin palabras, y la gente camina rápido, callada, sin mirarse.','You come out of the tunnel onto a street in Santiago. It is Santiago, but not the Santiago of today: the towers are taller, the signs glow white with no words on them, and people walk fast, silent, not looking at each other.'),fx:()=>kzPan('ilu_future_street')},
     N(r&&r.hits<=2?'Tu kuku tiene la voz gastada de tanto cantar, pero no te dejó caer ni una vez.':'Tu kuku tiene la voz gastada de tanto cantar. Te alcanzaron varias veces, pero su canto te mantuvo entero.',r&&r.hits<=2?'Your kuku\'s voice is worn from so much singing, but she did not let you fall once.':'Your kuku\'s voice is worn from so much singing. Several things reached you, but her song kept you whole.'),
     L('Kuku','Faw müley.','Aquí está.','It is here.'),
     N('Muy arriba, sobre las torres, un anillo de niebla violeta gira despacio, enorme. Algo, adentro, los está mirando.','High above, over the towers, a ring of violet fog turns slowly, enormous. Something inside it is watching you.'),
-    N('(Lo que sigue, Ngoymatulfe y la torre, todavía se está construyendo.)','(What comes next, Ngoymatulfe and the tower, is still being built.)')]),500)}
+    N('(Lo que sigue, Ngoymatulfe y la torre, todavía se está construyendo.)','(What comes next, Ngoymatulfe and the tower, is still being built.)')],()=>kyHidePanel()),500)}
 /* Santiago of another time: the plaza of the waria, grey and quiet, the shops shut, the signs blank */
 MAPS.kf_stgo=Object.assign({},MAPS.s_plaza,{name:'Santiago · ka antü',g:{es:'Santiago, en otro tiempo',en:'Santiago, in another time'},region:'future',era:'future',fog:1,song:'waria',
   rows:MAPS.s_plaza.rows.map(r=>r.replace(/[@V]/g,',')),edges:{},doors:{},
@@ -187,7 +187,9 @@ function kfOverlay(kind,done){
   document.body.appendChild(sk);
   const pm=mode;mode='kfpass';let t=0,fin=false,hits=0;
   const okI=i=>i&&i.complete&&i.naturalWidth>0,GA=typeof GEMI!=='undefined'?GEMI:null;
-  const TUN=GA&&GA.en&&okI(GA.en.bg_passage)?GA.en.bg_passage:GA&&GA.en&&okI(GA.en.tt_tunnel_cold)?GA.en.tt_tunnel_cold:null;
+  if(typeof kyHidePanel==='function')kyHidePanel();
+  const TUN=kind==='dodge'&&typeof PBGI!=='undefined'&&okI(PBGI.passage)?PBGI.passage:GA&&GA.en&&okI(GA.en.tt_tunnel_cold)?GA.en.tt_tunnel_cold:null;
+  const TT=GA&&GA.idl&&GA.idl.tt_attacks&&GA.idl.tt_attacks.length===3&&GA.idl.tt_attacks.every(okI)?GA.idl.tt_attacks:null;   /* Gemini's ring, thread and hollow */
   const heroC=(()=>{try{return ctCharSprite(heroLook(),'down',0)}catch(e){return null}})();
   const liwC=(()=>{try{return ctCharSprite('liwen','down',0)}catch(e){return null}})();
   const kukuC=(()=>{try{return ctCharSprite('kuku','down',0)}catch(e){return null}})();
@@ -230,14 +232,20 @@ function kfOverlay(kind,done){
       if(warn.t<=0){spawn(s);if(t>DUR*.5&&Math.random()<.35)spawn(s);next=t+Math.max(42,90-Math.floor(t/DUR*48));warn.last=s;kfWarnLast=s;warn=null}}
     /* the hazards */
     for(const h of hz){if(h.dead)continue;
-      if(h.k==='thread'){h.x+=h.vx;h.y+=h.vy;c.strokeStyle='#b8b4c8';c.lineWidth=3;c.beginPath();
+      if(h.k==='thread'&&TT){h.x+=h.vx;h.y+=h.vy;const im=TT[1];c.save();c.translate(h.x,h.y);if(h.vert)c.rotate(Math.PI/2);c.scale(1.6,1.6);c.drawImage(im,-im.width/2,-im.height/2+Math.sin(t/5)*2);c.restore();
+        const hit=h.vert?Math.abs(px-h.x)<7&&Math.abs(py-h.y)<h.len/2:Math.abs(py-h.y)<7&&Math.abs(px-h.x)<h.len/2;if(hit&&!inv){hits++;inv=50;flash=12;h.dead=1}
+        if(h.x<-120||h.x>W+120||h.y<-120||h.y>H+120)h.dead=1}
+      else if(h.k==='thread'){h.x+=h.vx;h.y+=h.vy;c.strokeStyle='#b8b4c8';c.lineWidth=3;c.beginPath();
         if(h.vert){for(let i=0;i<=8;i++){const yy=h.y-h.len/2+i*h.len/8,xx=h.x+Math.sin(i+t/4)*4;i?c.lineTo(xx,yy):c.moveTo(xx,yy)}}else{for(let i=0;i<=8;i++){const xx=h.x-h.len/2+i*h.len/8,yy=h.y+Math.sin(i+t/4)*4;i?c.lineTo(xx,yy):c.moveTo(xx,yy)}}c.stroke();
         const hit=h.vert?Math.abs(px-h.x)<7&&Math.abs(py-h.y)<h.len/2:Math.abs(py-h.y)<7&&Math.abs(px-h.x)<h.len/2;if(hit&&!inv){hits++;inv=50;flash=12;h.dead=1}
         if(h.x<-120||h.x>W+120||h.y<-120||h.y>H+120)h.dead=1}
+      else if(h.k==='ring'&&TT){h.x+=h.vx;h.y+=h.vy;h.a+=.15;c.save();c.translate(h.x,h.y);c.rotate(h.a);c.drawImage(TT[0],-TT[0].width/2,-TT[0].height/2);c.restore();
+        if(Math.hypot(px-h.x,py-h.y)<13&&!inv){hits++;inv=50;flash=12;h.dead=1}if(h.x<-30||h.x>W+30||h.y<-30||h.y>H+30)h.dead=1}
       else if(h.k==='ring'){h.x+=h.vx;h.y+=h.vy;h.a+=.15;c.save();c.translate(h.x,h.y);c.rotate(h.a);c.strokeStyle='#6a5a48';c.lineWidth=4;c.beginPath();c.arc(0,0,9,0,4.4);c.stroke();c.strokeStyle='#b090ff';c.lineWidth=1;c.beginPath();c.arc(0,0,9,0,4.4);c.stroke();c.restore();
         if(Math.hypot(px-h.x,py-h.y)<13&&!inv){hits++;inv=50;flash=12;h.dead=1}if(h.x<-30||h.x>W+30||h.y<-30||h.y>H+30)h.dead=1}
       else{h.life--;const ax=px-h.x,ay=py-h.y,d=Math.hypot(ax,ay)||1;h.x+=ax/d*.55;h.y+=ay/d*.55;const r=8+Math.sin(t/6)*2;
-        c.fillStyle='rgba(90,90,110,.8)';c.beginPath();c.arc(h.x,h.y,r+4,0,6.283);c.fill();c.fillStyle='#0a0810';c.beginPath();c.arc(h.x,h.y,r-2,0,6.283);c.fill();
+        if(TT){const im=TT[2],k=(r+4)/(im.width/2);c.save();c.translate(h.x,h.y);c.rotate(t/20);c.scale(k,k);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}else{
+        c.fillStyle='rgba(90,90,110,.8)';c.beginPath();c.arc(h.x,h.y,r+4,0,6.283);c.fill();c.fillStyle='#0a0810';c.beginPath();c.arc(h.x,h.y,r-2,0,6.283);c.fill();}
         if(d<12&&!inv){hits++;inv=50;flash=12;h.dead=1}if(h.life<=0)h.dead=1}}
     /* the two of you, and her song around you */
     if(inv>0)inv--;const sh=.25+.15*Math.sin(t/8)+(flash>0?.4:0);if(flash>0)flash--;

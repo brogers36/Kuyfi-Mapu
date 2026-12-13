@@ -4,7 +4,8 @@ Usage: python3 tools/kuyfi_panels.py"""
 import os, io, base64, json
 from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
-PANELS=['ilu_barrier','ilu_deep',   # the finale (Dec 12)
+PANELS=['ilu_barrier','ilu_deep','ilu_first_end','ilu_kuku_reveal','ilu_future_street','ilu_scatter','ilu_dungupe',   # the finale (Dec 12)
+  'ilu_kz_tower_frantic','ilu_kz_tower_quiet',   # the ruka retakes: the children trying, and the silence after
   'ilu_ifunche_out','ilu_ifunche_end','ilu_trufken_end','ilu_mangin_out','ilu_mangin_end',
   'ilu_kz_river','ilu_kz_oath','ilu_kz_fog','ilu_kz_tower',   # Kuyfi kuyfi (Dec 12)
   'ilu_koylatufe_out','ilu_koylatufe_end','ilu_lupumfe_end','ilu_fitrun_out','ilu_fitrun_end','ilu_llallin_out','ilu_llallin_end','ilu_wedaawkin_end','ilu_trufken_out','ilu_lupumfe_out','ilu_wedaawkin_out']   # later arcs and the retakes (Dec 12)
