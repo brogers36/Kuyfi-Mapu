@@ -382,17 +382,17 @@ function kmRaiseAnim(done){
     if(P){if(PM){dp('armL',aL,P.pivL);dp('armR',-aR,P.pivR)}tg.save();tg.beginPath();tg.rect(0,0,W,Yg);tg.clip();if(!PM){dp('armL',aL,P.pivL);dp('armR',-aR,P.pivR)}dp('body');
       ['s_moon','s_sun','s_violet'].forEach((key,i)=>{const p=P[key],cx=p.x+p.w/2-1024,cy=p.y+p.h/2-640,th=.22*Math.sin(Te*.007+i*2.1),
         nx=cx*Math.cos(th)-cy*Math.sin(th)*.4,ny=cy+cx*Math.sin(th)*.3+14*Math.sin(Te*.03+i);tg.globalAlpha=cl((Te-170-i*25)/70,0,1);dp(key,0,null,nx-cx,ny-cy);tg.globalAlpha=1});tg.restore()}   // the spheres gather once the head is up
-    tg.globalCompositeOperation='source-atop';tg.fillStyle='rgba(8,6,24,.3)';tg.fillRect(0,0,W,H);
-    const th=1000*k;gr=tg.createLinearGradient(0,Yg,0,Yg-th*.45);gr.addColorStop(0,'rgba(150,80,255,.32)');gr.addColorStop(1,'rgba(150,80,255,0)');tg.fillStyle=gr;tg.fillRect(0,0,W,H);
-    const hz=PM?.08:cl((TZ-cm.z-1500)/9000,0,.25);if(hz>0){tg.fillStyle='rgba(40,30,70,'+hz+')';tg.fillRect(0,0,W,H)}
+    tg.globalCompositeOperation='source-atop';tg.fillStyle=PM?'rgba(8,6,24,.1)':'rgba(8,6,24,.3)';tg.fillRect(0,0,W,H);
+    const th=1000*k;gr=tg.createLinearGradient(0,Yg,0,Yg-th*.45);gr.addColorStop(0,PM?'rgba(150,80,255,.14)':'rgba(150,80,255,.32)');gr.addColorStop(1,'rgba(150,80,255,0)');tg.fillStyle=gr;tg.fillRect(0,0,W,H);
+    const hz=PM?0:cl((TZ-cm.z-1500)/9000,0,.25);if(hz>0){tg.fillStyle='rgba(40,30,70,'+hz+')';tg.fillRect(0,0,W,H)}
     c.drawImage(tc,0,0);
     /* her face glows, and the base burns */
     c.globalCompositeOperation='lighter';
     {const fy=Y0+700*m;if(fy<Yg){c.globalAlpha=.35+.15*Math.sin(Te*.09);const r=190*m*4;c.drawImage(KRC.glowV,W/2+(-cm.x)*k+shx-r/2,fy-r/2,r,r)}}
-    c.globalAlpha=(Te<520?.7:.4);{const r=1100*k;c.drawImage(KRC.glowV,W/2+(-cm.x)*k+shx-r/2,Yg-r*.18,r,r*.36)}
+    c.globalAlpha=PM?.18:(Te<520?.7:.4);{const r=1100*k;c.drawImage(KRC.glowV,W/2+(-cm.x)*k+shx-r/2,Yg-r*.18,r,r*.36)}
     c.globalAlpha=1;c.globalCompositeOperation='source-over';
     /* dust from the crater and from the hills, stones off its sides */
-    if(step){if(Te<420&&Math.floor(Te)%2===0){const sd=Math.random()<.5?-1:1;dust.push({x:sd*(240+Math.random()*260),y:-4-Math.random()*14,z:TZ+(Math.random()-.5)*240,vx:sd*(.5+Math.random()*.8),r:30+Math.random()*40,l:0,L:150+Math.random()*60})}
+    if(step){if(!PM&&Te<420&&Math.floor(Te)%2===0){const sd=Math.random()<.5?-1:1;dust.push({x:sd*(240+Math.random()*260),y:-4-Math.random()*14,z:TZ+(Math.random()-.5)*240,vx:sd*(.5+Math.random()*.8),r:30+Math.random()*40,l:0,L:150+Math.random()*60})}
       if(Math.floor(Te)===561)for(const hl of HL)for(let i=0;i<7;i++)dust.push({x:hl.x+(Math.random()-.5)*hl.hw*.6,y:hl.top*(.6+Math.random()*.5),z:TZ-60,vx:(Math.random()-.5)*2.4,r:24+Math.random()*30,l:0,L:110+Math.random()*50});
       if(Te<500&&Math.floor(Te)%2===0){const sd=Math.random()<.5?-1:1,hy=-Math.random()*Math.min(600,Math.max(0,1000-Rr))*.6;rocks.push({x:sd*(300+Math.random()*160),y:hy,z:TZ-20,vx:sd*(1+Math.random()*3.5),vy:-1-Math.random()*5,s:5+Math.random()*13,r:Math.random()*6,i:Math.floor(Math.random()*4)})}
       if(Math.floor(Te)===561)for(const hl of HL)for(let i=0;i<14;i++)rocks.push({x:hl.x+(Math.random()-.5)*200,y:hl.top,z:TZ-60,vx:(Math.random()-.5)*7,vy:-3-Math.random()*6,s:5+Math.random()*12,r:Math.random()*6,i:i%4});
