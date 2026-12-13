@@ -16,7 +16,7 @@ const KX={n:0,cell:null,body:null,scr:[],hz:[],t:0,inv:0,flash:0,sky:null,city:n
 /* the painted pieces (Gemini, Dec 13; tools/kuyfi_climb.py): used wherever they have loaded, the code drawing otherwise */
 const KXA={n:0,need:0};
 if(typeof KXAD!=='undefined'){const ld=(u,set)=>{KXA.need++;const i=new Image();i.onload=()=>{set(i);if(++KXA.n>=KXA.need&&typeof M!=='undefined'&&M&&M.climb&&KX.cell){KX.body=[0,1,2].map(kxPaintBody);kxParts()}};i.src=u};
-  ld(KXAD.bronze,i=>KXA.bronze=i);ld(KXAD.ring,i=>KXA.ring=i);ld(KXAD.burst,i=>KXA.burst=i);
+  ld(KXAD.bronze,i=>KXA.bronze=i);if(KXAD.giant)ld(KXAD.giant,i=>KXA.giant=i);ld(KXAD.ring,i=>KXA.ring=i);ld(KXAD.burst,i=>KXA.burst=i);
   KXA.cracks=[];KXAD.cracks.forEach((u,k)=>ld(u,i=>KXA.cracks[k]=i));KXA.plates=[];KXAD.plates.forEach((u,k)=>ld(u,i=>KXA.plates[k]=i));KXA.stones=[];KXAD.stones.forEach((u,k)=>ld(u,i=>KXA.stones[k]=i));
   KXA.hero={};KXA.herok={};for(const h in KXAD.hero){KXA.hero[h]=[];KXAD.hero[h].forEach((u,k)=>ld(u,i=>KXA.hero[h][k]=i))}for(const h in KXAD.herok){KXA.herok[h]=[];KXAD.herok[h].forEach((u,k)=>ld(u,i=>KXA.herok[h][k]=i))}
   KXA.parts={};for(const k in KXAD.parts)ld(KXAD.parts[k],i=>KXA.parts[k]=i)}
@@ -106,21 +106,56 @@ function kxDrawStone(c,X,Y,o){const r=(KX.t*.21+o.ph)%6.283;
   c.strokeStyle='rgba(200,150,255,.95)';c.beginPath();c.moveTo(-3,-1);c.lineTo(0,1);c.lineTo(-1,4);c.stroke();c.restore()}
 {const _bl=buildLayers;buildLayers=function(){_bl.apply(this,arguments);if(!M||!M.climb){KX.n=0;return}
   KX.n=M.climb;KX.cell=kxCells();KX.body=[0,1,2].map(kxPaintBody);KX.scr=[0,1,2].map(()=>mk(M.w*T,M.h*T));LAYERS=KX.scr.map(s=>s[0]);KX.hz=kxHazards();KX.inv=40;KX.flash=0}}
+/* ROUNDED LIMBS (Dec 13). Brandon: "a kind of 3d climb so the body looks like the body while you climb it".
+   The part you are on is drawn as a column, not a wall. The flat map is still what you walk on, but the picture of it is
+   bent round a cylinder whose middle is always under you: at the middle a tile is a tile; toward either side the stone
+   turns away, narrows and darkens until it reaches the limb's edge, and past the edge is open sky. Step sideways and the
+   limb turns under you; what lay round the bend comes into view.
+   How: the scene (ground, rings, chests, bosses, the hero) is drawn flat as always, then, just before the HUD, copied to
+   the screen one pixel column at a time: screen column x shows flat column  hero + R·asin((x - middle)/R),  R = width/π,
+   so the half of the limb that faces you is exactly one screen of flat map. The sky must NOT bend, so it is put into the
+   flat picture already bent the other way and comes out straight. The darkening is laid on the stone before the bend.
+   The falling stones are drawn before the bend too, so they roll round the limb with it. Each column is also stretched
+   upward a little more the nearer it is to the edge, so the bronze bands bow like hoops round a barrel; the sky is
+   squeezed beforehand by the same amount so that it still comes out straight. */
+const KXW={},KX_BOW=18;   // how far the bands bow upward toward the limb's edges: you look at it from a little above
+const kxRad=()=>Math.floor(LW/Math.PI);
+function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk(LW,LH)}
 {const _rm=renderMap;renderMap=function(){
   if(!M||!M.climb||!KX.n||!KX.body)return _rm.apply(this,arguments);
   const mw=M.w*T,mh=M.h*T;let cx=Math.round(P.fx*T+8-LW/2),cy=Math.round(P.fy*T+8-VH/2);
   cx=mw<=LW?-Math.floor((LW-mw)/2):Math.max(0,Math.min(mw-LW,cx));cy=mh<=VH?-Math.floor((VH-mh)/2):Math.max(0,Math.min(mh-VH,cy));
-  const wf=Math.floor(frame/18)%3,s=KX.scr[wf][1],vx=Math.max(0,cx),vw=Math.min(mw-vx,LW);
-  s.clearRect(vx,cy,vw,LH);kxSky(s,vx,cy,vw);s.drawImage(KX.body[wf],vx,cy,vw,LH,vx,cy,vw,LH);
+  const wf=Math.floor(frame/18)%3,s=KX.scr[wf][1],vx=Math.max(0,cx),vw=Math.min(mw-vx,LW),R=kxRad(),A=R*Math.PI/2,hx=Math.round(P.fx*T+8)-cx;
+  KX.cx=cx;KX.cy=cy;KX.hx=hx;
+  s.clearRect(vx,cy,vw,LH);s.drawImage(KX.body[wf],vx,cy,vw,LH,vx,cy,vw,LH);
+  /* the stone turns away from you: dark toward both edges, a little moonlight left of the middle */
+  s.save();s.globalCompositeOperation='source-atop';const g=s.createLinearGradient(cx+hx-A,0,cx+hx+A,0);
+  for(const [k,col] of [[0,'rgba(150,150,205,.5)'],[.035,'rgba(4,2,14,.8)'],[.1,'rgba(4,2,14,.62)'],[.24,'rgba(4,2,14,.28)'],[.36,'rgba(190,190,235,.1)'],[.5,'rgba(0,0,0,0)'],[.68,'rgba(4,2,14,.22)'],[.84,'rgba(4,2,14,.6)'],[1,'rgba(4,2,14,.96)']])g.addColorStop(k,col);
+  s.fillStyle=g;s.fillRect(vx,cy,vw,LH);s.restore();
+  /* the sky, bent the other way beforehand so that it comes out straight */
+  const [skv,skc]=kxTmp('sky');kxSky(skc,0,0,LW);s.save();s.globalCompositeOperation='destination-over';
+  for(let sx=Math.max(0,vx-cx);sx<Math.min(LW,vx-cx+vw);sx++){const th=(sx-hx)/R;if(th<=-1.5707||th>=1.5707)continue;const dy=KX_BOW*(1-Math.cos(th)),k=LH/(LH+dy);s.drawImage(skv,Math.max(0,Math.min(LW-1,Math.round(LW/2+R*Math.sin(th)))),0,1,LH,cx+sx,cy+dy*k,1,LH*k)}
+  s.restore();
   const free=mode==='map'&&!active;if(free){KX.t++;if(KX.inv>0)KX.inv--}
-  const r=_rm.apply(this,arguments),c=lx;
-  if(cx<0){kxSky(c,0,0,-cx);kxSky(c,LW+cx,0,-cx)}                                               // a screen wider than the tower: sky to both sides
-  for(const o of KX.hz){const y=kxHzY(o);if(y<o.y0-.6||y>o.y1+.8)continue;const X=o.x*T-cx,Y=Math.round(y*T)-cy+VY;
-    if(X>-T&&X<LW&&Y>-T&&Y<LH)kxDrawStone(c,X,Y,o);
-    if(free&&KX.inv<=0&&Math.abs(P.fx-o.x)<.55&&Math.abs(P.fy-y)<.6&&KX.cell[Math.max(0,Math.min(M.h-1,Math.round(y)))][o.x]===1)kxHit()}
-  if(KX.burst&&KX.burst[2]>0){const q=KX.burst;q[2]--;if(kxReady()&&KXA.burst){const im=KXA.burst;c.globalAlpha=Math.min(1,q[2]/8);c.drawImage(im,q[0]*T-cx+8-(im.width>>1),q[1]*T-cy+VY+4-(im.height>>1));c.globalAlpha=1}}
-  if(KX.flash>0){KX.flash--;c.fillStyle='rgba(190,120,255,'+(KX.flash/14*.3)+')';c.fillRect(0,0,LW,LH)}
-  return r}}
+  if(free)for(const o of KX.hz){const y=kxHzY(o);if(y<o.y0-.6||y>o.y1+.8)continue;
+    if(KX.inv<=0&&Math.abs(P.fx-o.x)<.55&&Math.abs(P.fy-y)<.6&&KX.cell[Math.max(0,Math.min(M.h-1,Math.round(y)))][o.x]===1)kxHit()}
+  return _rm.apply(this,arguments)}}
+/* where on the giant you are: its whole figure, small, with a light on the part under your hands */
+const KX_AT=[[[.47,.88],[.47,.6]],[[.42,.6],[.17,.7]],[[.17,.62],[.3,.3]],[[.33,.3],[.47,.3]],[[.47,.22],[.47,.12]]];
+function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.height,X=3,Y=LH-h-9;
+  c.fillStyle='rgba(8,6,20,.72)';c.fillRect(X,Y,w+6,h+6);c.strokeStyle='rgba(190,160,255,.75)';c.lineWidth=1;c.strokeRect(X+.5,Y+.5,w+5,h+5);
+  c.globalAlpha=.9;c.drawImage(im,X+3,Y+3);c.globalAlpha=1;
+  const q=KX_AT[KX.n-1],f=Math.max(0,Math.min(1,1-P.fy/(M.h-1))),px=X+3+(q[0][0]+(q[1][0]-q[0][0])*f)*w,py=Y+3+(q[0][1]+(q[1][1]-q[0][1])*f)*h,pl=.55+.45*Math.sin(frame/9);
+  c.fillStyle='rgba(255,232,144,'+(.25*pl)+')';c.beginPath();c.arc(px,py,5,0,6.3);c.fill();c.fillStyle='#ffe890';c.fillRect(Math.round(px)-1,Math.round(py)-1,3,3);c.fillStyle='#fff';c.fillRect(Math.round(px),Math.round(py),1,1)}
+{const _dh=drawHUD;drawHUD=function(c){
+  if(M&&M.climb&&KX.n&&KX.body&&mode==='map'&&c===lx&&KX.hx!=null){try{const cx=KX.cx,cy=KX.cy,hx=KX.hx,R=kxRad(),X0=LW>>1;
+    for(const o of KX.hz){const y=kxHzY(o);if(y<o.y0-.6||y>o.y1+.8)continue;const X=o.x*T-cx,Y=Math.round(y*T)-cy+VY;if(X>-T&&X<LW&&Y>-T&&Y<LH)kxDrawStone(c,X,Y,o)}
+    if(KX.burst&&KX.burst[2]>0){const q=KX.burst;q[2]--;if(kxReady()&&KXA.burst){const im=KXA.burst;c.globalAlpha=Math.min(1,q[2]/8);c.drawImage(im,q[0]*T-cx+8-(im.width>>1),q[1]*T-cy+VY+4-(im.height>>1));c.globalAlpha=1}}
+    const [av,ac]=kxTmp('a'),[skv]=kxTmp('sky');ac.clearRect(0,0,LW,LH);ac.drawImage(LO,0,0);c.drawImage(skv,0,0);
+    for(let x=X0-R+1;x<X0+R;x++){const u=(x-X0)/R,sx=Math.round(hx+R*Math.asin(u));if(sx<0||sx>=LW)continue;const dy=KX_BOW*(1-Math.sqrt(1-u*u));c.drawImage(av,sx,0,1,LH,x,-dy,1,LH+dy)}
+    if(KX.flash>0){KX.flash--;c.fillStyle='rgba(190,120,255,'+(KX.flash/14*.3)+')';c.fillRect(0,0,LW,LH)}
+    kxInset(c)}catch(e){}}
+  return _dh.apply(this,arguments)}}
 /* the first time on the body: what this place is */
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);const F=S&&S.flags;
   if(M&&M.climb){kxParts();if(kxHeroArt()&&KXA.herok[heroLook()])ents=ents.filter(e=>!/^kx_kuku/.test(e.id||''))}

@@ -50,5 +50,7 @@ assert len(segs)==5,segs
 D['parts']={}
 for kname,(x0,x1) in zip(['tw_coil','tw_hand_grab','tw_hand_crush','tw_vent','tw_crown'],segs):
     q=p.crop((x0,0,x1,p.size[1]));q=q.crop(bbox(q));D['parts'][kname]=url(fit(q,52))
+# the whole giant, small, for the inset that shows where on it you are
+g=key(Image.open(os.path.join(A,'tw_giant_front.png')));D['giant']=url(fit(g,64))
 open(OUT,'w').write('/* built by tools/kuyfi_climb.py from art/kuyfi/climb_*.png and tw_map_parts.png: the climb\'s painted pieces */\nconst KXAD='+json.dumps(D)+';\n')
 print('kuyclimbart.js',os.path.getsize(OUT)//1024,'KB',{k:(len(v) if isinstance(v,(list,dict)) else 1) for k,v in D.items()})

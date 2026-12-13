@@ -114,3 +114,9 @@ Received (Kuyfi_Mapu_Climbing_Finale_Epilogue_Assets.docx) and cut in:
 Not received: climb_stone (the body's stone is still drawn by code), sky_climb, the three climb illustrations, ilu_kallfuray_tells, ilu_door, ilu_kuku_stays, ilu_spiral, the cyberpunk street and battle background.
 
 Battle menu (Brandon: "still confusing"): plain words first on every choice, a heading that says what you face and how it moves, a star on the attack that counts double, no "Lef" where you cannot run (six choices always fit).
+
+## Dec 13 (morning): rounded limbs and the inset
+
+- The part you are on is bent round a column whose middle is always under the hero (src/kuyclimb.js, "ROUNDED LIMBS"): the flat scene is copied to the screen column by column through asin, darkened toward the edges, with the bands bowed like hoops. The sky is put in pre-bent so it comes out straight. Nothing about the maps, the rings, the bosses or the stones changed.
+- An inset at the lower left shows the whole giant (art/kuyfi/tw_giant_front.png) with a light on the part under your hands.
+- Limits: every part is the same kind of column (the hands and the crown too); the map does not wrap, so you cannot go all the way round; sprites near the edge are squeezed with the stone.
