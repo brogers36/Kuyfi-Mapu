@@ -738,3 +738,10 @@ Mapudungun nuevo en `src/kuyfinale.js`, todo por revisar:
 - ⚠ La primera niebla, Liwen: **Fey ta... ñi wüne ngen.** (¿«su primera forma»? ngen tiene otro sentido; quizá mejor otra palabra) · **Kom ül mew! Petu dungulay: ülkantuyu!** · después: **Ngoymatulfe... kuyfi mew ngelay, fewla mew ka ngelay. Ka antü mew müley.** (¿«ka antü» para «otro tiempo»?)
 - ⚠ Nombres: **Tromü mapu** (la tierra de lo muy antiguo), **Wüne tromü** (la primera niebla). El botón **Kom ül** en batalla, con **ülkantuyu** (son dos: Nawel se quedó).
 - ⚠ Volver: **Wiñotuyu** / **Mülekayu faw**.
+
+## El final, etapa 3 (12 dic.)
+- ⚠ Liwen al soltarse: **Kelluaeyu!** · **Ka pewayu!** («nos volveremos a ver, los dos»; ¿pewayu o pewayiñ? ¿ka va bien?)
+- ⚠ La kuku: **Fey ta eymi.** · **Ayün ñi trarin. Iñche ka.** · **Iñche Liwen. Eymi tañi kuku.** (kuku recíproco entre la abuela paterna y los hijos de su hijo; por favor confirmar que así lo quieres) · **Kiñe rupa ka kelluaeyu. Amuyu!** · la respuesta **amuyu** (distractores amuiñ, amun) · en Santiago: **Faw müley.** · **Kelluaeyu, kuku.**
+- ⚠ El paso: las direcciones **Wenu!** (arriba), **Minche!** (abajo), **Wele!** (izquierda), **Man!** (derecha). ¿Wele y man solos sirven para «por la izquierda / por la derecha», o mejor wele püle / man püle?
+- ⚠ Nombres: **Santiago · ka antü** (Santiago en otro tiempo).
+- Cultural: el lof de hoy, de día, con la gente de siempre alrededor; la kuku canta el canto entero junto al kütral. Revisar si la escena del reconocimiento (cordón, nombre) tiene el tono que buscas.

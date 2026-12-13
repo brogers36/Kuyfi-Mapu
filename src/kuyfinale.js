@@ -97,8 +97,7 @@ const kfSongReady=()=>{const bo=B&&aliveE().find(e=>ET[e.t]&&ET[e.t].first&&e.hp
 function kfFirstWon(){const F=S.flags;F.ky_first=1;persist();
   say([N('La primera niebla se abre como un puño que se suelta. Adentro no hay nada: ni cara, ni voz, ni nombre. Solo un frío que se va.','The first fog opens like a fist letting go. Inside there is nothing: no face, no voice, no name. Only a cold that leaves.'),
     N('Pero no se va hacia atrás. Se va hacia adelante: un hilo gris, larguísimo, que tira hacia lo que todavía no ha pasado, como si alguien lo estuviera enrollando desde muy lejos.','But it does not go backward. It goes forward: a grey thread, endlessly long, pulling toward what has not happened yet, as if someone were winding it in from very far away.'),
-    L('Liwen','Ngoymatulfe... kuyfi mew ngelay, fewla mew ka ngelay. Ka antü mew müley.','Ngoymatulfe... no está en lo antiguo, y tampoco en el ahora. Está en otro tiempo.','Ngoymatulfe... it is not in the old time, and not in the now either. It is in another time.'),
-    N('(Lo que sigue, el tirón hacia el futuro y el paso entre los tiempos, todavía se está construyendo. El lugar donde los dejó el canto, al oeste, los lleva de vuelta.)','(What follows, the pull into the future and the passage between the times, is still being built. The place where the song set you down, to the west, takes you back.)')])}
+    L('Liwen','Ngoymatulfe... kuyfi mew ngelay, fewla mew ka ngelay. Ka antü mew müley.','Ngoymatulfe... no está en lo antiguo, y tampoco en el ahora. Está en otro tiempo.','Ngoymatulfe... it is not in the old time, and not in the now either. It is in another time.')],()=>kfPull())}
 
 /* the very old time is drawn pale and cold, like a memory nobody has told yet */
 {const _et=kyEraTint;kyEraTint=function(c){if(M&&M.era==='deep'){c.save();c.globalCompositeOperation='color';c.fillStyle='rgba(150,170,190,.38)';c.fillRect(0,0,LW,LH);
@@ -108,8 +107,8 @@ function kfFirstWon(){const F=S.flags;F.ky_first=1;persist();
 kyPushEnts('kr_kuru',[{id:'kf_nawel',kind:'npc',look:'nawel',x:27,y:4,dir:'right',fixed:1,req:'ky_rimu2_done',flag:'ky_barrier',talk:()=>kfBarrier(),bub:['Kom ül...']}]);
 {const _ql=questLines;questLines=function(){const F=S.flags;const ls=_ql.apply(this,arguments);if(!F.ky_rimu2_done)return ls;
   const i=ls.findIndex(l=>/Kom ül/.test(l.m||''));if(i>=0)ls.splice(i,1);
-  const q=!F.ky_barrier?['Kom ül','En la cumbre de los cerros de la tormenta, Nawel espera junto al cielo roto.','On the summit of the storm hills, Nawel waits by the torn sky.']:!F.ky_first?['Wüne tromü','Al este del llano gris, un anillo de piedras donde la niebla no se va.','East of the grey plain, a ring of stones where the fog does not leave.']:['Kom ül','La primera niebla se deshizo. Lo que sigue se está construyendo.','The first fog came apart. What comes next is being built.'];
-  ls.splice(Math.max(0,ls.length-1),0,L('',(F.ky_first?'■ ':'▶ ')+q[0],q[1],q[2]));return ls}}
+  const q=!F.ky_barrier?['Kom ül','En la cumbre de los cerros de la tormenta, Nawel espera junto al cielo roto.','On the summit of the storm hills, Nawel waits by the torn sky.']:!F.ky_first?['Wüne tromü','Al este del llano gris, un anillo de piedras donde la niebla no se va.','East of the grey plain, a ring of stones where the fog does not leave.']:!F.ky_pass?['Kom ül','El hilo gris tira hacia adelante.','The grey thread pulls forward.']:['Santiago','Santiago, en otro tiempo. Lo que sigue (la torre) se está construyendo.','Santiago, in another time. What comes next (the tower) is being built.'];
+  ls.splice(Math.max(0,ls.length-1),0,L('',(F.ky_pass?'■ ':'▶ ')+q[0],q[1],q[2]));return ls}}
 {const _gt=guideTarget;guideTarget=function(){const F=S.flags;if(F.ky_rimu2_done&&!F.ky_first){if(!F.ky_barrier)return{map:'kr_kuru',q:'Kom ül',es:'Nawel, en la cumbre.',en:'Nawel, on the summit.'};return{map:'kd_deep',q:'Wüne tromü',es:'El anillo de piedras.',en:'The ring of stones.'}}
   return _gt.apply(this,arguments)}}
 setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
@@ -119,3 +118,141 @@ setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
   MCHK.push({m:'Kuyfi · Final 1 · Kom ül',es:'La cumbre: Nawel se despide, el canto abre la barrera',en:'The summit: Nawel says goodbye, the song opens the barrier',lvl:24,at:['kr_kuru',27,5],set:B0.concat(['kybar0'])},
     {m:'Kuyfi · Final 2 · Tromü mapu',es:'Lo muy antiguo, y la primera niebla',en:'The very old time, and the first fog',lvl:25,at:['kd_deep',2,7],set:B0.concat(['kybar0','kybar'])},
     {m:'Kuyfi · Final 2 · Wüne tromü',es:'Prueba: la primera forma',en:'Test: the first form',lvl:25,at:['kd_deep',25,7],set:B0.concat(['kybar0','kybar']),fight:['nf_walk']})},0);
+
+
+/* ============================================================
+   STAGE 3 (Dec 12): the pull, the present, the passage
+   - The grey thread drags the hero and Liwen forward through time. Liwen's hand slips; she is flung back toward her own
+     time, calling "Ka pewayu!" (we will see each other again, the two of us).
+   - The pull passes through the present: the hero falls into today's lof, where the kuku sits by the kütral singing the
+     whole song with her eyes closed. She knows it because she sang it as a girl. She shows the faded cord Ayün tied on her
+     wrist, and says who she is: "Iñche Liwen. Eymi tañi kuku." (kuku goes both ways, between a woman and her son's child)
+   - She grabs the hero's wrist as the thread pulls again ("Amuyu!"), and is carried along. In the passage between the
+     times Ngoymatulfe throws what it has (broken rings, threads, hollows that swallow); the hero dodges while the kuku sings
+     and calls out where each one comes from (wenu, minche, wele, man). Her song keeps the hero whole: you cannot lose.
+   - They land in a Santiago of another time, grey and quiet. Stage 4 (the tower) is next.
+   ============================================================ */
+function kfPull(){const F=S.flags;
+  say([N('El hilo gris se tensa. El suelo se inclina, como si todo el llano se fuera cuesta abajo hacia mañana.','The grey thread goes taut. The ground tilts, as if the whole plain were sliding downhill toward tomorrow.'),
+    L('Liwen','Kelluaeyu!','¡Te voy a ayudar!','I will help you!'),
+    N('Liwen te agarra de la mano. Y el hilo tira.','Liwen grabs your hand. And the thread pulls.')],()=>kfOverlay('pull',()=>{
+      say([L('Liwen','Ka pewayu!','¡Nos vamos a volver a ver, los dos!','We will see each other again, the two of us!'),
+        N('Su mano se te escapa de la tuya. La ves caer hacia atrás, hacia una luz tibia que huele a humo de fogón: su tiempo, su lof, sus tardes largas. Te quedas sin ella en el túnel, y el hilo tira, y tira.','Her hand slips from yours. You see her fall backward, toward a warm light that smells of hearth smoke: her time, her lof, her long evenings. You are left alone in the tunnel, and the thread pulls, and pulls.')],()=>kfPresent())}))}
+function kfPresent(){const F=S.flags,n=nm();
+  loadMap('kp_lof',17,9,true);P.dir='up';
+  setTimeout(()=>say([N('Caes de rodillas en tierra conocida. Es el lof de hoy. El kütral está encendido.','You fall to your knees on ground you know. It is the lof of today. The kütral is lit.'),
+    N('Junto al fuego está tu kuku, con los ojos cerrados, cantando. No es una canción cualquiera: es el canto entero, el de los ocho. Lo canta bajito, como quien lo sabe desde niña.','By the fire is your kuku, eyes closed, singing. It is not just any song: it is the whole song, the song of the eight. She sings it softly, like someone who has known it since she was a girl.'),
+    N('Abre los ojos. Te mira como si te hubiera estado esperando mucho, mucho tiempo.','She opens her eyes. She looks at you as if she had been waiting for you a long, long time.'),
+    L('Kuku','Fey ta eymi.','Eres tú.','It is you.'),
+    N('Levanta la muñeca. Tiene un cordón rojo y negro, desteñido de tan viejo, con el mismo nudo que Ayün te amarró a ti en el pewen viejo.','She lifts her wrist. There is a red and black cord on it, faded with age, with the same knot Ayün tied on yours at the old pewen.'),
+    L('Kuku','Ayün ñi trarin. Iñche ka.','El cordón de Ayün. Yo también.','Ayün\'s cord. Me too.'),
+    L(S.name,'... Liwen?','... ¿Liwen?','... Liwen?'),
+    L('Kuku','Iñche Liwen. Eymi tañi kuku.','Yo soy Liwen. Tú eres mi kuku.','I am Liwen. You are my kuku.'),
+    N('Así se nombran la abuela y los hijos de su hijo: kuku, de ida y de vuelta. Todo este tiempo caminaste al lado de tu kuku, cuando era niña.','That is what a grandmother and her son\'s children call each other: kuku, both ways. All this time you walked beside your kuku, when she was a girl.'),
+    N('El hilo gris vuelve a tensarse en tu espalda. El fuego se tuerce hacia un lado.','The grey thread goes taut at your back again. The fire bends to one side.'),
+    L('Kuku','Kiñe rupa ka kelluaeyu. Amuyu!','Una vez más te voy a ayudar. ¡Vamos, los dos!','Once more I will help you. Let\'s go, the two of us!')],()=>
+    kyAsk({m:'amu___!',es:'Contéstale como le contestabas en el lof antiguo',en:'Answer her as you did in the old lof'},[['amuyu','vamos los dos','let\'s go, the two of us'],['amuiñ','vamos todos','let\'s all go'],['amun','me voy','I go']],'amuyu',
+      {amuiñ:['-iñ son tres o más. Esta vez son dos: ella y tú.','-iñ is three or more. This time it is two: her and you.'],_:['-n eres tú solo. Ella viene contigo.','-n is you alone. She is coming with you.']},
+      ()=>{F.ky_kuku_known=1;persist();
+        say([L(S.name,'Amuyu!','¡Vamos, los dos!','Let\'s go, the two of us!'),N('Tu kuku te agarra de la muñeca, fuerte, como agarraba Liwen. El hilo tira, y esta vez arrastra a tu kuku contigo.','Your kuku grabs your wrist, hard, the way Liwen did. The thread pulls, and this time it drags your kuku along with you.'),
+          N('(En el paso entre los tiempos, Ngoymatulfe les va a tirar lo que tenga. Tu kuku canta y te avisa de dónde viene cada cosa: wenu, arriba; minche, abajo; wele, a la izquierda; man, a la derecha. Muévete con las flechas, o arrastrando.)','(In the passage between the times Ngoymatulfe will throw whatever it has at you. Your kuku sings and warns you where each thing comes from: wenu, above; minche, below; wele, from the left; man, from the right. Move with the arrows, or by dragging.)')],
+          ()=>kfOverlay('dodge',r=>kfArrive(r)))})),500)}
+function kfArrive(r){const F=S.flags;F.ky_pass=1;F.ky_pass_hits=r&&r.hits||0;persist();
+  loadMap('kf_stgo',17,3,true);P.dir='down';
+  setTimeout(()=>say([N('Salen del túnel a una calle de Santiago. Es Santiago, pero no es el de hoy: las torres son más altas, los letreros brillan en blanco, sin palabras, y la gente camina rápido, callada, sin mirarse.','You come out of the tunnel onto a street in Santiago. It is Santiago, but not the Santiago of today: the towers are taller, the signs glow white with no words on them, and people walk fast, silent, not looking at each other.'),
+    N(r&&r.hits<=2?'Tu kuku tiene la voz gastada de tanto cantar, pero no te dejó caer ni una vez.':'Tu kuku tiene la voz gastada de tanto cantar. Te alcanzaron varias veces, pero su canto te mantuvo entero.',r&&r.hits<=2?'Your kuku\'s voice is worn from so much singing, but she did not let you fall once.':'Your kuku\'s voice is worn from so much singing. Several things reached you, but her song kept you whole.'),
+    L('Kuku','Faw müley.','Aquí está.','It is here.'),
+    N('Muy arriba, sobre las torres, un anillo de niebla violeta gira despacio, enorme. Algo, adentro, los está mirando.','High above, over the towers, a ring of violet fog turns slowly, enormous. Something inside it is watching you.'),
+    N('(Lo que sigue, Ngoymatulfe y la torre, todavía se está construyendo.)','(What comes next, Ngoymatulfe and the tower, is still being built.)')]),500)}
+/* Santiago of another time: the plaza of the waria, grey and quiet, the shops shut, the signs blank */
+MAPS.kf_stgo=Object.assign({},MAPS.s_plaza,{name:'Santiago · ka antü',g:{es:'Santiago, en otro tiempo',en:'Santiago, in another time'},region:'future',era:'future',fog:1,song:'waria',
+  rows:MAPS.s_plaza.rows.map(r=>r.replace(/[@V]/g,',')),edges:{},doors:{},
+  bld:Object.fromEntries(Object.entries(MAPS.s_plaza.bld||{}).filter(([k,v])=>!v.mural).map(([k,v])=>[k,Object.assign({},v,{door:undefined})])),
+  signs:{'24,10':[N('Un letrero blanco que brilla. No dice nada. Donde antes había un nombre, hay luz.','A white sign that glows. It says nothing. Where a name used to be, there is light.')]},
+  ents:[{id:'kf_kuku',kind:'npc',look:'kuku',fem:1,x:18,y:3,dir:'down',fixed:1,talk:()=>say([L('Kuku','Kelluaeyu, kuku.','Te voy a ayudar, kuku.','I will help you, kuku.'),N('Tu kuku mira el anillo violeta en el cielo y no le suelta la mano a la tuya.','Your kuku looks at the violet ring in the sky and does not let go of your hand.')],()=>choose({es:'(Mientras se construye la torre)',en:'(While the tower is being built)'},[{m:'Wiñotuyu',g:G({es:'volver a los cerros de la tormenta',en:'go back to the storm hills'}),v:1},{m:'Mülekayu faw',g:G({es:'quedarse aquí',en:'stay here'}),v:0}],v=>{if(v)loadMap('kr_kuru',28,4,true)},true)),bub:['♪ ...']},
+    {id:'kf_walk1',kind:'npc',look:'walker',x:8,y:3,path:[[4,3],[14,3]],pause:20,talk:()=>say([N('Pasa sin mirarte. Cuando le hablas, abre la boca, y no le sale nada.','He walks past without looking at you. When you speak to him, he opens his mouth, and nothing comes out.')])},
+    {id:'kf_walk2',kind:'npc',look:'gatherer',fem:1,x:26,y:13,path:[[22,13],[32,13]],pause:30,talk:()=>say([N('Una mujer con un teléfono apagado en la mano. «Yo sabía una canción», dice en castellano, «pero no me acuerdo de cuál.»','A woman with a dark phone in her hand. "I used to know a song," she says in Spanish, "but I cannot remember which."')])}]});
+/* another time is drawn grey and violet */
+{const _et=kyEraTint;kyEraTint=function(c){if(M&&M.era==='future'){c.save();c.globalCompositeOperation='color';c.fillStyle='rgba(120,100,160,.42)';c.fillRect(0,0,LW,LH);c.globalCompositeOperation='source-over';c.fillStyle='rgba(40,20,60,.12)';c.fillRect(0,0,LW,LH);c.restore();return}return _et.apply(this,arguments)}}
+
+/* ---------------- the overlay: the pull (a short scene) and the passage (the dodge) ---------------- */
+function kfOverlay(kind,done){
+  const cvG=document.getElementById('cv'),rc=cvG.getBoundingClientRect(),W=LW,H=LH;
+  const ov=document.createElement('canvas');ov.width=W;ov.height=H;ov.id='kfov';
+  ov.style.cssText='position:fixed;left:'+rc.left+'px;top:'+rc.top+'px;width:'+rc.width+'px;height:'+rc.height+'px;image-rendering:pixelated;z-index:9000;touch-action:none';
+  document.body.appendChild(ov);const c=ov.getContext('2d');c.imageSmoothingEnabled=false;
+  const en=S.gloss==='en',hints=!!S.hints;
+  const sk=document.createElement('button');sk.textContent=en?'Skip ▶':'Saltar ▶';
+  sk.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9001;padding:8px 14px;font:600 14px sans-serif;color:#f3ead2;background:rgba(0,0,0,.55);border:1px solid rgba(243,234,210,.5);border-radius:6px;opacity:.7';
+  document.body.appendChild(sk);
+  const pm=mode;mode='kfpass';let t=0,fin=false,hits=0;
+  const okI=i=>i&&i.complete&&i.naturalWidth>0,GA=typeof GEMI!=='undefined'?GEMI:null;
+  const TUN=GA&&GA.en&&okI(GA.en.bg_passage)?GA.en.bg_passage:GA&&GA.en&&okI(GA.en.tt_tunnel_cold)?GA.en.tt_tunnel_cold:null;
+  const heroC=(()=>{try{return ctCharSprite(heroLook(),'down',0)}catch(e){return null}})();
+  const liwC=(()=>{try{return ctCharSprite('liwen','down',0)}catch(e){return null}})();
+  const kukuC=(()=>{try{return ctCharSprite('kuku','down',0)}catch(e){return null}})();
+  const end=()=>{if(fin)return;fin=true;ov.remove();sk.remove();mode=pm==='kfpass'?'map':pm;for(const k in held)held[k]=0;done&&done({hits})};
+  sk.onclick=e=>{e.stopPropagation();end()};
+  /* the tunnel: the passage art if it has come, else the time-travel tunnel, else rings of light */
+  function bg(){c.fillStyle='#120c1e';c.fillRect(0,0,W,H);
+    if(TUN){const k=1.15+.08*Math.sin(t/90),w=W*k,h=w*TUN.naturalHeight/TUN.naturalWidth;c.globalAlpha=.85;c.drawImage(TUN,(W-w)/2,(H-h)/2,w,h);c.globalAlpha=1}
+    for(let i=0;i<9;i++){const r=((t*1.6+i*28)%260);c.strokeStyle='rgba(200,190,255,'+(.08+.25*(r/260))+')';c.lineWidth=1;c.beginPath();c.ellipse(W/2,H/2,r,r*.72,0,0,6.283);c.stroke()}
+    for(let i=0;i<24;i++){const a=i*0.9+t/140,r=((t*2.2+i*37)%180);c.fillStyle='rgba(230,225,255,.5)';c.fillRect(Math.round(W/2+Math.cos(a)*r*1.2),Math.round(H/2+Math.sin(a)*r*.8),1,1)}}
+  function cap(s,sub,col){c.save();c.font='bold 11px sans-serif';c.textAlign='center';c.fillStyle='rgba(0,0,0,.55)';c.fillRect(0,H-(sub?34:22),W,sub?34:22);c.fillStyle=col||'#fff4d8';c.fillText(s,W/2,H-(sub?20:8));if(sub){c.font='9px sans-serif';c.fillStyle='#c8c0e0';c.fillText(sub,W/2,H-7)}c.restore()}
+  const spr=(im,x,y,a)=>{if(!im)return;c.save();c.globalAlpha=a==null?1:a;c.drawImage(im,Math.round(x-im.width/2),Math.round(y-im.height/2));c.restore()};
+  if(kind==='pull'){const D=7.2*60;
+    (function loop(){if(fin)return;t++;bg();const k=Math.min(1,t/D);
+      const hx=W/2-8+Math.sin(t/30)*6,hy=H/2+Math.cos(t/40)*5;spr(heroC,hx,hy);
+      if(t<D*.5){spr(liwC,hx+14,hy+2)}
+      else{const u=(t-D*.5)/(D*.5),lx=hx+14+u*120,ly=hy+2-u*70;c.save();c.fillStyle='rgba(255,200,120,'+(.25*u)+')';c.beginPath();c.arc(W-30,30,20+u*30,0,6.283);c.fill();c.restore();spr(liwC,lx,ly,1-u*.6)}
+      if(t<D*.5)cap(en?'Liwen holds on to your hand.':'Liwen te tiene de la mano.');else cap('«Ka pewayu!»',hints?(en?'we will see each other again, the two of us':'nos volveremos a ver, los dos'):'');
+      if(t>=D)return end();requestAnimationFrame(loop)})();return}
+  /* the passage: dodge what Ngoymatulfe throws while the kuku sings */
+  const DUR=40*60,SIDES={up:['Wenu!',en?'above':'arriba'],down:['Minche!',en?'below':'abajo'],left:['Wele!',en?'from the left':'por la izquierda'],right:['Man!',en?'from the right':'por la derecha']};
+  let px=W/2,py=H/2,ptr=null,next=90,warn=null,flash=0,inv=0;const hz=[];
+  ov.addEventListener('pointerdown',e=>{const b=ov.getBoundingClientRect();ptr={x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height};ov.setPointerCapture(e.pointerId)});
+  ov.addEventListener('pointermove',e=>{if(!ptr)return;const b=ov.getBoundingClientRect();ptr={x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}});
+  ov.addEventListener('pointerup',()=>{ptr=null});
+  function spawn(side){const sp=1.25+Math.min(1.2,t/DUR*1.4),r=Math.random();
+    if(r<.42){/* a thread lashing across */const y=Math.max(20,Math.min(H-40,py+(Math.random()-.5)*50)),x=side==='left'?-70:W+70;
+      if(side==='left'||side==='right')hz.push({k:'thread',x,y,vx:side==='left'?sp*1.5:-sp*1.5,vy:0,len:64});
+      else hz.push({k:'thread',x:Math.max(20,Math.min(W-20,px+(Math.random()-.5)*50)),y:side==='up'?-70:H+70,vx:0,vy:side==='up'?sp*1.5:-sp*1.5,len:64,vert:1})}
+    else if(r<.8){/* a broken ring spinning in */const o={k:'ring',a:0};if(side==='left'){o.x=-12;o.y=py;o.vx=sp;o.vy=0}else if(side==='right'){o.x=W+12;o.y=py;o.vx=-sp;o.vy=0}else if(side==='up'){o.x=px;o.y=-12;o.vx=0;o.vy=sp}else{o.x=px;o.y=H+12;o.vx=0;o.vy=-sp}hz.push(o)}
+    else{/* a hollow that pulls */hz.push({k:'hollow',x:side==='left'?10:side==='right'?W-10:px,y:side==='up'?10:side==='down'?H-30:py,life:200})}}
+  (function loop(){if(fin)return;t++;bg();
+    /* move */const spd=1.7;let dx=(held.right?1:0)-(held.left?1:0),dy=(held.down?1:0)-(held.up?1:0);
+    if(ptr){const ax=ptr.x-px,ay=ptr.y-py,d=Math.hypot(ax,ay);if(d>2){dx=ax/d;dy=ay/d}}
+    px=Math.max(18,Math.min(W-18,px+dx*spd));py=Math.max(18,Math.min(H-44,py+dy*spd));
+    /* the kuku calls, then it comes */
+    if(!warn&&t>=next&&t<DUR-120){const ss=Object.keys(SIDES);warn={side:ss[Math.floor(Math.random()*4)],t:40}}
+    if(warn){warn.t--;const s=warn.side;c.fillStyle='rgba(255,230,140,'+(.35+.35*Math.sin(t/3))+')';
+      if(s==='up')c.fillRect(0,0,W,4);if(s==='down')c.fillRect(0,H-40,W,4);if(s==='left')c.fillRect(0,0,4,H-36);if(s==='right')c.fillRect(W-4,0,4,H-36);
+      if(warn.t<=0){spawn(s);if(t>DUR*.5&&Math.random()<.35)spawn(s);next=t+Math.max(42,90-Math.floor(t/DUR*48));warn.last=s;kfWarnLast=s;warn=null}}
+    /* the hazards */
+    for(const h of hz){if(h.dead)continue;
+      if(h.k==='thread'){h.x+=h.vx;h.y+=h.vy;c.strokeStyle='#b8b4c8';c.lineWidth=3;c.beginPath();
+        if(h.vert){for(let i=0;i<=8;i++){const yy=h.y-h.len/2+i*h.len/8,xx=h.x+Math.sin(i+t/4)*4;i?c.lineTo(xx,yy):c.moveTo(xx,yy)}}else{for(let i=0;i<=8;i++){const xx=h.x-h.len/2+i*h.len/8,yy=h.y+Math.sin(i+t/4)*4;i?c.lineTo(xx,yy):c.moveTo(xx,yy)}}c.stroke();
+        const hit=h.vert?Math.abs(px-h.x)<7&&Math.abs(py-h.y)<h.len/2:Math.abs(py-h.y)<7&&Math.abs(px-h.x)<h.len/2;if(hit&&!inv){hits++;inv=50;flash=12;h.dead=1}
+        if(h.x<-120||h.x>W+120||h.y<-120||h.y>H+120)h.dead=1}
+      else if(h.k==='ring'){h.x+=h.vx;h.y+=h.vy;h.a+=.15;c.save();c.translate(h.x,h.y);c.rotate(h.a);c.strokeStyle='#6a5a48';c.lineWidth=4;c.beginPath();c.arc(0,0,9,0,4.4);c.stroke();c.strokeStyle='#b090ff';c.lineWidth=1;c.beginPath();c.arc(0,0,9,0,4.4);c.stroke();c.restore();
+        if(Math.hypot(px-h.x,py-h.y)<13&&!inv){hits++;inv=50;flash=12;h.dead=1}if(h.x<-30||h.x>W+30||h.y<-30||h.y>H+30)h.dead=1}
+      else{h.life--;const ax=px-h.x,ay=py-h.y,d=Math.hypot(ax,ay)||1;h.x+=ax/d*.55;h.y+=ay/d*.55;const r=8+Math.sin(t/6)*2;
+        c.fillStyle='rgba(90,90,110,.8)';c.beginPath();c.arc(h.x,h.y,r+4,0,6.283);c.fill();c.fillStyle='#0a0810';c.beginPath();c.arc(h.x,h.y,r-2,0,6.283);c.fill();
+        if(d<12&&!inv){hits++;inv=50;flash=12;h.dead=1}if(h.life<=0)h.dead=1}}
+    /* the two of you, and her song around you */
+    if(inv>0)inv--;const sh=.25+.15*Math.sin(t/8)+(flash>0?.4:0);if(flash>0)flash--;
+    c.strokeStyle='rgba(255,232,150,'+sh+')';c.lineWidth=1;for(let i=0;i<3;i++){c.beginPath();c.arc(px,py,14+i*4+Math.sin(t/7+i)*2,0,6.283);c.stroke()}
+    spr(heroC,px-5,py,inv%10>4?.5:1);spr(kukuC,px+8,py+2,inv%10>4?.5:1);
+    /* the song meter and her calls */
+    const left=Math.max(0,Math.ceil((DUR-t)/60));c.save();c.font='bold 9px sans-serif';c.fillStyle='#fff4d8';c.fillText((en?'Kuku\'s song':'El canto de la kuku')+' · '+left+'s',6,12);c.restore();
+    if(warn){const s=SIDES[warn.side];cap('Kuku: «'+s[0]+'»',hints?s[1]:'','#ffe890')}else cap(en?'Move with the arrows, or drag.':'Muévete con las flechas, o arrastrando.');
+    if(t>=DUR)return end();requestAnimationFrame(loop)})()}
+let kfWarnLast=null;
+setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
+  MSET.kyfirst=s=>{for(const f of ['ky_first','kd_word'])s.flags[f]=1};
+  const B0=['intro','pentu','kyarc2','kywlof','kymakun','kytruf','kypewun','kvlow','kypewun1','kytraf','kypewun2','kywal1','kywal1d','kywal2d','kyrim','kyrim1d','kyecho','kybar0','kybar','kyfirst'];
+  MCHK.push({m:'Kuyfi · Final 3 · el tirón y la kuku',es:'Tras la primera niebla: el hilo, Liwen, la kuku de hoy, el paso',en:'After the first fog: the thread, Liwen, the kuku of today, the passage',lvl:25,at:['kd_deep',25,7],set:B0})},0);
+
+/* coming back to the very old time after the first fog (a reload, a checkpoint): the thread is still pulling */
+{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);const F=S&&S.flags;if(id==='kd_deep'&&F&&F.ky_first&&!F.ky_pass&&!kfPulling){kfPulling=1;setTimeout(()=>{kfPulling=0;if(CUR==='kd_deep'&&!active)kfPull()},700)}return r}}
+let kfPulling=0;
