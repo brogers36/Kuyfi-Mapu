@@ -141,3 +141,11 @@ Brandon: confront Ngoymatulfe before he raises the tower; expand Santiago; mini 
 ## Dec 13: the metro of another time
 
 The avenue had inherited Game 1's stairwell (metroGate), which led into s_metro and out into Game 1's Santiago. It now leads to kf_metro (station: turnstile Konlayaymi / Konan, the man with the guitar, ülkantuyu) and kf_m1 (platform: two wekufü, a chest, a train that runs to kf_torres once kn3 is set; kf_torres has a stairwell back). A check in the tests confirms no future map links into Game 1.
+
+## Dec 13 (late morning): the metro of its own, the wounded form, a harder tower
+
+- src/kuymetro.js replaces the metro made from Game 1's station: kf_metro (concourse: lit pillars, a line map with nameless stations, blank boards, the turnstiles Konlayaymi / Konan, the man with the guitar) and kf_m1 (two platforms, the track pit, a lit footbridge, the tunnel mouth). Own music: kfMetro.
+- On the platform: Fütra Ngoymatulfe as it was at the end of Kewün (FIN.ngw, cut by tools/kuyfi_extra.py). It turns, its eyes open (Kewün's close-up, with the glitch), and the fight plays Kewün's riftDread (kfDread here). It heals by gathering its shadow and takes a newen with its stare. Beaten, it slips into the tunnel; a train of light takes you to the market.
+- Chase order now: plaza (kn1), avenue (kn2, the swarm pours down the metro), metro (kn4), market (kn3), towers. The avenue's right edge and the market's form wait for kn4. The towers' stairwell is gone; the market has one down to the platform.
+- The kuku in battle is cut from the cast picture at full size, outlined; no longer her map sprite doubled.
+- Tower: bosses about half again as much life, +3 attack, tricks every second turn; the crown calls down a sphere while still strong (they fall with it at Dungupe). Stones take a full heart and knock you three steps; more of them, faster. The kuku, riding on your back, restores you on reaching each part.

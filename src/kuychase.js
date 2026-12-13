@@ -6,6 +6,7 @@
    Four districts now, all the neon city of src/kuycyber.js, built on Game 1's Santiago streets:
      kf_stgo   the plaza: he comes down and speaks with Kallfüray's voice; the first form (the white of the signs)
      kf_calle  the avenue: he flings blank signs down the pavement, walls the street with them, cages a boy; the second form (a swarm of lights)
+     (kf_metro, kf_m1: the metro, src/kuymetro.js: Fütra Ngoymatulfe itself, wounded, as it was at the end of Kewün)
      kf_feria  the market: more signs, another wall, a woman caged at her stall; the third form (a veil)
      kf_torres between the blocks: cornered, he does not fight: he opens the street and raises the tower. The climb starts here.
    - each form is beaten, not ended: it comes apart and runs east; the way on opens when it has run
@@ -71,22 +72,22 @@ MAPS.kf_stgo=Object.assign(MAPS.kf_stgo,{kuku:1,song:'kfCyber',edges:{right:{to:
     knRun('No cae. Se deshace en letras blancas que no dicen nada, y las letras corren por los letreros, de uno a otro, hacia el oriente, por la avenida.','It does not fall. It comes apart into white letters that say nothing, and the letters run along the signs, from one to the next, east, down the avenue.',['La gente de la plaza ni levanta la vista.','The people in the plaza do not even look up.']))])});
 {const r=MAPS.s_calle.rows.map(x=>x.replace(/[@VI]/g,','));knWall(r,18,2,7,5);knPut(r,17,7,'w');knPut(r,19,7,'w');
   MAPS.kf_calle=knCity('s_calle',{name:'Santiago · rüpü',g:{es:'Santiago, en otro tiempo: la avenida',en:'Santiago, in another time: the avenue'},rows:r,holo:[],hz:{flag:'kn2',rows:[[5,-1,.085,0],[6,-1,.07,9],[2,-1,.1,4]]},
-    edges:{left:{to:'kf_stgo',x:34,y:4},right:{to:'kf_feria',x:1,y:7,req:'kn2',reqMsg:KN_NO}},
+    edges:{left:{to:'kf_stgo',x:34,y:4},right:{to:'kf_feria',x:1,y:7,req:'kn4',reqMsg:[N('La avenida sigue hacia la feria, pero la luz violeta no se fue por ahí: bajó al metro.','The avenue goes on toward the market, but the violet light did not go that way: it went down into the metro.')]}},
     konew:{'18,5':knGate('Dungulayaymi','Dunguan',['no hablarás','yo hablaré'],['you will not speak','I will speak'],['Dungulayan','no hablaré','I will not speak'],['Dunguy','habló','it spoke'])},
     ents:[{id:'kn_boy',kind:'npc',look:'walker',x:26,y:6,dir:'down',fixed:1,bub:['...'],talk:()=>knFree(1,'Pichi wentru',{m:'kellu___',es:'Al niño: «Yo te voy a ayudar.»',en:'To the boy: "I will help you."'},[['kelluaeyu','yo te ayudaré','I will help you'],['kelluaen','tú me ayudarás','you will help me'],['kellulayaeyu','no te ayudaré','I will not help you']],'kelluaeyu',
         {kelluaen:['Eso le pide ayuda a él. Eres tú quien lo ayuda: -aeyu.','That asks him for help. You are the one helping him: -aeyu.'],_:['Ese dice que no. Sácale el -la-.','That one says no. Take the -la- out.']},['Chaltu.','Gracias.','Thank you.'])},
       knBoss('ng_ad2','kn2',36,5,[N('Ahora es un enjambre: cientos de lucecitas rosadas que suben y bajan juntas, como pájaros, con un zumbido que casi son palabras.','Now it is a swarm: hundreds of small pink lights rising and falling together, like birds, with a hum that is almost words.'),
         L('Ngoymatulfe','Amulayaymu.','No irán, ustedes dos.','You two will not go.')],
-        knRun('El enjambre se abre como una mano y se va por arriba de los techos, hacia la feria.','The swarm opens like a hand and goes off over the roofs, toward the market.',['Los letreros que tiraba se quedan donde cayeron, apagados.','The signs it was flinging lie where they fell, dark.']))]})}
+        knRun('El enjambre se cierra como una mano y se vacía por la boca del metro, escaleras abajo, como agua por un desagüe.','The swarm closes like a hand and pours down the metro stairwell, like water down a drain.',['Los letreros que tiraba se quedan donde cayeron, apagados.','The signs it was flinging lie where they fell, dark.']))]})}
 {const r=MAPS.s_feria.rows.map(x=>x.replace(/[@VI]/g,','));knWall(r,14,3,13,7);
   MAPS.kf_feria=knCity('s_feria',{name:'Santiago · feria',g:{es:'Santiago, en otro tiempo: la feria',en:'Santiago, in another time: the market'},rows:r,holo:[[16,3,1]],hz:{flag:'kn3',rows:[[7,-1,.09,3],[9,-1,.075,11],[12,-1,.1,6]]},
     edges:{left:{to:'kf_calle',x:38,y:5},right:{to:'kf_torres',x:1,y:8,req:'kn3',reqMsg:KN_NO}},
     konew:{'14,7':knGate('Amulayaymu','Amuayu',['no irán, ustedes dos','iremos, los dos'],['you two will not go','we two will go'],['Amuan','iré (yo, sin ella)','I will go (I, without her)'],['Amulayayu','no iremos, los dos','we two will not go'])},
     ents:[{id:'kn_domo',kind:'npc',look:'gatherer',fem:1,x:24,y:9,dir:'down',fixed:1,bub:['...'],talk:()=>knFree(2,'Domo',{m:'tripa___!',es:'A la mujer: «¡Sal, hacia acá!»',en:'To the woman: "Come out, this way!"'},[['tripapange','sal hacia acá','come out, this way'],['tripange','sal (para cualquier lado)','go out (any way)'],['konpange','entra hacia acá','come in, this way']],'tripapange',
         {tripange:['Sin -pa- sale para cualquier lado. Hacia ti: -pa-.','Without -pa- she goes out any way at all. Toward you: -pa-.'],_:['Ese la hace entrar. Tiene que salir: tripa-.','That one makes her come in. She has to come out: tripa-.']},['Chaltu.','Gracias.','Thank you.'])},
-      knBoss('ng_ad3','kn3',36,8,[N('La tercera forma casi no se ve: un velo del color de la luz de los puestos, que se mueve cuando nadie lo mira.','The third form can hardly be seen: a veil the colour of the stalls\' light, that moves when no one is looking at it.'),
+      Object.assign(knBoss('ng_ad3','kn3',36,8,[N('La tercera forma casi no se ve: un velo del color de la luz de los puestos, que se mueve cuando nadie lo mira.','The third form can hardly be seen: a veil the colour of the stalls\' light, that moves when no one is looking at it.'),
         L('Ngoymatulfe','Tukulpalayay.','No recordarán.','They will not remember.')],
-        knRun('El velo se rasga de arriba abajo y lo que queda corre, ya sin forma, hacia las torres.','The veil tears from top to bottom and what is left runs, with no form now, toward the towers.',['No le quedan más caras que ponerse.','It has no more faces left to put on.']))]})}
+        knRun('El velo se rasga de arriba abajo y lo que queda corre, ya sin forma, hacia las torres.','The veil tears from top to bottom and what is left runs, with no form now, toward the towers.',['No le quedan más caras que ponerse.','It has no more faces left to put on.'])),{req:'kn4'})]})}
 MAPS.kf_torres=knCity('s_blocks',{name:'Santiago · fütra ruka',g:{es:'Santiago, en otro tiempo: entre las torres',en:'Santiago, in another time: between the towers'},
   holo:[[3.5,6,1],[25.5,6,0]],edges:{left:{to:'kf_feria',x:38,y:7}},
   ents:[{id:'kf_kuku',kind:'npc',look:'kuku',fem:1,x:4,y:10,dir:'down',fixed:1,req:'ky_raised',talk:()=>kfKukuStgo(),bub:['♪ ...']}]});
@@ -118,18 +119,19 @@ function knHz(c,cx,cy){const H=M&&M.hz;if(!H||!S||S.flags[H.flag])return;const f
   if(KNZ.flash>0){KNZ.flash--;c.fillStyle='rgba(255,120,220,'+(KNZ.flash/12*.25)+')';c.fillRect(0,0,LW,LH)}}
 {const _ko=kcOver;kcOver=function(c){try{knHz(c,CAM.x,CAM.y-VY)}catch(e){}return _ko.apply(this,arguments)}}
 /* ---- Küdaw, the guide, the master copy ---- */
-const knStage=()=>{const F=S.flags;return (F.kn1?1:0)+(F.kn2?1:0)+(F.kn3?1:0)};
-{const _gt=guideTarget;guideTarget=function(){const F=S.flags;if(F.ky_pass&&!F.ky_raised&&!F.ky_done&&!F.ky_cleared){const n=knStage(),m=['kf_stgo','kf_calle','kf_feria','kf_torres'][n];
-    return{map:m,q:'Ngoymatulfe',es:['En la plaza.','Por la avenida, al oriente.','En la feria.','Entre las torres.'][n],en:['In the plaza.','Down the avenue, east.','In the market.','Between the towers.'][n]}}return _gt.apply(this,arguments)}}
-{const _ql=questLines;questLines=function(){const r=_ql.apply(this,arguments),F=S.flags;if(F.ky_pass&&!F.ky_raised)for(const l of r){if(l&&l.m&&/Santiago/.test(l.m)){l.es='Persigue a Ngoymatulfe por Santiago: la plaza, la avenida, la feria, las torres. ('+knStage()+'/3)';l.en='Chase Ngoymatulfe through Santiago: the plaza, the avenue, the market, the towers. ('+knStage()+'/3)'}}return r}}
+const knStage=()=>{const F=S.flags;return (F.kn1?1:0)+(F.kn2?1:0)+(F.kn4?1:0)+(F.kn3?1:0)};   // plaza, avenue, metro, market
+{const _gt=guideTarget;guideTarget=function(){const F=S.flags;if(F.ky_pass&&!F.ky_raised&&!F.ky_done&&!F.ky_cleared){const n=knStage(),m=['kf_stgo','kf_calle','kf_m1','kf_feria','kf_torres'][n];
+    return{map:m,q:'Ngoymatulfe',es:['En la plaza.','Por la avenida, al oriente.','Abajo, en el metro.','En la feria.','Entre las torres.'][n],en:['In the plaza.','Down the avenue, east.','Below, in the metro.','In the market.','Between the towers.'][n]}}return _gt.apply(this,arguments)}}
+{const _ql=questLines;questLines=function(){const r=_ql.apply(this,arguments),F=S.flags;if(F.ky_pass&&!F.ky_raised)for(const l of r){if(l&&l.m&&/Santiago/.test(l.m)){l.es='Persigue a Ngoymatulfe por Santiago: la plaza, la avenida, el metro, la feria, las torres. ('+knStage()+'/4)';l.en='Chase Ngoymatulfe through Santiago: the plaza, the avenue, the metro, the market, the towers. ('+knStage()+'/4)'}}return r}}
 setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
-  MSET.kn1=s=>{s.flags.kn1=1};MSET.kn2=s=>{s.flags.kn2=1;s.flags['t:kf_calle:18,5']=1};MSET.kn3=s=>{s.flags.kn3=1;s.flags['t:kf_feria:14,7']=1};
+  MSET.kn1=s=>{s.flags.kn1=1};MSET.kn4=s=>{s.flags.kn4=1};MSET.kn2=s=>{s.flags.kn2=1;s.flags['t:kf_calle:18,5']=1};MSET.kn3=s=>{s.flags.kn3=1;s.flags['t:kf_feria:14,7']=1};
   const i=MCHK.findIndex(c=>c.m==='Kuyfi · Final 4 · la torre se levanta');if(i<0)return;const c0=MCHK[i],b=c0.set;
-  c0.at=['kf_torres',1,8];c0.set=b.concat(['kn1','kn2','kn3']);c0.es='Santiago, entre las torres: acorralado, Ngoymatulfe levanta la torre';c0.en='Santiago, between the towers: cornered, Ngoymatulfe raises the tower';
+  c0.at=['kf_torres',1,8];c0.set=b.concat(['kn1','kn2','kn4','kn3']);c0.es='Santiago, entre las torres: acorralado, Ngoymatulfe levanta la torre';c0.en='Santiago, between the towers: cornered, Ngoymatulfe raises the tower';
   MCHK.splice(i,0,{m:'Kuyfi · Final 4 · Santiago, la plaza',es:'La llegada: Ngoymatulfe baja y habla; la primera forma',en:'The arrival: Ngoymatulfe comes down and speaks; the first form',lvl:26,at:['kf_stgo',17,3],set:b},
     {m:'Kuyfi · Final 4 · Santiago, la avenida',es:'Los letreros que tira, la pared, el niño en la jaula; la segunda forma',en:'The signs it flings, the wall, the caged boy; the second form',lvl:26,at:['kf_calle',1,5],set:b.concat(['kn1'])},
-    {m:'Kuyfi · Final 4 · Santiago, la feria',es:'La pared, la mujer en la jaula; la tercera forma',en:'The wall, the caged woman; the third form',lvl:26,at:['kf_feria',1,7],set:b.concat(['kn1','kn2'])});
-  for(const c of MCHK)if(/^Kuyfi · Final [45]/.test(c.m)&&c.set&&c.set.includes('kyraised')&&!c.set.includes('kn3'))c.set=c.set.concat(['kn1','kn2','kn3'])},0);
+    {m:'Kuyfi · Final 4 · Santiago, el metro',es:'La estación y el andén de otro tiempo; Fütra Ngoymatulfe, herido, como al final de Kewün',en:'The station and platform of another time; Fütra Ngoymatulfe, wounded, as at the end of Kewün',lvl:26,at:['kf_metro',12,10],set:b.concat(['kn1','kn2'])},
+    {m:'Kuyfi · Final 4 · Santiago, la feria',es:'La pared, la mujer en la jaula; la tercera forma',en:'The wall, the caged woman; the third form',lvl:26,at:['kf_feria',8,6],set:b.concat(['kn1','kn2','kn4'])});
+  for(const c of MCHK)if(/^Kuyfi · Final [45]/.test(c.m)&&c.set&&c.set.includes('kyraised')&&!c.set.includes('kn3'))c.set=c.set.concat(['kn1','kn2','kn4','kn3'])},0);
 /* ---- the fights happen in the same night: Game 1's painted street, turned to night and lit ---- */
 function knNight(im){const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,[cv,c]=mk(w,h);c.drawImage(im,0,0);let id;try{id=c.getImageData(0,0,w,h)}catch(e){return null}const d=id.data;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,r=d[i],g=d[i+1],b=d[i+2],L=(r*.3+g*.59+b*.11)/255;
@@ -151,37 +153,3 @@ function knBgKey(a){if(typeof PBGI==='undefined'||!a||/^kfn_/.test(a))return nul
 {const _sb=startBattle;startBattle=function(party,o){const r=_sb.apply(this,arguments);try{if(B&&M&&M.cyber&&B.area){const k=knBgKey(B.area);if(k)B.area=k}}catch(e){}return r}}
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);try{if(M&&M.cyber&&M.bg)knBgKey(M.bg)}catch(e){}return r}}
 
-/* ============================================================
-   THE METRO OF ANOTHER TIME (Dec 13). Brandon: "Make a kuyfi version of the metro. I went into the metro and came out
-   and I was in Kewün." The avenue had inherited Game 1's stairwell, which led into Game 1's station and out into Game 1.
-   Now the stairwell goes down to this game's own station:
-     kf_metro  the concourse: blank boards, people who do not look up, a man with a guitar and no song, and a
-               turnstile that tells you «Konlayaymi» until you tell it «Konan»
-     kf_m1     the platform: wekufü on the line, a chest, and a train of light that runs to the towers once
-               Ngoymatulfe has fled there (a way back and forth; there is a stairwell at the towers too)
-   Same neon as the streets, without the rain and the traffic. New Mapudungun, unverified: Konlayaymi, Konan, Konlayan, Koni.
-   ============================================================ */
-{const strip=m=>Object.assign({},m,{region:'future',era:'future',fog:0,cyber:1,indoor:1,kuku:1,song:'kfCyber',spot:undefined,metroName:undefined,holo:[],doors:{},signs:{},chests:{},konew:{},edges:{},stairs:undefined,ents:[]});
-  const r0=MAPS.s_metro.rows.slice();knPut(r0,12,4,'K');
-  MAPS.kf_metro=Object.assign(strip(MAPS.s_metro),{name:'Metro · ka antü',g:{es:'El metro, en otro tiempo: la estación',en:'The metro, in another time: the station'},rows:r0,screens:[[2,1],[6,1],[14,1]],
-    edges:{down:{to:'kf_calle',x:31,y:7}},stairs:{to:'kf_m1',x:1,y:2},
-    konew:{'12,4':{gram:1,sign:1,q:L('Ngoymatulfe','Konlayaymi.','El torniquete tiene una pantalla en blanco. Cuando te acercas se enciende, con una sola frase: «no entrarás». Contéstale: «yo entraré».','The turnstile has a blank screen. As you come near it lights up, with a single phrase: "you will not enter". Answer it: "I will enter".'),
-      okMsg:N('La pantalla se queda en blanco otra vez, y el torniquete gira solo.','The screen goes blank again, and the turnstile turns by itself.'),
-      opts:[{m:'Konan',es:'yo entraré',en:'I will enter',ok:1},{m:'Konlayaymi',es:'no entrarás',en:'you will not enter'},{m:'Konlayan',es:'no entraré',en:'I will not enter'},{m:'Koni',es:'entró',en:'it went in'}]}},
-    ents:[{id:'kn_m_w1',kind:'npc',look:'walker',x:7,y:5,path:[[3,5],[10,5]],pause:24,talk:()=>say([N('Mira el tablero de salidas. Todas las líneas del tablero están encendidas, y en ninguna dice adónde va.','He is looking at the departures board. Every line on it is lit, and not one says where it goes.')])},
-      {id:'kn_m_w2',kind:'npc',look:'gatherer',fem:1,x:16,y:5,dir:'left',fixed:1,talk:()=>say([N('«Bajo aquí todos los días», dice en castellano, bajito, «y todos los días se me olvida cómo se llama mi estación.»','"I come down here every day," she says in Spanish, quietly, "and every day I forget what my station is called."')])},
-      {id:'kn_busker',kind:'npc',look:'walker',x:4,y:2,dir:'down',fixed:1,bub:['...'],talk:()=>{const F=S.flags;
-        if(F.kn_h3)return say([L('Ülkantufe','♪ ...','(canta)','(he sings)'),N('Canta la línea que le quedó, una y otra vez. Dos personas se han parado a escuchar.','He sings the one line he has left, over and over. Two people have stopped to listen.')]);
-        say([N('Un hombre con una guitarra sin cuerdas. Mueve los dedos como si tocara. «Yo sabía una canción», dice, «pero se me fue la letra. Me acuerdo de que no se cantaba solo.»','A man with a guitar that has no strings. He moves his fingers as if he were playing. "I used to know a song," he says, "but the words went. I remember it was not sung alone."'),
-          N('Tu kuku se le para al lado y tararea, bajito. Te mira a ti.','Your kuku stands beside him and hums, softly. She looks at you.')],()=>kyAsk({m:'ülkantu___!',es:'A él: «¡Cantemos, los dos!» (tú y él)',en:'To him: "Let\'s sing, the two of us!" (you and he)'},[['ülkantuyu','cantemos los dos','let\'s sing, the two of us'],['ülkantunge','canta (tú)','sing (you)'],['ülkantuiñ','cantemos todos','let\'s all sing']],'ülkantuyu',
-            {ülkantunge:['-nge lo manda a él solo, y él dijo que no se cantaba solo: -yu.','-nge sends him alone, and he said it was not sung alone: -yu.'],_:['-iñ son tres o más. Ahora son tú y él: -yu.','-iñ is three or more. Right now it is you and he: -yu.']},
-            ()=>{F.kn_h3=1;if(S.hp<maxHP()){S.hp=maxHP();sfx('heal')}persist();say([N('Cantan una línea. Es todo lo que alcanza a volverle, pero le vuelve entera.','You sing one line. It is all that comes back to him, but it comes back whole.'),L('Ülkantufe','Chaltu.','Gracias.','Thank you.')])}))}}]});
-  MAPS.kf_m1=Object.assign(strip(MAPS.s_m1),{name:'Metro · andén',g:{es:'El metro, en otro tiempo: el andén',en:'The metro, in another time: the platform'},screens:[[6,1],[16,1]],
-    edges:{left:{to:'kf_metro',x:18,y:3}},chests:{'23,5':'lawen1'},
-    stairs:{to:'kf_torres',x:21,y:7,req:'kn3',reqMsg:[N('Un tren de luz espera con las puertas abiertas, sin conductor y sin destino en la frente. No se mueve. Todavía no hay adónde ir: lo que persigues sigue en la calle.','A train of light waits with its doors open, no driver and no destination on its front. It does not move. There is nowhere to go yet: what you are chasing is still up in the street.')]},
-    ents:[{kind:'enemy',x:8,y:8,party:['tromu','kuruf']},{kind:'enemy',x:14,y:6,party:['kuruf','tromu']},
-      {id:'kn_m_w3',kind:'npc',look:'walker',x:12,y:2,path:[[6,2],[20,2]],pause:30,talk:()=>say([N('Camina por el borde del andén contando los pasos con los labios, sin voz.','He walks along the edge of the platform counting his steps with his lips, with no voice.')])}]})}
-MAPS.kf_calle.metroGate={x:31,y:6,w:2,to:'kf_metro',tx:10,ty:8};
-MAPS.kf_torres.metroGate={x:20,y:6,w:2,to:'kf_m1',tx:21,ty:8};
-setTimeout(()=>{if(typeof MCHK==='undefined')return;const i=MCHK.findIndex(c=>c.m==='Kuyfi · Final 4 · Santiago, la feria');if(i<0)return;
-  MCHK.splice(i,0,{m:'Kuyfi · Final 4 · Santiago, el metro',es:'La estación y el andén de otro tiempo: el torniquete, el hombre de la guitarra, el tren de luz',en:'The station and platform of another time: the turnstile, the man with the guitar, the train of light',lvl:26,at:['kf_metro',10,8],set:MCHK[i].set.slice()})},0);

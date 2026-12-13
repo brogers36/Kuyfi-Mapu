@@ -89,13 +89,13 @@ function kxHazards(){const w=M.w,h=M.h,C=KX.cell,cols=[];const st=(x,y)=>x>=0&&x
     if(ok&&n>=5&&y1-y0>=8)cols.push({x,y0,y1})}
   cols.sort((a,b)=>kxH(a.x,a.y0,KX.n)-kxH(b.x,b.y0,KX.n));const out=[];
   for(const r of cols){if(out.some(o=>Math.abs(o.x-r.x)<2))continue;
-    out.push({x:r.x,y0:r.y0,y1:r.y1,per:Math.round((r.y1-r.y0+3)*(15-KX.n)),ph:Math.floor(kxH(r.x,r.y1,5)*900)});if(out.length>=4+KX.n)break}
+    out.push({x:r.x,y0:r.y0,y1:r.y1,per:Math.round((r.y1-r.y0+3)*(12-KX.n)),ph:Math.floor(kxH(r.x,r.y1,5)*900)});if(out.length>=5+KX.n)break}
   return out}
 const kxHzY=o=>o.y0-1.5+((KX.t+o.ph)%o.per)/o.per*(o.y1-o.y0+3);
-function kxHit(){KX.inv=80;KX.flash=14;KX.burst=[P.x,P.y,16];S.hp=Math.max(1,S.hp-2);sfx('bad');
-  let ty=P.y;for(let k=0;k<2;k++){const ny=ty+1;if(ny<M.h&&WALK.has(grid[ny][P.x])&&!ents.some(e=>e.x===P.x&&e.y===ny&&!(e.flag&&S.flags[e.flag])))ty=ny;else break}
+function kxHit(){KX.inv=80;KX.flash=14;KX.burst=[P.x,P.y,16];S.hp=Math.max(1,S.hp-HPQ);sfx('bad');   // Dec 13: a full heart, not half; three steps down, not two
+  let ty=P.y;for(let k=0;k<3;k++){const ny=ty+1;if(ny<M.h&&WALK.has(grid[ny][P.x])&&!ents.some(e=>e.x===P.x&&e.y===ny&&!(e.flag&&S.flags[e.flag])))ty=ny;else break}
   if(ty!==P.y){P.ox=P.x;P.oy=P.y;P.y=ty;P.t=0;P.moving=true;P.spd=.2}
-  if(!S.flags.kx_stone){S.flags.kx_stone=1;persist();say([N('Una piedra suelta te da de lleno y te baja dos pasos. La torre se sacude y las suelta: cuando veas venir una, hazte a un lado.','A loose stone hits you squarely and knocks you two steps down. The tower shakes and lets them go: when you see one coming, step aside.')])}}
+  if(!S.flags.kx_stone){S.flags.kx_stone=1;persist();say([N('Una piedra suelta te da de lleno y te baja tres pasos. La torre se sacude y las suelta: cuando veas venir una, hazte a un lado.','A loose stone hits you squarely and knocks you three steps down. The tower shakes and lets them go: when you see one coming, step aside.')])}}
 function kxDrawStone(c,X,Y,o){const r=(KX.t*.21+o.ph)%6.283;
   if(kxReady()&&KXA.stones.length===4){c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(X+8,Y+15,7,2.5,0,0,6.3);c.fill();for(let i=1;i<4;i++){c.fillStyle='rgba(170,120,240,'+(.2-.05*i)+')';c.fillRect(X+5+((i*5+o.ph)%5),Y-2-i*5,2,3)}
     if(o.x%2){const im=KXA.ring;c.save();c.translate(X+8,Y+7);c.rotate(r*.6);c.drawImage(im,-(im.width>>1),-(im.height>>1));c.restore()}else{const im=KXA.stones[Math.floor(KX.t/7+o.ph)%4];c.drawImage(im,X+8-(im.width>>1),Y+8-(im.height>>1))}return}
@@ -160,7 +160,9 @@ function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.h
   return _dh.apply(this,arguments)}}
 /* the first time on the body: what this place is */
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);const F=S&&S.flags;
-  if(M&&M.climb){kxParts();if(kxHeroArt()&&KXA.herok[heroLook()])ents=ents.filter(e=>!/^kx_kuku/.test(e.id||''))}
+  if(M&&M.climb){kxParts();if(kxHeroArt()&&KXA.herok[heroLook()]){ents=ents.filter(e=>!/^kx_kuku/.test(e.id||''));
+    /* she rides on your back, so her song heals you as you reach each part of the tower (it used to be her standing there that did) */
+    if(S.hp<maxHP()||(S.sp||0)<SPMAX){S.hp=maxHP();S.sp=SPMAX;setTimeout(()=>{try{sfx('heal');pop(LW/2,60,'♪','#ffe890')}catch(e){}},400)}}}
   if(M&&M.climb&&F&&!F.kx_seen){F.kx_seen=1;persist();setTimeout(()=>{if(CUR===id&&!active)say([N('Están parados en el cuerpo de la torre. La piedra está tibia y late despacio, como algo dormido. Abajo, Santiago; arriba, muy arriba, los anillos de la corona.','You are standing on the body of the tower. The stone is warm and beats slowly, like something asleep. Below, Santiago; above, far above, the rings of the crown.'),
     L('Kuku','Pürayu. Wenu püle.','Subamos, los dos. Hacia arriba.','Let\'s climb, the two of us. Upward.')])},500)}
   return r}}

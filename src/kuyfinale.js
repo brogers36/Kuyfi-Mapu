@@ -326,12 +326,12 @@ let kfPulling=0;
 const KF_TW=['tw_coil','tw_hand_grab','tw_hand_crush','tw_vent','tw_sphere','tw_crown'];
 const kfStage=()=>{const F=S.flags;return F.tw_crown?5:F.tw_sphere?4:F.tw_vent?3:(F.tw_grab&&F.tw_crush)?2:F.tw_coil?1:0};
 Object.assign(ET,{
-  tw_coil:{name:'Langüm ñi wechun',hp:170,atk:12,xp:260,gold:[90,90],boss:true,bs:110,twr:1},
-  tw_hand_grab:{name:'Nüfe kuwü',hp:120,atk:12,xp:200,gold:[70,70],boss:true,bs:112,twr:1},
-  tw_hand_crush:{name:'Trawaw kuwü',hp:120,atk:14,xp:200,gold:[70,70],boss:true,bs:112,twr:1},
-  tw_vent:{name:'Kütral wechod',hp:180,atk:13,xp:280,gold:[100,100],boss:true,bs:100,twr:1},
-  tw_sphere:{name:'Kiñe fütra dungu',hp:150,atk:12,xp:280,gold:[100,100],boss:true,bs:96,twr:1},
-  tw_crown:{name:'Fütra Langümkewünfe',hp:260,atk:14,xp:600,gold:[200,200],boss:true,bs:128,twr:1,crown:1}});
+  tw_coil:{name:'Langüm ñi wechun',hp:250,atk:15,xp:260,gold:[90,90],boss:true,bs:110,twr:1},
+  tw_hand_grab:{name:'Nüfe kuwü',hp:175,atk:15,xp:200,gold:[70,70],boss:true,bs:112,twr:1},
+  tw_hand_crush:{name:'Trawaw kuwü',hp:175,atk:17,xp:200,gold:[70,70],boss:true,bs:112,twr:1},
+  tw_vent:{name:'Kütral wechod',hp:260,atk:16,xp:280,gold:[100,100],boss:true,bs:100,twr:1},
+  tw_sphere:{name:'Kiñe fütra dungu',hp:220,atk:15,xp:280,gold:[100,100],boss:true,bs:96,twr:1},
+  tw_crown:{name:'Fütra Langümkewünfe',hp:380,atk:17,xp:600,gold:[200,200],boss:true,bs:128,twr:1,crown:1}});
 for(const k of KF_TW)KY_HABIT[k]={r:'nagtu',pre:'Wenu mew ',es:'De arriba suele bajar.',en:'It usually comes down from above.'};
 if(typeof BEST!=='undefined'){const b=(es,en)=>[es,en];
   BEST.tw_coil=b('Los anillos más bajos de la torre, enrollados por las calles. Se cierran como mandíbulas. Piedra sin juramento adentro: se rompe.','The lowest rings of the tower, wound through the streets. They close like jaws. Stone with no oath in it: it breaks.');
@@ -342,7 +342,9 @@ if(typeof BEST!=='undefined'){const b=(es,en)=>[es,en];
   BEST.tw_crown=b('Los anillos de la corona, alrededor de la cara de Kallfüray. No se rompen del todo: el del centro solo se suelta con una palabra.','The rings of the crown, around Kallfüray\'s face. They do not break entirely: the centre one comes loose only to a word.')}
 /* what the parts do */
 {const _ea=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){const T=ET[e.t]||{};if(!T.twr)return _ea.apply(this,arguments);
-  e.kt=(e.kt||0)+1;if(e.kt%3!==0)return false;
+  e.kt=(e.kt||0)+1;   /* Dec 13 ("the bosses on the tower need to be harder"): about half again as much life, harder blows, and their tricks every second turn, not every third */
+  if(e.t==='tw_crown'&&e.kt%3===1&&e.kt>1&&B.en.filter(x=>!x.dead&&x.hp>0).length<3&&e.hp>e.max*.45){const ne=mkEnemy('tw_sphere');ne.hp=ne.max=Math.round(ne.max*.35);B.en.push(ne);relabel();fx.push('Una de las esferas se desprende de la corona y baja a pelear.');fxe.push('One of the spheres breaks away from the crown and comes down to fight.');hitsFx.push(()=>sfx('enc'));return true}
+  if(e.kt%2!==0)return false;
   if(e.t==='tw_coil'){hitP(e,1.5,{es:' se cierra sobre ti como una mandíbula',en:' closes on you like a jaw'});return true}
   if(e.t==='tw_hand_grab'){if((S.sp||0)>0){S.sp--;hitP(e,.7,{es:' te agarra y te aprieta: te quedas sin aliento (−✦)',en:' grabs you and squeezes: you are left breathless (−✦)'})}else hitP(e,1.2,{es:' te agarra y te sacude',en:' grabs you and shakes you'});return true}
   if(e.t==='tw_hand_crush'){hitP(e,1.8,{es:' se cierra en puño y cae sobre ti',en:' closes into a fist and falls on you'});hitsFx.push(()=>{B.shake=10});return true}
@@ -355,8 +357,8 @@ if(typeof BEST!=='undefined'){const b=(es,en)=>[es,en];
 {const _st=kyStart;kyStart=function(){_st.apply(this,arguments);if(B&&M&&M.kuku){const mx=Math.max(8,Math.round(maxHP()*.8));B.pt={name:'Kuku',look:'kuku',ow:'kuku',max:mx,hp:mx,guard:0,hit:0};B.kuku=1;B.coverHero=99}}}
 /* her turn: she sings (no menu). You stand in front of her, always: nothing reaches her */
 {const _lm=kyLiwenMenu;kyLiwenMenu=function(){if(B&&B.kuku){B.actor=null;B.coverHero=99;if(S.hp>0&&S.hp<maxHP()){const h=Math.min(12,maxHP()-S.hp);S.hp+=h;pop(LW-70,70,'♪ +'+h,'#ffe890');sfx('heal')}return enemyPhase()}return _lm.apply(this,arguments)}}
-{const _dp=kyDrawPartner;kyDrawPartner=function(c){if(B&&B.kuku){try{const cv=ctCharSprite('kuku','left',Math.floor(frame/24)%2?1:0),k=2,w=cv.width*k,h=cv.height*k,x=LW-92+(B.intro>0?Math.round(B.intro*1.2):0),base=134;
-      ell(c,x+w/2,base,w*.4,3,'rgba(0,0,14,.3)');c.save();c.imageSmoothingEnabled=false;c.drawImage(cv,0,0,cv.width,cv.height,x,base-h,w,h);
+{const _dp=kyDrawPartner;kyDrawPartner=function(c){if(B&&B.kuku){try{const big=typeof KXEI!=='undefined'&&KXEI.kuku&&KXEI.kuku.naturalWidth?KXEI.kuku:null,cv=big||ctCharSprite('kuku','left',Math.floor(frame/24)%2?1:0),k=big?1:2,w=cv.width*k,h=cv.height*k,x=LW-92+(B.intro>0?Math.round(B.intro*1.2):0),base=134,bob=big&&Math.floor(frame/30)%2?1:0;
+      ell(c,x+w/2,base,w*.4,3,'rgba(0,0,14,.3)');c.save();c.imageSmoothingEnabled=false;c.drawImage(cv,0,0,cv.width,cv.height,x,base-h+bob,w,h-bob);
       c.strokeStyle='rgba(255,232,150,'+(.25+.15*Math.sin(frame/8))+')';c.lineWidth=1;for(let i=0;i<3;i++){c.beginPath();c.arc(x+w/2,base-h*.75,10+i*5+((frame/3+i*4)%12),-2.6,-.5);c.stroke()}c.restore()}catch(e){}return}
   return _dp.apply(this,arguments)}}
 {const _post=kyEnemyPost;kyEnemyPost=function(){const r=_post.apply(this,arguments);if(B&&B.kuku){B.coverHero=99;if(B.pt)B.pt.hp=B.pt.max}return r}}
@@ -379,7 +381,7 @@ const kfDunguReady=()=>{const bo=B&&aliveE().find(e=>ET[e.t]&&ET[e.t].crown&&e.h
     kyAsk({m:'___',es:'«Que hablen.»',en:'"Let them speak."'},[['Dungupe','que hablen','let them speak'],['Dungulayay','no hablarán','they will not speak'],['Dunguyu','hablemos, tú y yo','let\'s talk, you and I'],['Dungun','hablé','I spoke']],'Dungupe',
       {Dungulayay:['Ese es el juramento: -la- (no) y -a- (futuro). Hay que contestarlo, no repetirlo.','That is the oath itself: -la- (not) and -a- (future). It has to be answered, not repeated.'],Dunguyu:['-yu son tú y otra persona. Aquí se pide por ellos, por los hijos: -pe.','-yu is you and one other. Here you are asking on behalf of them, the children: -pe.'],_:['-n cuenta lo que tú hiciste. Aquí se pide que ellos hablen: -pe.','-n tells what you did. Here you ask that they speak: -pe.']},
       ()=>{const head=L('Kuku','Dungupe, Kallfüray. Dungupe tami pu püñeñ.','Que hablen, Kallfüray. Que hablen tus hijos.','Let them speak, Kallfüray. Let your children speak.');head.fx=()=>{sfx('cast');B.flash=18;B.shake=6};
-        bo.pend=bo.hp;bo.hp=0;
+        bo.pend=bo.hp;bo.hp=0;for(const x of B.en)if(x!==bo&&!x.dead&&x.hp>0){x.pend=x.hp;x.hp=0}   // the spheres the crown called down go with it
         const eff=N('Lo dice en la lengua que Kallfüray juró que nadie hablaría, con la misma voz de niña con que cantaba en el lof. El anillo del centro se queda quieto. Y se suelta.','She says it in the language Kallfüray swore no one would speak, in the same girl\'s voice she sang with in the lof. The centre ring goes still. And it comes loose.');
         eff.fx=kyHitFx;kyAfterHits([head,eff])}));return true}}
 

@@ -801,3 +801,9 @@ Para decidir: el tercer dibujo (ilu_epilogue_ngillatun) muestra un rewe y una ce
 - Torniquete: **Konlayaymi** (no entrarás) → **Konan** (yo entraré). Distractores: Konlayan, **Koni** (entró).
 - El hombre de la guitarra: **ülkantuyu** (correcta); distractores ülkantunge, ülkantuiñ. Su nombre en el diálogo: «Ülkantufe». Dice **Chaltu.**
 - Nombre del mapa: **Metro · ka antü**.
+
+## El metro y Fütra Ngoymatulfe herido (13 dic): sin verificar
+
+- Kuku: **Fey ta Ngoymatulfe. Fey kisu.** (Ese es Ngoymatulfe. Él mismo.)
+- Ngoymatulfe: **Ngoymayaymi.** (Vas a olvidar.) · Héroe: **Ngoymalayan!** (¡No voy a olvidar!)
+- Kuku: **Amuyu!**
