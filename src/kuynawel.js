@@ -27,7 +27,7 @@ for(const id of ['kw_kellu','kr_lof'])for(const e of (MAPS[id]&&MAPS[id].ents)||
 
 /* in battle: the back row, drawn before Liwen */
 function kyDrawNawel(c){try{const act=B.nwPose>0;if(act)B.nwPose--;
-    const cv=ctCharSpriteBig('nawel','left',act?2:0),k=.88,w=Math.round(cv.width*k),h=Math.round(cv.height*k),x=LW-130+(B.intro>0?Math.round(B.intro*1.4):0)+(act?-6:0),base=128;
+    const cv=ctCharSpriteBig('nawel','left',act?2:0),k=kyNwOwn()?.94:.88,w=Math.round(cv.width*k),h=Math.round(cv.height*k),x=LW-130+(B.intro>0?Math.round(B.intro*1.4):0)+(act?-6:0),base=128;
     ell(c,x+w/2,base,w*.4,3,'rgba(0,0,14,.3)');c.save();c.imageSmoothingEnabled=false;if(B.actor==='nw'&&frame%40<20)c.globalAlpha=.85;c.drawImage(cv,0,0,cv.width,cv.height,x,Math.round(base-h),w,h);c.restore()}catch(e){}}
 {const _w=kyNawelWord;kyNawelWord=function(){if(B)B.nwPose=36;return _w.apply(this,arguments)}}
 

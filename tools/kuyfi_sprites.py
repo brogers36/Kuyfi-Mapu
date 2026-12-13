@@ -142,6 +142,14 @@ def main(keys):
             cs=grid_cells(Image.open(f),cols,rows,None,True)
             if any(c is None for c in cs):print('empty cell in',f);continue
             sc=hh/cs[0].height;fr=[crisp(c.resize((max(1,round(c.width*sc)),max(1,round(c.height*sc))),Image.LANCZOS)) for c in cs]
+            def unpink(im):   # the thin sling cords come out tinged with the magenta behind them: pull the blue out so they read as brown wool
+                px=im.load();w,h=im.size
+                for y in range(h):
+                    for x in range(w):
+                        r,g,bb,al=px[x,y]
+                        if al and r>g+28 and bb>g+20:px[x,y]=(max(g+20,(r+g)//2+20),g,min(bb,g),al)
+                return im
+            fr=[unpink(c) for c in fr]
             data['en'][k]=uri(fr[0]);data['idl'][k]=[uri(c) for c in fr];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':fr[0].width+6,'ch':fr[0].height+4,'bw':fr[0].width,'bh':fr[0].height}
             print(k,'frames',len(fr),[c.size for c in fr]);continue
         if k.startswith('tt_tunnel'):
