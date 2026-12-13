@@ -795,3 +795,9 @@ Para decidir: el tercer dibujo (ilu_epilogue_ngillatun) muestra un rewe y una ce
 - Los dos liberados dicen **Chaltu.**
 - Nombres de mapa: **Santiago · rüpü** (la avenida), **Santiago · fütra ruka** (entre las torres). Nombre en la jaula: «Pichi wentru», «Domo».
 - Las tres formas se llaman todas «Ngoymatulfe».
+
+## El metro de otro tiempo (13 dic): sin verificar
+
+- Torniquete: **Konlayaymi** (no entrarás) → **Konan** (yo entraré). Distractores: Konlayan, **Koni** (entró).
+- El hombre de la guitarra: **ülkantuyu** (correcta); distractores ülkantunge, ülkantuiñ. Su nombre en el diálogo: «Ülkantufe». Dice **Chaltu.**
+- Nombre del mapa: **Metro · ka antü**.

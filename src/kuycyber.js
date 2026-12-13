@@ -34,6 +34,8 @@ function kcGround(cv,f){const c=cv.getContext('2d'),w=M.w,h=M.h,at=(x,y)=>x<0||y
       if(at(x,y+1)==='='&&x%2===0){c.fillStyle='rgba(255,80,200,.9)';c.fillRect(X+2,Y+T-1,10,2)}}
     else if(ch==='c'){c.fillStyle='rgba(0,0,6,.5)';c.fillRect(X,Y,T,T);c.fillStyle='rgba(120,245,255,'+(.55+.15*f)+')';for(let k=1;k<T;k+=4)c.fillRect(X+k,Y+1,2,T-2)}
     else if(ch==='Y'){c.fillStyle='rgba(120,255,240,.5)';for(let k=0;k<4;k++)c.fillRect(X+2+((k*7+x*3)%13),Y+2+((k*5+y*7)%13),1,1)}
+    else if(ch==='_'&&M.indoor){c.fillStyle='rgba(60,90,160,.22)';c.fillRect(X,Y,T,T);c.fillStyle='rgba(0,225,255,.1)';if(x%2===0)c.fillRect(X,Y,1,T);c.fillRect(X,Y,T,1);
+      if(at(x,y+1)==='%'){c.fillStyle='rgba(255,190,90,.75)';c.fillRect(X,Y+T-2,T,1)}}                                    // a line of amber light along the foot of every wall
     else if(ch==='~'){c.fillStyle='rgba(60,230,255,'+(.4+.1*f)+')';c.fillRect(X,Y,T,T);c.fillStyle='rgba(230,255,255,.6)';c.fillRect(X+((x*5+f*3)%12),Y+((y*7+f*4)%12),3,1)}}
   /* puddles that hold the colours of the signs */
   for(let i=0;i<22;i++){const x=Math.floor(kcH(i,3)*w),y=Math.floor(kcH(i,5)*h);if(at(x,y)!==','&&at(x,y)!=='=')continue;const n=KC_NEON[i%3],X=x*T+8,Y=y*T+8,rx=9+kcH(i,7)*12,ry=3+kcH(i,9)*4;
@@ -55,6 +57,7 @@ function kcOver(c){const cx=CAM.x,cy=CAM.y-VY,W=LW,H=LH,mw=M.w*T;c.save();
     c.globalCompositeOperation='lighter';c.fillStyle='rgba('+n.join(',')+','+.16*fl+')';c.fillRect(X-3,Y-3,w+6,h+6);c.globalCompositeOperation='source-over';
     c.fillStyle='rgba('+n.join(',')+','+fl*.9+')';
     if(vert)for(let i=0;i<4;i++)c.fillRect(X+2,Y+3+i*6,w-4-((i+k)%3),3);else for(let i=0;i<4;i++){const bw=5+((i*3+k)%4)*2;c.fillRect(X+3+i*((w-6)/4),Y+3,Math.min(bw,(w-6)/4-2),h-6)}};
+  (M.screens||[]).forEach(([tx,ty],k)=>sign(tx*T,ty*T+2,34,9,k+1,0));   // blank boards indoors
   [1,7,13,19,26,32,37].forEach((tx,k)=>{if(M.rows[1]&&M.rows[1][tx]==='h'&&M.rows[1][tx+2]==='h')sign(tx*T+2,30-(k%2)*9,42,10,k,0)});   // only where there is a block to hang them on
   [2,8,13,19,25,31,36].forEach((tx,k)=>{const r=M.rows[M.h-2];if(r&&r[tx]==='h')sign(tx*T+3,M.h*T-58-(k%2)*4,9,28,k+2,1)});
   /* holograms over the lawns: a voice-line that runs flat, and a mouth that says nothing */
@@ -67,13 +70,13 @@ function kcOver(c){const cx=CAM.x,cy=CAM.y-VY,W=LW,H=LH,mw=M.w*T;c.save();
     else{const o=3+3*Math.abs(Math.sin(frame/26));c.ellipse(X+w/2,Y+h/2,9,o,0,0,6.3);c.stroke();c.fillStyle='rgba(200,255,255,.8)';for(let i=0;i<3;i++)if((frame>>4)%4>i)c.fillRect(X+w/2+14+i*4,Y+h/2-1,2,2)}};
   for(const [hx,hy,hk] of (M.holo||[[9.5,6,1],[20.5,6,0]]))holo(hx*T+20,hy*T-26,hk);
   /* traffic overhead, and its shadow on the plaza */
-  for(const k of KC.cars){k.x+=k.v;if(k.x>mw+140)k.x=-140;if(k.x<-140)k.x=mw+140;const X=Math.round(k.x-cx),Y=Math.round(k.y-cy),d=k.v>0?1:-1;if(X<-70||X>W+70||Y<-12||Y>H+24)continue;
+  if(!M.indoor)for(const k of KC.cars){k.x+=k.v;if(k.x>mw+140)k.x=-140;if(k.x<-140)k.x=mw+140;const X=Math.round(k.x-cx),Y=Math.round(k.y-cy),d=k.v>0?1:-1;if(X<-70||X>W+70||Y<-12||Y>H+24)continue;
     c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(X,Y+20,9,3,0,0,6.3);c.fill();
     const g=c.createLinearGradient(X-d*52,0,X,0);g.addColorStop(0,'rgba('+k.c+',0)');g.addColorStop(1,'rgba('+k.c+',.55)');c.fillStyle=g;c.fillRect(Math.min(X,X-d*52),Y-1,52,2);
     c.fillStyle='#0c0e1c';c.fillRect(X-8,Y-3,16,6);c.fillStyle='#262c4a';c.fillRect(X-5,Y-5,10,3);c.fillStyle='rgba('+k.c+',1)';c.fillRect(X-d*8-1,Y-2,2,4);c.fillStyle='#f4fbff';c.fillRect(X+d*7,Y-1,2,2)}
   /* rain */
   c.strokeStyle='rgba(170,205,255,.22)';c.lineWidth=1;c.beginPath();
-  for(const r of KC.rain){const y=((r[1]*H+frame*4.2*r[2])%(H+12))-6,x=((r[0]*W-frame*1.1*r[2])%W+W)%W;c.moveTo(x,y);c.lineTo(x-2,y+7)}c.stroke();
+  if(!M.indoor)for(const r of KC.rain){const y=((r[1]*H+frame*4.2*r[2])%(H+12))-6,x=((r[0]*W-frame*1.1*r[2])%W+W)%W;c.moveTo(x,y);c.lineTo(x-2,y+7)}c.stroke();
   const vg=c.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H*1.05);vg.addColorStop(0,'rgba(10,4,26,0)');vg.addColorStop(1,'rgba(10,4,26,.5)');c.fillStyle=vg;c.fillRect(0,0,W,H);
   c.restore()}
 {const _dh=drawHUD;drawHUD=function(c){if(M&&M.cyber&&mode==='map'){try{kcOver(c)}catch(e){}}return _dh.apply(this,arguments)}}

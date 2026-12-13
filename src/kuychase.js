@@ -95,12 +95,12 @@ if(MAPS.kx1&&MAPS.kx1.edges)MAPS.kx1.edges.down={to:'kf_torres',x:3,y:10};
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);const F=S&&S.flags;
   if(id==='kf_torres'&&F&&F.kn3&&!F.ky_raised)setTimeout(()=>{if(CUR!=='kf_torres'||active||F.ky_raised)return;const fr=(F.kn_h1?1:0)+(F.kn_h2?1:0);
     say([N('La calle termina entre dos torres de vidrio. No hay por dónde seguir. Lo que queda de Ngoymatulfe da vueltas en el fondo, sin forma, como humo en un frasco.','The street ends between two glass towers. There is no way on. What is left of Ngoymatulfe circles at the far end, formless, like smoke in a jar.')]
-      .concat(fr?[N(fr===2?'Detrás de ustedes llega gente: el niño de la avenida, la mujer de la feria, otros que los siguieron. No dicen nada. Se quedan.':'Detrás de ustedes llega gente que los siguió. No dicen nada. Se quedan.',fr===2?'Behind you people arrive: the boy from the avenue, the woman from the market, others who followed. They say nothing. They stay.':'Behind you people arrive who followed you. They say nothing. They stay.')]:[]),()=>kfRaise())},600);
+      .concat(fr||F.kn_h3?[N(fr===2?'Detrás de ustedes llega gente: el niño de la avenida, la mujer de la feria, otros que los siguieron. No dicen nada. Se quedan.':'Detrás de ustedes llega gente que los siguió. No dicen nada. Se quedan.',fr===2?'Behind you people arrive: the boy from the avenue, the woman from the market, others who followed. They say nothing. They stay.':'Behind you people arrive who followed you. They say nothing. They stay.')]:[]),()=>kfRaise())},600);
   return r}}
 /* the walls of signs answer as signs, not as stone */
 {const _kn=konew;konew=function(x,y,K){if(!K||!K.sign)return _kn.apply(this,arguments);
   const ask=()=>choose(L('','___?','¿Qué dices?','What do you say?'),kyShuf(K.opts.map((o,k)=>({m:o.m,g:G(o),v:k}))),v=>{if(v===null)return;
-    if(K.opts[v].ok){setTileFlag(x,y);sfx('door');persist();return say([L(S.name,K.opts[v].m+'!',K.opts[v].es,K.opts[v].en),praise(),N('Los letreros parpadean, se quedan en blanco, y la pared se cae como naipes.','The signs flicker, go blank, and the wall falls like cards.')])}
+    if(K.opts[v].ok){setTileFlag(x,y);sfx('door');persist();return say([L(S.name,K.opts[v].m+'!',K.opts[v].es,K.opts[v].en),praise(),K.okMsg||N('Los letreros parpadean, se quedan en blanco, y la pared se cae como naipes.','The signs flicker, go blank, and the wall falls like cards.')])}
     sfx('bad');say([N('La pared no se mueve. Él dijo lo que NO vas a hacer. Dile, con el mismo verbo, lo que SÍ.','The wall does not move. It said what you will NOT do. Tell it, with the same verb, what you WILL.')],ask)},true,true);
   say([K.q],ask)}}
 /* ---- what he flings down the street ---- */
@@ -150,3 +150,38 @@ function knBgKey(a){if(typeof PBGI==='undefined'||!a||/^kfn_/.test(a))return nul
   if(typeof PAINTBG!=='undefined')PAINTBG[k]={src:o.src,geo:{}};return null}
 {const _sb=startBattle;startBattle=function(party,o){const r=_sb.apply(this,arguments);try{if(B&&M&&M.cyber&&B.area){const k=knBgKey(B.area);if(k)B.area=k}}catch(e){}return r}}
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);try{if(M&&M.cyber&&M.bg)knBgKey(M.bg)}catch(e){}return r}}
+
+/* ============================================================
+   THE METRO OF ANOTHER TIME (Dec 13). Brandon: "Make a kuyfi version of the metro. I went into the metro and came out
+   and I was in Kewün." The avenue had inherited Game 1's stairwell, which led into Game 1's station and out into Game 1.
+   Now the stairwell goes down to this game's own station:
+     kf_metro  the concourse: blank boards, people who do not look up, a man with a guitar and no song, and a
+               turnstile that tells you «Konlayaymi» until you tell it «Konan»
+     kf_m1     the platform: wekufü on the line, a chest, and a train of light that runs to the towers once
+               Ngoymatulfe has fled there (a way back and forth; there is a stairwell at the towers too)
+   Same neon as the streets, without the rain and the traffic. New Mapudungun, unverified: Konlayaymi, Konan, Konlayan, Koni.
+   ============================================================ */
+{const strip=m=>Object.assign({},m,{region:'future',era:'future',fog:0,cyber:1,indoor:1,kuku:1,song:'kfCyber',spot:undefined,metroName:undefined,holo:[],doors:{},signs:{},chests:{},konew:{},edges:{},stairs:undefined,ents:[]});
+  const r0=MAPS.s_metro.rows.slice();knPut(r0,12,4,'K');
+  MAPS.kf_metro=Object.assign(strip(MAPS.s_metro),{name:'Metro · ka antü',g:{es:'El metro, en otro tiempo: la estación',en:'The metro, in another time: the station'},rows:r0,screens:[[2,1],[6,1],[14,1]],
+    edges:{down:{to:'kf_calle',x:31,y:7}},stairs:{to:'kf_m1',x:1,y:2},
+    konew:{'12,4':{gram:1,sign:1,q:L('Ngoymatulfe','Konlayaymi.','El torniquete tiene una pantalla en blanco. Cuando te acercas se enciende, con una sola frase: «no entrarás». Contéstale: «yo entraré».','The turnstile has a blank screen. As you come near it lights up, with a single phrase: "you will not enter". Answer it: "I will enter".'),
+      okMsg:N('La pantalla se queda en blanco otra vez, y el torniquete gira solo.','The screen goes blank again, and the turnstile turns by itself.'),
+      opts:[{m:'Konan',es:'yo entraré',en:'I will enter',ok:1},{m:'Konlayaymi',es:'no entrarás',en:'you will not enter'},{m:'Konlayan',es:'no entraré',en:'I will not enter'},{m:'Koni',es:'entró',en:'it went in'}]}},
+    ents:[{id:'kn_m_w1',kind:'npc',look:'walker',x:7,y:5,path:[[3,5],[10,5]],pause:24,talk:()=>say([N('Mira el tablero de salidas. Todas las líneas del tablero están encendidas, y en ninguna dice adónde va.','He is looking at the departures board. Every line on it is lit, and not one says where it goes.')])},
+      {id:'kn_m_w2',kind:'npc',look:'gatherer',fem:1,x:16,y:5,dir:'left',fixed:1,talk:()=>say([N('«Bajo aquí todos los días», dice en castellano, bajito, «y todos los días se me olvida cómo se llama mi estación.»','"I come down here every day," she says in Spanish, quietly, "and every day I forget what my station is called."')])},
+      {id:'kn_busker',kind:'npc',look:'walker',x:4,y:2,dir:'down',fixed:1,bub:['...'],talk:()=>{const F=S.flags;
+        if(F.kn_h3)return say([L('Ülkantufe','♪ ...','(canta)','(he sings)'),N('Canta la línea que le quedó, una y otra vez. Dos personas se han parado a escuchar.','He sings the one line he has left, over and over. Two people have stopped to listen.')]);
+        say([N('Un hombre con una guitarra sin cuerdas. Mueve los dedos como si tocara. «Yo sabía una canción», dice, «pero se me fue la letra. Me acuerdo de que no se cantaba solo.»','A man with a guitar that has no strings. He moves his fingers as if he were playing. "I used to know a song," he says, "but the words went. I remember it was not sung alone."'),
+          N('Tu kuku se le para al lado y tararea, bajito. Te mira a ti.','Your kuku stands beside him and hums, softly. She looks at you.')],()=>kyAsk({m:'ülkantu___!',es:'A él: «¡Cantemos, los dos!» (tú y él)',en:'To him: "Let\'s sing, the two of us!" (you and he)'},[['ülkantuyu','cantemos los dos','let\'s sing, the two of us'],['ülkantunge','canta (tú)','sing (you)'],['ülkantuiñ','cantemos todos','let\'s all sing']],'ülkantuyu',
+            {ülkantunge:['-nge lo manda a él solo, y él dijo que no se cantaba solo: -yu.','-nge sends him alone, and he said it was not sung alone: -yu.'],_:['-iñ son tres o más. Ahora son tú y él: -yu.','-iñ is three or more. Right now it is you and he: -yu.']},
+            ()=>{F.kn_h3=1;if(S.hp<maxHP()){S.hp=maxHP();sfx('heal')}persist();say([N('Cantan una línea. Es todo lo que alcanza a volverle, pero le vuelve entera.','You sing one line. It is all that comes back to him, but it comes back whole.'),L('Ülkantufe','Chaltu.','Gracias.','Thank you.')])}))}}]});
+  MAPS.kf_m1=Object.assign(strip(MAPS.s_m1),{name:'Metro · andén',g:{es:'El metro, en otro tiempo: el andén',en:'The metro, in another time: the platform'},screens:[[6,1],[16,1]],
+    edges:{left:{to:'kf_metro',x:18,y:3}},chests:{'23,5':'lawen1'},
+    stairs:{to:'kf_torres',x:21,y:7,req:'kn3',reqMsg:[N('Un tren de luz espera con las puertas abiertas, sin conductor y sin destino en la frente. No se mueve. Todavía no hay adónde ir: lo que persigues sigue en la calle.','A train of light waits with its doors open, no driver and no destination on its front. It does not move. There is nowhere to go yet: what you are chasing is still up in the street.')]},
+    ents:[{kind:'enemy',x:8,y:8,party:['tromu','kuruf']},{kind:'enemy',x:14,y:6,party:['kuruf','tromu']},
+      {id:'kn_m_w3',kind:'npc',look:'walker',x:12,y:2,path:[[6,2],[20,2]],pause:30,talk:()=>say([N('Camina por el borde del andén contando los pasos con los labios, sin voz.','He walks along the edge of the platform counting his steps with his lips, with no voice.')])}]})}
+MAPS.kf_calle.metroGate={x:31,y:6,w:2,to:'kf_metro',tx:10,ty:8};
+MAPS.kf_torres.metroGate={x:20,y:6,w:2,to:'kf_m1',tx:21,ty:8};
+setTimeout(()=>{if(typeof MCHK==='undefined')return;const i=MCHK.findIndex(c=>c.m==='Kuyfi · Final 4 · Santiago, la feria');if(i<0)return;
+  MCHK.splice(i,0,{m:'Kuyfi · Final 4 · Santiago, el metro',es:'La estación y el andén de otro tiempo: el torniquete, el hombre de la guitarra, el tren de luz',en:'The station and platform of another time: the turnstile, the man with the guitar, the train of light',lvl:26,at:['kf_metro',10,8],set:MCHK[i].set.slice()})},0);

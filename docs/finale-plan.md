@@ -137,3 +137,7 @@ Brandon: confront Ngoymatulfe before he raises the tower; expand Santiago; mini 
 - Cornered at kf_torres he raises the tower (the old kfRaise scene, reworded).
 - Music: kfCyber (streets), kfChase (the three fights). Fight backdrop: Game 1's painted street turned to night by code.
 - Tower song lightened (fewer voices, 200 bpm) and the climb's bending made cheaper, for the reported glitch. Not reproduced here.
+
+## Dec 13: the metro of another time
+
+The avenue had inherited Game 1's stairwell (metroGate), which led into s_metro and out into Game 1's Santiago. It now leads to kf_metro (station: turnstile Konlayaymi / Konan, the man with the guitar, ülkantuyu) and kf_m1 (platform: two wekufü, a chest, a train that runs to kf_torres once kn3 is set; kf_torres has a stairwell back). A check in the tests confirms no future map links into Game 1.
