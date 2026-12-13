@@ -182,3 +182,15 @@ Brandon: "put pic 5 in but remove the kuku and the player. The Santiago skyline 
 - Live part shortened to the pull-back and the arms swinging down (Te 300-560), so less of the code city is on screen.
 - The skyline: code cannot paint a city at the level of the pictures, so the live shot now has a backdrop mode: Gemini's edit of picture 5 with the giant removed (ilu_rise_plate, prompt in docs/Kuyfi_Mapu_torre_plate_Gemini.docx). The live giant is fitted to the painted one in picture 5 (crown top y 95, ground at (695,560), 0.352 px per source px, hands angled onto the two hills), the backdrop zooms out from 1.3 with the giant zooming a little more (parallax), letterboxed like the pictures, dust in painted brown. Tested with picture 5 itself as a stand-in backdrop: the live giant lands on the painted one. Until the plate arrives the code city stays.
 - Dec 13: Brandon's backdrop in (art/kuyfi/ilu_rise_plate.png, 1024x576, picture 5 without the giant, the crater where it stood). Framing matches picture 5. Over it: lighter night tint on the giant, no crater dust (the backdrop has its own smoke), base glow softened. Play-through to kx1 and 65 checkpoints pass.
+
+## The battle menu, rebuilt (Dec 13)
+Brandon: the battle system is still cumbersome; people will just spam kewayayu or amutunge. He chose: one word per round; -yu stops refunding newen; and clear categories (damage, healing, state changes, summons, items).
+src/kuymenu.js, called from the base battleMenu (so the promise, the küllküll, the tutorials and the finale's «Kom ül»/«Kuku!» still run):
+- Atacar: amutu- (-nge/-mu/-mün, +1 newen when right) · Ütrüftun (Liwen) · Pengenge (Nawel) · kewayu (1) · kewayayu (2) · Wiño (2) · Kürüf (3); alone: kewachi, ütrüftuchi.
+- Curar: Ülkantun (Liwen, free, a fifth) · ülkantuyu (1) · trawüyu (1) · ülkantuayu / kelluaeyu / kelluaen (2) · Lawentun (2) · Lawentuwün (1); alone: ülkantuchi, wüñotrekachi.
+- Estados: Weupin (bosses) · Kimün (+1) · kintuyu / awkantuyu (1) · -kil- · every other order root with what it does (umawtu → se duerme, llüka → golpea más débil...); alone: kintuchi, awkantuchi, wirarüchi.
+- Llamar: kewaiñ / ülkantuiñ / trawüiñ (once per fight; again every four rounds with Nawel) · -pe Mawün (1).
+- Cosas: items, the trutruka.
+Liwen and Nawel no longer take turns of their own: they act when your word includes them. -yu costs 1 newen; -iñ and -yu give none back; orders said right give +1. Lessons, help, the first party-fight tutorial, the party panel tag and Nawel's joining line now name the new categories.
+Not kept: the -yu/-iñ/-mu trap choice after a verb (the joint words are now whole words), the ★ double marker on the role words.
+Checked: party, solo, boss (Weupin), Nawel, tutorial fights; the tower to the spiral (Kuku!/Dungupe); the metro play-through; 65 checkpoints.

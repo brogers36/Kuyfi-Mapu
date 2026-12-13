@@ -59,6 +59,7 @@ function battleMenu(){
   if(B&&B.o.tut&&tutStep())return;
   if(B&&B.lanPending){const le=B.lanPending;B.lanPending=null;if(!le.dead)return lanKewun(le)}
   if(B&&B.llawPending){const le=B.llawPending;B.llawPending=null;if(!le.dead&&le.hp>0)return llawKewun(le)}
+  if(typeof kmOn==='function'&&kmOn()){B.actor=null;return kmTop()}   // Kuyfi: one word a round, five categories (src/kuymenu.js)
   const en=S.gloss==='en';B.cursor=null;
   const KT=S.flags&&S.flags.ky_open?S.name+' · ':'';if(B)B.turnOf='hero';
   const KFR=typeof kyFront==='function'?kyFront(en):'';

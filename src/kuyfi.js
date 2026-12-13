@@ -115,7 +115,7 @@ function kyComboDo(r,tg){
   const c=KY_COMBOS[r],fx=[],fxe=[],al=aliveE(),pt=B.pt;
   const head=L(S.name+' · '+pt.name,r+'yu!',c.hes,'Let\'s '+c.en+', you and I!');
   head.fx=()=>{sfx('cast');B.flash=10;B.heroA=16;spark(LW-40,110,'#ffe890',14)};
-  S.sp=Math.min(SPMAX,(S.sp||0)+1);
+  /* Dec 13: -yu no longer gives newen back (it costs 1: src/kuymenu.js) */
   if(r==='ülkantu'){const h1=Math.ceil(maxHP()*.25),h2=Math.ceil(pt.max*.25);S.hp=Math.min(maxHP(),S.hp+h1);pt.hp=Math.min(pt.max,pt.hp+h2);for(const e of al)e.fear=Math.max(e.fear||0,1);
     fx.push('El ül los envuelve: tú +'+h1+', '+pt.name+' +'+h2+'. Los wekufü se aquietan.');fxe.push('The ül wraps around you: you +'+h1+', '+pt.name+' +'+h2+'. The wekufü settle.');if(typeof kySong==='function')kySong(fx,fxe,al,pt)}
   else if(r==='trawü'){pt.guard=2;fx.push('Se ponen hombro con hombro: por dos turnos se reparten los golpes.');fxe.push('You stand shoulder to shoulder: for two turns you share the blows.')}
@@ -136,7 +136,7 @@ function kyComboDo(r,tg){
 /* ---------- -iñ: everyone. The lof comes running once per fight (picked from the same Iñchiw · Iñchiñ menu) ---------- */
 function kyKom(r){const c=KY_KOM[r],fx=[],fxe=[],al=aliveE(),pt=B.pt;B.komUsed=1;B.komShow=90;
   const head=L('Kom che',r+'iñ!',c.hes,'Let\'s '+c.en+', all of us!');head.fx=()=>{sfx('lvl');B.flash=14;B.shake=6;spark(LW-60,100,'#ffe890',24)};
-  S.sp=Math.min(SPMAX,(S.sp||0)+1);
+  /* Dec 13: nor does -iñ */
   if(r==='wirarü'){const d0=Math.round(atk()+rnd(4)+4);fx.push('El grito de todo el lof retumba en el monte.');fxe.push('The shout of the whole lof booms through the forest.');for(const e of al){kyHit(e,ET[e.t].fly&&e.gr<=0?Math.round(d0*.7):d0,fx,fxe);if(e.hp>0&&!e.miss&&!ET[e.t].boss)e.stun=1}
     const eff=N(fx.join('\n'),fxe.join('\n'));eff.fx=kyHitFx;return kyAfterHits([head,eff])}
   if(r==='kewa'){return kyPickTarget(tg=>{const d=Math.round((atk()+rnd(4)+2)*2.6);fx.push('Todo el lof cae sobre '+tg.label+'.');fxe.push('The whole lof falls on '+tg.label+'.');kyHit(tg,d,fx,fxe);const eff=N(fx.join('\n'),fxe.join('\n'));eff.fx=kyHitFx;kyAfterHits([head,eff])})}
@@ -204,7 +204,7 @@ function kyDrawPanel(c,px,py,pw){const pt=B&&B.pt;if(!pt)return;const en=S.gloss
   if(S.curse)tags.push([en?'cursed: strength −2':'maldición: fuerza −2','#ff9a8a']);
   if(B.promise)tags.push(['-a-: '+kyAF(B.promise.r,B.promise.e)+(en?' (next turn)':' (próximo turno)'),'#ffe890']);
   if(B.kuku)tags.push(['♪ ülkantuley','#ffe890']);else if(B.coverHero>0)tags.push(['kelluaeyu · '+T(B.coverHero),'#ffe890']);if(B.coverPt>0)tags.push(['kelluaen · '+T(B.coverPt),'#ffe890']);
-  if(S.flags&&S.flags.ky_kom&&!B.kuku)tags.push([B.komUsed?(en?'Trawün -iñ: used':'Trawün -iñ: ya usado'):(en?'Trawün -iñ: ready (once)':'Trawün -iñ: listo (1 vez)'),B.komUsed?'#a8a0b8':'#a8e8b0']);
+  if(S.flags&&S.flags.ky_kom&&!B.kuku)tags.push([B.komUsed?(en?'the lof (-iñ): used':'el lof (-iñ): ya vino'):(en?'the lof (-iñ): ready, in Call':'el lof (-iñ): listo, en Llamar'),B.komUsed?'#a8a0b8':'#a8e8b0']);
   /* Dec 12: the panel sat under the hero's, right over Liwen's and the hero's heads. Now it is a compact strip on the top row,
      to the left of the hero's panel: her name, a life bar and the tags, so nothing covers the party */
   if(B._wantTags){B._tags=tags;return}
