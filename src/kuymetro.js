@@ -260,11 +260,45 @@ function kmRaiseAnim(done){
   const rain=[];for(let i=0;i<150;i++)rain.push([hh(i,90)*W,hh(i,91)*H]);
   const dust=[],rocks=[],oaths=[],fall=[];
   try{playSong('kfDread');sfx('charge')}catch(e){}
+  /* the shots: Gemini's keyframes where they exist (art/kuyfi/ilu_rise_0N), the live giant in between.
+     01-02 under the street, 03-04 the street and the glass towers, then live from the pull-back (the hands land on the hills), then 06 above the clouds.
+     05 (the arms on the hills) is not used: it shows the two watching from a lookout, but they are still on the platform. */
+  const PIC={};for(const q of ['01','02','03','04','06']){const im=pan('ilu_rise_'+q);if(im)PIC[q]=im}
+  const FH=Math.min(H,W*9/16),FW=FH*16/9,FX=(W-FW)/2,FY=(H-FH)/2;
+  const SEG=[];
+  if(PIC['01']||PIC['02']){if(PIC['01'])SEG.push({pic:'01',d:130,mv:'push',fx:.72,fy:.42});if(PIC['02'])SEG.push({pic:'02',d:125,mv:'shake',fx:.62,fy:.35,boom:1})}else SEG.push({ug:1,d:UG});
+  const early=!!(PIC['03']||PIC['04']);
+  if(PIC['03'])SEG.push({pic:'03',d:135,mv:'up',boom:1,sh:3});
+  if(PIC['04'])SEG.push({pic:'04',d:135,mv:'up',z:1.3,sh:5,deb:1,boom:1});
+  {const L0=early?300:0,L1=PIC['06']?700:EX;SEG.push({live:1,from:L0,d:L1-L0,last:!PIC['06']})}
+  if(PIC['06'])SEG.push({pic:'06',d:240,mv:'up',z:1.16,fin:1});
+  let TOT=0;for(const q of SEG){q.t0=TOT;TOT+=q.d}
   const t0=performance.now();let last=-1;
   (function frame(){if(fin)return;const T=(performance.now()-t0)/16.667;const step=Math.floor(T)!==last;last=Math.floor(T);
     c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
-    if(T<UG)under(T,step);else above(T-UG,step);
-    if(T>=UG+EX)return end();requestAnimationFrame(frame)})();
+    let i=0;while(i<SEG.length-1&&T>=SEG[i].t0+SEG[i].d)i++;const sg=SEG[i],lt=T-sg.t0,nx=SEG[i+1],XF=sg.live?40:18;
+    drawSeg(sg,lt,1,step);
+    if(nx&&nx.pic&&lt>sg.d-XF)drawSeg(nx,0,(lt-(sg.d-XF))/XF,false);                 // each picture dissolves into the next
+    if(nx&&nx.live&&!sg.live&&lt>sg.d-20){c.fillStyle='rgba(248,242,255,'+cl((lt-(sg.d-20))/20,0,1)+')';c.fillRect(0,0,W,H)}   // into the live part through white
+    if(T>=TOT)return end();requestAnimationFrame(frame)})();
+  /* Gemini's keyframes, letterboxed 16:9, each with its own camera move */
+  function drawSeg(sg,lt,al,step){if(sg.ug)return under(lt,step);if(sg.live)return above(sg.from+lt,step,lt,sg);
+    const im=PIC[sg.pic],k=cl(lt/sg.d,0,1),e=ease(k);
+    c.fillStyle=al>=1?'#000':'rgba(0,0,0,'+al+')';if(al>=1)c.fillRect(0,0,W,H);else{c.fillRect(0,0,W,FY);c.fillRect(0,FY+FH,W,H-FY-FH)}
+    let z=1.04,ax=.5,ay=.5;if(sg.mv==='push'){z=lerp(1.02,1.15,e);ax=lerp(.5,sg.fx,e);ay=lerp(.5,sg.fy,e)}else if(sg.mv==='shake'){z=lerp(1.13,1.04,e);ax=sg.fx;ay=sg.fy}else if(sg.mv==='up'){z=sg.z||1.24;ay=lerp(1,0,e)}
+    const sc=Math.max(FW/im.naturalWidth,FH/im.naturalHeight)*z,w=im.naturalWidth*sc,h=im.naturalHeight*sc,amp=(sg.sh||0)+(sg.mv==='shake'?14*(1-k):0);
+    c.save();c.beginPath();c.rect(FX,FY,FW,FH);c.clip();c.globalAlpha=al;c.drawImage(im,FX+(FW-w)*ax+(Math.random()-.5)*amp,FY+(FH-h)*ay+(Math.random()-.5)*amp,w,h);c.globalAlpha=1;
+    if(al>=1){
+      if(step){const fl=Math.floor(lt);if(fl===0&&sg.boom)try{sfx('shatter')}catch(e){}if(fl%45===20&&!sg.fin)try{sfx('bad')}catch(e){}
+        if(sg.deb)for(let j=0;j<3;j++)fall.push([FX+Math.random()*FW,FY-10,3+Math.random()*4,3+Math.random()*7,Math.random()<.5]);
+        for(const d of fall){d[1]+=d[2];d[2]+=.3}while(fall.length&&fall[0][1]>H)fall.shift()}
+      for(const d of fall){c.fillStyle=d[4]?'rgba(180,220,255,.8)':'#3a3644';c.fillRect(d[0],d[1],d[3],d[3]*(d[4]?1.8:1))}
+      if(sg.mv==='shake'&&lt<14){c.fillStyle='rgba(240,225,255,'+(.75*(1-lt/14))+')';c.fillRect(FX,FY,FW,FH)}}
+    c.restore();
+    if(al>=1){c.drawImage(KRC.vig,0,0);
+      if(sg.fin){if(k>.35){const bh=FH*.11;c.globalAlpha=cl((k-.35)*5,0,1);c.fillStyle='rgba(8,6,18,.72)';c.fillRect(FX,FY+FH-bh,FW,bh);c.fillStyle='#f3ead2';c.font='bold '+Math.round(FH*.06)+'px serif';c.textAlign='center';c.textBaseline='middle';
+          c.fillText('Fütra Langümkewünfe',W/2,FY+FH-bh/2);c.globalAlpha=1}
+        if(k>.8){c.fillStyle='rgba(246,240,255,'+cl((k-.8)*5,0,1)+')';c.fillRect(0,0,W,H)}}}}
   /* ---------- under the street ---------- */
   function under(T,step){const sh=T<60?2:T<120?2+(T-60)*.15:12,shx=(Math.random()-.5)*sh,shy=(Math.random()-.5)*sh;
     if(step&&T>50&&Math.floor(T)%38===0)try{sfx('bad')}catch(e){}
@@ -294,7 +328,7 @@ function kmRaiseAnim(done){
     c.drawImage(KRC.vig,0,0);
     if(T>138){c.fillStyle='rgba(248,242,255,'+cl((T-138)/28,0,1)+')';c.fillRect(0,0,W,H)}}
   /* ---------- above it: the city ---------- */
-  function above(Te,step){
+  function above(Te,step,lt,sg){
     const a=ease((Te-10)/600),b=ease((Te-40)/620),cm={x:lerp(60,-50,a),y:lerp(-5,-330,b),z:TZ-lerp(1100,4800,a),hz:lerp(.86,.58,ease(Te/560))};
     const Rr=1080*(1-eout(Te/520));                                  // how far below the street the giant still is
     const arm=Te<470?AUP:Te<560?lerp(AUP,AF,Math.pow((Te-470)/90,2)):AF+.035*Math.sin((Te-560)*.35)*Math.exp(-(Te-560)/22);
@@ -364,8 +398,8 @@ function kmRaiseAnim(done){
     /* rain, light; the vignette; the name; white */
     c.strokeStyle='rgba(170,180,220,.16)';c.lineWidth=1.5;c.beginPath();for(const r of rain){if(step){r[1]+=34;r[0]+=7;if(r[1]>H){r[1]-=H+40;r[0]=Math.random()*W}}c.moveTo(r[0],r[1]);c.lineTo(r[0]-7,r[1]-30)}c.stroke();
     c.drawImage(KRC.vig,0,0);
-    if(Te<34){c.fillStyle='rgba(248,242,255,'+(1-Te/34)+')';c.fillRect(0,0,W,H)}
-    if(Te>600&&Te<770){const bh=H*.08;c.globalAlpha=cl((Te-600)/30,0,1);c.fillStyle='rgba(8,6,18,.72)';c.fillRect(0,H-bh,W,bh);c.fillStyle='#f3ead2';c.font='bold '+Math.round(H*.042)+'px serif';c.textAlign='center';c.textBaseline='middle';
+    if(lt<34){c.fillStyle='rgba(248,242,255,'+(1-lt/34)+')';c.fillRect(0,0,W,H)}
+    if(sg.last&&Te>600&&Te<770){const bh=H*.08;c.globalAlpha=cl((Te-600)/30,0,1);c.fillStyle='rgba(8,6,18,.72)';c.fillRect(0,H-bh,W,bh);c.fillStyle='#f3ead2';c.font='bold '+Math.round(H*.042)+'px serif';c.textAlign='center';c.textBaseline='middle';
       c.fillText('Fütra Langümkewünfe',W/2,H-bh/2);c.globalAlpha=1}
-    if(Te>720){c.fillStyle='rgba(246,240,255,'+cl((Te-720)/50,0,1)+')';c.fillRect(0,0,W,H)}}
+    if(sg.last&&Te>720){c.fillStyle='rgba(246,240,255,'+cl((Te-720)/50,0,1)+')';c.fillRect(0,0,W,H)}}
 }

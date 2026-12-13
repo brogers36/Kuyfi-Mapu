@@ -168,3 +168,10 @@ Brandon: the tower in the rise animation should look like the actual tower and m
 - Above (about 13 s): a pinhole camera starts on the street and pulls back and up over ~700 buildings at real depths, street lights, the Andes; the giant rises out of the crater with its arms raised, dust and stones off its sides, a shock ring that knocks out lights; the arms swing down onto Santa Lucía and San Cristóbal (placed under where the fingertips land); the spheres gather; the oaths stream off the crown; the name; white.
 - Of the six Gemini keyframes only ilu_rise_01/02 (under the street) are still used, optionally; the doc is cut to those two.
 - Checked: frames reviewed; metro play-through to kx1 passes; ~40 fps in the headless test browser.
+
+## Brandon's six keyframes in (Dec 13)
+From Kuyfi_Mapu_La_Torre_Sube_Keyframes.docx (1400x787 each) -> art/kuyfi/ilu_rise_01..06.png; 01-04 and 06 packed at full width (tools/kuyfi_panels.py WIDE).
+The rising now cuts: 01 push-in on Ngoymatulfe -> 02 the floor splits (shake, flash) -> 03 the street (tilt up) -> 04 the glass towers (tilt up, falling glass) -> white -> live giant from mid-rise (camera pulling back, the arms land on the hills, the oaths) -> dissolve to 06 above the clouds (tilt up, the name) -> white. About 19 s, skippable. Painted shots letterboxed 16:9.
+05 is kept in art/ but not used: it shows the hero and the kuku watching from a lookout above the city while the story has them still on the platform; the live shot covers that moment.
+Missing pictures fall back shot by shot (no 01/02: the drawn platform; no 03/04: live from the street; no 06: live to the end).
+Checked: frames reviewed, metro play-through to kx1, 65 checkpoints BAD 0.
