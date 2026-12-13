@@ -184,7 +184,7 @@ function kyDrawPartner(c){const pt=B&&B.pt;if(!pt)return;
   /* with the new graphics, Liwen wears the new-art battle figure of a heroine the player did not choose, re-dyed teal, so she has the hero's polish and size */
   if(typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY){const base=heroLook()==='ayelen'?'millaray':'ayelen';
     if(GEMI.pc[base]){const key='KYPT'+base;if(!CCACHE[key])CCACHE[key]=kyDye(ctCharSpriteBig(base,'left',0));cvs=CCACHE[key]}}
-  const hw=cvs.width,hh=cvs.height,x=LW-88+(B.intro>0?Math.round(B.intro*1.2):0),base=130;
+  const hw=cvs.width,hh=cvs.height,x=LW-88+(B.intro>0?Math.round(B.intro*1.2):0),base=136;   /* Dec 12: six lower, so her head clears the hero's panel */
   if(pt.hit>0)pt.hit--;
   ell(c,x+hw/2,base,hw*.46,3,'rgba(0,0,14,.34)');
   c.save();if(pt.hp<=0)c.globalAlpha=.35;if(pt.hit&&frame%6<3)c.globalAlpha=.5;
@@ -205,11 +205,13 @@ function kyDrawPanel(c,px,py,pw){const pt=B&&B.pt;if(!pt)return;const en=S.gloss
   if(B.promise)tags.push(['-a-: '+kyAF(B.promise.r,B.promise.e)+(en?' (next turn)':' (próximo turno)'),'#ffe890']);
   if(B.coverHero>0)tags.push(['kelluaeyu · '+T(B.coverHero),'#ffe890']);if(B.coverPt>0)tags.push(['kelluaen · '+T(B.coverPt),'#ffe890']);
   if(S.flags&&S.flags.ky_kom)tags.push([B.komUsed?(en?'-iñ: the lof came':'-iñ: el lof ya vino'):(en?'-iñ: the lof is ready':'-iñ: el lof está listo'),B.komUsed?'#a8a0b8':'#a8e8b0']);
-  const ph=Math.max(16,8+Math.ceil(Math.min(16,Math.ceil(pt.max/HPQ))/8)*8+4)+(tags.length?tags.length*8+2:0);R(c,px-1,py-1,pw+2,ph+2,'#000');ctWin(c,px,py,pw,ph);B.ptBox={x:px,y:py,w:pw,h:ph};
-  const hearts=Math.min(16,Math.ceil(pt.max/HPQ)),hp=Math.max(0,pt.hp),per=8;
-  for(let i=0;i<hearts;i++){const q=Math.max(0,Math.min(4,hp-i*HPQ)),col=i%per,row=Math.floor(i/per);drawHeart(c,px+34+col*8,py+4+row*8,q)}
-  OV.push(()=>{txt(pt.name,px+4,py+11,pt.hp<=0?'#a08080':'#ffffff',10);
-    tags.forEach(([t,cl],i)=>txt(t,px+4,py+22+i*8,cl,8))})}
+  /* Dec 12: the panel sat under the hero's, right over Liwen's and the hero's heads. Now it is a compact strip on the top row,
+     to the left of the hero's panel: her name, a life bar and the tags, so nothing covers the party */
+  pw=92;px=px-pw-4;py=4;
+  const ph=14+(tags.length?tags.length*8+1:0);R(c,px-1,py-1,pw+2,ph+2,'#000');ctWin(c,px,py,pw,ph);B.ptBox={x:px,y:py,w:pw,h:ph};
+  {const bx=px+34,bw=pw-40,k=Math.max(0,Math.min(1,pt.hp/pt.max));R(c,bx-1,py+4,bw+2,6,'#181018');R(c,bx,py+5,bw,4,'#3a1a20');R(c,bx,py+5,Math.round(bw*k),4,k>.3?'#e04848':'#ff8040');R(c,bx,py+5,Math.round(bw*k),1,'#ff9a9a')}
+  OV.push(()=>{txt(pt.name,px+4,py+10,pt.hp<=0?'#a08080':'#ffffff',10);
+    tags.forEach(([t,cl],i)=>txt(t,px+4,py+19+i*8,cl,8))})}
 /* small tags under each wekufü: read (and for how long), hidden, distracted, frightened, grounded */
 function kyEnemyTags(e,x,y,left){if(!B||e.dead||e.hp<=0)return;const en=S.gloss==='en',t=[];
   if(e.read>0)t.push(['kimün '+e.read,'#ffe890']);if(e.hidden)t.push([en?'hidden':'escondido','#c0b8ff']);if(e.stun)t.push([en?'distracted':'distraído','#a8e8b0']);
