@@ -1,0 +1,46 @@
+Kuyfi Mapu · Ayelen and Kallfürüngi carrying the kuku · prompts for Gemini (Dec 13)
+References: docs/refs_subida/.
+
+==============================================================================
+climb_hero_kuku_ayelen · Ayelen climbing with the kuku on the back
+==============================================================================
+Attach: climb_alone_ayelen.png, ref_kuku.png, kuku_on_back_example.png
+
+Three pictures are attached.
+1. climb_alone_ayelen.png is the sheet to REDRAW. It shows Ayelen: a girl with long black hair down her back, a red headband tied at the back of her head with its two ends hanging, a dark navy dress to the calves, brown boots, a small brown bag at her hip. Twelve poses, seen from behind.
+2. ref_kuku.png is the kuku: a small old Mapuche woman, white hair in a bun, a dark purple dress and shawl.
+3. kuku_on_back_example.png shows only HOW she is carried and how big she is. The climber in that picture is a different person: do not copy that climber's clothes, hair or colours.
+
+TASK: Redraw climb_alone_ayelen.png exactly as it is, the same twelve poses in the same twelve places, the same character, the same clothes, the same colours, the same size, and add ONE thing: the kuku tied on Ayelen's back.
+
+THE CLIMBER MUST STAY AYELEN: a girl with long black hair down her back, a red headband tied at the back of her head with its two ends hanging, a dark navy dress to the calves, brown boots, a small brown bag at her hip. Do not change the climber into anyone else. No blue tunic. Check every one of the twelve cells against climb_alone_ayelen.png before you finish.
+
+THE KUKU, the same in all twelve cells: tied on with a wide woven sash that crosses Ayelen's back and chest, her arms round Ayelen's shoulders, her white bun and face visible beside Ayelen's head, turned a little to one side, singing (two or three small gold notes near her). She is small: her head is smaller than Ayelen's, and she covers the middle of the back, not the legs. She hides part of Ayelen's back and hair, which is fine, but Ayelen's headband, arms, legs and clothes must still be seen.
+
+LAYOUT (unchanged from climb_alone_ayelen.png): 4 columns x 3 rows of equal cells, one figure per cell, centred, the same size in every cell.
+ROW 1: climbing up, four frames. ROW 2: moving sideways to the left, four frames. ROW 3: clinging still; looking down over one shoulder; struck, one hand torn loose; slipping down with both hands scraping.
+
+STYLE: 16-bit SNES pixel art, crisp hard pixels, a dark one-pixel outline, no blur, no smooth gradients, exactly the finish of climb_alone_ayelen.png.
+BACKGROUND: flat pure magenta (#FF00FF) edge to edge and nothing else. No wall, no ground, no shadow, no text, no grid lines. No magenta or pink inside the figures.
+
+==============================================================================
+climb_hero_kuku_kallfurungi · Kallfürüngi climbing with the kuku on the back
+==============================================================================
+Attach: climb_alone_kallfurungi.png, ref_kuku.png, kuku_on_back_example.png
+
+Three pictures are attached.
+1. climb_alone_kallfurungi.png is the sheet to REDRAW. It shows Kallfürüngi: a boy with short black hair, a white headband with its ends hanging at the back, a dark navy tunic edged with white bands, dark trousers, brown boots, a brown strap across his back. Twelve poses, seen from behind.
+2. ref_kuku.png is the kuku: a small old Mapuche woman, white hair in a bun, a dark purple dress and shawl.
+3. kuku_on_back_example.png shows only HOW she is carried and how big she is. The climber in that picture is a different person: do not copy that climber's clothes, hair or colours.
+
+TASK: Redraw climb_alone_kallfurungi.png exactly as it is, the same twelve poses in the same twelve places, the same character, the same clothes, the same colours, the same size, and add ONE thing: the kuku tied on Kallfürüngi's back.
+
+THE CLIMBER MUST STAY KALLFÜRÜNGI: a boy with short black hair, a white headband with its ends hanging at the back, a dark navy tunic edged with white bands, dark trousers, brown boots, a brown strap across his back. Do not change the climber into anyone else. No blue tunic. Check every one of the twelve cells against climb_alone_kallfurungi.png before you finish.
+
+THE KUKU, the same in all twelve cells: tied on with a wide woven sash that crosses Kallfürüngi's back and chest, her arms round Kallfürüngi's shoulders, her white bun and face visible beside Kallfürüngi's head, turned a little to one side, singing (two or three small gold notes near her). She is small: her head is smaller than Kallfürüngi's, and she covers the middle of the back, not the legs. She hides part of Kallfürüngi's back and hair, which is fine, but Kallfürüngi's headband, arms, legs and clothes must still be seen.
+
+LAYOUT (unchanged from climb_alone_kallfurungi.png): 4 columns x 3 rows of equal cells, one figure per cell, centred, the same size in every cell.
+ROW 1: climbing up, four frames. ROW 2: moving sideways to the left, four frames. ROW 3: clinging still; looking down over one shoulder; struck, one hand torn loose; slipping down with both hands scraping.
+
+STYLE: 16-bit SNES pixel art, crisp hard pixels, a dark one-pixel outline, no blur, no smooth gradients, exactly the finish of climb_alone_kallfurungi.png.
+BACKGROUND: flat pure magenta (#FF00FF) edge to edge and nothing else. No wall, no ground, no shadow, no text, no grid lines. No magenta or pink inside the figures.
