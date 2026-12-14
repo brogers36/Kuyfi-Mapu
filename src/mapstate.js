@@ -166,9 +166,10 @@ function gpix(gx,gy,f,gov){
   if(g==='"'&&CT){const u=gx%8,v=gy%8,ox=(gx>>3)%2?1:0,d=Math.hypot(u-3.5-ox*.5,v-4);if(d>3.9)return ctGrass(gx,gy);if(d>3.2)return PL.G0;
     if(h2(GFN(gx),GFN(gy),77)<.07&&d<2.8)return PL.FY;const leaf=Math.floor(u*2+v+((gx>>3)*3))%4;return leaf===0?PL.G0:(u+v<6?PL.G3:leaf===1?PL.G1:PL.G2)}
   if(g==='"'){const u=gx%8,v=gy%8,d=Math.hypot(u-3.5,v-3.5);if(d>3.6)return PL.G2;if(d>2.9)return PL.G0;if(u+v<5&&d<2.4)return PL.G3;if((u===3||u===4)&&(v===3||v===4))return PL.G0;return PL.G1}
-  if(g==='_'){const u=gx%8,v=gy%8;let col=(u===7||v===7)?PL.C1:(u===0||v===0)?PL.C3:(h2(gx>>3,gy>>3,4)<.25?PL.CD:PL.C2);
+  if(g==='_'){const u=gx%8,v=gy%8,fu=(u+8)%8,fv=(v+8)%8,fine=GS>1;   // on the 2x ground gx is fractional: the slab joints are drawn as one fine pixel (they had vanished, leaving only the dark slabs)
+    let col=(fine?(fu>=7.5||fv>=7.5):(u===7||v===7))?PL.C1:(fine?(fu<.5||fv<.5):(u===0||v===0))?PL.C3:(h2(gx>>3,gy>>3,4)<.25?PL.CD:PL.C2);
     if(gAt(tx,ty-1)==='%'&&ly<4)col=lerp3(col,[10,6,4],.45);return col}
-  if(g==='%'){return ((gx>>2)+(gy>>2))%2&&(gx%4===0||gy%4===0)?PL.C1:PL.C0}
+  if(g==='%'){if(GS>1){const fu=(gx%4+4)%4,fv=(gy%4+4)%4;return ((gx>>2)+(gy>>2))%2&&(fu<.5||fv<.5)?PL.C1:PL.C0}return ((gx>>2)+(gy>>2))%2&&(gx%4===0||gy%4===0)?PL.C1:PL.C0}
   return PL.S2;
 }
 function wdep(gx,gy){const fx=(gx-8)/16,fy=(gy-8)/16,x0=Math.floor(fx),y0=Math.floor(fy),ax=fx-x0,ay=fy-y0;

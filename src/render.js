@@ -1057,7 +1057,7 @@ function loopBody(ts){
   }
   if(!steps)return;
   OV=[];BUBR=[];
-  setHD(mode==='map'&&M&&typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY?2:1);   // the overworld at twice the resolution (src/kuyhd.js)
+  setHD(((mode==='map'&&M)||(mode==='battle'&&B))&&typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY?2:1);   // the overworld and battles at twice the resolution (src/kuyhd.js, src/kuybattle2x.js)
   if(mode==='map'&&M)renderMap();
   else if(mode==='battle'&&B){renderBattle();if(B.lanScene){OV=[];drawLanScene(lx,B.lanScene)}}
   else if(mode==='palin'&&PG)renderPalin(lx);

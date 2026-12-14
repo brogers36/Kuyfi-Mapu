@@ -5,7 +5,8 @@
    1) People. Each look's walk sheet at 2x (KYOW, src/kuyowart.js, from Gemini's ow_<look> sheets: down / left / up,
       four frames each, tools/kuyfi_ow.py) when it exists. Until then, standing still, the 2x cutscene body that every
       NPC already has (GEMI.cc, 36 x 64, the same drawing); walking, the classic frames, so a walk never mixes
-      the two. The hero and Liwen, who are nearly always walking, wait for their walk sheets. Seated people, Liwen and Nawel keep their own sprites.
+      the two. The four heroes have their walk sheets; Liwen uses the sheet of the heroine the player did not choose,
+      re-dyed as on the classic map (src/kuyworld.js). Seated people keep their own sprites.
    2) Wekufü wandering the map: built from their battle art at twice the scale instead of shrunk to a tile and a half.
    Same position, same height, same shadow as the classic sprites; only the detail changes.
    ============================================================ */

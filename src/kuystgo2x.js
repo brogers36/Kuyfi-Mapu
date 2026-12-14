@@ -129,7 +129,9 @@ function sgFilterRows(cv){const c=cv.getContext('2d'),w=cv.width,h=cv.height,id=
     if(g>r*1.06&&g>b*1.06){const p=i>>2,sp=kcH(p%w,(p/w)|0)<.012;d[i]=sp?120:6+L*26;d[i+1]=sp?255:36+L*96;d[i+2]=sp?240:46+L*104;continue}
     d[i]=8+L*52;d[i+1]=12+L*58;d[i+2]=30+L*96}
   c.putImageData(id,0,0)}
-function kcGround2(cv,f){const c=cv.getContext('2d'),w=M.w,h=M.h,at=(x,y)=>x<0||y<0||x>=w||y>=h?'':M.rows[y][x],q=.5;
+/* 'c' is a parked vehicle; the night filter drew a crossing under each one. On the 2x ground a parked car stands on plain
+   road (Brandon, Dec 14: "stop the crosswalk stripes drawing under parked cars") */
+function kcGround2(cv,f){const c=cv.getContext('2d'),w=M.w,h=M.h,at=(x,y)=>{if(x<0||y<0||x>=w||y>=h)return'';const ch=M.rows[y][x];return ch==='c'?(M.indoor?'_':'='):ch},q=.5;
   c.save();c.setTransform(2,0,0,2,0,0);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const ch=at(x,y),X=x*T,Y=y*T;
     if(ch===','){c.fillStyle='rgba(0,0,8,.35)';c.fillRect(X,Y,T,T);c.fillStyle='rgba(0,225,255,.13)';if(x%2===0)c.fillRect(X,Y,q,T);if(y%2===0)c.fillRect(X,Y,T,q);

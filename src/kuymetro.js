@@ -95,17 +95,18 @@ MAPS.kf_calle.metroGate={x:31,y:6,w:2,to:'kf_metro',tx:12,ty:10};
 MAPS.kf_feria.metroGate={x:7,y:3,w:2,to:'kf_m1',tx:3,ty:9};
 MAPS.kf_torres.metroGate={x:19,y:6,w:2,to:'kf_m1',tx:28,ty:10};   // back down the emergency stairs
 /* ---- how it looks: drawn once per map on the ground, and live over it ---- */
-{const _kg=kcGround;kcGround=function(cv,f){const r=_kg.apply(this,arguments);if(!M||!M.indoor)return r;const c=cv.getContext('2d'),w=M.w,h=M.h,at=(x,y)=>x<0||y<0||x>=w||y>=h?'%':M.rows[y][x];
+{const _kg=kcGround;kcGround=function(cv,f){const r=_kg.apply(this,arguments);if(!M||!M.indoor)return r;const c=cv.getContext('2d'),w=M.w,h=M.h,at=(x,y)=>x<0||y<0||x>=w||y>=h?'%':M.rows[y][x],q=cv.width===w*T*2?.5:1;   // q: a hairline, half a pixel on the 2x ground (src/kuystgo2x.js)
   /* pillars: a column of light on each */
   for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++)if(at(x,y)==='%'&&at(x-1,y)!=='%'&&at(x+1,y)!=='%'){const X=x*T,Y=y*T,n=KC_NEON[(x+y)%2];
-    c.fillStyle='#0c0e1e';c.fillRect(X+2,Y-6,T-4,T+6);c.fillStyle='rgba('+n.join(',')+',.9)';c.fillRect(X+5,Y-4,2,T+2);c.fillRect(X+9,Y-4,2,T+2);c.fillStyle='rgba('+n.join(',')+',.18)';c.fillRect(X,Y-8,T,T+10)}
+    c.fillStyle='#0c0e1e';c.fillRect(X+2,Y-6,T-4,T+6);c.fillStyle='rgba('+n.join(',')+',.9)';c.fillRect(X+5,Y-4,2,T+2);c.fillRect(X+9,Y-4,2,T+2);c.fillStyle='rgba('+n.join(',')+',.18)';c.fillRect(X,Y-8,T,T+10);
+    if(q<1){c.fillStyle='rgba(255,255,255,.6)';c.fillRect(X+5.5,Y-4,q,T+2);c.fillRect(X+9.5,Y-4,q,T+2);c.fillStyle='rgba('+n.join(',')+',.45)';c.fillRect(X+2,Y-6,q,T+6);c.fillRect(X+T-2.5,Y-6,q,T+6);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(X+2,Y-6,T-4,q)}}
   /* the track pit: dark, two rails, sleepers, a lit footbridge */
   if(M.rails){const [y0,y1,x0,x1]=M.rails,Y0=y0*T,Y1=(y1+1)*T;c.fillStyle='#03030a';c.fillRect(x0*T,Y0,(x1-x0+1)*T,Y1-Y0);
-    for(let x=x0*T;x<(x1+1)*T;x+=6){c.fillStyle='#1a1626';c.fillRect(x,Y0+10,4,Y1-Y0-20)}
-    for(const ry of [Y0+14,Y1-14]){c.fillStyle='#46506a';c.fillRect(x0*T,ry,(x1-x0+1)*T,2);c.fillStyle='rgba(90,240,255,.3)';c.fillRect(x0*T,ry+2,(x1-x0+1)*T,1)}
-    c.fillStyle='rgba(255,190,90,.8)';c.fillRect(x0*T,Y0,(x1-x0+1)*T,1);c.fillRect(x0*T,Y1-1,(x1-x0+1)*T,1);
-    if(M.bridge){const [b0,b1]=M.bridge;c.fillStyle='#22263c';c.fillRect(b0*T,Y0,(b1-b0+1)*T,Y1-Y0);c.fillStyle='rgba(90,240,255,.85)';c.fillRect(b0*T,Y0,1,Y1-Y0);c.fillRect((b1+1)*T-1,Y0,1,Y1-Y0);
-      for(let y=Y0;y<Y1;y+=4){c.fillStyle='rgba(90,240,255,.12)';c.fillRect(b0*T+1,y,(b1-b0+1)*T-2,1)}}
+    for(let x=x0*T;x<(x1+1)*T;x+=6){c.fillStyle='#1a1626';c.fillRect(x,Y0+10,4,Y1-Y0-20);if(q<1){c.fillStyle='#2a2438';c.fillRect(x,Y0+10,4,q)}}
+    for(const ry of [Y0+14,Y1-14]){c.fillStyle='#46506a';c.fillRect(x0*T,ry,(x1-x0+1)*T,2);if(q<1){c.fillStyle='#9aa6c4';c.fillRect(x0*T,ry,(x1-x0+1)*T,q)}c.fillStyle='rgba(90,240,255,.3)';c.fillRect(x0*T,ry+2,(x1-x0+1)*T,q)}
+    c.fillStyle='rgba(255,190,90,.8)';c.fillRect(x0*T,Y0,(x1-x0+1)*T,q);c.fillRect(x0*T,Y1-q,(x1-x0+1)*T,q);
+    if(M.bridge){const [b0,b1]=M.bridge;c.fillStyle='#22263c';c.fillRect(b0*T,Y0,(b1-b0+1)*T,Y1-Y0);c.fillStyle='rgba(90,240,255,.85)';c.fillRect(b0*T,Y0,q,Y1-Y0);c.fillRect((b1+1)*T-q,Y0,q,Y1-Y0);
+      for(let y=Y0;y<Y1;y+=4*q){c.fillStyle='rgba(90,240,255,.12)';c.fillRect(b0*T+1,y,(b1-b0+1)*T-2,q)}}
     if(M.tunnel){const g=c.createLinearGradient((x1-3)*T,0,(x1+1)*T,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,1)');c.fillStyle=g;c.fillRect((x1-3)*T,Y0,4*T,Y1-Y0)}}
   return r}}
 {const _ko=kcOver;kcOver=function(c){const r=_ko.apply(this,arguments);if(!M||!M.indoor)return r;const cx=CAM.x,cy=CAM.y-VY;
@@ -118,8 +119,12 @@ MAPS.kf_torres.metroGate={x:19,y:6,w:2,to:'kf_m1',tx:28,ty:10};   // back down t
     if(S.flags.ky_raised){const X=(x1-4)*T-cx,Y=y0*T-cy-8,W2=5*T,H2=(y1-y0+1)*T+16;const g=c.createLinearGradient(0,Y,0,Y+H2);g.addColorStop(0,'rgba(190,120,255,.55)');g.addColorStop(1,'rgba(190,120,255,.08)');c.fillStyle='#05030a';c.fillRect(X,Y,W2,H2);c.fillStyle=g;c.fillRect(X+8,Y,W2-16,H2);
       for(let k=0;k<9;k++){c.fillStyle='#2a2838';c.fillRect(X+((k*29)%W2),Y+H2-6-((k*7)%10),6+(k%3)*3,4+(k%2)*3)}}}
   /* the line map: a lit line, stations as rings, and where the names should be, nothing */
-  if(M.linemap){const [lx0,ly,lw]=M.linemap,X=lx0*T-cx,Y=ly*T-cy+3;if(X>-lw*T&&X<LW){c.fillStyle='rgba(6,6,16,.92)';c.fillRect(X,Y,lw*T,11);c.strokeStyle='rgba(90,240,255,.8)';c.strokeRect(X+.5,Y+.5,lw*T-1,10);
-    c.fillStyle='rgba(255,80,200,.95)';c.fillRect(X+6,Y+5,lw*T-12,1);for(let k=0;k<9;k++){const sx=X+8+k*((lw*T-16)/8);c.fillStyle=k===4?'#ffe890':'#f4fbff';c.fillRect(Math.round(sx)-1,Y+4,3,3);if((frame>>5)%9===k){c.fillStyle='rgba(255,232,144,.5)';c.fillRect(Math.round(sx)-3,Y+2,7,7)}}}}
+  if(M.linemap){const [lx0,ly,lw]=M.linemap,X=lx0*T-cx,Y=ly*T-cy+3,fine=typeof HDK!=='undefined'&&HDK===2;if(X>-lw*T&&X<LW){c.fillStyle='rgba(6,6,16,.92)';c.fillRect(X,Y,lw*T,11);c.strokeStyle='rgba(90,240,255,.8)';
+    if(fine){c.save();c.lineWidth=.5;c.strokeRect(X+.25,Y+.25,lw*T-.5,10.5);c.strokeStyle='rgba(90,240,255,.3)';c.strokeRect(X+1.25,Y+1.25,lw*T-2.5,8.5);c.restore()}else c.strokeRect(X+.5,Y+.5,lw*T-1,10);
+    c.fillStyle='rgba(255,80,200,.95)';c.fillRect(X+6,Y+5,lw*T-12,fine?.5:1);if(fine){c.fillStyle='rgba(255,80,200,.25)';c.fillRect(X+6,Y+4.5,lw*T-12,1.5)}
+    for(let k=0;k<9;k++){const sx=X+8+k*((lw*T-16)/8),lit=(frame>>5)%9===k;
+      if(fine){if(lit){c.fillStyle='rgba(255,232,144,.35)';c.beginPath();c.arc(sx,Y+5.25,3.5,0,6.3);c.fill()}c.fillStyle='#06060f';c.beginPath();c.arc(sx,Y+5.25,1.6,0,6.3);c.fill();c.strokeStyle=k===4?'#ffe890':'#f4fbff';c.lineWidth=.6;c.beginPath();c.arc(sx,Y+5.25,1.6,0,6.3);c.stroke()}
+      else{c.fillStyle=k===4?'#ffe890':'#f4fbff';c.fillRect(Math.round(sx)-1,Y+4,3,3);if(lit){c.fillStyle='rgba(255,232,144,.5)';c.fillRect(Math.round(sx)-3,Y+2,7,7)}}}}}
   return r}}
 /* the turnstile wall is the metro's own colour, not the street's */
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);if(M&&M.indoor&&(id==='kf_metro'||id==='kf_m1'))knWoundArt();return r}}
