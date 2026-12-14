@@ -1,0 +1,100 @@
+Kuyfi Mapu · the landscape at 2x · prompts for Gemini (see docs/Kuyfi_Mapu_paisaje_2x_Gemini.docx)
+
+==============================================================================
+land_tree_koyam.png · The koyam (three variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached approved drawings (the pewen, ruka and rocks already in the game): the same hand, the same density of pixels.
+
+Draw three variants of a koyam (roble, Nothofagus obliqua) in summer, side by side in one wide image, evenly spaced, each in its own third of the image and the same size: a sturdy dark-brown trunk with rough bark, a broad rounded crown of small, finely toothed leaves in olive and fresh green, layered in clumps with light on the upper left and deep shade underneath. Each tree is a little taller than it is wide (about 6 wide to 7 tall), the crown taking the upper two thirds. Vary the three slightly: the lean of the crown, the clumps, a branch showing through. Keep the shapes of ref_tree_koyam (the current trees, at half this detail).
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_tree_koyam_autumn.png · The koyam in autumn (three variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached approved drawings (the pewen, ruka and rocks already in the game): the same hand, the same density of pixels.
+
+Draw the same three koyam trees as in your land_tree_koyam image (attach it too), in exactly the same shapes, but in autumn: the leaves turned gold, amber, orange and a little rust red, some branches beginning to show, a few leaves falling just under the crown. Same size, same layout, side by side in thirds.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_tree_pewen_bare.png · The pewen without snow (three variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached approved drawings (the pewen, ruka and rocks already in the game): the same hand, the same density of pixels.
+
+Draw exactly the same three pewen trees as in the attached ref_approved_pewen_winter (the winter ones already in the game), in the same shapes, sizes and positions, side by side in thirds, but WITHOUT any snow: the tips of the branches in fresh light green where the snow was.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_ruka_3x2_bare.png · The ruka without snow
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached approved drawings (the pewen, ruka and rocks already in the game): the same hand, the same density of pixels.
+
+Draw exactly the same ruka as in the attached ref_approved_ruka_winter (the winter one already in the game), same shape, size, thatch and doorway, but WITHOUT the snow: the top of the dome is golden straw like the rest, a little darker and weathered around the smoke hole.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_ruka_2x2.png · The small ruka
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached approved drawings (the pewen, ruka and rocks already in the game): the same hand, the same density of pixels.
+
+Draw a smaller Mapuche ruka in the same style as the attached ref_approved_ruka_winter but WITHOUT snow: a rounded dome of golden straw thatch in layered bundles, a smoke hole at the top, the thatch down to a low wall of vertical poles, one dark doorway in the middle at the bottom. It is about as wide as it is tall (about 9 wide to 11 tall, a taller dome than the big ruka). Keep the shape of ref_ruka_2x2 (the current small ruka, at half this detail).
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_rock_bare.png · The rocks without snow (two variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached approved drawings (the pewen, ruka and rocks already in the game): the same hand, the same density of pixels.
+
+Draw exactly the same two boulders as in the attached ref_approved_rock_winter (the winter ones already in the game), same shapes, sizes, cracks and lichen, side by side in halves, but WITHOUT the snow: the tops are bare grey stone, lit from the upper left.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_kulon.png · The maqui bushes (two variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached approved drawings (the pewen, ruka and rocks already in the game): the same hand, the same density of pixels.
+
+Draw two maqui bushes (kulon, Aristotelia chilensis) side by side, each in its own half, the same size: a rounded leafy bush of glossy green leaves on a short dark stem, hung with clusters of small dark purple-black berries that stand out clearly. Each is a little taller than wide. Keep the shapes of ref_kulon (the current bushes, at half this detail).
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_pick_diwen.png · The young koyam with digüeñe (two variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached approved drawings (the pewen, ruka and rocks already in the game): the same hand, the same density of pixels.
+
+Draw two young koyam (roble) trees side by side, each in its own half, the same size: a slim trunk with a small rounded green crown, and on the trunk and branches clusters of bright orange, round, honeycomb-textured digüeñe fungi (Cyttaria), clearly visible. Each is taller than wide. Keep the shapes of ref_pick_diwen (the current ones, at half this detail).
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_tree_lafken.png · The coastal trees (three variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached approved drawings (the pewen, ruka and rocks already in the game): the same hand, the same density of pixels.
+
+Draw three variants of a coastal tree of the Mapuche coast (a peumo or boldo), side by side in thirds, the same size: a short sturdy trunk and a full rounded crown of glossy bright green leaves in clumps, lit from the upper left. A little taller than wide (about 6 wide to 7 tall). Keep the shapes of ref_tree_lafken (the current trees, at half this detail).
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_tree_mawida.png · The mountain forest trees (three variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached approved drawings (the pewen, ruka and rocks already in the game): the same hand, the same density of pixels.
+
+Draw three variants of a coihue (Nothofagus dombeyi) of the mountain forest, side by side in thirds, the same size: a straight trunk, a dense crown of small dark, blue-green evergreen leaves in flat layered tiers, deep shadow between the tiers. A little taller than wide (about 6 wide to 7 tall). Keep the shapes of ref_tree_mawida (the current trees, at half this detail).
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_board.png · The notice board
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached approved drawings (the pewen, ruka and rocks already in the game): the same hand, the same density of pixels.
+
+Draw one wooden notice board: a dark green painted slate panel in a brown wooden frame, on two short wooden legs, plain, with NO writing on it (the game writes on it). Wider than tall (about 12 wide to 11 tall). Keep the shape of ref_board (the current one, at half this detail).
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.

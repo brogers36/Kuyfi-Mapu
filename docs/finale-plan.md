@@ -229,3 +229,9 @@ Brandon: NPCs looked blockier than Kewün's (they are pixel-for-pixel the same a
 - src/kuyhd.js: HDLAND (now only k_lof). The ground is rebuilt at 2x (hdBuildGround: gpix on the fine grid, statics through Scale2x, ragged borders redone at the fine size, about 250 ms on load); objects use Gemini's 2x drawings (KYLAND, tools/kuyfi_land.py, boxes in tools/land_boxes.json) or the classic ones through Scale2x.
 - docs/Kuyfi_Mapu_lof_2x_Gemini.docx: the pewen trees (3), the ruka 3x2, the rocks (2).
 - Dec 13 (later): Brandon's three lof drawings are in (art/kuyfi/land_tree_pewen.png, land_ruka_3x2.png, land_rock.png -> src/kuyland.js). The lof pilot is complete: ground, people, pewen, rukas and rocks all at 2x.
+
+## Dec 13: the landscape at 2x everywhere
+- Every map draws its ground at 2x (HDLAND_ALL), built a few rows per frame (the classic ground shows until it is ready; slowest map kv_leufu, about 0.4 s in all); the tower climb keeps its own ground; cyber Santiago is its filtered ground through Scale2x.
+- Objects: KYLAND looks for <key>@<region> first (the lof's snowy pewen, ruka and rocks are @pukem), then <key>, else the classic object through Scale2x. Also tagged now: kulon_*, pick_<style>_*, board.
+- docs/Kuyfi_Mapu_paisaje_2x_Gemini.docx: koyam (summer and autumn @rimu), pewen / ruka / rocks without snow, small ruka, maqui, digüeñe tree, coastal (lafken) and coihue (mawida) trees, the board. Santiago's buildings, lamps and cars, and the animated objects, stay smoothed.
+- Checks: ground build on all 210 maps without errors; 65 checkpoints BAD 0; the tower to the spiral.

@@ -1,8 +1,5 @@
 """Landscape objects at 2x (Dec 13 pilot: the lof) -> src/kuyland.js (KYLAND).
-Input: art/kuyfi/land_<group>.png, Gemini drawings on magenta; a group sheet holds its variants side by side:
-  land_tree_pewen.png  3 trees  -> tree_pewen_0..2
-  land_rock.png        2 rocks  -> rock_0, rock_1
-  land_ruka_3x2.png    1 ruka   -> ruka_3x2
+Input: art/kuyfi/land_<group>.png, Gemini drawings on magenta; a group sheet holds its variants side by side (GROUPS).
 Each drawing is fitted into exactly twice the box of the classic object (tools/land_boxes.json, exported from the game),
 standing on the same ground line and centred the same way, so it takes the classic object's place pixel for pixel.
 Usage: python3 tools/kuyfi_land.py"""
@@ -12,13 +9,21 @@ sys.path.insert(0, os.path.dirname(__file__))
 from kuyfi_sprites import key_out, largest_blob
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 SRC = os.path.join(ROOT, 'art', 'kuyfi'); OUT = os.path.join(ROOT, 'src', 'kuyland.js')
-GROUPS = {'tree_pewen': ['tree_pewen_0', 'tree_pewen_1', 'tree_pewen_2'], 'rock': ['rock_0', 'rock_1'], 'ruka_3x2': ['ruka_3x2']}
+# file land_<name>.png -> the keys of its variants, left to right. A key ending in @<region> is used only in that region
+# (the snowy ones of Pukem, the autumn koyam of Rimü); the plain key everywhere else.
+GROUPS = {
+  'tree_pewen': ['tree_pewen_0@pukem', 'tree_pewen_1@pukem', 'tree_pewen_2@pukem'], 'rock': ['rock_0@pukem', 'rock_1@pukem'], 'ruka_3x2': ['ruka_3x2@pukem'],   # the lof pilot: winter
+  'tree_pewen_bare': ['tree_pewen_0', 'tree_pewen_1', 'tree_pewen_2'], 'rock_bare': ['rock_0', 'rock_1'], 'ruka_3x2_bare': ['ruka_3x2'], 'ruka_2x2': ['ruka_2x2'],
+  'tree_koyam': ['tree_koyam_0', 'tree_koyam_1', 'tree_koyam_2'], 'tree_koyam_autumn': ['tree_koyam_0@rimu', 'tree_koyam_1@rimu', 'tree_koyam_2@rimu'],
+  'tree_lafken': ['tree_lafken_0', 'tree_lafken_1', 'tree_lafken_2'], 'tree_mawida': ['tree_mawida_0', 'tree_mawida_1', 'tree_mawida_2'],
+  'kulon': ['kulon_0', 'kulon_1'], 'pick_diwen': ['pick_diwen_0', 'pick_diwen_1'], 'board': ['board']}
 BOX = json.load(open(os.path.join(HERE, 'land_boxes.json')))
 
 def uri(im):
     b = io.BytesIO(); im.save(b, 'PNG'); return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
 
 def fit(obj, key):
+    key = key.split('@')[0]
     w, h, (x0, y0, x1, y1) = BOX[key]['w'], BOX[key]['h'], BOX[key]['bb']
     bw, bh = (x1 - x0) * 2, (y1 - y0) * 2
     k = min(bw / obj.width, bh / obj.height); W = max(1, round(obj.width * k)); H = max(1, round(obj.height * k))
