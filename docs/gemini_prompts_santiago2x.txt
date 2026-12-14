@@ -1,0 +1,82 @@
+Kuyfi Mapu · Santiago at 2x · prompts for Gemini (see docs/Kuyfi_Mapu_santiago_2x_Gemini.docx)
+
+==============================================================================
+land_lamp.png · The street lamp
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading with two or three tones per colour, crisp clean pixels, no blur, no anti-aliasing haze, no gradients smeared across the background. The setting is Santiago de Chile in a cyberpunk future, at night, in the rain: everything is dark blue steel, graphite and deep violet, lit by neon in exactly three colours, cyan (#5AF0FF), magenta (#FF50C8) and amber (#FFBE5A). Match the finish of the attached ref_scene_calle (the city as it is now in the game, with its new blocks at this detail). The words of the city have been stolen: any sign or screen glows, but is EMPTY, with no letters, numbers or pictures on it.
+
+Draw one street lamp of the future city: a slim dark steel pole on a small square base, rising to a short horizontal arm with a sleek lamp head whose underside is a glowing cyan light strip (the game adds the pool of light on the ground). A thin line of cyan light runs down the pole. Very tall and thin: about 10 wide to 34 tall. Keep the proportions of ref_lamp (the current one, at half this detail).
+
+Background: flat, solid #00FF00 pure green everywhere and nothing else (not magenta: the city uses magenta neon). No ground, no pavement, no shadow on the ground, no puddles, no rain drops, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_stall.png · The market stalls (three variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading with two or three tones per colour, crisp clean pixels, no blur, no anti-aliasing haze, no gradients smeared across the background. The setting is Santiago de Chile in a cyberpunk future, at night, in the rain: everything is dark blue steel, graphite and deep violet, lit by neon in exactly three colours, cyan (#5AF0FF), magenta (#FF50C8) and amber (#FFBE5A). Match the finish of the attached ref_scene_calle (the city as it is now in the game, with its new blocks at this detail). The words of the city have been stolen: any sign or screen glows, but is EMPTY, with no letters, numbers or pictures on it.
+
+Draw three market stalls of a night market of the future, side by side in one wide image, evenly spaced, each in its own third and the same size: a steel frame with a canopy whose front edge is a glowing light strip, cyan for the first, magenta for the second, amber for the third; under it a counter with crates of fruit and vegetables (red apples, oranges, green leaves, corn) lit by a small hanging lamp; on the front of the counter a small blank glowing price screen with NOTHING on it. Each about 20 wide to 25 tall. Keep the proportions of ref_stall.
+
+Background: flat, solid #00FF00 pure green everywhere and nothing else (not magenta: the city uses magenta neon). No ground, no pavement, no shadow on the ground, no puddles, no rain drops, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_shelter.png · The bus shelter
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading with two or three tones per colour, crisp clean pixels, no blur, no anti-aliasing haze, no gradients smeared across the background. The setting is Santiago de Chile in a cyberpunk future, at night, in the rain: everything is dark blue steel, graphite and deep violet, lit by neon in exactly three colours, cyan (#5AF0FF), magenta (#FF50C8) and amber (#FFBE5A). Match the finish of the attached ref_scene_calle (the city as it is now in the game, with its new blocks at this detail). The words of the city have been stolen: any sign or screen glows, but is EMPTY, with no letters, numbers or pictures on it.
+
+Draw one bus shelter of the future: a flat dark steel roof with a cyan light along its edge, two slim posts, tinted glass panels at the back with thin cyan edges, a steel bench inside, and at one side a tall advertising screen that is lit (a soft amber glow) but completely EMPTY: no picture, no words. Wider than tall (about 32 wide to 24 tall). Keep the proportions of ref_shelter.
+
+Background: flat, solid #00FF00 pure green everywhere and nothing else (not magenta: the city uses magenta neon). No ground, no pavement, no shadow on the ground, no puddles, no rain drops, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_car.png · The parked cars (three variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading with two or three tones per colour, crisp clean pixels, no blur, no anti-aliasing haze, no gradients smeared across the background. The setting is Santiago de Chile in a cyberpunk future, at night, in the rain: everything is dark blue steel, graphite and deep violet, lit by neon in exactly three colours, cyan (#5AF0FF), magenta (#FF50C8) and amber (#FFBE5A). Match the finish of the attached ref_scene_calle (the city as it is now in the game, with its new blocks at this detail). The words of the city have been stolen: any sign or screen glows, but is EMPTY, with no letters, numbers or pictures on it.
+
+Draw three small parked electric cars of the future, side by side in thirds, the same size and the same shape, all FACING RIGHT (seen from the side and a little from above): a low rounded body with a glass canopy, a light bar for headlights at the right end and a thin red light bar at the left end, a glowing strip of underglow along the bottom, wheels half hidden. Colours: the first dark red with magenta trim, the second dark blue with cyan trim, the third pale silver with amber trim. Each about 30 wide to 21 tall. Keep the proportions of ref_car.
+
+Background: flat, solid #00FF00 pure green everywhere and nothing else (not magenta: the city uses magenta neon). No ground, no pavement, no shadow on the ground, no puddles, no rain drops, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_moto.png · The parked scooter
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading with two or three tones per colour, crisp clean pixels, no blur, no anti-aliasing haze, no gradients smeared across the background. The setting is Santiago de Chile in a cyberpunk future, at night, in the rain: everything is dark blue steel, graphite and deep violet, lit by neon in exactly three colours, cyan (#5AF0FF), magenta (#FF50C8) and amber (#FFBE5A). Match the finish of the attached ref_scene_calle (the city as it is now in the game, with its new blocks at this detail). The words of the city have been stolen: any sign or screen glows, but is EMPTY, with no letters, numbers or pictures on it.
+
+Draw one small electric scooter of the future, parked, FACING RIGHT: a slim dark body with a cyan light strip, a small round headlight at the right, a seat, two small wheels. Taller than wide (about 14 wide to 21 tall, so draw it a little from the front-side). Keep the proportions of ref_moto.
+
+Background: flat, solid #00FF00 pure green everywhere and nothing else (not magenta: the city uses magenta neon). No ground, no pavement, no shadow on the ground, no puddles, no rain drops, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_bus.png · The bus
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading with two or three tones per colour, crisp clean pixels, no blur, no anti-aliasing haze, no gradients smeared across the background. The setting is Santiago de Chile in a cyberpunk future, at night, in the rain: everything is dark blue steel, graphite and deep violet, lit by neon in exactly three colours, cyan (#5AF0FF), magenta (#FF50C8) and amber (#FFBE5A). Match the finish of the attached ref_scene_calle (the city as it is now in the game, with its new blocks at this detail). The words of the city have been stolen: any sign or screen glows, but is EMPTY, with no letters, numbers or pictures on it.
+
+Draw one long electric city bus of the future, FACING RIGHT, seen from the side and a little from above: a dark graphite body with an amber stripe along it, a long row of windows lit softly from inside (one or two shadowy passengers), a glowing destination screen over the front that is EMPTY, headlights at the right, red lights at the left, wheels half hidden. Long and low: about 48 wide to 21 tall. Keep the proportions of ref_bus.
+
+Background: flat, solid #00FF00 pure green everywhere and nothing else (not magenta: the city uses magenta neon). No ground, no pavement, no shadow on the ground, no puddles, no rain drops, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_metro_stair.png · The metro stairwell
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading with two or three tones per colour, crisp clean pixels, no blur, no anti-aliasing haze, no gradients smeared across the background. The setting is Santiago de Chile in a cyberpunk future, at night, in the rain: everything is dark blue steel, graphite and deep violet, lit by neon in exactly three colours, cyan (#5AF0FF), magenta (#FF50C8) and amber (#FFBE5A). Match the finish of the attached ref_scene_calle (the city as it is now in the game, with its new blocks at this detail). The words of the city have been stolen: any sign or screen glows, but is EMPTY, with no letters, numbers or pictures on it.
+
+Draw one entrance to the metro seen from above and in front: a rectangular stairwell going down into darkness, about six steps lit dimly from the edges, a steel handrail around three sides (left, back and right) with a thin red line along its top, the front side open. Wider than tall (about 32 wide to 18 tall). Keep the proportions of ref_metro_stair.
+
+Background: flat, solid #00FF00 pure green everywhere and nothing else (not magenta: the city uses magenta neon). No ground, no pavement, no shadow on the ground, no puddles, no rain drops, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_metro_totem.png · The metro sign
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading with two or three tones per colour, crisp clean pixels, no blur, no anti-aliasing haze, no gradients smeared across the background. The setting is Santiago de Chile in a cyberpunk future, at night, in the rain: everything is dark blue steel, graphite and deep violet, lit by neon in exactly three colours, cyan (#5AF0FF), magenta (#FF50C8) and amber (#FFBE5A). Match the finish of the attached ref_scene_calle (the city as it is now in the game, with its new blocks at this detail). The words of the city have been stolen: any sign or screen glows, but is EMPTY, with no letters, numbers or pictures on it.
+
+Draw one metro sign: a tall slim dark steel post with, at the top, a square panel glowing red with a plain white capital letter M on it (the only letter allowed in the city, it is the metro's mark), the panel softly lit. Very tall and thin: about 14 wide to 44 tall. Keep the proportions of ref_metro_totem.
+
+Background: flat, solid #00FF00 pure green everywhere and nothing else (not magenta: the city uses magenta neon). No ground, no pavement, no shadow on the ground, no puddles, no rain drops, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_tree_koyam_future.png · The city trees (three variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading with two or three tones per colour, crisp clean pixels, no blur, no anti-aliasing haze, no gradients smeared across the background. The setting is Santiago de Chile in a cyberpunk future, at night, in the rain: everything is dark blue steel, graphite and deep violet, lit by neon in exactly three colours, cyan (#5AF0FF), magenta (#FF50C8) and amber (#FFBE5A). Match the finish of the attached ref_scene_calle (the city as it is now in the game, with its new blocks at this detail). The words of the city have been stolen: any sign or screen glows, but is EMPTY, with no letters, numbers or pictures on it.
+
+Draw three variants of a city oak (koyam) at night in the future city, side by side in thirds, the same size: a dark trunk rising from a small round steel planter ring with a thin cyan light, and a broad rounded crown of small leaves in deep blue-green, lit from inside by a cold teal glow, with a scatter of tiny bright cyan points of light in the leaves (as if the leaves themselves shone). Each a little taller than wide (about 36 wide to 42 tall). Keep the shapes of ref_tree_koyam.
+
+Background: flat, solid #00FF00 pure green everywhere and nothing else (not magenta: the city uses magenta neon). No ground, no pavement, no shadow on the ground, no puddles, no rain drops, no text, no borders. Nothing may touch the edge of the image.
