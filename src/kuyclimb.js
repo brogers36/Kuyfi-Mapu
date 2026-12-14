@@ -120,6 +120,7 @@ function kxDrawStone(c,X,Y,o){const r=(KX.t*.21+o.ph)%6.283;
    squeezed beforehand by the same amount so that it still comes out straight. */
 const KXW={},KX_BOW=18;   // how far the bands bow upward toward the limb's edges: you look at it from a little above
 const kxRad=()=>Math.floor(LW/Math.PI);
+function kxTmpLO(){const q=KXW.lo;if(q&&q[0].width===LO.width&&q[0].height===LO.height)return q;return KXW.lo=mk(LO.width,LO.height)}
 function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk(LW,LH)}
 {const _rm=renderMap;renderMap=function(){
   if(!M||!M.climb||!KX.n||!KX.body)return _rm.apply(this,arguments);
@@ -151,10 +152,10 @@ function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.h
   if(M&&M.climb&&KX.n&&KX.body&&mode==='map'&&c===lx&&KX.hx!=null){try{const cx=KX.cx,cy=KX.cy,hx=KX.hx,R=kxRad(),X0=LW>>1;
     for(const o of KX.hz){const y=kxHzY(o);if(y<o.y0-.6||y>o.y1+.8)continue;const X=o.x*T-cx,Y=Math.round(y*T)-cy+VY;if(X>-T&&X<LW&&Y>-T&&Y<LH)kxDrawStone(c,X,Y,o)}
     if(KX.burst&&KX.burst[2]>0){const q=KX.burst;q[2]--;if(kxReady()&&KXA.burst){const im=KXA.burst;c.globalAlpha=Math.min(1,q[2]/8);c.drawImage(im,q[0]*T-cx+8-(im.width>>1),q[1]*T-cy+VY+4-(im.height>>1));c.globalAlpha=1}}
-    const [av,ac]=kxTmp('a'),[skv]=kxTmp('sky');ac.clearRect(0,0,LW,LH);ac.drawImage(LO,0,0);c.drawImage(skv,0,0);
+    const [av,ac]=kxTmpLO(),[skv]=kxTmp('sky'),K=av.width/LW;ac.clearRect(0,0,av.width,av.height);ac.drawImage(LO,0,0);c.drawImage(skv,0,0);   // av is the frame at its own resolution (2x on the overworld)
     /* in the middle, where the stone hardly turns, four screen columns are copied at once; one at a time only near the edges */
     for(let x=X0-R+1;x<X0+R;){const w=Math.abs(x-X0)<R*.6?4:Math.abs(x-X0)<R*.85?2:1,u0=(x-X0)/R,u1=Math.min(.9999,(x+w-X0)/R),s0=hx+R*Math.asin(u0),s1=hx+R*Math.asin(u1),um=(u0+u1)/2,dy=KX_BOW*(1-Math.sqrt(1-um*um));
-      if(s1>0&&s0<LW){const a=Math.max(0,s0),b2=Math.min(LW,s1);if(b2-a>.2)c.drawImage(av,a,0,b2-a,LH,x+(a-s0)/(s1-s0)*w,-dy,w*(b2-a)/(s1-s0),LH+dy)}x+=w}
+      if(s1>0&&s0<LW){const a=Math.max(0,s0),b2=Math.min(LW,s1);if(b2-a>.2)c.drawImage(av,a*K,0,(b2-a)*K,LH*K,x+(a-s0)/(s1-s0)*w,-dy,w*(b2-a)/(s1-s0),LH+dy)}x+=w}
     if(KX.flash>0){KX.flash--;c.fillStyle='rgba(190,120,255,'+(KX.flash/14*.3)+')';c.fillRect(0,0,LW,LH)}
     kxInset(c)}catch(e){}}
   return _dh.apply(this,arguments)}}

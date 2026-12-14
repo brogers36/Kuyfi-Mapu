@@ -14,11 +14,17 @@ function present(){
   else{upx.imageSmoothingEnabled=false;upx.drawImage(LO,0,0,UP.width,UP.height);ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';ctx.drawImage(UP,0,0,cv.width,cv.height)}
   ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);ctx.imageSmoothingEnabled=false}
 const LO=document.createElement('canvas');LO.width=LW;LO.height=LH;const lx=LO.getContext('2d');lx.imageSmoothingEnabled=false;
+/* Dec 13 (Brandon: "sharpen the sprites in the overworld"): the overworld frame is drawn at twice the resolution (HDK=2), with
+   a 2x transform, so every coordinate stays in game pixels and the tiles and the classic sprites look exactly as before; only
+   the art that has twice the detail (src/kuyhd.js: the people standing, the wekufü wandering) shows it. Battles, titles and
+   cutscenes stay at 1x. */
+let HDK=1;
+function setHD(k){if(k!==HDK||LO.width!==LW*k||LO.height!==LH*k){HDK=k;LO.width=LW*k;LO.height=LH*k}lx.setTransform(k,0,0,k,0,0);lx.imageSmoothingEnabled=false}
 function setView(lw){
   lw=Math.max(256,Math.min(400,Math.round(lw/2)*2));
   if(lw===LW)return false;
   LW=lw;W=LW*2;
-  LO.width=LW;LO.height=LH;lx.imageSmoothingEnabled=false;
+  LO.width=LW*HDK;LO.height=LH*HDK;lx.setTransform(HDK,0,0,HDK,0,0);lx.imageSmoothingEnabled=false;
   cv.width=W;cv.height=H;ctx.imageSmoothingEnabled=false;
   document.getElementById('screen').style.setProperty('--lw',LW);
   if(typeof VIGNC!=='undefined'&&VIGNC)VIGNC=null;

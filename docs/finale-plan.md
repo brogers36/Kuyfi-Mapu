@@ -215,3 +215,10 @@ Brandon: the hero in the time tunnels looked rigid. Cause: the tunnels played th
 - Real fix needs art: docs/Kuyfi_Mapu_viaje_tumble_Gemini.docx asks for tumble_<hero> sheets (4 x 3: panic, spinning, steadying loops). tools/kuyfi_sprites.py cuts tumble_ sheets at one shared scale; the engine prefers them per hero as soon as they exist.
 - Dec 13 (later): Brandon's five tumble_<hero> sheets are in (art/kuyfi/tumble_*.png). Ayelen's clothes are black, as in her main sprites (Brandon, Dec 13): her tumble, fall and both climbing sheets (drawn navy, the fall sheet ochre) were recoloured to black; the originals are kept in docs/refs_tumble/*_before.png. With the real art, kyTumble keeps panic and steadying upright (leaning a fifth of the scene's turn, eased) and lets only the spinning row turn all the way round; the strip flutter is off, since the art has its own streaming hair.
 - Dec 13: Ayelen's prompts (fall, tumble) now describe her black dress.
+
+## Dec 13: the overworld at twice the detail
+Brandon: NPCs looked blockier than Kewün's (they are pixel-for-pixel the same art and renderer; checked). He chose higher-res art.
+- src/core1.js setHD / render.js: the overworld frame is drawn at 2x (LO 2x with a 2x transform); battles, titles, cutscenes 1x. cutart CUTSNAP and the climb's column copy (kuyclimb kxTmpLO) read the 2x frame correctly.
+- src/kuyhd.js: people use their 2x walk sheet (KYOW, src/kuyowart.js from art/kuyfi/ow_<look>.png via tools/kuyfi_ow.py) when it exists; until then, standing still, their 2x cutscene body (GEMI.cc); walking, the classic frames. The hero and Liwen wait for their walk sheets. Nawel already walks at 2x from nawel_walk.png. Wandering wekufü are drawn from their battle art at 2x (enemyCanvasHD).
+- docs/Kuyfi_Mapu_mapa_2x_Gemini.docx: 31 walk-sheet prompts (heroes, kuku, the lof people), refs in docs/refs_ow.
+- Checks: 65 checkpoints BAD 0; the whole tower to the spiral; metro to the climb; no errors.
