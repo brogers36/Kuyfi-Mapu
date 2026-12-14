@@ -73,7 +73,16 @@ function hdGround(wf){if(!hdLandOn()||!LAYERS||!LAYERS[wf])return null;if(!HDG||
 {const _k=rukaCanvas;rukaCanvas=function(bw,bh){const r=_k.apply(this,arguments);if(r&&r.cvs&&!r.cvs._lk)r.cvs._lk='ruka_'+bw+'x'+bh;return r}}
 const HDP=new WeakMap(),KYLANDI={};
 function kyLandIm(k){if(typeof KYLAND==='undefined'||!k||!KYLAND[k])return null;let i=KYLANDI[k];if(!i){i=KYLANDI[k]=new Image();i.src=KYLAND[k]}return i.complete&&i.naturalWidth?i:null}
-function hdProp(cv,lk){if(!cv||!hdLandOn())return null;const k=lk||cv._lk,g=(k&&M.region&&kyLandIm(k+'@'+M.region))||kyLandIm(k);if(g)return g;let q=HDP.get(cv);if(!q){q=sc2xCv(cv);HDP.set(cv,q)}return q}
+/* the lit doorway of a ruka you can enter, drawn at the fine size: the same firelight, banded more finely, the same frame and woven trim */
+function doorway2x(f){const k='dw2x'+f;if(PCACHE[k])return PCACHE[k];const [cv,c]=mk(20,26),id=c.createImageData(20,26),dd=id.data;
+  const C=['#ffe9a8','#f8c060','#c07828','#5a3014'].map(hexRGB),put=(u,v,col)=>{const i=(v*20+u)*4;dd[i]=col[0];dd[i+1]=col[1];dd[i+2]=col[2];dd[i+3]=255};
+  for(let v=0;v<24;v++)for(let u=0;u<20;u++){const X=(u+.5)/2,Y=(v+.5)/2;
+    if(X<1||X>=9){put(u,v,hexRGB('#3a2410'));continue}
+    const d=Math.abs(X-5)/4+(12-Y)/14,t=(BAYER[v&3][u&3]+.5)/16*.12,band=d+t-.06<.55?0:d+t-.06<.8?1:d+t-.06<1.05?2:3;put(u,v,C[band])}
+  for(let v=2;v<22;v++)if(((v>>1)&1)){put(2,v,hexRGB('#8a2a2a'));put(17,v,hexRGB('#1a1a3a'))}
+  c.putImageData(id,0,0);if(f){c.fillStyle='#fff4cc';c.fillRect(8,4,4,14)}return PCACHE[k]=cv}
+{const _d=doorwayCanvas;doorwayCanvas=function(f){const cv=_d.apply(this,arguments);if(cv&&!cv._hd2)cv._hd2=()=>doorway2x(f?1:0);return cv}}
+function hdProp(cv,lk){if(!cv||!hdLandOn())return null;if(cv._hd2)return cv._hd2();const k=lk||cv._lk,g=(k&&M.region&&kyLandIm(k+'@'+M.region))||kyLandIm(k);if(g)return g;let q=HDP.get(cv);if(!q){q=sc2xCv(cv);HDP.set(cv,q)}return q}
 
 /* the ground itself at 2x (replaces the Scale2x of the pilot's first pass): gpix is evaluated on the fine grid (GS=2,
    src/mapstate.js), so edges, curves, dithers and grain come out at the fine size; the walls and fences baked into the

@@ -35,6 +35,29 @@ def fit(obj, key):
     cv.paste(o, (x0 * 2 + (bw - W) // 2, y1 * 2 - H), o)          # centred in the classic box, standing on its bottom line
     return cv
 
+def berries(im):
+    """maqui (Dec 14): the berries are near-black purple and vanish at game size; give them a clear purple and a
+    one-pixel shine on each cluster so a player sees there is something to pick"""
+    px = im.load(); w, h = im.size; mask = set()
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a and b > g + 6 and r >= g - 4 and (r * 3 + g * 6 + b) / 10 < 90: mask.add((x, y))
+    for (x, y) in mask:
+        r, g, b, a = px[x, y]; L = (r * 3 + g * 6 + b) / 10
+        px[x, y] = (95, 40, 140, 255) if L > 45 else (62, 24, 96, 255)
+    seen = set()
+    for pt in sorted(mask, key=lambda q: (q[1], q[0])):
+        if pt in seen: continue
+        st = [pt]; comp = []
+        while st:
+            q = st.pop()
+            if q in seen or q not in mask: continue
+            seen.add(q); comp.append(q); x, y = q; st += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+        if len(comp) >= 2:
+            x, y = min(comp, key=lambda q: (q[1], q[0])); px[x, y] = (196, 150, 232, 255)
+    return im
+
 def main():
     data = {}
     for g, keys in GROUPS.items():
@@ -44,7 +67,9 @@ def main():
         for i, k in enumerate(keys):
             cell = largest_blob(im.crop((i * cw, 0, (i + 1) * cw, H))); bb = cell.getbbox()
             if not bb: print('empty', k); continue
-            data[k] = uri(fit(cell.crop(bb), k)); print(k, 'ok')
+            o = fit(cell.crop(bb), k)
+            if k.startswith('kulon'): o = berries(o)
+            data[k] = uri(o); print(k, 'ok')
     open(OUT, 'w', encoding='utf-8').write('/* built by tools/kuyfi_land.py from art/kuyfi/land_<name>.png: landscape objects at 2x (each exactly twice its classic canvas) */\nconst KYLAND=' + json.dumps(data, separators=(',', ':')) + ';\n')
     print('wrote', OUT, len(data), 'objects')
 
