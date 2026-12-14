@@ -27,7 +27,7 @@ const KM_ROOTFX={amutu:['tu golpe','your blow'],umawtu:['se duerme','falls aslee
   llako:['se calma','calms down'],nepe:['despierta','wakes up'],'wüñotreka':['retrocede','steps back']};
 const kmOn=()=>!!(B&&B.o&&!B.o.tut);
 const kmPt=()=>KY_PARTY();
-const kmPtWhy=(en,sing)=>{const pt=B.pt;if(B.kyFrozen>0)return en?pt.name+' is frozen stiff':pt.name+' está tiesa de escarcha';if(sing&&pt.mute>0)return en?pt.name+' cannot speak':pt.name+' no puede hablar';return ''};
+const kmPtWhy=(en,sing)=>{const pt=B.pt;if(B.kyFrozen>0)return B.kmWeb?(en?pt.name+' is wrapped in stone thread':pt.name+' está envuelta en hilo de piedra'):(en?pt.name+' is frozen stiff':pt.name+' está tiesa de escarcha');if(sing&&pt.mute>0)return en?pt.name+' cannot speak':pt.name+' no puede hablar';return ''};
 const kmSp=(n,en)=>(S.sp||0)<n?(en?'needs '+n+' newen':'necesita '+n+' newen'):'';
 const kmCost=n=>{S.sp=Math.max(0,(S.sp||0)-n)};
 const kmNw=()=>typeof kyNw==='function'&&kyNw();

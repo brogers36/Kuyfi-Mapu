@@ -26,7 +26,7 @@ def grid_cells(im,cols,rows,boxrow=None,solo=False):
 BS={'trangli':54,'kuchifilu':52,'llufken':58,'piretrewa':42,'kuruf':56,'tromu':46,'kilkil':40,'aliwen':74,'pirepiru':30,'fiura':60,'ngurufe':58,'ftrewa':64,'ifunche':96,'ftrangli':96,
     'trufkenw':48,'ayling':44,'trufken':96,'ftromu':96,'mangin':100,'fkuchifilu':96,
     'pullu_kultrun':44,'pullu_pifilka':48,'pullu_trutruka':48,'pullu_kaskawilla':40,'pullu_trompe':48,'pullu_kullkull':40,'pullu_wada':44,'pullu_nolkin':52,
-    'koylatufe':96,'fkoypu':96,'fpinda':80,'fmanke':104,'fdewu':88,'fnguru':92,'fpudu':96,'lupumfe':100,'fitrun':100,'fllallin':96,'awkin':110,'fkuruf':96,'fllufken':96,'faliwen':104,'fkilkil':92,'ktrapial':88,'kachu':50,'tw_kutral':50,'tw_filu':46,'tw_dungu':40,'tw_kura':52,'trayenko':54,'kollof':56,'fillkun':40,'kachilla':58,'chakay':46,'tapul':48,'changle':44,'foki':60,'nf_walk':104,'nf_fly':100,'nf_veil':104}   # the wekufü of each season (Dec 12)   # Pewün II, Walüng and Rimü (Dec 12)   # the awkiñ püllü (Dec 11)   # Pukem 2 (Dec 10); the twelve later bosses wait in art/kuyfi until their arcs exist
+    'koylatufe':96,'fkoypu':96,'fpinda':80,'fmanke':104,'fdewu':88,'fnguru':92,'fpudu':96,'lupumfe':100,'fitrun':100,'fllallin':96,'awkin':110,'fkuruf':96,'fllufken':96,'faliwen':104,'fkilkil':92,'ktrapial':88,'kachu':50,'tw_kutral':50,'tw_filu':46,'tw_dungu':40,'tw_kura':52,'tw_llalin':54,'trayenko':54,'kollof':56,'fillkun':40,'kachilla':58,'chakay':46,'tapul':48,'changle':44,'foki':60,'nf_walk':104,'nf_fly':100,'nf_veil':104}   # the wekufü of each season (Dec 12)   # Pewün II, Walüng and Rimü (Dec 12)   # the awkiñ püllü (Dec 11)   # Pukem 2 (Dec 10); the twelve later bosses wait in art/kuyfi until their arcs exist
 MAG=(255,0,255)
 NOBOX={'fall_millaray'}   # her shirt is white: the box flood would eat it, so her landing keeps its pale patch
 def key_out(im):
@@ -136,7 +136,7 @@ def main(keys):
             continue
         if k.startswith('wall_'):   # a carved-wall picture: the whole image, 150 px wide, shown over the dialogue when the stone is read
             im=Image.open(f).convert('RGB');im=im.resize((150,round(im.height*150/im.width)),Image.LANCZOS);data['en'][k]=uri(im);data['idl'][k]=[];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':im.width,'ch':im.height,'bw':im.width,'bh':im.height};print(k,'wall picture',im.size);continue
-        if k.startswith('tw_'):   # the parts of the tower (Dec 12): frames already cut and keyed by tools/kuyfi_tower.py (art/kuyfi/cut/)
+        if k.startswith('tw_') and os.path.exists(os.path.join(os.path.dirname(f),'cut',k+'_0.png')):   # the parts of the tower (Dec 12): frames already cut and keyed by tools/kuyfi_tower.py (art/kuyfi/cut/); the tower's wekufü (Dec 13) are ordinary two-cell sheets
             cd=os.path.join(os.path.dirname(f),'cut');fr=[Image.open(os.path.join(cd,'%s_%d.png'%(k,i))).convert('RGBA') for i in (0,1)]
             data['en'][k]=uri(fr[0]);data['idl'][k]=[uri(c) for c in fr];sm=crisp(fit(fr[0],40));data['mp'][k]=uri(sm);data['mm'][k]=uri(sm);   # on the map, a small figure
             data['sz'][k]={'cw':sm.width,'ch':sm.height,'bw':fr[0].width,'bh':fr[0].height}
