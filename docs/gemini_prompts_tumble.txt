@@ -39,7 +39,7 @@ tumble_ayelen · Ayelen
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sheet exactly: the same character, the same chunky pixel size (the hero is about 74 pixels tall standing), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: Ayelen. The attached sheet ref_fall_ayelen.png is Ayelen as the game already draws them falling: keep that exact design, face, hair, her ochre tunic and dark trousers, colours and proportions in every frame (ref_heroes.png shows the same hero walking and in battle).
+Character: Ayelen. The attached sheet ref_fall_ayelen.png is Ayelen as the game already draws them falling: keep that exact design, face, hair, her navy dress, dark leggings and red headband, colours and proportions in every frame (ref_heroes.png shows the same hero walking and in battle).
 
 Draw a sprite sheet of twelve frames of Ayelen falling down a tunnel through time.
 This is an ANIMATION, not twelve poses of a statue. Between one frame and the next the arms, the legs, the hands, the hair, the clothes and the face must all visibly change, as in a hand-drawn animation cycle. Never draw the same pose turned or rotated: the game turns the sprite itself.
