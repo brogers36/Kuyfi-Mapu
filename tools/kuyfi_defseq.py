@@ -20,8 +20,24 @@ def crisp(im):
             c = px[x, y]; px[x, y] = (c[0] & ~7, c[1] & ~7, c[2] & ~7, 255 if c[3] > 110 else 0)
     return im
 
+def despill(im, r=4):
+    """the magenta of the background left on thin edges (twigs, mist): pulled back to grey, only near the edge and only
+    for magenta-pink hues (the violet lightning and the purple sparks keep their colour)"""
+    import colorsys
+    px = im.load(); w, h = im.size; a = im.split()[3].load()
+    for y in range(h):
+        for x in range(w):
+            c = px[x, y]
+            if not c[3]: continue
+            H, S, V = colorsys.rgb_to_hsv(c[0] / 255, c[1] / 255, c[2] / 255)
+            if not (0.80 <= H <= 0.93 and S > 0.22): continue
+            if not any(0 <= X < w and 0 <= Y < h and a[X, Y] == 0 for X in range(x - r, x + r + 1, 2) for Y in range(y - r, y + r + 1, 2)): continue
+            g = (c[0] + c[1] + c[2]) // 3; k = 0.75
+            px[x, y] = (round(c[0] + (g - c[0]) * k), round(c[1] + (g - c[1]) * k), round(c[2] + (g - c[2]) * k), c[3])
+    return im
+
 def frames(boss):
-    sheet = KS.key_out(Image.open(os.path.join(SRC, 'def_' + boss + '.png')))
+    sheet = despill(KS.key_out(Image.open(os.path.join(SRC, 'def_' + boss + '.png'))))
     w, h = sheet.size; cw, ch = w // 2, h // 2
     cells = [sheet.crop((c * cw, r * ch, (c + 1) * cw, (r + 1) * ch)) for r in range(2) for c in range(2)]
     bbs = [c.getbbox() for c in cells]
