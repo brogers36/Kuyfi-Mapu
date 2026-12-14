@@ -1,0 +1,171 @@
+Kuyfi Mapu · the heroes falling through time · tumble_ sheets · prompts for Gemini (see docs/Kuyfi_Mapu_viaje_tumble_Gemini.docx)
+
+==============================================================================
+tumble_millaray · Millaray
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sheet exactly: the same character, the same chunky pixel size (the hero is about 74 pixels tall standing), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Millaray. The attached sheet ref_fall_millaray.png is Millaray as the game already draws them falling: keep that exact design, face, hair, her white blouse and dark skirt, colours and proportions in every frame (ref_heroes.png shows the same hero walking and in battle).
+
+Draw a sprite sheet of twelve frames of Millaray falling down a tunnel through time.
+This is an ANIMATION, not twelve poses of a statue. Between one frame and the next the arms, the legs, the hands, the hair, the clothes and the face must all visibly change, as in a hand-drawn animation cycle. Never draw the same pose turned or rotated: the game turns the sprite itself.
+
+Row 1, frames 1 to 4, PANIC (a loop: frame 4 must lead back into frame 1): falling through empty air, terrified, the body facing the viewer.
+  Frame 1: both arms flung up and out, fingers spread, legs apart and bent, eyes wide open, mouth wide open in a shout.
+  Frame 2: the arms windmill: the right arm sweeps down across the body while the left arm stays high; the right knee pulls up, the left leg kicks out straight; the eyebrows rise higher, the mouth is a smaller round "o".
+  Frame 3: the opposite of frame 1 in rhythm: both arms swing down and back behind the body, both knees tucked up toward the chest, the head pulled down between the shoulders, eyes squeezed shut, teeth clenched.
+  Frame 4: the left arm sweeps up across the body, the right arm reaches out sideways grabbing at nothing, the left leg kicks, the right is bent; eyes open again, wide and looking up, mouth open.
+
+Row 2, frames 5 to 8, SPINNING (a loop): caught in the whirl, the body tilted and twisting, trying to keep control.
+  Frame 5: the body leaning hard to the left, the left arm held in to the chest, the right arm thrown out straight for balance, both legs swinging the other way; jaw set, teeth gritted, eyes narrowed.
+  Frame 6: the body twisting: the shoulders turned three quarters toward the viewer, the hips the other way, one arm over the head and one across the stomach, the legs crossed at the shins; one eye shut, the cheek pulled back by the wind.
+  Frame 7: the mirror of frame 5: leaning right, the right arm in, the left arm out, the legs swinging left; the same gritted teeth, the brow furrowed.
+  Frame 8: curled into a ball for a moment: arms hugging the knees, chin tucked, eyes shut tight, the hair and clothes streaming upward off the curled body.
+
+Row 3, frames 9 to 12, STEADYING (a loop): no longer fighting it, gliding down calmly, arms spread like wings.
+  Frame 9: arms spread wide to both sides, palms down, legs straight and together, slightly bent at the knee; the eyes open and wondering, the mouth closed in a small amazed line.
+  Frame 10: the arms rise a little like slow wing beats, the fingers trail, one knee bends lightly; the face softens, the eyebrows lift.
+  Frame 11: the arms dip a little below the shoulders, the legs drift apart a little; a faint smile, the eyes looking down at what is coming.
+  Frame 12: back toward frame 9: arms level, the head turned a little to the side, the eyes half closed and calm, the hair still lifting upward.
+
+In every frame the hair and the loose clothes stream UPWARD (the character is falling down), and the way they stream changes from frame to frame with the body's movement.
+
+Layout: a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image (each cell 256 wide and 341 tall), one frame centred in each cell, in the order above, read left to right and top to bottom. The character is drawn at the SAME scale in every frame (about 74 pixels from head to foot when stretched out; a curled-up frame is simply smaller, not drawn bigger) and is the same drawing in every frame: same face, hair, clothes and colours as in the reference.
+
+Background: flat, solid #FF00FF magenta everywhere, in every cell, and nothing else. No vortex, no light, no ground, no shadow, no motion lines, no speed lines, no sparkles, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+tumble_ayelen · Ayelen
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sheet exactly: the same character, the same chunky pixel size (the hero is about 74 pixels tall standing), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Ayelen. The attached sheet ref_fall_ayelen.png is Ayelen as the game already draws them falling: keep that exact design, face, hair, her ochre tunic and dark trousers, colours and proportions in every frame (ref_heroes.png shows the same hero walking and in battle).
+
+Draw a sprite sheet of twelve frames of Ayelen falling down a tunnel through time.
+This is an ANIMATION, not twelve poses of a statue. Between one frame and the next the arms, the legs, the hands, the hair, the clothes and the face must all visibly change, as in a hand-drawn animation cycle. Never draw the same pose turned or rotated: the game turns the sprite itself.
+
+Row 1, frames 1 to 4, PANIC (a loop: frame 4 must lead back into frame 1): falling through empty air, terrified, the body facing the viewer.
+  Frame 1: both arms flung up and out, fingers spread, legs apart and bent, eyes wide open, mouth wide open in a shout.
+  Frame 2: the arms windmill: the right arm sweeps down across the body while the left arm stays high; the right knee pulls up, the left leg kicks out straight; the eyebrows rise higher, the mouth is a smaller round "o".
+  Frame 3: the opposite of frame 1 in rhythm: both arms swing down and back behind the body, both knees tucked up toward the chest, the head pulled down between the shoulders, eyes squeezed shut, teeth clenched.
+  Frame 4: the left arm sweeps up across the body, the right arm reaches out sideways grabbing at nothing, the left leg kicks, the right is bent; eyes open again, wide and looking up, mouth open.
+
+Row 2, frames 5 to 8, SPINNING (a loop): caught in the whirl, the body tilted and twisting, trying to keep control.
+  Frame 5: the body leaning hard to the left, the left arm held in to the chest, the right arm thrown out straight for balance, both legs swinging the other way; jaw set, teeth gritted, eyes narrowed.
+  Frame 6: the body twisting: the shoulders turned three quarters toward the viewer, the hips the other way, one arm over the head and one across the stomach, the legs crossed at the shins; one eye shut, the cheek pulled back by the wind.
+  Frame 7: the mirror of frame 5: leaning right, the right arm in, the left arm out, the legs swinging left; the same gritted teeth, the brow furrowed.
+  Frame 8: curled into a ball for a moment: arms hugging the knees, chin tucked, eyes shut tight, the hair and clothes streaming upward off the curled body.
+
+Row 3, frames 9 to 12, STEADYING (a loop): no longer fighting it, gliding down calmly, arms spread like wings.
+  Frame 9: arms spread wide to both sides, palms down, legs straight and together, slightly bent at the knee; the eyes open and wondering, the mouth closed in a small amazed line.
+  Frame 10: the arms rise a little like slow wing beats, the fingers trail, one knee bends lightly; the face softens, the eyebrows lift.
+  Frame 11: the arms dip a little below the shoulders, the legs drift apart a little; a faint smile, the eyes looking down at what is coming.
+  Frame 12: back toward frame 9: arms level, the head turned a little to the side, the eyes half closed and calm, the hair still lifting upward.
+
+In every frame the hair and the loose clothes stream UPWARD (the character is falling down), and the way they stream changes from frame to frame with the body's movement.
+
+Layout: a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image (each cell 256 wide and 341 tall), one frame centred in each cell, in the order above, read left to right and top to bottom. The character is drawn at the SAME scale in every frame (about 74 pixels from head to foot when stretched out; a curled-up frame is simply smaller, not drawn bigger) and is the same drawing in every frame: same face, hair, clothes and colours as in the reference.
+
+Background: flat, solid #FF00FF magenta everywhere, in every cell, and nothing else. No vortex, no light, no ground, no shadow, no motion lines, no speed lines, no sparkles, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+tumble_llanka · Llanka
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sheet exactly: the same character, the same chunky pixel size (the hero is about 74 pixels tall standing), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Llanka. The attached sheet ref_fall_llanka.png is Llanka as the game already draws them falling: keep that exact design, face, hair, his blue poncho with the red and white band, colours and proportions in every frame (ref_heroes.png shows the same hero walking and in battle).
+
+Draw a sprite sheet of twelve frames of Llanka falling down a tunnel through time.
+This is an ANIMATION, not twelve poses of a statue. Between one frame and the next the arms, the legs, the hands, the hair, the clothes and the face must all visibly change, as in a hand-drawn animation cycle. Never draw the same pose turned or rotated: the game turns the sprite itself.
+
+Row 1, frames 1 to 4, PANIC (a loop: frame 4 must lead back into frame 1): falling through empty air, terrified, the body facing the viewer.
+  Frame 1: both arms flung up and out, fingers spread, legs apart and bent, eyes wide open, mouth wide open in a shout.
+  Frame 2: the arms windmill: the right arm sweeps down across the body while the left arm stays high; the right knee pulls up, the left leg kicks out straight; the eyebrows rise higher, the mouth is a smaller round "o".
+  Frame 3: the opposite of frame 1 in rhythm: both arms swing down and back behind the body, both knees tucked up toward the chest, the head pulled down between the shoulders, eyes squeezed shut, teeth clenched.
+  Frame 4: the left arm sweeps up across the body, the right arm reaches out sideways grabbing at nothing, the left leg kicks, the right is bent; eyes open again, wide and looking up, mouth open.
+
+Row 2, frames 5 to 8, SPINNING (a loop): caught in the whirl, the body tilted and twisting, trying to keep control.
+  Frame 5: the body leaning hard to the left, the left arm held in to the chest, the right arm thrown out straight for balance, both legs swinging the other way; jaw set, teeth gritted, eyes narrowed.
+  Frame 6: the body twisting: the shoulders turned three quarters toward the viewer, the hips the other way, one arm over the head and one across the stomach, the legs crossed at the shins; one eye shut, the cheek pulled back by the wind.
+  Frame 7: the mirror of frame 5: leaning right, the right arm in, the left arm out, the legs swinging left; the same gritted teeth, the brow furrowed.
+  Frame 8: curled into a ball for a moment: arms hugging the knees, chin tucked, eyes shut tight, the hair and clothes streaming upward off the curled body.
+
+Row 3, frames 9 to 12, STEADYING (a loop): no longer fighting it, gliding down calmly, arms spread like wings.
+  Frame 9: arms spread wide to both sides, palms down, legs straight and together, slightly bent at the knee; the eyes open and wondering, the mouth closed in a small amazed line.
+  Frame 10: the arms rise a little like slow wing beats, the fingers trail, one knee bends lightly; the face softens, the eyebrows lift.
+  Frame 11: the arms dip a little below the shoulders, the legs drift apart a little; a faint smile, the eyes looking down at what is coming.
+  Frame 12: back toward frame 9: arms level, the head turned a little to the side, the eyes half closed and calm, the hair still lifting upward.
+
+In every frame the hair and the loose clothes stream UPWARD (the character is falling down), and the way they stream changes from frame to frame with the body's movement.
+
+Layout: a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image (each cell 256 wide and 341 tall), one frame centred in each cell, in the order above, read left to right and top to bottom. The character is drawn at the SAME scale in every frame (about 74 pixels from head to foot when stretched out; a curled-up frame is simply smaller, not drawn bigger) and is the same drawing in every frame: same face, hair, clothes and colours as in the reference.
+
+Background: flat, solid #FF00FF magenta everywhere, in every cell, and nothing else. No vortex, no light, no ground, no shadow, no motion lines, no speed lines, no sparkles, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+tumble_kallfurungi · Kallfürungi
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sheet exactly: the same character, the same chunky pixel size (the hero is about 74 pixels tall standing), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Kallfürungi. The attached sheet ref_fall_kallfurungi.png is Kallfürungi as the game already draws them falling: keep that exact design, face, hair, his grey poncho with the white stripe, colours and proportions in every frame (ref_heroes.png shows the same hero walking and in battle).
+
+Draw a sprite sheet of twelve frames of Kallfürungi falling down a tunnel through time.
+This is an ANIMATION, not twelve poses of a statue. Between one frame and the next the arms, the legs, the hands, the hair, the clothes and the face must all visibly change, as in a hand-drawn animation cycle. Never draw the same pose turned or rotated: the game turns the sprite itself.
+
+Row 1, frames 1 to 4, PANIC (a loop: frame 4 must lead back into frame 1): falling through empty air, terrified, the body facing the viewer.
+  Frame 1: both arms flung up and out, fingers spread, legs apart and bent, eyes wide open, mouth wide open in a shout.
+  Frame 2: the arms windmill: the right arm sweeps down across the body while the left arm stays high; the right knee pulls up, the left leg kicks out straight; the eyebrows rise higher, the mouth is a smaller round "o".
+  Frame 3: the opposite of frame 1 in rhythm: both arms swing down and back behind the body, both knees tucked up toward the chest, the head pulled down between the shoulders, eyes squeezed shut, teeth clenched.
+  Frame 4: the left arm sweeps up across the body, the right arm reaches out sideways grabbing at nothing, the left leg kicks, the right is bent; eyes open again, wide and looking up, mouth open.
+
+Row 2, frames 5 to 8, SPINNING (a loop): caught in the whirl, the body tilted and twisting, trying to keep control.
+  Frame 5: the body leaning hard to the left, the left arm held in to the chest, the right arm thrown out straight for balance, both legs swinging the other way; jaw set, teeth gritted, eyes narrowed.
+  Frame 6: the body twisting: the shoulders turned three quarters toward the viewer, the hips the other way, one arm over the head and one across the stomach, the legs crossed at the shins; one eye shut, the cheek pulled back by the wind.
+  Frame 7: the mirror of frame 5: leaning right, the right arm in, the left arm out, the legs swinging left; the same gritted teeth, the brow furrowed.
+  Frame 8: curled into a ball for a moment: arms hugging the knees, chin tucked, eyes shut tight, the hair and clothes streaming upward off the curled body.
+
+Row 3, frames 9 to 12, STEADYING (a loop): no longer fighting it, gliding down calmly, arms spread like wings.
+  Frame 9: arms spread wide to both sides, palms down, legs straight and together, slightly bent at the knee; the eyes open and wondering, the mouth closed in a small amazed line.
+  Frame 10: the arms rise a little like slow wing beats, the fingers trail, one knee bends lightly; the face softens, the eyebrows lift.
+  Frame 11: the arms dip a little below the shoulders, the legs drift apart a little; a faint smile, the eyes looking down at what is coming.
+  Frame 12: back toward frame 9: arms level, the head turned a little to the side, the eyes half closed and calm, the hair still lifting upward.
+
+In every frame the hair and the loose clothes stream UPWARD (the character is falling down), and the way they stream changes from frame to frame with the body's movement.
+
+Layout: a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image (each cell 256 wide and 341 tall), one frame centred in each cell, in the order above, read left to right and top to bottom. The character is drawn at the SAME scale in every frame (about 74 pixels from head to foot when stretched out; a curled-up frame is simply smaller, not drawn bigger) and is the same drawing in every frame: same face, hair, clothes and colours as in the reference.
+
+Background: flat, solid #FF00FF magenta everywhere, in every cell, and nothing else. No vortex, no light, no ground, no shadow, no motion lines, no speed lines, no sparkles, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+tumble_lienkura · Lienkura
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG. Match the attached reference sheet exactly: the same character, the same chunky pixel size (the hero is about 74 pixels tall standing), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours and big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Lienkura. The attached sheet ref_fall_lienkura.png is Lienkura as the game already draws them falling: keep that exact design, face, hair, her pale blue dress and shawl, long black hair and silver headband, colours and proportions in every frame.
+
+Draw a sprite sheet of twelve frames of Lienkura falling down a tunnel through time.
+This is an ANIMATION, not twelve poses of a statue. Between one frame and the next the arms, the legs, the hands, the hair, the clothes and the face must all visibly change, as in a hand-drawn animation cycle. Never draw the same pose turned or rotated: the game turns the sprite itself.
+
+Row 1, frames 1 to 4, PANIC (a loop: frame 4 must lead back into frame 1): falling through empty air, terrified, the body facing the viewer.
+  Frame 1: both arms flung up and out, fingers spread, legs apart and bent, eyes wide open, mouth wide open in a shout.
+  Frame 2: the arms windmill: the right arm sweeps down across the body while the left arm stays high; the right knee pulls up, the left leg kicks out straight; the eyebrows rise higher, the mouth is a smaller round "o".
+  Frame 3: the opposite of frame 1 in rhythm: both arms swing down and back behind the body, both knees tucked up toward the chest, the head pulled down between the shoulders, eyes squeezed shut, teeth clenched.
+  Frame 4: the left arm sweeps up across the body, the right arm reaches out sideways grabbing at nothing, the left leg kicks, the right is bent; eyes open again, wide and looking up, mouth open.
+
+Row 2, frames 5 to 8, SPINNING (a loop): caught in the whirl, the body tilted and twisting, trying to keep control.
+  Frame 5: the body leaning hard to the left, the left arm held in to the chest, the right arm thrown out straight for balance, both legs swinging the other way; jaw set, teeth gritted, eyes narrowed.
+  Frame 6: the body twisting: the shoulders turned three quarters toward the viewer, the hips the other way, one arm over the head and one across the stomach, the legs crossed at the shins; one eye shut, the cheek pulled back by the wind.
+  Frame 7: the mirror of frame 5: leaning right, the right arm in, the left arm out, the legs swinging left; the same gritted teeth, the brow furrowed.
+  Frame 8: curled into a ball for a moment: arms hugging the knees, chin tucked, eyes shut tight, the hair and clothes streaming upward off the curled body.
+
+Row 3, frames 9 to 12, STEADYING (a loop): no longer fighting it, gliding down calmly, arms spread like wings.
+  Frame 9: arms spread wide to both sides, palms down, legs straight and together, slightly bent at the knee; the eyes open and wondering, the mouth closed in a small amazed line.
+  Frame 10: the arms rise a little like slow wing beats, the fingers trail, one knee bends lightly; the face softens, the eyebrows lift.
+  Frame 11: the arms dip a little below the shoulders, the legs drift apart a little; a faint smile, the eyes looking down at what is coming.
+  Frame 12: back toward frame 9: arms level, the head turned a little to the side, the eyes half closed and calm, the hair still lifting upward.
+
+In every frame the hair and the loose clothes stream UPWARD (the character is falling down), and the way they stream changes from frame to frame with the body's movement.
+
+Layout: a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image (each cell 256 wide and 341 tall), one frame centred in each cell, in the order above, read left to right and top to bottom. The character is drawn at the SAME scale in every frame (about 74 pixels from head to foot when stretched out; a curled-up frame is simply smaller, not drawn bigger) and is the same drawing in every frame: same face, hair, clothes and colours as in the reference.
+
+Background: flat, solid #FF00FF magenta everywhere, in every cell, and nothing else. No vortex, no light, no ground, no shadow, no motion lines, no speed lines, no sparkles, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.

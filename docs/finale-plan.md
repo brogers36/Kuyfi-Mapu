@@ -207,3 +207,9 @@ Brandon: the tower should have more enemies and some new ones. src/kuytwfoe.js:
 - Names to verify: kallfü kütral, pañilwe filu, pichi dungu, kura changüll.
 - Checked: a fight with all four; boss with escort ends when the boss falls; the tower to the spiral; 65 checkpoints.
 - Dec 13: Brandon's five sheets in (tw_kutral, tw_filu, tw_dungu, tw_kura, and his own tw_llalin, kura llaliñ, a rock spider). The stand-ins are gone. kura llaliñ: walks; every third turn wraps the partner in stone thread (two rounds unable to act; the menu says so), or your legs if she is down. On the climb the partner is the kuku, so the bronze band and the spider silence and wrap her for two rounds. tools/kuyfi_sprites.py: tw_* keys use the tower-part path only when pre-cut frames exist.
+
+## Dec 13: the hero falling through time
+Brandon: the hero in the time tunnels looked rigid. Cause: the tunnels played the fall sheet's top row, one standing pose turned four ways.
+- src/kuyvortex.js: kyTumbleSet / kyTumbleImg / kyTumble. The hero now plays the fall sheet's middle row (arms up, the face changing) as a swing, with sway, squash and stretch and an upward flutter of hair and clothes; the state follows the tunnel: panic (dragged in), spinning (middle), steadying (near the end).
+- Used in kuytime.js (dragged into the whirl; the tunnel), and kuyfinale.js (Liwen's pull, which was a static sprite; the spiral, which also no longer cycles the landing frames).
+- Real fix needs art: docs/Kuyfi_Mapu_viaje_tumble_Gemini.docx asks for tumble_<hero> sheets (4 x 3: panic, spinning, steadying loops). tools/kuyfi_sprites.py cuts tumble_ sheets at one shared scale; the engine prefers them per hero as soon as they exist.

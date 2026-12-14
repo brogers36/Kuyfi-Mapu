@@ -158,7 +158,7 @@ function kyTimeTravel(done){
       c.textAlign='start';
       /* the hero, dragged: first leaning back, then lifted off the floor and stretched toward the whirl */
       const pk=ease(Math.max(0,(k-.3)/.7)),x=lerp(hx0+8,wx,pk),y=lerp(hy0+8,wy,pk),dx=wx-x,dy=wy-y,ang=Math.atan2(dy,dx);
-      if(FALL&&pk>0){const im=fallFr(Math.floor(t/6)%4),sc=(1-.6*pk*pk);c.save();c.translate(x,y);c.rotate(ang-Math.PI/2+Math.sin(t*.3)*.12*pk);c.scale(sc,sc);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
+      if(FALL&&pk>0){kyTumble(c,x,y,t,{phase:0,s:1-.6*pk*pk,rot:ang-Math.PI/2,flut:1+pk})}   // dragged: the arms and the face in a panic (src/kuyvortex.js)
       else if(FALL&&heroCv){c.save();c.translate(x+ox,y+oy);c.rotate(-k*.5+Math.sin(t*.4)*.03);c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
       else if(heroCv){c.save();c.translate(x,y);c.rotate(k<.3?-k*.4:ang-Math.PI/2+Math.sin(t*.3)*.15*pk);const sx=1-.35*pk,sy=1+.6*pk;c.scale(sx*(1-.6*pk*pk),sy*(1-.6*pk*pk));c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
       if(!SND&&t===Math.round(P0*.3)&&typeof sfx==='function')sfx('bad');
@@ -200,7 +200,7 @@ function kyTimeTravel(done){
       c.save();c.translate(LW/2,LH-14);c.scale(1+yrPop*.35,1+yrPop*.35);c.font='bold 16px monospace';c.fillStyle='rgba(20,10,30,.6)';c.fillText(String(yrs),1,1);c.fillStyle=k<.5?'rgba(220,240,255,.9)':'rgba(255,240,200,.9)';c.fillText(String(yrs),0,0);c.restore();
       c.font='7px monospace';c.fillStyle='rgba(255,236,190,.7)';c.fillText('tripantu',LW/2+22,LH-13);
       c.textAlign='start';
-      if(FALL){const im=fallFr(Math.floor(tw/7)%4),hx=cx+Math.sin(t*.021+1)*9,hy=cy+Math.cos(t*.016)*7;c.save();c.translate(hx,hy);c.rotate(t*.0085+Math.sin(t*.027)*.35+wob*.2);const s2=1.2*(1+.08*Math.sin(t*.05)+.04*Math.sin(t*.13));c.scale(s2,s2);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
+      if(FALL){const hx=cx+Math.sin(t*.021+1)*9,hy=cy+Math.cos(t*.016)*7,ph=k<.35?0:k<.7?1:2;kyTumble(c,hx,hy,tw,{phase:ph,s:1.2*(1+.04*Math.sin(t*.13)),rot:(ph===1?t*.03:t*.0085)+Math.sin(t*.027)*.25+wob*.2})}   // panic, then spinning, then steadying as the years run out
       else if(heroCv){c.save();c.translate(cx,cy);c.rotate(Math.sin(t*.05)*.5+t*.012);const s=2*(1+.15*Math.sin(t*.08));c.scale(s,s);c.drawImage(heroCv,-heroCv.width/2,-heroCv.height/2);c.restore()}
       {const g=c.createRadialGradient(LW/2,LH/2,90,LW/2,LH/2,200);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');c.fillStyle=g;c.fillRect(0,0,LW,LH)}
       if(!SND&&t%50===0&&typeof sfx==='function')sfx('move');

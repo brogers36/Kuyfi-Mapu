@@ -210,7 +210,7 @@ function kfOverlay(kind,done){
   const spr=(im,x,y,a)=>{if(!im)return;c.save();c.globalAlpha=a==null?1:a;c.drawImage(im,Math.round(x-im.width/2),Math.round(y-im.height/2));c.restore()};
   if(kind==='pull'){const D=7.2*60;
     (function loop(){if(fin)return;t++;bg();const k=Math.min(1,t/D);
-      const hx=W/2-8+Math.sin(t/30)*6,hy=H/2+Math.cos(t/40)*5;spr(heroC,hx,hy);
+      const hx=W/2-8+Math.sin(t/30)*6,hy=H/2+Math.cos(t/40)*5;if(!kyTumble(c,hx,hy,t,{phase:t<D*.5?0:1,s:.62,rot:t<D*.5?-.2:t*.02}))spr(heroC,hx,hy);
       if(t<D*.5){spr(liwC,hx+14,hy+2)}
       else{const u=(t-D*.5)/(D*.5),lx=hx+14+u*120,ly=hy+2-u*70;c.save();c.fillStyle='rgba(255,200,120,'+(.25*u)+')';c.beginPath();c.arc(W-30,30,20+u*30,0,6.283);c.fill();c.restore();spr(liwC,lx,ly,1-u*.6)}
       if(t<D*.5)cap(en?'Liwen holds on to your hand.':'Liwen te tiene de la mano.');else cap('«Ka pewayu!»',hints?(en?'we will see each other again, the two of us':'nos volveremos a ver, los dos'):'');
@@ -231,10 +231,10 @@ function kfOverlay(kind,done){
         /* the kuku lets go and stays behind, in the gold of the crown */
         if(k<.3){const u=ease(k/.3),kx2=W/2+14+u*W*.42,ky2=H/2+4-u*H*.36;c.fillStyle='rgba(255,214,130,'+(.28*u)+')';c.beginPath();c.arc(kx2,ky2,16+u*34,0,6.283);c.fill();spr(kukuC,kx2,ky2,1-u*.75)}
         /* the hero: held a moment, then down the spiral, turning, small, leaving a wake */
-        const R=(1-fall)*10+(1-fall)*(1-fall)*48*Math.min(1,k/.18),ang=t*.035+fall*fall*16,hx=cx+Math.cos(ang)*R-(1-Math.min(1,k/.18))*6,hy=cy+Math.sin(ang)*R*.84,sc=(FALL?.62:1.4)*(1-fall*.84),rot=fall>0?ang*1.4:Math.sin(t/20)*.08,im=FALL?FALL[Math.floor(t/5)%FALL.length]:heroC;
+        const R=(1-fall)*10+(1-fall)*(1-fall)*48*Math.min(1,k/.18),ang=t*.035+fall*fall*16,hx=cx+Math.cos(ang)*R-(1-Math.min(1,k/.18))*6,hy=cy+Math.sin(ang)*R*.84,sc=(FALL?.6:1.4)*(1-fall*.84),rot=fall>0?ang*1.4:Math.sin(t/20)*.08,TS=kyTumbleSet(),ph=k<.3?0:cold<.4?1:2,im=TS?kyTumbleImg(TS,t,ph):heroC;
         if(fall>0&&t%2===0){trail.push([hx,hy,sc,rot,im]);if(trail.length>10)trail.shift()}
         trail.forEach((q,i)=>{if(!q[4])return;c.save();c.globalAlpha=(i+1)/trail.length*.28;c.translate(q[0],q[1]);c.rotate(q[3]);c.scale(q[2],q[2]);c.drawImage(q[4],-q[4].width/2,-q[4].height/2);c.restore()});
-        if(im&&sc>.05&&open<.9){c.save();c.globalAlpha=1-open;c.translate(hx,hy);c.rotate(rot);c.scale(sc,sc);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
+        if(im&&sc>.05&&open<.9){if(!(TS&&kyTumble(c,hx,hy,t,{set:TS,im,phase:ph,s:sc,rot,a:1-open}))){c.save();c.globalAlpha=1-open;c.translate(hx,hy);c.rotate(rot);c.scale(sc,sc);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}}
         if(open>0){c.fillStyle='rgba(246,250,255,'+open*open+')';c.fillRect(0,0,W,H)}
         if(k<.16)cap('Kuku: «Ka pewayu.»',hints?(en?'we will see each other again, the two of us':'nos volveremos a ver, los dos'):'','#ffe890');
         else if(k<.34)cap('Kuku: «♪ Allkütuaen.»',hints?(en?'you will listen to me':'me vas a escuchar'):'','#ffe890');

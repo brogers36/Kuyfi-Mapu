@@ -11,7 +11,7 @@ from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 SRC=os.path.join(ROOT,'art','kuyfi');OUT=os.path.join(ROOT,'src','kuyart.js')
 # grid sheets for the time travel (cols, rows, frame height): fall_<hero> (4x3 tumble/fall/landing), tt_portal (4x2 loop), tt_snow (3x2 burst); tt_tunnel_* are whole pictures
-GRID={'fall_':(4,3,74),'tt_portal':(4,2,72),'tt_snow':(3,2,48)}
+GRID={'fall_':(4,3,74),'tumble_':(4,3,74),'tt_portal':(4,2,72),'tt_snow':(3,2,48)}   # tumble_<hero> (Dec 13): 3 looping rows of 4 (panic, spinning, steadying), all at one scale
 def grid_cells(im,cols,rows,boxrow=None,solo=False):
     """boxrow: the row whose cells sit on a painted pale box to flood out (the landing row of a fall sheet)"""
     im=key_out(im);w,h=im.size;cw,ch=w//cols,h//rows;out=[]
@@ -166,7 +166,11 @@ def main(keys):
         if k.startswith('tt_tunnel'):
             im=Image.open(f).convert('RGBA');im=im.resize((max(256,round(im.width*224/im.height)),224),Image.LANCZOS);data['en'][k]=uri(im);data['idl'][k]=[];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':im.width,'ch':im.height,'bw':im.width,'bh':im.height};print(k,'backdrop',im.size);continue
         if g:
-            cols,rows,hh=g;fr=[fit(c,hh) if c is not None else None for c in grid_cells(Image.open(f),cols,rows,None,k.startswith('fall_'))]
+            cols,rows,hh=g
+            if k.startswith('tumble_'):   # one scale for all twelve, so a curled-up frame stays smaller than a stretched one
+                cs=grid_cells(Image.open(f),cols,rows,None,True);mh=max(c.height for c in cs if c is not None);q=hh/mh
+                fr=[crisp(c.resize((max(1,round(c.width*q)),max(1,round(c.height*q))),Image.LANCZOS)) if c is not None else None for c in cs]
+            else:fr=[fit(c,hh) if c is not None else None for c in grid_cells(Image.open(f),cols,rows,None,k.startswith('fall_'))]
             fr=[c for c in fr if c is not None];
             if not fr:print('no frames in',f);continue
             data['en'][k]=uri(fr[0]);data['idl'][k]=[uri(c) for c in fr];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':fr[0].width+6,'ch':fr[0].height+4,'bw':fr[0].width,'bh':fr[0].height};print(k,'grid frames',len(fr),fr[0].size);continue

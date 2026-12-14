@@ -69,3 +69,28 @@ function kvBolt(c,W,H,ex,ey,seed,life,col){const cx=W/2+ex,cy=H/2+ey,rn=k=>{let 
 function kvCard(c,W,H,ex,ey,im,ph,ang,w0){if(!im||!(im.width||im.naturalWidth))return;const cx=W/2+ex,cy=H/2+ey,k=ph*ph,r=6+k*Math.max(W,H)*.7,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,w=(w0||70)*(.08+k*1.5),h=w*ih/iw;
   c.save();c.translate(cx+Math.cos(ang)*r,cy+Math.sin(ang)*r*.84);c.rotate(Math.sin(ph*5+ang)*.5+ph*1.2);c.globalAlpha=Math.sin(Math.min(1,ph*1.15)*Math.PI)*.92;
   c.fillStyle='rgba(255,255,255,.85)';c.fillRect(-w/2-1,-h/2-1,w+2,h+2);c.drawImage(im,-w/2,-h/2,w,h);c.restore()}
+/* ---- the hero falling through time (Dec 13). Brandon: "the player animation while time traveling looks really rigid. It
+   needs to be animated with moving limbs and facial expressions."  Until now the tunnels played the fall sheet's top row,
+   which is one standing pose turned four ways, so nothing on the body moved.
+   kyTumbleSet(): Gemini's tumble sheet when it has come (tumble_<hero>, docs/Kuyfi_Mapu_viaje_tumble_Gemini.docx: three looping rows
+   of four, panic / spinning / steadying, the limbs and the face changing frame to frame); until then the fall sheet's
+   middle row (arms up, the face going from a shout to wide eyes to steadier to eyes shut), played as a swing.
+   kyTumble(c,x,y,t,o): draws it with the body's own motion on top: the row picked by o.phase (0 panic, 1 spin, 2 steady),
+   a sway, a squash and stretch, and the clothes and hair fluttering upward in the wind of the fall (the picture drawn in
+   thin strips, each pushed sideways a little, more toward the top). o: s scale, rot, a alpha, flut (flutter, 0-1). ---- */
+function kyTumbleSet(){const G=typeof GEMI!=='undefined'?GEMI:null,ok=i=>i&&i.complete&&i.naturalWidth>0,h=typeof heroLook==='function'?heroLook():'';
+  const T=G&&G.idl&&G.idl['tumble_'+h];if(T&&T.length>=12&&T.every(ok))return {k:'tumble',f:T};
+  const F=G&&G.idl&&G.idl['fall_'+h];if(F&&F.length>=8&&F.slice(4,8).every(ok))return {k:'fall',f:F};
+  return null}
+const KT_SEQ=[[4,5,4,5,5,4],[5,6,5,7,6],[6,7,7,6]],KT_SP=[6,8,11];
+function kyTumbleImg(set,t,phase){const r=Math.max(0,Math.min(2,Math.round(phase||0)));
+  if(set.k==='tumble')return set.f[r*4+Math.floor(t/[5,6,8][r])%4];
+  const q=KT_SEQ[r];return set.f[q[Math.floor(t/KT_SP[r])%q.length]]}
+function kyTumble(c,x,y,t,o){o=o||{};const set=o.set||kyTumbleSet();if(!set)return false;const im=o.im||kyTumbleImg(set,t,o.phase);if(!im)return false;
+  const r=Math.max(0,Math.min(2,Math.round(o.phase||0))),s=o.s==null?1:o.s,sw=[.22,.12,.06][r],sq=[.07,.05,.03][r];
+  const rot=(o.rot||0)+Math.sin(t*[.16,.09,.05][r])*sw,k=Math.sin(t*[.34,.22,.14][r]);
+  const w=im.width,h=im.height,flut=(o.flut==null?1:o.flut)*[2.2,1.6,1][r];
+  c.save();c.globalAlpha=o.a==null?1:o.a;c.translate(x,y);c.rotate(rot);c.scale(s*(1+sq*k),s*(1-sq*k));
+  if(flut>.2&&h>8){const st=2;for(let yy=0;yy<h;yy+=st){const up=1-yy/h,dx=Math.sin(t*.45+yy*.35)*flut*up*up;c.drawImage(im,0,yy,w,Math.min(st,h-yy),-w/2+dx,-h/2+yy,w,Math.min(st,h-yy))}}
+  else c.drawImage(im,-w/2,-h/2);
+  c.restore();return true}
