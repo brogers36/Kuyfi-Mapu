@@ -41,3 +41,62 @@ function enemyCanvasHD(t,fr){
   c.drawImage(im,Math.round((cw*K-W2)/2),ch*K-H2-(fr?K:0)-Math.round(3*sc)*K,W2,H2);
   if(k<.9){const d=c.getImageData(0,0,cv.width,cv.height),a=d.data;for(let p=3;p<a.length;p+=4)a[p]=a[p]>110?255:0;c.putImageData(d,0,0)}   // crisp edges, no soft halo
   return ECACHE[key]=cv}
+
+/* ============================================================
+   THE LANDSCAPE AT 2x: PILOT IN THE LOF (Dec 13)
+   Brandon: the people are now more polished than the landscape. Pilot on one map (HDLAND):
+   1) The ground (and everything baked into it: fences, walls, field patches) is enlarged with Scale2x, a pixel-art
+      2x that adds a step to every diagonal edge, so shorelines, paths and patches come out rounder instead of in big
+      stairs; flat colour, dithers and textures stay exactly as they are.
+   2) The objects (trees, rukas, rocks, the loom, the pot, the doorway): Gemini's 2x drawings when they are in
+      (KYLAND, src/kuyland.js, from art/kuyfi/land_<name>.png), otherwise the classic drawing through Scale2x.
+   Same places and sizes as before; only the density of pixels changes. ============================================================ */
+const HDLAND=new Set(['k_lof']);
+function hdLandOn(){return HDK>1&&typeof M!=='undefined'&&M&&HDLAND.has(CUR)}
+function sc2xCv(src){const w=src.width,h=src.height;if(!w||!h)return src;const [a,ac]=mk(w,h);ac.drawImage(src,0,0);
+  const s=ac.getImageData(0,0,w,h).data,[o,oc]=mk(w*2,h*2),od=oc.createImageData(w*2,h*2),d=od.data;
+  const px=(x,y)=>{x=x<0?0:x>=w?w-1:x;y=y<0?0:y>=h?h-1:y;return (y*w+x)*4},eq=(i,j)=>s[i]===s[j]&&s[i+1]===s[j+1]&&s[i+2]===s[j+2]&&s[i+3]===s[j+3];
+  const put=(X,Y,i)=>{const q=(Y*w*2+X)*4;d[q]=s[i];d[q+1]=s[i+1];d[q+2]=s[i+2];d[q+3]=s[i+3]};
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const E=px(x,y),B=px(x,y-1),D=px(x-1,y),F=px(x+1,y),H=px(x,y+1);let e0=E,e1=E,e2=E,e3=E;
+    if(!eq(B,H)&&!eq(D,F)){if(eq(D,B))e0=D;if(eq(B,F))e1=F;if(eq(D,H))e2=D;if(eq(H,F))e3=F}
+    put(2*x,2*y,e0);put(2*x+1,2*y,e1);put(2*x,2*y+1,e2);put(2*x+1,2*y+1,e3)}
+  oc.putImageData(od,0,0);return o}
+let HDG=null;   // {L: the LAYERS array it was made from, c: [2x canvases]}
+function hdGround(wf){if(!hdLandOn()||!LAYERS||!LAYERS[wf])return null;if(!HDG||HDG.L!==LAYERS)HDG={L:LAYERS,c:[]};return HDG.c[wf]||(HDG.c[wf]=sc2xCv(LAYERS[wf]))}
+/* which object a classic canvas is, so Gemini's 2x drawing can stand in for it */
+{const _t=treeCanvas;treeCanvas=function(v,style){const cv=_t.apply(this,arguments);if(cv&&!cv._lk)cv._lk='tree_'+(style||'lafken')+'_'+v;return cv}}
+{const _r=rockCanvas;rockCanvas=function(v){const cv=_r.apply(this,arguments);if(cv&&!cv._lk)cv._lk='rock_'+v;return cv}}
+{const _k=rukaCanvas;rukaCanvas=function(bw,bh){const r=_k.apply(this,arguments);if(r&&r.cvs&&!r.cvs._lk)r.cvs._lk='ruka_'+bw+'x'+bh;return r}}
+const HDP=new WeakMap(),KYLANDI={};
+function kyLandIm(k){if(typeof KYLAND==='undefined'||!k||!KYLAND[k])return null;let i=KYLANDI[k];if(!i){i=KYLANDI[k]=new Image();i.src=KYLAND[k]}return i.complete&&i.naturalWidth?i:null}
+function hdProp(cv,lk){if(!cv||!hdLandOn())return null;const k=lk||cv._lk,g=kyLandIm(k);if(g)return g;let q=HDP.get(cv);if(!q){q=sc2xCv(cv);HDP.set(cv,q)}return q}
+
+/* the ground itself at 2x (replaces the Scale2x of the pilot's first pass): gpix is evaluated on the fine grid (GS=2,
+   src/mapstate.js), so edges, curves, dithers and grain come out at the fine size; the walls and fences baked into the
+   ground (drawGroundStatics) go through Scale2x; the ragged borders between snow, path and grass are redone at the fine size */
+function hdSoften(cv,K){
+  if(!M||M.interior||M.dungeon||M.under||M.region==='santiago'||/^cave/.test(M.bg||''))return;
+  const mw=cv.width,mh=cv.height,T2=T*K,g=(x,y)=>(x<0||y<0||x>=M.w||y>=M.h)?null:GT[y][x];
+  const c=cv.getContext('2d'),id=c.getImageData(0,0,mw,mh),d=id.data,s=new Uint8ClampedArray(d);
+  const cp=(px,py,qx,qy)=>{if(px<0||py<0||px>=mw||py>=mh||qx<0||qy<0||qx>=mw||qy>=mh)return;const i=(py*mw+px)*4,j=(qy*mw+qx)*4;d[i]=s[j];d[i+1]=s[j+1];d[i+2]=s[j+2]};
+  for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const a=g(x,y);if(!SOFTG.has(a))continue;const X=x*T2,Y=y*T2;
+    const b=g(x+1,y);if(SOFTG.has(b)&&b!==a)for(let k=0;k<T2;k++){const h=.55*h2(x*T2+T2,y*T2+(k>>1),61)+.45*vnoise(k,y*T2,5,67),n=Math.round(Math.max(0,h*3.6-.6)*K),into=vnoise(k,x*T2+y*91,9,62)<.5;
+      for(let q=0;q<n;q++)into?cp(X+T2-1-q,Y+k,X+T2+7*K-q,Y+k):cp(X+T2+q,Y+k,X+T2-8*K+q,Y+k)}
+    const u=g(x,y+1);if(SOFTG.has(u)&&u!==a)for(let k=0;k<T2;k++){const h=.55*h2(x*T2+(k>>1),y*T2+T2,63)+.45*vnoise(k,x*T2,5,68),n=Math.round(Math.max(0,h*3.6-.6)*K),into=vnoise(k,y*T2+x*91,9,64)<.5;
+      for(let q=0;q<n;q++)into?cp(X+k,Y+T2-1-q,X+k,Y+T2+7*K-q):cp(X+k,Y+T2+q,X+k,Y+T2-8*K+q)}
+    for(const [sx,sy] of [[1,1],[1,-1],[-1,1],[-1,-1]]){const nx=g(x+sx,y),ny=g(x,y+sy);if(!SOFTG.has(nx)||nx===a||ny!==nx)continue;
+      const r=(4+Math.floor(h2(x+sx,y+sy,65)*3))*K,ox=sx>0?X+T2-r:X+r-1,oy=sy>0?Y+T2-r:Y+r-1;
+      for(let j=0;j<r;j++)for(let i=0;i<r;i++){const px=ox+sx*i,py=oy+sy*j;if(i*i+j*j<=(r-1)*(r-1)+h2(px,py,66)*4*K)continue;cp(px,py,px+sx*8*K,py)}}}
+  c.putImageData(id,0,0)}
+function hdBuildGround(){
+  const mw=M.w*T,mh=M.h*T,W2=mw*2,H2=mh*2,out=[];const [sc,sx]=mk(mw,mh);drawGroundStatics(sx);const st=sc2xCv(sc);
+  let base=null;GS=2;
+  try{for(let f=0;f<3;f++){const [cvs,c]=mk(W2,H2),id=c.createImageData(W2,H2),d=id.data;
+      if(!base){for(let v=0;v<H2;v++){const gy=v/2-.25;for(let u=0;u<W2;u++){const col=gpix(u/2-.25,gy,0),i=(v*W2+u)*4;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2];d[i+3]=255}}base=new Uint8ClampedArray(d)}
+      else{d.set(base);let any=false;for(let ty=0;ty<M.h;ty++)for(let tx=0;tx<M.w;tx++){if(GT[ty][tx]!=='~')continue;any=true;
+          for(let v=ty*32;v<ty*32+32;v++)for(let u=tx*32;u<tx*32+32;u++){const col=gpix(u/2-.25,v/2-.25,f),i=(v*W2+u)*4;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2]}}
+        if(!any){out.push(out[0]);continue}}
+      c.putImageData(id,0,0);hdSoften(cvs,2);c.drawImage(st,0,0);out.push(cvs)}}
+  finally{GS=1}
+  return out}
+hdGround=function(wf){if(!hdLandOn()||!LAYERS||!LAYERS[wf])return null;if(!HDG||HDG.L!==LAYERS){let c=null;try{const t0=performance.now();c=hdBuildGround();HDG={L:LAYERS,c,ms:Math.round(performance.now()-t0)}}catch(e){console.error(e);HDG={L:LAYERS,c:[]}}}return HDG.c[wf]||null};

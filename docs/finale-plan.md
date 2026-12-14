@@ -223,3 +223,8 @@ Brandon: NPCs looked blockier than Kewün's (they are pixel-for-pixel the same a
 - docs/Kuyfi_Mapu_mapa_2x_Gemini.docx: 31 walk-sheet prompts (heroes, kuku, the lof people), refs in docs/refs_ow.
 - Checks: 65 checkpoints BAD 0; the whole tower to the spiral; metro to the climb; no errors.
 - Dec 13 (later): Brandon's 31 walk sheets came in (768 px, docs Kuyfi_Mapu_Overworld_Walk_Sheets_2x). 19 are on model and installed (art/kuyfi/ow_*.png; heroes, kuku, nico, weaver, lonko, cook, teacher, child, lonko3-5, carmen, chumpall, chumpallm, nacho). 12 came back as different people facing right (childf, walker, kona, machi, seller, fisher, fisherw, gatherer, elder, lonko2, seba, elder2): kept aside in docs/refs_ow/received_ow_*.png, redo doc Kuyfi_Mapu_mapa_2x_rehacer_Gemini.docx. tools/kuyfi_ow.py scales each sheet to the look's own cutscene-body height (the boy 56 px). With their sheets, the hero and Liwen (dyed from Ayelen or Millaray) are now 2x too.
+
+## Dec 13: the landscape at 2x, pilot in the lof (k_lof)
+- src/mapstate.js: the ground can be evaluated on a finer grid (GS, GFN); at GS=1 the output is byte-identical (fingerprints of 45 maps checked before and after). Same for the Pewenche snow fields in kuytouch.js.
+- src/kuyhd.js: HDLAND (now only k_lof). The ground is rebuilt at 2x (hdBuildGround: gpix on the fine grid, statics through Scale2x, ragged borders redone at the fine size, about 250 ms on load); objects use Gemini's 2x drawings (KYLAND, tools/kuyfi_land.py, boxes in tools/land_boxes.json) or the classic ones through Scale2x.
+- docs/Kuyfi_Mapu_lof_2x_Gemini.docx: the pewen trees (3), the ruka 3x2, the rocks (2).

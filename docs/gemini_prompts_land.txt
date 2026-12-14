@@ -1,0 +1,28 @@
+Kuyfi Mapu · the lof at 2x · prompts for Gemini (see docs/Kuyfi_Mapu_lof_2x_Gemini.docx)
+
+==============================================================================
+land_tree_pewen.png · The pewen trees (three variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. It must sit in the same world as the attached ref_scene_lof (the people there are drawn at the detail wanted here): the same pixel size and finish.
+
+Draw three variants of a pewen (Araucaria araucana, the monkey-puzzle tree) as it stands at the edge of a Mapuche lof in winter, side by side in one wide image, evenly spaced, each in its own third of the image and the same size: a tall straight trunk with grey-brown scaly bark, and at the top the pewen's umbrella-shaped crown of upturned, scaly dark-green branches, a few light-green tips catching the light, a little snow resting on top of the crown. Each tree is about twice as tall as it is wide. Vary the three slightly: the lean of the crown, the number of branch tiers, where the snow sits. Keep the shapes of the attached ref_tree_pewen (the current trees, at half this detail): crown on top, long bare trunk below.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no snow on the ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_ruka_3x2.png · The ruka
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. It must sit in the same world as the attached ref_scene_lof (the people there are drawn at the detail wanted here): the same pixel size and finish.
+
+Draw one Mapuche ruka (a traditional house) seen from the front in the three-quarter view: a big rounded dome of golden-brown straw thatch, the straw laid in layered bundles you can see, a small smoke hole at the very top, the thatch hanging down to low walls of vertical wooden poles; one doorway in the middle of the front wall at the bottom, dark inside. A thin crust of snow on the upper thatch. It is wider than it is tall (about 6 wide to 5 tall). Keep the shape of the attached ref_ruka_3x2 (the current ruka, at half this detail).
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no snow on the ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.
+
+==============================================================================
+land_rock.png · The rocks (two variants)
+==============================================================================
+Create 16-bit, SNES-era pixel art for the overworld of a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. It must sit in the same world as the attached ref_scene_lof (the people there are drawn at the detail wanted here): the same pixel size and finish.
+
+Draw two small grey boulders side by side in one image, each in its own half, the same size: rounded, slightly flat stones with a lit top and a darker underside, a few cracks and lichen spots, a little snow on top. Each is a bit wider than it is tall. Keep the shapes of the attached ref_rock (the current rocks, at half this detail).
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no snow on the ground, no grass, no shadow on the ground, no text, no borders. Nothing may touch the edge of the image.

@@ -33,12 +33,12 @@ function softenGround(){
   gpix=function(gx,gy,f,gov){const col=_gp(gx,gy,f,gov);if(gov)return col;
     if(!CT||M.pal!=='pewenche'||M.interior||M.dungeon)return col;
     const tx=gx>>4,ty=gy>>4;if(GT[ty][tx]!=='.'||!(col[0]>185&&col[2]>205))return col;
-    if(h2(gx,gy,93)<.010)return [255,255,255];
-    if(h2(gx>>1,gy>>1,94)<.008)return (gy&1)?[112,120,134]:[146,154,170];
-    const dg=edgeDist(tx,ty,gx&15,gy&15,x=>x!==null&&x!=='.'&&x!=='='),dgr=edgeDist(tx,ty,gx&15,gy&15,isGrass),rim=2+vnoise(gx,gy,7,97)*7;
+    if(h2(GFN(gx),GFN(gy),93)<.010)return [255,255,255];
+    if(h2(gx>>1,gy>>1,94)<.008)return (GFN(gy)&1)?[112,120,134]:[146,154,170];
+    const dg=edgeDist(tx,ty,gx-(tx<<4),gy-(ty<<4),x=>x!==null&&x!=='.'&&x!=='='),dgr=edgeDist(tx,ty,gx-(tx<<4),gy-(ty<<4),isGrass),rim=2+vnoise(gx,gy,7,97)*7;
     if(dgr<rim){return dgr<rim-1?ctGrass(gx,gy):PL.G0}   // an uneven, rounded rim of grass instead of a square edge
     let c=col;
     if(dg<4)c=mix(c,SH,(4-dg)/4*.55);
     const n=vnoise(gx,gy,20,91),band=Math.sin(gx*.32+gy*.85+n*8);
-    if(band>.9)c=mix(c,SH,.35);else if(band<-.96&&h2(gx,gy,95)<.6)c=mix(c,[255,255,255],.6);
+    if(band>.9)c=mix(c,SH,.35);else if(band<-.96&&h2(GFN(gx),GFN(gy),95)<.6)c=mix(c,[255,255,255],.6);
     return c}})();
