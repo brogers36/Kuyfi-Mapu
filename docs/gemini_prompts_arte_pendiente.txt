@@ -1,0 +1,531 @@
+Kuyfi Mapu · the art still missing · prompts for Gemini (see docs/Kuyfi_Mapu_arte_pendiente_Gemini.docx)
+
+##############################################################################
+A · The climb, illustrated (still missing)
+##############################################################################
+
+==============================================================================
+ilu_climb_foot · At the foot: the first step onto the body
+==============================================================================
+Attach: style.png, cast.png, futra_langum_front.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+THE COLOSSUS (keep it the same in every picture): the tower Ngoymatulfe raised over a Santiago de Chile of the future is a giant the size of the city, as in the attached futra_langum_front.png: a body of dark grey cracked stone plates bound with broad bands of dull carved bronze, violet light glowing in the cracks. From the Mapocho river a coil of stone rings winds up into a torso; two enormous hands rest on the hills of Santa Lucía and San Cristóbal; arms and shoulders rise from them; round the head hang cracked spheres like moons; and above it a crown of great interlocked bronze rings with a violet circle at the centre. It is night. No face on the stone anywhere except inside the crown's centre ring.
+
+THE TWO CLIMBERS: the hero, a young Mapuche person seen only from behind or far away (never a face), and the kuku from cast.png, an old Mapuche woman, white-haired, in a dark dress and shawl. They are tiny against the colossus. She sings as they climb: a thin thread of warm gold light rises from her.
+
+The scene: Street level beside the Mapocho at night. The lowest stone ring of the colossus lies across the avenue like a fallen bridge, as tall as a house, its bronze bands carved with patterns (no letters). The hero has one foot and both hands on the ring, starting to climb, and reaches a hand back for the kuku. We look up past them along the coil as it winds into the dark, the whole giant towering overhead, the crown a faint violet ring far above. The city around is lit but silent.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_climb_arm · Halfway: on the arm, the city far below
+==============================================================================
+Attach: style.png, cast.png, futra_langum_front.png, bg_tw_arm.jpg
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+THE COLOSSUS (keep it the same in every picture): the tower Ngoymatulfe raised over a Santiago de Chile of the future is a giant the size of the city, as in the attached futra_langum_front.png: a body of dark grey cracked stone plates bound with broad bands of dull carved bronze, violet light glowing in the cracks. From the Mapocho river a coil of stone rings winds up into a torso; two enormous hands rest on the hills of Santa Lucía and San Cristóbal; arms and shoulders rise from them; round the head hang cracked spheres like moons; and above it a crown of great interlocked bronze rings with a violet circle at the centre. It is night. No face on the stone anywhere except inside the crown's centre ring.
+
+THE TWO CLIMBERS: the hero, a young Mapuche person seen only from behind or far away (never a face), and the kuku from cast.png, an old Mapuche woman, white-haired, in a dark dress and shawl. They are tiny against the colossus. She sings as they climb: a thin thread of warm gold light rises from her.
+
+The scene: A wide shot from the side and a little above, in the manner of a tiny figure on a colossus. The giant's forearm rises diagonally across the picture like a cliff of cracked stone plates and bronze bands, violet light in the cracks. Two tiny figures cling to it about two thirds of the way up: the hero above, climbing with fingers in a crack, the kuku just below holding a bronze band. A loose stone the size of a car is falling past them. Far below, all of Santiago at night, the river a thin line; snowy Andes on the horizon. Wind: their clothes and her shawl blow sideways.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_climb_crown · The top: under the rings of the crown
+==============================================================================
+Attach: style.png, cast.png, futra_langum_front.png, bg_tw_crown.jpg
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+THE COLOSSUS (keep it the same in every picture): the tower Ngoymatulfe raised over a Santiago de Chile of the future is a giant the size of the city, as in the attached futra_langum_front.png: a body of dark grey cracked stone plates bound with broad bands of dull carved bronze, violet light glowing in the cracks. From the Mapocho river a coil of stone rings winds up into a torso; two enormous hands rest on the hills of Santa Lucía and San Cristóbal; arms and shoulders rise from them; round the head hang cracked spheres like moons; and above it a crown of great interlocked bronze rings with a violet circle at the centre. It is night. No face on the stone anywhere except inside the crown's centre ring.
+
+THE TWO CLIMBERS: the hero, a young Mapuche person seen only from behind or far away (never a face), and the kuku from cast.png, an old Mapuche woman, white-haired, in a dark dress and shawl. They are tiny against the colossus. She sings as they climb: a thin thread of warm gold light rises from her.
+
+The scene: Above the clouds. The hero pulls the kuku up over the last edge of stone onto the lowest ring of the crown. Around and above them the great bronze rings turn slowly, each wider than a stadium, and at their centre hangs a circle of violet light with the faint face of a woman of long ago in it, her mouth open (Kallfüray). Below the rings, a floor of cloud with the lights of the city showing through one gap. Stars. The kuku's thread of gold light reaches toward the violet circle.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+climb_stone · The skin of the colossus: a seamless stone texture
+==============================================================================
+Attach: style.png, bg_tw_arm.jpg, climb_arm_now.png
+
+STYLE: 16-bit SNES pixel art matching the attached pictures exactly in finish: crisp hard pixels, visible pixel clusters, no blur, no smooth gradients, no anti-aliasing, no photographic detail.
+
+Draw ONE image, 512 x 512: a SEAMLESS, tileable texture (the left edge must continue into the right edge, the top into the bottom) of the colossus's stone skin seen flat-on, with no perspective and no horizon: irregular dark grey cracked stone plates fitted together like dry masonry, each plate 40 to 90 pixels across, dark seams between them, a few chips and pits, lit softly from the upper left. Mid-dark greys with a faint cold blue, exactly the stone of bg_tw_arm.jpg. NO bronze, NO violet light, NO objects, NO text: only stone. It will be repeated across a climbing wall, so nothing in it may stand out as a landmark.
+
+==============================================================================
+sky_climb · The night behind the climb: one tall picture
+==============================================================================
+Attach: style.png, bg_tw_crown.jpg
+
+STYLE: 16-bit SNES pixel art matching the attached pictures exactly in finish: crisp hard pixels, visible pixel clusters, no blur, no smooth gradients, no anti-aliasing, no photographic detail.
+
+Draw ONE tall image, 1024 x 2048 (portrait). It is what you see looking outward from the side of a tower the size of a city as you climb, stacked from the bottom of the picture to the top: BOTTOM QUARTER, a Santiago de Chile of the future at night seen from above, thousands of small lights, the Mapocho a dark line, towers with lit windows and blank glowing panels; SECOND QUARTER, the same city farther away and smaller, haze over it, the snowy Andes rising behind; THIRD QUARTER, a floor of dark cloud seen from above with a few gaps of city light, the mountains' peaks poking through; TOP QUARTER, clear night sky, many stars, a pale moon. The colours run from violet-blue at the bottom to near-black at the top. NO tower, NO colossus, NO rings, NO people, NO text anywhere: only the view. The left and right edges should be plain enough that the picture can be repeated sideways.
+
+##############################################################################
+B · The new ending (four panels)
+##############################################################################
+
+==============================================================================
+ilu_kallfuray_tells · Kallfüray tells where the oaths went
+==============================================================================
+Attach: style.png, cast.png, ilu_dungupe.jpg
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+The scene: The centre of the crown at night, as in ilu_dungupe.jpg. Kallfüray, a Mapuche woman of long ago made of warm light, in a dark makuñ, has stepped DOWN out of the broken violet ring and stands on the stone, her edges drifting away like smoke. She holds one hand out, palm up. In the air around her float five small pale visions, each inside a thin ring of light, like windows into other years: a lof of rukas under snow; a field of ripe wheat; an old wooden schoolhouse; a city street with tall buildings; a single quiet house with a dark window. The hero (from behind) and the kuku from cast.png stand facing her, the kuku's hand on the hero's shoulder.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_door · The door for one
+==============================================================================
+Attach: style.png, cast.png, ilu_dungupe.jpg
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+The scene: The same place a moment later. Kallfüray, now very faint, holds her two hands apart, and between them the air has split from top to bottom into a tall narrow door of white-blue light; snow is blowing out of it and a cold wind bends everyone's clothes. In front of the door the kuku from cast.png holds the hero's face in both her hands, saying goodbye; the hero is seen from behind, one foot already turned toward the door. The bronze rings of the crown hang dark around them. Warm gold on the kuku, cold blue-white from the door.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_kuku_stays · The kuku stays, and sings the way
+==============================================================================
+Attach: style.png, cast.png, bg_tw_crown.jpg
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+The scene: The crown of the colossus afterwards, hollow and quiet: the great bronze rings no longer turn, the violet light is gone, the stone is just stone. In the very centre the kuku from cast.png sits alone on the broken ring with an old kultrun on her knees, eyes closed, singing. From her rise nine thin threads of gold light that fan out into the night sky in nine directions and fade among the stars. Far below, through a gap in the cloud, the city. Dawn is beginning at the edge of the sky. Nobody else in the picture.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+ilu_spiral · Down the years, toward the snow
+==============================================================================
+Attach: style.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+The scene: Inside a tunnel between the times, looking down it: walls of streaming violet and white light twisting in a spiral toward a small bright opening far away, and through that opening a glimpse of rukas under falling snow. A single small figure, the hero seen from behind and above, falls down the tunnel turning head over heels, arms out, leaving a faint trail of afterimages. Snowflakes blow up the tunnel toward the viewer. One thin thread of gold light runs along the wall beside the figure, back the way they came. Nobody else.
+
+No text, no letters, no logos anywhere in the picture.
+
+##############################################################################
+C · Santiago of the future
+##############################################################################
+
+==============================================================================
+ilu_future_street · Future Santiago, street level (a retake: cyberpunk)
+==============================================================================
+Attach: style.png, ilu_future_street.jpg, santiago_now.png
+
+Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
+
+The scene: A retake of the attached ilu_future_street.jpg, which looks too much like the present. The same view (the Mapocho in its channel, the Andes behind, two small figures at the rail seen from behind: the hero and the kuku) but in a cyberpunk Santiago far in the future, at night, in light rain: towers far taller than today's, their faces covered in neon panels of cyan, magenta and amber; holograms hanging over the avenue; flying vehicles passing between the towers with trails of light; elevated rails; wet black paving reflecting everything. THE IMPORTANT THING: every sign, panel and hologram is lit but EMPTY. No letters, no words, no logos anywhere: only bars and blocks of light where writing would be, and one hologram showing a flat line where a voice should be. The people far off are silent. A faint violet ring hangs in the clouds.
+
+No text, no letters, no logos anywhere in the picture.
+
+==============================================================================
+bg_future · Battle background: future Santiago
+==============================================================================
+Attach: style.png, santiago_now.png
+
+Create a pixel-art battle background in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen, 1600 x 896. It is the backdrop behind a side-view battle: no creatures, no people, no figures anywhere; the lower third is open, fairly flat ground where the fighters will stand, and the most important shapes are in the upper two thirds.
+
+The place: A plaza in a cyberpunk Santiago de Chile far in the future, at night, in light rain: wet black paving with thin lines of cyan light in the seams, puddles holding magenta and cyan reflections, lamp posts pouring coloured light, towers behind covered in neon panels and holograms, a flying vehicle's light trail overhead, the snowy Andes barely visible between the towers. Every sign and panel is lit but EMPTY: bars of light, no letters. Colours: near-black blue, cyan, magenta, a little amber.
+
+No text, no letters, no logos anywhere in the picture.
+
+##############################################################################
+D · Battles at 2x: the heroes and the kuku
+##############################################################################
+
+==============================================================================
+battle_llanka · Llanka in battle
+==============================================================================
+Attach: ref_battle_llanka.png, ref_battle_layout.png
+
+Create 16-bit, SNES-era pixel art for the battle screen of a Chrono Trigger-style RPG. Dark one-pixel outlines, cel shading lit from the upper left with two or three tones per colour, crisp clean pixels, no blur, no smooth gradients.
+
+A battle sprite sheet of ONE character in four poses: one row of four cells, evenly spaced, 2048 x 512 (each cell 512 x 512), on flat solid #FF00FF magenta, nothing else in the background. The character is exactly the one in the attached ref_battle_llanka.png: a young Mapuche man in a blue tunic with a woven red-and-white band across the chest, dark trousers, a woven headband, holding a tall wooden spear. Same face, hair, headband, clothes and colours, but drawn with TWICE the detail of the reference (it will be shown about 110 pixels tall). Seen from the side and a little from the front, FACING LEFT, full body, the feet on the same ground line in every cell, the same size in every cell.
+
+The four poses, left to right, as in the reference: 1) ready stance, weight forward; 2) the strike, the arm (or weapon) thrust out to the left; 3) the spear held upright in one hand while the other is raised, calling; 4) hurt: recoiling backwards, eyes shut, teeth gritted.
+
+No shadow on the ground, no effects, no text. Nothing may touch the edge of a cell.
+
+==============================================================================
+battle_millaray · Millaray in battle
+==============================================================================
+Attach: ref_battle_millaray.png, ref_battle_layout.png
+
+Create 16-bit, SNES-era pixel art for the battle screen of a Chrono Trigger-style RPG. Dark one-pixel outlines, cel shading lit from the upper left with two or three tones per colour, crisp clean pixels, no blur, no smooth gradients.
+
+A battle sprite sheet of ONE character in four poses: one row of four cells, evenly spaced, 2048 x 512 (each cell 512 x 512), on flat solid #FF00FF magenta, nothing else in the background. The character is exactly the one in the attached ref_battle_millaray.png: a young Mapuche woman in a deep magenta dress and shawl, long black hair, a woven headband, fighting with her fists. Same face, hair, headband, clothes and colours, but drawn with TWICE the detail of the reference (it will be shown about 110 pixels tall). Seen from the side and a little from the front, FACING LEFT, full body, the feet on the same ground line in every cell, the same size in every cell.
+
+The four poses, left to right, as in the reference: 1) ready stance, weight forward; 2) the strike, the arm (or weapon) thrust out to the left; 3) a second strike with the other fist, close to the body; 4) hurt: recoiling backwards, eyes shut, teeth gritted.
+
+No shadow on the ground, no effects, no text. Nothing may touch the edge of a cell.
+
+==============================================================================
+battle_ayelen · Ayelen in battle
+==============================================================================
+Attach: ref_battle_ayelen.png, ref_battle_layout.png
+
+Create 16-bit, SNES-era pixel art for the battle screen of a Chrono Trigger-style RPG. Dark one-pixel outlines, cel shading lit from the upper left with two or three tones per colour, crisp clean pixels, no blur, no smooth gradients.
+
+A battle sprite sheet of ONE character in four poses: one row of four cells, evenly spaced, 2048 x 512 (each cell 512 x 512), on flat solid #FF00FF magenta, nothing else in the background. The character is exactly the one in the attached ref_battle_ayelen.png: a young Mapuche woman dressed all in BLACK (top and skirt), a red headband, a woven sash at the waist, long black hair, fighting with her fists. Same face, hair, headband, clothes and colours, but drawn with TWICE the detail of the reference (it will be shown about 110 pixels tall). Seen from the side and a little from the front, FACING LEFT, full body, the feet on the same ground line in every cell, the same size in every cell.
+
+The four poses, left to right, as in the reference: 1) ready stance, weight forward; 2) the strike, the arm (or weapon) thrust out to the left; 3) both arms raised high, calling with her voice; 4) hurt: recoiling backwards, eyes shut, teeth gritted.
+
+No shadow on the ground, no effects, no text. Nothing may touch the edge of a cell.
+
+==============================================================================
+battle_kallfurungi · Kallfürüngi in battle
+==============================================================================
+Attach: ref_battle_kallfurungi.png, ref_battle_layout.png
+
+Create 16-bit, SNES-era pixel art for the battle screen of a Chrono Trigger-style RPG. Dark one-pixel outlines, cel shading lit from the upper left with two or three tones per colour, crisp clean pixels, no blur, no smooth gradients.
+
+A battle sprite sheet of ONE character in four poses: one row of four cells, evenly spaced, 2048 x 512 (each cell 512 x 512), on flat solid #FF00FF magenta, nothing else in the background. The character is exactly the one in the attached ref_battle_kallfurungi.png: a young Mapuche man in a dark grey tunic with a woven pattern, dark trousers, a grey-and-white woven headband, fighting with his fists. Same face, hair, headband, clothes and colours, but drawn with TWICE the detail of the reference (it will be shown about 110 pixels tall). Seen from the side and a little from the front, FACING LEFT, full body, the feet on the same ground line in every cell, the same size in every cell.
+
+The four poses, left to right, as in the reference: 1) ready stance, weight forward; 2) the strike, the arm (or weapon) thrust out to the left; 3) a second strike with the other fist, driven forward; 4) hurt: recoiling backwards, eyes shut, teeth gritted.
+
+No shadow on the ground, no effects, no text. Nothing may touch the edge of a cell.
+
+==============================================================================
+kuku_battle · The kuku in battle
+==============================================================================
+Attach: layout_battle_nawel.png, ref_kuku.png, kuku_face_example.png
+
+Three pictures are attached.
+1. layout_battle_nawel.png is the LAYOUT and the finish to match: a battle sheet already drawn for another character in this game, four cells in a 2 x 2 grid. Copy its layout, its size of figure and its level of detail. Do NOT copy that character.
+2. ref_kuku.png is the KUKU, the character to draw: a small old Mapuche woman, white hair in a bun under a white headscarf, warm brown skin, a deep purple dress to the ankles and a dark purple shawl with red edging, a little stooped. This reference is tiny and blocky: draw her again properly, at the detail of the layout sheet.
+3. kuku_face_example.png shows her face and hair at a better size (she is the old woman carried on the climber's back): white bun, kind wrinkled face.
+
+STYLE: 16-bit SNES pixel art, crisp hard pixels, a dark one-pixel outline, no blur, no smooth gradients, no anti-aliasing. The same finish and the same figure height as layout_battle_nawel.png.
+
+DIRECTION: in every cell she faces to the LEFT of the picture, in three-quarter view (the enemies are on the left). Her face is seen.
+
+LAYOUT: 2 columns x 2 rows of equal cells, one figure per cell, the same size in every cell, feet on the same line:
+CELL 1 (top left): standing, hands folded in front of her, calm.
+CELL 2 (top right): the same, breathing: shoulders a pixel or two lower, eyes half closed.
+CELL 3 (bottom left): singing to heal: head lifted, mouth open, one hand raised, three or four small gold musical notes rising from her.
+CELL 4 (bottom right): struck: bent forward, one hand to her chest, eyes shut.
+
+BACKGROUND: flat pure magenta (#FF00FF) edge to edge and nothing else. No ground, no shadow, no text, no grid lines. No magenta or pink inside the figure.
+
+##############################################################################
+E · The three forms of the chase
+##############################################################################
+
+==============================================================================
+ng_ad1 · The first form (the plaza)
+==============================================================================
+Attach: nf_walk.png, santiago_now.png, ref_battle_layout.png
+
+Create 16-bit, SNES-era pixel art for the battle screen of a Chrono Trigger-style RPG. Dark one-pixel outlines, cel shading lit from the upper left with two or three tones per colour, crisp clean pixels, no blur, no smooth gradients.
+
+A boss of the city of the future: one of the forms Ngoymatulfe (the shapeless forgetting, the thief of words) takes as it runs through a cyberpunk Santiago at night. In the plaza it is fog in the shape of a person: no face and no body, tall and thin, wrapped in a pale glowing WHITE like the light of an empty lit sign, its edges coming apart into wisps and thin threads of light; long arms; where a face would be, only smooth white light. When it speaks, an old woman's tired voice comes out that is not its own.
+
+Two cells side by side in one 2048 x 1024 image: on the left its standing pose, on the right the same pose a moment later (breathing, drifting), FACING LEFT, the same size in both, on flat solid #00FF00 pure green (not magenta: it is made of pink and violet light). It is a big boss: let it fill most of its cell. No face anywhere (it has none), no text, no letters, nothing touching the edges. Attach and match the finish of the other wekufü (nf_walk.png, nf_fly.png, nf_veil.png: the first fog's forms, which these are now recoloured from).
+
+==============================================================================
+ng_ad2 · The second form (the avenue)
+==============================================================================
+Attach: nf_fly.png, santiago_now.png, ref_battle_layout.png
+
+Create 16-bit, SNES-era pixel art for the battle screen of a Chrono Trigger-style RPG. Dark one-pixel outlines, cel shading lit from the upper left with two or three tones per colour, crisp clean pixels, no blur, no smooth gradients.
+
+A boss of the city of the future: one of the forms Ngoymatulfe (the shapeless forgetting, the thief of words) takes as it runs through a cyberpunk Santiago at night. On the avenue it is a SWARM: hundreds of small PINK lights rising and falling together like a flock of birds, thick at the heart and loose at the edges, which together make a vague great shape with two spread wings; faint pink trails between the lights.
+
+Two cells side by side in one 2048 x 1024 image: on the left its standing pose, on the right the same pose a moment later (breathing, drifting), FACING LEFT, the same size in both, on flat solid #00FF00 pure green (not magenta: it is made of pink and violet light). It is a big boss: let it fill most of its cell. No face anywhere (it has none), no text, no letters, nothing touching the edges. Attach and match the finish of the other wekufü (nf_walk.png, nf_fly.png, nf_veil.png: the first fog's forms, which these are now recoloured from).
+
+==============================================================================
+ng_ad3 · The third form (the market)
+==============================================================================
+Attach: nf_veil.png, santiago_now.png, ref_battle_layout.png
+
+Create 16-bit, SNES-era pixel art for the battle screen of a Chrono Trigger-style RPG. Dark one-pixel outlines, cel shading lit from the upper left with two or three tones per colour, crisp clean pixels, no blur, no smooth gradients.
+
+A boss of the city of the future: one of the forms Ngoymatulfe (the shapeless forgetting, the thief of words) takes as it runs through a cyberpunk Santiago at night. In the market it can hardly be seen: a VEIL the colour of the stalls' light, warm AMBER, a long translucent hanging cloth of light that floats above the ground in slow folds, with only the faintest hint of a figure inside it; its lower edge frays into threads.
+
+Two cells side by side in one 2048 x 1024 image: on the left its standing pose, on the right the same pose a moment later (breathing, drifting), FACING LEFT, the same size in both, on flat solid #00FF00 pure green (not magenta: it is made of pink and violet light). It is a big boss: let it fill most of its cell. No face anywhere (it has none), no text, no letters, nothing touching the edges. Attach and match the finish of the other wekufü (nf_walk.png, nf_fly.png, nf_veil.png: the first fog's forms, which these are now recoloured from).
+
+##############################################################################
+F · Endings of the bosses and the freed spirits (asked Dec 11, never received)
+##############################################################################
+
+==============================================================================
+def_mangin · Mangiñ, the Flood · Pewün I
+==============================================================================
+Attach: mangin.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Mangiñ, the Flood, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the standing wave collapses in a great splash; broken branches fly; a small ball of white-gold light bursts out of its crest.
+4 (bottom right) What is left: a muddy puddle with a few broken branches and some foam.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fkuchifilu · Fütra kuchifilu, elder of the mud (secret) · Pewün I
+==============================================================================
+Attach: fkuchifilu.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra kuchifilu, elder of the mud (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the dry mud crust cracks all over and falls away in chunks.
+4 (bottom right) What is left: a pile of cracked dry mud with grass and roots sticking out of it.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_koylatufe · Koylatufe, the Liar · Pewün II
+==============================================================================
+Attach: koylatufe.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Koylatufe, the Liar, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the smiling wooden mask cracks down the middle; the cloak billows open and is empty inside; a small ball of white-gold light bursts out of the cloak.
+4 (bottom right) What is left: the empty cloak and the wide hat lying on the ground, the wooden mask split in two halves beside them.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fkuruf · Fütra kürüf, the great wind (secret) · Pewün II
+==============================================================================
+Attach: fkuruf.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra kürüf, the great wind (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the column of wind unravels into loose streaks; leaves and petals scatter outward.
+4 (bottom right) What is left: a small swirl of leaves and petals settling on the ground.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_lupumfe · Lüpümfe, the Burner · Walüng I
+==============================================================================
+Attach: lupumfe.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Lüpümfe, the Burner, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the fire at its hands and head gutters out in smoke; the straw body sags and splits; a small ball of white-gold light bursts out of its chest.
+4 (bottom right) What is left: a heap of charred black straw with a thin thread of grey smoke rising from it.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fllufken · Fütra llüfkeñ, dry summer lightning (secret) · Walüng I
+==============================================================================
+Attach: fllufken.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra llüfkeñ, dry summer lightning (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the bolts break into short fragments with a white flash.
+4 (bottom right) What is left: a dark scorch mark on the ground and the small storm cloud above it breaking up.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fitrun · Fitruñ, the Smoke · Walüng II
+==============================================================================
+Attach: fitrun.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fitruñ, the Smoke, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the smoke thins and is blown apart; the puma face stretches and fades; a small ball of white-gold light bursts out of the smoke.
+4 (bottom right) What is left: the smouldering pewen cone alone on the ground, one thin wisp of smoke rising from it.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_faliwen · Fütra aliwen, the great tree (secret) · Walüng II
+==============================================================================
+Attach: faliwen.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra aliwen, the great tree (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: thin lines of gold light crack across its bark; the frowning face goes slack; roots dig back into the ground.
+4 (bottom right) What is left: an old pewen tree standing still and rooted, the face in its trunk calm with closed eyes, no longer walking.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fllallin · Fütra llalliñ, the Spider · Rimü I
+==============================================================================
+Attach: fllallin.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra llalliñ, the Spider, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: its legs fold in; the woven pattern of its abdomen splits open; a small ball of white-gold light bursts out of it.
+4 (bottom right) What is left: its grey legs curled up on the ground beside a loose tangle of red and black thread.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fkilkil · Fütra kilkil, the owl of the long nights (secret) · Rimü I
+==============================================================================
+Attach: fkilkil.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra kilkil, the owl of the long nights (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: its feathers burst outward and turn into dry leaves in the air.
+4 (bottom right) What is left: a pile of dry russet leaves with one owl feather lying on top.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_awkin · Weda Awkiñ, the bad echo · Rimü II
+==============================================================================
+Attach: awkin.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Weda Awkiñ, the bad echo, exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: its shadow body tears into fog; pale lozenge shapes (words) fly out of its mouth; a small ball of white-gold light bursts out of its chest.
+4 (bottom right) What is left: a faint patch of low fog with two short broken antler shapes lying in it, fading.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_ktrapial · Kurü trapial, the black puma of the storm (secret) · Rimü II
+==============================================================================
+Attach: ktrapial.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Kurü trapial, the black puma of the storm (secret), exactly as in the attached sprite. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: the puma dissolves into streaks of rain from the tail forward.
+4 (bottom right) What is left: a black puddle on the ground with rain rings in it.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_trutruka · the trutruka spirit
+==============================================================================
+Attach: pullu_trutruka.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the trutruka spirit, a cane horn spirit with a cow-horn bell, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_kaskawilla · the kaskawilla spirit
+==============================================================================
+Attach: pullu_kaskawilla.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the kaskawilla spirit, a woven strap of small open-mouthed bronze bells, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_trompe · the trompe spirit
+==============================================================================
+Attach: pullu_trompe.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the trompe spirit, an iron jaw-harp spirit, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_kullkull · the küllküll spirit
+==============================================================================
+Attach: pullu_kullkull.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the küllküll spirit, a curled cow-horn spirit, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_wada · the wada spirit
+==============================================================================
+Attach: pullu_wada.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the wada spirit, a gourd rattle spirit, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+rel_nolkin · the ñolkiñ spirit
+==============================================================================
+Attach: pullu_nolkin.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same spirit, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The spirit: the ñolkiñ spirit, a tall hollow thistle-stem spirit, exactly as in the attached sprite. Four frames of it forming out of a ball of light:
+1 (top left) A small round ball of white and pale gold light, with two or three short pixel arcs around it like rings of sound.
+2 (top right) The ball stretches and opens; the outline of the spirit shows faintly inside it.
+3 (bottom left) The spirit half formed, its colours coming in, the light peeling away from it in a few petal-like shards.
+4 (bottom right) The spirit complete, exactly as in the attached sprite, with only its glow ring left.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right), all centred on the same spot, so the four frames line up when played one after another. In the last cell the spirit is exactly as in the attached sprite, at the same size. Leave magenta all around each figure; nothing may touch the edge of its cell.
