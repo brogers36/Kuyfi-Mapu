@@ -88,8 +88,12 @@ function kyTumbleImg(set,t,phase){const r=Math.max(0,Math.min(2,Math.round(phase
   const q=KT_SEQ[r];return set.f[q[Math.floor(t/KT_SP[r])%q.length]]}
 function kyTumble(c,x,y,t,o){o=o||{};const set=o.set||kyTumbleSet();if(!set)return false;const im=o.im||kyTumbleImg(set,t,o.phase);if(!im)return false;
   const r=Math.max(0,Math.min(2,Math.round(o.phase||0))),s=o.s==null?1:o.s,sw=[.22,.12,.06][r],sq=[.07,.05,.03][r];
-  const rot=(o.rot||0)+Math.sin(t*[.16,.09,.05][r])*sw,k=Math.sin(t*[.34,.22,.14][r]);
-  const w=im.width,h=im.height,flut=(o.flut==null?1:o.flut)*[2.2,1.6,1][r];
+  let rot=(o.rot||0)+Math.sin(t*[.16,.09,.05][r])*sw;const k=Math.sin(t*[.34,.22,.14][r]);
+  if(set.k==='tumble'){   // the tumble art is drawn facing the viewer, hair streaming up: only the spinning row turns all the way round;
+    // panic and steadying lean (a fifth of the scene's turn) and stay the right way up, and the turn is eased so a change of row never snaps
+    const wr=v=>{v%=2*Math.PI;return v>Math.PI?v-2*Math.PI:v<-Math.PI?v+2*Math.PI:v},want=r===1?rot:wr(rot)*.2+Math.sin(t*[.16,.09,.05][r])*sw;
+    const K=kyTumble.K||(kyTumble.K={a:want,t:t});if(Math.abs(t-K.t)>30)K.a=want;K.t=t;K.a+=wr(want-K.a)*.1;rot=K.a}
+  const w=im.width,h=im.height,flut=(o.flut==null?(set.k==='tumble'?0:1):o.flut)*[2.2,1.6,1][r];   // the tumble art has its own streaming hair and clothes
   c.save();c.globalAlpha=o.a==null?1:o.a;c.translate(x,y);c.rotate(rot);c.scale(s*(1+sq*k),s*(1-sq*k));
   if(flut>.2&&h>8){const st=2;for(let yy=0;yy<h;yy+=st){const up=1-yy/h,dx=Math.sin(t*.45+yy*.35)*flut*up*up;c.drawImage(im,0,yy,w,Math.min(st,h-yy),-w/2+dx,-h/2+yy,w,Math.min(st,h-yy))}}
   else c.drawImage(im,-w/2,-h/2);
