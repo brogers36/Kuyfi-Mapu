@@ -237,3 +237,6 @@ Brandon: NPCs looked blockier than Kewün's (they are pixel-for-pixel the same a
 - Checks: ground build on all 210 maps without errors; 65 checkpoints BAD 0; the tower to the spiral.
 - Dec 14: Brandon's 14 landscape drawings are in (art/kuyfi/land_*.png -> src/kuyland.js, 30 objects): winter pewen, ruka and rocks redrawn (the first pilot versions kept as docs/refs_land/previous_*), and without snow; koyam summer and autumn (@rimu); coastal and coihue trees; the small ruka; maqui; the young koyam with digüeñe; the board. Fixed a find-and-replace slip in vnoise that made square blocks in the 2x grass (1x output still identical on 45 maps).
 - Dec 14: maqui berries recoloured to a clear purple with a shine per cluster (tools/kuyfi_land.py berries()); the lit doorway of enterable rukas drawn at 2x (kuyhd doorway2x).
+
+- 14 dic: el telar y la olla se dibujan a 2x en código (src/kuyhd.js loom2x, pot2x): hilos sueltos, rombos al grano fino que crecen de media fila, mazo de tejer; olla de metal sombreado, llamas que suben sobre el vientre, tres piedras sombreadas. Los edificios, faroles y autos de Santiago quedan suavizados (el juego los genera en muchos tamaños).
+- 14 dic: la revisión del mapudungun (160 líneas) está en el Coding hub como «Kuyfi Mapu: Mapudungun review»; Update la aplica con la tarea «Coding hub: apply Kuyfi Mapu Mapudungun review».
