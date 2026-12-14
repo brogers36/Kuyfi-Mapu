@@ -228,3 +228,4 @@ Brandon: NPCs looked blockier than Kewün's (they are pixel-for-pixel the same a
 - src/mapstate.js: the ground can be evaluated on a finer grid (GS, GFN); at GS=1 the output is byte-identical (fingerprints of 45 maps checked before and after). Same for the Pewenche snow fields in kuytouch.js.
 - src/kuyhd.js: HDLAND (now only k_lof). The ground is rebuilt at 2x (hdBuildGround: gpix on the fine grid, statics through Scale2x, ragged borders redone at the fine size, about 250 ms on load); objects use Gemini's 2x drawings (KYLAND, tools/kuyfi_land.py, boxes in tools/land_boxes.json) or the classic ones through Scale2x.
 - docs/Kuyfi_Mapu_lof_2x_Gemini.docx: the pewen trees (3), the ruka 3x2, the rocks (2).
+- Dec 13 (later): Brandon's three lof drawings are in (art/kuyfi/land_tree_pewen.png, land_ruka_3x2.png, land_rock.png -> src/kuyland.js). The lof pilot is complete: ground, people, pewen, rukas and rocks all at 2x.
