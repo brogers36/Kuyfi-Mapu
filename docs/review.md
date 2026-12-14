@@ -807,3 +807,12 @@ Para decidir: el tercer dibujo (ilu_epilogue_ngillatun) muestra un rewe y una ce
 - Kuku: **Fey ta Ngoymatulfe. Fey kisu.** (Ese es Ngoymatulfe. Él mismo.)
 - Ngoymatulfe: **Ngoymayaymi.** (Vas a olvidar.) · Héroe: **Ngoymalayan!** (¡No voy a olvidar!)
 - Kuku: **Amuyu!**
+
+## Las batallas de una palabra y la torre (13 dic): sin verificar
+Mapudungun nuevo en `src/kuymenu.js` y `src/kuytwfoe.js`:
+- ⚠ Con Liwen, cada verbo se elige con su terminación (una terminación equivocada pierde la ronda). Las formas correctas: **ütrüftunge** (ella sola), **ütrüftuyu** · **kewayu**, **kewayayu** (promesa) · **ülkantunge**, **ülkantuyu**, **ülkantuayu** · **trawüyu** · **kelluaeyu**, **kelluaen** · **kintuyu** · **awkantuyu**. ¿Sirve **-nge** como orden a Liwen (ütrüftunge, ülkantunge)? ¿**ülkantuayu** o **ülkantuyayu**?
+- ⚠ Las terminaciones equivocadas que se muestran al lado (deben ser formas reales, solo que no sirven ahí): **ütrüftumu, ütrüftun · kewamu, kewan · ülkantumu · trawün, trawümu · kelluayu, kelluan · kintumu, kintun · awkantumu, awkantun**.
+- ⚠ Solo (sin Liwen): la correcta es **-chi** («déjame»), con **-yu** y **-nge** como equivocadas: **kewachi, ütrüftuchi, ülkantuchi, wüñotrekachi, kintuchi, awkantuchi, wirarüchi**. ¿Es **-chi** la forma que quieres enseñar para «déjame a mí»?
+- ⚠ Llamar al lof: **kewaiñ, ülkantuiñ, trawüiñ**, y **mawünpe** («que llueva»).
+- ⚠ Los wekufü nuevos de la torre (nombres inventados): **kallfü kütral** (fuego violeta), **pañilwe filu** (banda de bronce que se enrosca como culebra; ¿pañilwe para «bronce/metal»?), **pichi dungu** (un juramento pequeño), **kura changüll** (un dedo de piedra; ¿changüll para «dedo»?), **kura llaliñ** (araña de piedra).
+- ⚠ Sus costumbres para Kimün (-ke-): **Kura mew tripakey** · **Pun mew küpakey** · **Ñamkey** · **Tranakey** (¿«se cae»?) · **Kura mew lefkey**.
