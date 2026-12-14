@@ -1,0 +1,205 @@
+Kuyfi Mapu · overworld walk sheets at 2x · prompts for Gemini (see docs/Kuyfi_Mapu_mapa_2x_Gemini.docx)
+
+==============================================================================
+ow_childf · the girl
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: the girl, a child: smaller than the adults, exactly as in the attached ref_body_childf.png: the same clothes, colours, hair and accessories, nothing changed or added.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together, arms at the sides; frame 2 the right foot forward and the left arm swinging forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward and the right arm swinging forward. The legs, feet, arms and the hem of the clothes visibly move between frames; the head, face and hair stay the same drawing, with the hair and loose cloth swaying slightly.
+The attached ref_walk sheet is the same character's current walk sheet at half this detail: copy its layout, its order and its poses, but draw it with the detail of ref_body.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+ow_walker · the traveller
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: the traveller, exactly as in the attached ref_body_walker.png: the same clothes, colours, hair and accessories, nothing changed or added.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together, arms at the sides; frame 2 the right foot forward and the left arm swinging forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward and the right arm swinging forward. The legs, feet, arms and the hem of the clothes visibly move between frames; the head, face and hair stay the same drawing, with the hair and loose cloth swaying slightly.
+The attached ref_walk sheet is the same character's current walk sheet at half this detail: copy its layout, its order and its poses, but draw it with the detail of ref_body.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+ow_kona · the kona
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: the kona, exactly as in the attached ref_body_kona.png: the same clothes, colours, hair and accessories, nothing changed or added.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together, arms at the sides; frame 2 the right foot forward and the left arm swinging forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward and the right arm swinging forward. The legs, feet, arms and the hem of the clothes visibly move between frames; the head, face and hair stay the same drawing, with the hair and loose cloth swaying slightly.
+The attached ref_walk sheet is the same character's current walk sheet at half this detail: copy its layout, its order and its poses, but draw it with the detail of ref_body.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+ow_machi · the machi
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: the machi, exactly as in the attached ref_body_machi.png: the same clothes, colours, hair and accessories, nothing changed or added.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together, arms at the sides; frame 2 the right foot forward and the left arm swinging forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward and the right arm swinging forward. The legs, feet, arms and the hem of the clothes visibly move between frames; the head, face and hair stay the same drawing, with the hair and loose cloth swaying slightly.
+The attached ref_walk sheet is the same character's current walk sheet at half this detail: copy its layout, its order and its poses, but draw it with the detail of ref_body.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+ow_seller · the trader
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: the trader, exactly as in the attached ref_body_seller.png: the same clothes, colours, hair and accessories, nothing changed or added.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together, arms at the sides; frame 2 the right foot forward and the left arm swinging forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward and the right arm swinging forward. The legs, feet, arms and the hem of the clothes visibly move between frames; the head, face and hair stay the same drawing, with the hair and loose cloth swaying slightly.
+The attached ref_walk sheet is the same character's current walk sheet at half this detail: copy its layout, its order and its poses, but draw it with the detail of ref_body.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+ow_fisher · the fisherman
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: the fisherman, exactly as in the attached ref_body_fisher.png: the same clothes, colours, hair and accessories, nothing changed or added.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together, arms at the sides; frame 2 the right foot forward and the left arm swinging forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward and the right arm swinging forward. The legs, feet, arms and the hem of the clothes visibly move between frames; the head, face and hair stay the same drawing, with the hair and loose cloth swaying slightly.
+The attached ref_walk sheet is the same character's current walk sheet at half this detail: copy its layout, its order and its poses, but draw it with the detail of ref_body.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+ow_fisherw · the fisherwoman
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: the fisherwoman, exactly as in the attached ref_body_fisherw.png: the same clothes, colours, hair and accessories, nothing changed or added.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together, arms at the sides; frame 2 the right foot forward and the left arm swinging forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward and the right arm swinging forward. The legs, feet, arms and the hem of the clothes visibly move between frames; the head, face and hair stay the same drawing, with the hair and loose cloth swaying slightly.
+The attached ref_walk sheet is the same character's current walk sheet at half this detail: copy its layout, its order and its poses, but draw it with the detail of ref_body.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+ow_gatherer · the gatherer
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: the gatherer, exactly as in the attached ref_body_gatherer.png: the same clothes, colours, hair and accessories, nothing changed or added.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together, arms at the sides; frame 2 the right foot forward and the left arm swinging forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward and the right arm swinging forward. The legs, feet, arms and the hem of the clothes visibly move between frames; the head, face and hair stay the same drawing, with the hair and loose cloth swaying slightly.
+The attached ref_walk sheet is the same character's current walk sheet at half this detail: copy its layout, its order and its poses, but draw it with the detail of ref_body.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+ow_elder · the old man
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: the old man, exactly as in the attached ref_body_elder.png: the same clothes, colours, hair and accessories, nothing changed or added.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together, arms at the sides; frame 2 the right foot forward and the left arm swinging forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward and the right arm swinging forward. The legs, feet, arms and the hem of the clothes visibly move between frames; the head, face and hair stay the same drawing, with the hair and loose cloth swaying slightly.
+The attached ref_walk sheet is the same character's current walk sheet at half this detail: copy its layout, its order and its poses, but draw it with the detail of ref_body.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+ow_lonko2 · a lonko (2)
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: a lonko (2), exactly as in the attached ref_body_lonko2.png: the same clothes, colours, hair and accessories, nothing changed or added.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together, arms at the sides; frame 2 the right foot forward and the left arm swinging forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward and the right arm swinging forward. The legs, feet, arms and the hem of the clothes visibly move between frames; the head, face and hair stay the same drawing, with the hair and loose cloth swaying slightly.
+The attached ref_walk sheet is the same character's current walk sheet at half this detail: copy its layout, its order and its poses, but draw it with the detail of ref_body.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+ow_seba · Seba
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Seba, exactly as in the attached ref_body_seba.png: the same clothes, colours, hair and accessories, nothing changed or added.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together, arms at the sides; frame 2 the right foot forward and the left arm swinging forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward and the right arm swinging forward. The legs, feet, arms and the hem of the clothes visibly move between frames; the head, face and hair stay the same drawing, with the hair and loose cloth swaying slightly.
+The attached ref_walk sheet is the same character's current walk sheet at half this detail: copy its layout, its order and its poses, but draw it with the detail of ref_body.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+ow_elder2 · the old woman
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: the old woman, exactly as in the attached ref_body_elder2.png: the same clothes, colours, hair and accessories, nothing changed or added.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together, arms at the sides; frame 2 the right foot forward and the left arm swinging forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward and the right arm swinging forward. The legs, feet, arms and the hem of the clothes visibly move between frames; the head, face and hair stay the same drawing, with the hair and loose cloth swaying slightly.
+The attached ref_walk sheet is the same character's current walk sheet at half this detail: copy its layout, its order and its poses, but draw it with the detail of ref_body.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.

@@ -5,7 +5,7 @@ ow_llanka · Llanka
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: Llanka, the hero (boy): blue poncho with the red and white band, red trarilonko, exactly as in the attached ref_body_llanka.png.
+Character: Llanka, the hero (boy): blue poncho with the red and white band, red trarilonko, exactly as in the attached ref_body_llanka.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -22,7 +22,7 @@ ow_millaray · Millaray
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: Millaray, the hero (girl), exactly as in the attached ref_body_millaray.png.
+Character: Millaray, the hero (girl), exactly as in the attached ref_body_millaray.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -39,7 +39,7 @@ ow_ayelen · Ayelen
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: Ayelen, the hero (girl): black dress, red headband (also the base of Liwen, whom the game dyes teal), exactly as in the attached ref_body_ayelen.png.
+Character: Ayelen, the hero (girl): black dress, red headband (also the base of Liwen, whom the game dyes teal), exactly as in the attached ref_body_ayelen.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -56,7 +56,7 @@ ow_kallfurungi · Kallfürüngi
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: Kallfürüngi, the hero (boy): grey poncho with the white stripe, exactly as in the attached ref_body_kallfurungi.png.
+Character: Kallfürüngi, the hero (boy): grey poncho with the white stripe, exactly as in the attached ref_body_kallfurungi.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -73,7 +73,7 @@ ow_lienkura · Lienkura
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: Lienkura, the hero (girl): pale blue küpam, green trariwe, silver trarilonko, exactly as in the attached ref_body_lienkura.png.
+Character: Lienkura, the hero (girl): pale blue küpam, green trariwe, silver trarilonko, exactly as in the attached ref_body_lienkura.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -90,7 +90,7 @@ ow_kuku · the kuku
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the kuku, the grandmother: white hair, dark violet shawl and dress, exactly as in the attached ref_body_kuku.png.
+Character: the kuku, the grandmother: white hair, dark violet shawl and dress, exactly as in the attached ref_body_kuku.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -107,7 +107,7 @@ ow_nico · Nico
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: Nico, exactly as in the attached ref_body_nico.png.
+Character: Nico, exactly as in the attached ref_body_nico.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -124,7 +124,7 @@ ow_weaver · the weaver
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the weaver, exactly as in the attached ref_body_weaver.png.
+Character: the weaver, exactly as in the attached ref_body_weaver.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -141,7 +141,7 @@ ow_lonko · the lonko
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the lonko, exactly as in the attached ref_body_lonko.png.
+Character: the lonko, exactly as in the attached ref_body_lonko.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -158,7 +158,7 @@ ow_cook · the cook
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the cook, exactly as in the attached ref_body_cook.png.
+Character: the cook, exactly as in the attached ref_body_cook.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -175,7 +175,7 @@ ow_teacher · the teacher
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the teacher, exactly as in the attached ref_body_teacher.png.
+Character: the teacher, exactly as in the attached ref_body_teacher.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -192,7 +192,7 @@ ow_child · the boy
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the boy, a child: smaller than the adults, exactly as in the attached ref_body_child.png.
+Character: the boy, a child: smaller than the adults, exactly as in the attached ref_body_child.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -209,7 +209,7 @@ ow_childf · the girl
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the girl, a child: smaller than the adults, exactly as in the attached ref_body_childf.png.
+Character: the girl, a child: smaller than the adults, exactly as in the attached ref_body_childf.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -226,7 +226,7 @@ ow_walker · the traveller
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the traveller, exactly as in the attached ref_body_walker.png.
+Character: the traveller, exactly as in the attached ref_body_walker.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -243,7 +243,7 @@ ow_kona · the kona
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the kona, exactly as in the attached ref_body_kona.png.
+Character: the kona, exactly as in the attached ref_body_kona.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -260,7 +260,7 @@ ow_machi · the machi
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the machi, exactly as in the attached ref_body_machi.png.
+Character: the machi, exactly as in the attached ref_body_machi.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -277,7 +277,7 @@ ow_seller · the trader
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the trader, exactly as in the attached ref_body_seller.png.
+Character: the trader, exactly as in the attached ref_body_seller.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -294,7 +294,7 @@ ow_fisher · the fisherman
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the fisherman, exactly as in the attached ref_body_fisher.png.
+Character: the fisherman, exactly as in the attached ref_body_fisher.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -311,7 +311,7 @@ ow_fisherw · the fisherwoman
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the fisherwoman, exactly as in the attached ref_body_fisherw.png.
+Character: the fisherwoman, exactly as in the attached ref_body_fisherw.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -328,7 +328,7 @@ ow_gatherer · the gatherer
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the gatherer, exactly as in the attached ref_body_gatherer.png.
+Character: the gatherer, exactly as in the attached ref_body_gatherer.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -345,7 +345,7 @@ ow_elder · the old man
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the old man, exactly as in the attached ref_body_elder.png.
+Character: the old man, exactly as in the attached ref_body_elder.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -362,7 +362,7 @@ ow_lonko2 · a lonko (2)
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: a lonko (2), exactly as in the attached ref_body_lonko2.png.
+Character: a lonko (2), exactly as in the attached ref_body_lonko2.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -379,7 +379,7 @@ ow_seba · Seba
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: Seba, exactly as in the attached ref_body_seba.png.
+Character: Seba, exactly as in the attached ref_body_seba.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -396,7 +396,7 @@ ow_elder2 · the old woman
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the old woman, exactly as in the attached ref_body_elder2.png.
+Character: the old woman, exactly as in the attached ref_body_elder2.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -413,7 +413,7 @@ ow_lonko3 · a lonko (3)
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: a lonko (3), exactly as in the attached ref_body_lonko3.png.
+Character: a lonko (3), exactly as in the attached ref_body_lonko3.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -430,7 +430,7 @@ ow_lonko4 · a lonko (4)
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: a lonko (4), exactly as in the attached ref_body_lonko4.png.
+Character: a lonko (4), exactly as in the attached ref_body_lonko4.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -447,7 +447,7 @@ ow_carmen · Carmen
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: Carmen, exactly as in the attached ref_body_carmen.png.
+Character: Carmen, exactly as in the attached ref_body_carmen.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -464,7 +464,7 @@ ow_lonko5 · a lonko (5)
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: a lonko (5), exactly as in the attached ref_body_lonko5.png.
+Character: a lonko (5), exactly as in the attached ref_body_lonko5.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -481,7 +481,7 @@ ow_chumpall · the chumpall woman
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the chumpall woman, of the sea people, exactly as in the attached ref_body_chumpall.png.
+Character: the chumpall woman, of the sea people, exactly as in the attached ref_body_chumpall.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -498,7 +498,7 @@ ow_chumpallm · the chumpall man
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: the chumpall man, of the sea people, exactly as in the attached ref_body_chumpallm.png.
+Character: the chumpall man, of the sea people, exactly as in the attached ref_body_chumpallm.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).
@@ -515,7 +515,7 @@ ow_nacho · Nacho
 ==============================================================================
 Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the attached reference pictures exactly: the same character, face, hair, clothes, colours and proportions as in ref_body (the same character drawn at the size wanted here). Dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
 
-Character: Nacho, exactly as in the attached ref_body_nacho.png.
+Character: Nacho, exactly as in the attached ref_body_nacho.png: the same clothes, colours, hair and accessories, nothing changed or added.
 
 Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
 Row 1: walking TOWARD the viewer (front view).

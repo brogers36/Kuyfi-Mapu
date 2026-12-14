@@ -1,7 +1,7 @@
 """Overworld walk sheets at twice the detail (Dec 13) -> src/kuyowart.js (KYOW).
 Input: art/kuyfi/ow_<look>.png, Gemini sheets of 4 columns x 3 rows on magenta: row 1 walking toward the viewer (down),
 row 2 walking to the LEFT, row 3 walking away (up); four frames each (stand, step, stand, other step).
-Each sheet is cut at ONE scale (the standing front frame becomes 64 px tall, the height of the 2x cutscene bodies) and each
+Each sheet is cut at ONE scale (the standing front frame gets the height of that look's 2x cutscene body, 64 px for an adult) and each
 row is cropped to one common box, so a walk does not jitter and the feet stay on the ground line.
 Usage: python3 tools/kuyfi_ow.py [look ...]   (no arguments: every ow_*.png)"""
 import os, sys, json, io, base64
@@ -42,18 +42,27 @@ def sheet(path, dirs=DIRS, target=TARGET):
         out[d] = fr
     return out
 
+def cc_heights():
+    """the height of each look's 2x cutscene body (front), so a child stays a child and the kuku keeps her height"""
+    try:
+        t = open(os.path.join(ROOT, 'src', 'gemini.js'), encoding='utf-8').read(); i = t.index('{'); d, _ = json.JSONDecoder().raw_decode(t[i:])
+        return {k: Image.open(io.BytesIO(base64.b64decode(v['down'].split(',')[1]))).size[1] for k, v in d.get('cc', {}).items() if 'down' in v}
+    except Exception as e:
+        print('no cc heights:', e); return {}
+
 def main(looks):
     data = {}
     if os.path.exists(OUT):
         s = open(OUT, encoding='utf-8').read(); i = s.index('{')
         data, _ = json.JSONDecoder().raw_decode(s[i:])
+    global CCH; CCH = cc_heights()
     if not looks: looks = sorted(f[3:-4] for f in os.listdir(SRC) if f.startswith('ow_') and f.endswith('.png')) + sorted(EXTRA)
     for lk in looks:
         if lk in EXTRA and not os.path.exists(os.path.join(SRC, 'ow_' + lk + '.png')):
             f, dirs, hh = EXTRA[lk]; data[lk] = sheet(os.path.join(SRC, f), dirs, hh); print(lk, 'ok (from', f + ')'); continue
         p = os.path.join(SRC, 'ow_' + lk + '.png')
         if not os.path.exists(p): print('missing', p); continue
-        data[lk] = sheet(p); print(lk, 'ok')
+        hh = CCH.get(lk, TARGET); data[lk] = sheet(p, DIRS, hh); print(lk, 'ok', hh)
     open(OUT, 'w', encoding='utf-8').write(HEAD + 'const KYOW=' + json.dumps(data, separators=(',', ':')) + ';\n')
     print('wrote', OUT, len(data), 'looks')
 
