@@ -1,0 +1,65 @@
+Kuyfi Mapu · four defeat sheets to redo (see docs/Kuyfi_Mapu_derrotas_rehacer_Gemini.docx)
+
+##############################################################################
+The four to draw again
+##############################################################################
+
+==============================================================================
+def_fllallin · Fütra llalliñ, the Spider · Rimü I
+==============================================================================
+Attach: fllallin.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra llalliñ, the Spider, exactly as in the attached sprite. It is a SPIDER: a big grey spider with a round body marked with a red geometric pattern, eight legs. Not an insect, not a wasp, not a fly, no wings. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: its legs fold in; the woven pattern of its abdomen splits open; a small ball of white-gold light bursts out of it.
+4 (bottom right) What is left: its grey legs curled up on the ground beside a loose tangle of red and black thread.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_fkilkil · Fütra kilkil, the owl of the long nights (secret) · Rimü I
+==============================================================================
+Attach: fkilkil.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra kilkil, the owl of the long nights (secret), exactly as in the attached sprite. It is an OWL: a brown barn-owl-like owl with a round pale face disc and big dark eyes, perched. Not an eagle, not a hawk, no hooked eagle head. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: its feathers burst outward and turn into dry leaves in the air.
+4 (bottom right) What is left: a pile of dry russet leaves with one owl feather lying on top.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_awkin · Weda Awkiñ, the bad echo · Rimü II
+==============================================================================
+Attach: awkin.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Weda Awkiñ, the bad echo, exactly as in the attached sprite. It is a tall HOODED shape: a ragged dark grey robe and hood with nothing inside but two small white eyes, two thin antler-like branches rising from the hood, a faint breath of pale mist at its mouth. Not a bat, not a gargoyle, no wings, nothing crystal. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: its shadow body tears into fog; pale lozenge shapes (words) fly out of its mouth; a small ball of white-gold light bursts out of its chest.
+4 (bottom right) What is left: a faint patch of low fog with two short broken antler shapes lying in it, fading.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
+
+==============================================================================
+def_faliwen · Fütra aliwen, the great tree (secret) · Walüng II
+==============================================================================
+Attach: faliwen.png
+
+Create 16-bit, SNES-era pixel-art animation frames for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and dust are drawn as small clusters of solid pixels, not as glows.
+
+The creature: Fütra aliwen, the great tree (secret), exactly as in the attached sprite. It is a DEAD KOYAM (oak): a huge dead grey-brown oak with bare twisted branches and no needles at all, a hollow face of glowing green eyes in the trunk, roots like claws. It is NOT a pewen (araucaria): no spiky needle clusters, no cones, no umbrella crown. Four frames of its defeat:
+1 (top left) Struck: it recoils from a blow, flinching back, eyes squeezed shut.
+2 (top right) Cracking: thin bright gold cracks of light break open across its body; it doubles over.
+3 (bottom left) Breaking apart: thin lines of gold light crack across its bark; the frowning face goes slack; roots dig back into the ground.
+4 (bottom right) What is left: the old dead koyam standing still and rooted again, the face in its trunk calm with closed eyes, no longer walking.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature faces LEFT in every cell, at the same size as in the attached sprite, standing on the same baseline and centred on the same spot in every cell, so the four frames line up when they are played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell.
