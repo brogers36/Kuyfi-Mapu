@@ -64,7 +64,7 @@ def berries(im):
             x, y = min(comp, key=lambda q: (q[1], q[0])); px[x, y] = (196, 150, 232, 255)
     return im
 
-def key_green(im):
+def key_green(im, spill=6):
     """the green-screen key for the city sheets: pure green out, green fringes faded and pulled back to grey"""
     im = im.convert('RGBA'); px = im.load(); w, h = im.size
     for y in range(h):
@@ -73,6 +73,16 @@ def key_green(im):
             if g > 200 and r < 90 and b < 90: px[x, y] = (0, 0, 0, 0)
             elif g > r + 50 and g > b + 50 and g > 150:
                 k = max(0, min(1, (max(r, b) - 40) / 120)); px[x, y] = (r, min(g, max(r, b) + 25), b, int(255 * k))
+    # despill near the edge (a few source pixels in; not on the trees, whose rim leaves are meant to be green): a glow drawn over the green keeps a green cast, e.g. under the cars
+    edge = set()
+    if not spill: return im
+    for y in range(h):
+        for x in range(w):
+            if px[x, y][3] == 0: continue
+            if any(0 <= X < w and 0 <= Y < h and px[X, Y][3] == 0 for X in range(x - spill, x + spill + 1, 2) for Y in range(y - spill, y + spill + 1, 2)): edge.add((x, y))
+    for (x, y) in edge:
+        r, g, b, a = px[x, y]
+        if g > max(r, b) + 16: px[x, y] = (r, max(r, b) + 6, b, a)
     return im
 
 def keep_blobs(cell):
@@ -116,13 +126,19 @@ def main():
     for g, keys in GROUPS.items():
         p = os.path.join(SRC, 'land_' + g + '.png')
         if not os.path.exists(p): continue
-        green = g in GREEN; im = (key_green if green else key_out)(Image.open(p)); W, H = im.size; n = len(keys); cw = W // n
+        green = g in GREEN; im = key_green(Image.open(p), 0 if g.startswith('tree') else 6) if green else key_out(Image.open(p)); W, H = im.size; n = len(keys); cw = W // n
         cols = spans(im, n) if green else [(i * cw, (i + 1) * cw) for i in range(n)]
         for i, k in enumerate(keys):
             cell = im.crop((cols[i][0], 0, cols[i][1], H)); cell = keep_blobs(cell) if green else largest_blob(cell); bb = cell.getbbox()
             if not bb: print('empty', k); continue
             o = fit(cell.crop(bb), k)
             if k.startswith('kulon'): o = berries(o)
+            if green and not k.startswith(('tree', 'stall')):   # nothing in these is meant to be green: take out the last green cast
+                op = o.load()
+                for yy in range(o.height):
+                    for xx in range(o.width):
+                        r, gg, b, a = op[xx, yy]
+                        if a and gg > max(r, b) + 12: op[xx, yy] = (r, max(r, b) + 4, b, a)
             data[k] = uri(o); print(k, 'ok')
     open(OUT, 'w', encoding='utf-8').write('/* built by tools/kuyfi_land.py from art/kuyfi/land_<name>.png: landscape objects at 2x (each exactly twice its classic canvas) */\nconst KYLAND=' + json.dumps(data, separators=(',', ':')) + ';\n')
     print('wrote', OUT, len(data), 'objects')
