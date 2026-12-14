@@ -240,3 +240,4 @@ Brandon: NPCs looked blockier than Kewün's (they are pixel-for-pixel the same a
 
 - 14 dic: el telar y la olla se dibujan a 2x en código (src/kuyhd.js loom2x, pot2x): hilos sueltos, rombos al grano fino que crecen de media fila, mazo de tejer; olla de metal sombreado, llamas que suben sobre el vientre, tres piedras sombreadas. Los edificios, faroles y autos de Santiago quedan suavizados (el juego los genera en muchos tamaños).
 - 14 dic: la revisión del mapudungun (160 líneas) está en el Coding hub como «Kuyfi Mapu: Mapudungun review»; Update la aplica con la tarea «Coding hub: apply Kuyfi Mapu Mapudungun review».
+- 14 dic: llegaron las 12 hojas de caminar rehechas (childf, walker, kona, machi, seller, fisher, fisherw, gatherer, elder, lonko2, seba, elder2); todas en el modelo, instaladas. tools/kuyfi_ow.py ahora corta cada fila por los huecos entre figuras (la última columna de ow_seba se salía de la cuadrícula). Faltan solo el héroe y Liwen.

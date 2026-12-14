@@ -26,9 +26,25 @@ def crisp(im):
             c = px[x, y]; px[x, y] = (c[0], c[1], c[2], 255 if c[3] > 110 else 0)
     return im
 
+def col_spans(im, y0, y1, cw):
+    """the four figures of a row by the empty columns between them (Gemini does not always keep to the 4-column grid,
+    e.g. ow_seba's last column starts left of the cell line); the plain grid when the row does not split into four"""
+    a = im.split()[3].crop((0, y0, im.width, y1)); w = im.width
+    occ = [a.crop((x, 0, x + 1, a.height)).getbbox() is not None for x in range(w)]
+    runs = []; x = 0
+    while x < w:
+        if occ[x]:
+            s = x
+            while x < w and occ[x]: x += 1
+            if runs and s - runs[-1][1] < 6: runs[-1] = (runs[-1][0], x)
+            else: runs.append((s, x))
+        else: x += 1
+    if len(runs) == 4: return [(max(0, s - 2), min(w, e + 2)) for s, e in runs]
+    return [(c * cw, (c + 1) * cw) for c in range(4)]
+
 def sheet(path, dirs=DIRS, target=TARGET):
     im = key_out(Image.open(path)); w, h = im.size; cw, ch = w // 4, h // 3
-    cells = [[largest_blob(im.crop((c * cw, r * ch, (c + 1) * cw, (r + 1) * ch))) for c in range(4)] for r in range(3)]
+    cells = [[largest_blob(im.crop((x0, r * ch, x1, (r + 1) * ch))) for x0, x1 in col_spans(im, r * ch, (r + 1) * ch, cw)] for r in range(3)]
     bbs = [[cl.getbbox() for cl in row] for row in cells]
     if any(b is None for row in bbs for b in row): raise ValueError('an empty cell in ' + path)
     k = target / (bbs[0][0][3] - bbs[0][0][1])          # the standing front frame sets the scale for the whole sheet
