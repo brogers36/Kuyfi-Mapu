@@ -166,8 +166,11 @@ function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.h
     if(KX.burst&&KX.burst[2]>0){const q=KX.burst;q[2]--;if(kxReady()&&KXA.burst){const im=KXA.burst;c.globalAlpha=Math.min(1,q[2]/8);c.drawImage(im,q[0]*T-cx+8-(im.width>>1),q[1]*T-cy+VY+4-(im.height>>1));c.globalAlpha=1}}
     const [av,ac]=kxTmpLO(),[skv]=kxTmp('sky'),K=av.width/LW;ac.clearRect(0,0,av.width,av.height);ac.drawImage(LO,0,0);c.drawImage(skv,0,0);   // av is the frame at its own resolution (2x on the overworld)
     /* in the middle, where the stone hardly turns, four screen columns are copied at once; one at a time only near the edges */
+    /* only the part of the frame that is the map: where the map is narrower than the screen, the frame beyond it is empty (black)
+       and, bent, it showed as a dark strip beside the body (Dec 15); the straight sky behind shows there instead */
+    const Lo=Math.max(0,-cx),Hi=Math.min(LW,M.w*T-cx);
     for(let x=X0-R+1;x<X0+R;){const w=Math.abs(x-X0)<R*.6?4:Math.abs(x-X0)<R*.85?2:1,u0=(x-X0)/R,u1=Math.min(.9999,(x+w-X0)/R),s0=hx+R*Math.asin(u0),s1=hx+R*Math.asin(u1),um=(u0+u1)/2,dy=KX_BOW*(1-Math.sqrt(1-um*um));
-      if(s1>0&&s0<LW){const a=Math.max(0,s0),b2=Math.min(LW,s1);if(b2-a>.2)c.drawImage(av,a*K,0,(b2-a)*K,LH*K,x+(a-s0)/(s1-s0)*w,-dy,w*(b2-a)/(s1-s0),LH+dy)}x+=w}
+      if(s1>Lo&&s0<Hi){const a=Math.max(Lo,s0),b2=Math.min(Hi,s1);if(b2-a>.2)c.drawImage(av,a*K,0,(b2-a)*K,LH*K,x+(a-s0)/(s1-s0)*w,-dy,w*(b2-a)/(s1-s0),LH+dy)}x+=w}
     if(KX.flash>0){KX.flash--;c.fillStyle='rgba(190,120,255,'+(KX.flash/14*.3)+')';c.fillRect(0,0,LW,LH)}
     kxInset(c)}catch(e){}}
   return _dh.apply(this,arguments)}}
