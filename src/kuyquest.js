@@ -144,8 +144,20 @@ function guideHint(start){const g=guideTarget(),en=enL();if(!g)return N('Pista: 
   const tail=here?(en?' You are there.':' Ya estás ahí.'):(en?' Follow the big gold arrows.':' Sigue las flechas doradas grandes.');
   return N('Pista · '+g.q+': '+g.es+tail,'Hint · '+g.q+': '+g.en+tail)}
 let GNX=null,GNXk='';
-function guideStep(){if(!GUIDE)return null;const k=CUR+'>'+GUIDE.map;if(k!==GNXk){GNXk=k;GNX=guideNext();if(CUR===GUIDE.map&&!GUIDE.dir){const g=GUIDE;GUIDE=null;GNX=null;
-    setTimeout(()=>{if(mode==='map'&&!active)showBanner(g.q,enL()?'You have arrived':'Llegaste')},600)}}return GNX}
+/* from Kewün's playtests (Dec 15: "I wandered aimlessly"): at the start, until Liwen has joined and the first lof's three tasks are done,
+   the guide is on by itself (no need to open the Küdaw list first); it stays quiet on arrival. After that it is on request again. */
+function autoGuide(){const F=S.flags;if(!F||F.ky_kom)return null;const g=guideTarget();return g&&CUR!==g.map?Object.assign({auto:1},g):null}
+/* and a gold marker over the person the main task needs next: the kuku before she sends you west, then the three who give Pukem lof's tasks */
+const KY_MAIN_NPC=[['kp_lof','kp_kuku',F=>!F.ky_arrive&&!F.kp_sent],['k_lof','ky_story',F=>F.liwen&&!F.ky_q_epew],['k_lof','ky_herb',F=>F.liwen&&!F.ky_q_foye],['k_lof','ky_shep',F=>F.liwen&&!F.ky_q_sheep]];
+function kyMainMarked(id){const F=S.flags||{};return KY_MAIN_NPC.some(([m,i,f])=>m===CUR&&i===id&&f(F))}
+function drawMainMarks(c,cx,cy){if(!S||!S.flags||S.flags.ky_kom||typeof ents==='undefined')return;
+  for(const e of ents){if(e.kind!=='npc'||(e.req&&!S.flags[e.req])||!kyMainMarked(e.id))continue;   // the live NPCs, so the marker walks with them
+    const X=(e.fx!=null?e.fx:e.x)*T-cx+8,Y=(e.fy!=null?e.fy:e.y)*T-cy+VY-24-Math.round(Math.abs(Math.sin(frame/10))*3);if(X<-12||X>LW+12||Y<-12||Y>LH+12)continue;
+    c.save();c.translate(Math.round(X),Math.round(Y));c.fillStyle='#ffd34a';c.strokeStyle='#3a1a08';c.lineWidth=1.5;
+    c.beginPath();c.moveTo(0,-6.5);c.lineTo(5.5,0);c.lineTo(0,6.5);c.lineTo(-5.5,0);c.closePath();c.stroke();c.fill();
+    c.fillStyle='#3a1a08';c.fillRect(-1,-4,2,5);c.fillRect(-1,2.5,2,2);c.restore()}}
+function guideStep(){if(!GUIDE)GUIDE=autoGuide();if(!GUIDE)return null;const k=CUR+'>'+GUIDE.map;if(k!==GNXk){GNXk=k;GNX=guideNext();if(CUR===GUIDE.map&&!GUIDE.dir){const g=GUIDE;GUIDE=null;GNX=null;
+    if(!g.auto)setTimeout(()=>{if(mode==='map'&&!active)showBanner(g.q,enL()?'You have arrived':'Llegaste')},600)}}return GNX}
 function drawGuide(c,cx,cy){const g=guideStep();if(!g)return;let X,Y,dx=0,dy=0;
   if(g.dir){const o=exitOpenings().find(o=>o.d===g.dir);if(!o)return;const mid=o.cells[o.cells.length>>1];X=mid[0]*T-cx+T/2;Y=mid[1]*T-cy+VY+T/2;[dx,dy]=DV[g.dir]}
   else if(g.door){const [qx,qy]=g.door.split(',').map(Number);X=qx*T-cx+T/2;Y=qy*T-cy+VY;dy=-1}else return;

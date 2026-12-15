@@ -59,6 +59,14 @@ function battleMenu(){
   if(B&&B.o.tut&&tutStep())return;
   if(B&&B.lanPending){const le=B.lanPending;B.lanPending=null;if(!le.dead)return lanKewun(le)}
   if(B&&B.llawPending){const le=B.llawPending;B.llawPending=null;if(!le.dead&&le.hp>0)return llawKewun(le)}
+  /* from Kewün's playtests (Dec 15): the first time a flier or a sleepwalker shows up, the game says how to deal with it before the first turn
+     (once per kind, per save); after a blow that cannot land, the next menu shows the word to use («Vuela → nagtu-», «Duerme → nepe-»). */
+  if(B&&!B.o.tut&&!B.tipDone){B.tipDone=1;const ak=aliveE(),ls=[],F=S.flags,R=S.roots||[];
+    if(!F.tipFly&&R.includes('nagtu')&&ak.some(e=>ET[e.t]&&ET[e.t].fly&&e.gr<=0)){F.tipFly=1;
+      ls.push(N('Ese vuela: tus golpes no lo alcanzan allá arriba. Primero dile que baje: nagtu- (en Estados). Ya en el suelo, pégale.','That one flies: your blows will not reach it up there. First tell it to come down: nagtu- (under States). Once it is on the ground, hit it.'))}
+    if(!F.tipDream&&R.includes('nepe')&&ak.some(e=>e.dreaming)){F.tipDream=1;
+      ls.push(N('Ese duerme caminando: mientras sueñe, tus golpes se pierden. Primero despiértalo: nepe- (en Estados). Después pégale.','That one sleeps as it walks: while it dreams, your blows are lost. First wake it: nepe- (under States). Then hit it.'))}
+    if(ls.length){persist();return say(ls,battleMenu)}}
   if(typeof kmOn==='function'&&kmOn()){B.actor=null;return kmTop()}   // Kuyfi: one word a round, five categories (src/kuymenu.js)
   const en=S.gloss==='en';B.cursor=null;
   const KT=S.flags&&S.flags.ky_open?S.name+' · ':'';if(B)B.turnOf='hero';
@@ -134,7 +142,10 @@ function pickEnd(r,k,tg){
     return say([L('Kuku',one?'Kiñe: amutunge.':'Epu: amutumu.',one?'"Le hablas a uno solo: '+base+'-nge. La terminación dice a cuántos les hablas."':'"Les hablas a los dos juntos: '+base+'-mu. Si fueran tres o más: -mün."',one?'"You are speaking to just one: '+base+'-nge. The ending says how many you are speaking to."':'"You are speaking to the two together: '+base+'-mu. If there were three or more: -mün."')],()=>pickEnd(r,k,tg))}
   const hint=S.hints?[en?'to one':'a uno',en?'to two':'a dos',en?'to three or more':'a tres o más']:['','',''];
   const who=coll?{es:'Les hablas a todos juntos. ¿Cuántos son?',en:'You are speaking to all of them together. How many are there?'}:{es:'Le hablas solo a '+B.en[tg].label+'.',en:'You are speaking only to '+B.en[tg].label+'.'};
-  choose({m:base+'-___',es:who.es,en:who.en},ENDS.map((e,i)=>({m:'-'+e,g:hint[i],v:i})),i=>{
+  /* from Kewün's playtests (Dec 14): after a wrong ending, the next ending menu keeps the rule in view: «Kom · epu (2) → -mu» */
+  let mh;if(B.hintEnd){B.hintEnd=0;const NW=['','kiñe','epu','küla','meli','kechu','kayu','regle','pura','aylla','mari'],nw=NW[n]||String(n),e=ENDS[endFor(n)];
+    mh='<span class="endhint">'+(coll?'Kom · ':'')+nw+' ('+n+') → -'+e+'</span>'}
+  choose({mh,m:base+'-___',es:who.es,en:who.en},ENDS.map((e,i)=>({m:'-'+e,g:hint[i],v:i})),i=>{
     if(i===null){if(aliveE().length===1){B.cursor=null;return pickRoot()}return pickTarget(r,k)}resolve(r,k,tg,i)},true);
   void n;
 }
@@ -220,7 +231,7 @@ function resolve(r,kil,tg,ei){
   const lines=[L(S.name,form+'!',gl.es,gl.en)];
   if(!coll||n>1)track('-nge / -mu / -mün',ei===need);
   if(ei!==need){
-    sfx('bad');
+    sfx('bad');B.hintEnd=1;
     if(coll)lines.push(N('Los wekufü se miran confundidos. Les hablas a todos y son '+numP(n)+': para '+(n===2?'dos':'tres o más')+' se usa -'+ENDS[need]+'.',
       'The wekufü look at each other, confused. You are speaking to all of them and there are '+numP(n)+': for '+(n===2?'two':'three or more')+' you use -'+ENDS[need]+'.'));
     else lines.push(N(B.en[tg].label+' no entiende. Le hablas a uno solo: se usa -nge.',B.en[tg].label+' does not understand. You are speaking to just one: you use -nge.'));
@@ -243,7 +254,7 @@ function resolve(r,kil,tg,ei){
   let burnT=0;
   if(r==='amutu'&&!kil){
     for(const e of targets){const T=ET[e.t];
-      if(T.fly&&e.gr<=0){fx.push(e.label+' vuela muy alto: no te alcanza.');fxe.push(e.label+' flies too high: it does not reach.');e.miss=1;continue}
+      if(T.fly&&e.gr<=0){B.hintRoot='nagtu';fx.push(e.label+' vuela muy alto: no te alcanza.');fxe.push(e.label+' flies too high: it does not reach.');e.miss=1;continue}
       if(e.hidden){fx.push(e.label+' está escondido en la niebla: tus palabras se pierden.');fxe.push(e.label+' is hidden in the fog: your words are lost.');e.miss=1;continue}
       if(e.tall){fx.push(e.label+' está erguido, altísimo: tus palabras le pasan por debajo.');fxe.push(e.label+' stands tall, towering: your words pass beneath it.');e.miss=1;continue}
       if(bossBlock(e)){e.miss=1;fx.push(e.label+' se cubre: ¡bloquea tu golpe!'+(B.blkHint?'':' (En el suelo no podría cubrirse...)'));fxe.push(e.label+' guards: it blocks your blow!'+(B.blkHint?'':' (On the ground it could not guard...)'));B.blkHint=1;continue}
@@ -251,7 +262,7 @@ function resolve(r,kil,tg,ei){
       if(e.armor){d=Math.max(1,Math.round(d*.25));fx.push(e.label+': el golpe rebota en su coraza de piedra.');fxe.push(e.label+': the blow bounces off its stone crust.')}
       if(ET[e.t].thick){d=Math.max(1,Math.round(d/2));fx.push(e.label+': su cuerpo de niebla espesa amortigua el golpe.');fxe.push(e.label+': its body of thick fog softens the blow.')}
       if(e.seals&&e.seals.length){d=Math.min(2,d);fx.push(e.label+': la barrera de luz desvía casi todo el golpe.');fxe.push(e.label+': the barrier of light turns aside most of the blow.')}
-      if(e.dreaming){d=Math.min(1,d);fx.push(e.label+' duerme caminando: tus golpes se pierden en su sueño gris. Algo te dice que hay que despertarlo.');fxe.push(e.label+' sleeps as it walks: your blows are lost in its grey dream. Something tells you it must be woken.')}
+      if(e.dreaming){B.hintRoot='nepe';d=Math.min(1,d);fx.push(e.label+' duerme caminando: tus golpes se pierden en su sueño gris. Algo te dice que hay que despertarlo.');fxe.push(e.label+' sleeps as it walks: your blows are lost in its grey dream. Something tells you it must be woken.')}
       if(e.down){d+=4;e.down=0;fx.push(e.label+' está en el suelo: el golpe entra con todo (+4).');fxe.push(e.label+' is on the ground: the blow lands full force (+4).')}
       e.pend=d;e.hp-=d;
       if(e.hp<=0&&quizPend(e)){fx.push(e.label+' se tambalea (−'+d+')...');fxe.push(e.label+' staggers (−'+d+')...')}else if(e.hp<=0){const sh=B.o.chain==='llufu'&&ET[e.t].boss;fx.push(e.label+(sh?' cambia de forma (−':' se va (−')+d+(sh?')...':').'));fxe.push(e.label+(sh?' shifts form (−':' goes away (−')+d+(sh?')...':').'))}else{fx.push(e.label+' −'+d+'.');fxe.push(e.label+' −'+d+'.')}}

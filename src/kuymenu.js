@@ -26,6 +26,10 @@ const KM_ROOTFX={amutu:['tu golpe','your blow'],umawtu:['se duerme','falls aslee
   tripa:['sale de la niebla','comes out of the fog'],'ñam':['se va si está muy débil','vanishes if very weak'],'küpa':['¡se te lanza! (con -kil-: no te alcanza)','rushes at you! (with -kil-: cannot reach you)'],
   llako:['se calma','calms down'],nepe:['despierta','wakes up'],'wüñotreka':['retrocede','steps back']};
 const kmOn=()=>!!(B&&B.o&&!B.o.tut);
+/* from Kewün's playtests (Dec 15): after a blow that could not land, the menus of the next turn show the word to use */
+function kmRootHint(en){const hr=B.hintRoot;if(!hr)return undefined;B.hintRoot=0;
+  if(!(S.roots||[]).includes(hr)||!aliveE().some(e=>hr==='nagtu'?ET[e.t]&&ET[e.t].fly&&e.gr<=0:e.dreaming))return undefined;
+  const w=hr==='nagtu'?(en?'It flies':'Vuela'):(en?'Sleepwalking':'Duerme');return '<span class="endhint">'+w+' → '+hr+'- · '+(en?'States':'Estados')+'</span>'}
 const kmPt=()=>KY_PARTY();
 const kmPtWhy=(en,sing)=>{const pt=B.pt;if(B.kyFrozen>0)return B.kmWeb?(en?pt.name+' is wrapped in stone thread':pt.name+' está envuelta en hilo de piedra'):(en?pt.name+' is frozen stiff':pt.name+' está tiesa de escarcha');if(sing&&pt.mute>0)return en?pt.name+' cannot speak':pt.name+' no puede hablar';return ''};
 const kmSp=(n,en)=>(S.sp||0)<n?(en?'needs '+n+' newen':'necesita '+n+' newen'):'';
@@ -127,7 +131,8 @@ function kmTop(){const en=S.gloss==='en',pt=kmPt();B.cursor=null;B.kmCat=null;if
   if(B.kyOnly){const c=KM_IN[B.kyOnly];for(const x of o)if(x.v!=='c_'+c)x.dis=true}
   B.actor=null;
   const fr=typeof kyFront==='function'?kyFront(en):'';
-  choose({es:(fr||'¿Qué haces?')+' · una palabra por ronda',en:(fr||'What do you do?')+' · one word a round'},o,v=>{
+  B.kmRmh=kmRootHint(en);
+  choose({mh:B.kmRmh,es:(fr||'¿Qué haces?')+' · una palabra por ronda',en:(fr||'What do you do?')+' · one word a round'},o,v=>{
     if(v!=='ww')B.lanBoon=0;
     if(v==='ww'){const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
     if(v&&v.startsWith('ko_')){if(!kyMenuPick(v.slice(3)))kmTop();return}
@@ -140,7 +145,7 @@ function kmTop(){const en=S.gloss==='en',pt=kmPt();B.cursor=null;B.kmCat=null;if
 function kmCatMenu(cat){const en=S.gloss==='en';B.kmCat=cat;const o=KM_CAT[cat](en);
   if(B.kyOnly)for(const x of o)if(x.v!==B.kyOnly)x.dis=true;
   const T={atk:['Atacar · daño','Attack · damage'],heal:['Curar · vida y protección','Heal · life and cover'],st:['Estados · cambia lo que hace el wekufü','States · change what the wekufü does'],call:['Llamar','Call']}[cat];
-  choose({es:T[0]+' · newen '+(S.sp||0)+'/'+SPMAX,en:T[1]+' · newen '+(S.sp||0)+'/'+SPMAX},o.concat([{m:en?'Back':'Volver',v:'x'}]),v=>{
+  choose({mh:cat==='st'?B.kmRmh:undefined,es:T[0]+' · newen '+(S.sp||0)+'/'+SPMAX,en:T[1]+' · newen '+(S.sp||0)+'/'+SPMAX},o.concat([{m:en?'Back':'Volver',v:'x'}]),v=>{
     if(!v||v==='x'){B.kmCat=null;return kmTop()}
     kmDo(v)},true)}
 function kmItems(){const en=S.gloss==='en';

@@ -49,11 +49,11 @@ function say(lines,cb){
     dlg.style.display='block';SAYT=performance.now();if(l.fx)l.fx();
     if(S&&S.autoAdv){const me=act,k=i,txt=(l.m||'')+' '+(full||''),ms=Math.max((S.autoAdv===2?700:1400)+txt.length*(S.autoAdv===2?28:50),(l.hold||0)+200);
       setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a()},ms)}};
-  const act=active={kind:'say',a(){const hl=lines[i];if(hl&&hl.hold&&performance.now()-SAYT<hl.hold)return;   // a line that must stay up while its picture finishes (Kuyfi: the spirit forming)
+  const act=active={kind:'say',a(){SAYADV=performance.now();const hl=lines[i];if(hl&&hl.hold&&performance.now()-SAYT<hl.hold)return;   // a line that must stay up while its picture finishes (Kuyfi: the spirit forming)
     i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
   show();
 }
-let SAYT=0;
+let SAYT=0,SAYADV=0;   // SAYADV: when the player last moved a dialogue on (tap, A, Z or Enter)
 /* word breakdown: approved rows of docs/Kewun_desglose.xlsx (src/desglose.js); the master build also shows unreviewed ones with ⚠ */
 function desgWords(m){if(!m||typeof DESG==='undefined')return[];const out=[],seen=new Set();
   for(const t of String(m).split(/\s+/)){const k=t.toLowerCase().replace(/^[^\p{L}']+|[^\p{L}']+$/gu,'');const d=DESG[k];
@@ -78,18 +78,25 @@ function choose(prompt,opts,cb,cancel,one,onSel){
     const g=G(prompt);if(g){const d=document.createElement('div');d.className='g';d.textContent=g;pe.appendChild(d)}}
   const ng=!!(S&&S.nogloss);
   let idx=opts.findIndex(o=>!o.dis);if(idx<0)idx=0;const t0=performance.now();
+  /* from Kewün's playtests (Dec 8-9, Dec 14): a menu that opens right after the player tapped through dialogue ("fresh") fades in, and its options
+     cannot be touched until it is fully shown (the finger must come down on the option after that). With A or the keys, the first press only shows
+     the cursor; the next one, after a short pause, chooses. Every menu: battles, quizzes, konew. */
+  const fresh=t0-SAYADV<700,ready=t0+(fresh?380:100);let cur=!fresh,lastA=0;
+  const ok=n=>n>ready;
+  if(fresh){menu.classList.add('arm');setTimeout(()=>menu.classList.remove('arm'),ready-t0)}else menu.classList.remove('arm');
   const pick=k=>{menu.style.display='none';active=null;sfx('ok');cb(opts[k].v!==undefined?opts[k].v:k)};
   const btns=opts.map((o,k)=>{const b=document.createElement('button');b.className='opt';
     const mp=o.m&&!_isEsp(o.m);b.innerHTML='<span class="om">'+esc(optTxt(o.m||''))+'</span>'+(o.g?'<span class="og'+(ng&&mp?' hid':'')+'">'+esc(o.g)+'</span>':'');
-    if(o.dis)b.disabled=true;b.onclick=()=>{if(!o.dis&&performance.now()-t0>250)pick(k)};
-    b.onmouseenter=()=>{if(!o.dis&&idx!==k){idx=k;hl()}};le.appendChild(b);return b});
+    if(o.dis)b.disabled=true;b.addEventListener('pointerdown',()=>{b._pd=performance.now()});
+    b.onclick=()=>{if(!o.dis&&ok(b._pd||0))pick(k)};
+    b.onmouseenter=()=>{if(!o.dis&&performance.now()>ready&&(idx!==k||!cur)){idx=k;cur=true;hl()}};le.appendChild(b);return b});
   if(ng){const hide=[...pe.querySelectorAll('.g')].filter(()=>prompt&&prompt.m);hide.forEach(d=>d.classList.add('hid'));
     if(hide.length||le.querySelector('.og.hid')){const rv=document.createElement('button');rv.className='rv';rv.textContent='?';
       rv.onclick=e=>{e.stopPropagation();menu.querySelectorAll('.hid').forEach(d=>d.classList.remove('hid'));rv.remove();S.peek=(S.peek||0)+1};pe.appendChild(rv)}}
-  const hl=()=>{btns.forEach((b,k)=>b.classList.toggle('sel',k===idx));if(onSel)onSel(idx,opts[idx])};
-  active={kind:'menu',a(){if(!opts[idx].dis)pick(idx)},
+  const hl=()=>{btns.forEach((b,k)=>b.classList.toggle('sel',cur&&k===idx));if(onSel)onSel(idx,opts[idx])};
+  active={kind:'menu',ok,a(){const n=performance.now(),quick=n-lastA<300;lastA=n;if(!ok(n)||quick)return;if(!cur){cur=true;sfx('move');hl();return}if(!opts[idx].dis)pick(idx)},
     b(){if(cancel){menu.style.display='none';active=null;sfx('move');cb(null)}},
-    mv(d){let n=idx;for(let t=0;t<opts.length;t++){n=(n+d+opts.length)%opts.length;if(!opts[n].dis)break}idx=n;sfx('move');hl();btns[idx].scrollIntoView({block:'nearest'})}};
+    mv(d){if(!cur){cur=true;hl();return}let n=idx;for(let t=0;t<opts.length;t++){n=(n+d+opts.length)%opts.length;if(!opts[n].dis)break}idx=n;sfx('move');hl();btns[idx].scrollIntoView({block:'nearest'})}};
   menu.style.display='flex';le.scrollTop=0;pe.scrollTop=0;hl();
 }
 function showBanner(m,g){if(S&&S.nogloss&&m)g='';banner.querySelector('b').textContent=GR(m);banner.querySelector('span').textContent=g;banner.style.display='block';clearTimeout(showBanner.t);showBanner.t=setTimeout(()=>banner.style.display='none',2200)}
