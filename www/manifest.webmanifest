@@ -1,7 +1,7 @@
 {
   "name": "Kuyfi Mapu",
-  "short_name": "Kewün",
-  "description": "Aprende mapudungun jugando: un RPG de los ngen y el Wallmapu.",
+  "short_name": "Kuyfi Mapu",
+  "description": "Aprende mapudungun jugando: la secuela de Kewün Newen.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
