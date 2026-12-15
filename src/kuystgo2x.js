@@ -203,4 +203,7 @@ function kcOver2(c){const cx=CAM.x,cy=CAM.y-VY,W=LW,H=LH,mw=M.w*T,q=.5;c.save();
 
 /* the fights in the city of the future stand in Gemini's rain-slicked plaza (bg_future, Dec 15) instead of Game 1's street
    turned to night; the metro keeps its own */
-{const _sb=startBattle;startBattle=function(party,o){o=o||{};if(M&&M.cyber&&!M.indoor&&!o.bg&&typeof PAINTBG!=='undefined'&&PAINTBG.future)o=Object.assign({},o,{bg:'future'});return _sb.call(this,party,o)}}
+{const _sb=startBattle;startBattle=function(party,o){o=o||{};if(M&&M.cyber&&!M.indoor&&!o.bg&&typeof PAINTBG!=='undefined'&&PAINTBG.future)o=Object.assign({},o,{bg:'future'});
+  /* Dec 15: the metro fights in the metro, not in Game 1's cave (bg_metro; bg_metro_ruin on the platform once the tower has broken out of it) */
+  if(M&&M.cyber&&M.indoor&&!o.bg&&typeof PAINTBG!=='undefined'){const rn=S.map==='kf_m1'&&S.flags.ky_raised&&PAINTBG.metro_ruin;if(rn||PAINTBG.metro)o=Object.assign({},o,{bg:rn?'metro_ruin':'metro'})}
+  return _sb.call(this,party,o)}}

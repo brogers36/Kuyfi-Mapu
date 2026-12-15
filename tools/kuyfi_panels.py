@@ -13,6 +13,9 @@ PANELS=['ilu_rise_01','ilu_rise_02','ilu_rise_03','ilu_rise_04','ilu_rise_05','i
   'ilu_kz_river','ilu_kz_oath','ilu_kz_fog','ilu_kz_tower',   # Kuyfi kuyfi (Dec 12)
   'ilu_koylatufe_out','ilu_koylatufe_end','ilu_lupumfe_end','ilu_fitrun_out','ilu_fitrun_end','ilu_llallin_out','ilu_llallin_end','ilu_wedaawkin_end','ilu_trufken_out','ilu_lupumfe_out','ilu_wedaawkin_out']   # later arcs and the retakes (Dec 12)
 WIDE={'ilu_rise_01','ilu_rise_02','ilu_rise_03','ilu_rise_04','ilu_rise_05','ilu_rise_06','ilu_rise_plate'}   # these play at 4x the game's resolution and are zoomed: kept at full width
+HEROES=['millaray','ayelen','kallfurungi','lienkura']   # Dec 15: a picture with the hero in it may come once per hero (ilu_x_<hero>.png); the plain one is Llanka
+PANELS=PANELS+[k+'_'+h for k in PANELS for h in HEROES if os.path.exists(os.path.join(ROOT,'art','kuyfi',k+'_'+h+'.png'))]
+WIDE=WIDE|{k+'_'+h for k in WIDE for h in HEROES}
 out={}
 for k in PANELS:
     if not os.path.exists(os.path.join(ROOT,'art','kuyfi',k+'.png')):print(k,'not drawn yet');continue   # listed ahead of the art, picked up when it arrives

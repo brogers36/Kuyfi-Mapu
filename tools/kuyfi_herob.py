@@ -3,7 +3,7 @@
   battle frames from Game 1 (the 2x battle frame draws them in their place, src/kuyherob.js); the 1x frames stay.
 - kuku_battle.png: 2 x 2 (calm, breathing, singing, struck), facing left. Her 1x frames are cut by tools/kuyfi_extra.py
   (KXE.kukub); here the same cells at twice the size, unmirrored, for the 2x battle frame.
-Frames are mirrored to face right, the way Game 1's battle frames are stored (the game turns them).
+Frames keep facing left, as Gemini drew them and as Game 1's battle frames are stored.
 Output: src/kuyherob_data.js   KYHB = {h1: {look: [4 uri]}, h2: {look: [4 uri]}}
 Usage : python3 tools/kuyfi_herob.py"""
 import os, sys, io, json, base64
@@ -20,7 +20,7 @@ def uri(im):
 
 def fit(cell, h):
     bb = cell.getbbox(); c = cell.crop(bb); w = max(1, round(c.width * h / c.height))
-    return KS.crisp(c.resize((w, h), Image.LANCZOS)).transpose(Image.FLIP_LEFT_RIGHT)
+    return KS.crisp(c.resize((w, h), Image.LANCZOS))   # Dec 15: kept facing left as drawn (Game 1's battle frames face left too: mirrored, the heroes turned their backs on the wekufü)
 
 def main():
     data = {'h1': {}, 'h2': {}}

@@ -6,6 +6,7 @@ import os, io, base64, json
 from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 BGS=['bg_future','bg_deep','bg_passage','bg_tw_coil','bg_tw_hands','bg_tw_arm','bg_tw_spheres','bg_tw_crown']   # the very old time (Dec 12); the tower's five (bg_tw_*) join when the climb is built
+BGS=BGS+[k for k in ['bg_metro','bg_metro_ruin'] if os.path.exists(os.path.join(ROOT,'art','kuyfi',k+'.png'))]   # Dec 15: the metro's own, when Gemini's come back
 out={}
 for k in BGS:
     im=Image.open(os.path.join(ROOT,'art','kuyfi',k+'.png')).convert('RGB').resize((400,224),Image.LANCZOS)

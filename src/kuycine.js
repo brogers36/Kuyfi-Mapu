@@ -14,7 +14,9 @@ const KY_CMOOD={ifunche:{bg:'#3a2216',glow:'255,190,120',mote:'ember'},trufken:{
   lupumfe:{bg:'#3a2912',glow:'255,170,70',mote:'ember'},fitrun:{bg:'#29251f',glow:'230,210,170',mote:'ash'},
   fllallin:{bg:'#2a1e1a',glow:'240,200,160',mote:'motes'},awkin:{bg:'#1a1c27',glow:'200,190,255',mote:'motes'}};
 function kyCMood(b){return KY_CMOOD[b]||{bg:'#2a2430',glow:'255,230,170',mote:'motes'}}
-function kyCImg(k){const i=typeof KYPAN!=='undefined'&&k&&KYPAN[k];return i&&i.complete&&i.naturalWidth?i:null}
+/* Dec 15: a picture with the hero in it may be drawn once per hero (ilu_x_millaray, ilu_x_ayelen ...); the plain one is Llanka */
+function kyCImg(k){if(typeof KYPAN==='undefined'||!k)return null;const ok=i=>i&&i.complete&&i.naturalWidth?i:null;
+  const h=typeof heroLook==='function'?heroLook():'';return ok(h&&KYPAN[k+'_'+h])||ok(KYPAN[k])}
 function kyCSpr(k){const i=typeof GEMI!=='undefined'&&GEMI.en&&GEMI.en[k];return i&&i.width?i:null}
 function kyCFrames(k){const a=typeof GEMI!=='undefined'&&GEMI.idl&&GEMI.idl[k];return a&&a.length&&a.every(i=>i&&i.width)?a:null}
 function kyCLeft(k){const d=typeof DSEQ!=='undefined'&&DSEQ[k];return d&&d[3]&&d[3].im&&d[3].im.width?d[3].im:null}

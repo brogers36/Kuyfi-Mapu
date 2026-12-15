@@ -180,7 +180,7 @@ function kmRaiseAnim(done){
   const cl=(v,a,b)=>v<a?a:v>b?b:v,ease=k=>{k=cl(k,0,1);return k*k*(3-2*k)},eout=k=>1-Math.pow(1-cl(k,0,1),3),lerp=(a,b,k)=>a+(b-a)*k;
   const mk=(w,h)=>{const e=document.createElement('canvas');e.width=Math.max(1,Math.round(w));e.height=Math.max(1,Math.round(h));return e};
   const ok=i=>i&&i.complete&&i.naturalWidth;
-  const pan=k=>typeof KYPAN!=='undefined'&&ok(KYPAN[k])?KYPAN[k]:null;
+  const pan=k=>typeof kyCImg==='function'?kyCImg(k):null;   // Dec 15: the hero's own version when there is one
   const UG=170,EX=780,TZ=3000,SS=.687,f=2.6*H;   // frames under the street, frames above; the giant's depth; world units per source pixel; focal length
   /* ---------- things drawn once (kept between showings) ---------- */
   const spr=(r,stops)=>{const e=mk(r*2,r*2),g=e.getContext('2d'),gr=g.createRadialGradient(r,r,0,r,r,r);for(const [o,col] of stops)gr.addColorStop(o,col);g.fillStyle=gr;g.fillRect(0,0,r*2,r*2);return e};
