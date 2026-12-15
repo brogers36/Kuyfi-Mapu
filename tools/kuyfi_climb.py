@@ -56,5 +56,11 @@ for kname,(x0,x1) in zip(['tw_coil','tw_hand_grab','tw_hand_crush','tw_vent','tw
     q=p.crop((x0,0,x1,p.size[1]));q=q.crop(bbox(q));D['parts'][kname]=url(fit(q,52))
 # the whole giant, small, for the inset that shows where on it you are
 g=key(Image.open(os.path.join(A,'tw_giant_front.png')));D['giant']=url(fit(g,64))
+# the colossus's stone skin (a seamless tile) and the view outward as you climb (Gemini, Dec 15)
+def webp(im,q=80):
+    b=io.BytesIO();im.save(b,'WEBP',quality=q,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+if os.path.exists(os.path.join(A,'climb_stone.png')):D['stone']=url(Image.open(os.path.join(A,'climb_stone.png')).convert('RGB').resize((128,128),Image.LANCZOS))   # plates of 40-90 px on 512 -> about a tile each
+if os.path.exists(os.path.join(A,'sky_climb.png')):
+    s_=Image.open(os.path.join(A,'sky_climb.png')).convert('RGB');D['sky']=webp(s_.resize((480,round(s_.size[1]*480/s_.size[0])),Image.LANCZOS))
 open(OUT,'w').write('/* built by tools/kuyfi_climb.py from art/kuyfi/climb_*.png and tw_map_parts.png: the climb\'s painted pieces */\nconst KXAD='+json.dumps(D)+';\n')
 print('kuyclimbart.js',os.path.getsize(OUT)//1024,'KB',{k:(len(v) if isinstance(v,(list,dict)) else 1) for k,v in D.items()})

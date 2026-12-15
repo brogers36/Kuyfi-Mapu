@@ -19,7 +19,7 @@ if(typeof KXAD!=='undefined'){const ld=(u,set)=>{KXA.need++;const i=new Image();
   ld(KXAD.bronze,i=>KXA.bronze=i);if(KXAD.giant)ld(KXAD.giant,i=>KXA.giant=i);ld(KXAD.ring,i=>KXA.ring=i);ld(KXAD.burst,i=>KXA.burst=i);
   KXA.cracks=[];KXAD.cracks.forEach((u,k)=>ld(u,i=>KXA.cracks[k]=i));KXA.plates=[];KXAD.plates.forEach((u,k)=>ld(u,i=>KXA.plates[k]=i));KXA.stones=[];KXAD.stones.forEach((u,k)=>ld(u,i=>KXA.stones[k]=i));
   KXA.hero={};KXA.herok={};for(const h in KXAD.hero){KXA.hero[h]=[];KXAD.hero[h].forEach((u,k)=>ld(u,i=>KXA.hero[h][k]=i))}for(const h in KXAD.herok){KXA.herok[h]=[];KXAD.herok[h].forEach((u,k)=>ld(u,i=>KXA.herok[h][k]=i))}
-  KXA.parts={};for(const k in KXAD.parts)ld(KXAD.parts[k],i=>KXA.parts[k]=i)}
+  KXA.parts={};for(const k in KXAD.parts)ld(KXAD.parts[k],i=>KXA.parts[k]=i);if(KXAD.stone)ld(KXAD.stone,i=>KXA.stone=i);if(KXAD.sky)ld(KXAD.sky,i=>KXA.sky=i)}
 const kxReady=()=>KXA.need>0&&KXA.n>=KXA.need;
 /* the five landmarks stand on the body where their bosses wait, in place of the small figures */
 function kxParts(){if(!kxReady()||typeof GEMI==='undefined'||!GEMI.mp)return;for(const k in KXA.parts){if(GEMI.mp[k]===KXA.parts[k])continue;GEMI.mp[k]=KXA.parts[k];if(typeof ECACHE!=='undefined')for(const e in ECACHE)if(e.indexOf('GEMM'+k)===0)delete ECACHE[e]}}
@@ -39,11 +39,16 @@ function kxCells(){const w=M.w,h=M.h,c=[];
 function kxPaintBody(f){const w=M.w,h=M.h,[cv,c]=mk(w*T,h*T),C=KX.cell,n=KX.n;
   const at=(x,y)=>x<0||y<0||x>=w||y>=h?0:C[y][x];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=C[y][x];if(!k)continue;const X=x*T,Y=y*T;
+    if(kxReady()&&KXA.stone){   // Gemini's stone skin (Dec 15), one seamless tile across the whole body, shifted for each part
+      if(!KX.stonePat||KX.stonePat[1]!==KXA.stone)KX.stonePat=[c.createPattern(KXA.stone,'repeat'),KXA.stone];
+      c.save();c.translate(-n*37,-n*53);c.fillStyle=KX.stonePat[0];c.fillRect(X+n*37,Y+n*53,T,T);c.restore();
+      const v=kxH(x>>1,y>>1,n);if(v<.3){c.fillStyle='rgba(0,0,10,'+(.18-.5*v*.3)+')';c.fillRect(X,Y,T,T)}}
+    else{
     const v=Math.floor(kxH(x>>1,y,n)*10)-5,b=k===2?74:54;c.fillStyle='rgb('+(b+v)+','+(b+v)+','+(b+v+9)+')';c.fillRect(X,Y,T,T);
     for(let i=0;i<7;i++){const px=Math.floor(kxH(x,y,i+3)*T),py=Math.floor(kxH(x,y,i+11)*T);c.fillStyle=i%2?'rgba(0,0,0,.22)':'rgba(120,120,140,.14)';c.fillRect(X+px,Y+py,1,1)}
     // masonry seams: plates two tiles wide, each course shifted
     c.fillStyle='rgba(8,8,14,.75)';c.fillRect(X,Y+T-1,T,1);if(((x+(y%2))%2)===0)c.fillRect(X,Y,1,T);
-    c.fillStyle='rgba(110,110,130,.18)';c.fillRect(X,Y,T,1);
+    c.fillStyle='rgba(110,110,130,.18)';c.fillRect(X,Y,T,1)}
     if(k===2){const pl=kxReady()&&KXA.plates[kxH(x,y,41)<.5?0:1];if(pl){c.fillStyle='rgba(0,0,0,.5)';c.fillRect(X+1,Y+2,T,T);c.drawImage(pl,X,Y)}else{c.fillStyle='rgba(150,150,170,.35)';c.fillRect(X,Y,T,2);c.fillRect(X,Y,2,T);c.fillStyle='rgba(0,0,0,.55)';c.fillRect(X,Y+T-4,T,4);c.fillRect(X+T-2,Y,2,T)}}}
   // bronze bands: every sixth course, carved
   for(let y=2;y<h;y+=6)for(let x=0;x<w;x++){if(!C[y][x])continue;const X=x*T,Y=y*T+3;
@@ -75,6 +80,12 @@ function kxArt(){if(KX.city||typeof PBGI==='undefined')return;const im=PBGI.tw_c
   KX.crown=cut(0,104,0,.35);KX.city=cut(92,84,.3,.2)}
 const KX_SKY=[['#221a3c','#120e22'],['#1e1838','#0f0c1e'],['#1a1534','#0c0a1a'],['#191232','#0a0816'],['#1c1238','#090614']];
 function kxSky(c,x,y,w){const n=KX.n,fr=M?1-P.fy/(M.h-1):0,cols=KX_SKY[n-1]||KX_SKY[0];kxArt();
+  /* Gemini's view outward (Dec 15): one tall picture, city at the bottom, stars at the top, slid down as you climb all five parts */
+  if(kxReady()&&KXA.sky){const im=KXA.sky,s=Math.max(w/im.width,1),ih=im.height*s,t=Math.max(0,Math.min(1,((n-1)+fr)/5)),sy=Math.round((ih-LH)*(1-t));
+    c.save();c.imageSmoothingEnabled=false;c.drawImage(im,0,sy/s,im.width,LH/s,x,y,w,LH);c.restore();
+    const off=Math.round((w-400)/2);if(KX.crown&&n>=3){const k=n===3?.35:n===4?.7:1;c.globalAlpha=k;c.drawImage(KX.crown,x+off,y-Math.round((1-fr)*(n===5?14:30)));c.globalAlpha=1}
+    for(let i=0;i<8;i++){if((frame+i*37)%190<12){c.fillStyle='rgba(235,230,255,.8)';c.fillRect(x+Math.floor(kxH(i,n,1)*w),y+Math.floor(kxH(i,n,2)*LH*.5),1,1)}}
+    return}
   const g=c.createLinearGradient(0,y,0,y+LH);g.addColorStop(0,cols[1]);g.addColorStop(1,cols[0]);c.fillStyle=g;c.fillRect(x,y,w,LH);
   for(let i=0;i<46;i++){const sx=kxH(i,n,1)*w,sy=kxH(i,n,2)*LH*(n>=4?1:.7),tw=(frame+i*37)%190<12?.3:1;c.fillStyle='rgba(235,230,255,'+(.25+.6*kxH(i,n,3))*tw+')';c.fillRect(x+Math.floor(sx),y+Math.floor(sy),1,1)}
   const off=Math.round((w-400)/2);
@@ -136,6 +147,7 @@ function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk
   /* the sky, bent the other way beforehand so that it comes out straight */
   const [skv,skc]=kxTmp('sky');kxSky(skc,0,0,LW);s.save();s.globalCompositeOperation='destination-over';
   for(let sx=Math.max(0,vx-cx);sx<Math.min(LW,vx-cx+vw);sx+=2){const th=(sx+.5-hx)/R;if(th<=-1.5707||th>=1.5707)continue;const dy=KX_BOW*(1-Math.cos(th)),k=LH/(LH+dy);s.drawImage(skv,Math.max(0,Math.min(LW-2,Math.round(LW/2+R*Math.sin(th))-1)),0,2,LH,cx+sx,cy+dy*k,2,LH*k)}   // two columns at a time: half the work
+  s.drawImage(skv,0,0,LW,LH,cx,cy,LW,LH);   // Dec 15: and straight behind it all, so no strip beyond the bend is left black (it showed against Gemini's lit city)
   s.restore();
   const free=mode==='map'&&!active;if(free){KX.t++;if(KX.inv>0)KX.inv--}
   if(free)for(const o of KX.hz){const y=kxHzY(o);if(y<o.y0-.6||y>o.y1+.8)continue;
