@@ -816,3 +816,19 @@ Mapudungun nuevo en `src/kuymenu.js` y `src/kuytwfoe.js`:
 - ⚠ Llamar al lof: **kewaiñ, ülkantuiñ, trawüiñ**, y **mawünpe** («que llueva»).
 - ⚠ Los wekufü nuevos de la torre (nombres inventados): **kallfü kütral** (fuego violeta), **pañilwe filu** (banda de bronce que se enrosca como culebra; ¿pañilwe para «bronce/metal»?), **pichi dungu** (un juramento pequeño), **kura changüll** (un dedo de piedra; ¿changüll para «dedo»?), **kura llaliñ** (araña de piedra).
 - ⚠ Sus costumbres para Kimün (-ke-): **Kura mew tripakey** · **Pun mew küpakey** · **Ñamkey** · **Tranakey** (¿«se cae»?) · **Kura mew lefkey**.
+
+## Dec 15 · The opening film (burned into www/intro.mp4; drafted by Claude, not yet checked)
+Source: tools_sting/opening/film2.py. To change a line: edit it there, re-render the part, rebuild the film.
+| Mapudungun (on screen) | Spanish subtitle | note |
+|---|---|---|
+| Ka pewmafiñ feyti pewma. | Otra vez el mismo sueño. | pewma-fi-ñ 'I dreamed it'; ka 'again' |
+| Eymi! | ¡Tú! | |
+| Trepeymi. Ka kiñe rupa. | Despiertas. Otra vez. | trepe- 'wake up' |
+| Amurpuley ti ngoyman. | El olvido avanza. | Brandon's line |
+| Tranay ti Fütra Ngoyman, welu petu ñamküley ti kimün ka ti nemül. | Ti Fütra Ngoyman cayó, pero el kimün y las palabras siguen desapareciendo. | trana- 'fall'; ñam-küle- 'be getting lost' |
+| Iney no rume pekelafi. | Nadie la ve. | pe-ke-la-fi |
+| Welu Ngoymatulfe kimfilu kimtukefi: kiñe newen weñekelu kimün ka nemül. | Pero quien conoció al Ngoymatulfe la reconoce: una fuerza que roba kimün y nemül. | kim-fi-lu 'who knew him'; kim-tu-ke-fi 'recognizes it'; weñe-ke-lu 'that steals' |
+| Femngechi, kuyfi mew müten müleay ti mapudungun. | A este paso, el mapudungun solo existirá en el pasado. | |
+| Fewla, kiñeke che wirin ka nütram kuyfi mew müten kintukefi. | Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes. | wirin 'writing'; word order? |
+| Tüfachi rupa, kisu pepilayaymi. | Esta vez no puedes solo. | kisu 'alone'; pepi-la-ya-ymi |
+| Ti kewün ta newen. | La lengua es poder. | Brandon's line |

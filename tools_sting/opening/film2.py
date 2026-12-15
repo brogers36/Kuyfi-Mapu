@@ -48,13 +48,11 @@ def rain(img,i,al=70,ang=.22,rect=None):
         y=(y0+v*i)%H;x=(x0-v*i*ang)%W
         if rect and not(rect[0]<x<rect[2] and rect[1]<y<rect[3]):continue
         d.line([(x,y),(x-3,y+13)],fill=(170,185,255,al),width=1)
-def cap(img,t,a,b,es,en_,m=None,gold=False,y0=H-100):
+def cap(img,t,a,b,m,gold=False,y0=H-150,sz=34):
+    """one line of Mapudungun burned into the film; the translation is the game's subtitle (src/kuyworld.js KY_FILM_SUBS)"""
     if not(a<t<b):return
-    k=min(1,(t-a)/.4,(b-t)/.4);d=ImageDraw.Draw(img,'RGBA');y=y0
-    if m:
-        f=F(36,'SemiBold');d.text((W/2+2,y+2),m,font=f,fill=(0,0,0,int(230*k)),anchor='mm');d.text((W/2,y),m,font=f,fill=(255,208,88,int(255*k)) if gold else (245,238,220,int(255*k)),anchor='mm');y+=38
-    f=F(27,'Bold');d.text((W/2+2,y+2),es,font=f,fill=(0,0,0,int(230*k)),anchor='mm');d.text((W/2,y),es,font=f,fill=(243,234,210,int(255*k)),anchor='mm');y+=30
-    f=F(17);d.text((W/2+1,y+1),en_,font=f,fill=(0,0,0,int(200*k)),anchor='mm');d.text((W/2,y),en_,font=f,fill=(188,182,170,int(230*k)),anchor='mm')
+    k=min(1,(t-a)/.4,(b-t)/.4);d=ImageDraw.Draw(img,'RGBA')
+    f=F(sz,'SemiBold');d.text((W/2+2,y0+2),m,font=f,fill=(0,0,0,int(230*k)),anchor='mm');d.text((W/2,y0),m,font=f,fill=(255,208,88,int(255*k)) if gold else (245,238,220,int(255*k)),anchor='mm')
 def enc(out):
     return subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','%dx%d'%(W,H),'-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
 # ======================= the dream (16 s) =======================
@@ -81,8 +79,8 @@ class Dream:
         wf=ease((t-15.55)/.4)
         if wf>0:a=a*(1-wf)+255*wf
         img=Image.fromarray(np.clip(a,0,255).astype(np.uint8)).convert('RGBA')
-        cap(img,t,1.2,4.6,'Otra vez el mismo sueño.','The same dream again.')
-        cap(img,t,13.5,15.5,'A ti.','You.',m='Eymi.',gold=True)
+        cap(img,t,1.2,4.6,'Ka pewmafiñ feyti pewma.')
+        cap(img,t,13.5,15.5,'Eymi!',gold=True,sz=48)
         return np.asarray(img.convert('RGB'))
     def city_part(s,t,i):
         h,w=s.city.shape[:2]
@@ -90,7 +88,7 @@ class Dream:
         a=view(s.city,cx,cy,z).astype(np.float32)
         img=Image.fromarray(a.astype(np.uint8)).convert('RGBA')
         # the portal (behind him)
-        portal=ease((t-4.0)/1.8);PX,PY=640,120
+        portal=ease((t-3.4)/1.6);PX,PY=640,92
         if portal>0:
             lay=Image.new('RGBA',(W,H));ld=ImageDraw.Draw(lay);pr=int(40+150*portal)
             for k in range(14):
@@ -106,21 +104,40 @@ class Dream:
         if rise<1:over(a,s.lo,s.loa,x,y,sc,1-rise)
         if rise>0:
             sc2=Hs/s.hi.shape[0];x2=int(640-s.hi.shape[1]*sc2/2);over(a,s.hi,s.hia,x2,int(190+bob),sc2,rise)
-        # glow from the hands to the portal, and the stolen words
+        # the energy from his fingers: the flames Gemini drew leave the top of the picture; here they carry on,
+        # twisting, all the way up into the portal, and keep pouring for as long as he casts
         img=Image.fromarray(np.clip(a,0,255).astype(np.uint8)).convert('RGBA')
         cast=ease((t-4.8)/1.2)
+        sc2=Hs/s.hi.shape[0];x2=640-s.hi.shape[1]*sc2/2;ytop=190+bob
+        hands=[(x2+s.hi.shape[1]*sc2*.20,ytop+26),(x2+s.hi.shape[1]*sc2*.80,ytop+26)]
+        reach=ease((t-3.3)/1.5)
+        if reach>0:
+            from PIL import ImageFilter
+            lay=Image.new('RGBA',(W,H));ld=ImageDraw.Draw(lay)
+            for side,(hx,hy) in enumerate(hands):
+                ex,ey=PX+(-1 if side==0 else 1)*48,PY+8
+                nx,ny=-(ey-hy),(ex-hx);L=math.hypot(nx,ny) or 1
+                for strand in range(5):
+                    pts=[]
+                    for j in range(41):
+                        p=j/40*reach
+                        bx=hx+(ex-hx)*ease(p);by=hy+(ey-hy)*p-math.sin(p*math.pi)*70
+                        wob=math.sin(p*9+t*7+strand*1.7)*(14*(1-p)+3)*(1 if strand%2 else -1)
+                        pts.append((bx+nx/L*wob,by+ny/L*wob))
+                    wdt=[16,10,7,4,3][strand];col=[(150,60,255),(200,90,255),(235,130,255),(255,190,255),(255,240,255)][strand]
+                    ld.line(pts,fill=col+(int(200*min(1,reach*1.3)),),width=wdt,joint='curve')
+            img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(10)));img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(2)));img.alpha_composite(lay)
+            dd=ImageDraw.Draw(img,'RGBA')
+            for k in range(24):
+                p=((t*.7+k*.137)%1.0)*reach;side=k%2;hx,hy=hands[side];ex,ey=PX+(-1 if side==0 else 1)*48,PY+8
+                bx=hx+(ex-hx)*ease(p);by=hy+(ey-hy)*p-math.sin(p*math.pi)*70
+                dd.ellipse([bx-2,by-2,bx+2,by+2],fill=(255,230,255,200))
         if cast>0:
-            sc2=Hs/s.hi.shape[0];x2=640-s.hi.shape[1]*sc2/2
-            hands=[(x2+s.hi.shape[1]*sc2*.17,190+bob+40),(x2+s.hi.shape[1]*sc2*.83,190+bob+40)]
-            ln=Image.new('RGBA',(W,H));lnd=ImageDraw.Draw(ln)
-            if t<10.4:
-                for (hx,hy) in hands:lnd.line([(hx,hy),(PX,PY)],fill=(220,120,255,int(110*cast)),width=7)
-            img.alpha_composite(ln)
             for k,wd in enumerate(s.words*2):
                 st=4.8+k*0.17;p=(t-st)/1.7
                 if p<=0 or p>=1:continue
-                hx,hy=hands[k%2];ang=p*3.2+k
-                xw=hx+(PX-hx)*ease(p)+math.cos(ang)*40*(1-p);yw=hy+(PY-hy)*ease(p)+math.sin(ang)*24*(1-p)
+                hx,hy=hands[k%2];ex,ey=PX+(-1 if k%2==0 else 1)*48,PY+8
+                xw=hx+(ex-hx)*ease(p);yw=hy+(ey-hy)*p-math.sin(p*math.pi)*70
                 col=(int(255-180*p),int(230-200*p),int(150-80*p),int(255*(1-p**3)))
                 scw=1-p*.7
                 tl=Image.new('RGBA',(260,50));ImageDraw.Draw(tl).text((130,25),wd,font=s.fnt,fill=col,anchor='mm')
@@ -175,7 +192,7 @@ class Wake:
         gl=Image.new('RGBA',(W,H));gd=ImageDraw.Draw(gl);ex,ey=int(410*W/w),int(760*H/h)
         gd.ellipse([ex-60,ey-34,ex+60,ey+34],fill=(255,110,40,int(42*fl)))
         img.alpha_composite(gl)
-        cap(img,t,2.2,6.2,'Despiertas. Otra vez.','You wake. Again.')
+        cap(img,t,2.2,6.2,'Trepeymi. Ka kiñe rupa.')
         a=np.asarray(img.convert('RGB'),np.float32)
         wf=1-ease(t/.35)
         if wf>0:a=a*(1-wf)+255*wf
@@ -183,17 +200,17 @@ class Wake:
         a=a*(1-ease((t-6.3)/1.2))
         return np.clip(a,0,255).astype(np.uint8)
 # ======================= the cards (20.4 s) =======================
-CARDS=[('op_card_words',5.2,(.5,.48,1.0,1.08,-40,0),[('Amurpuley ti ngoyman.','m'),('Ti Fütra Ngoyman cayó. Pero el kimün y las palabras','es'),('siguen desapareciendo.','es'),('Ti Fütra Ngoyman fell. But kimün and words keep disappearing.','en')]),
-       ('op_card_force',5.6,(.55,.42,1.04,1.12,30,-10),[('Nadie la ve. Pero quien conoció al Ngoymatulfe la reconoce:','es'),('una fuerza que roba kimün y nemül.','es'),('No one sees it. But whoever knew the Ngoymatulfe recognizes it:','en'),('a force that steals kimün and nemül.','en')]),
-       ('op_card_records',5.6,(.5,.5,1.0,1.1,0,0),[('A este paso, el mapudungun solo existirá en el pasado.','es'),('Ya hay quienes solo pueden buscarlo en lo escrito','es'),('y lo contado de antes.','es'),('At this rate, Mapudungun will only exist in the past. Some can already','en'),('seek it only in the records of before: the written, the told.','en')]),
-       ('op_card_together',4.0,(.5,.62,1.06,1.0,0,-60),[('Esta vez no puedes solo.','es2'),('This time you cannot do it alone.','en')])]
+CARDS=[('op_card_words',5.2,(.5,.48,1.0,1.08,-40,0),[('Amurpuley ti ngoyman.','m'),('Tranay ti Fütra Ngoyman,','es'),('welu petu ñamküley ti kimün ka ti nemül.','es')]),
+       ('op_card_force',5.6,(.55,.42,1.04,1.12,30,-10),[('Iney no rume pekelafi.','es'),('Welu Ngoymatulfe kimfilu kimtukefi:','es'),('kiñe newen weñekelu kimün ka nemül.','es')]),
+       ('op_card_records',5.6,(.5,.5,1.0,1.1,0,0),[('Femngechi, kuyfi mew müten müleay ti mapudungun.','es'),('Fewla, kiñeke che wirin ka nütram','es'),('kuyfi mew müten kintukefi.','es')]),
+       ('op_card_together',4.0,(.5,.62,1.06,1.0,0,-60),[('Tüfachi rupa, kisu pepilayaymi.','es2')])]
 FRAG=['am_tu...','k_pa-chi','nag__','ne_ül','kim_n','-m_n','ülkantu_u','_ewen']
 class Cards:
     D=sum(c[1] for c in CARDS)
     def __init__(s):
         s.im=[load(c[0]) for c in CARDS];s.st=[];acc=0
         for c in CARDS:s.st.append(acc);acc+=c[1]
-        r=random.Random(11);s.fp=[(r.uniform(.05,.9),r.choice([r.uniform(.04,.26),r.uniform(.76,.92)]),r.uniform(16,26)) for _ in FRAG]
+        r=random.Random(11);s.fp=[(r.uniform(.05,.9),r.uniform(.04,.24),r.uniform(16,26)) for _ in FRAG]
     def pic(s,k,lt):
         im=s.im[k];h,w=im.shape[:2];cx,cy,z0,z1,dx,dy=CARDS[k][2];p=lt/CARDS[k][1]
         return view(im,w*cx+dx*p*2,h*cy+dy*p*2,z0+(z1-z0)*p).astype(np.float32)
@@ -215,11 +232,11 @@ class Cards:
             lt=t-s.st[k];dur=CARDS[k][1]
             if 0<lt<dur:
                 kk=min(1,ease(lt/.55),ease((dur-lt)/.55));lines=CARDS[k][3]
-                tot=sum(52 if c=='m' else 46 if c=='es2' else 42 if c=='es' else 30 for _,c in lines);y=H*.48-tot/2+20
+                tot=sum(52 if c=='m' else 50 if c=='es2' else 44 if c=='es' else 30 for _,c in lines);y=H*.48-tot/2+20
                 for (tx,kind) in lines:
                     if kind=='m':f=F(40,'SemiBold');fill=(255,208,88,int(255*kk));dy=52
-                    elif kind=='es':f=F(30,'Bold');fill=(243,234,210,int(255*kk));dy=42
-                    elif kind=='es2':f=F(36,'Bold');fill=(243,234,210,int(255*kk));dy=46
+                    elif kind=='es':f=F(32,'Bold');fill=(243,234,210,int(255*kk));dy=44
+                    elif kind=='es2':f=F(40,'Bold');fill=(243,234,210,int(255*kk));dy=50
                     else:f=F(19);fill=(196,190,180,int(235*kk));dy=30
                     d.text((W/2+2,y+2),tx,font=f,fill=(0,0,0,int(230*kk)),anchor='mm');d.text((W/2,y),tx,font=f,fill=fill,anchor='mm');y+=dy
         a=np.asarray(img.convert('RGB'),np.float32)*min(1,ease(t/.8),ease((s.D-t)/.8))
@@ -243,10 +260,8 @@ class Title:
         d.text((W/2,H/2-60),'Kuyfi Mapu',font=F(80,'SemiBold'),fill=(248,241,224,int(255*k)),anchor='mm')
         d.text((W/2+1,H/2+5),'Kewün Newen II',font=F(26),fill=(0,0,0,int(200*k)),anchor='mm')
         d.text((W/2,H/2+4),'Kewün Newen II',font=F(26),fill=(215,206,190,int(240*k)),anchor='mm')
-        d.text((W/2+2,H/2+68),'Ti kewün ta newen',font=F(30,'SemiBold'),fill=(0,0,0,int(220*k2)),anchor='mm')
-        d.text((W/2,H/2+66),'Ti kewün ta newen',font=F(30,'SemiBold'),fill=(255,208,88,int(255*k2)),anchor='mm')
-        d.text((W/2+1,H/2+105),'La lengua es poder · Language is power',font=F(19),fill=(0,0,0,int(200*k2)),anchor='mm')
-        d.text((W/2,H/2+104),'La lengua es poder · Language is power',font=F(19),fill=(205,198,186,int(235*k2)),anchor='mm')
+        d.text((W/2+2,H/2+70),'Ti kewün ta newen',font=F(34,'SemiBold'),fill=(0,0,0,int(220*k2)),anchor='mm')
+        d.text((W/2,H/2+68),'Ti kewün ta newen',font=F(34,'SemiBold'),fill=(255,208,88,int(255*k2)),anchor='mm')
         d.text((W/2+1,H-39),'© 2026 Brandon M. A. Rogers',font=F(15),fill=(0,0,0,int(200*k2)),anchor='mm')
         d.text((W/2,H-40),'© 2026 Brandon M. A. Rogers',font=F(15),fill=(190,182,170,int(220*k2)),anchor='mm')
         a=np.asarray(img.convert('RGB'),np.float32)*(1-ease((t-(s.D-1.1))/1.0))*ease(t/.6)
