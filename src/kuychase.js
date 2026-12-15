@@ -37,7 +37,7 @@ Object.assign(ET,{
   ng_ad1:{name:'Ngoymatulfe',hp:120,atk:11,xp:220,gold:[90,90],boss:true,bs:104,spres:1,ngad:1},
   ng_ad2:{name:'Ngoymatulfe',hp:140,atk:12,xp:240,gold:[100,100],boss:true,bs:104,spres:1,ngad:2},
   ng_ad3:{name:'Ngoymatulfe',hp:160,atk:13,xp:260,gold:[110,110],boss:true,bs:104,spres:1,ngad:3}});
-if(typeof KY_ART!=='undefined')Object.assign(KY_ART,{ng_ad1:{src:'nf_walk',hue:185,sat:1.3,br:1.15,k:1},ng_ad2:{src:'nf_fly',hue:305,sat:1.3,br:1.15,k:1},ng_ad3:{src:'nf_veil',hue:40,sat:1.2,br:1.1,k:1}});
+/* the three forms have their own Gemini art since Dec 15 (art/kuyfi/ng_ad*.png in src/kuyart.js); the first fog's forms, recoloured, were their stand-ins */
 if(typeof KY_HABIT!=='undefined'){const h={r:'lef',pre:'',es:'Suele huir.',en:'It usually runs away.'};Object.assign(KY_HABIT,{ng_ad1:h,ng_ad2:h,ng_ad3:h})}
 {const _ea=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){const T=ET[e.t]||{};if(!T.ngad)return _ea.apply(this,arguments);
   e.nk=(e.nk||0)+1;
@@ -146,7 +146,8 @@ function knNight(im){const w=im.naturalWidth||im.width,h=im.naturalHeight||im.he
     c.fillStyle='rgba('+n+',.12)';c.fillRect(x-4,y-4,sw+8,sh+8)}
   c.strokeStyle='rgba(170,205,255,.18)';c.beginPath();for(let k=0;k<90;k++){const x=kcH(k,7)*w,y=kcH(k,8)*h;c.moveTo(x,y);c.lineTo(x-2,y+7)}c.stroke();
   return cv}
-function knBgKey(a){if(typeof PBGI==='undefined'||!a||/^kfn_/.test(a))return null;const base=a.replace('fog:','').split('@')[0],k='kfn_'+base,im=PBGI[base+'@day']||PBGI[a]||PBGI[base];
+function knBgKey(a){if(typeof PBGI==='undefined'||!a||/^kfn_/.test(a))return null;const base=a.replace('fog:','').split('@')[0],k='kfn_'+base;if(base==='future')return null;   // Gemini's plaza (Dec 15) is already the city at night: not turned again
+  const im=PBGI[base+'@day']||PBGI[a]||PBGI[base];
   if(PBGI[k])return PBGI[k].complete&&PBGI[k].naturalWidth?k:null;
   if(!im||!im.complete||!im.naturalWidth)return null;const cv=knNight(im);if(!cv)return null;const o=new Image();o.src=cv.toDataURL('image/png');PBGI[k]=o;
   if(typeof PAINTBG!=='undefined')PAINTBG[k]={src:o.src,geo:{}};return null}

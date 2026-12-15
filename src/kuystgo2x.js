@@ -200,3 +200,7 @@ function kcOver2(c){const cx=CAM.x,cy=CAM.y-VY,W=LW,H=LH,mw=M.w*T,q=.5;c.save();
   if(!M.indoor)for(const r of KC.rain){const y=((r[1]*H+frame*4.2*r[2])%(H+12))-6,x=((r[0]*W-frame*1.1*r[2])%W+W)%W;c.moveTo(x,y);c.lineTo(x-2,y+7)}c.stroke();
   const vg=c.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H*1.05);vg.addColorStop(0,'rgba(10,4,26,0)');vg.addColorStop(1,'rgba(10,4,26,.5)');c.fillStyle=vg;c.fillRect(0,0,W,H);
   c.restore()}
+
+/* the fights in the city of the future stand in Gemini's rain-slicked plaza (bg_future, Dec 15) instead of Game 1's street
+   turned to night; the metro keeps its own */
+{const _sb=startBattle;startBattle=function(party,o){o=o||{};if(M&&M.cyber&&!M.indoor&&!o.bg&&typeof PAINTBG!=='undefined'&&PAINTBG.future)o=Object.assign({},o,{bg:'future'});return _sb.call(this,party,o)}}

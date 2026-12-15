@@ -164,8 +164,11 @@ function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.h
   if(M&&M.climb){kxParts();if(kxHeroArt()&&KXA.herok[heroLook()]){ents=ents.filter(e=>!/^kx_kuku/.test(e.id||''));
     /* she rides on your back, so her song heals you as you reach each part of the tower (it used to be her standing there that did) */
     if(S.hp<maxHP()||(S.sp||0)<SPMAX){S.hp=maxHP();S.sp=SPMAX;setTimeout(()=>{try{sfx('heal');pop(LW/2,60,'♪','#ffe890')}catch(e){}},400)}}}
-  if(M&&M.climb&&F&&!F.kx_seen){F.kx_seen=1;persist();setTimeout(()=>{if(CUR===id&&!active)say([N('Están parados en el cuerpo de la torre. La piedra está tibia y late despacio, como algo dormido. Abajo, Santiago; arriba, muy arriba, los anillos de la corona.','You are standing on the body of the tower. The stone is warm and beats slowly, like something asleep. Below, Santiago; above, far above, the rings of the crown.'),
-    L('Kuku','Pürayu. Wenu püle.','Subamos, los dos. Hacia arriba.','Let\'s climb, the two of us. Upward.')])},500)}
+  if(M&&M.climb&&F&&!F.kx_seen){F.kx_seen=1;persist();setTimeout(()=>{if(CUR===id&&!active)say([{...N('Están parados en el cuerpo de la torre. La piedra está tibia y late despacio, como algo dormido. Abajo, Santiago; arriba, muy arriba, los anillos de la corona.','You are standing on the body of the tower. The stone is warm and beats slowly, like something asleep. Below, Santiago; above, far above, the rings of the crown.'),fx:()=>kzPan('ilu_climb_foot')},
+    L('Kuku','Pürayu. Wenu püle.','Subamos, los dos. Hacia arriba.','Let\'s climb, the two of us. Upward.')],()=>kyHidePanel())},500)}
+  /* the climb's pictures (Gemini, Dec 15): the arm and the crown, the first time you reach them, when they are drawn */
+  for(const [mid,fl,key] of [['kx3','kx_arm_seen','ilu_climb_arm'],['kx5','kx_crown_seen','ilu_climb_crown']])
+    if(M&&M.climb&&F&&CUR===mid&&!F[fl]&&typeof kyCImg==='function'&&kyCImg(key)){F[fl]=1;persist();setTimeout(()=>{if(CUR===mid&&!active)say([{...N(key==='ilu_climb_arm'?'El brazo del gigante sube como un acantilado. Abajo, toda la ciudad; el río, una línea.':'Arriba de las nubes. Los anillos de la corona giran despacio sobre ustedes.',key==='ilu_climb_arm'?'The giant\'s arm rises like a cliff. Below, the whole city; the river, a line.':'Above the clouds. The rings of the crown turn slowly over you.'),fx:()=>kzPan(key)}],()=>kyHidePanel())},500)}
   return r}}
 /* on the body the hero climbs: up and down by the climbing cycle, sideways hand over hand, clinging when still, torn loose when struck */
 {const _dc=drawChar;drawChar=function(c,look,x,y,dir,fr){const A=typeof M!=='undefined'&&M&&M.climb&&mode==='map'&&look===heroLook()&&kxHeroArt();

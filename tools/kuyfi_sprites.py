@@ -23,7 +23,8 @@ def grid_cells(im,cols,rows,boxrow=None,solo=False):
             bb=cell.getbbox()
             out.append(cell.crop(bb) if bb else None)
     return out
-BS={'trangli':54,'kuchifilu':52,'llufken':58,'piretrewa':42,'kuruf':56,'tromu':46,'kilkil':40,'aliwen':74,'pirepiru':30,'fiura':60,'ngurufe':58,'ftrewa':64,'ifunche':96,'ftrangli':96,
+BS={'ng_ad1':104,'ng_ad2':104,'ng_ad3':104,   # the three forms of the chase (Dec 15; drawn on green, keyed by tools/kuyfi_land.key_green into the png)
+  'trangli':54,'kuchifilu':52,'llufken':58,'piretrewa':42,'kuruf':56,'tromu':46,'kilkil':40,'aliwen':74,'pirepiru':30,'fiura':60,'ngurufe':58,'ftrewa':64,'ifunche':96,'ftrangli':96,
     'trufkenw':48,'ayling':44,'trufken':96,'ftromu':96,'mangin':100,'fkuchifilu':96,
     'pullu_kultrun':44,'pullu_pifilka':48,'pullu_trutruka':48,'pullu_kaskawilla':40,'pullu_trompe':48,'pullu_kullkull':40,'pullu_wada':44,'pullu_nolkin':52,
     'koylatufe':96,'fkoypu':96,'fpinda':80,'fmanke':104,'fdewu':88,'fnguru':92,'fpudu':96,'lupumfe':100,'fitrun':100,'fllallin':96,'awkin':110,'fkuruf':96,'fllufken':96,'faliwen':104,'fkilkil':92,'ktrapial':88,'kachu':50,'tw_kutral':50,'tw_filu':46,'tw_dungu':40,'tw_kura':52,'tw_llalin':54,'trayenko':54,'kollof':56,'fillkun':40,'kachilla':58,'chakay':46,'tapul':48,'changle':44,'foki':60,'nf_walk':104,'nf_fly':100,'nf_veil':104}   # the wekufü of each season (Dec 12)   # Pewün II, Walüng and Rimü (Dec 12)   # the awkiñ püllü (Dec 11)   # Pukem 2 (Dec 10); the twelve later bosses wait in art/kuyfi until their arcs exist
@@ -124,6 +125,8 @@ def main(keys):
                     for x in range(w):
                         r,g,bb,al=px[x,y]
                         if al and r>200 and g>110 and r-g>50 and bb>=g:g=min(r,(r+g+bb)//3+30);px[x,y]=(r,g,int(g*.75),al)
+                        elif al and r>120 and bb>100 and g<min(r,bb)-35:   # Dec 15: the deeper pink fringe of the background on the glow: pale gold of the same brightness
+                            v=max(r,bb)/255;px[x,y]=(int(255*v),int(205*v),int(110*v),al)
                 return im
             fr=[despill(crisp(c.crop(U).resize((max(1,round((U[2]-U[0])*sc)),max(1,round((U[3]-U[1])*sc))),Image.LANCZOS))) for c in cs]
             data['en'][k]=uri(fr[-1]);data['idl'][k]=[uri(x) for x in fr];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':fr[0].width+6,'ch':fr[0].height+4,'bw':fr[0].width,'bh':fr[0].height}
