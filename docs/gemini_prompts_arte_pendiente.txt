@@ -80,6 +80,8 @@ Create a pixel-art illustration in exactly the style of the attached title pictu
 
 The scene: The centre of the crown at night, as in ilu_dungupe.jpg. Kallfüray, a Mapuche woman of long ago made of warm light, in a dark makuñ, has stepped DOWN out of the broken violet ring and stands on the stone, her edges drifting away like smoke. She holds one hand out, palm up. In the air around her float five small pale visions, each inside a thin ring of light, like windows into other years: a lof of rukas under snow; a field of ripe wheat; an old wooden schoolhouse; a city street with tall buildings; a single quiet house with a dark window. The hero (from behind) and the kuku from cast.png stand facing her, the kuku's hand on the hero's shoulder.
 
+Draw ONLY this one scene, exactly as described: it is one moment of a longer story, not an ending sequence of your own, so do not add other scenes, places or people, and do not write a manifest or captions. The hero's FACE is never shown (seen from behind, or in shadow). Nothing here is a carved pole or a totem: if a rewe ever appears in this story it is a Mapuche rewe, a single upright log cut into steps like a ladder, with branches tied to it, never a carved face-pole with wings.
+
 No text, no letters, no logos anywhere in the picture.
 
 ==============================================================================
@@ -90,6 +92,8 @@ Attach: style.png, cast.png, ilu_dungupe.jpg
 Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
 
 The scene: The same place a moment later. Kallfüray, now very faint, holds her two hands apart, and between them the air has split from top to bottom into a tall narrow door of white-blue light; snow is blowing out of it and a cold wind bends everyone's clothes. In front of the door the kuku from cast.png holds the hero's face in both her hands, saying goodbye; the hero is seen from behind, one foot already turned toward the door. The bronze rings of the crown hang dark around them. Warm gold on the kuku, cold blue-white from the door.
+
+Draw ONLY this one scene, exactly as described: it is one moment of a longer story, not an ending sequence of your own, so do not add other scenes, places or people, and do not write a manifest or captions. The hero's FACE is never shown (seen from behind, or in shadow). Nothing here is a carved pole or a totem: if a rewe ever appears in this story it is a Mapuche rewe, a single upright log cut into steps like a ladder, with branches tied to it, never a carved face-pole with wings.
 
 No text, no letters, no logos anywhere in the picture.
 
@@ -102,6 +106,8 @@ Create a pixel-art illustration in exactly the style of the attached title pictu
 
 The scene: The crown of the colossus afterwards, hollow and quiet: the great bronze rings no longer turn, the violet light is gone, the stone is just stone. In the very centre the kuku from cast.png sits alone on the broken ring with an old kultrun on her knees, eyes closed, singing. From her rise nine thin threads of gold light that fan out into the night sky in nine directions and fade among the stars. Far below, through a gap in the cloud, the city. Dawn is beginning at the edge of the sky. Nobody else in the picture.
 
+Draw ONLY this one scene, exactly as described: it is one moment of a longer story, not an ending sequence of your own, so do not add other scenes, places or people, and do not write a manifest or captions. The hero's FACE is never shown (seen from behind, or in shadow). Nothing here is a carved pole or a totem: if a rewe ever appears in this story it is a Mapuche rewe, a single upright log cut into steps like a ladder, with branches tied to it, never a carved face-pole with wings.
+
 No text, no letters, no logos anywhere in the picture.
 
 ==============================================================================
@@ -112,6 +118,8 @@ Attach: style.png
 Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152. The player chooses the hero, so the hero is always seen from behind or in shadow, never with a face: a young Mapuche person with a woven headband.
 
 The scene: Inside a tunnel between the times, looking down it: walls of streaming violet and white light twisting in a spiral toward a small bright opening far away, and through that opening a glimpse of rukas under falling snow. A single small figure, the hero seen from behind and above, falls down the tunnel turning head over heels, arms out, leaving a faint trail of afterimages. Snowflakes blow up the tunnel toward the viewer. One thin thread of gold light runs along the wall beside the figure, back the way they came. Nobody else.
+
+Draw ONLY this one scene, exactly as described: it is one moment of a longer story, not an ending sequence of your own, so do not add other scenes, places or people, and do not write a manifest or captions. The hero's FACE is never shown (seen from behind, or in shadow). Nothing here is a carved pole or a totem: if a rewe ever appears in this story it is a Mapuche rewe, a single upright log cut into steps like a ladder, with branches tied to it, never a carved face-pole with wings.
 
 No text, no letters, no logos anywhere in the picture.
 
