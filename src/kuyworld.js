@@ -187,8 +187,14 @@ MAPS.kp_heart=KPR('g_ngoyman',{name:'Ti Fütra Ngoymatulfe ñi ruka',g:{es:'Dond
 /* the ruins are drawn grey and cold */
 {const _et=kyEraTint;kyEraTint=function(c){if(M&&M.ruin){c.save();c.globalCompositeOperation='saturation';c.fillStyle='rgba(128,128,128,'+(M.dungeon?.4:.55)+')';c.fillRect(0,0,LW,LH);c.globalCompositeOperation='source-over';if(!M.dungeon){c.fillStyle='rgba(20,24,40,.18)';c.fillRect(0,0,LW,LH)}else{c.globalCompositeOperation='lighter';c.fillStyle='rgba(30,26,40,1)';c.fillRect(0,0,LW,LH)}c.restore();return}return _et(c)}}
 
-/* whoever plays Kuyfi Mapu has finished Kewün Newen: they already know all of its verbs and -kil- */
-function kyKit(){if(!S||S.flags.ky_kit)return;S.flags.ky_kit=1;for(const r of Object.keys(ROOTS))if(!S.roots.includes(r))S.roots.push(r);if(!S.runes.includes('kil'))S.runes.push('kil');persist()}
+/* Dec 15 (the new opening): whoever plays Kuyfi Mapu has finished Kewün Newen and knew all of its verbs, but the thief
+   has already been at work: in the present the player wakes from the nightmare with words missing (nagtu- among them).
+   They all come back in the past, where the language is still whole, the moment Liwen's song is heard (kyAfterMeet).
+   A save that already has a word keeps it: this only ever adds. */
+const KY_KIT0=['amutu','küpa','umawtu','llüka','lef'];
+function kyKit(){if(!S)return;const F=S.flags;
+  if(F.liwen||F.ky_arrive||F.ky_woke){if(F.ky_kit)return;F.ky_kit=1;for(const r of Object.keys(ROOTS))if(!S.roots.includes(r))S.roots.push(r);if(!S.runes.includes('kil'))S.runes.push('kil');persist();return}
+  if(!F.ky_kit0){F.ky_kit0=1;for(const r of KY_KIT0)if(!S.roots.includes(r))S.roots.push(r);persist()}}
 function kyKomCheck(){const F=S.flags;if(F.ky_kom||!(F.ky_q_sheep&&F.ky_q_foye&&F.ky_q_epew))return;F.ky_kom=1;persist();sfx('lvl');
   say([N('Al volver al lof, la gente te rodea: el pastor, la lawentuchefe, el viejo de los epew, los jóvenes del palín. La papay sabia habla por todos.','When you come back to the lof the people gather round you: the shepherd, the herbalist, the old man of the epew, the palin players. The wise papay speaks for them all.'),
     L('Kimche papay','Kom iñchiñ. Mütrümmuiñ, küpaiñ.','Todos nosotros. Llámennos, y vendremos.','All of us. Call us, and we will come.'),
@@ -200,6 +206,7 @@ function kyOpening(){
   $('title').style.display='none';mode='map';S.wtime=Math.round(.15*43200);
   loadMap('kp_rupu',26,6,true);P.dir='left';playSong('coast');const n=nm();S.save={map:'kp_lof',x:16,y:9};
   say([N('Pasó un tiempo desde que cayó Ti Fütra Ngoyman. Caminas solo por el camino del mar.','Some time has passed since Ti Fütra Ngoyman fell. You walk alone along the sea road.'),
+    N('Anoche volviste a soñar con él. Y esta mañana faltan más palabras: las sabías, las usaste contra él... y ya no están.','Last night you dreamed of him again. And this morning more words are missing: you knew them, you used them against him... and they are gone.'),
     L('Kuku','Küpange, '+n+'!','¡Ven, '+n+'!','Come here, '+n+'!'),
     N('Es la voz de tu kuku, desde el lof (al este).','It is your kuku\'s voice, from the lof (to the east).')]);
   S.flags.ky_open=1;persist()}
@@ -228,6 +235,7 @@ function kyAfterMeet(){const n=nm();S.flags.ky_meet=1;persist();
     L('Liwen','Iñche Liwen pingen.','Yo me llamo Liwen.','My name is Liwen.'),
     N('Recoge su leña y vuelve a tararear. Es la canción de tu kuku, entera, con todas sus palabras.','She picks up her firewood and starts humming again. It is your kuku\'s song, whole, with all its words.'),
     N('Liwen. Nunca supiste cómo se llamaba tu kuku de joven.','Liwen. You never knew what your kuku was called when she was young.'),
+    Object.assign(N('Y mientras la escuchas, algo se destraba en tu pecho: las palabras robadas vuelven, una por una, como si nunca se hubieran ido. Aquí todavía están todas.','And as you listen, something comes loose in your chest: the stolen words come back, one by one, as if they had never left. Here they are all still alive.'),{fx:()=>{kyKit();sfx('lvl')}}),
     N('Amu-yu: «vamos, los dos». En Kewün Newen aprendiste a darles órdenes a los wekufü (-nge, -mu, -mün). Aquí aprenderás a hablar CON otros: -yu es «tú y yo».','Amu-yu: "let\'s go, the two of us". In Kewün Newen you learned to give orders to the wekufü (-nge, -mu, -mün). Here you will learn to speak WITH others: -yu is "you and I".'),
     Object.assign(L('','Liwen kellueyu!','Liwen se une a ti.','Liwen joins you.'),{fx:()=>sfx('lvl')}),
     L('Liwen','Amuyu, tañi lof mew!','¡Vamos, tú y yo, a mi lof!','Let\'s go, you and I, to my lof!')],

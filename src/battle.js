@@ -59,6 +59,12 @@ function battleMenu(){
   if(B&&B.o.tut&&tutStep())return;
   if(B&&B.lanPending){const le=B.lanPending;B.lanPending=null;if(!le.dead)return lanKewun(le)}
   if(B&&B.llawPending){const le=B.llawPending;B.llawPending=null;if(!le.dead&&le.hp>0)return llawKewun(le)}
+  /* Dec 15 (the new opening): while nagtu- is stolen, a fight where only out-of-reach fliers are left cannot be won;
+     after the first round they leave on their own, so nobody is stuck. */
+  if(B&&!B.o.tut&&!B.o.boss&&!B.o.mini&&!S.roots.includes('nagtu')){const ak=aliveE();
+    if(ak.length&&ak.every(e=>ET[e.t]&&ET[e.t].fly&&e.gr<=0)&&(B.turn||0)>0){
+      return say([N('Los wekufü vuelan en círculos, fuera de tu alcance, riéndose con una voz que conoces. Había una palabra para hacerlos bajar. Ya no está.','The wekufü circle out of your reach, laughing with a voice you know. There was a word to bring them down. It is gone.'),
+        N('Se alejan volando, llevándose algo que no puedes nombrar.','They fly away, taking something you cannot name.')],()=>endBattle('flee'))}}
   /* from Kewün's playtests (Dec 15): the first time a flier or a sleepwalker shows up, the game says how to deal with it before the first turn
      (once per kind, per save); after a blow that cannot land, the next menu shows the word to use («Vuela → nagtu-», «Duerme → nepe-»). */
   if(B&&!B.o.tut&&!B.tipDone){B.tipDone=1;const ak=aliveE(),ls=[],F=S.flags,R=S.roots||[];
@@ -254,7 +260,9 @@ function resolve(r,kil,tg,ei){
   let burnT=0;
   if(r==='amutu'&&!kil){
     for(const e of targets){const T=ET[e.t];
-      if(T.fly&&e.gr<=0){B.hintRoot='nagtu';fx.push(e.label+' vuela muy alto: no te alcanza.');fxe.push(e.label+' flies too high: it does not reach.');e.miss=1;continue}
+      if(T.fly&&e.gr<=0){B.hintRoot='nagtu';const stol=!S.roots.includes('nagtu');
+        fx.push(e.label+' vuela muy alto: no te alcanza.'+(stol?' Había una palabra para hacerlo bajar. La sabías. Ya no está.':''));
+        fxe.push(e.label+' flies too high: it does not reach.'+(stol?' There was a word to bring it down. You knew it. It is gone.':''));e.miss=1;continue}
       if(e.hidden){fx.push(e.label+' está escondido en la niebla: tus palabras se pierden.');fxe.push(e.label+' is hidden in the fog: your words are lost.');e.miss=1;continue}
       if(e.tall){fx.push(e.label+' está erguido, altísimo: tus palabras le pasan por debajo.');fxe.push(e.label+' stands tall, towering: your words pass beneath it.');e.miss=1;continue}
       if(bossBlock(e)){e.miss=1;fx.push(e.label+' se cubre: ¡bloquea tu golpe!'+(B.blkHint?'':' (En el suelo no podría cubrirse...)'));fxe.push(e.label+' guards: it blocks your blow!'+(B.blkHint?'':' (On the ground it could not guard...)'));B.blkHint=1;continue}

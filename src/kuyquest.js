@@ -147,15 +147,50 @@ let GNX=null,GNXk='';
 /* from Kewün's playtests (Dec 15: "I wandered aimlessly"): at the start, until Liwen has joined and the first lof's three tasks are done,
    the guide is on by itself (no need to open the Küdaw list first); it stays quiet on arrival. After that it is on request again. */
 function autoGuide(){const F=S.flags;if(!F||F.ky_kom)return null;const g=guideTarget();return g&&CUR!==g.map?Object.assign({auto:1},g):null}
-/* and a gold marker over the person the main task needs next: the kuku before she sends you west, then the three who give Pukem lof's tasks */
-const KY_MAIN_NPC=[['kp_lof','kp_kuku',F=>!F.ky_arrive&&!F.kp_sent],['k_lof','ky_story',F=>F.liwen&&!F.ky_q_epew],['k_lof','ky_herb',F=>F.liwen&&!F.ky_q_foye],['k_lof','ky_shep',F=>F.liwen&&!F.ky_q_sheep]];
-function kyMainMarked(id){const F=S.flags||{};return KY_MAIN_NPC.some(([m,i,f])=>m===CUR&&i===id&&f(F))}
-function drawMainMarks(c,cx,cy){if(!S||!S.flags||S.flags.ky_kom||typeof ents==='undefined')return;
-  for(const e of ents){if(e.kind!=='npc'||(e.req&&!S.flags[e.req])||!kyMainMarked(e.id))continue;   // the live NPCs, so the marker walks with them
-    const X=(e.fx!=null?e.fx:e.x)*T-cx+8,Y=(e.fy!=null?e.fy:e.y)*T-cy+VY-24-Math.round(Math.abs(Math.sin(frame/10))*3);if(X<-12||X>LW+12||Y<-12||Y>LH+12)continue;
-    c.save();c.translate(Math.round(X),Math.round(Y));c.fillStyle='#ffd34a';c.strokeStyle='#3a1a08';c.lineWidth=1.5;
-    c.beginPath();c.moveTo(0,-6.5);c.lineTo(5.5,0);c.lineTo(0,6.5);c.lineTo(-5.5,0);c.closePath();c.stroke();c.fill();
-    c.fillStyle='#3a1a08';c.fillRect(-1,-4,2,5);c.fillRect(-1,2.5,2,2);c.restore()}}
+/* Dec 15 (Brandon): "anyone the player needs to talk to for a quest or mini quest should have a golden arrow
+   activated above them once the player first gets each quest." KQM: npc id -> is there quest business with them
+   right now. Only people you TALK to: the ones whose game is to be found (kp_hidden, ky_hid2) stay unmarked. */
+const KQM={
+ /* the present lof: the kuku, her errands, and the mini quests */
+ kp_kuku:F=>!F.ky_arrive&&(!F.kp_task||(F.kp_q_fire&&F.kp_q_kids&&F.kp_q_dog&&!F.kp_sent)),
+ kp_cook:F=>F.kp_task&&!F.kp_q_fire,
+ kp_kids:F=>F.kp_task&&!F.kp_q_kids, kp_kids2:F=>F.kp_task&&!F.kp_q_kids,
+ kp_weaver:F=>F.kp_task&&!F.kp_q_dog, kp_dog:F=>F.kp_task&&!F.kp_q_dog,
+ kp_elder:F=>F.kp_task&&!F.kq_word_done,
+ kp_palife:F=>F.kp_task&&!F.kq_wino_done,
+ kp_fisher:F=>F.kq_net_ask&&!F.kq_pesc_done, kq_pesc:F=>F.kq_net_ask&&!F.kq_pesc_done, kq_pdog:F=>F.kq_net_ask&&!F.kq_pesc_done,
+ kq_gath:F=>F.kq_dau_ask&&!F.kq_dau_done, kq_dau1:F=>F.kq_dau_ask&&!F.kq_dau_done, kq_dau2:F=>F.kq_dau_ask&&!F.kq_dau_done,
+ /* Pukem: the way in, and the lof's tasks */
+ ky_liwen_m:F=>!F.liwen,
+ ky_kimche:F=>F.liwen&&!F.kimke,
+ ky_story:F=>F.kimke&&!F.ky_q_epew,
+ ky_herb:F=>F.kimke&&!F.ky_q_foye,
+ ky_shep:F=>(F.kimke&&!F.ky_q_sheep)||(F.kq_makun_ask&&!F.kq_wool2),
+ kq_hunt:F=>F.liwen&&!F.kq_hunt_done,
+ ky_wdau:F=>F.kq_dye_ask&&!F.kq_dye_done,
+ ky_kona:F=>F.kq_wood_ask&&!F.kq_wood_done,
+ ky_child2:F=>F.kq_hid_ask&&!F.kq_hid_done,
+ ky_lonko:F=>F.kq_lonko_ask&&!F.kq_lonko_done,
+ ky_palin1:F=>F.kq_lonko_ask&&!F.kq_lonko_done, ky_palin2:F=>F.kq_lonko_ask&&!F.kq_lonko_done,
+ ky_gran:F=>F.ky_kom&&!F.kq_gran_done,
+ /* Wente lof */
+ kq_weaver2:F=>F.kq_makun_ask&&!F.kq_makun_done,
+ kq_wlonko:F=>F.kq_makun_ask&&!F.ky_truf,
+ kq_peni:F=>F.kq_peni_ask&&!F.kq_salt_done, kq_cook2:F=>F.kq_peni_ask&&!F.kq_salt_done,
+ /* Pewün: the flooded fields */
+ kv_rayen:F=>F.kv_seed_ask&&(!F.ky_amulepe||(F.kv_ox&&!F.kv_ox_done)),
+ /* the trafkintu */
+ kf_milla:F=>F.ky_traf&&!F.kf_salt,
+ kf_nanku:F=>F.ky_traf&&!F.kf_wool,
+ kf_lonko:F=>F.ky_traf&&F.kf_salt&&F.kf_wool&&(F.kf_seed||0)>0&&!F.kf_open,
+};
+function kyMainMarked(id){const F=S.flags||{};const f=KQM[id];return !!(f&&f(F))}
+function drawMainMarks(c,cx,cy){if(!S||!S.flags||typeof ents==='undefined')return;
+  for(const e of ents){if((e.kind!=='npc'&&e.kind!=='animal')||(e.req&&!S.flags[e.req])||!kyMainMarked(e.id))continue;   // the live NPCs, so the arrow walks with them
+    const X=(e.fx!=null?e.fx:e.x)*T-cx+8,Y=(e.fy!=null?e.fy:e.y)*T-cy+VY-21-Math.round(Math.abs(Math.sin(frame/9))*4);if(X<-12||X>LW+12||Y<-12||Y>LH+12)continue;
+    c.save();c.translate(Math.round(X),Math.round(Y));c.lineWidth=1.5;c.strokeStyle='#3a1a08';c.fillStyle='#ffd34a';
+    c.beginPath();c.moveTo(-5,-7);c.lineTo(5,-7);c.lineTo(5,-2);c.lineTo(8,-2);c.lineTo(0,7);c.lineTo(-8,-2);c.lineTo(-5,-2);c.closePath();c.stroke();c.fill();
+    c.fillStyle='#fff2c0';c.fillRect(-1,-6,2,6);c.restore()}}
 function guideStep(){if(!GUIDE)GUIDE=autoGuide();if(!GUIDE)return null;const k=CUR+'>'+GUIDE.map;if(k!==GNXk){GNXk=k;GNX=guideNext();if(CUR===GUIDE.map&&!GUIDE.dir){const g=GUIDE;GUIDE=null;GNX=null;
     if(!g.auto)setTimeout(()=>{if(mode==='map'&&!active)showBanner(g.q,enL()?'You have arrived':'Llegaste')},600)}}return GNX}
 function drawGuide(c,cx,cy){const g=guideStep();if(!g)return;let X,Y,dx=0,dy=0;
