@@ -245,16 +245,16 @@ function kyElders(){
     N('Al final la más vieja, la kimche papay, decide: quien habla tan poco tiene que quedarse un año entero, y escuchar.','In the end the oldest, the kimche papay, decides: someone who speaks so little must stay a whole year, and listen.')],
     ()=>{S.flags.ky_arrive=1;persist();loadMap('k_lof',P.x,P.y,true)})}
 /* Dec 15: the film is written in Mapudungun; the translation is a subtitle in the player's language (none with "Mapudungun only").
-   [from, to, es, en] in seconds of intro.mp4 (Dec 15: the flashbacks of Kewün's last battle open the dream, +9.4 s) */
+   [from, to, es, en] in seconds of intro.mp4 (Dec 15: the flashbacks of Kewün's last battle open the dream, +14.7 s) */
 const KY_FILM_SUBS={'intro.mp4':[
- [4.2,8.6,'Otra vez soñaste ese sueño.','Once again you dreamed that dream.'],
- [26.5,28.5,'¡Tú!','You!'],
- [31.0,36.4,'Despiertas. Otra vez.','You wake. Again.'],
- [37.85,44.7,'El olvido avanza. Ti Fütra Ngoyman cayó, pero el kimün y las palabras siguen desapareciendo.','Forgetting advances. Ti Fütra Ngoyman fell, but kimün and words keep disappearing.'],
- [44.85,52.9,'Nadie la ve. Pero quien conoció al Ngoymatulfe la reconoce: una fuerza maligna desconocida que roba kimün y nemül.','No one sees it. But whoever knew the Ngoymatulfe recognizes it: an unknown evil force that steals kimün and nemül.'],
- [53.05,62.1,'A este paso, el mapudungun solo existirá en el pasado. Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes.','At this rate, Mapudungun will only exist in the past. Some can already seek it only in what was written and told long ago.'],
- [62.25,67.7,'Esta vez no puedes solo.','This time you cannot do it alone.'],
- [68.7,74.8,'La lengua es poder.','Language is power.']]};
+ [4.2,8.2,'Otra vez soñaste ese sueño.','Once again you dreamed that dream.'],
+ [31.8,33.8,'¡Tú!','You!'],
+ [36.3,41.7,'Despiertas. Otra vez.','You wake. Again.'],
+ [43.15,50.0,'El olvido avanza. Ti Fütra Ngoyman cayó, pero el kimün y las palabras siguen desapareciendo.','Forgetting advances. Ti Fütra Ngoyman fell, but kimün and words keep disappearing.'],
+ [50.15,58.2,'Nadie la ve. Pero quien conoció al Ngoymatulfe la reconoce: una fuerza maligna desconocida que roba kimün y nemül.','No one sees it. But whoever knew the Ngoymatulfe recognizes it: an unknown evil force that steals kimün and nemül.'],
+ [58.35,67.4,'A este paso, el mapudungun solo existirá en el pasado. Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes.','At this rate, Mapudungun will only exist in the past. Some can already seek it only in what was written and told long ago.'],
+ [67.55,73.0,'Esta vez no puedes solo.','This time you cannot do it alone.'],
+ [74.0,80.1,'La lengua es poder.','Language is power.']]};
 /* the intro film plays once at the start of a new game (skippable), then the opening */
 function kyPlayFilm(src,done){
   let fin=false;const end=()=>{if(fin)return;fin=true;try{v.pause()}catch(e){}ov.remove();mode='map';done()};

@@ -59,21 +59,22 @@ def enc(out):
     return subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','%dx%d'%(W,H),'-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
 # ======================= the flashbacks (9.4 s, Dec 15) =======================
 class Flash:
-    """the last battle of Kewün, remembered in flashes: op_fb_1..6, 1.5 s each, a white flicker between them"""
-    D=9.4;SEG=1.5;T0=.3
+    """the last battle of Kewün, remembered in flashes: op_fb_1..6, 1.5 s each, with a dip to black between them
+    (Dec 15: longer black gaps; the sound puts exhausted breathing and grunts of pain in them, aud_fb.py)"""
+    SEG=1.5;GAP=1.0;T0=.3;D=round(.3+6*1.5+5*1.0+.4,2)
     def __init__(s):s.im=[load('op_fb_%d'%k) for k in range(1,7)]
     def frame(s,i):
-        t=i/FPS;k=min(5,max(0,int((t-s.T0)//s.SEG)));lt=t-s.T0-k*s.SEG;h,w=s.im[k].shape[:2]
+        t=i/FPS;P=s.SEG+s.GAP;k=min(5,max(0,int((t-s.T0)//P)));lt=t-s.T0-k*P
+        if lt>s.SEG or t<s.T0:return np.zeros((H,W,3),np.uint8)       # the black between memories
+        h,w=s.im[k].shape[:2]
         z=1.0+.09*ease(lt/s.SEG)+(.04 if k==4 else 0)*ease(lt/s.SEG);sh=math.sin(i*2.1)*2
         a=view(s.im[k],w/2+sh,h*(.5 if k!=0 else .46),z).astype(np.float32)
         a=dream(a,.75)
         if i%53<2:a[...,0]=np.roll(a[...,0],6,1);a[...,2]=np.roll(a[...,2],-6,1)
-        for c in range(1,6):                      # the white flicker on each cut
-            d=t-(s.T0+c*s.SEG)
-            if -.05<d<.16:a=a+(1-abs(d-.03)/.16)*200
-        a=a*ease(t/.5)*(1-ease((t-(s.D-.35))/.35))
+        if k>0 and lt<.12:a=a+(1-lt/.12)*150                          # each memory hits like a blow
+        a=a*ease(lt/(.5 if k==0 else .22))*(1-ease((lt-(s.SEG-.3))/.3))
         img=Image.fromarray(np.clip(a,0,255).astype(np.uint8)).convert('RGBA')
-        cap(img,t,.6,5.0,'Ka kiñe feychi pewmafimi.')
+        cap(img,t,.6,4.6,'Ka kiñe feychi pewmafimi.')
         return np.asarray(img.convert('RGB'))
 # ======================= the dream (16 s) =======================
 class Dream:
