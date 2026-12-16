@@ -176,7 +176,7 @@ function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk
   cx=mw<=LW?-Math.floor((LW-mw)/2):Math.max(0,Math.min(mw-LW,cx));cy=mh<=VH?-Math.floor((VH-mh)/2):Math.max(0,Math.min(mh-VH,cy));
   const wf=Math.floor(frame/18)%3,s=KX.scr[wf][1],vx=Math.max(0,cx),vw=Math.min(mw-vx,LW),R=kxRad(),A=R*Math.PI/2,hx=Math.round(P.fx*T+8)-cx;
   KX.cx=cx;KX.cy=cy;KX.hx=hx;
-  s.clearRect(vx,cy,vw,LH);s.drawImage(KX.body[wf],vx,cy,vw,LH,vx,cy,vw,LH);
+  s.clearRect(vx,cy,vw,LH);s.drawImage(KX.body[typeof kxBeat==='function'?kxBeat():wf],vx,cy,vw,LH,vx,cy,vw,LH);   // Dec 16: the cracks glow on the tower's heartbeat (src/kuyclimblive.js)
   /* the stone turns away from you: dark toward both edges, a little moonlight left of the middle */
   s.save();s.globalCompositeOperation='source-atop';const g=s.createLinearGradient(cx+hx-A,0,cx+hx+A,0);
   for(const [k,col] of [[0,'rgba(150,150,205,.5)'],[.035,'rgba(4,2,14,.8)'],[.1,'rgba(4,2,14,.62)'],[.24,'rgba(4,2,14,.28)'],[.36,'rgba(190,190,235,.1)'],[.5,'rgba(0,0,0,0)'],[.68,'rgba(4,2,14,.22)'],[.84,'rgba(4,2,14,.6)'],[1,'rgba(4,2,14,.96)']])g.addColorStop(k,col);

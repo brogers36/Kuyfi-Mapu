@@ -159,7 +159,15 @@ function kxwGust(){KXG.on=1;sfx('swirl');const qs=kxwQs();let i=0;
   say([N('El viento se viene encima de golpe. ¡Agárrate! (dos respuestas buenas, o te lleva)','The wind comes down all at once. Hold on! (two right answers, or it takes you)')],ask)}
 {const _rm=renderMap;renderMap=function(){const r=_rm.apply(this,arguments);
   if(typeof M!=='undefined'&&M&&M.climb&&mode==='map'&&typeof KX!=='undefined'&&KX.cell){
-    if(!active&&!KXG.on){KXG.t++;if(KXG.t>=KXG.next&&S.hp>0&&P&&!P.moving)kxwGust()}
+    if(!active&&!KXG.on){KXG.t++;
+      // Dec 16: a gust gives warning: for a few seconds grit and pebbles skid across the stone first. Reach a bronze band
+      // (every sixth course) and you grab it, and the gust passes; caught out in the open, it is the two questions.
+      if(KXG.t>=KXG.next&&!KXG.warn&&S.hp>0){KXG.warn=170;sfx('swirl');if(!S.flags.kx_gustwarn){S.flags.kx_gustwarn=1;persist();say([N('La piedra bajo tus manos empieza a temblar y la arenilla corre de lado: viene una ráfaga. ¡A una banda de bronce! Agarrado al bronce, el viento no te lleva.','The stone under your hands starts to tremble and grit runs sideways: a gust is coming. Get to a bronze band! Holding the bronze, the wind cannot take you.')])}}
+      if(KXG.warn>0&&!active){KXG.warn--;if(KXG.warn===0){if(P.y%6===2&&!P.moving){KXG.t=0;KXG.next=1800+Math.floor(Math.random()*2400);sfx('block');
+            if(typeof kxKuku==='function')kxKuku('Nünge!');say([N('Te aferras a la banda de bronce. La ráfaga pasa con todo, y no te mueve.','You hold fast to the bronze band. The gust goes by with all its force, and does not move you.')])}
+          else if(!P.moving)kxwGust();else KXG.warn=1}}}
+    if(KXG.warn>0){const c=lx,k=1-KXG.warn/170;c.save();for(let i=0;i<10+Math.round(k*30);i++){const sp=3+(i%4),y=(i*53+frame*.3)%LH,x=((frame*sp+i*131)%(LW+40))-20;
+        c.fillStyle=i%3?'rgba(150,140,130,.55)':'rgba(210,200,190,.6)';c.fillRect(x,y,i%5?1:2,1)}c.restore()}
     if(KXG.on){const c=lx;c.save();B&&0;if(frame%3===0)KXG.sh=(Math.random()-.5)*3;c.translate(KXG.sh||0,0);   // the tear of it across the whole view
       for(let k=0;k<26;k++){const sp=7+(k%5)*2.2,len=24+(k*11)%40,y=(k*37)%LH,x=-60+((frame*sp+k*97)%(LW+120));
         c.strokeStyle='rgba(230,235,255,'+(.25+.08*(k%3)).toFixed(2)+')';c.lineWidth=.8;c.beginPath();c.moveTo(x,y);c.lineTo(x-len,y+len*.12);c.stroke()}

@@ -857,3 +857,10 @@ The mini quest's lines (drafted by Claude, not yet checked):
 | Chumley? Chem pi? | ¿Y? ¿Qué dijo? | |
 | Pewayu. | Nos vamos a ver, los dos. | written in the frost; the lesson is -yu (we two), against -iñ and -ymi |
 | Pewayu! Epu, iñchiu! | ¡Nos vamos a ver! ¡Los dos! | |
+
+## Dec 16 · The kuku on the climb (src/kuyclimblive.js; drafted by Claude, not yet checked)
+| Mapudungun | Spanish | when |
+|---|---|---|
+| Kura küpay! | ¡Viene una piedra! | a rolling stone coming down your column |
+| Nünge! | ¡Agárrate! | a gust hits (or you hold the bronze through it); nü- "agarrar, tomar", imperative 2sg: check the form and whether another verb is more natural for "hold on" |
+| Fey ta tüfa. | Ese es. | the next part of the tower (its boss) comes into sight |
