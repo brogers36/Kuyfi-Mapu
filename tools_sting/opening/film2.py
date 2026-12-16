@@ -57,6 +57,24 @@ def cap(img,t,a,b,m,gold=False,y0=H-150,sz=34):
     f=F(sz,'SemiBold');d.text((W/2+2,y0+2),m,font=f,fill=(0,0,0,int(230*k)),anchor='mm');d.text((W/2,y0),m,font=f,fill=(255,208,88,int(255*k)) if gold else (245,238,220,int(255*k)),anchor='mm')
 def enc(out):
     return subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','%dx%d'%(W,H),'-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
+# ======================= the flashbacks (9.4 s, Dec 15) =======================
+class Flash:
+    """the last battle of Kewün, remembered in flashes: op_fb_1..6, 1.5 s each, a white flicker between them"""
+    D=9.4;SEG=1.5;T0=.3
+    def __init__(s):s.im=[load('op_fb_%d'%k) for k in range(1,7)]
+    def frame(s,i):
+        t=i/FPS;k=min(5,max(0,int((t-s.T0)//s.SEG)));lt=t-s.T0-k*s.SEG;h,w=s.im[k].shape[:2]
+        z=1.0+.09*ease(lt/s.SEG)+(.04 if k==4 else 0)*ease(lt/s.SEG);sh=math.sin(i*2.1)*2
+        a=view(s.im[k],w/2+sh,h*(.5 if k!=0 else .46),z).astype(np.float32)
+        a=dream(a,.75)
+        if i%53<2:a[...,0]=np.roll(a[...,0],6,1);a[...,2]=np.roll(a[...,2],-6,1)
+        for c in range(1,6):                      # the white flicker on each cut
+            d=t-(s.T0+c*s.SEG)
+            if -.05<d<.16:a=a+(1-abs(d-.03)/.16)*200
+        a=a*ease(t/.5)*(1-ease((t-(s.D-.35))/.35))
+        img=Image.fromarray(np.clip(a,0,255).astype(np.uint8)).convert('RGBA')
+        cap(img,t,.6,5.0,'Ka kiñe feychi pewmafimi.')
+        return np.asarray(img.convert('RGB'))
 # ======================= the dream (16 s) =======================
 class Dream:
     D=16.0
@@ -93,7 +111,6 @@ class Dream:
         wf=ease((t-15.55)/.4)
         if wf>0:a=a*(1-wf)+255*wf
         img=Image.fromarray(np.clip(a,0,255).astype(np.uint8)).convert('RGBA')
-        cap(img,t,0.9,5.4,'Ka kiñe feychi pewmafimi.')
         cap(img,t,13.5,15.5,'Eymi!',gold=True,sz=48)
         return np.asarray(img.convert('RGB'))
     def wpath(s,side,p):
@@ -250,7 +267,7 @@ class Title:
         d.text((W/2,H-40),'© 2026 Brandon M. A. Rogers',font=F(15),fill=(190,182,170,int(220*k2)),anchor='mm')
         a=np.asarray(img.convert('RGB'),np.float32)*(1-ease((t-(s.D-1.1))/1.0))*ease(t/.6)
         return np.clip(a,0,255).astype(np.uint8)
-PARTS={'dream':(Dream,'dream2.mp4'),'wake':(Wake,'wake2.mp4'),'cards':(Cards,'cards2.mp4'),'title':(Title,'title2.mp4')}
+PARTS={'flash':(Flash,'flash2.mp4'),'dream':(Dream,'dream2.mp4'),'wake':(Wake,'wake2.mp4'),'cards':(Cards,'cards2.mp4'),'title':(Title,'title2.mp4')}
 if __name__=='__main__':
     if sys.argv[1]=='test':
         cls=PARTS[sys.argv[2]][0]();

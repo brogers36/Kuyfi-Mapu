@@ -5,3 +5,5 @@ nm.py needs /home/claude/film/spr/ngoyman4_0.png (the wraith sprite, extracted f
 cards.py needs /home/claude/work/lof_clean.png (a clean k_lof screenshot for the blurred title card).
 
 Illustrated version (Dec 15): art/opening/op_*.png (Gemini). python3 film2.py dream|wake|cards|title, then concat list2.txt (card0.mp4 from cards.py) and mux op_audio.wav; re-encode at crf 24 with +faststart for the web.
+
+Flashbacks (Dec 15): film2.py flash -> flash2.mp4; aud_fb.py splices their sound into op_audio.wav -> op_audio2.wav; concat list3.txt, mux op_audio2.wav.
