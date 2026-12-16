@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='b4a7c53-202612161105';
+window.KEWUN_BUILD='3e24d02-202612161109';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -17544,6 +17544,47 @@ function kxfStoneEvent(go){const en=typeof enL==='function'&&enL();const o=KXF_O
 {const _ep=enemyPhase;enemyPhase=function(){const self=this,a=arguments;
   if(kxfOn()&&!B.kxDone&&B.turn%3===2&&B.kxLast!==B.turn&&aliveE().some(e=>e.hp>0)&&S.hp>0){B.kxLast=B.turn;return kxfStoneEvent(()=>_ep.apply(self,a))}
   return _ep.apply(this,arguments)}}
+
+/* ============================================================
+   GUSTS ON THE CLIMB (Dec 16, Brandon: "sudden, intermittent, strong gusts of wind and the player has to answer two
+   grammar questions correctly to not be blown off"). On the tower's body, every so often and without a pattern, the
+   wind hits all at once: the screen shakes, streaks tear across, and you must hold on. Two questions, one after the
+   other, from two different kinds (whose ending, the "will not" oath answered in -pe, the "did not" with -la-). Both
+   right: you press flat to the stone and the gust passes. One wrong: it tears you loose and throws you five steps
+   down the body (a heart, never the last). Roots from the hero's own kit (amu-, küpa-) and the rings' oath verbs.
+   ============================================================ */
+const KXG={t:0,next:1500,on:0};
+function kxwQs(){const pick=a=>a[Math.floor(Math.random()*a.length)],sh=a=>a.slice().sort(()=>Math.random()-.5);
+  const V=[['amu','ir','go',['voy','vas','va','vamos los dos','vamos'],['go','go','goes','the two of us go','we go']],['küpa','venir','come',['vengo','vienes','viene','venimos los dos','venimos'],['come','come','comes','the two of us come','we come']]];
+  const PER=[['Iñche','n','yo','I'],['Eymi','ymi','tú','you'],['Fey','y','él, ella','he, she'],['Iñchiu','yu','nosotros dos','we two'],['Iñchiñ','iñ','nosotros','we']];
+  const person=()=>{const v=pick(V),i=Math.floor(Math.random()*5),p=PER[i],wrong=sh(PER.filter(q=>q!==p)).slice(0,2);
+    return {q:{m:p[0]+' '+v[0]+'___',es:'«'+p[2][0].toUpperCase()+p[2].slice(1)+' '+v[3][i]+'.»',en:'"'+p[3][0].toUpperCase()+p[3].slice(1)+' '+v[4][i]+'."'},
+      o:sh([p].concat(wrong)).map(q=>({m:'-'+q[1],v:q[1],g:S.hints?G({es:q[2],en:q[3]}):''})),a:p[1],why:['-'+p[1]+' es «'+p[2]+'».','-'+p[1]+' is "'+p[3]+'".']}};
+  const oath=()=>{const o=pick(KXF_OATH),r=o[0],QUE={Ülkantu:['que canten','let them sing'],Nütramka:['que conversen','let them talk together'],Kim:['que sepan','let them know'],Wiño:['que vuelvan','let them come back'],Tukulpa:['que recuerden','let them remember'],Dungu:['que hablen','let them speak']}[r];
+    return {q:{m:'«'+r+'layay» → ___',es:'Contesta el juramento: «'+QUE[0]+'».',en:'Answer the oath: "'+QUE[1]+'".'},o:sh([[r+'pe',QUE[0],QUE[1]],[r+'layay',o[1],o[2]],[r+'yu',...{Ülkantu:['cantemos los dos','let\'s sing, the two of us'],Nütramka:['conversemos los dos','let\'s talk, the two of us'],Kim:['sepamos los dos','let us two know'],Wiño:['volvamos los dos','let\'s go back, the two of us'],Tukulpa:['recordemos los dos','let us two remember'],Dungu:['hablemos los dos','let\'s talk, the two of us']}[r]]]).map(q=>({m:q[0],v:q[0],g:S.hints?G({es:q[1],en:q[2]}):''})),a:r+'pe',
+      why:['Al juramento se le contesta con -pe: «'+r+'pe».','The oath is answered with -pe: "'+r+'pe".']}};
+  const neg=()=>{const v=pick(V);return {q:{m:'Iñche ___',es:'«Yo no '+(v[0]==='amu'?'fui':'vine')+'.»',en:'"I did not '+v[2]+'."'},o:sh([[v[0]+'lan','no '+(v[0]==='amu'?'fui':'vine'),'I did not '+v[2]],[v[0]+'n',v[0]==='amu'?'fui':'vine','I '+(v[0]==='amu'?'went':'came')],[v[0]+'an',v[0]==='amu'?'iré':'vendré','I will '+v[2]]]).map(q=>({m:q[0],v:q[0],g:S.hints?G({es:q[1],en:q[2]}):''})),a:v[0]+'lan',
+      why:['-la- es «no»: '+v[0]+'-la-n.','-la- is "not": '+v[0]+'-la-n.']}};
+  const kinds=sh([person,oath,neg]);return [kinds[0](),kinds[1]()]}
+function kxwBlow(){const F=S.flags;KX.inv=90;KX.flash=16;S.hp=Math.max(1,S.hp-HPQ);sfx('hurt');
+  let ty=P.y;for(let k=0;k<5;k++){const ny=ty+1;if(ny<M.h&&WALK.has(grid[ny][P.x])&&!ents.some(e=>e.x===P.x&&e.y===ny&&!(e.flag&&S.flags[e.flag])))ty=ny;else break}
+  if(ty!==P.y){P.ox=P.x;P.oy=P.y;P.y=ty;P.t=0;P.moving=true;P.spd=.14}}
+function kxwGust(){KXG.on=1;sfx('swirl');const qs=kxwQs();let i=0;
+  const done=ok=>{KXG.on=0;KXG.t=0;KXG.next=1800+Math.floor(Math.random()*2400);
+    if(ok)return say([N('Te pegas a la piedra con todo el cuerpo. La ráfaga pasa por encima, y se va.','You press yourself flat to the stone. The gust goes over you, and away.')]);
+    kxwBlow();say([N('La ráfaga te arranca de la piedra y te lanza cuesta abajo por el cuerpo de la torre, hasta que unos dedos encuentran una grieta.','The gust tears you off the stone and throws you down the tower\'s body, until your fingers find a crack.')])};
+  const ask=()=>{const q=qs[i];choose(q.q,q.o,v=>{if(v===null)v='';
+    if(v!==q.a){sfx('bad');return say([N(q.why[0],q.why[1])],()=>done(false))}
+    sfx('ok');i++;if(i<qs.length)return ask();done(true)},true)};
+  say([N('El viento se viene encima de golpe. ¡Agárrate! (dos respuestas buenas, o te lleva)','The wind comes down all at once. Hold on! (two right answers, or it takes you)')],ask)}
+{const _rm=renderMap;renderMap=function(){const r=_rm.apply(this,arguments);
+  if(typeof M!=='undefined'&&M&&M.climb&&mode==='map'&&typeof KX!=='undefined'&&KX.cell){
+    if(!active&&!KXG.on){KXG.t++;if(KXG.t>=KXG.next&&S.hp>0&&P&&!P.moving)kxwGust()}
+    if(KXG.on){const c=lx;c.save();B&&0;if(frame%3===0)KXG.sh=(Math.random()-.5)*3;c.translate(KXG.sh||0,0);   // the tear of it across the whole view
+      for(let k=0;k<26;k++){const sp=7+(k%5)*2.2,len=24+(k*11)%40,y=(k*37)%LH,x=-60+((frame*sp+k*97)%(LW+120));
+        c.strokeStyle='rgba(230,235,255,'+(.25+.08*(k%3)).toFixed(2)+')';c.lineWidth=.8;c.beginPath();c.moveTo(x,y);c.lineTo(x-len,y+len*.12);c.stroke()}
+      c.restore()}}
+  return r}}
 
 /* ============================================================
    The master copy's list (Dec 12): everything built has a checkpoint, and Kuyfi's are all together.
