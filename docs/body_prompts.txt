@@ -1,0 +1,22 @@
+Kuyfi Mapu · the tower's body (the arm section of the climb) · Gemini prompts (see docs/Kuyfi_Mapu_body_Gemini.docx)
+
+==============================================================================
+1. tw_body_kx2 · The body: neck, shoulders, chest, arms
+==============================================================================
+Paint over the attached image ref_body_silhouette. Keep the image EXACTLY the same size and keep the flat #FF00FF magenta background exactly as it is. Paint ONLY inside the grey shape and fill all of it, edge to edge, so that the painted body has the same outline as the grey shape.
+The grey shape is the front of a colossal stone woman, the tower in the attached ref_tower_whole, seen straight on from the front and flat, as someone climbing up her chest would see her. Use the attached ref_body_guide to know which part is which (its white words are only labels: do not draw them).
+Match the finish of the attached hands (ref_tw_fist_left, ref_tw_fist_right) and of the tower in ref_tower_whole: big angular slabs of dark charcoal stone fitted together like a giant's armour, a thin dark seam between slabs, and in some of the seams a thin line of glowing VIOLET light (a clean, saturated violet, the same in every seam, about one seam in four lit). Lit by moonlight from the top left: the upper and left edges of each rounded form catch a cool silver light, the lower and right sides fall into deep blue-black shadow, so that every limb reads as round.
+Anatomy, top to bottom:
+- The NECK is a column of stone that runs up off the top edge of the image, flaring at its base into sloping shoulders.
+- The upper torso is SMOOTH, like a fitted stone cuirass: broad curved slabs across the chest with gentle rounded volume, and NO chest muscles, breasts, nipples or ribs drawn. A faint central seam down the middle is fine.
+- The DELTOIDS are pronounced: each shoulder is a big rounded cap of stone, clearly separate from the chest and the upper arm.
+- The arms go out and down from the shoulders. The upper arms have strong, rounded BICEPS, and the arms bend slightly at the elbow and taper to the wrist. The arms END where the grey shape ends at each side; the hands are drawn separately and will be laid over the ends (see ref_tw_fist_left and ref_tw_fist_right for how the wrist and its bronze cuff look, so the stone of the forearm matches them). Do not draw hands or cuffs.
+- Below the chest, the waist narrows: defined ABDOMINAL plates of stone (two columns of three or four slabs), then the hips widen a little and round off at the bottom of the torso.
+- Below the hips, the narrow STEM of stone runs on down off the bottom edge of the image (it leads to the part of the tower below). It is plain stone slabs.
+Style: detailed hand-painted pixel art for a Chrono Trigger-style 16-bit RPG at high resolution, crisp, dark outlines. No bronze bands or metal bands anywhere (the game adds its own), no face, no head, no clothes, no figure, no sky, no city, no shadow on the background, no text.
+
+==============================================================================
+2. tw_body_kx2 (fix the outline) · Only if Gemini changed the outline
+==============================================================================
+Edit the attached drawing (the stone body Gemini drew from ref_body_silhouette). Keep the painting itself exactly as it is: the same stone, slabs, violet seams, light, anatomy and finish.
+Change ONLY its outline so that it matches the grey shape in the attached ref_body_silhouette exactly, at exactly the same size and position: wherever the drawing goes outside the grey shape, replace that part with flat #FF00FF magenta; wherever the grey shape is not covered, extend the stone to cover it, continuing the slabs and light. The neck must run up off the top edge and the stem off the bottom edge, as in the grey shape. No hands, no bronze bands, no text.
