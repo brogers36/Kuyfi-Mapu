@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='39c0d37-202612161534';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='9277ec3-202612161550';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -15930,7 +15930,7 @@ function kxDrawStone(c,X,Y,o){const r=(KX.t*.21+o.ph)%6.283;
   c.strokeStyle='#0a0a10';c.lineWidth=1;c.stroke();c.fillStyle='#55556a';c.fillRect(-4,-5,5,2);
   c.strokeStyle='rgba(200,150,255,.95)';c.beginPath();c.moveTo(-3,-1);c.lineTo(0,1);c.lineTo(-1,4);c.stroke();c.restore()}
 {const _bl=buildLayers;buildLayers=function(){_bl.apply(this,arguments);if(!M||!M.climb){KX.n=0;return}
-  KX.n=M.climb;KX.cell=kxCells();KX.body=[0,1,2].map(kxPaintBody);{const one=mk(M.w*T,M.h*T);KX.scr=[one,one,one]}LAYERS=KX.scr.map(s=>s[0]);KX.key=[];/* Dec 16 (speed): one buffer, drawn again only when it changes */KX.hz=kxHazards();KX.inv=40;KX.flash=0}}
+  KX.n=M.climb;kxSectionIn();{const one=mk(M.w*T,M.h*T);KX.scr=[one,one,one]}LAYERS=KX.scr.map(s=>s[0]);KX.key=[];/* Dec 16 (speed): one buffer, drawn again only when it changes */KX.hz=kxHazards();KX.inv=40;KX.flash=0}}
 /* ROUNDED LIMBS (Dec 13). Brandon: "a kind of 3d climb so the body looks like the body while you climb it".
    The part you are on is drawn as a column, not a wall. The flat map is still what you walk on, but the picture of it is
    bent round a cylinder whose middle is always under you: at the middle a tile is a tile; toward either side the stone
@@ -16198,6 +16198,48 @@ function kxGhostPaint(pi,k){const W=M.w*T*k,H=M.h*T*k,[cv,c]=mk(W,H);c.globalAlp
 function kxGhost2(){const pi=KXGI[CUR];if(!(pi&&pi.naturalWidth))return null;if(KX.ghost2&&KX.ghost2.map===CUR&&KX.ghost2.n===KX.n)return KX.ghost2.cv;
   if(!KX.ghost2p||KX.ghost2p!==CUR+KX.n){const tag=CUR+KX.n;KX.ghost2p=tag;setTimeout(()=>{if(CUR+KX.n!==tag)return;KX.ghost2={map:CUR,n:KX.n,cv:kxGhostPaint(pi,2)}},400)}   // a moment after you arrive
   return null}
+
+/* Dec 16 (Brandon: "get rid of the freezes without changing how it looks"): the sections are built ahead and kept.
+   - KXC keeps the last three sections built (their stone, the painted body behind, the 2x layers): coming back to one, after a
+     battle on the tower or a gust, takes nothing.
+   - kxPrebuild queues a section to be built piece by piece, and the pieces are built only while the climb is not being drawn
+     (a conversation, a question, a battle, a menu): when the kuku asks «Pürayu?», on the way in, and for the sections above and
+     below while you are in one (every section has its oath ring, a question, before you leave it).
+   - if you arrive before it is done, what is left is finished then. Nothing is drawn differently. */
+const KXC={},KXQ=[];
+function kxVer(name){return [kxReady()?1:0,KXBI.body&&KXBI.body.naturalWidth?1:0,KXBI.body2&&KXBI.body2.naturalWidth?1:0,KXGI[name]&&KXGI[name].naturalWidth?1:0].join('')}
+const KXCF=['cell','body','fac','ghost','ghost2','b2','k2s','k2s2'];
+function kxCachePut(name,e){e.t=Date.now();KXC[name]=e;const ks=Object.keys(KXC);if(ks.length>3){ks.sort((a,b)=>KXC[a].t-KXC[b].t);for(const k of ks.slice(0,ks.length-3))if(k!==CUR)delete KXC[k]}}
+function kxSectionIn(){
+  if(KX.cur&&KX.cur!==CUR&&KX.cell){const e={ver:kxVer(KX.cur)};for(const k of KXCF)e[k]=KX[k];if(e.body&&e.body.length===3&&e.body.every(Boolean))kxCachePut(KX.cur,e)}   // the section you leave, kept
+  const j=KXQ.find(q=>q.name===CUR);if(j){while(j.steps.length)kxStep(j);KXQ.splice(KXQ.indexOf(j),1)}   // started ahead: finish it now
+  const e=KXC[CUR];
+  if(e&&e.ver===kxVer(CUR)&&e.cell&&e.body){for(const k of KXCF)KX[k]=e[k];e.t=Date.now()}
+  else{KX.cell=kxCells();KX.body=[0,1,2].map(kxPaintBody);KX.b2=null;KX.k2s=null;KX.k2s2=null}
+  KX.cur=CUR;
+  const n=M.climb;for(const k of [n+1,n-1])if(k>=1&&k<=5)kxPrebuild('kx'+k)}
+function kxPrebuild(name){if(!MAPS[name]||!kxReady())return;if(KXC[name]&&KXC[name].ver===kxVer(name))return;if(KXQ.some(q=>q.name===name))return;if(name===KX.cur&&CUR===name)return;
+  const e={ver:kxVer(name),body:[]},steps=['cell','fac','body0','body1','body2','ghost'];
+  if(KXGI[name]&&KXGI[name].naturalWidth)steps.push('ghost2');if(name==='kx2'&&KX2WHOLE)steps.push('b20','b21','b22');
+  KXQ.push({name,e,steps})}
+/* one piece, built with the game looking at that section for an instant, then put back exactly as it was */
+function kxStep(j){const st=j.steps.shift(),e=j.e,name=j.name,sv={M,CUR};for(const k of KXCF)sv[k]=KX[k];sv.n=KX.n;
+  try{M=MAPS[name];CUR=name;KX.n=M.climb;for(const k of KXCF)KX[k]=e[k]!==undefined?e[k]:null;KX.body=e.body;
+    if(st==='cell')e.cell=kxCells();
+    else if(st==='fac'){KX.fac=null;try{kxFacets()}catch(_){}e.fac=KX.fac}
+    else if(/^body\d/.test(st)){const f=+st[4];e.body[f]=kxPaintBody(f);e.fac=KX.fac;e.k2s=KX.k2s}
+    else if(st==='ghost'){KX.ghost=null;kxGhost();e.ghost=KX.ghost}
+    else if(st==='ghost2'){e.ghost2={map:name,n:M.climb,cv:kxGhostPaint(KXGI[name],2)}}
+    else if(/^b2\d/.test(st)){const f=+st[2];if(!e.b2)e.b2={src:e.body,f:[]};KX.k2s2=e.k2s2;e.b2.f[f]=kx2Paint2x(f,e.body[f]);e.k2s2=KX.k2s2}}
+  catch(err){j.steps.length=0;j.bad=1}
+  finally{M=sv.M;CUR=sv.CUR;KX.n=sv.n;for(const k of KXCF)KX[k]=sv[k]}
+  if(!j.steps.length&&!j.bad&&j.e.cell&&j.e.body.length===3)kxCachePut(name,j.e)}
+/* a piece every tenth of a second, only while the climb is not on screen moving */
+function kxQuiet(){if(typeof mode!=='undefined'&&mode!=='map')return true;try{const d=document.getElementById('dlg');if(d&&getComputedStyle(d).display!=='none')return true}catch(_){}return !!(typeof active!=='undefined'&&active)}
+setInterval(()=>{if(!KXQ.length||!kxQuiet())return;const j=KXQ[0];kxStep(j);if(!j.steps.length)KXQ.shift()},100);
+/* the way in: while the kuku and you talk about climbing, the section you will climb */
+{const _r=kfRaise;kfRaise=function(){if(!S.flags.ky_raised)kxPrebuild('kx1');return _r.apply(this,arguments)}}
+{const _k=kfKukuStgo;kfKukuStgo=function(){if(S.flags.ky_raised&&!S.flags.ky_done&&typeof kfStage==='function')kxPrebuild('kx'+Math.min(5,kfStage()+1));return _k.apply(this,arguments)}}
 
 /* ============================================================
    SANTIAGO OF ANOTHER TIME, as a city of the future (Dec 12, later). Brandon: it "needs to look cyberpunk and
