@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='205980a-202612152241';
+window.KEWUN_BUILD='355df07-202612152324';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -16779,7 +16779,16 @@ function kmaPillar(x,y){const a=kmaWall;return a(x,y)&&!a(x-1,y)&&!a(x+1,y)&&!a(
       if(y0>0&&!kmaWall(x,y0-1))cell(KMAI.edge,x,y0-1,32);
       if(y1+1<h&&!kmaWall(x,y1+1)){c.save();c.translate(0,(y1+1)*T*2+T);c.scale(1,-1);cell(KMAI.edge,x,y1+1,32);c.restore()}}
     if(M.tunnel){const g=c.createLinearGradient((x1-4)*T,0,(x1+1)*T,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.85)');c.fillStyle=g;c.fillRect((x1-4)*T,Y0,5*T,H);
-      const th=H+6,tw=Math.round(KMAI.tunnel.naturalWidth*th/KMAI.tunnel.naturalHeight);c.drawImage(KMAI.tunnel,(x1+1)*T-tw+4,Y0+H-th+2,tw,th)}}
+      // Dec 15: the mouth seen from above. The tracks run left-right into it, so the portal is a wall across the pit, seen
+      // edge-on: a steel frame from one platform edge to the other, red lamps at its ends, and beyond it the tunnel, dark,
+      // with the rails running on into it (the face-on arch, KMAI.tunnel, stood across the tracks and read as a door)
+      const fx=(x1-1)*T+6,fy0=Y0-7,fy1=Y0+H+5;
+      {const g=c.createLinearGradient(fx+6,0,(x1+1)*T,0);g.addColorStop(0,'rgba(2,3,8,.5)');g.addColorStop(1,'rgba(2,3,8,.96)');c.fillStyle=g;c.fillRect(fx+6,Y0,(x1+1)*T-fx-6,H);c.fillStyle='rgba(2,3,8,.45)';c.fillRect(fx+6,Y0,(x1+1)*T-fx-6,4)}
+      c.fillStyle='#161a24';c.fillRect(fx,fy0,7,fy1-fy0);c.fillStyle='#3c4658';c.fillRect(fx,fy0,2,fy1-fy0);c.fillStyle='#262c3a';c.fillRect(fx+2,fy0,1,fy1-fy0);
+      c.fillStyle='#0a0c12';c.fillRect(fx+7,fy0,1,fy1-fy0);c.fillStyle='#4e5a70';c.fillRect(fx,fy0,7,1);
+      for(let y=fy0+5;y<fy1-3;y+=7){c.fillStyle='#5a667e';c.fillRect(fx+4,y,1,1)}
+      for(const ly of [fy0+3,fy1-5]){const g=c.createRadialGradient(fx+3.5,ly+1,0,fx+3.5,ly+1,7);g.addColorStop(0,'rgba(255,60,60,.55)');g.addColorStop(1,'rgba(255,60,60,0)');
+        c.fillStyle=g;c.fillRect(fx-4,ly-6,15,14);c.fillStyle='#ff3a3a';c.fillRect(fx+2,ly,3,2);c.fillStyle='#ffc0c0';c.fillRect(fx+3,ly,1,1)}}}
   /* the boards on the walls (empty), and the map of the lines */
   (M.screens||[]).forEach(([tx,ty],k)=>{const im=KMAI.board[(k+1)%3];c.drawImage(im,tx*T+1,ty*T+11-21,32,Math.round(32*im.naturalHeight/im.naturalWidth))});
   if(M.linemap){const [lx,ly,lw]=M.linemap,im=KMAI.linemap,W=lw*T;c.drawImage(im,lx*T,ly*T,W,Math.round(W*im.naturalHeight/im.naturalWidth))}
