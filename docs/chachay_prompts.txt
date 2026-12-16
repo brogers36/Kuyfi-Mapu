@@ -1,0 +1,33 @@
+Kuyfi Mapu · the chachay · Gemini prompts (see docs/Kuyfi_Mapu_chachay_Gemini.docx)
+
+==============================================================================
+1. ow_elder · the chachay walking
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the finish of the attached ref_finish_ow_palinA2.png (a walk sheet from the same game at this detail): dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: a chachay, an old Mapuche man, the same person as the attached ref_body_elder.png: short white hair under a dark woven trarilonko (headband), a lined brown face with a calm, kind expression, a long loose grey-brown shirt to the knees with a woven belt, dark trousers, plain brown sandals, and a short wooden walking cane in his right hand. Copy his face, colours and clothes exactly, at twice the detail of the reference. He is a little stooped and shorter than the young men of ref_finish_ow_palinA2.png.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one slow walk cycle: frame 1 standing, feet together; frame 2 the right foot forward; frame 3 standing again; frame 4 the left foot forward. The cane moves with the steps, always held in his hand and touching the ground. The head, face and hair stay the same drawing.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+2. ow_elder_sit · the chachay seated
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the finish of the attached ref_finish_ow_palinA2.png (a walk sheet from the same game at this detail): dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: a chachay, an old Mapuche man, the same person as the attached ref_body_elder.png: short white hair under a dark woven trarilonko (headband), a lined brown face with a calm, kind expression, a long loose grey-brown shirt to the knees with a woven belt, dark trousers, plain brown sandals, and a short wooden walking cane in his right hand. Copy his face, colours and clothes exactly, at twice the detail of the reference. He is a little stooped and shorter than the young men of ref_finish_ow_palinA2.png.
+
+Draw a SEATED sprite sheet of the same chachay: 6 frames in a grid of 2 columns and 3 rows.
+Row 1: seated facing the viewer (front view).
+Row 2: seated facing the LEFT (side view, he faces the left edge of the image).
+Row 3: seated facing away from the viewer (back view).
+He sits on a low wooden wangku (a small round stool cut from a log), knees bent, feet flat on the ground, both hands resting on the top of his cane, which stands between his knees. Column 1 is him at rest; column 2 is the same pose with one small change for an idle animation: his head nods slightly forward and his eyes are half closed (in the back view, his head tilts slightly). The stool is part of the drawing, under him, in every frame.
+
+Layout: 2 columns x 3 rows of equal cells on one image (1024 wide, about 1536 tall), one frame centred in each cell, all six at the SAME scale as the walk sheet: the seated figure with the stool is about three quarters of his standing height, and every frame rests on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
