@@ -56,11 +56,11 @@ function kxfClouds(c,n){if(!KXF.clouds){KXF.clouds=[];for(let k=0;k<26;k++)KXF.c
 
 /* wind, and the stones the tower sheds, behind the fighters */
 function kxfAir(c,n){c.save();
-  for(let k=0;k<4+n*3;k++){const sp=2.2+(k%4)*.7,len=10+(k*7)%22,y=12+((k*41)%100),x=LW+40-((frame*sp+k*113)%(LW+120));
-    c.strokeStyle='rgba(225,230,255,'+(.12+.05*(k%3)).toFixed(2)+')';c.lineWidth=.6;c.beginPath();c.moveTo(x,y);c.lineTo(x+len,y-len*.08);c.stroke()}
+  for(let k=0;k<4+n*3;k++){const sp=2.2+(k%4)*.7,len=10+(k*7)%22,y=12+((k*41)%100),x=-40+((frame*sp+k*113)%(LW+120));
+    c.strokeStyle='rgba(225,230,255,'+(.12+.05*(k%3)).toFixed(2)+')';c.lineWidth=.6;c.beginPath();c.moveTo(x,y);c.lineTo(x-len,y+len*.08);c.stroke()}   // Dec 16: the wind blows from the enemies toward you, so hair and shawls stream out behind (the _wind sheets)
   if(frame>=KXF.next){KXF.next=frame+120+((frame*7)%140);KXF.rocks.push({x:30+((frame*53)%(LW-60)),y:-10,vy:.4,r:2+(frame%3),a:0})}
   KXF.rocks=KXF.rocks.filter(r=>r.y<KXF_Y+6);
-  for(const r of KXF.rocks){r.vy+=.05;r.y+=r.vy;r.x-=.35;r.a+=.08;c.save();c.translate(r.x,r.y);c.rotate(r.a);
+  for(const r of KXF.rocks){r.vy+=.05;r.y+=r.vy;r.x+=.35;r.a+=.08;c.save();c.translate(r.x,r.y);c.rotate(r.a);
     c.fillStyle='rgba(40,40,58,.85)';c.beginPath();c.moveTo(-r.r,-r.r*.6);c.lineTo(r.r*.8,-r.r);c.lineTo(r.r,r.r*.7);c.lineTo(-r.r*.5,r.r);c.closePath();c.fill();
     c.fillStyle='rgba(180,140,255,.5)';c.fillRect(-r.r*.6,-r.r*.6,r.r*.9,.7);c.restore();
     c.fillStyle='rgba(200,200,230,.18)';c.fillRect(r.x+1,r.y-6,.7,5)}

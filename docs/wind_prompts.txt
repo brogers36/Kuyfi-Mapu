@@ -1,0 +1,43 @@
+Kuyfi Mapu · the chachay · Gemini prompts (see docs/Kuyfi_Mapu_wind_Gemini.docx)
+
+==============================================================================
+1. battle_millaray_wind · Millaray
+==============================================================================
+Edit the attached sprite sheet (ref_battle_millaray.png). Keep it EXACTLY the same sheet: the same four poses in the same order and layout (one row of four: ready, strike, call, hurt), the same character, face, colours, clothes, scale, outlines and 16-bit pixel-art finish, every pose still facing LEFT, on the same flat #FF00FF magenta background.
+Change ONLY one thing: a strong mountain wind is blowing from the LEFT (from the enemies) toward the RIGHT. Blow her long black hair, the two tails of her headband, the ends of her plum shawl and the hem of her küpam out toward the RIGHT, streaming behind the character. The body, the pose, the hands and the face do not change. In every pose the wind comes from the same side and is just as strong; hair and cloth that already move with a pose (a punch, raised arms) still blow to the right.
+Nothing may cross into another cell or touch the edge of the image. No wind lines, no effects, no text.
+
+==============================================================================
+2. battle_ayelen_wind · Ayelen
+==============================================================================
+Edit the attached sprite sheet (ref_battle_ayelen.png). Keep it EXACTLY the same sheet: the same four poses in the same order and layout (one row of four: ready, strike, call, hurt), the same character, face, colours, clothes, scale, outlines and 16-bit pixel-art finish, every pose still facing LEFT, on the same flat #FF00FF magenta background.
+Change ONLY one thing: a strong mountain wind is blowing from the LEFT (from the enemies) toward the RIGHT. Blow her long black hair, the tails of her red headband, the strap and flap of her shoulder bag and the hem of her black dress out toward the RIGHT, streaming behind the character. The body, the pose, the hands and the face do not change. In every pose the wind comes from the same side and is just as strong; hair and cloth that already move with a pose (a punch, raised arms) still blow to the right.
+Nothing may cross into another cell or touch the edge of the image. No wind lines, no effects, no text.
+
+==============================================================================
+3. battle_llanka_wind · Llanka
+==============================================================================
+Edit the attached sprite sheet (ref_battle_llanka.png). Keep it EXACTLY the same sheet: the same four poses in the same order and layout (one row of four: ready, strike, call, hurt), the same character, face, colours, clothes, scale, outlines and 16-bit pixel-art finish, every pose still facing LEFT, on the same flat #FF00FF magenta background.
+Change ONLY one thing: a strong mountain wind is blowing from the LEFT (from the enemies) toward the RIGHT. Blow his short hair (only a little), the two long tails of his red headband and the bottom edge of his blue poncho out toward the RIGHT, streaming behind the character. The body, the pose, the hands and the face do not change. In every pose the wind comes from the same side and is just as strong; hair and cloth that already move with a pose (a punch, raised arms) still blow to the right.
+Nothing may cross into another cell or touch the edge of the image. No wind lines, no effects, no text.
+
+==============================================================================
+4. battle_kallfurungi_wind · Kallfürüngi
+==============================================================================
+Edit the attached sprite sheet (ref_battle_kallfurungi.png). Keep it EXACTLY the same sheet: the same four poses in the same order and layout (one row of four: ready, strike, call, hurt), the same character, face, colours, clothes, scale, outlines and 16-bit pixel-art finish, every pose still facing LEFT, on the same flat #FF00FF magenta background.
+Change ONLY one thing: a strong mountain wind is blowing from the LEFT (from the enemies) toward the RIGHT. Blow his short hair (only a little), the tails of his grey-and-white trarilonko and the bottom edge of his black poncho shirt out toward the RIGHT, streaming behind the character. The body, the pose, the hands and the face do not change. In every pose the wind comes from the same side and is just as strong; hair and cloth that already move with a pose (a punch, raised arms) still blow to the right.
+Nothing may cross into another cell or touch the edge of the image. No wind lines, no effects, no text.
+
+==============================================================================
+5. battle_lienkura_wind · Lienkura
+==============================================================================
+Edit the attached sprite sheet (ref_battle_lienkura.png). Keep it EXACTLY the same sheet: the same four poses in the same order and layout (one row of four: ready, strike, call, hurt), the same character, face, colours, clothes, scale, outlines and 16-bit pixel-art finish, every pose still facing LEFT, on the same flat #FF00FF magenta background.
+Change ONLY one thing: a strong mountain wind is blowing from the LEFT (from the enemies) toward the RIGHT. Blow her long black hair, the pale blue shawl (it should billow out like a small cape), the two ends of her green trariwe and the hem of her küpam out toward the RIGHT, streaming behind the character. The body, the pose, the hands and the face do not change. In every pose the wind comes from the same side and is just as strong; hair and cloth that already move with a pose (a punch, raised arms) still blow to the right.
+Nothing may cross into another cell or touch the edge of the image. No wind lines, no effects, no text.
+
+==============================================================================
+6. kuku_battle_wind · The kuku
+==============================================================================
+Edit the attached sprite sheet (ref_kuku_battle.png). Keep it EXACTLY the same sheet: the same four poses in the same order and layout (two rows of two: at rest, eyes half closed, singing with the notes, hurt), the same character, face, colours, clothes, scale, outlines and 16-bit pixel-art finish, every pose still facing LEFT, on the same flat #FF00FF magenta background.
+Change ONLY one thing: a strong mountain wind is blowing from the LEFT (from the enemies) toward the RIGHT. Blow her white hair (a few loose strands; her bun stays), the ends of her dark shawl and its fringe, and the hem of her purple küpam out toward the RIGHT, streaming behind her. The body, the pose, the hands and the face do not change. In every pose the wind comes from the same side and is just as strong; hair and cloth that already move with a pose (a punch, raised arms) still blow to the right.
+Nothing may cross into another cell or touch the edge of the image. No wind lines, no effects, no text.
