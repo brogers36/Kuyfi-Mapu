@@ -833,3 +833,17 @@ Source: tools_sting/opening/film2.py. To change a line: edit it there, re-render
 | Tüfachi rupa, pepi femlayaymi kidu. | Esta vez no puedes solo. | Brandon's ruling (Dec 15) |
 | Ti kewün ta newen. | La lengua es poder. | Brandon's line |
 | Müley tañi wewafiel... (Brandon's recording, in the black before the ngen rise) | Debo vencerlo... | Brandon's gloss (Dec 15) |
+
+## Dec 15 · Papay Wentelao, Lienkura's ñuke (src/kuymore.js, kqWenteTalk; drafted by Claude, not yet checked)
+Her role: she recorded the old people of the lof on cassette when she was young; the tape of her own ñuke's voice is what she has left, and she lost it on the sea road. The tape plays with the endings eaten by the fog; the player restores them.
+| Mapudungun | Spanish | note |
+|---|---|---|
+| Mari mari. Iñche Wentelao pingen. | Hola. Me llamo Wentelao. | |
+| Iñche Lienkura ñi ñuke ngen. | Soy la mamá de Lienkura. | |
+| Mari mari, tañi püñeñ! | ¡Hola, hija mía! | when the player is Lienkura; püñeñ (a woman's child) |
+| Ñamüy tañi kasete. | Se me perdió el casete. | kasete (loan) |
+| Tañi kasete! Chaltu may. | ¡Mi casete! Gracias. | |
+| Kuyfi mew, ruka mew mapudungukefuiñ. | Antes, en la casa, hablábamos mapudungun. | the tape, gap 1: -kefuiñ (wrong options shown: -kefun, -kefuymi) |
+| Tañi pu püñeñ, mapudungumün! | ¡Hijos míos, hablen mapudungun! | gap 2: -mün (wrong: -nge, -mu) |
+| Mapudungun ñamlayay. | El mapudungun no se va a perder. | gap 3: -layay (wrong: -ay, -küley) |
+| Allkütunge. | Escucha. | after the quest |

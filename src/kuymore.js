@@ -61,6 +61,53 @@ function kqDyeCount(){const F=S.flags;return (F.kq_dye_michay?1:0)+(F.kq_dye_rel
   return _oc.apply(this,arguments)}}
 
 /* ============================================================
+   PAPAY WENTELAO (Dec 15, Brandon): Lienkura's ñuke, in the lof of today, by the lower-left ruka.
+   Her role: the one who recorded the old people. Forty years ago she taped her own ñuke's voice on a cassette,
+   and now that the forgetting eats even what was kept, that tape is all she has of her. She lost it on the sea road;
+   found, it plays with the endings eaten by the fog, and you put them back: person (-kefuiñ), the order to all (-mün),
+   the negative future (-layay). If you play as Lienkura, she is your own ñuke.
+   ============================================================ */
+const kqIsLien=()=>typeof heroLook==='function'&&heroLook()==='lienkura';
+function kqWenteTalk(){const F=S.flags,lien=kqIsLien(),W='Papay Wentelao';
+  if(F.kq_tape_done)return say([L(W,'Allkütunge.','Escucha.','Listen.'),N(lien?'La radio suena bajito en la ventana. Tu ñuke tararea con la voz de la cinta, y te hace un lugar a su lado.':'La radio suena bajito en la ventana. La papay tararea con la voz de la cinta.',lien?'The radio plays softly in the window. Your ñuke hums along with the voice on the tape, and makes room for you beside her.':'The radio plays softly in the window. The papay hums along with the voice on the tape.')]);
+  if(!F.kp_task)return say([L(W,lien?'Mari mari, tañi püñeñ!':'Mari mari.',lien?'¡Hola, hija mía!':'Hola.',lien?'Hello, my child!':'Hello.'),
+    N(lien?'Tu ñuke tiene puesto su trapelakucha de plata, como en los días importantes. «Anda a ver a tu kuku primero», dice.':'Una mujer mayor de küpam negro y trapelakucha de plata. «Anda a ver a tu kuku primero», dice.',lien?'Your ñuke is wearing her silver trapelakucha, as on important days. "Go and see your kuku first," she says.':'An older woman in a black küpam and a silver trapelakucha. "Go and see your kuku first," she says.')]);
+  if(!F.kq_tape){const first=!F.kq_tape_ask;F.kq_tape_ask=1;persist();
+    const intro=lien?[L(W,'Mari mari, tañi püñeñ.','Hola, hija mía.','Hello, my child.')]:[L(W,'Mari mari. Iñche Wentelao pingen.','Hola. Me llamo Wentelao.','Hello. My name is Wentelao.'),
+      L(W,'Iñche Lienkura ñi ñuke ngen.','Soy la mamá de Lienkura.','I am Lienkura\'s mother.'),
+      N('«Mi hija vive en Santiago. Allá la gente se olvida más rápido, dice.»','"My daughter lives in Santiago. People forget faster there, she says."')];
+    return say((first?intro:[]).concat([L(W,'Ñamüy tañi kasete.','Se me perdió el casete.','I lost my cassette.'),
+      N('«Cuando era joven grabé a los viejos del lof: sus nütram, sus ül. A mi ñuke la grabé en un casete, hablando. Ahora que el olvido se lleva hasta lo que se guardó, ese casete es lo único que me queda de su voz.»','"When I was young I recorded the old people of the lof: their nütram, their ül. I recorded my ñuke on a cassette, talking. Now that the forgetting takes even what was kept, that cassette is all I have left of her voice."'),
+      N('«Lo llevé al mar, para escucharlo donde a ella le gustaba sentarse, y a la vuelta se me cayó. En el camino del mar, entre los árboles de abajo, al fondo.»','"I took it to the sea, to listen to it where she liked to sit, and on the way back I dropped it. On the sea road, among the trees at the bottom, at the far end."')]))}
+  // the tape is back: it plays with the endings eaten, and you put them back
+  const G=[{m:'Kuyfi mew, ruka mew mapudungu___.',es:'«Antes, en la casa, (nosotros) hablábamos mapudungun.»',en:'"Long ago, at home, we used to speak Mapudungun."',o:['kefuiñ','kefun','kefuymi'],a:'kefuiñ',
+      bad:{kefun:['-n es «yo». La voz habla de toda la familia: nosotros, -iñ.','-n is "I". The voice is speaking of the whole family: we, -iñ.'],kefuymi:['-ymi es «tú». La voz habla de toda la familia: nosotros, -iñ.','-ymi is "you". The voice is speaking of the whole family: we, -iñ.']}},
+    {m:'Tañi pu püñeñ, mapudungu___!',es:'«¡Hijos míos, hablen mapudungun!» (a todos)',en:'"My children, speak Mapudungun!" (to all of them)',o:['mün','nge','mu'],a:'mün',
+      bad:{nge:['-nge es a uno solo. Les habla a todos sus hijos: -mün.','-nge is to one. She is speaking to all her children: -mün.'],mu:['-mu es a dos. Les habla a todos sus hijos: -mün.','-mu is to two. She is speaking to all her children: -mün.']}},
+    {m:'Mapudungun ñam___.',es:'«El mapudungun no se va a perder.»',en:'"Mapudungun will not be lost."',o:['layay','ay','küley'],a:'layay',
+      bad:{ay:['-a- es «va a», pero falta el «no»: -la-. ñam-la-a-y.','-a- is "will", but the "not" is missing: -la-. ñam-la-a-y.'],küley:['ñamküley es «se está perdiendo». La voz dice que NO se va a perder: ñam-la-a-y.','ñamküley is "is being lost". The voice says it will NOT be lost: ñam-la-a-y.']}}];
+  let i=0;const en=enL();
+  const ask=()=>{if(i>=G.length){F.kq_tape_done=1;S.gold+=30;S.items.lawen=(S.items.lawen||0)+2;persist();sfx('lvl');
+      return say([L(W,'Ñamlayay.','No se va a perder.','It will not be lost.'),
+        N('La papay rebobina y la cinta suena entera: la voz de una anciana, despacio, riéndose entre frase y frase. Wentelao cierra los ojos.','The papay rewinds and the tape plays whole: an old woman\'s voice, slow, laughing between sentences. Wentelao closes her eyes.'),
+        N(lien?'«Ahora la voy a copiar, una vez para cada uno. Esta es para ti, hija. Un día se la vas a poner a tus hijos.» Te da küla mari (30) ngülliw y dos lawen, y te arregla el pelo como cuando eras chica.':'«Ahora la voy a copiar, una vez para cada uno. La primera se la mando a Lienkura, a Santiago.» Te da küla mari (30) ngülliw y dos lawen.',
+          lien?'"Now I will copy it, once for each of you. This one is for you, daughter. One day you will play it for your children." She gives you küla mari (30) ngülliw and two lawen, and fixes your hair the way she did when you were little.':'"Now I will copy it, once for each of us. The first one goes to Lienkura, in Santiago." She gives you küla mari (30) ngülliw and two lawen.')])}
+    const g=G[i];choose({m:g.m,es:g.es,en:g.en},kyShuf(g.o).map(o=>({m:'-'+o,v:o})),v=>{if(v===null)return;
+      if(v!==g.a){sfx('bad');const b=g.bad[v];return say([N(b[0],b[1])],ask)}
+      i++;sfx('ok');ask()},true)};
+  say([L(W,'Tañi kasete! Chaltu may.','¡Mi casete! Gracias.','My cassette! Thank you.'),
+    N('Lo pone en una radio vieja de la ventana. La voz de su ñuke sale a pedazos: al final de cada frase hay un silbido gris, como niebla. El olvido se comió las terminaciones.','She puts it in an old radio in the window. Her ñuke\'s voice comes out in pieces: at the end of each sentence there is a grey hiss, like fog. The forgetting has eaten the endings.'),
+    N('«Tú sabes las terminaciones. Dímelas, y las vuelvo a grabar encima.»','"You know the endings. Tell them to me, and I will record them back over it."')],ask)}
+/* the cassette: in a bundle among the trees at the bottom right of the sea road */
+kpTile('kp_rupu',28,11,'C');MAPS.kp_rupu.chests=MAPS.kp_rupu.chests||{};MAPS.kp_rupu.chests['28,11']='kq_tape';
+{const _oc=openChest;openChest=function(x,y,what){
+  if(what!=='kq_tape')return _oc.apply(this,arguments);
+  if(!S.flags.kq_tape_ask)return say([N('Entre las raíces hay un casete viejo, con una etiqueta escrita a mano: «Ñuke». No es tuyo. Lo dejas donde está.','Among the roots is an old cassette with a handwritten label: "Ñuke". It is not yours. You leave it where it is.')]);
+  setTileFlag(x,y);S.flags.kq_tape=1;persist();sfx('pick');
+  return say([L('','Kasete','Un casete con una etiqueta escrita a mano: «Ñuke». La cinta está entera. Llévaselo a la papay Wentelao.','A cassette with a handwritten label: "Ñuke". The tape is whole. Take it back to Papay Wentelao.')])}}
+MAPS.kp_lof.ents.push({id:'kq_wente',kind:'npc',look:'wentelao',fem:1,x:6,y:11,dir:'down',fixed:1,talk:()=>kqWenteTalk(),bub:['Tañi kasete...','Mari mari.']});
+
+/* ============================================================
    THE PRESENT: east of the lof
    ============================================================ */
 MAPS.kp_lof.edges.right={to:'kp_kuyum',x:1,y:7,req:'kp_task',reqMsg:[N('Tu kuku te está llamando desde el kütral. Habla con ella primero.','Your kuku is calling you from the kütral. Talk to her first.')]};

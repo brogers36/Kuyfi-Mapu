@@ -18,6 +18,7 @@ questLines=function(){const F=S.flags,ls=[];
     if(F.kp_task){Q('Kimeltuchefe',F.kq_word_done,'Las tres piedras pintadas del maestro andan perdidas por el lof y el camino del mar.','The teacher\'s three painted stones are lost around the lof and the sea road.');
       Q('Chachay ñi wiño',F.kq_wino_done,'El viejo palife escondió su wiño entre piedras, detrás de las rukas de arriba.','The old palife hid his wiño among rocks behind the upper rukas.');
       if(F.kq_net_ask)Q('Ñeweñ',F.kq_pesc_done,'La red de la pescadora está enterrada en las dunas: sigue a su perro.','The fisherwoman\'s net is buried in the dunes: follow her dog.');
+      if(F.kq_tape_ask)Q('Kasete',F.kq_tape_done,'El casete de la papay Wentelao, con la voz de su ñuke, se le cayó en el camino del mar, entre los árboles de abajo.','Papay Wentelao\'s cassette, with her ñuke\'s voice, fell on the sea road, among the trees at the bottom.');
       if(F.kq_dau_ask)Q('Epu ñawe',F.kq_dau_done,'Las dos hijas de la recolectora andan monte adentro, al este.','The gatherer\'s two daughters are deep in the forest, to the east.')}
   }else{
     if(!F.liwen)Q('Pukem',0,'Caíste en la nieve, en otro tiempo. Busca a alguien.','You fell into the snow, in another time. Find someone.');
@@ -158,6 +159,7 @@ const KQM={
  kp_weaver:F=>F.kp_task&&!F.kp_q_dog, kp_dog:F=>F.kp_task&&!F.kp_q_dog,
  kp_elder:F=>F.kp_task&&!F.kq_word_done,
  kp_palife:F=>F.kp_task&&!F.kq_wino_done,
+ kq_wente:F=>F.kp_task&&!F.kq_tape_done,
  kp_fisher:F=>F.kq_net_ask&&!F.kq_pesc_done, kq_pesc:F=>F.kq_net_ask&&!F.kq_pesc_done, kq_pdog:F=>F.kq_net_ask&&!F.kq_pesc_done,
  kq_gath:F=>F.kq_dau_ask&&!F.kq_dau_done, kq_dau1:F=>F.kq_dau_ask&&!F.kq_dau_done, kq_dau2:F=>F.kq_dau_ask&&!F.kq_dau_done,
  /* Pukem: the way in, and the lof's tasks */
