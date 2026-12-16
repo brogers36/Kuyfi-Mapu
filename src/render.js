@@ -357,6 +357,7 @@ function renderMap(){
 }
 // palin wiño: a long wooden stick held at the hip, its curved head sweeping the ground
 function drawWino(c,hx,hy,tx,ty,d){
+  if(HDK===2&&typeof winoHD==='function'){winoHD(c,hx,hy,tx,ty,d,CT?1.15:.9);c.fillStyle='#f0c8a0';c.beginPath();c.arc(hx+.5,hy+.5,1.4,0,6.3);c.fill();return}   // Dec 15: the finer wiño at 2x
   const n=Math.max(Math.abs(tx-hx),Math.abs(ty-hy)),pts=[];for(let k=0;k<=n;k++)pts.push([Math.round(hx+(tx-hx)*k/n),Math.round(hy+(ty-hy)*k/n)]);
   const big=CT,hook=big?[[1,0],[2,0],[3,0],[4,-1],[4,-2]]:[[1,0],[2,0],[3,-1]];for(const [a,b] of hook)pts.push([tx+d*a,ty+b]);
   for(const [x,y] of pts)R(c,x-1,y-1,big?4:3,big?4:3,'#2a1608');
@@ -1057,7 +1058,7 @@ function loopBody(ts){
   }
   if(!steps)return;
   OV=[];BUBR=[];
-  setHD(((mode==='map'&&M)||(mode==='battle'&&B))&&typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY?2:1);   // the overworld and battles at twice the resolution (src/kuyhd.js, src/kuybattle2x.js)
+  setHD(((mode==='map'&&M)||(mode==='battle'&&B)||(mode==='palin'&&PG))&&typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY?2:1);   // the overworld and battles at twice the resolution (src/kuyhd.js, src/kuybattle2x.js)
   if(mode==='map'&&M)renderMap();
   else if(mode==='battle'&&B){renderBattle();if(B.lanScene){OV=[];drawLanScene(lx,B.lanScene)}}
   else if(mode==='palin'&&PG)renderPalin(lx);
