@@ -26,12 +26,14 @@ def keyed(k):
     al=1-bg;al=cv2.GaussianBlur(al,(3,3),0)
     a[...,1]=np.minimum(g,np.maximum(r,b)+8)                # despill
     ys,xs=np.nonzero(al>.1);x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1
+    keyed.off=(x0,y0)
     return a[y0:y1,x0:x1],al[y0:y1,x0:x1]
 def over(dst,src,al,x,y,scale,alpha=1.):
     """alpha-composite a keyed sprite (float rgb, alpha) onto dst (float) at top-left x,y with scale"""
+    x,y=int(round(x)),int(round(y));DH,DW=dst.shape[:2]
     sh,sw=src.shape[:2];nw,nh=max(1,int(sw*scale)),max(1,int(sh*scale))
     s=cv2.resize(src,(nw,nh),interpolation=cv2.INTER_AREA);a=cv2.resize(al,(nw,nh),interpolation=cv2.INTER_AREA)*alpha
-    x0,y0=max(0,x),max(0,y);x1,y1=min(W,x+nw),min(H,y+nh)
+    x0,y0=max(0,x),max(0,y);x1,y1=min(DW,x+nw),min(DH,y+nh)
     if x1<=x0 or y1<=y0:return
     sa=a[y0-y:y1-y,x0-x:x1-x][...,None];dst[y0:y1,x0:x1]=dst[y0:y1,x0:x1]*(1-sa)+s[y0-y:y1-y,x0-x:x1-x]*sa
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
@@ -60,8 +62,19 @@ class Dream:
     D=16.0
     def __init__(s):
         s.city=load('op_dream_city');s.eyes=load('op_dream_eyes');s.claw=load('op_claw')
-        s.lo,s.loa=keyed('op_ngoy_low');s.hi,s.hia=keyed('op_ngoy_high')
-        s.hia=s.hia.copy();n=200;s.hia[:n]*=np.linspace(0,1,n,dtype=np.float32)[:,None]**1.3   # the flames Gemini cut at the edge dissolve into the streams
+        s.lo,s.loa=keyed('op_ngoy_low');s.lo_off=keyed.off;s.hi,s.hia=keyed('op_ngoy_high');s.hi_off=keyed.off
+        # Dec 15: Gemini's painted casting (op_dream_cast, an edit of the city) replaces the code-drawn portal and streams.
+        # Everything is built on the 2048 x 1152 plate, then framed by the camera, so the cut-outs line up with the painting.
+        s.cast=cv2.resize(load('op_dream_cast'),(2048,1152),interpolation=cv2.INTER_CUBIC).astype(np.float32)
+        s.cityf=cv2.resize(s.city,(2048,1152)).astype(np.float32)
+        r,g,b=s.cast[...,0],s.cast[...,1],s.cast[...,2]
+        s.glow=cv2.GaussianBlur(((r>140)&(b>170)&(g<140)).astype(np.float32),(0,0),6)[...,None]
+        # where his eyes and tail are in the painting (plate px), and in each cut-out (its own px): eyes 405, tail 942
+        s.EX,s.EY,s.SPAN=1045.,405.,537.
+        s.hi_sc=s.SPAN/(1326-618);s.hi_eye=(554,618)
+        s.lo_sc=s.SPAN/(1479-283);s.lo_eye=(737.5,283)
+        s.PALM=[(692,423),(1353,423)];s.APEX=(1024,159)
+        s.fntb=F(40,'Medium')
         s.fnt=F(26,'Medium')
         s.words=['nagtu','nepe','kimün','nemül','mari mari','chaltu may','küme','mapu','newen','piwke','lof','ngen','kewün','lafken','kütral','ruka','wiño','amulepe']
     def frame(s,i):
@@ -83,84 +96,38 @@ class Dream:
         cap(img,t,0.9,5.4,'Ka kiñe feychi pewmafimi.')
         cap(img,t,13.5,15.5,'Eymi!',gold=True,sz=48)
         return np.asarray(img.convert('RGB'))
+    def wpath(s,side,p):
+        (hx,hy)=s.PALM[side];ax,ay=s.APEX;sg=-1 if side==0 else 1
+        c1=(hx+sg*70,hy-230);c2=(ax+sg*230,ay+70);q=1-p
+        return (q**3*hx+3*q*q*p*c1[0]+3*q*p*p*c2[0]+p**3*ax,q**3*hy+3*q*q*p*c1[1]+3*q*p*p*c2[1]+p**3*ay)
     def city_part(s,t,i):
-        h,w=s.city.shape[:2]
-        z=1.0+.08*t/11;cx=w/2+30*math.sin(t*.25);cy=h*.5
-        a=view(s.city,cx,cy,z).astype(np.float32)
-        img=Image.fromarray(a.astype(np.uint8)).convert('RGBA')
-        # the portal (behind him)
-        portal=ease((t-3.4)/1.6);PX,PY=640,92
-        if portal>0:
-            lay=Image.new('RGBA',(W,H));ld=ImageDraw.Draw(lay);pr=int(40+150*portal)
-            for k in range(14):
-                a0=(t*120+k*26)%360;r=pr*(1-k/18)
-                ld.arc([PX-r,PY-r*.5,PX+r,PY+r*.5],a0,a0+220,fill=(160+k*6,60,255,int(200*portal)),width=4)
-            ld.ellipse([PX-pr*.55,PY-pr*.28,PX+pr*.55,PY+pr*.28],fill=(40,10,70,int(150*portal)))
-            from PIL import ImageFilter
-            img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(3)));img.alpha_composite(lay)
-        a=np.asarray(img.convert('RGB'),np.float32).copy()
-        # Ngoymatulfe floating: low, then the arms rise (cross-fade), bobbing
-        rise=ease((t-3.0)/1.6);bob=math.sin(t*1.6)*7
-        Hs=540;sc=Hs/s.lo.shape[0];x=int(640-s.lo.shape[1]*sc/2);y=int(190+bob)
-        if rise<1:over(a,s.lo,s.loa,x,y,sc,1-rise)
-        if rise>0:
-            sc2=Hs/s.hi.shape[0];x2=int(640-s.hi.shape[1]*sc2/2);over(a,s.hi,s.hia,x2,int(190+bob),sc2,rise)
-        # the energy from his fingers (Dec 15, "more connected"): one continuous river from each burning palm, wide over
-        # the flames and tapering as it bends inward, pouring into the heart of the portal, which flares where they meet
+        rise=ease((t-3.0)/1.6);into=ease((t-4.6)/1.4);bob=math.sin(t*1.6)*9*(1-into)
+        if into<1:
+            a=s.cityf.copy()
+            def put(spr,al,off,eye,sc,alpha):
+                ox=s.EX-(eye[0]-off[0])*sc;oy=s.EY+bob-(eye[1]-off[1])*sc;over(a,spr,al,ox,oy,sc,alpha)
+            if rise<1:put(s.lo,s.loa,s.lo_off,s.lo_eye,s.lo_sc,1-rise)
+            if rise>0:put(s.hi,s.hia,s.hi_off,s.hi_eye,s.hi_sc,rise)
+            a=a*(1-into)+s.cast*into if into>0 else a
+        else:a=s.cast.copy()
+        if into>0:   # the painted energy breathes
+            pulse=.5+.5*math.sin(t*5.5)
+            a=a+s.glow*np.array([90,30,140],np.float32)*(.35+.45*pulse)*into
         img=Image.fromarray(np.clip(a,0,255).astype(np.uint8)).convert('RGBA')
-        cast=ease((t-4.8)/1.2)
-        sc2=Hs/s.hi.shape[0];x2=640-s.hi.shape[1]*sc2/2;ytop=190+bob;wsp=s.hi.shape[1]*sc2
-        hands=[(x2+wsp*.165,ytop+92),(x2+wsp*.835,ytop+92)]
-        reach=ease((t-3.2)/1.6)
-        def path(side,p):
-            hx,hy=hands[side];c1=(hx+(PX-hx)*.05,PY+28);c2=(PX+(-1 if side==0 else 1)*70,PY-10)
-            q=1-p;return (q**3*hx+3*q*q*p*c1[0]+3*q*p*p*c2[0]+p**3*PX, q**3*hy+3*q*q*p*c1[1]+3*q*p*p*c2[1]+p**3*PY)
-        s.path=path
-        if reach>0:
-            from PIL import ImageFilter
-            N=48;wide=Image.new('RGBA',(W,H));wd_=ImageDraw.Draw(wide);core=Image.new('RGBA',(W,H));cd=ImageDraw.Draw(core)
-            for side in (0,1):
-                ps=[path(side,j/N*reach) for j in range(N+1)]
-                # the ribbon: a tapered band along the path
-                L=[];R=[]
-                for j,(x,y) in enumerate(ps):
-                    x0,y0=ps[max(0,j-1)];x1,y1=ps[min(N,j+1)];dx,dy=x1-x0,y1-y0;l=math.hypot(dx,dy) or 1
-                    p=j/N*reach;w=(34*(1-p)+7)*(1+.12*math.sin(t*9+j*.7))
-                    L.append((x-dy/l*w,y+dx/l*w));R.append((x+dy/l*w,y-dx/l*w))
-                wd_.polygon(L+R[::-1],fill=(150,55,255,150))
-                # strands twisting round the river's centre
-                for strand in range(6):
-                    pts=[]
-                    for j,(x,y) in enumerate(ps):
-                        x0,y0=ps[max(0,j-1)];x1,y1=ps[min(N,j+1)];dx,dy=x1-x0,y1-y0;l=math.hypot(dx,dy) or 1
-                        p=j/N*reach;amp=(24*(1-p)+3)*math.sin(p*11-t*8+strand*1.05)
-                        pts.append((x-dy/l*amp,y+dx/l*amp))
-                    col=[(190,90,255),(215,120,255),(235,150,255),(250,190,255),(200,100,255),(255,230,255)][strand]
-                    cd.line(pts,fill=col+(210,),width=[6,5,4,3,4,2][strand],joint='curve')
-                cd.line(ps,fill=(255,245,255,235),width=3,joint='curve')   # the bright thread at the heart
-            img.alpha_composite(wide.filter(ImageFilter.GaussianBlur(14)))
-            img.alpha_composite(core.filter(ImageFilter.GaussianBlur(3)))
-            img.alpha_composite(core)
-            # where the two rivers meet: the portal's heart flares
-            if reach>.9:
-                fl=Image.new('RGBA',(W,H));fd=ImageDraw.Draw(fl);r0=26+6*math.sin(t*6)
-                fd.ellipse([PX-r0*2.2,PY-r0,PX+r0*2.2,PY+r0],fill=(230,170,255,int(170*min(1,(reach-.9)*10))))
-                img.alpha_composite(fl.filter(ImageFilter.GaussianBlur(12)))
-            dd=ImageDraw.Draw(img,'RGBA')
-            for k in range(30):
-                p=((t*.55+k*.113)%1.0)*reach;x,y=path(k%2,p)
-                dd.ellipse([x-2,y-2,x+2,y+2],fill=(255,235,255,220))
-        if cast>0:
+        if t>5.6:   # the stolen words ride up the painted streams into the portal
             for k,wd in enumerate(s.words*2):
-                st=4.8+k*0.17;p=(t-st)/1.7
+                st=5.6+k*0.17;p=(t-st)/1.8
                 if p<=0 or p>=1:continue
-                xw,yw=path(k%2,p*.92)
-                col=(int(255-180*p),int(230-200*p),int(150-80*p),int(255*(1-p**3)))
-                scw=1-p*.7
-                tl=Image.new('RGBA',(260,50));ImageDraw.Draw(tl).text((130,25),wd,font=s.fnt,fill=col,anchor='mm')
-                tl=tl.resize((max(1,int(260*scw)),max(1,int(50*scw))))
+                xw,yw=s.wpath(k%2,p)
+                col=(int(255-120*p),int(235-170*p),int(170-40*p),int(255*(1-p**3)))
+                scw=1-p*.65
+                tl=Image.new('RGBA',(420,80));ImageDraw.Draw(tl).text((210,40),wd,font=s.fntb,fill=col,anchor='mm')
+                tl=tl.resize((max(1,int(420*scw)),max(1,int(80*scw))))
                 img.alpha_composite(tl,(int(xw-tl.width/2),int(yw-tl.height/2)))
-        rain(img,i,60)
+        a=np.asarray(img.convert('RGB'),np.float32)
+        z=1.0+.08*t/11;cx=1024+30*math.sin(t*.25);cy=576
+        a=view(a,cx,cy,z).astype(np.float32)
+        img=Image.fromarray(np.clip(a,0,255).astype(np.uint8)).convert('RGBA');rain(img,i,55)
         return np.asarray(img.convert('RGB'),np.float32)
     def eyes_part(s,t,i):
         lt=t-10.6;h,w=s.eyes.shape[:2]
