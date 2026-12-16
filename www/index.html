@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='124f811-202612160857';
+window.KEWUN_BUILD='23a9c33-202612160904';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -10534,6 +10534,27 @@ hdGround=function(wf){if(!hdLandOn()||!LAYERS||!LAYERS[wf])return null;
   if(!HDG||HDG.L!==LAYERS){HDG={L:LAYERS,c:null,ms:0,job:M.cyber?null:hdGroundJob()};if(M.cyber){const t0=performance.now();HDG.c=LAYERS.map(l=>sc2xCv(l));HDG.ms=Math.round(performance.now()-t0)}}   /* Santiago of the future: its ground is filtered after it is built (kuycyber.js), so it is enlarged as it is */
   if(!HDG.c&&HDG.job){const t0=performance.now();try{let r;do r=HDG.job.next();while(!r.done&&performance.now()-t0<6);HDG.ms+=performance.now()-t0;if(r.done){HDG.c=r.value;HDG.job=null;HDG.ms=Math.round(HDG.ms)}}catch(e){console.error(e);HDG.job=null;HDG.c=[]}}
   return HDG.c&&HDG.c[wf]||null};
+
+/* Dec 16: dialogue portraits from the 2x walk sheet. Carmen Lienkura had Kewün's bust (a different drawing from her new
+   sprite), and the new people with no bust (Papay Wentelao, Nawel, the palin kits) had the generic small-sprite face.
+   For these, the portrait is the head and shoulders of their own front-facing frame, on the same blue backdrop. */
+const KY_PORT_SHEET=new Set(['carmen']);
+{const _pf=portraitFor;portraitFor=function(l){
+  if(!l||!l.who||!S||!(typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY))return _pf.apply(this,arguments);
+  let look=null;if(S.name&&l.who.indexOf(S.name)===0)look=null;else if(WHOLOOK[l.who]&&(!TALKER||TALKER.look!==WHOLOOK[l.who]))look=WHOLOOK[l.who];else if(TALKER&&TALKER.kind==='npc')look=TALKER.look;
+  if(!look||look==='liwen'||!kyOwFrames(look)||!(KY_PORT_SHEET.has(look)||!GEMI.bust[look]))return _pf.apply(this,arguments);
+  const key='KYPS'+look;if(PORT[key])return PORT[key];
+  const sv=DCMV;DCMV=false;const h=hdChar(look,'down',0);DCMV=sv;if(!h)return _pf.apply(this,arguments);
+  const im=h.im,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
+  // the figure's top and middle, from its pixels
+  const [t,tc]=mk(iw,ih);tc.drawImage(im,0,0);const d=tc.getImageData(0,0,iw,ih).data;let top=ih,x0=iw,x1=0;
+  for(let y=0;y<ih;y++)for(let x=0;x<iw;x++)if(d[(y*iw+x)*4+3]>40){if(y<top)top=y;if(x<x0)x0=x;if(x>x1)x1=x}
+  const [cv,c]=mk(44,40);const gr=c.createLinearGradient(0,0,0,40);gr.addColorStop(0,'#5a6a9e');gr.addColorStop(1,'#1a2250');c.fillStyle=gr;c.fillRect(0,0,44,40);
+  c.fillStyle='rgba(255,230,160,.10)';c.beginPath();c.ellipse(22,14,18,14,0,0,6.283);c.fill();
+  const sh=Math.round((ih-top)*.5),k=38/sh,sw=44/k,cx=(x0+x1)/2;   // the upper half of the figure fills the frame
+  c.imageSmoothingEnabled=false;c.drawImage(im,cx-sw/2,top,sw,sh,0,2,44,38);return PORT[key]=cv}}
+// the frames are decoded on first use; the portrait can be asked for before the face is ever drawn, so decode these early
+setTimeout(()=>{if(typeof KYOW!=='undefined')for(const k of ['carmen','wentelao','nawel','palinA','palinA2','palinB','palinB2'])kyOwFrames(k)},1500);
 
 /* ============================================================
    KUYFI MAPU: the Pukem stage proper
