@@ -356,7 +356,11 @@ kx2Reshape();
    climb, a faint silhouette of the body it belongs to: for each row, the body's own width and centre, carried over the rows
    around it and never narrower than nine tiles, then smoothed, so the one-tile necks between the wide parts stand in front of
    a broad body that fades into the night. Dark stone with a faint grain, a moonlit outline, a few violet seams; once per section. */
+const KXGI={};if(typeof KXGHOST!=='undefined')for(const k in KXGHOST){const i=new Image();i.onload=()=>{if(typeof KX!=='undefined')KX.ghost=null};i.src=KXGHOST[k];KXGI[k]=i}
 function kxGhost(){if(KX.ghost&&KX.ghost.map===CUR&&KX.ghost.n===KX.n)return KX.ghost.cv;const C=KX.cell;if(!C)return null;const w=M.w,h=M.h;
+  const pi=KXGI[CUR];if(pi&&pi.naturalWidth){   // Dec 16: the painted rest of her body (ChatGPT), set back: darker, cooler, a little see-through
+    const [cv,c]=mk(w*T,h*T);c.filter='brightness(.62) saturate(.7) contrast(.92)';c.globalAlpha=.88;c.drawImage(pi,0,0,w*T,h*T);c.filter='none';c.globalAlpha=1;
+    c.globalCompositeOperation='source-atop';c.fillStyle='rgba(30,24,70,.22)';c.fillRect(0,0,w*T,h*T);KX.ghost={map:CUR,n:KX.n,cv};return cv}
   const L=[],Rr=[];for(let y=0;y<h;y++){let a=-1,b=-1;for(let x=0;x<w;x++)if(C[y][x]){if(a<0)a=x;b=x}L.push(a);Rr.push(b)}
   const c0=[],h0=[];for(let y=0;y<h;y++){if(L[y]<0){c0.push(null);h0.push(0);continue}c0.push((L[y]+Rr[y]+1)/2);h0.push((Rr[y]-L[y]+1)/2)}
   const mid=(()=>{let t=0,n=0;for(const v of c0)if(v!=null){t+=v;n++}return n?t/n:w/2})();
