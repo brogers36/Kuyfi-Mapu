@@ -832,4 +832,4 @@ Source: tools_sting/opening/film2.py. To change a line: edit it there, re-render
 | Fewla, kiñeke che wirin ka nütram kuyfi mew müten kintukefi. | Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes. | wirin 'writing'; word order? |
 | Tüfachi rupa, pepi femlayaymi kidu. | Esta vez no puedes solo. | Brandon's ruling (Dec 15) |
 | Ti kewün ta newen. | La lengua es poder. | Brandon's line |
-| Wewafiel... (Brandon's recording, spoken on waking) | Pero yo lo vencí... | subtitle gloss is Claude's; check |
+| Müley tañi wewafiel... (Brandon's recording, in the black before the ngen rise) | Debo vencerlo... | Brandon's gloss (Dec 15) |

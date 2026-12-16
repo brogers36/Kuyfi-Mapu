@@ -59,13 +59,18 @@ def enc(out):
     return subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','%dx%d'%(W,H),'-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
 # ======================= the flashbacks (9.4 s, Dec 15) =======================
 class Flash:
-    """the last battle of Kewün, remembered in flashes: op_fb_1..6, 1.5 s each, with a dip to black between them
-    (Dec 15: longer black gaps; the sound puts exhausted breathing and grunts of pain in them, aud_fb.py)"""
-    SEG=1.5;GAP=1.0;T0=.3;D=round(.3+6*1.5+5*1.0+.4,2)
+    """the last battle of Kewün, remembered in flashes: op_fb_1..6, 1.5 s each, with a dip to black between them.
+    In the black, Brandon's recorded grunts and breathing (aud_fb.py); in the long dark before the ngen rise,
+    his voice: «Müley tañi wewafiel...» (debo vencerlo)."""
+    SEG=1.5;GAPS=[1.0,1.0,1.0,1.0,3.2];T0=.3
+    ST=(lambda T0,SEG,G:[T0+k*SEG+sum(G[:k]) for k in range(6)])(T0,SEG,GAPS);D=round(ST[5]+SEG+.4,2)
+    VOX=(ST[4]+SEG+.75,ST[4]+SEG+.75+2.9)     # when «Müley tañi wewafiel» is spoken (the clip placed in aud_fb.py)
     def __init__(s):s.im=[load('op_fb_%d'%k) for k in range(1,7)]
     def frame(s,i):
-        t=i/FPS;P=s.SEG+s.GAP;k=min(5,max(0,int((t-s.T0)//P)));lt=t-s.T0-k*P
-        if lt>s.SEG or t<s.T0:return np.zeros((H,W,3),np.uint8)       # the black between memories
+        t=i/FPS;k=max([j for j in range(6) if t>=s.ST[j]] or [0]);lt=t-s.ST[k]
+        if lt>s.SEG or t<s.T0:                                       # the black between memories
+            img=Image.new('RGBA',(W,H),(0,0,0,255));cap(img,t,s.VOX[0]-.1,s.VOX[1]+.3,'Müley tañi wewafiel...',y0=H//2)
+            return np.asarray(img.convert('RGB'))
         h,w=s.im[k].shape[:2]
         z=1.0+.09*ease(lt/s.SEG)+(.04 if k==4 else 0)*ease(lt/s.SEG);sh=math.sin(i*2.1)*2
         a=view(s.im[k],w/2+sh,h*(.5 if k!=0 else .46),z).astype(np.float32)
@@ -194,7 +199,7 @@ class Wake:
         gl=Image.new('RGBA',(W,H));gd=ImageDraw.Draw(gl);ex,ey=int(410*W/w),int(760*H/h)
         gd.ellipse([ex-60,ey-34,ex+60,ey+34],fill=(255,110,40,int(42*fl)))
         img.alpha_composite(gl)
-        cap(img,t,2.6,4.8,'Wewafiel...');cap(img,t,5.2,9.0,'Trepeymi. Ka kiñe rupa.')
+        cap(img,t,2.0,8.6,'Trepeymi. Ka kiñe rupa.')
         a=np.asarray(img.convert('RGB'),np.float32)
         wf=1-ease(t/.35)
         if wf>0:a=a*(1-wf)+255*wf

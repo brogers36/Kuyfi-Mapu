@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='d99d3a6-202612152028';
+window.KEWUN_BUILD='a3338a9-202612152033';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -10971,14 +10971,14 @@ function kyElders(){
    [from, to, es, en] in seconds of intro.mp4 (Dec 15: the flashbacks of Kewün's last battle open the dream, +14.7 s) */
 const KY_FILM_SUBS={'intro.mp4':[
  [4.2,8.2,'Otra vez soñaste ese sueño.','Once again you dreamed that dream.'],
- [31.8,33.8,'¡Tú!','You!'],
- [36.9,39.1,'Pero yo lo vencí...','But I defeated him...'],
- [39.5,43.3,'Despiertas. Otra vez.','You wake. Again.'],
- [43.95,50.8,'El olvido avanza. Ti Fütra Ngoyman cayó, pero el kimün y las palabras siguen desapareciendo.','Forgetting advances. Ti Fütra Ngoyman fell, but kimün and words keep disappearing.'],
- [50.95,59.0,'Nadie la ve. Pero quien conoció al Ngoymatulfe la reconoce: una fuerza maligna desconocida que roba kimün y nemül.','No one sees it. But whoever knew the Ngoymatulfe recognizes it: an unknown evil force that steals kimün and nemül.'],
- [59.15,68.2,'A este paso, el mapudungun solo existirá en el pasado. Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes.','At this rate, Mapudungun will only exist in the past. Some can already seek it only in what was written and told long ago.'],
- [68.35,73.8,'Esta vez no puedes solo.','This time you cannot do it alone.'],
- [74.8,80.9,'La lengua es poder.','Language is power.']]};
+ [16.05,19.35,'Debo vencerlo...','I must defeat him...'],
+ [34.0,36.0,'¡Tú!','You!'],
+ [38.5,45.1,'Despiertas. Otra vez.','You wake. Again.'],
+ [46.15,53.0,'El olvido avanza. Ti Fütra Ngoyman cayó, pero el kimün y las palabras siguen desapareciendo.','Forgetting advances. Ti Fütra Ngoyman fell, but kimün and words keep disappearing.'],
+ [53.15,61.2,'Nadie la ve. Pero quien conoció al Ngoymatulfe la reconoce: una fuerza maligna desconocida que roba kimün y nemül.','No one sees it. But whoever knew the Ngoymatulfe recognizes it: an unknown evil force that steals kimün and nemül.'],
+ [61.35,70.4,'A este paso, el mapudungun solo existirá en el pasado. Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes.','At this rate, Mapudungun will only exist in the past. Some can already seek it only in what was written and told long ago.'],
+ [70.55,76.0,'Esta vez no puedes solo.','This time you cannot do it alone.'],
+ [77.0,83.1,'La lengua es poder.','Language is power.']]};
 /* the intro film plays once at the start of a new game (skippable), then the opening */
 function kyPlayFilm(src,done){
   let fin=false;const end=()=>{if(fin)return;fin=true;try{v.pause()}catch(e){}ov.remove();mode='map';done()};
