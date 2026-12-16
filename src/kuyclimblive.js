@@ -53,7 +53,7 @@ function kxSound(on){if(typeof AU==='undefined'||!AU.c||!AU.noise)return;
     const th=[0,0,0,.16,.22,.26][KX.n]*(1+gu*.8);for(const q of KXL.mist){const x=((q.x+frame*q.s*(1+gu*2))%(LW+q.w*2))-q.w;
       const g=c.createRadialGradient(x,q.y,2,x,q.y,q.w*.6);g.addColorStop(0,'rgba(200,205,235,'+th.toFixed(2)+')');g.addColorStop(1,'rgba(200,205,235,0)');c.fillStyle=g;c.save();c.translate(x,q.y);c.scale(1,.35);c.translate(-x,-q.y);c.fillRect(x-q.w,q.y-q.w,q.w*2,q.w*2);c.restore()}}
   // 7: the kuku: a stone coming down your column, the next boss in sight
-  if(!active&&!KXL.ku){if(KX.hz&&KX.hz.some(o=>{const y=kxHzY(o);return Math.abs(o.x-P.x)<=1&&y<P.y&&P.y-y<4}))kxKuku('Kura küpay!');
+  if(!active&&!KXL.ku){if(KX.hz&&KX.hz.some(o=>{const y=kxHzY(o);return Math.abs(o.x-P.x)<=1&&y<P.y&&P.y-y<4}))kxKuku('Kura küpalelu!');
     else{const bo=ents.find(e=>e.boss&&!(e.flag&&S.flags[e.flag])&&Math.abs(e.x-P.x)+Math.abs(e.y-P.y)<8);if(bo&&!KXL.seen[bo.id]){KXL.seen[bo.id]=1;kxKuku('Fey ta tüfa.')}}}
   if(KXL.ku>0){KXL.ku--;if(KXL.ku>10&&typeof bubble==='function')bubble(hx,hy-24,KXL.kuku);if(!KXL.ku)KXL.kuku=null}
   if(frame%20===0)kxSound(true)}catch(e){}

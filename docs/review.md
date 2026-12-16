@@ -861,6 +861,6 @@ The mini quest's lines (drafted by Claude, not yet checked):
 ## Dec 16 · The kuku on the climb (src/kuyclimblive.js; drafted by Claude, not yet checked)
 | Mapudungun | Spanish | when |
 |---|---|---|
-| Kura küpay! | ¡Viene una piedra! | a rolling stone coming down your column |
+| Kura küpalelu! | ¡Una piedra viene hacia ti! | a rolling stone coming down your column (corrected by Brandon, Dec 16; was «Kura küpay!») |
 | Nünge! | ¡Agárrate! | a gust hits (or you hold the bronze through it); nü- "agarrar, tomar", imperative 2sg: check the form and whether another verb is more natural for "hold on" |
 | Fey ta tüfa. | Ese es. | the next part of the tower (its boss) comes into sight |

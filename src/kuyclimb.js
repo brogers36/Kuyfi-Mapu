@@ -58,8 +58,8 @@ function kxFacets(){if(KX.fac&&KX.fac.map===CUR)return KX.fac;const w=M.w,h=M.h,
       // the slab: its own tone, lit on the side facing the top left
       const vx=px-s1[0],vy=py-s1[1],len=Math.sqrt(vx*vx+vy*vy)+.01,face=(-vx*.7-vy*.7)/len*Math.min(1,len/12);
       let tone=40+s1[2]*16+face*14;
-      let cyl=1;for(const [a,z] of rr)if(px>=a&&px<z){const t=(px-a+.5)/(z-a);cyl=.5+.62*Math.sin(Math.PI*t);break}
-      for(const [a,z] of vrun[cx])if(py>=a&&py<z){const t=(py-a+.5)/(z-a);cyl=Math.min(cyl,.45+.7*Math.sin(Math.PI*t));break}
+      let cyl=1;if(CUR!=='kx2')for(const [a,z] of rr)if(px>=a&&px<z){const t=(px-a+.5)/(z-a);cyl=.5+.62*Math.sin(Math.PI*t);break}
+      if(CUR!=='kx2')for(const [a,z] of vrun[cx])if(py>=a&&py<z){const t=(py-a+.5)/(z-a);cyl=Math.min(cyl,.45+.7*Math.sin(Math.PI*t));break}
       tone*=Math.min(1.12,cyl);
       if(edge<1.4){tone*=.35}else if(edge<2.4){tone*=.75}
       D[o]=tone*.95;D[o+1]=tone*.96;D[o+2]=tone*1.12+6;D[o+3]=255;
@@ -75,7 +75,7 @@ function kxPaintBody(f){const w=M.w,h=M.h,[cv,c]=mk(w*T,h*T),C=KX.cell,n=KX.n;
       const FA=kxFacets();if(!KX.stonePat||KX.stonePat[1]!==KXA.stone)KX.stonePat=[c.createPattern(KXA.stone,'repeat'),KXA.stone];
       c.save();c.globalAlpha=.3;c.translate(-n*37,-n*53);c.fillStyle=KX.stonePat[0];c.fillRect(X+n*37,Y+n*53,T,T);c.restore();
       c.drawImage(FA.base,X,Y,T,T,X,Y,T,T);c.globalAlpha=[.55,.85,1][f%3];c.drawImage(FA.glow,X,Y,T,T,X,Y,T,T);c.globalAlpha=1;
-      const v=kxH(x>>1,y>>1,n);if(v<.3){c.fillStyle='rgba(0,0,10,'+(.18-.5*v*.3)+')';c.fillRect(X,Y,T,T)}}
+      const v=kxH(x>>1,y>>1,n);if(v<.3&&CUR!=='kx2'){c.fillStyle='rgba(0,0,10,'+(.18-.5*v*.3)+')';c.fillRect(X,Y,T,T)}}
     else{
     const v=Math.floor(kxH(x>>1,y,n)*10)-5,b=k===2?74:54;c.fillStyle='rgb('+(b+v)+','+(b+v)+','+(b+v+9)+')';c.fillRect(X,Y,T,T);
     for(let i=0;i<7;i++){const px=Math.floor(kxH(x,y,i+3)*T),py=Math.floor(kxH(x,y,i+11)*T);c.fillStyle=i%2?'rgba(0,0,0,.22)':'rgba(120,120,140,.14)';c.fillRect(X+px,Y+py,1,1)}
@@ -100,8 +100,8 @@ function kxPaintBody(f){const w=M.w,h=M.h,[cv,c]=mk(w*T,h*T),C=KX.cell,n=KX.n;
     const a=[.55,.8,1][(f+Math.floor(kxH(x,y,9)*3))%3];
     if(kxReady()&&KXA.cracks.length===4){if(kxH(x,y,78)>.45||!at(x-1,y)||!at(x+1,y)||!at(x,y-1)||!at(x,y+1)||!at(x-1,y-1)||!at(x+1,y+1)||!at(x+1,y-1)||!at(x-1,y+1)||(y%6===2)||((y+1)%6===2)||((y-1)%6===2))continue;const im=KXA.cracks[Math.floor(kxH(x,y,79)*4)];c.globalAlpha=.55+.45*a;c.drawImage(im,x*T+8-(im.width>>1),y*T+8-(im.height>>1));c.globalAlpha=1;continue}
     for(const [lw,col] of [[4,'rgba(120,50,200,'+(.22*a)+')'],[2,'rgba(170,100,255,'+(.5*a)+')'],[1,'rgba(232,200,255,'+(.9*a)+')']]){c.strokeStyle=col;c.lineWidth=lw;c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))c.lineTo(p[0],p[1]);c.stroke()}}
-  // where stone meets sky: a moonlit rim on the left and on top, shadow on the right, a dark underside
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(!C[y][x])continue;const X=x*T,Y=y*T;
+  // where stone meets sky: a moonlit rim on the left and on top, shadow on the right, a dark underside (kx2 draws its own along the curve)
+  if(CUR!=='kx2')for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(!C[y][x])continue;const X=x*T,Y=y*T;
     if(!at(x,y-1)){c.fillStyle='#8f8fa6';c.fillRect(X,Y,T,1);c.fillStyle='rgba(150,150,175,.4)';c.fillRect(X,Y+1,T,2)}
     if(!at(x-1,y)){c.fillStyle='#7c7c94';c.fillRect(X,Y,1,T);c.fillStyle='rgba(140,140,165,.3)';c.fillRect(X+1,Y,2,T)}
     if(!at(x+1,y)){c.fillStyle='#07070c';c.fillRect(X+T-1,Y,1,T);c.fillStyle='rgba(0,0,0,.45)';c.fillRect(X+T-4,Y,3,T)}
@@ -239,20 +239,52 @@ function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.h
    the body's stone.
    ============================================================ */
 const KX2HAND={top:20.3,w:5};
-function kx2Arm(side){const P=[],N=26,m=x=>side<0?x:33-x;
+function kx2Arm(side){const P=[],N=30,m=x=>side<0?x:33-x;
+  // Dec 16 (2): the arm hangs from a rounded deltoid, out and down, a slight bend at the elbow, thinning to the wrist
   const b=(t,a,b1,c,d)=>{const u=1-t;return u*u*u*a+3*u*u*t*b1+3*u*t*t*c+t*t*t*d};
-  for(let i=0;i<=N;i++){const t=i/N,x=b(t,11.8,6.4,2.5,2.5),y=b(t,16.9,16.9,17.4,21.4),
-    dx=b(Math.min(1,t+.02),11.8,6.4,2.5,2.5)-b(Math.max(0,t-.02),11.8,6.4,2.5,2.5),dy=b(Math.min(1,t+.02),16.9,16.9,17.4,21.4)-b(Math.max(0,t-.02),16.9,16.9,17.4,21.4),
-    l=Math.hypot(dx,dy)||1,hw=(4.8-1.7*t)/2;P.push([m(x),y,-dy/l*hw*(side<0?1:-1),dx/l*hw])}
+  const X=t=>b(t,11.2,7.4,3.2,2.5),Y=t=>b(t,15.2,15.6,17.2,21.4);
+  for(let i=0;i<=N;i++){const t=i/N,x=X(t),y=Y(t),dx=X(Math.min(1,t+.02))-X(Math.max(0,t-.02)),dy=Y(Math.min(1,t+.02))-Y(Math.max(0,t-.02)),
+    l=Math.hypot(dx,dy)||1,hw=(5.4-2.3*t+.5*Math.sin(Math.PI*Math.min(1,t*2.2)))/2;P.push([m(x),y,-dy/l*hw*(side<0?1:-1),dx/l*hw])}
   return P}
 function kx2Pieces(s){const L=[],R=(x0,y0,x1,y1)=>L.push(c=>c.rect(x0*s,y0*s,(x1-x0)*s,(y1-y0)*s));
-  R(15,0,18,13.2);                                     // the neck
-  L.push(c=>{c.moveTo(13*s,12.6*s);c.quadraticCurveTo(10*s,13*s,10.1*s,16.2*s);c.lineTo(10.4*s,19.6*s);c.quadraticCurveTo(11.6*s,22*s,12*s,24.2*s);   // the chest, shoulders to waist
-    c.lineTo(21*s,24.2*s);c.quadraticCurveTo(21.4*s,22*s,22.6*s,19.6*s);c.lineTo(22.9*s,16.2*s);c.quadraticCurveTo(23*s,13*s,20*s,12.6*s);c.closePath()});
-  R(12,23.5,21,30);R(16,29.8,17,33.2);R(15,33,18,40);   // the ledge, the ring's neck, the way in
+  // neck, trapezius, deltoids, chest, waist and hips as one outline (Dec 16 (2): was a square neck on a flat bar)
+  L.push(c=>{const P=(x,y)=>[x*s,y*s],mv=(x,y)=>c.moveTo(...P(x,y)),ln=(x,y)=>c.lineTo(...P(x,y)),
+      q=(a,b,x,y)=>c.quadraticCurveTo(...P(a,b),...P(x,y)),cb=(a,b,e,f,x,y)=>c.bezierCurveTo(...P(a,b),...P(e,f),...P(x,y));
+    mv(15,0);ln(15,10.2);q(14.8,12,11.6,13.2);cb(9.6,13.8,8.8,15.2,9.2,17.2);       // neck flaring into the trapezius, over the left deltoid
+    cb(9.6,18.6,10.2,19.4,10.6,20.6);q(11.6,22.4,12.2,24.6);                          // armpit, the side of the chest tapering to the waist
+    q(11.8,27,12.4,29.2);q(12.8,30,14,30);ln(19,30);q(20.2,30,20.6,29.2);q(21.2,27,20.8,24.6);   // hips and the ledge, rounded
+    q(21.4,22.4,22.4,20.6);cb(22.8,19.4,23.4,18.6,23.8,17.2);cb(24.2,15.2,23.4,13.8,21.4,13.2);q(18.2,12,18,10.2);ln(18,0);c.closePath()});
+  R(16,29.6,17,33.2);R(15,33,18,40);   // the ring's neck, the way in
   for(const sd of [-1,1]){const P=kx2Arm(sd);L.push(c=>{c.moveTo((P[0][0]+P[0][2])*s,(P[0][1]+P[0][3])*s);for(const p of P)c.lineTo((p[0]+p[2])*s,(p[1]+p[3])*s);
     for(let i=P.length-1;i>=0;i--){const p=P[i];c.lineTo((p[0]-p[2])*s,(p[1]-p[3])*s)}c.closePath()})}
   return L}
+/* Dec 16 (2): the anatomy carved into the stone and its volume: collarbones, the deltoid, the pectorals, the sternum,
+   the abdomen; light from the upper left, the body's sides and the arms' undersides in shadow */
+function kx2Anatomy(c,W,H,mask){const s=T,[cv,g]=mk(W,H),P=(x,y)=>[x*s,y*s];
+  // volume: the torso rounded (dark flanks), the arms lit on top and dark beneath
+  g.save();g.beginPath();kx2Pieces(s)[0](g);g.clip();   // the torso's own outline, so its shading never cuts across an arm
+  let gr=g.createLinearGradient(8.8*s,0,24.2*s,0);gr.addColorStop(0,'rgba(0,0,10,.55)');gr.addColorStop(.16,'rgba(0,0,10,.1)');gr.addColorStop(.4,'rgba(190,195,235,.07)');
+  gr.addColorStop(.62,'rgba(0,0,10,0)');gr.addColorStop(.86,'rgba(0,0,10,.24)');gr.addColorStop(1,'rgba(0,0,10,.6)');g.fillStyle=gr;g.fillRect(8*s,9*s,17*s,22*s);g.restore();
+  for(const sd of [-1,1]){const A=kx2Arm(sd);g.lineCap='round';g.lineJoin='round';
+    for(const [off,lw,col] of [[.6,1.8,'rgba(0,0,10,.42)'],[.95,1.1,'rgba(0,0,10,.6)'],[-.65,1.1,'rgba(185,190,230,.17)']]){g.strokeStyle=col;g.lineWidth=lw*s;g.beginPath();
+      A.forEach((p,i)=>{const sg=p[3]>=0?1:-1,x=p[0]+p[2]*sg*off,y=p[1]+p[3]*sg*off;i?g.lineTo(x*s,y*s):g.moveTo(x*s,y*s)});g.stroke()}}
+  // the neck: round, shadowed under the jaw (above) and on its right
+  gr=g.createLinearGradient(15*s,0,18*s,0);gr.addColorStop(0,'rgba(0,0,10,.35)');gr.addColorStop(.35,'rgba(190,195,235,.08)');gr.addColorStop(1,'rgba(0,0,10,.5)');g.fillStyle=gr;g.fillRect(15*s,0,3*s,11*s);
+  // carved lines: a dark groove with moonlight on its lower lip
+  const carve=(pts,w)=>{for(const [dx,dy,lw,col] of [[0,0,w+1.5,'rgba(0,0,8,.72)'],[1.2,1.4,1.2,'rgba(200,205,240,.32)']]){g.strokeStyle=col;g.lineWidth=lw;g.beginPath();
+      pts.forEach((p,i)=>{if(p.length===2)i?g.lineTo(p[0]*s+dx,p[1]*s+dy):g.moveTo(p[0]*s+dx,p[1]*s+dy);else g.quadraticCurveTo(p[0]*s+dx,p[1]*s+dy,p[2]*s+dx,p[3]*s+dy)});g.stroke()}};
+  g.lineCap='round';
+  for(const m of [x=>x,x=>33-x]){const Q=(...a)=>a.map((v,i)=>i%2?v:m(v));
+    carve([Q(15.3,11.6),Q(13.4,12.9,11.4,13.6)],2.5);                 // the collarbone
+    carve([Q(11.6,13.4),Q(12.4,15.8,11.4,18.6)],3);                   // the deltoid's front edge
+    carve([Q(16.5,13.4),Q(16.3,18.4,14.2,19.2),Q(12.4,19.8,11.4,18.6)],3);   // the pectoral's lower curve
+    carve([Q(13.6,20.6),Q(13.2,23,13.4,25.4)],2.5);                   // the edge of the abdomen
+    carve([Q(14.6,26.2),Q(15.6,27.6,16.5,28.2)],2.5)}                 // the line of the hip
+  carve([[16.5,12.6],[16.5,19.2]],2.5);                               // the sternum
+  for(const y of [21.4,23.4,25.3])carve([[14.4,y],[16.5,y+.25],[18.6,y]],2);carve([[16.5,19.6],[16.5,26.2]],2);   // the abdomen's ridges
+  // the pectorals catch the moon (upper left), a little
+  for(const [cx,a] of [[14,.13],[19,.06]]){const rg=g.createRadialGradient(cx*s,15*s,0,cx*s,15*s,3.4*s);rg.addColorStop(0,'rgba(200,205,240,'+a+')');rg.addColorStop(1,'rgba(200,205,240,0)');g.fillStyle=rg;g.fillRect((cx-4)*s,11*s,8*s,8*s)}
+  g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0);c.drawImage(cv,0,0)}
 /* the union of the pieces, as a mask (each piece filled on its own, so overlaps never cancel) */
 function kx2Mask(W,H,s){const [cv,c]=mk(W,H);c.fillStyle='#fff';for(const f of kx2Pieces(s)){c.beginPath();f(c);c.fill()}return cv}
 function kx2Reshape(){const m=MAPS.kx2;if(!m||m._shaped)return;m._shaped=1;const w=33,h=40,S=8,cv=kx2Mask(w*S,h*S,S),c=cv.getContext('2d');
@@ -264,10 +296,11 @@ function kx2Reshape(){const m=MAPS.kx2;if(!m||m._shaped)return;m._shaped=1;const
   m.rows=rows;m._paint=paint}
 kx2Reshape();
 {const _kc=kxCells;kxCells=function(){const c=_kc.apply(this,arguments);if(CUR!=='kx2'||!M._paint)return c;
-  for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(!c[y][x]&&M._paint[y][x]&&!((x<=4||x>=28)&&y>=Math.ceil(KX2HAND.top)))c[y][x]=1;return c}}
+  for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(c[y][x]!==1&&M._paint[y][x]&&!((x<=4||x>=28)&&y>=Math.ceil(KX2HAND.top))&&!(x===16&&(y===15||y===21)))c[y][x]=1;return c}}   // Dec 16 (2): the tiles along the curve are body, not plates standing proud
 {const _pb=kxPaintBody;kxPaintBody=function(f){const cv=_pb.apply(this,arguments);if(CUR!=='kx2')return cv;const c=cv.getContext('2d');
   // the body trimmed to its curve, then its rim: moonlight along the top and left of every edge, shadow below and right
   const W=cv.width,H=cv.height,mask=kx2Mask(W,H,T);c.save();c.globalCompositeOperation='destination-in';c.drawImage(mask,0,0);c.restore();
+  kx2Anatomy(c,W,H,mask);
   const edge=(dx,dy,col)=>{const [e,g]=mk(W,H);g.drawImage(mask,0,0);g.globalCompositeOperation='destination-out';g.drawImage(mask,dx,dy);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,W,H);c.drawImage(e,0,0)};
   edge(2,2,'rgba(170,176,215,.6)');edge(-2,-2,'rgba(0,0,8,.65)');   // moonlight on the top and left of every edge, shadow on the bottom and right
   if(KXFI.left&&KXFI.left.naturalWidth&&KXFI.right&&KXFI.right.naturalWidth)for(const [im,x0] of [[KXFI.left,0],[KXFI.right,28]]){
