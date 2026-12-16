@@ -79,7 +79,7 @@ class Dream:
         wf=ease((t-15.55)/.4)
         if wf>0:a=a*(1-wf)+255*wf
         img=Image.fromarray(np.clip(a,0,255).astype(np.uint8)).convert('RGBA')
-        cap(img,t,1.2,4.6,'Ka pewmafiñ feyti pewma.')
+        cap(img,t,1.2,4.6,'Ka kiñe feychi pewmafimi.')
         cap(img,t,13.5,15.5,'Eymi!',gold=True,sz=48)
         return np.asarray(img.convert('RGB'))
     def city_part(s,t,i):
@@ -201,9 +201,9 @@ class Wake:
         return np.clip(a,0,255).astype(np.uint8)
 # ======================= the cards (20.4 s) =======================
 CARDS=[('op_card_words',5.2,(.5,.48,1.0,1.08,-40,0),[('Amurpuley ti ngoyman.','m'),('Tranay ti Fütra Ngoyman,','es'),('welu petu ñamküley ti kimün ka ti nemül.','es')]),
-       ('op_card_force',5.6,(.55,.42,1.04,1.12,30,-10),[('Iney no rume pekelafi.','es'),('Welu Ngoymatulfe kimfilu kimtukefi:','es'),('kiñe newen weñekelu kimün ka nemül.','es')]),
+       ('op_card_force',5.6,(.55,.42,1.04,1.12,30,-10),[('Iney no rume pekelafi.','es'),('Welu Ngoymatulfe kimfilu kimtukefi:','es'),('kiñe kimnofalchi weda newen','es'),('weñekefilu kimün ka nemül.','es')]),
        ('op_card_records',5.6,(.5,.5,1.0,1.1,0,0),[('Femngechi, kuyfi mew müten müleay ti mapudungun.','es'),('Fewla, kiñeke che wirin ka nütram','es'),('kuyfi mew müten kintukefi.','es')]),
-       ('op_card_together',4.0,(.5,.62,1.06,1.0,0,-60),[('Tüfachi rupa, kisu pepilayaymi.','es2')])]
+       ('op_card_together',4.0,(.5,.62,1.06,1.0,0,-60),[('Tüfachi rupa, pepi femlayaymi kidu.','es2')])]
 FRAG=['am_tu...','k_pa-chi','nag__','ne_ül','kim_n','-m_n','ülkantu_u','_ewen']
 class Cards:
     D=sum(c[1] for c in CARDS)
