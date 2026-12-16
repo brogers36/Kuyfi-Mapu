@@ -169,6 +169,7 @@ function kxDrawStone(c,X,Y,o){const r=(KX.t*.21+o.ph)%6.283;
 const KXW={},KX_BOW=18;   // how far the bands bow upward toward the limb's edges: you look at it from a little above
 const kxRad=()=>Math.floor(LW/Math.PI);
 function kxTmpLO(){const q=KXW.lo;if(q&&q[0].width===LO.width&&q[0].height===LO.height)return q;return KXW.lo=mk(LO.width,LO.height)}
+function kxTmp2(w,h){const q=KXW.t2;if(q&&q[0].width>=w&&q[0].height>=h)return q;return KXW.t2=mk(w,h)}
 function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk(LW,LH)}
 {const _rm=renderMap;renderMap=function(){
   if(!M||!M.climb||!KX.n||!KX.body)return _rm.apply(this,arguments);
@@ -186,6 +187,11 @@ function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk
   for(let sx=Math.max(0,vx-cx);sx<Math.min(LW,vx-cx+vw);sx+=2){const th=(sx+.5-hx)/R;if(th<=-1.5707||th>=1.5707)continue;const dy=KX_BOW*(1-Math.cos(th)),k=LH/(LH+dy);s.drawImage(skv,Math.max(0,Math.min(LW-2,Math.round(LW/2+R*Math.sin(th))-1)),0,2,LH,cx+sx,cy+dy*k,2,LH*k)}   // two columns at a time: half the work
   s.drawImage(skv,0,0,LW,LH,cx,cy,LW,LH);   // Dec 15: and straight behind it all, so no strip beyond the bend is left black (it showed against Gemini's lit city)
   s.restore();
+  {const B2=kx2Body2();if(B2){if(!KX.scr2||KX.scr2[0][0].width!==mw*2)KX.scr2=[0,1,2].map(()=>mk(mw*2,mh*2));const s2=KX.scr2[wf][1],bt=typeof kxBeat==='function'?kxBeat():wf;
+    s2.setTransform(1,0,0,1,0,0);s2.clearRect(vx*2,cy*2,vw*2,LH*2);s2.imageSmoothingEnabled=false;s2.drawImage(KX.scr[wf][0],vx,cy,vw,LH,vx*2,cy*2,vw*2,LH*2);   // the sky and all, doubled
+    const [tv,tc]=kxTmp2(vw*2,LH*2);tc.clearRect(0,0,tv.width,tv.height);tc.drawImage(B2[bt],vx*2,cy*2,vw*2,LH*2,0,0,vw*2,LH*2);
+    tc.save();tc.globalCompositeOperation='source-atop';tc.setTransform(2,0,0,2,-vx*2,-cy*2);tc.fillStyle=g;tc.fillRect(vx,cy,vw,LH);tc.restore();
+    s2.drawImage(tv,0,0,vw*2,LH*2,vx*2,cy*2,vw*2,LH*2)}}
   const free=mode==='map'&&!active;if(free){KX.t++;if(KX.inv>0)KX.inv--}
   if(free)for(const o of KX.hz){const y=kxHzY(o);if(y<o.y0-.6||y>o.y1+.8)continue;
     if(KX.inv<=0&&Math.abs(P.fx-o.x)<.55&&Math.abs(P.fy-y)<.6&&KX.cell[Math.max(0,Math.min(M.h-1,Math.round(y)))][o.x]===1)kxHit()}
@@ -258,12 +264,26 @@ function kx2Pieces(s){const L=[],R=(x0,y0,x1,y1)=>L.push(c=>c.rect(x0*s,y0*s,(x1
   for(const sd of [-1,1]){const P=kx2Arm(sd);L.push(c=>{c.moveTo((P[0][0]+P[0][2])*s,(P[0][1]+P[0][3])*s);for(const p of P)c.lineTo((p[0]+p[2])*s,(p[1]+p[3])*s);
     for(let i=P.length-1;i>=0;i--){const p=P[i];c.lineTo((p[0]-p[2])*s,(p[1]-p[3])*s)}c.closePath()})}
   return L}
-const KXBI={};if(typeof KXBODY!=='undefined')for(const k of ['body','glow']){const i=new Image();i.onload=()=>{if(typeof CUR!=='undefined'&&CUR==='kx2'&&KX.cell&&kxReady())KX.body=[0,1,2].map(kxPaintBody)};i.src=KXBODY[k];KXBI[k]=i}
+const KXBI={};if(typeof KXBODY!=='undefined')for(const k of ['body','glow','body2','glow2','left2','right2']){if(k.endsWith('2')&&k[0]!=='b'&&k[0]!=='g'){const i=new Image();i.onload=()=>{if(typeof KX!=='undefined')KX.b2=null};i.src=KXFIST[k];KXBI[k]=i;continue}const i=new Image();i.onload=()=>{KX.b2=null;if(typeof CUR!=='undefined'&&CUR==='kx2'&&KX.cell&&kxReady())KX.body=[0,1,2].map(kxPaintBody)};i.src=KXBODY[k];KXBI[k]=i}
 /* the bronze bands (the handholds) again, over the painting: every sixth course, as kxPaintBody draws them */
 function kx2Bands(c0,mask){const C=KX.cell,w=M.w,h=M.h;if(!(kxReady()&&KXA.bronze))return;const bz=KXA.bronze,[cv,c]=mk(mask.width,mask.height);
   for(let y=2;y<h;y+=6)for(let x=0;x<w;x++){if(!C[y][x]||((x<=4||x>=28)&&y>=Math.ceil(KX2HAND.top)))continue;const X=x*T,Y=y*T+3,sx=(x*T)%(bz.width-T);
     c.drawImage(bz,sx,0,T,bz.height,X,Y-1,T,bz.height);c.fillStyle='rgba(0,0,0,.4)';c.fillRect(X,Y-1+bz.height,T,2)}
   c.globalCompositeOperation='destination-in';c.drawImage(mask,0,0);c0.drawImage(cv,0,0)}
+/* Dec 16 (Brandon: "sharpen it"): the body of the arm section at twice the game's resolution, for the 2x screen:
+   the 1x body doubled underneath, then Gemini's painting, its seams, the bands, the rim and the hands at full detail */
+function kx2Paint2x(f,base){const W=M.w*T*2,H=M.h*T*2,[cv,c]=mk(W,H),mask=kx2Mask(W,H,T*2);c.imageSmoothingEnabled=false;c.drawImage(base,0,0,W,H);
+  if(!(KXBI.body2&&KXBI.body2.naturalWidth))return cv;c.imageSmoothingEnabled=true;
+  const [b,g]=mk(W,H);g.drawImage(KXBI.body2,0,0,W,H);g.globalCompositeOperation='destination-in';
+  const gr=g.createLinearGradient(0,9.35*T*2,0,10.4*T*2);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'#000');g.fillStyle=gr;g.fillRect(0,0,W,H);g.drawImage(mask,0,0);c.drawImage(b,0,0);
+  if(KXBI.glow2&&KXBI.glow2.naturalWidth){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=[.25,.6,1][f%3];c.drawImage(KXBI.glow2,0,0,W,H);c.restore()}
+  {const [bv,bc]=mk(W/2,H/2);kx2Bands(bc,kx2Mask(W/2,H/2,T));c.imageSmoothingEnabled=false;c.drawImage(bv,0,0,W,H);c.imageSmoothingEnabled=true}
+  const edge=(dx,dy,col)=>{const [e,eg]=mk(W,H);eg.drawImage(mask,0,0);eg.globalCompositeOperation='destination-out';eg.drawImage(mask,dx,dy);eg.globalCompositeOperation='source-in';eg.fillStyle=col;eg.fillRect(0,0,W,H);c.drawImage(e,0,0)};
+  edge(3,3,'rgba(170,176,215,.6)');edge(-3,-3,'rgba(0,0,8,.65)');
+  for(const [im,x0] of [[KXBI.left2,0],[KXBI.right2,28]])if(im&&im.naturalWidth){c.save();c.filter='brightness(.58) contrast(1.15)';c.drawImage(im,x0*T*2,Math.round(KX2HAND.top*T*2));c.restore()}
+  return cv}
+function kx2Body2(){if(CUR!=='kx2'||!KX.body||!(KXBI.body2&&KXBI.body2.naturalWidth))return null;
+  if(!KX.b2||KX.b2.src!==KX.body)KX.b2={src:KX.body,f:KX.body.map((b,i)=>kx2Paint2x(i,b))};return KX.b2.f}
 /* Dec 16 (2): the anatomy carved into the stone and its volume: collarbones, the deltoid, the pectorals, the sternum,
    the abdomen; light from the upper left, the body's sides and the arms' undersides in shadow */
 function kx2Anatomy(c,W,H,mask){const s=T,[cv,g]=mk(W,H),P=(x,y)=>[x*s,y*s];
@@ -319,3 +339,6 @@ kx2Reshape();
   if(KXFI.left&&KXFI.left.naturalWidth&&KXFI.right&&KXFI.right.naturalWidth)for(const [im,x0] of [[KXFI.left,0],[KXFI.right,28]]){
     c.save();c.filter='brightness(.58) contrast(1.15)';c.drawImage(im,x0*T,Math.round(KX2HAND.top*T));c.restore()}
   return cv}}
+
+/* the arm section's ground at 2x (kx2Paint2x), drawn by the 2x screen in place of the doubled 1x layer */
+{const _hg=hdGround;hdGround=function(wf){if(typeof M!=='undefined'&&M&&M.climb&&CUR==='kx2'&&KX.scr2&&KX.b2&&KX.scr&&LAYERS&&LAYERS[0]===KX.scr[0][0])return KX.scr2[wf][0];return _hg.apply(this,arguments)}}

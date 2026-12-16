@@ -20,8 +20,9 @@ seam = vio & (dens < .33) & ~near(gold, 41) & ~near(mag, 15)   # not the breastp
 gl = np.zeros(a.shape[:2] + (4,), np.uint8); gl[seam] = (225, 175, 255, 255)
 glow = Image.fromarray(gl, 'RGBA').resize((W, H), Image.BOX)
 body = im.resize((W, H), Image.LANCZOS)
+body2 = im.resize((W * 2, H * 2), Image.LANCZOS); body2 = Image.merge('RGBA', (*body2.convert('RGB').filter(ImageFilter.UnsharpMask(1.2, 70, 2)).split(), body2.getchannel('A'))); glow2 = Image.fromarray(gl, 'RGBA').resize((W * 2, H * 2), Image.BOX)   # the climb at 2x (sharper)
 out = {}
-for k, i in [('body', body), ('glow', glow)]:
+for k, i in [('body', body), ('glow', glow), ('body2', body2), ('glow2', glow2)]:
     bb = io.BytesIO(); i.save(bb, 'PNG'); out[k] = 'data:image/png;base64,' + base64.b64encode(bb.getvalue()).decode(); print(k, i.size, len(bb.getvalue()))
 print('seam px', int(seam.sum()), 'violet px', int(vio.sum()))
 open(OUT, 'w').write('/* built by tools/kuyfi_body.py: the tower\'s body under the arm section of the climb (kx2) */\nconst KXBODY=' + json.dumps(out) + ';\n')
