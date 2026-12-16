@@ -24,12 +24,14 @@ function hdChar(look,dir,fr){
   if(moving||!(typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY))return null;
   if(look===heroLook()||lw)return null;   // the hero and Liwen walk nearly all the time: they wait for their walk sheets, so they never switch detail on every stop
   const q=GEMI.cc&&GEMI.cc[src],im=q&&q[d];return im&&im.complete&&im.naturalWidth?{im:dye(im,'c'+d),flip}:null}
+var HDLAST=null;   // the last 2x walk frame drawn and where (Dec 15: the palin players grip the wiño with that frame's hand)
 {const _dc=drawChar;drawChar=function(c,look,x,y,dir,fr,seated){
   if(c!==lx||HDK<2||seated||!CT)return _dc.apply(this,arguments);
   const h=hdChar(look,dir,fr|0);if(!h)return _dc.apply(this,arguments);
   const iw=h.im.naturalWidth||h.im.width,ih=h.im.naturalHeight||h.im.height,w=iw/2,hh=ih/2,X=Math.round((x+8-w/2)*2)/2,Y=y+16-hh;
   ell(c,x+9,y+15,7,2.4,'rgba(0,10,20,.3)');
   const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;
+  HDLAST={h,X,Y,w,hh};
   if(h.flip){c.save();c.translate(X+w,Y);c.scale(-1,1);c.drawImage(h.im,0,0,w,hh);c.restore()}else c.drawImage(h.im,X,Y,w,hh);
   c.imageSmoothingEnabled=sm}}
 /* the wekufü on the map: the same box as the classic sprite (gemini.js _gEC2, size 16), drawn at twice its pixels */

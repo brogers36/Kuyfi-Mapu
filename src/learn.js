@@ -293,15 +293,16 @@ function renderPalin(c){
     R(c,bx-2,by-6,4,4,'#e6d8b4');R(c,bx-3,by-5,6,2,'#e6d8b4');R(c,bx-2,by-6,2,1,'#ffffff');R(c,bx-3,by-5,1,1,'#fff6dc');R(c,bx+1,by-3,2,1,'#a8906a');R(c,bx+2,by-4,1,1,'#a8906a');ballDrawn=true};
   for(const p of L2){if(!ballDrawn&&b.y<p.y)drawBall();
     const x=Math.round(p.x-cam),y=Math.round(T+p.y);if(x<-20||x>LW+20)continue;
-    ell(c,x,y,7,2.5,'rgba(0,0,0,.32)');const s={height:palChar(c,p.look,p.dir,p.sw?2:(p.an>>3)%4,x,y+1)};
+    ell(c,x,y,7,2.5,'rgba(0,0,0,.32)');HDLAST=null;const s={height:palChar(c,p.look,p.dir,p.sw?2:(p.an>>3)%4,x,y+1)};
     if(/^palin/.test(p.look)){}else if(HDK===2){c.fillStyle=p.team?'#d83a2a':'#3a6ad8';c.fillRect(x-4,y-s.height+5.5,8,1)}else R(c,x-4,y-s.height+5,8,1,p.team?'#d83a2a':'#3a6ad8');   // team headband colour
     // the wiño: a curved stick held low in front, swung through when striking
     const fd=p.dir==='left'?-1:p.dir==='right'?1:(p.team?-1:1),k=p.sw?Math.max(0,p.sw-6)/8:0,hx=x+fd*4,hy=y-8;
-    const ex=hx+fd*Math.round(9-10*k),ey=hy+Math.round(7-9*k);
+    const gp=HDK===2?hdGrip(p.dir,fd):null;
+    if(gp){const ex=x+fd*Math.round(11-10*k),ey=y-1-Math.round(9*k);winoHD(c,gp.x,gp.y,ex,ey,fd,.85);hdGripOver(c,gp)}else{const ex=hx+fd*Math.round(9-10*k),ey=hy+Math.round(7-9*k);
     if(HDK===2)winoHD(c,hx,hy,ex,ey,fd,.85);else{
     for(let t=0;t<=1;t+=.1){const sx=Math.round(hx+(ex-hx)*t),sy=Math.round(hy+(ey-hy)*t);R(c,sx-1,sy-1,3,3,'#1e1008')}
     for(let t=0;t<=1;t+=.1){const sx=Math.round(hx+(ex-hx)*t),sy=Math.round(hy+(ey-hy)*t);R(c,sx,sy,1,1,t<.5?'#c08a48':'#9a6a34')}
-    R(c,ex-(fd>0?0:3),ey-1,4,3,'#1e1008');R(c,ex-(fd>0?0:2),ey,3,1,'#b07a3c')}
+    R(c,ex-(fd>0?0:3),ey-1,4,3,'#1e1008');R(c,ex-(fd>0?0:2),ey,3,1,'#b07a3c')}}
     if(p.me)txt('▼',x,y-s.height-3,'#ffe060',10,'center');
     if(p.conf>0&&(frame>>4)%2)txt('?',x,y-s.height-3,'#ffffff',10,'center');
     if(p.boost>0&&frame%6<3)R(c,x-fd*8,y-4,3,1,'rgba(255,255,255,.6)');
@@ -356,10 +357,40 @@ function trafkintuTalk(){
 function palChar(c,look,dir,fr,cx,foot){
   if(HDK===2&&typeof hdChar==='function'){const keep=typeof DCMV!=='undefined'?DCMV:null;try{DCMV=null;const h=hdChar(look,dir,fr|0);
     if(h){const iw=h.im.naturalWidth||h.im.width,ih=h.im.naturalHeight||h.im.height,w=iw/2,hh=ih/2,X=Math.round((cx-w/2)*2)/2,Y=foot-hh;
+      HDLAST={h,X,Y,w,hh};
       const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;
       if(h.flip){c.save();c.translate(X+w,Y);c.scale(-1,1);c.drawImage(h.im,0,0,w,hh);c.restore()}else c.drawImage(h.im,X,Y,w,hh);
       c.imageSmoothingEnabled=sm;return hh}}finally{if(typeof DCMV!=='undefined')DCMV=keep}}
   const s=ctCharSprite(look,dir,fr);c.drawImage(s,cx-Math.round(s.width/2),foot-s.height);return s.height}
+/* the hand that holds the wiño (Dec 15): the palin kit sheets swing bare fists, so the stick starts in the fist nearest the front
+   (found once per frame from its skin-coloured blobs between belt and knee) and the fist is drawn again over the stick */
+const HDFIST=new Map();
+function hdFists(im){let r=HDFIST.get(im);if(r)return r;r=[];HDFIST.set(im,r);
+  const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const g=cv.getContext('2d');g.drawImage(im,0,0);let d;try{d=g.getImageData(0,0,w,h).data}catch(e){return r}
+  const y0=Math.round(h*.42),y1=Math.round(h*.8),sk=new Uint8Array(w*h),seen=new Uint8Array(w*h);
+  for(let y=y0;y<y1;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,R=d[i],G=d[i+1],B=d[i+2];if(d[i+3]>100&&R>150&&G>85&&G<175&&B<135&&R-G>45&&R-B>80)sk[y*w+x]=1}
+  for(let y=y0;y<y1;y++)for(let x=0;x<w;x++){const k=y*w+x;if(!sk[k]||seen[k])continue;
+    const st=[k],pts=[];seen[k]=1;let n=0,a=w,b=h,A=0,B=0;
+    while(st.length){const q=st.pop(),qx=q%w,qy=(q/w)|0;n++;pts.push([qx,qy]);a=Math.min(a,qx);b=Math.min(b,qy);A=Math.max(A,qx);B=Math.max(B,qy);
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const nx=qx+dx,ny=qy+dy;if(nx<0||nx>=w||ny<y0||ny>=y1)continue;const m=ny*w+nx;if(sk[m]&&!seen[m]){seen[m]=1;st.push(m)}}}
+    if(n<5)continue;
+    // the fist is the lowest part of the blob (a hanging hand, or the end of a forearm swung forward): grip there, box only that part
+    const lo=pts.filter(q=>q[1]>B-6),gx=lo.reduce((t,q)=>t+q[0],0)/lo.length,gy=lo.reduce((t,q)=>t+q[1],0)/lo.length;
+    r.push({x:gx,y:gy,a:Math.min(...lo.map(q=>q[0])),A:Math.max(...lo.map(q=>q[0])),b:B-5,B})}
+  return r}
+/* the grip of the last frame drawn (HDLAST) in canvas coordinates: {x,y,box}, or null at 1x */
+function hdGrip(dir,fd){const L=HDLAST;if(!L||!L.h)return null;const f=hdFists(L.h.im);if(!f.length)return null;
+  const prof=dir==='left'||dir==='right',sg=L.h.flip?-1:1;
+  const best=f.slice().sort((p,q)=>prof?p.x-q.x:(fd*sg)*(q.x-p.x))[0];
+  const tx=x=>L.h.flip?L.X+L.w-x/2:L.X+x/2,ty=y=>L.Y+y/2;
+  const x0=Math.min(tx(best.a),tx(best.A+1)),x1=Math.max(tx(best.a),tx(best.A+1));
+  return {x:tx(best.x+.5),y:ty(best.y+.5),box:[x0-.5,ty(best.b)-.5,x1-x0+1,(best.B+1-best.b)/2+1],L}}
+/* the fist again over the stick, so the hand closes round it */
+function hdGripOver(c,g){if(!g)return;const L=g.L,b=g.box;c.save();c.beginPath();c.rect(b[0],b[1],b[2],b[3]);c.clip();
+  const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;
+  if(L.h.flip){c.translate(L.X+L.w,L.Y);c.scale(-1,1);c.drawImage(L.h.im,0,0,L.w,L.hh)}else c.drawImage(L.h.im,L.X,L.Y,L.w,L.hh);
+  c.imageSmoothingEnabled=sm;c.restore()}
 /* the wiño at the finer grain: a curved stick with a dark edge, lit along its top, the hooked end at the ground */
 function winoHD(c,hx,hy,ex,ey,fd,w){w=w||1;const mx=(hx+ex)/2-fd*1.2,my=(hy+ey)/2-1.5,hk=[ex+fd*3.2,ey-1.6];
   const path=()=>{c.beginPath();c.moveTo(hx,hy);c.quadraticCurveTo(mx,my,ex,ey);c.quadraticCurveTo(ex+fd*2.4,ey+.6,hk[0],hk[1])};
