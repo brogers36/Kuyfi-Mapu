@@ -848,13 +848,13 @@ function renderBattle(){
   if(!B.ngenA){
     const hsc=2,hb=0;   // feet stay planted (no idle bob)
     let hx=LW-52,hfr=0;
-    if(B.heroA>0){B.heroA--;const ph=Math.sin((16-B.heroA)/16*Math.PI);hx-=Math.round(ph*16);hfr=Math.floor(frame/5)%4}
+    if(B.heroA>0){B.heroA--;const ph=Math.sin((16-B.heroA)/16*Math.PI);hx-=Math.round(ph*16);hfr=B.flash>0?1:2}   // Dec 15: the lunge holds the strike pose (the call pose with the flash of a word of power), instead of flickering through all four
     if(B.intro>0)hx+=Math.round(B.intro*1.2);
     const hurt=B.red>0;
     if(B.red===10){B.hurtT=26;battleDust(hx+22,138,7,1)}
     if(B.hurtT>0){B.hurtT--;const k=(26-B.hurtT)/26;hx+=Math.round((k<.2?k/.2:1-(k-.2)/.8)*7)}   // knocked back a step, then recovers; feet stay on the ground
     {
-      const hcv=ctCharSpriteBig(heroLook(),'left',hfr);
+      const hcv=typeof kyHbPad==='function'?kyHbPad(ctCharSpriteBig(heroLook(),'left',hfr)):ctCharSpriteBig(heroLook(),'left',hfr);hx-=(hcv._padL||0)*hsc/2;   // padded so a wide 2x pose (a punch, a spear) is not cut at the frame's edge
       const hw=hcv.width*hsc/2,hh=hcv.height*hsc/2;
       ell(c,hx+hw/2,138,hw*.46,3.2,'rgba(0,0,14,.38)');ell(c,hx+hw/2,138,hw*.3,2,'rgba(0,0,14,.25)');
       c.save();
