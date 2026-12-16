@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='61965ba-202612160848';
+window.KEWUN_BUILD='124f811-202612160857';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -11501,8 +11501,8 @@ function kqCarmenTalk(){const F=S.flags,C='Carmen Lienkura';
       L(C,'Feychi dewmafilu fachi awkantun kimnielafiñ petu.','',''),
       L(C,'Feymu mülepan kuyfi mew ñi kintuafiel faw püle tati.','',''),
       L(C,'"\'Na küme lonko nierkey" pikeenew kom pu che. "Ñi nge ta lafken kechiley" pingeken tati.','',''),
-      L(C,'Müley ñi kimnieafiel. Müle ñi leliñmayafiel feychi nge...','',''),
-      L(C,'Re rakiduamfiel mew müten, pürümpürmkey ñi piwke.','',''),
+      L(C,'Müley ñi kimnieafiel. Müley ñi leliñmayafiel feychi nge...','',''),
+      L(C,'Re rakiduamfiel mew müten, pürümpürümkey ñi piwke.','',''),
       N('Se ríe, avergonzada, y te pone una carta doblada en la mano: una chillka.','She laughs, embarrassed, and puts a folded letter in your hand: a chillka.'),
       N('«Si sus ojos son como el lafken, el lafken lo tiene que conocer. Déjale esto en la orilla del lago helado, en la piedra de la marca roja. A lo mejor el agua se la lleva.»','"If his eyes are like the lafken, the lafken must know him. Leave this for him on the shore of the frozen lake, on the stone with the red mark. Maybe the water will carry it to him."')])}
   if(!F.kq_carm_left)return say([L(C,'Chillka!','¡La carta!','The letter!'),N('«En el lago helado, en la piedra de la marca roja. Anda, anda.»','"At the frozen lake, on the stone with the red mark. Go, go."')]);
@@ -11517,7 +11517,7 @@ function kqCarmenTalk(){const F=S.flags,C='Carmen Lienkura';
         N('Carmen se tapa la cara con las manos y se ríe. «Y abajo decía algo más chico, ¿no? "En el próximo juego". Entonces lo voy a esperar.»','Carmen covers her face with her hands and laughs. "And underneath it said something smaller, didn\'t it? \'In the next game.\' Then I will wait for him."'),
         N('Te da küla mari (30) ngülliw y un lawen. «Por llevar la carta. No le cuentes a nadie.»','She gives you küla mari (30) ngülliw and a lawen. "For carrying the letter. Don\'t tell anyone."')])},true);
     ask()})}
-MAPS.k_lof.ents.push({id:'kq_carmen',kind:'npc',look:'carmen',fem:1,x:12,y:4,dir:'down',fixed:1,talk:()=>kqCarmenTalk(),bub:['Pürümpürmkey ñi piwke...','Mari mari.']});
+MAPS.k_lof.ents.push({id:'kq_carmen',kind:'npc',look:'carmen',fem:1,x:12,y:4,dir:'down',fixed:1,talk:()=>kqCarmenTalk(),bub:['Pürümpürümkey ñi piwke...','Mari mari.']});
 /* the stone with the red mark, on the shore of the frozen lake */
 MAPS.k_lafken.rows=MAPS.k_lafken.rows.map((r,y)=>y===11?r.slice(0,13)+'x'+r.slice(14):r);MAPS.k_lafken.pickStyle='kqword';
 KQ_PICK['k_lafken:13,11']='carm';

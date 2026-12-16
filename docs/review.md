@@ -849,7 +849,7 @@ Her role: she recorded the old people of the lof on cassette when she was young;
 | Allkütunge. | Escucha. | after the quest |
 
 ## Dec 16 · Carmen Lienkura, in Pukem's lof (src/kuymore.js, kqCarmenTalk)
-Her opening speech is Brandon's, shown untranslated, exactly as he wrote it: «Feychi dewmafilu fachi awkantun kimnielafiñ petu. Feymu mülepan kuyfi mew ñi kintuafiel faw püle tati. "'Na küme lonko nierkey" pikeenew kom pu che. "Ñi nge ta lafken kechiley" pingeken tati. Müley ñi kimnieafiel. Müle ñi leliñmayafiel feychi nge... Re rakiduamfiel mew müten, pürümpürmkey ñi piwke.» (Possible typos kept as written: «Müle ñi leliñmayafiel» (Müley?), «pürümpürmkey» (pürümpürümkey?).)
+Her opening speech is Brandon's, shown untranslated, exactly as he wrote it: «Feychi dewmafilu fachi awkantun kimnielafiñ petu. Feymu mülepan kuyfi mew ñi kintuafiel faw püle tati. "'Na küme lonko nierkey" pikeenew kom pu che. "Ñi nge ta lafken kechiley" pingeken tati. Müley ñi kimnieafiel. Müley ñi leliñmayafiel feychi nge... Re rakiduamfiel mew müten, pürümpürümkey ñi piwke.» (Dec 16: Müley and pürümpürümkey confirmed by Brandon.)
 The mini quest's lines (drafted by Claude, not yet checked):
 | Mapudungun | Spanish | note |
 |---|---|---|
