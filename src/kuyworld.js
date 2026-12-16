@@ -261,14 +261,15 @@ function kyPlayFilm(src,done){
   let fin=false;const end=()=>{if(fin)return;fin=true;try{v.pause()}catch(e){}ov.remove();mode='map';done()};
   const ov=document.createElement('div');ov.id='kyfilm';ov.style.cssText='position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center';
   const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.style.cssText='width:100%;height:100%;object-fit:contain;background:#000';
-  for(const u of [src,'../www/'+src]){const so=document.createElement('source');so.src=u;so.type='video/mp4';v.appendChild(so)}
+  const vq=window.KEWUN_BUILD&&!/BUILD_ID/.test(window.KEWUN_BUILD)?'?v='+encodeURIComponent(window.KEWUN_BUILD):'';   // Dec 15: never an old film cached against new subtitles
+  for(const u of [src+vq,'../www/'+src+vq]){const so=document.createElement('source');so.src=u;so.type='video/mp4';v.appendChild(so)}
   v.lastElementChild.addEventListener('error',end);v.addEventListener('ended',end);
   const sk=document.createElement('button');sk.textContent=((S&&S.gloss==='en')||LANG==='en')?'Skip ▶':'Saltar ▶';
   sk.style.cssText='position:absolute;right:14px;bottom:14px;padding:8px 14px;font:600 14px sans-serif;color:#f3ead2;background:rgba(0,0,0,.55);border:1px solid rgba(243,234,210,.5);border-radius:6px;opacity:.75';
   sk.onclick=e=>{e.stopPropagation();end()};
   const cues=KY_FILM_SUBS[src];let sb=null;
   if(cues&&!(S&&S.nogloss)){const en=((S&&S.gloss)||LANG)==='en';sb=document.createElement('div');
-    sb.style.cssText='position:absolute;left:8%;right:8%;bottom:5%;text-align:center;font:600 clamp(14px,2.6vw,24px)/1.35 Georgia,serif;color:#f3ead2;text-shadow:0 0 4px #000,0 2px 3px #000;background:rgba(0,0,0,.45);padding:.25em .7em;border-radius:6px;left:50%;right:auto;transform:translateX(-50%);max-width:84%;pointer-events:none;transition:opacity .4s;opacity:0';
+    sb.style.cssText='position:absolute;left:8%;right:8%;bottom:2.5%;text-align:center;font:600 clamp(10px,min(3.2vh,1.7vw),19px)/1.3 Georgia,serif;color:#f3ead2;text-shadow:0 0 4px #000,0 2px 3px #000;background:rgba(0,0,0,.5);padding:.15em .6em;border-radius:5px;left:50%;right:auto;transform:translateX(-50%);max-width:min(92%,62em);pointer-events:none;transition:opacity .4s;opacity:0';
     let cur=-1;const tick=()=>{if(fin)return;const tt=v.currentTime;let k=-1;for(let j=0;j<cues.length;j++)if(tt>=cues[j][0]&&tt<cues[j][1]){k=j;break}
       if(k!==cur){cur=k;if(k>=0){sb.textContent=cues[k][en?3:2];sb.style.opacity='1'}else sb.style.opacity='0'}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
   ov.appendChild(v);if(sb)ov.appendChild(sb);ov.appendChild(sk);document.body.appendChild(ov);$('title').style.display='none';
