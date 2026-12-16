@@ -258,6 +258,12 @@ function kx2Pieces(s){const L=[],R=(x0,y0,x1,y1)=>L.push(c=>c.rect(x0*s,y0*s,(x1
   for(const sd of [-1,1]){const P=kx2Arm(sd);L.push(c=>{c.moveTo((P[0][0]+P[0][2])*s,(P[0][1]+P[0][3])*s);for(const p of P)c.lineTo((p[0]+p[2])*s,(p[1]+p[3])*s);
     for(let i=P.length-1;i>=0;i--){const p=P[i];c.lineTo((p[0]-p[2])*s,(p[1]-p[3])*s)}c.closePath()})}
   return L}
+const KXBI={};if(typeof KXBODY!=='undefined')for(const k of ['body','glow']){const i=new Image();i.onload=()=>{if(typeof CUR!=='undefined'&&CUR==='kx2'&&KX.cell&&kxReady())KX.body=[0,1,2].map(kxPaintBody)};i.src=KXBODY[k];KXBI[k]=i}
+/* the bronze bands (the handholds) again, over the painting: every sixth course, as kxPaintBody draws them */
+function kx2Bands(c0,mask){const C=KX.cell,w=M.w,h=M.h;if(!(kxReady()&&KXA.bronze))return;const bz=KXA.bronze,[cv,c]=mk(mask.width,mask.height);
+  for(let y=2;y<h;y+=6)for(let x=0;x<w;x++){if(!C[y][x]||((x<=4||x>=28)&&y>=Math.ceil(KX2HAND.top)))continue;const X=x*T,Y=y*T+3,sx=(x*T)%(bz.width-T);
+    c.drawImage(bz,sx,0,T,bz.height,X,Y-1,T,bz.height);c.fillStyle='rgba(0,0,0,.4)';c.fillRect(X,Y-1+bz.height,T,2)}
+  c.globalCompositeOperation='destination-in';c.drawImage(mask,0,0);c0.drawImage(cv,0,0)}
 /* Dec 16 (2): the anatomy carved into the stone and its volume: collarbones, the deltoid, the pectorals, the sternum,
    the abdomen; light from the upper left, the body's sides and the arms' undersides in shadow */
 function kx2Anatomy(c,W,H,mask){const s=T,[cv,g]=mk(W,H),P=(x,y)=>[x*s,y*s];
@@ -300,7 +306,14 @@ kx2Reshape();
 {const _pb=kxPaintBody;kxPaintBody=function(f){const cv=_pb.apply(this,arguments);if(CUR!=='kx2')return cv;const c=cv.getContext('2d');
   // the body trimmed to its curve, then its rim: moonlight along the top and left of every edge, shadow below and right
   const W=cv.width,H=cv.height,mask=kx2Mask(W,H,T);c.save();c.globalCompositeOperation='destination-in';c.drawImage(mask,0,0);c.restore();
-  kx2Anatomy(c,W,H,mask);
+  if(KXBI.body&&KXBI.body.naturalWidth){   // Dec 16: Gemini's painting of her body over the game's stone, trimmed to the silhouette;
+    // its neck stops at 9.3 tiles, so it fades into the game's stone above; the violet seams beat with the tower's heart; the bronze bands on top
+    const [b,g]=mk(W,H);g.drawImage(KXBI.body,0,0,W,H);g.globalCompositeOperation='destination-in';
+    const gr=g.createLinearGradient(0,9.35*T,0,10.4*T);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'#000');g.fillStyle=gr;g.fillRect(0,0,W,H);g.drawImage(mask,0,0);
+    c.drawImage(b,0,0);
+    if(KXBI.glow&&KXBI.glow.naturalWidth){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=[.25,.6,1][f%3];c.drawImage(KXBI.glow,0,0,W,H);c.restore()}
+    kx2Bands(c,mask)}
+  else kx2Anatomy(c,W,H,mask);
   const edge=(dx,dy,col)=>{const [e,g]=mk(W,H);g.drawImage(mask,0,0);g.globalCompositeOperation='destination-out';g.drawImage(mask,dx,dy);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,W,H);c.drawImage(e,0,0)};
   edge(2,2,'rgba(170,176,215,.6)');edge(-2,-2,'rgba(0,0,8,.65)');   // moonlight on the top and left of every edge, shadow on the bottom and right
   if(KXFI.left&&KXFI.left.naturalWidth&&KXFI.right&&KXFI.right.naturalWidth)for(const [im,x0] of [[KXFI.left,0],[KXFI.right,28]]){
