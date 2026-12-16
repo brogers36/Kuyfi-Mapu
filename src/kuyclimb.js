@@ -179,7 +179,7 @@ function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk
   KX.cx=cx;KX.cy=cy;KX.hx=hx;
   /* Dec 16 (speed): the layers are drawn again only when something in them changed (the camera, the heartbeat, the paintings
      arriving); standing still costs nothing */
-  const bt0=typeof kxBeat==='function'?kxBeat():wf,B2p=kx2Body2(),G2p=kxGhost2(),key=[cx,cy,hx,bt0,KX.n,CUR,!!B2p,!!G2p,KX.b2&&KX.b2.f.length,KX.ghost?1:0].join(',');
+  const bt0=typeof kxBeat==='function'?kxBeat():wf,B2p=kxLite()?null:kx2Body2(),G2p=kxLite()?null:kxGhost2(),key=[cx,cy,hx,bt0,KX.n,CUR,!!B2p,!!G2p,KX.ghost?1:0,kxLite()?1:0].join(',');
   if(!KX.key)KX.key=[];if(KX.key[0]!==key){KX.key[0]=key;const on2=!!(B2p||G2p);
   s.clearRect(vx,cy,vw,LH);if(!on2)s.drawImage(KX.body[bt0],vx,cy,vw,LH,vx,cy,vw,LH);   // Dec 16: the cracks glow on the tower's heartbeat (src/kuyclimblive.js); with the 2x layer on, the 1x layer is only the sky
   /* the stone turns away from you: dark toward both edges, a little moonlight left of the middle */
@@ -195,9 +195,11 @@ function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk
   /* Dec 16: the 2x layer for the 2x screen, in every section: the body (kx2: drawn at 2x; elsewhere the 1x stone doubled), the painted
      body behind it at 2x, then the 1x layer doubled beneath for the sky */
   {const B2=B2p,G2=G2p;KX.s2on=on2;if(on2){if(!KX.scr2||KX.scr2[0][0].width!==mw*2||KX.scr2[0][0].height!==mh*2){const one=mk(mw*2,mh*2);KX.scr2=[one,one,one];KX.key=[]}
-    const s2=KX.scr2[wf][1],src=B2?(B2[bt0]||B2[0]):KX.body[bt0];
+    const s2=KX.scr2[wf][1],src=B2?(B2.whole?B2.st:(B2[bt0]||B2[0])):KX.body[bt0];
     s2.setTransform(1,0,0,1,0,0);s2.globalCompositeOperation='source-over';s2.clearRect(vx*2,cy*2,vw*2,LH*2);s2.imageSmoothingEnabled=false;
     if(B2)s2.drawImage(src,vx*2,cy*2,vw*2,LH*2,vx*2,cy*2,vw*2,LH*2);else s2.drawImage(src,vx,cy,vw,LH,vx*2,cy*2,vw*2,LH*2);
+    if(B2&&B2.whole&&KXBI.glow2&&KXBI.glow2.naturalWidth){const q=KXBI.glow2.naturalWidth/(mw*2);s2.save();s2.globalCompositeOperation='lighter';s2.globalAlpha=[.25,.6,1][bt0%3];
+      s2.drawImage(KXBI.glow2,vx*2*q,cy*2*q,vw*2*q,LH*2*q,vx*2,cy*2,vw*2,LH*2);s2.restore();}
     s2.save();s2.globalCompositeOperation='source-atop';s2.setTransform(2,0,0,2,0,0);s2.fillStyle=g;s2.fillRect(vx,cy,vw,LH);s2.restore();   // only the stone is there yet
     s2.globalCompositeOperation='destination-over';if(G2)s2.drawImage(G2,vx*2,cy*2,vw*2,LH*2,vx*2,cy*2,vw*2,LH*2);
     else{const gh=kxGhost();if(gh)s2.drawImage(gh,vx,cy,vw,LH,vx*2,cy*2,vw*2,LH*2)}
@@ -290,7 +292,9 @@ function kx2NeckFill(c,k,mask){const im=KXBI.body2;if(!(KX2WHOLE&&im&&im.natural
   for(let i=0,top=y0;top>-hh;i++,top-=hh){g.save();if(i%2===0){g.translate(0,(top-hh/2)*t);g.scale(1,-1);g.translate(0,-(top-hh/2)*t)}
     g.drawImage(im,15*q,y0*q,3*q,hh*q,15*t,(top-hh)*t,3*t,hh*t);g.restore()}
   g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0,c.canvas.width,c.canvas.height);c.drawImage(cv,0,0)}
-function kx2Paint2x(f,base){if(KX2WHOLE&&KXBI.body2&&KXBI.body2.naturalWidth){const sk=kx2StaticKey();if(!KX.k2s2||KX.k2s2.k!==sk)KX.k2s2={k:sk,cv:kx2Paint2x0(0,KX.k2s?KX.k2s.cv:base,true)};
+function kx2Static2(base){const sk=kx2StaticKey();if(!KX.k2s2||KX.k2s2.k!==sk){const cv=kx2Paint2x0(0,KX.k2s?KX.k2s.cv:base,true),c=cv.getContext('2d'),W=cv.width,H=cv.height;
+    {const [bv,bc]=mk(W/2,H/2);kx2Bands(bc,kx2Mask(W/2,H/2,T));c.imageSmoothingEnabled=false;c.drawImage(bv,0,0,W,H)}KX.k2s2={k:sk,cv}}return KX.k2s2.cv}   // Dec 16 (memory): one 2x body with its bands; the heartbeat's glow is added as it is drawn
+function kx2Paint2x(f,base){if(KX2WHOLE&&KXBI.body2&&KXBI.body2.naturalWidth){kx2Static2(base);
     const W=M.w*T*2,H=M.h*T*2,[cv,c]=mk(W,H);c.drawImage(KX.k2s2.cv,0,0);
     if(KXBI.glow2&&KXBI.glow2.naturalWidth){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=[.25,.6,1][f%3];c.drawImage(KXBI.glow2,0,0,W,H);c.restore()}
     {const [bv,bc]=mk(W/2,H/2);kx2Bands(bc,kx2Mask(W/2,H/2,T));c.imageSmoothingEnabled=false;c.drawImage(bv,0,0,W,H)}return cv}   // Dec 16 (speed): painted once, the glow and bands per frame
@@ -306,7 +310,8 @@ function kx2Paint2x0(f,base,noGlow){const W=M.w*T*2,H=M.h*T*2,[cv,c]=mk(W,H),mas
   edge(3,3,'rgba(170,176,215,.6)');edge(-3,-3,'rgba(0,0,8,.65)');
   if(!KX2WHOLE)for(const [im,x0] of [[KXBI.left2,0],[KXBI.right2,28]])if(im&&im.naturalWidth){c.save();c.filter='brightness(.58) contrast(1.15)';c.drawImage(im,x0*T*2,Math.round(KX2HAND.top*T*2));c.restore()}
   return cv}
-function kx2Body2(){if(CUR!=='kx2'||!KX.body||!(KXBI.body2&&KXBI.body2.naturalWidth))return null;
+function kx2Body2(){if(CUR!=='kx2'||!KX.body||!(KXBI.body2&&KXBI.body2.naturalWidth)||kxLite())return null;
+  if(KX2WHOLE){const st=kx2Static2(KX.body[0]);return {whole:1,st}}
   if(!KX.b2||KX.b2.src!==KX.body){const src=KX.body;KX.b2={src,f:[kx2Paint2x(0,src[0])]};   // Dec 16 (speed): the other two heartbeat frames a little later, one at a time
     const more=i=>setTimeout(()=>{if(!KX.b2||KX.b2.src!==src)return;KX.b2.f[i]=kx2Paint2x(i,src[i]);if(i<2)more(i+1)},300);more(1)}
   return KX.b2.f}
@@ -432,7 +437,7 @@ function kxGhost2(){const pi=KXGI[CUR];if(!(pi&&pi.naturalWidth))return null;if(
 const KXC={},KXQ=[];
 function kxVer(name){return [kxReady()?1:0,KXBI.body&&KXBI.body.naturalWidth?1:0,KXBI.body2&&KXBI.body2.naturalWidth?1:0,KXGI[name]&&KXGI[name].naturalWidth?1:0].join('')}
 const KXCF=['cell','body','fac','ghost','ghost2','b2','k2s','k2s2'];
-function kxCachePut(name,e){e.t=Date.now();KXC[name]=e;const ks=Object.keys(KXC);if(ks.length>3){ks.sort((a,b)=>KXC[a].t-KXC[b].t);for(const k of ks.slice(0,ks.length-3))if(k!==CUR)delete KXC[k]}}
+function kxCachePut(name,e){e.t=Date.now();KXC[name]=e;const ks=Object.keys(KXC);if(ks.length>2){ks.sort((a,b)=>KXC[a].t-KXC[b].t);for(const k of ks.slice(0,ks.length-2))if(k!==CUR)delete KXC[k]}}
 function kxSectionIn(){
   if(KX.cur&&KX.cur!==CUR&&KX.cell){const e={ver:kxVer(KX.cur)};for(const k of KXCF)e[k]=KX[k];if(e.body&&e.body.length===3&&e.body.every(Boolean))kxCachePut(KX.cur,e)}   // the section you leave, kept
   const j=KXQ.find(q=>q.name===CUR);if(j){while(j.steps.length)kxStep(j);KXQ.splice(KXQ.indexOf(j),1)}   // started ahead: finish it now
@@ -440,10 +445,10 @@ function kxSectionIn(){
   if(e&&e.ver===kxVer(CUR)&&e.cell&&e.body){for(const k of KXCF)KX[k]=e[k];e.t=Date.now()}
   else{KX.cell=kxCells();KX.body=[0,1,2].map(kxPaintBody);KX.b2=null;KX.k2s=null;KX.k2s2=null}
   KX.cur=CUR;
-  const n=M.climb;for(const k of [n+1,n-1])if(k>=1&&k<=5)kxPrebuild('kx'+k)}
+  const n=M.climb;if(n<5)kxPrebuild('kx'+(n+1))}   // Dec 16 (memory): only the section above
 function kxPrebuild(name){if(!MAPS[name]||!kxReady())return;if(KXC[name]&&KXC[name].ver===kxVer(name))return;if(KXQ.some(q=>q.name===name))return;if(name===KX.cur&&CUR===name)return;
   const e={ver:kxVer(name),body:[]},steps=['cell','fac','body0','body1','body2','ghost'];
-  if(KXGI[name]&&KXGI[name].naturalWidth)steps.push('ghost2');if(name==='kx2'&&KX2WHOLE)steps.push('b20','b21','b22');
+  if(!kxLite()&&KXGI[name]&&KXGI[name].naturalWidth)steps.push('ghost2');if(!kxLite()&&name==='kx2'&&KX2WHOLE)steps.push('st2');
   KXQ.push({name,e,steps})}
 /* one piece, built with the game looking at that section for an instant, then put back exactly as it was */
 function kxStep(j){const st=j.steps.shift(),e=j.e,name=j.name,sv={M,CUR};for(const k of KXCF)sv[k]=KX[k];sv.n=KX.n;
@@ -453,7 +458,7 @@ function kxStep(j){const st=j.steps.shift(),e=j.e,name=j.name,sv={M,CUR};for(con
     else if(/^body\d/.test(st)){const f=+st[4];e.body[f]=kxPaintBody(f);e.fac=KX.fac;e.k2s=KX.k2s}
     else if(st==='ghost'){KX.ghost=null;kxGhost();e.ghost=KX.ghost}
     else if(st==='ghost2'){e.ghost2={map:name,n:M.climb,cv:kxGhostPaint(KXGI[name],2)}}
-    else if(/^b2\d/.test(st)){const f=+st[2];if(!e.b2)e.b2={src:e.body,f:[]};KX.k2s2=e.k2s2;e.b2.f[f]=kx2Paint2x(f,e.body[f]);e.k2s2=KX.k2s2}}
+    else if(st==='st2'){KX.k2s=e.k2s;KX.k2s2=null;kx2Static2(e.body[0]);e.k2s2=KX.k2s2}}
   catch(err){j.steps.length=0;j.bad=1}
   finally{M=sv.M;CUR=sv.CUR;KX.n=sv.n;for(const k of KXCF)KX[k]=sv[k]}
   if(!j.steps.length&&!j.bad&&j.e.cell&&j.e.body.length===3)kxCachePut(name,j.e)}
@@ -463,3 +468,11 @@ setInterval(()=>{if(!KXQ.length||!kxQuiet())return;const j=KXQ[0];kxStep(j);if(!
 /* the way in: while the kuku and you talk about climbing, the section you will climb */
 {const _r=kfRaise;kfRaise=function(){if(!S.flags.ky_raised)kxPrebuild('kx1');return _r.apply(this,arguments)}}
 {const _k=kfKukuStgo;kfKukuStgo=function(){if(S.flags.ky_raised&&!S.flags.ky_done&&typeof kfStage==='function')kxPrebuild('kx'+Math.min(5,kfStage()+1));return _k.apply(this,arguments)}}
+
+/* Dec 16 (Brandon: still a 7 s freeze on his phone): on phones with little memory, or once any frame of the climb has taken
+   more than a second, the climb leaves out its 2x layers (a little softer, much lighter) for the rest of the session */
+let KXLITE=(()=>{try{return navigator.deviceMemory&&navigator.deviceMemory<=4}catch(e){return false}})();
+function kxLite(){return KXLITE}
+{let last=0;const chk=t=>{if(last&&t-last>1000&&typeof M!=='undefined'&&M&&M.climb&&mode==='map'&&!KXLITE){KXLITE=true;KX.scr2=null;KX.s2on=false;KX.ghost2=null;KX.k2s2=null;KX.key=[];
+    for(const k in KXC){KXC[k].ghost2=null;KXC[k].k2s2=null}}last=document.hidden?0:t;requestAnimationFrame(chk)};requestAnimationFrame(chk);
+  document.addEventListener('visibilitychange',()=>{last=0})}   // a hidden tab pauses the frames: that is not a freeze
