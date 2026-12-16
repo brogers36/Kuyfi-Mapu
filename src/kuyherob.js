@@ -19,6 +19,8 @@ function kyHb2(cv,look,k,dir,src){if(!kyHbOk('h2',look))return null;const key=lo
   const on=typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY,k=(typeof B!=='undefined'&&B&&(B.red>0||B.hurtT>0))?3:fr>0?(fr>=2?1:2):0;
   const cv=_cb.apply(this,arguments);
   if(on&&cv&&!cv._hd2&&typeof KYHB!=='undefined'&&KYHB.h2[look]&&GEMI.pc[look]&&GEMI.pc[look].battle){const src=GEMI.pc[look].battle[k];if(src)cv._hd2=()=>kyHb2(cv,look,k,dir,src)}
+  // Dec 15: a hero with no 2x battle sheet yet (Lienkura) was scaled up smoothly by the 2x frame and came out blurred: her pixels doubled, crisp
+  else if(on&&cv&&!cv._hd2&&typeof HDK!=='undefined'){cv._hd2=()=>{if(cv._crisp)return cv._crisp;const [o,c]=mk(cv.width*2,cv.height*2);c.imageSmoothingEnabled=false;c.drawImage(cv,0,0,cv.width*2,cv.height*2);return cv._crisp=o}}
   return cv}}
 {const tag=()=>{try{if(!KXEI.kukub||!kyHbOk('h2','kuku'))return false;KXEI.kukub.forEach((im,i)=>{if(im&&!im._hd2)im._hd2=()=>KYHBI.h2.kuku[i]});return true}catch(e){return false}};   // KXEI is declared later (src/kuymetro.js): only looked at once the page is running
   const t=setInterval(()=>{if(tag())clearInterval(t)},500);setTimeout(()=>clearInterval(t),60000)}

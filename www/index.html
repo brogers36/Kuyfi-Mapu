@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='355df07-202612152324';
+window.KEWUN_BUILD='08f917c-202612152330';
 (function(){
   let shown=0;
   const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
@@ -14980,6 +14980,8 @@ function kyHb2(cv,look,k,dir,src){if(!kyHbOk('h2',look))return null;const key=lo
   const on=typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY,k=(typeof B!=='undefined'&&B&&(B.red>0||B.hurtT>0))?3:fr>0?(fr>=2?1:2):0;
   const cv=_cb.apply(this,arguments);
   if(on&&cv&&!cv._hd2&&typeof KYHB!=='undefined'&&KYHB.h2[look]&&GEMI.pc[look]&&GEMI.pc[look].battle){const src=GEMI.pc[look].battle[k];if(src)cv._hd2=()=>kyHb2(cv,look,k,dir,src)}
+  // Dec 15: a hero with no 2x battle sheet yet (Lienkura) was scaled up smoothly by the 2x frame and came out blurred: her pixels doubled, crisp
+  else if(on&&cv&&!cv._hd2&&typeof HDK!=='undefined'){cv._hd2=()=>{if(cv._crisp)return cv._crisp;const [o,c]=mk(cv.width*2,cv.height*2);c.imageSmoothingEnabled=false;c.drawImage(cv,0,0,cv.width*2,cv.height*2);return cv._crisp=o}}
   return cv}}
 {const tag=()=>{try{if(!KXEI.kukub||!kyHbOk('h2','kuku'))return false;KXEI.kukub.forEach((im,i)=>{if(im&&!im._hd2)im._hd2=()=>KYHBI.h2.kuku[i]});return true}catch(e){return false}};   // KXEI is declared later (src/kuymetro.js): only looked at once the page is running
   const t=setInterval(()=>{if(tag())clearInterval(t)},500);setTimeout(()=>clearInterval(t),60000)}
@@ -16426,6 +16428,36 @@ MAPS.kf_torres.metroGate={x:19,y:6,w:2,to:'kf_m1',tx:28,ty:10};   // back down t
       for(let y=Y0;y<Y1;y+=4*q){c.fillStyle='rgba(90,240,255,.12)';c.fillRect(b0*T+1,y,(b1-b0+1)*T-2,q)}}
     if(M.tunnel){const g=c.createLinearGradient((x1-3)*T,0,(x1+1)*T,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,1)');c.fillStyle=g;c.fillRect((x1-3)*T,Y0,4*T,Y1-Y0)}}
   return r}}
+/* after the tower has risen (Dec 15, redrawn): the roof over the tunnel mouth is broken open. From above: a violet beam falls
+   through the hole onto the tracks, slabs and rubble lie across the rails and the platform edge, the portal frame is bent,
+   and dust rises in the light. (Before: a flat black box with a violet rectangle, at the old grain.) */
+function kmShaft(c,cx,cy,y0,y1,x1){const fx=(x1-1)*T+6-cx,Y0=y0*T-cy,H=(y1-y0+1)*T,mx=fx-10,my=Y0+H/2,t=frame/60;
+  c.save();
+  // the hole's shadow edge and the light pool on the tracks
+  let g=c.createRadialGradient(mx,my,4,mx,my,46);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.7,'rgba(0,0,0,.25)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(mx-50,my-50,100,100);
+  c.globalCompositeOperation='lighter';
+  g=c.createRadialGradient(mx,my+2,2,mx,my+2,34);g.addColorStop(0,'rgba(200,140,255,.55)');g.addColorStop(.55,'rgba(150,90,240,.22)');g.addColorStop(1,'rgba(120,60,220,0)');
+  c.fillStyle=g;c.beginPath();c.ellipse(mx,my+2,36,H/2+6,0,0,6.3);c.fill();
+  // the beam: from above the top platform edge down onto the pool, a little wavering
+  const w=26+Math.sin(t*1.3)*2;g=c.createLinearGradient(0,Y0-28,0,my+10);g.addColorStop(0,'rgba(210,160,255,.0)');g.addColorStop(.25,'rgba(210,160,255,.28)');g.addColorStop(1,'rgba(190,130,255,.12)');
+  c.fillStyle=g;c.beginPath();c.moveTo(mx-w*.6,Y0-28);c.lineTo(mx+w*.6,Y0-28);c.lineTo(mx+w,my+12);c.lineTo(mx-w,my+12);c.closePath();c.fill();
+  // dust in the light
+  for(let k=0;k<14;k++){const u=((t*0.35+k*0.137)%1),px=mx+Math.sin(k*2.3+t*.8)*w*.8,py=my+10-u*(H/2+38);c.fillStyle='rgba(235,215,255,'+(.55*(1-u)).toFixed(2)+')';c.fillRect(px,py,1,1)}
+  c.globalCompositeOperation='source-over';
+  // the portal frame, bent where the roof came down on it
+  c.save();c.translate(fx+3.5,Y0-7);c.rotate(.16);c.fillStyle='#161a24';c.fillRect(-3.5,0,7,H*.55);c.fillStyle='#3c4658';c.fillRect(-3.5,0,2,H*.55);c.restore();
+  c.save();c.translate(fx+3.5,Y0+H+5);c.rotate(-.1);c.fillStyle='#161a24';c.fillRect(-3.5,-H*.4,7,H*.4);c.fillStyle='#3c4658';c.fillRect(-3.5,-H*.4,2,H*.4);c.fillStyle='#ff3a3a';c.fillRect(-1.5,-5,3,2);c.restore();
+  // slabs and rubble: fixed shapes (the same every frame), lit from the beam's side
+  const R=[[-22,-14,9,6,.3],[-6,-18,12,7,-.2],[8,-9,10,8,.5],[-15,4,13,7,-.4],[2,10,8,6,.1],[16,16,7,5,.7],[-28,14,6,4,0],[-2,-2,7,5,.9],[12,-22,6,4,.2],[-30,-6,5,4,.4],[20,0,6,5,-.6],[-10,20,7,5,.3]];
+  for(const [dx,dy,rw,rh,a] of R){const x=mx+dx,y=my+dy*(H/48);c.save();c.translate(x,y);c.rotate(a);
+    c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(1.5,rh/2+1.2,rw/2+1,2,0,0,6.3);c.fill();
+    c.fillStyle='#1a1c26';c.beginPath();c.moveTo(-rw/2,-rh/2+1);c.lineTo(-rw/2+2,-rh/2);c.lineTo(rw/2,-rh/2+1.5);c.lineTo(rw/2-.5,rh/2);c.lineTo(-rw/2+1,rh/2-.5);c.closePath();c.fill();
+    c.fillStyle='#4a4e62';c.beginPath();c.moveTo(-rw/2+.8,-rh/2+1.2);c.lineTo(-rw/2+2.2,-rh/2+.8);c.lineTo(rw/2-.8,-rh/2+2);c.lineTo(rw/2-1.5,rh/2-1.6);c.lineTo(-rw/2+1.6,rh/2-1.4);c.closePath();c.fill();
+    c.fillStyle='rgba(200,150,255,.35)';c.fillRect(-rw/2+2,-rh/2+1,rw-4,1);   // the edge the beam catches
+    if(rw>9){c.strokeStyle='#5a3a6a';c.lineWidth=.6;c.beginPath();c.moveTo(-rw/2+3,0);c.lineTo(-1,1.2);c.lineTo(2,-.5);c.stroke()}   // a bent rebar
+    c.restore()}
+  for(let k=0;k<18;k++){const x=mx-34+((k*37)%68),y=my-H/2+((k*23)%H);c.fillStyle=k%3?'#2e3242':'#555a70';c.fillRect(x,y,k%2?1.5:1,1)}
+  c.restore()}
 {const _ko=kcOver;kcOver=function(c){const r=_ko.apply(this,arguments);if(!M||!M.indoor)return r;const cx=CAM.x,cy=CAM.y-VY;
   /* light running along the rails, away from the footbridge */
   if(M.rails){const [y0,y1,x0,x1]=M.rails;c.save();c.globalCompositeOperation='lighter';
@@ -16433,8 +16465,8 @@ MAPS.kf_torres.metroGate={x:19,y:6,w:2,to:'kf_m1',tx:28,ty:10};   // back down t
       for(const ry of [y0*T+14,(y1+1)*T-14]){const g=c.createLinearGradient(X-40,0,X,0);g.addColorStop(0,'rgba(90,240,255,0)');g.addColorStop(1,'rgba(160,250,255,.9)');c.fillStyle=g;c.fillRect(X-40,ry-cy-1,40,4)}}
     c.restore();
     /* after the tower has risen: where the tunnel mouth was, a shaft broken up through the roof, violet light falling down it */
-    if(S.flags.ky_raised){const X=(x1-4)*T-cx,Y=y0*T-cy-8,W2=5*T,H2=(y1-y0+1)*T+16;const g=c.createLinearGradient(0,Y,0,Y+H2);g.addColorStop(0,'rgba(190,120,255,.55)');g.addColorStop(1,'rgba(190,120,255,.08)');c.fillStyle='#05030a';c.fillRect(X,Y,W2,H2);c.fillStyle=g;c.fillRect(X+8,Y,W2-16,H2);
-      for(let k=0;k<9;k++){c.fillStyle='#2a2838';c.fillRect(X+((k*29)%W2),Y+H2-6-((k*7)%10),6+(k%3)*3,4+(k%2)*3)}}}
+    if(S.flags.ky_raised)kmShaft(c,cx,cy,y0,y1,x1)}
+
   /* the line map: a lit line, stations as rings, and where the names should be, nothing */
   if(M.linemap){const [lx0,ly,lw]=M.linemap,X=lx0*T-cx,Y=ly*T-cy+3,fine=typeof HDK!=='undefined'&&HDK===2;if(X>-lw*T&&X<LW){c.fillStyle='rgba(6,6,16,.92)';c.fillRect(X,Y,lw*T,11);c.strokeStyle='rgba(90,240,255,.8)';
     if(fine){c.save();c.lineWidth=.5;c.strokeRect(X+.25,Y+.25,lw*T-.5,10.5);c.strokeStyle='rgba(90,240,255,.3)';c.strokeRect(X+1.25,Y+1.25,lw*T-2.5,8.5);c.restore()}else c.strokeRect(X+.5,Y+.5,lw*T-1,10);

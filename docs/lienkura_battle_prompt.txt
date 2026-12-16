@@ -1,0 +1,18 @@
+Kuyfi Mapu · the chachay · Gemini prompts (see docs/Kuyfi_Mapu_lienkura_battle_Gemini.docx)
+
+==============================================================================
+1. battle_lienkura · Lienkura's four battle poses
+==============================================================================
+Create 16-bit, SNES-era pixel art battle sprites for a Chrono Trigger-style RPG. Match the attached ref_battle_ayelen.png exactly in finish, scale and layout: dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Lienkura, a young Mapuche woman, the same person as the attached ref_body_lienkura.png: long straight black hair to the waist, a silver trarilonko (a band of small silver plates) across her forehead, a light sky-blue küpam (a dress to below the knees), a pale blue shawl (ikülla) over her shoulders, a green woven trariwe (sash) tied at the waist with its ends hanging, a small silver trapelakucha on her chest, brown leather shoes. Copy her face, colours and clothes exactly.
+
+Draw ONE row of four poses, left to right, every one FACING LEFT (she faces the enemies on the left side of the screen), as in ref_battle_ayelen.png:
+1. ready: a fighting stance, knees bent, fists up.
+2. strike: a punch thrown forward to the left, the back leg pushing.
+3. call: both arms raised high, open hands, face lifted, as she calls a word of power.
+4. hurt: struck, leaning back, one knee buckling, eyes squeezed shut.
+The hair, shawl and sash ends move with each pose.
+
+Layout: four equal cells side by side on one wide image (about 1360 wide and 340 tall, the same as the reference), one pose centred in each cell, all four at the SAME scale and standing on the same ground line; the ready pose is the height of Ayelen's ready pose in the reference.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no effects, no text, no cell borders. Nothing may touch the edge of the image or cross into another cell.
