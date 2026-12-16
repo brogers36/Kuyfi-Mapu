@@ -14,6 +14,6 @@ for i in range(1, 6):
     stone = ~((lay[..., 0] > 200) & (lay[..., 2] > 200) & (lay[..., 1] < 90))
     stone = np.array(Image.fromarray((stone * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))) > 0
     im = KS.key_out(src); a = np.array(im); a[stone, 3] = 0
-    im = Image.fromarray(a, 'RGBA').resize((src.width // 3, src.height // 3), Image.LANCZOS)
+    im = Image.fromarray(a, 'RGBA').resize((src.width * 2 // 3, src.height * 2 // 3), Image.LANCZOS)   # Dec 16: kept at 2x (the climb's 2x layer); 1x draws it scaled down
     b = io.BytesIO(); im.save(b, 'PNG'); out['kx%d' % i] = 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode(); print(i, im.size, len(b.getvalue()))
 open(OUT, 'w').write('/* built by tools/kuyfi_ghost.py: the rest of her body behind each section of the climb */\nconst KXGHOST=' + json.dumps(out) + ';\n')
