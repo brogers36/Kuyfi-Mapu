@@ -3,7 +3,7 @@
 whispers, the lunge boom at 16.6, white smash at 19.2) | 19.6-27.2 the wake (silence, slowing heart,
 rain outside, breath) | 27.2-47.6 the cards (dark pad, wind) | 47.6-53.8 the title (kultrun, warm pad)."""
 import numpy as np,wave
-SR=44100;D=53.8;n=int(SR*D);t=np.arange(n)/SR
+SR=44100;W0=19.6;C0=W0+8.8;T0=C0+30.0;D=T0+7.4;n=int(SR*D);t=np.arange(n)/SR
 rng=np.random.default_rng(3)
 def lpf(x,a):
     import scipy.signal as sg
@@ -16,10 +16,10 @@ def env(pts):
 x=np.zeros(n)
 # the drone: a low minor dyad that breathes
 dr=(np.sin(2*np.pi*55*t)+.5*np.sin(2*np.pi*82.4*t+.3)+.3*np.sin(2*np.pi*110.6*t))*(1+.25*np.sin(2*np.pi*.4*t))
-x+=dr*env([(0,0),(1.2,.05),(3.6,.09),(6,.12),(14,.16),(16.6,.2),(19.2,.22),(19.6,0),(27.2,0),(28.5,.07),(46.5,.08),(47.6,.05),(49,.07),(52.6,0),(D,0)])
+x+=dr*env([(0,0),(1.2,.05),(3.6,.09),(6,.12),(14,.16),(16.6,.2),(19.2,.22),(19.6,0),(C0,0),(C0+1.3,.07),(T0-1.1,.08),(T0,.05),(T0+1.4,.07),(D-1.2,0),(D,0)])
 # rain: filtered noise, in the dream and faint outside the window after the wake
 rain=lpf(rng.standard_normal(n),.22)
-x+=rain*env([(0,0),(3.6,0),(4.6,.10),(18.8,.10),(19.6,.02),(26.4,.03),(27.2,0),(D,0)])
+x+=rain*env([(0,0),(3.6,0),(4.6,.10),(18.8,.10),(19.6,.02),(C0-.8,.03),(C0,0),(D,0)])
 # the heartbeat: a dull double thump whose pace rises through the dream, then slows after the wake
 hb=np.zeros(n)
 def thump(at,amp):
@@ -33,7 +33,7 @@ while beat<19.2:
     thump(beat,amp*(.5+.9*p));thump(beat+.24-0.06*p,amp*(.35+.7*p))
     beat+=1.05-0.62*p
 beat=19.9;k=0
-while beat<26.5:
+while beat<W0+7.8:
     thump(beat,.5*np.exp(-k*.28));thump(beat+.26,.35*np.exp(-k*.28));beat+=.78+.09*k;k+=1
 x+=hb
 # whispers: band-passed noise gusts through the dream
@@ -57,21 +57,21 @@ if g0+L<n:
     x[g0:g0+L]+=(lpf(rng.standard_normal(L),.6)-lpf(rng.standard_normal(L),.2))*np.interp(tt,[0,.12,.3,.5],[0,.5,.2,0])*.5
 # breath after the wake: slow filtered swells
 br=np.zeros(n)
-for at in np.arange(20.4,26.2,1.5):
+for at in np.arange(20.4,W0+7.6,1.5):
     i0=int(at*SR);L=int(1.0*SR)
     if i0+L<n:br[i0:i0+L]+=np.hanning(L)*.3
 x+=(lpf(rng.standard_normal(n),.35)-lpf(rng.standard_normal(n),.1))*br*.2
 # the cards: a cold wind
 wind=lpf(rng.standard_normal(n),.06)*(1+.4*np.sin(2*np.pi*.17*t))
-x+=wind*env([(27.2,0),(29,.16),(46.5,.16),(48.5,.05),(D,0)])
+x+=wind*env([(C0,0),(C0+1.8,.16),(T0-1.1,.16),(T0+.9,.05),(D,0)])
 # the title: two deep kultrun strokes and a warm fifth
-for at in (47.9,48.9):
+for at in (T0+.3,T0+1.3):
     k2=t>=at;tt=t[k2]-at;dr2=np.zeros(n)
     dr2[k2]=np.sin(2*np.pi*(64-10*tt)*tt)*np.exp(-tt*5.5)*.55
     x+=dr2
 pad=(np.sin(2*np.pi*110*t)+.6*np.sin(2*np.pi*165*t)+.3*np.sin(2*np.pi*220*t))
-x+=pad*env([(48.2,0),(49.5,.05),(52,.05),(53.4,0),(D,0)])
-x*=env([(0,1),(52.8,1),(D,0)])
+x+=pad*env([(T0+.6,0),(T0+1.9,.05),(D-1.8,.05),(D-.4,0),(D,0)])
+x*=env([(0,1),(D-1,1),(D,0)])
 x=np.tanh(x*1.4)*.82
 x=x/np.max(np.abs(x))*.85
 R=np.concatenate([[0]*36,x[:-36]])
