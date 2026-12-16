@@ -25,7 +25,17 @@ function hdChar(look,dir,fr){
   if(look===heroLook()||lw)return null;   // the hero and Liwen walk nearly all the time: they wait for their walk sheets, so they never switch detail on every stop
   const q=GEMI.cc&&GEMI.cc[src],im=q&&q[d];return im&&im.complete&&im.naturalWidth?{im:dye(im,'c'+d),flip}:null}
 var HDLAST=null;   // the last 2x walk frame drawn and where (Dec 15: the palin players grip the wiño with that frame's hand)
+/* seated people at 2x (Dec 16): KYSIT (tools/kuyfi_sit.py), on their own stool; the nod comes every few seconds, each at its own time */
+const KYSITI={};
+function kySitFrames(look){if(typeof KYSIT==='undefined'||!KYSIT[look])return null;let q=KYSITI[look];
+  if(!q){q=KYSITI[look]={};for(const d in KYSIT[look])q[d]=KYSIT[look][d].map(u=>{const i=new Image();i.src=u;return i})}
+  for(const d in q)if(!q[d].every(i=>i.complete&&i.naturalWidth>0))return null;return q}
 {const _dc=drawChar;drawChar=function(c,look,x,y,dir,fr,seated){
+  if(seated&&c===lx&&HDK===2&&CT){const q=kySitFrames(look);if(q){const d=dir==='right'?'left':(q[dir]?dir:'down'),flip=dir==='right',
+      nod=((frame+x*7+y*13)%300)>255?1:0,im=q[d][nod]||q[d][0],w=im.naturalWidth/2,hh=im.naturalHeight/2,X=Math.round((x+8-w/2)*2)/2,Y=y+16-hh;
+    ell(c,x+8.5,y+15.5,8,2.6,'rgba(0,10,20,.32)');const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;
+    if(flip){c.save();c.translate(X+w,Y);c.scale(-1,1);c.drawImage(im,0,0,w,hh);c.restore()}else c.drawImage(im,X,Y,w,hh);
+    c.imageSmoothingEnabled=sm;return}}
   if(c!==lx||HDK<2||seated||!CT)return _dc.apply(this,arguments);
   const h=hdChar(look,dir,fr|0);if(!h)return _dc.apply(this,arguments);
   const iw=h.im.naturalWidth||h.im.width,ih=h.im.naturalHeight||h.im.height,w=iw/2,hh=ih/2,X=Math.round((x+8-w/2)*2)/2,Y=y+16-hh;
@@ -180,4 +190,4 @@ const KY_PORT_SHEET=new Set(['carmen']);
   const sh=Math.round((ih-top)*.5),k=38/sh,sw=44/k,cx=(x0+x1)/2;   // the upper half of the figure fills the frame
   c.imageSmoothingEnabled=false;c.drawImage(im,cx-sw/2,top,sw,sh,0,2,44,38);return PORT[key]=cv}}
 // the frames are decoded on first use; the portrait can be asked for before the face is ever drawn, so decode these early
-setTimeout(()=>{if(typeof KYOW!=='undefined')for(const k of ['carmen','wentelao','nawel','palinA','palinA2','palinB','palinB2'])kyOwFrames(k)},1500);
+setTimeout(()=>{if(typeof KYOW!=='undefined')for(const k of ['carmen','wentelao','nawel','palinA','palinA2','palinB','palinB2'])kyOwFrames(k);kySitFrames('elder')},1500);
