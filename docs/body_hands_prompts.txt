@@ -1,0 +1,20 @@
+Kuyfi Mapu · the tower's body (the arm section of the climb) · Gemini prompts (see docs/Kuyfi_Mapu_body_hands_Gemini.docx)
+
+==============================================================================
+1. tw_body_kx2_hands · The whole figure: body, arms, wrists and hands
+==============================================================================
+Paint over the attached image ref_body_hands_silhouette. Keep the image EXACTLY the same size and keep the flat #FF00FF magenta background exactly as it is. Paint ONLY inside the grey shape and fill all of it, edge to edge, so that the painted figure has the same outline as the grey shape.
+The grey shape is the front of a colossal stone woman, the tower in the attached ref_tower_whole, seen straight on from the front and flat, as someone climbing up her chest would see her: her neck, shoulders, torso, both arms and both HANDS, all in ONE continuous piece of stone. Use the attached ref_body_hands_guide to know which part is which (its white words and arrows are only labels: do not draw them).
+Match the finish of the attached ref_previous_body exactly (the same stone, the same slabs with dark seams, the same clean violet light in about one seam in four, the same moonlight from the top left, the same detailed hand-painted pixel-art finish with crisp dark outlines), and the hands of ref_tw_fist_left and ref_tw_fist_right.
+The body is the same as in ref_previous_body: the neck running up off the top edge and flaring into sloping shoulders; the same gold and violet breastplate with the meander pattern over the upper chest; pronounced rounded deltoids; strong rounded biceps; defined abdominal plates below the breastplate; a narrow waist and slightly wider hips; below the hips a column of plain stone slabs as wide as the stem, running on down off the bottom edge.
+THE ARMS AND HANDS ARE ONE PIECE: each arm goes out and down from the shoulder, bends slightly at the elbow, and its forearm continues without any break into the wrist. Around each wrist sits a wide bronze cuff carved with the meander (as in ref_tw_fist_left and ref_tw_fist_right), wrapped AROUND the stone of the wrist, with the same stone visibly continuing above and below it. Below the cuff, the hand hangs straight down, the back of the hand toward us, the fingers pointing down:
+- The hand on the LEFT of the image GRIPS: its fingers are curled under like a claw, as in ref_tw_fist_left.
+- The hand on the RIGHT of the image is OPEN: the long stone fingers spread and hanging, each joint a separate slab, as in ref_tw_fist_right.
+The slabs of the forearm, the wrist and the back of the hand must line up and flow into each other, with the same light on them, so nothing looks cut off or stuck on.
+No bronze bands across the body (the game adds its own), no face, no head, no clothes other than the breastplate and the two cuffs, no sky, no city, no shadow on the background, no text.
+
+==============================================================================
+2. tw_body_kx2_hands (fix the outline) · Only if Gemini changed the outline
+==============================================================================
+Edit the attached drawing (the stone figure Gemini drew from ref_body_hands_silhouette). Keep the painting itself exactly as it is: the same stone, slabs, violet seams, breastplate, cuffs, hands, light and finish.
+Change ONLY its outline so that it matches the grey shape in the attached ref_body_hands_silhouette exactly, at exactly the same size and position: wherever the drawing goes outside the grey shape, replace that part with flat #FF00FF magenta; wherever the grey shape is not covered, extend the stone to cover it, continuing the slabs and light. The neck must run up off the top edge and the stem off the bottom edge, as in the grey shape. No bronze bands, no text.
