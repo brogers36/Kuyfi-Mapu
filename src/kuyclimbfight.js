@@ -133,7 +133,7 @@ function kxfStoneEvent(go){const en=typeof enL==='function'&&enL();const o=KXF_O
    right: you press flat to the stone and the gust passes. One wrong: it tears you loose and throws you five steps
    down the body (a heart, never the last). Roots from the hero's own kit (amu-, küpa-) and the rings' oath verbs.
    ============================================================ */
-const KXG={t:0,next:1500,on:0};
+const KXG={t:0,next:900,on:0};   // Dec 16: gusts come about twice as often (more review)
 function kxwQs(){const pick=a=>a[Math.floor(Math.random()*a.length)],sh=a=>a.slice().sort(()=>Math.random()-.5);
   const V=[['amu','ir','go',['voy','vas','va','vamos los dos','vamos'],['go','go','goes','the two of us go','we go']],['küpa','venir','come',['vengo','vienes','viene','venimos los dos','venimos'],['come','come','comes','the two of us come','we come']]];
   const PER=[['Iñche','n','yo','I'],['Eymi','ymi','tú','you'],['Fey','y','él, ella','he, she'],['Iñchiu','yu','nosotros dos','we two'],['Iñchiñ','iñ','nosotros','we']];
@@ -145,12 +145,19 @@ function kxwQs(){const pick=a=>a[Math.floor(Math.random()*a.length)],sh=a=>a.sli
       why:['Al juramento se le contesta con -pe: «'+r+'pe».','The oath is answered with -pe: "'+r+'pe".']}};
   const neg=()=>{const v=pick(V);return {q:{m:'Iñche ___',es:'«Yo no '+(v[0]==='amu'?'fui':'vine')+'.»',en:'"I did not '+v[2]+'."'},o:sh([[v[0]+'lan','no '+(v[0]==='amu'?'fui':'vine'),'I did not '+v[2]],[v[0]+'n',v[0]==='amu'?'fui':'vine','I '+(v[0]==='amu'?'went':'came')],[v[0]+'an',v[0]==='amu'?'iré':'vendré','I will '+v[2]]]).map(q=>({m:q[0],v:q[0],g:S.hints?G({es:q[1],en:q[2]}):''})),a:v[0]+'lan',
       why:['-la- es «no»: '+v[0]+'-la-n.','-la- is "not": '+v[0]+'-la-n.']}};
-  const kinds=sh([person,oath,neg]);return [kinds[0](),kinds[1]()]}
+  /* Dec 16 (Brandon: more gusts, to review more): the kuku's lesson at the foot of the tower, and the future -a- */
+  const cap=t=>t[0].toUpperCase()+t.slice(1);
+  const impv=()=>{const it=[['pürange','sube (tú)','climb (you)','-nge: tú solo','-nge: you alone'],['pürayu','subamos los dos','let\'s climb, the two of us','-yu: los dos','-yu: the two of you'],['püraiñ','subamos todos','let\'s all climb','-iñ: tres o más','-iñ: three or more']],a=pick(it);
+    return {q:{m:'___!',es:'«¡'+cap(a[1])+'!»',en:'"'+cap(a[2])+'!"'},o:sh(it).map(q=>({m:q[0],v:q[0],g:S.hints?G({es:q[1],en:q[2]}):''})),a:a[0],why:[a[0]+' · '+a[3]+'.',a[0]+' · '+a[4]+'.']}};
+  const fut=()=>{const v=pick(V),f=v[0]==='amu'?['iré','fui','no fui','I will go','I went','I did not go']:['vendré','vine','no vine','I will come','I came','I did not come'];
+    return {q:{m:'Iñche ___',es:'«Yo '+f[0]+'.»',en:'"'+f[3]+'."'},o:sh([[v[0]+'an',f[0],f[3]],[v[0]+'n',f[1],f[4]],[v[0]+'lan',f[2],f[5]]]).map(q=>({m:q[0],v:q[0],g:S.hints?G({es:q[1],en:q[2]}):''})),a:v[0]+'an',
+      why:['-a- es el futuro: '+v[0]+'-a-n.','-a- is the future: '+v[0]+'-a-n.']}};
+  const kinds=sh([person,oath,neg,impv,fut]);return [kinds[0](),kinds[1]()]}
 function kxwBlow(){const F=S.flags;KX.inv=90;KX.flash=16;S.hp=Math.max(1,S.hp-HPQ);sfx('hurt');
   let ty=P.y;for(let k=0;k<5;k++){const ny=ty+1;if(ny<M.h&&WALK.has(grid[ny][P.x])&&!ents.some(e=>e.x===P.x&&e.y===ny&&!(e.flag&&S.flags[e.flag])))ty=ny;else break}
   if(ty!==P.y){P.ox=P.x;P.oy=P.y;P.y=ty;P.t=0;P.moving=true;P.spd=.14}}
 function kxwGust(){KXG.on=1;sfx('swirl');const qs=kxwQs();let i=0;
-  const done=ok=>{KXG.on=0;KXG.t=0;KXG.next=1800+Math.floor(Math.random()*2400);
+  const done=ok=>{KXG.on=0;KXG.t=0;KXG.next=1000+Math.floor(Math.random()*1300);
     if(ok)return say([N('Te pegas a la piedra con todo el cuerpo. La ráfaga pasa por encima, y se va.','You press yourself flat to the stone. The gust goes over you, and away.')]);
     kxwBlow();say([N('La ráfaga te arranca de la piedra y te lanza cuesta abajo por el cuerpo de la torre, hasta que unos dedos encuentran una grieta.','The gust tears you off the stone and throws you down the tower\'s body, until your fingers find a crack.')])};
   const ask=()=>{const q=qs[i];choose(q.q,q.o,v=>{if(v===null)v='';
@@ -163,7 +170,7 @@ function kxwGust(){KXG.on=1;sfx('swirl');const qs=kxwQs();let i=0;
       // Dec 16: a gust gives warning: for a few seconds grit and pebbles skid across the stone first. Reach a bronze band
       // (every sixth course) and you grab it, and the gust passes; caught out in the open, it is the two questions.
       if(KXG.t>=KXG.next&&!KXG.warn&&S.hp>0){KXG.warn=170;sfx('swirl');if(!S.flags.kx_gustwarn){S.flags.kx_gustwarn=1;persist();say([N('La piedra bajo tus manos empieza a temblar y la arenilla corre de lado: viene una ráfaga. ¡A una banda de bronce! Agarrado al bronce, el viento no te lleva.','The stone under your hands starts to tremble and grit runs sideways: a gust is coming. Get to a bronze band! Holding the bronze, the wind cannot take you.')])}}
-      if(KXG.warn>0&&!active){KXG.warn--;if(KXG.warn===0){if(P.y%6===2&&!P.moving){KXG.t=0;KXG.next=1800+Math.floor(Math.random()*2400);sfx('block');
+      if(KXG.warn>0&&!active){KXG.warn--;if(KXG.warn===0){if(P.y%6===2&&!P.moving){KXG.t=0;KXG.next=1000+Math.floor(Math.random()*1300);sfx('block');
             if(typeof kxKuku==='function')kxKuku('Nünge!');say([N('Te aferras a la banda de bronce. La ráfaga pasa con todo, y no te mueve.','You hold fast to the bronze band. The gust goes by with all its force, and does not move you.')])}
           else if(!P.moving)kxwGust();else KXG.warn=1}}}
     if(KXG.warn>0){const c=lx,k=1-KXG.warn/170;c.save();for(let i=0;i<10+Math.round(k*30);i++){const sp=3+(i%4),y=(i*53+frame*.3)%LH,x=((frame*sp+i*131)%(LW+40))-20;

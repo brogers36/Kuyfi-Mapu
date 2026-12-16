@@ -70,3 +70,10 @@ for(const id of ['kx1','kx2','kx3','kx4','kx5'])if(MAPS[id])MAPS[id].song='kxMet
 {const _sb=startBattle;startBattle=function(party,o){
   if(/^kx[1-5]$/.test(CUR)&&!(o&&o.song))o=Object.assign({},o,{song:o&&o.boss?'kxMetalBoss':'kxMetal'});
   return _sb.call(this,party,o)}}
+
+/* Dec 16 (Brandon: "take the victory music out of all the battles in the tower except the final battle; it sounds better with the
+   continuous level music"): won on the tower, the floor's song simply goes on (after a part's own song, the floor's comes back);
+   only the crown, the last battle, keeps its fanfare */
+{const _ps=playSong;playSong=function(n){
+  if((n==='win'||n==='winS')&&typeof CUR!=='undefined'&&/^kx[1-5]$/.test(CUR)&&typeof B!=='undefined'&&B&&B.en&&!B.en.some(e=>e.t==='tw_crown'))return _ps.call(this,mapSong());
+  return _ps.apply(this,arguments)}}

@@ -864,3 +864,11 @@ The mini quest's lines (drafted by Claude, not yet checked):
 | Kura küpalelu! | ¡Una piedra viene hacia ti! | a rolling stone coming down your column (corrected by Brandon, Dec 16; was «Kura küpay!») |
 | Nünge! | ¡Agárrate! | a gust hits (or you hold the bronze through it); nü- "agarrar, tomar", imperative 2sg: check the form and whether another verb is more natural for "hold on" |
 | Fey ta tüfa. | Ese es. | the next part of the tower (its boss) comes into sight |
+
+## Tower gusts: two more kinds of question (Dec 16)
+Brandon asked for more gusts, to review more. Besides the person endings, the oath (-pe) and -la-, a gust can now ask:
+| Mapudungun | Español | English | note |
+|---|---|---|---|
+| pürange / pürayu / püraiñ | sube (tú) / subamos los dos / subamos todos | climb (you) / let's climb, the two of us / let's all climb | the kuku's lesson at the foot of the tower (kfRaise), same forms |
+| amuan / amun / amulan | iré / fui / no fui | I will go / I went / I did not go | future -a- |
+| küpaan / küpan / küpalan | vendré / vine / no vine | I will come / I came / I did not come | future -a- |
