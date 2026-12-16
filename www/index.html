@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='a47bdfa-202612162151';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='39c0d37-202612161534';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -15930,7 +15930,7 @@ function kxDrawStone(c,X,Y,o){const r=(KX.t*.21+o.ph)%6.283;
   c.strokeStyle='#0a0a10';c.lineWidth=1;c.stroke();c.fillStyle='#55556a';c.fillRect(-4,-5,5,2);
   c.strokeStyle='rgba(200,150,255,.95)';c.beginPath();c.moveTo(-3,-1);c.lineTo(0,1);c.lineTo(-1,4);c.stroke();c.restore()}
 {const _bl=buildLayers;buildLayers=function(){_bl.apply(this,arguments);if(!M||!M.climb){KX.n=0;return}
-  KX.n=M.climb;KX.cell=kxCells();KX.body=[0,1,2].map(kxPaintBody);KX.scr=[0,1,2].map(()=>mk(M.w*T,M.h*T));LAYERS=KX.scr.map(s=>s[0]);KX.hz=kxHazards();KX.inv=40;KX.flash=0}}
+  KX.n=M.climb;KX.cell=kxCells();KX.body=[0,1,2].map(kxPaintBody);{const one=mk(M.w*T,M.h*T);KX.scr=[one,one,one]}LAYERS=KX.scr.map(s=>s[0]);KX.key=[];/* Dec 16 (speed): one buffer, drawn again only when it changes */KX.hz=kxHazards();KX.inv=40;KX.flash=0}}
 /* ROUNDED LIMBS (Dec 13). Brandon: "a kind of 3d climb so the body looks like the body while you climb it".
    The part you are on is drawn as a column, not a wall. The flat map is still what you walk on, but the picture of it is
    bent round a cylinder whose middle is always under you: at the middle a tile is a tile; toward either side the stone
@@ -15954,28 +15954,31 @@ function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk
   cx=mw<=LW?-Math.floor((LW-mw)/2):Math.max(0,Math.min(mw-LW,cx));cy=mh<=VH?-Math.floor((VH-mh)/2):Math.max(0,Math.min(mh-VH,cy));
   const wf=Math.floor(frame/18)%3,s=KX.scr[wf][1],vx=Math.max(0,cx),vw=Math.min(mw-vx,LW),R=kxRad(),A=R*Math.PI/2,hx=Math.round(P.fx*T+8)-cx;
   KX.cx=cx;KX.cy=cy;KX.hx=hx;
-  s.clearRect(vx,cy,vw,LH);s.drawImage(KX.body[typeof kxBeat==='function'?kxBeat():wf],vx,cy,vw,LH,vx,cy,vw,LH);   // Dec 16: the cracks glow on the tower's heartbeat (src/kuyclimblive.js)
+  /* Dec 16 (speed): the layers are drawn again only when something in them changed (the camera, the heartbeat, the paintings
+     arriving); standing still costs nothing */
+  const bt0=typeof kxBeat==='function'?kxBeat():wf,B2p=kx2Body2(),G2p=kxGhost2(),key=[cx,cy,hx,bt0,KX.n,CUR,!!B2p,!!G2p,KX.b2&&KX.b2.f.length,KX.ghost?1:0].join(',');
+  if(!KX.key)KX.key=[];if(KX.key[0]!==key){KX.key[0]=key;const on2=!!(B2p||G2p);
+  s.clearRect(vx,cy,vw,LH);if(!on2)s.drawImage(KX.body[bt0],vx,cy,vw,LH,vx,cy,vw,LH);   // Dec 16: the cracks glow on the tower's heartbeat (src/kuyclimblive.js); with the 2x layer on, the 1x layer is only the sky
   /* the stone turns away from you: dark toward both edges, a little moonlight left of the middle */
   s.save();s.globalCompositeOperation='source-atop';const g=s.createLinearGradient(cx+hx-A,0,cx+hx+A,0);
   for(const [k,col] of [[0,'rgba(150,150,205,.5)'],[.035,'rgba(4,2,14,.8)'],[.1,'rgba(4,2,14,.62)'],[.24,'rgba(4,2,14,.28)'],[.36,'rgba(190,190,235,.1)'],[.5,'rgba(0,0,0,0)'],[.68,'rgba(4,2,14,.22)'],[.84,'rgba(4,2,14,.6)'],[1,'rgba(4,2,14,.96)']])g.addColorStop(k,col);
   s.fillStyle=g;s.fillRect(vx,cy,vw,LH);s.restore();
-  {const gh=kxGhost();if(gh){s.save();s.globalCompositeOperation='destination-over';s.drawImage(gh,vx,cy,vw,LH,vx,cy,vw,LH);s.restore()}}   // Dec 16: the rest of her body, faint, behind
+  {const gh=on2?null:kxGhost();if(gh){s.save();s.globalCompositeOperation='destination-over';s.drawImage(gh,vx,cy,vw,LH,vx,cy,vw,LH);s.restore()}}   // Dec 16: the rest of her body, faint, behind
   /* the sky, bent the other way beforehand so that it comes out straight */
   const [skv,skc]=kxTmp('sky');kxSky(skc,0,0,LW);s.save();s.globalCompositeOperation='destination-over';
-  for(let sx=Math.max(0,vx-cx);sx<Math.min(LW,vx-cx+vw);sx+=2){const th=(sx+.5-hx)/R;if(th<=-1.5707||th>=1.5707)continue;const dy=KX_BOW*(1-Math.cos(th)),k=LH/(LH+dy);s.drawImage(skv,Math.max(0,Math.min(LW-2,Math.round(hx+R*Math.sin(th))-1)),0,2,LH,cx+sx,cy+dy*k,2,LH*k)}   // two columns at a time: half the work
+  for(let sx=Math.max(0,vx-cx);sx<Math.min(LW,vx-cx+vw);sx+=4){const th=(sx+1.5-hx)/R;if(th<=-1.5707||th>=1.5707)continue;const dy=KX_BOW*(1-Math.cos(th)),k=LH/(LH+dy);s.drawImage(skv,Math.max(0,Math.min(LW-4,Math.round(hx+R*Math.sin(th))-2)),0,4,LH,cx+sx,cy+dy*k,4,LH*k)}   // two columns at a time: half the work
   s.drawImage(skv,0,0,LW,LH,cx,cy,LW,LH);   // Dec 15: and straight behind it all, so no strip beyond the bend is left black (it showed against Gemini's lit city)
   s.restore();
   /* Dec 16: the 2x layer for the 2x screen, in every section: the body (kx2: drawn at 2x; elsewhere the 1x stone doubled), the painted
      body behind it at 2x, then the 1x layer doubled beneath for the sky */
-  {const B2=kx2Body2(),G2=kxGhost2();KX.s2on=!!(B2||G2);if(KX.s2on){if(!KX.scr2||KX.scr2[0][0].width!==mw*2||KX.scr2[0][0].height!==mh*2)KX.scr2=[0,1,2].map(()=>mk(mw*2,mh*2));
-    const s2=KX.scr2[wf][1],bt=typeof kxBeat==='function'?kxBeat():wf,src=B2?B2[bt]:KX.body[bt];
-    s2.setTransform(1,0,0,1,0,0);s2.globalCompositeOperation='source-over';s2.clearRect(vx*2,cy*2,vw*2,LH*2);
-    const [tv,tc]=kxTmp2(vw*2,LH*2);tc.clearRect(0,0,tv.width,tv.height);tc.imageSmoothingEnabled=false;
-    if(B2)tc.drawImage(src,vx*2,cy*2,vw*2,LH*2,0,0,vw*2,LH*2);else tc.drawImage(src,vx,cy,vw,LH,0,0,vw*2,LH*2);
-    tc.save();tc.globalCompositeOperation='source-atop';tc.setTransform(2,0,0,2,-vx*2,-cy*2);tc.fillStyle=g;tc.fillRect(vx,cy,vw,LH);tc.restore();
-    s2.drawImage(tv,0,0,vw*2,LH*2,vx*2,cy*2,vw*2,LH*2);
+  {const B2=B2p,G2=G2p;KX.s2on=on2;if(on2){if(!KX.scr2||KX.scr2[0][0].width!==mw*2||KX.scr2[0][0].height!==mh*2){const one=mk(mw*2,mh*2);KX.scr2=[one,one,one];KX.key=[]}
+    const s2=KX.scr2[wf][1],src=B2?(B2[bt0]||B2[0]):KX.body[bt0];
+    s2.setTransform(1,0,0,1,0,0);s2.globalCompositeOperation='source-over';s2.clearRect(vx*2,cy*2,vw*2,LH*2);s2.imageSmoothingEnabled=false;
+    if(B2)s2.drawImage(src,vx*2,cy*2,vw*2,LH*2,vx*2,cy*2,vw*2,LH*2);else s2.drawImage(src,vx,cy,vw,LH,vx*2,cy*2,vw*2,LH*2);
+    s2.save();s2.globalCompositeOperation='source-atop';s2.setTransform(2,0,0,2,0,0);s2.fillStyle=g;s2.fillRect(vx,cy,vw,LH);s2.restore();   // only the stone is there yet
     s2.globalCompositeOperation='destination-over';if(G2)s2.drawImage(G2,vx*2,cy*2,vw*2,LH*2,vx*2,cy*2,vw*2,LH*2);
-    s2.imageSmoothingEnabled=false;s2.drawImage(KX.scr[wf][0],vx,cy,vw,LH,vx*2,cy*2,vw*2,LH*2);s2.globalCompositeOperation='source-over'}}
+    else{const gh=kxGhost();if(gh)s2.drawImage(gh,vx,cy,vw,LH,vx*2,cy*2,vw*2,LH*2)}
+    s2.drawImage(KX.scr[wf][0],vx,cy,vw,LH,vx*2,cy*2,vw*2,LH*2);s2.globalCompositeOperation='source-over'}}}
   const free=mode==='map'&&!active;if(free){KX.t++;if(KX.inv>0)KX.inv--}
   if(free)for(const o of KX.hz){const y=kxHzY(o);if(y<o.y0-.6||y>o.y1+.8)continue;
     if(KX.inv<=0&&Math.abs(P.fx-o.x)<.55&&Math.abs(P.fy-y)<.6&&KX.cell[Math.max(0,Math.min(M.h-1,Math.round(y)))][o.x]===1)kxHit()}
@@ -15998,7 +16001,7 @@ function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.h
     /* only the part of the frame that is the map: where the map is narrower than the screen, the frame beyond it is empty (black)
        and, bent, it showed as a dark strip beside the body (Dec 15); the straight sky behind shows there instead */
     const Lo=Math.max(0,-cx),Hi=Math.min(LW,M.w*T-cx);
-    for(let x=Math.max(X0-R+1,-4);x<Math.min(X0+R,LW+4);){const w=Math.abs(x-X0)<R*.6?4:Math.abs(x-X0)<R*.85?2:1,u0=(x-X0)/R,u1=Math.min(.9999,(x+w-X0)/R),s0=hx+R*Math.asin(u0),s1=hx+R*Math.asin(u1),um=(u0+u1)/2,dy=KX_BOW*(1-Math.sqrt(1-um*um));
+    for(let x=Math.max(X0-R+1,-4);x<Math.min(X0+R,LW+4);){const w=Math.abs(x-X0)<R*.55?16:Math.abs(x-X0)<R*.82?8:4,u0=(x-X0)/R,u1=Math.min(.9999,(x+w-X0)/R),s0=hx+R*Math.asin(u0),s1=hx+R*Math.asin(u1),um=(u0+u1)/2,dy=KX_BOW*(1-Math.sqrt(1-um*um));
       if(s1>Lo&&s0<Hi){const a=Math.max(Lo,s0),b2=Math.min(Hi,s1);if(b2-a>.2)c.drawImage(av,a*K,0,(b2-a)*K,LH*K,x+(a-s0)/(s1-s0)*w,-dy,w*(b2-a)/(s1-s0),LH+dy)}x+=w}
     if(KX.flash>0){KX.flash--;c.fillStyle='rgba(190,120,255,'+(KX.flash/14*.3)+')';c.fillRect(0,0,LW,LH)}
     kxInset(c)}catch(e){}}
@@ -16050,7 +16053,7 @@ function kx2Pieces(s,walk){const L=[],R=(x0,y0,x1,y1)=>L.push(c=>c.rect(x0*s,y0*
   for(const sd of [-1,1]){const P=kx2Arm(sd);L.push(c=>{c.moveTo((P[0][0]+P[0][2])*s,(P[0][1]+P[0][3])*s);for(const p of P)c.lineTo((p[0]+p[2])*s,(p[1]+p[3])*s);
     for(let i=P.length-1;i>=0;i--){const p=P[i];c.lineTo((p[0]-p[2])*s,(p[1]-p[3])*s)}c.closePath()})}
   return L}
-const KXBI={};if(typeof KXBODY!=='undefined')for(const k of ['body','glow','body2','glow2','left2','right2']){if(k.endsWith('2')&&k[0]!=='b'&&k[0]!=='g'){const i=new Image();i.onload=()=>{if(typeof KX!=='undefined')KX.b2=null};i.src=KXFIST[k];KXBI[k]=i;continue}const i=new Image();i.onload=()=>{KX.b2=null;if(typeof CUR!=='undefined'&&CUR==='kx2'&&KX.cell&&kxReady())KX.body=[0,1,2].map(kxPaintBody)};i.src=KXBODY[k];KXBI[k]=i}
+const KXBI={};if(typeof KXBODY!=='undefined')for(const k of ['body','glow','body2','glow2','left2','right2']){if(k.endsWith('2')&&k[0]!=='b'&&k[0]!=='g'){const i=new Image();i.onload=()=>{if(typeof KX!=='undefined')KX.b2=null};i.src=KXFIST[k];KXBI[k]=i;continue}const i=new Image();i.onload=()=>{KX.b2=null;if(typeof CUR!=='undefined'&&CUR==='kx2'&&KX.cell&&kxReady())KX.body=[0,1,2].map(kxPaintBody)};i.src=KXBODY[k];KXBI[k]=i;try{i.decode().catch(()=>{})}catch(e){}}
 /* the bronze bands (the handholds) again, over the painting: every sixth course, as kxPaintBody draws them */
 function kx2Bands(c0,mask){const C=KX.cell,w=M.w,h=M.h;if(!(kxReady()&&KXA.bronze))return;const bz=KXA.bronze,[cv,c]=mk(mask.width,mask.height);
   for(let y=2;y<h;y+=6)for(let x=0;x<w;x++){if(!C[y][x]||(KX2WHOLE?(x<=5||x>=27)&&y>=20:(x<=4||x>=28)&&y>=Math.ceil(KX2HAND.top)))continue;const X=x*T,Y=y*T+3,sx=(x*T)%(bz.width-T);
@@ -16064,19 +16067,26 @@ function kx2NeckFill(c,k,mask){const im=KXBI.body2;if(!(KX2WHOLE&&im&&im.natural
   for(let i=0,top=y0;top>-hh;i++,top-=hh){g.save();if(i%2===0){g.translate(0,(top-hh/2)*t);g.scale(1,-1);g.translate(0,-(top-hh/2)*t)}
     g.drawImage(im,15*q,y0*q,3*q,hh*q,15*t,(top-hh)*t,3*t,hh*t);g.restore()}
   g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0,c.canvas.width,c.canvas.height);c.drawImage(cv,0,0)}
-function kx2Paint2x(f,base){const W=M.w*T*2,H=M.h*T*2,[cv,c]=mk(W,H),mask=kx2Mask(W,H,T*2);c.imageSmoothingEnabled=false;c.drawImage(base,0,0,W,H);
+function kx2Paint2x(f,base){if(KX2WHOLE&&KXBI.body2&&KXBI.body2.naturalWidth){const sk=kx2StaticKey();if(!KX.k2s2||KX.k2s2.k!==sk)KX.k2s2={k:sk,cv:kx2Paint2x0(0,KX.k2s?KX.k2s.cv:base,true)};
+    const W=M.w*T*2,H=M.h*T*2,[cv,c]=mk(W,H);c.drawImage(KX.k2s2.cv,0,0);
+    if(KXBI.glow2&&KXBI.glow2.naturalWidth){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=[.25,.6,1][f%3];c.drawImage(KXBI.glow2,0,0,W,H);c.restore()}
+    {const [bv,bc]=mk(W/2,H/2);kx2Bands(bc,kx2Mask(W/2,H/2,T));c.imageSmoothingEnabled=false;c.drawImage(bv,0,0,W,H)}return cv}   // Dec 16 (speed): painted once, the glow and bands per frame
+  return kx2Paint2x0(f,base)}
+function kx2Paint2x0(f,base,noGlow){const W=M.w*T*2,H=M.h*T*2,[cv,c]=mk(W,H),mask=kx2Mask(W,H,T*2);c.imageSmoothingEnabled=false;c.drawImage(base,0,0,W,H);
   if(!(KXBI.body2&&KXBI.body2.naturalWidth))return cv;c.imageSmoothingEnabled=true;
   kx2NeckFill(c,2,mask);
   const [b,g]=mk(W,H);g.drawImage(KXBI.body2,0,0,W,H);g.globalCompositeOperation='destination-in';
   const gr=g.createLinearGradient(0,(KX2WHOLE?8.75:9.35)*T*2,0,(KX2WHOLE?9.9:10.4)*T*2);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'#000');g.fillStyle=gr;g.fillRect(0,0,W,H);g.drawImage(mask,0,0);c.drawImage(b,0,0);
-  if(KXBI.glow2&&KXBI.glow2.naturalWidth){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=[.25,.6,1][f%3];c.drawImage(KXBI.glow2,0,0,W,H);c.restore()}
-  {const [bv,bc]=mk(W/2,H/2);kx2Bands(bc,kx2Mask(W/2,H/2,T));c.imageSmoothingEnabled=false;c.drawImage(bv,0,0,W,H);c.imageSmoothingEnabled=true}
+  if(!noGlow&&KXBI.glow2&&KXBI.glow2.naturalWidth){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=[.25,.6,1][f%3];c.drawImage(KXBI.glow2,0,0,W,H);c.restore()}
+  if(!noGlow){const [bv,bc]=mk(W/2,H/2);kx2Bands(bc,kx2Mask(W/2,H/2,T));c.imageSmoothingEnabled=false;c.drawImage(bv,0,0,W,H);c.imageSmoothingEnabled=true}
   const edge=(dx,dy,col)=>{const [e,eg]=mk(W,H);eg.drawImage(mask,0,0);eg.globalCompositeOperation='destination-out';eg.drawImage(mask,dx,dy);eg.globalCompositeOperation='source-in';eg.fillStyle=col;eg.fillRect(0,0,W,H);c.drawImage(e,0,0)};
   edge(3,3,'rgba(170,176,215,.6)');edge(-3,-3,'rgba(0,0,8,.65)');
   if(!KX2WHOLE)for(const [im,x0] of [[KXBI.left2,0],[KXBI.right2,28]])if(im&&im.naturalWidth){c.save();c.filter='brightness(.58) contrast(1.15)';c.drawImage(im,x0*T*2,Math.round(KX2HAND.top*T*2));c.restore()}
   return cv}
 function kx2Body2(){if(CUR!=='kx2'||!KX.body||!(KXBI.body2&&KXBI.body2.naturalWidth))return null;
-  if(!KX.b2||KX.b2.src!==KX.body)KX.b2={src:KX.body,f:KX.body.map((b,i)=>kx2Paint2x(i,b))};return KX.b2.f}
+  if(!KX.b2||KX.b2.src!==KX.body){const src=KX.body;KX.b2={src,f:[kx2Paint2x(0,src[0])]};   // Dec 16 (speed): the other two heartbeat frames a little later, one at a time
+    const more=i=>setTimeout(()=>{if(!KX.b2||KX.b2.src!==src)return;KX.b2.f[i]=kx2Paint2x(i,src[i]);if(i<2)more(i+1)},300);more(1)}
+  return KX.b2.f}
 /* Dec 16 (2): the anatomy carved into the stone and its volume: collarbones, the deltoid, the pectorals, the sternum,
    the abdomen; light from the upper left, the body's sides and the arms' undersides in shadow */
 function kx2Anatomy(c,W,H,mask){const s=T,[cv,g]=mk(W,H),P=(x,y)=>[x*s,y*s];
@@ -16105,7 +16115,8 @@ function kx2Anatomy(c,W,H,mask){const s=T,[cv,g]=mk(W,H),P=(x,y)=>[x*s,y*s];
   for(const [cx,a] of [[14,.13],[19,.06]]){const rg=g.createRadialGradient(cx*s,15*s,0,cx*s,15*s,3.4*s);rg.addColorStop(0,'rgba(200,205,240,'+a+')');rg.addColorStop(1,'rgba(200,205,240,0)');g.fillStyle=rg;g.fillRect((cx-4)*s,11*s,8*s,8*s)}
   g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0);c.drawImage(cv,0,0)}
 /* the union of the pieces, as a mask (each piece filled on its own, so overlaps never cancel) */
-function kx2Mask(W,H,s,walk){const [cv,c]=mk(W,H);c.fillStyle='#fff';
+const KX2MK={};function kx2Mask(W,H,s,walk){const mk2=KX2WHOLE&&KXBI.body&&KXBI.body.naturalWidth?W+'x'+H+(walk?'w':''):null;if(mk2&&KX2MK[mk2])return KX2MK[mk2];const r=kx2Mask0(W,H,s,walk);if(mk2)KX2MK[mk2]=r;return r}   // Dec 16 (speed): once per size
+function kx2Mask0(W,H,s,walk){const [cv,c]=mk(W,H);c.fillStyle='#fff';
   if(KX2WHOLE&&KXBI.body&&KXBI.body.naturalWidth){c.drawImage(W>=1000?(KXBI.body2&&KXBI.body2.naturalWidth?KXBI.body2:KXBI.body):KXBI.body,0,0,W,H);c.fillRect(15*s,0,3*s,10.6*s);return cv}for(const f of kx2Pieces(s,walk)){c.beginPath();f(c);c.fill()}return cv}
 const KX2WHOLE=typeof KXBODY!=='undefined'&&!!KXBODY.walk;   // Dec 16 (2): Gemini's whole figure, arms and hands in one piece: its outline is the body
 function kx2Reshape(){const m=MAPS.kx2;if(!m||m._shaped)return;
@@ -16122,7 +16133,23 @@ function kx2Reshape(){const m=MAPS.kx2;if(!m||m._shaped)return;
 kx2Reshape();
 {const _kc=kxCells;kxCells=function(){const c=_kc.apply(this,arguments);if(CUR!=='kx2'||!M._paint)return c;
   for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(c[y][x]!==1&&M._paint[y][x]&&(KX2WHOLE||!((x<=4||x>=28)&&y>=Math.ceil(KX2HAND.top)))&&!(x===16&&(y===15||y===21)))c[y][x]=1;return c}}   // Dec 16 (2): the tiles along the curve are body, not plates standing proud
-{const _pb=kxPaintBody;kxPaintBody=function(f){const cv=_pb.apply(this,arguments);if(CUR!=='kx2')return cv;const c=cv.getContext('2d');
+{const _pb=kxPaintBody;kxPaintBody=function(f){if(CUR!=='kx2')return _pb.apply(this,arguments);
+  /* Dec 16 (speed): with Gemini's whole figure the three heartbeat frames differ only in the glow of the seams: the body is
+     painted once, and each frame is that plus its glow */
+  const sk=kx2StaticKey();if(KX2WHOLE&&KXBI.body&&KXBI.body.naturalWidth){if(!KX.k2s||KX.k2s.k!==sk)KX.k2s={k:sk,cv:kx2Static1(_pb)};
+    const W=KX.k2s.cv.width,H=KX.k2s.cv.height,[cv,c]=mk(W,H);c.drawImage(KX.k2s.cv,0,0);
+    if(KXBI.glow&&KXBI.glow.naturalWidth){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=[.25,.6,1][f%3];c.drawImage(KXBI.glow,0,0,W,H);c.restore()}
+    const [m2]=[kx2Mask(W,H,T)];kx2Bands(c,m2);return cv}
+  return kx2Paint1(_pb.apply(this,arguments),f)}}
+function kx2StaticKey(){return [CUR,KX.n,kxReady()?1:0,KXBI.body&&KXBI.body.naturalWidth?1:0,KXBI.body2&&KXBI.body2.naturalWidth?1:0].join(',')}
+/* the body without the glow: the game's stone (frame 0) under Gemini's painting, the neck continued, the rims */
+function kx2Static1(_pb){const W=M.w*T,H=M.h*T,[cv,c]=mk(W,H),mask=kx2Mask(W,H,T);c.fillStyle='#2b2936';c.fillRect(0,0,W,H);   // Dec 16 (speed): the painting covers the game's stone, so a plain dark base
+  c.save();c.globalCompositeOperation='destination-in';c.drawImage(mask,0,0);c.restore();kx2NeckFill(c,1,mask);
+  const [b,g]=mk(W,H);g.drawImage(KXBI.body,0,0,W,H);g.globalCompositeOperation='destination-in';
+  const gr=g.createLinearGradient(0,8.75*T,0,9.9*T);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'#000');g.fillStyle=gr;g.fillRect(0,0,W,H);g.drawImage(mask,0,0);c.drawImage(b,0,0);
+  const edge=(dx,dy,col)=>{const [e,g]=mk(W,H);g.drawImage(mask,0,0);g.globalCompositeOperation='destination-out';g.drawImage(mask,dx,dy);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,W,H);c.drawImage(e,0,0)};
+  edge(2,2,'rgba(170,176,215,.6)');edge(-2,-2,'rgba(0,0,8,.65)');return cv}
+function kx2Paint1(cv,f){const c=cv.getContext('2d');
   // the body trimmed to its curve, then its rim: moonlight along the top and left of every edge, shadow below and right
   const W=cv.width,H=cv.height,mask=kx2Mask(W,H,T);c.save();c.globalCompositeOperation='destination-in';c.drawImage(mask,0,0);c.restore();
   if(KXBI.body&&KXBI.body.naturalWidth){   // Dec 16: Gemini's painting of her body over the game's stone, trimmed to the silhouette;
@@ -16138,7 +16165,7 @@ kx2Reshape();
   edge(2,2,'rgba(170,176,215,.6)');edge(-2,-2,'rgba(0,0,8,.65)');   // moonlight on the top and left of every edge, shadow on the bottom and right
   if(!KX2WHOLE&&KXFI.left&&KXFI.left.naturalWidth&&KXFI.right&&KXFI.right.naturalWidth)for(const [im,x0] of [[KXFI.left,0],[KXFI.right,28]]){
     c.save();c.filter='brightness(.58) contrast(1.15)';c.drawImage(im,x0*T,Math.round(KX2HAND.top*T));c.restore()}
-  return cv}}
+  return cv}
 
 /* the arm section's ground at 2x (kx2Paint2x), drawn by the 2x screen in place of the doubled 1x layer */
 {const _hg=hdGround;hdGround=function(wf){if(typeof M!=='undefined'&&M&&M.climb&&KX.s2on&&KX.scr2&&KX.scr&&LAYERS&&LAYERS[0]===KX.scr[0][0])return KX.scr2[wf][0];return _hg.apply(this,arguments)}}
@@ -16147,7 +16174,7 @@ kx2Reshape();
    climb, a faint silhouette of the body it belongs to: for each row, the body's own width and centre, carried over the rows
    around it and never narrower than nine tiles, then smoothed, so the one-tile necks between the wide parts stand in front of
    a broad body that fades into the night. Dark stone with a faint grain, a moonlit outline, a few violet seams; once per section. */
-const KXGI={};if(typeof KXGHOST!=='undefined')for(const k in KXGHOST){const i=new Image();i.onload=()=>{if(typeof KX!=='undefined'){KX.ghost=null;KX.ghost2=null}};i.src=KXGHOST[k];KXGI[k]=i}
+const KXGI={};if(typeof KXGHOST!=='undefined')for(const k in KXGHOST){const i=new Image();i.onload=()=>{if(typeof KX!=='undefined'){KX.ghost=null;KX.ghost2=null}};i.src=KXGHOST[k];KXGI[k]=i;try{i.decode().catch(()=>{})}catch(e){}}   // Dec 16 (speed): decoded in the background, not at the first frame of the section
 function kxGhost(){if(KX.ghost&&KX.ghost.map===CUR&&KX.ghost.n===KX.n)return KX.ghost.cv;const C=KX.cell;if(!C)return null;const w=M.w,h=M.h;
   const pi=KXGI[CUR];if(pi&&pi.naturalWidth){KX.ghost={map:CUR,n:KX.n,cv:kxGhostPaint(pi,1)};return KX.ghost.cv}
   const L=[],Rr=[];for(let y=0;y<h;y++){let a=-1,b=-1;for(let x=0;x<w;x++)if(C[y][x]){if(a<0)a=x;b=x}L.push(a);Rr.push(b)}
@@ -16166,10 +16193,11 @@ function kxGhost(){if(KX.ghost&&KX.ghost.map===CUR&&KX.ghost.n===KX.n)return KX.
   KX.ghost={map:CUR,n:KX.n,cv};return cv}
 
 /* the painted rest of her body (ChatGPT), set back: darker, cooler, a little see-through; at 1x or 2x */
-function kxGhostPaint(pi,k){const W=M.w*T*k,H=M.h*T*k,[cv,c]=mk(W,H);c.filter='brightness(.62) saturate(.7) contrast(.92)';c.globalAlpha=.88;c.drawImage(pi,0,0,W,H);c.filter='none';c.globalAlpha=1;
-  c.globalCompositeOperation='source-atop';c.fillStyle='rgba(30,24,70,.22)';c.fillRect(0,0,W,H);return cv}
+function kxGhostPaint(pi,k){const W=M.w*T*k,H=M.h*T*k,[cv,c]=mk(W,H);c.globalAlpha=.88;c.drawImage(pi,0,0,W,H);c.globalAlpha=1;   // Dec 16 (speed): no canvas filter (slow on phones): darkened by a fill instead
+  c.globalCompositeOperation='source-atop';c.fillStyle='rgba(16,12,40,.46)';c.fillRect(0,0,W,H);return cv}
 function kxGhost2(){const pi=KXGI[CUR];if(!(pi&&pi.naturalWidth))return null;if(KX.ghost2&&KX.ghost2.map===CUR&&KX.ghost2.n===KX.n)return KX.ghost2.cv;
-  KX.ghost2={map:CUR,n:KX.n,cv:kxGhostPaint(pi,2)};return KX.ghost2.cv}
+  if(!KX.ghost2p||KX.ghost2p!==CUR+KX.n){const tag=CUR+KX.n;KX.ghost2p=tag;setTimeout(()=>{if(CUR+KX.n!==tag)return;KX.ghost2={map:CUR,n:KX.n,cv:kxGhostPaint(pi,2)}},400)}   // a moment after you arrive
+  return null}
 
 /* ============================================================
    SANTIAGO OF ANOTHER TIME, as a city of the future (Dec 12, later). Brandon: it "needs to look cyberpunk and
