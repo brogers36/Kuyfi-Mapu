@@ -278,7 +278,7 @@ function kx2Pieces(s,walk){const L=[],R=(x0,y0,x1,y1)=>L.push(c=>c.rect(x0*s,y0*
   for(const sd of [-1,1]){const P=kx2Arm(sd);L.push(c=>{c.moveTo((P[0][0]+P[0][2])*s,(P[0][1]+P[0][3])*s);for(const p of P)c.lineTo((p[0]+p[2])*s,(p[1]+p[3])*s);
     for(let i=P.length-1;i>=0;i--){const p=P[i];c.lineTo((p[0]-p[2])*s,(p[1]-p[3])*s)}c.closePath()})}
   return L}
-const KXBI={};if(typeof KXBODY!=='undefined')for(const k of ['body','glow','body2','glow2','left2','right2']){if(k.endsWith('2')&&k[0]!=='b'&&k[0]!=='g'){const i=new Image();i.onload=()=>{if(typeof KX!=='undefined')KX.b2=null};i.src=KXFIST[k];KXBI[k]=i;continue}const i=new Image();i.onload=()=>{KX.b2=null;if(typeof CUR!=='undefined'&&CUR==='kx2'&&KX.cell&&kxReady())KX.body=[0,1,2].map(kxPaintBody)};i.src=KXBODY[k];KXBI[k]=i;try{i.decode().catch(()=>{})}catch(e){}}
+const KXBI={};if(typeof KXBODY!=='undefined')for(const k of ['body','glow','body2','glow2','left2','right2']){if(k.endsWith('2')&&k[0]!=='b'&&k[0]!=='g'){const i=new Image();i.onload=()=>{if(typeof KX!=='undefined')KX.b2=null};i.src=KXFIST[k];KXBI[k]=i;continue}const i=new Image();i.onload=()=>{KX.b2=null;if(typeof CUR!=='undefined'&&CUR==='kx2'&&KX.cell&&kxReady())KX.body=[0,1,2].map(kxPaintBody)};i.src=KXBODY[k];KXBI[k]=i}
 /* the bronze bands (the handholds) again, over the painting: every sixth course, as kxPaintBody draws them */
 function kx2Bands(c0,mask){const C=KX.cell,w=M.w,h=M.h;if(!(kxReady()&&KXA.bronze))return;const bz=KXA.bronze,[cv,c]=mk(mask.width,mask.height);
   for(let y=2;y<h;y+=6)for(let x=0;x<w;x++){if(!C[y][x]||(KX2WHOLE?(x<=5||x>=27)&&y>=20:(x<=4||x>=28)&&y>=Math.ceil(KX2HAND.top)))continue;const X=x*T,Y=y*T+3,sx=(x*T)%(bz.width-T);
@@ -402,7 +402,7 @@ function kx2Paint1(cv,f){const c=cv.getContext('2d');
    climb, a faint silhouette of the body it belongs to: for each row, the body's own width and centre, carried over the rows
    around it and never narrower than nine tiles, then smoothed, so the one-tile necks between the wide parts stand in front of
    a broad body that fades into the night. Dark stone with a faint grain, a moonlit outline, a few violet seams; once per section. */
-const KXGI={};if(typeof KXGHOST!=='undefined')for(const k in KXGHOST){const i=new Image();i.onload=()=>{if(typeof KX!=='undefined'){KX.ghost=null;KX.ghost2=null}};i.src=KXGHOST[k];KXGI[k]=i;try{i.decode().catch(()=>{})}catch(e){}}   // Dec 16 (speed): decoded in the background, not at the first frame of the section
+const KXGI={};if(typeof KXGHOST!=='undefined')for(const k in KXGHOST){const i=new Image();i.onload=()=>{if(typeof KX!=='undefined'){KX.ghost=null;KX.ghost2=null}};i.src=KXGHOST[k];KXGI[k]=i}
 function kxGhost(){if(KX.ghost&&KX.ghost.map===CUR&&KX.ghost.n===KX.n)return KX.ghost.cv;const C=KX.cell;if(!C)return null;const w=M.w,h=M.h;
   const pi=KXGI[CUR];if(pi&&pi.naturalWidth){KX.ghost={map:CUR,n:KX.n,cv:kxGhostPaint(pi,1)};return KX.ghost.cv}
   const L=[],Rr=[];for(let y=0;y<h;y++){let a=-1,b=-1;for(let x=0;x<w;x++)if(C[y][x]){if(a<0)a=x;b=x}L.push(a);Rr.push(b)}
@@ -446,7 +446,9 @@ function kxSectionIn(){
   else{KX.cell=kxCells();KX.body=[0,1,2].map(kxPaintBody);KX.b2=null;KX.k2s=null;KX.k2s2=null}
   KX.cur=CUR;
   const n=M.climb;if(n<5)kxPrebuild('kx'+(n+1))}   // Dec 16 (memory): only the section above
-function kxPrebuild(name){if(!MAPS[name]||!kxReady())return;if(KXC[name]&&KXC[name].ver===kxVer(name))return;if(KXQ.some(q=>q.name===name))return;if(name===KX.cur&&CUR===name)return;
+/* Dec 16 (memory): the big pictures are decoded only on the way into the tower, not when the game opens */
+function kxDecode(name){const L=[KXGI[name]];if(name==='kx2')L.push(KXBI.body,KXBI.glow,...(KXLITE?[]:[KXBI.body2,KXBI.glow2]));for(const i of L)if(i&&i.decode&&!i._dec){i._dec=1;i.decode().catch(()=>{})}}
+function kxPrebuild(name){if(!MAPS[name])return;kxDecode(name);if(!kxReady())return;if(KXC[name]&&KXC[name].ver===kxVer(name))return;if(KXQ.some(q=>q.name===name))return;if(name===KX.cur&&CUR===name)return;
   const e={ver:kxVer(name),body:[]},steps=['cell','fac','body0','body1','body2','ghost'];
   if(!kxLite()&&KXGI[name]&&KXGI[name].naturalWidth)steps.push('ghost2');if(!kxLite()&&name==='kx2'&&KX2WHOLE)steps.push('st2');
   KXQ.push({name,e,steps})}
@@ -464,15 +466,25 @@ function kxStep(j){const st=j.steps.shift(),e=j.e,name=j.name,sv={M,CUR};for(con
   if(!j.steps.length&&!j.bad&&j.e.cell&&j.e.body.length===3)kxCachePut(name,j.e)}
 /* a piece every tenth of a second, only while the climb is not on screen moving */
 function kxQuiet(){if(typeof mode!=='undefined'&&mode!=='map')return true;try{const d=document.getElementById('dlg');if(d&&getComputedStyle(d).display!=='none')return true}catch(_){}return !!(typeof active!=='undefined'&&active)}
-setInterval(()=>{if(!KXQ.length||!kxQuiet())return;const j=KXQ[0];kxStep(j);if(!j.steps.length)KXQ.shift()},100);
+/* adaptive: after a slow piece, the 2x pieces are dropped and the next piece waits four times as long; after a very slow one,
+   nothing more is built ahead on this device (Dec 16: on a phone in the artifact viewer, pieces were taking seconds) */
+{let wait=0;setInterval(()=>{if(KXNOPRE||!KXQ.length||!kxQuiet())return;if(wait>0){wait-=100;return}const j=KXQ[0];
+  if(KXSPD==null)kxSpeed();if(KXLITE)j.steps=j.steps.filter(x=>x!=='ghost2'&&x!=='st2');if(!j.steps.length){KXQ.shift();return}
+  const a=performance.now();kxStep(j);const d=performance.now()-a;if(!j.steps.length)KXQ.shift();
+  if(d>300){KXLITE=true;wait=Math.min(4000,d*4)}if(d>1500){KXNOPRE=true;KXQ.length=0}},100)}
 /* the way in: while the kuku and you talk about climbing, the section you will climb */
 {const _r=kfRaise;kfRaise=function(){if(!S.flags.ky_raised)kxPrebuild('kx1');return _r.apply(this,arguments)}}
 {const _k=kfKukuStgo;kfKukuStgo=function(){if(S.flags.ky_raised&&!S.flags.ky_done&&typeof kfStage==='function')kxPrebuild('kx'+Math.min(5,kfStage()+1));return _k.apply(this,arguments)}}
 
 /* Dec 16 (Brandon: still a 7 s freeze on his phone): on phones with little memory, or once any frame of the climb has taken
    more than a second, the climb leaves out its 2x layers (a little softer, much lighter) for the rest of the session */
-let KXLITE=(()=>{try{return navigator.deviceMemory&&navigator.deviceMemory<=4}catch(e){return false}})();
-function kxLite(){return KXLITE}
-{let last=0;const chk=t=>{if(last&&t-last>1000&&typeof M!=='undefined'&&M&&M.climb&&mode==='map'&&!KXLITE){KXLITE=true;KX.scr2=null;KX.s2on=false;KX.ghost2=null;KX.k2s2=null;KX.key=[];
+let KXLITE=(()=>{try{return navigator.deviceMemory&&navigator.deviceMemory<=4}catch(e){return false}})(),KXSPD=null,KXNOPRE=false;
+/* how fast this device draws big pictures: a few full-size draws, made to finish (one pixel read back); measured once */
+function kxSpeed(){if(KXSPD!=null)return KXSPD;try{const [a,ac]=mk(512,512),[b,bc]=mk(1024,1024);ac.fillStyle='#447';ac.fillRect(0,0,512,512);ac.fillStyle='#a8f';ac.fillRect(40,40,300,300);
+  const t0=performance.now();for(let i=0;i<4;i++){bc.globalCompositeOperation=i%2?'source-atop':'source-over';bc.drawImage(a,0,0,1024,1024);bc.globalCompositeOperation='destination-in';bc.drawImage(a,i*8,0);bc.globalCompositeOperation='source-over'}
+  bc.getImageData(0,0,1,1);KXSPD=performance.now()-t0}catch(e){KXSPD=0}
+  if(KXSPD>45)KXLITE=true;return KXSPD}
+function kxLite(){if(KXSPD==null&&typeof M!=='undefined'&&M&&M.climb)kxSpeed();return KXLITE}
+{let last=0;const chk=t=>{if(last&&t-last>1000&&!KXLITE&&typeof S!=='undefined'&&S&&S.flags&&(S.flags.ky_raised||(typeof M!=='undefined'&&M&&M.climb))){   // any freeze from the plaza onKXLITE=true;KX.scr2=null;KX.s2on=false;KX.ghost2=null;KX.k2s2=null;KX.key=[];
     for(const k in KXC){KXC[k].ghost2=null;KXC[k].k2s2=null}}last=document.hidden?0:t;requestAnimationFrame(chk)};requestAnimationFrame(chk);
   document.addEventListener('visibilitychange',()=>{last=0})}   // a hidden tab pauses the frames: that is not a freeze

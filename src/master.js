@@ -148,7 +148,10 @@ function mMenu(){
     {m:en?'Learn every word':'Aprender todas las palabras',g:en?'All verb roots, for testing any fight':'Todas las raíces verbales, para probar cualquier pelea',v:'roots'},
     {m:'Lawentuwün',g:en?'Learn the self-heal word (resets its uses)':'Aprender la palabra de autocuración (reinicia sus usos)',v:'laww'},
     {m:(en?'Battles: ':'Peleas: ')+(MNOENC?(en?'off':'no'):(en?'on':'sí')),g:en?'Off: only minibosses and bosses fight':'No: solo pelean minijefes y jefes',v:'enc'},
+    ...(typeof kxLite==='function'?[{m:(en?'Tower: ':'Torre: ')+(KXLITE?(en?'light':'liviana'):(en?'sharp (2x)':'nítida (2x)')),
+      g:(en?'Speed test ':'Prueba de velocidad ')+(KXSPD==null?'—':Math.round(KXSPD)+' ms')+' · '+(navigator.deviceMemory?navigator.deviceMemory+' GB':'?')+(KXNOPRE?(en?' · building ahead off':' · sin construir antes'):'')+(en?' · tap to switch':' · toca para cambiar'),v:'tower'}]:[]),
     {m:en?'Close':'Cerrar',v:'x'}],v=>{
+    if(v==='tower'){KXLITE=!KXLITE;KX.scr2=null;KX.s2on=false;KX.ghost2=null;KX.k2s2=null;KX.key=[];return mMenu()}   // Dec 16: to compare the two on his phone
     if(v==='chk')return mCheckpoints(mMenu);
     if(v==='map')return choose({es:'¿A qué mapa?',en:'Which map?'},Object.keys(MAPS).map(k=>({m:MAPS[k].name,g:k,v:k})).concat([{m:en?'Back':'Volver',v:'x'}]),k=>{
       if(!k||k==='x')return mMenu();const m=MAPS[k];sfx('cast');loadMap(k,Math.floor(m.w/2),Math.floor(m.h/2))},true);
