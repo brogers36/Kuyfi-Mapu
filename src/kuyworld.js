@@ -250,11 +250,11 @@ const KY_FILM_SUBS={'intro.mp4':[
  [4.5,9.0,'Otra vez soñaste ese sueño.','Once again you dreamed that dream.'],
  [17.1,19.1,'¡Tú!','You!'],
  [21.6,27.0,'Despiertas. Otra vez.','You wake. Again.'],
- [28.7,35.1,'El olvido avanza. Ti Fütra Ngoyman cayó, pero el kimün y las palabras siguen desapareciendo.','Forgetting advances. Ti Fütra Ngoyman fell, but kimün and words keep disappearing.'],
- [36.0,43.0,'Nadie la ve. Pero quien conoció al Ngoymatulfe la reconoce: una fuerza maligna desconocida que roba kimün y nemül.','No one sees it. But whoever knew the Ngoymatulfe recognizes it: an unknown evil force that steals kimün and nemül.'],
- [44.2,53.0,'A este paso, el mapudungun solo existirá en el pasado. Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes.','At this rate, Mapudungun will only exist in the past. Some can already seek it only in what was written and told long ago.'],
- [53.4,57.7,'Esta vez no puedes solo.','This time you cannot do it alone.'],
- [59.6,65.0,'La lengua es poder.','Language is power.']]};
+ [28.45,35.3,'El olvido avanza. Ti Fütra Ngoyman cayó, pero el kimün y las palabras siguen desapareciendo.','Forgetting advances. Ti Fütra Ngoyman fell, but kimün and words keep disappearing.'],
+ [35.45,43.5,'Nadie la ve. Pero quien conoció al Ngoymatulfe la reconoce: una fuerza maligna desconocida que roba kimün y nemül.','No one sees it. But whoever knew the Ngoymatulfe recognizes it: an unknown evil force that steals kimün and nemül.'],
+ [43.65,52.7,'A este paso, el mapudungun solo existirá en el pasado. Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes.','At this rate, Mapudungun will only exist in the past. Some can already seek it only in what was written and told long ago.'],
+ [52.85,58.3,'Esta vez no puedes solo.','This time you cannot do it alone.'],
+ [59.3,65.4,'La lengua es poder.','Language is power.']]};
 /* the intro film plays once at the start of a new game (skippable), then the opening */
 function kyPlayFilm(src,done){
   let fin=false;const end=()=>{if(fin)return;fin=true;try{v.pause()}catch(e){}ov.remove();mode='map';done()};
@@ -267,7 +267,7 @@ function kyPlayFilm(src,done){
   sk.onclick=e=>{e.stopPropagation();end()};
   const cues=KY_FILM_SUBS[src];let sb=null;
   if(cues&&!(S&&S.nogloss)){const en=((S&&S.gloss)||LANG)==='en';sb=document.createElement('div');
-    sb.style.cssText='position:absolute;left:8%;right:8%;bottom:5%;text-align:center;font:600 clamp(14px,2.6vw,24px)/1.35 Georgia,serif;color:#f3ead2;text-shadow:0 0 4px #000,0 2px 3px #000;background:rgba(0,0,0,.45);padding:.25em .7em;border-radius:6px;left:50%;right:auto;transform:translateX(-50%);max-width:84%;pointer-events:none;transition:opacity .35s;opacity:0';
+    sb.style.cssText='position:absolute;left:8%;right:8%;bottom:5%;text-align:center;font:600 clamp(14px,2.6vw,24px)/1.35 Georgia,serif;color:#f3ead2;text-shadow:0 0 4px #000,0 2px 3px #000;background:rgba(0,0,0,.45);padding:.25em .7em;border-radius:6px;left:50%;right:auto;transform:translateX(-50%);max-width:84%;pointer-events:none;transition:opacity .4s;opacity:0';
     let cur=-1;const tick=()=>{if(fin)return;const tt=v.currentTime;let k=-1;for(let j=0;j<cues.length;j++)if(tt>=cues[j][0]&&tt<cues[j][1]){k=j;break}
       if(k!==cur){cur=k;if(k>=0){sb.textContent=cues[k][en?3:2];sb.style.opacity='1'}else sb.style.opacity='0'}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
   ov.appendChild(v);if(sb)ov.appendChild(sb);ov.appendChild(sk);document.body.appendChild(ov);$('title').style.display='none';
