@@ -182,6 +182,7 @@ function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk
   s.save();s.globalCompositeOperation='source-atop';const g=s.createLinearGradient(cx+hx-A,0,cx+hx+A,0);
   for(const [k,col] of [[0,'rgba(150,150,205,.5)'],[.035,'rgba(4,2,14,.8)'],[.1,'rgba(4,2,14,.62)'],[.24,'rgba(4,2,14,.28)'],[.36,'rgba(190,190,235,.1)'],[.5,'rgba(0,0,0,0)'],[.68,'rgba(4,2,14,.22)'],[.84,'rgba(4,2,14,.6)'],[1,'rgba(4,2,14,.96)']])g.addColorStop(k,col);
   s.fillStyle=g;s.fillRect(vx,cy,vw,LH);s.restore();
+  {const gh=kxGhost();if(gh){s.save();s.globalCompositeOperation='destination-over';s.drawImage(gh,vx,cy,vw,LH,vx,cy,vw,LH);s.restore()}}   // Dec 16: the rest of her body, faint, behind
   /* the sky, bent the other way beforehand so that it comes out straight */
   const [skv,skc]=kxTmp('sky');kxSky(skc,0,0,LW);s.save();s.globalCompositeOperation='destination-over';
   for(let sx=Math.max(0,vx-cx);sx<Math.min(LW,vx-cx+vw);sx+=2){const th=(sx+.5-hx)/R;if(th<=-1.5707||th>=1.5707)continue;const dy=KX_BOW*(1-Math.cos(th)),k=LH/(LH+dy);s.drawImage(skv,Math.max(0,Math.min(LW-2,Math.round(hx+R*Math.sin(th))-1)),0,2,LH,cx+sx,cy+dy*k,2,LH*k)}   // two columns at a time: half the work
@@ -350,3 +351,23 @@ kx2Reshape();
 
 /* the arm section's ground at 2x (kx2Paint2x), drawn by the 2x screen in place of the doubled 1x layer */
 {const _hg=hdGround;hdGround=function(wf){if(typeof M!=='undefined'&&M&&M.climb&&CUR==='kx2'&&KX.scr2&&KX.b2&&KX.scr&&LAYERS&&LAYERS[0]===KX.scr[0][0])return KX.scr2[wf][0];return _hg.apply(this,arguments)}}
+
+/* Dec 16 (Brandon: "on the skinny sections, put some faint outline of the rest of the tower's body"): behind the stone you
+   climb, a faint silhouette of the body it belongs to: for each row, the body's own width and centre, carried over the rows
+   around it and never narrower than nine tiles, then smoothed, so the one-tile necks between the wide parts stand in front of
+   a broad body that fades into the night. Dark stone with a faint grain, a moonlit outline, a few violet seams; once per section. */
+function kxGhost(){if(KX.ghost&&KX.ghost.map===CUR&&KX.ghost.n===KX.n)return KX.ghost.cv;const C=KX.cell;if(!C)return null;const w=M.w,h=M.h;
+  const L=[],Rr=[];for(let y=0;y<h;y++){let a=-1,b=-1;for(let x=0;x<w;x++)if(C[y][x]){if(a<0)a=x;b=x}L.push(a);Rr.push(b)}
+  const c0=[],h0=[];for(let y=0;y<h;y++){if(L[y]<0){c0.push(null);h0.push(0);continue}c0.push((L[y]+Rr[y]+1)/2);h0.push((Rr[y]-L[y]+1)/2)}
+  const mid=(()=>{let t=0,n=0;for(const v of c0)if(v!=null){t+=v;n++}return n?t/n:w/2})();
+  const hw=[],cc=[];for(let y=0;y<h;y++){let m=0,ct=0,cn=0;for(let k=-7;k<=7;k++){const q=y+k;if(q<0||q>=h)continue;m=Math.max(m,h0[q]*(1-Math.abs(k)/14));if(c0[q]!=null){ct+=c0[q];cn++}}
+    hw.push(Math.min(w/2+1,Math.max(4.6,m+1.2)));cc.push(cn?(ct/cn)*.5+mid*.5:mid)}
+  const sm=(a,r)=>a.map((_,y)=>{let t=0,n=0;for(let k=-r;k<=r;k++){const q=Math.max(0,Math.min(h-1,y+k));t+=a[q];n++}return t/n});
+  const H=sm(sm(hw,3),3),Cc=sm(cc,4);
+  const [cv,c]=mk(w*T,h*T),path=()=>{c.beginPath();for(let y=-1;y<=h;y++){const q=Math.max(0,Math.min(h-1,y));c.lineTo((Cc[q]-H[q])*T,(y+.5)*T)}for(let y=h;y>=-1;y--){const q=Math.max(0,Math.min(h-1,y));c.lineTo((Cc[q]+H[q])*T,(y+.5)*T)}c.closePath()};
+  path();const g=c.createLinearGradient(0,0,w*T,0);g.addColorStop(0,'rgba(22,18,36,.78)');g.addColorStop(.3,'rgba(58,54,80,.72)');g.addColorStop(.6,'rgba(44,40,64,.72)');g.addColorStop(1,'rgba(16,12,28,.8)');c.fillStyle=g;c.fill();
+  if(kxReady()&&KXA.stone){c.save();path();c.clip();c.globalAlpha=.22;c.fillStyle=c.createPattern(KXA.stone,'repeat');c.fillRect(0,0,w*T,h*T);c.restore()}
+  c.save();path();c.clip();c.lineCap='round';for(let i=0;i<w*h/14;i++){const x=kxH(i,3,91)*w*T,y=kxH(i,5,92)*h*T;c.strokeStyle='rgba(170,110,255,'+(.15+kxH(i,7,93)*.2)+')';c.lineWidth=1;c.beginPath();c.moveTo(x,y);
+    let px=x,py=y;for(let k=0;k<3;k++){px+=(kxH(i,k,94)-.5)*12;py+=4+kxH(i,k,95)*6;c.lineTo(px,py)}c.stroke()}c.restore();
+  path();c.strokeStyle='rgba(175,180,225,.6)';c.lineWidth=2;c.stroke();
+  KX.ghost={map:CUR,n:KX.n,cv};return cv}
