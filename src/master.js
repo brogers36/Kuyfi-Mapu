@@ -150,7 +150,9 @@ function mMenu(){
     {m:(en?'Battles: ':'Peleas: ')+(MNOENC?(en?'off':'no'):(en?'on':'sí')),g:en?'Off: only minibosses and bosses fight':'No: solo pelean minijefes y jefes',v:'enc'},
     ...(typeof kxLite==='function'?[{m:(en?'Tower: ':'Torre: ')+(KXLITE?(en?'light':'liviana'):(en?'sharp (2x)':'nítida (2x)')),
       g:(en?'Speed test ':'Prueba de velocidad ')+(KXSPD==null?'—':Math.round(KXSPD)+' ms')+' · '+(navigator.deviceMemory?navigator.deviceMemory+' GB':'?')+(KXNOPRE?(en?' · building ahead off':' · sin construir antes'):'')+(en?' · tap to switch':' · toca para cambiar'),v:'tower'}]:[]),
+    {m:en?'Pause report':'Informe de pausas',g:(en?'Every stall over 0.1 s since the game opened, to copy and paste into the chat':'Cada pausa de más de 0,1 s desde que se abrió el juego, para copiar y pegar en el chat')+' ('+MPERF.ev.length+')',v:'perf'},
     {m:en?'Close':'Cerrar',v:'x'}],v=>{
+    if(v==='perf')return mPerfShow();
     if(v==='tower'){KXLITE=!KXLITE;KX.scr2=null;KX.s2on=false;KX.ghost2=null;KX.k2s2=null;KX.key=[];return mMenu()}   // Dec 16: to compare the two on his phone
     if(v==='chk')return mCheckpoints(mMenu);
     if(v==='map')return choose({es:'¿A qué mapa?',en:'Which map?'},Object.keys(MAPS).map(k=>({m:MAPS[k].name,g:k,v:k})).concat([{m:en?'Back':'Volver',v:'x'}]),k=>{
@@ -176,3 +178,31 @@ function mMenu(){
   const tag=document.createElement('button');tag.id='mTag';tag.textContent='MAESTRO ▾';tag.style.cssText='position:fixed;top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));font:bold 13px monospace;color:#ffd060;background:#000c;border:1px solid #ffd06088;padding:8px 12px;border-radius:6px;z-index:99;touch-action:manipulation;cursor:pointer';
   tag.onclick=e=>{e.stopPropagation();auInit();if(S&&M)open();else mCheckpoints()};['touchstart','pointerdown','mousedown'].forEach(ev=>tag.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));document.body.appendChild(tag);
 })();
+
+/* Dec 16 (Brandon's phone froze 15 s in the tower; it never did on a computer): the master copy times itself. Every call of the
+   heavy functions that takes over 0.1 s, every frame that comes more than a quarter of a second late, and every map loaded, with
+   what the game was doing; MAESTRO menu → Informe de pausas shows it to copy into the chat. */
+const MPERF={t0:performance.now(),ev:[],busy:[]};
+{const now=()=>Math.round(performance.now()-MPERF.t0),push=e=>{MPERF.ev.push(e);if(MPERF.ev.length>400)MPERF.ev.splice(0,100)};
+  const names=['loadMap','buildLayers','renderMap','drawHUD','present','say','choose','kxStep','kxSectionIn','kxPaintBody','kxGhost','kxGhost2','kxGhostPaint','kx2Static1','kx2Static2','kx2Body2','kxFacets','kxCells','kxSpeed','kxHazards','atmos','softenGround','startBattle','battleStart','drawBattle','kyAsk'];
+  for(const n of names){const f=window[n];if(typeof f!=='function')continue;
+    window[n]=function(){const a=performance.now();MPERF.busy.push(n);try{return f.apply(this,arguments)}finally{MPERF.busy.pop();const d=performance.now()-a;
+      if(d>100)push({t:now(),k:'call',n,ms:Math.round(d),in:MPERF.busy.slice(-2).join('>'),map:typeof CUR!=='undefined'?CUR:'',mode:typeof mode!=='undefined'?mode:''});
+      if(n==='loadMap')push({t:now(),k:'map',n:String(arguments[0]),ms:Math.round(d)})}}}
+  let last=0;const tick=t=>{if(last&&!document.hidden&&t-last>250)push({t:now(),k:'frame',ms:Math.round(t-last),map:typeof CUR!=='undefined'?CUR:'',mode:typeof mode!=='undefined'?mode:''});last=document.hidden?0:t;requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  document.addEventListener('visibilitychange',()=>{last=0})}
+function mPerfText(){const nav=navigator,mem=performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576)+'/'+Math.round(performance.memory.jsHeapSizeLimit/1048576)+' MB':'?';
+  const head=['Kuyfi Mapu '+(window.KEWUN_BUILD||'')+' · pause report',
+    'device: '+nav.userAgent,'screen '+screen.width+'x'+screen.height+' dpr '+(window.devicePixelRatio||1)+' · canvas '+cv.width+'x'+cv.height+' · memory '+(nav.deviceMemory||'?')+' GB · JS heap '+mem,
+    'tower: '+(typeof KXLITE!=='undefined'?(KXLITE?'light':'sharp'):'?')+' · speed test '+(typeof KXSPD!=='undefined'&&KXSPD!=null?Math.round(KXSPD)+' ms':'not run')+(typeof KXNOPRE!=='undefined'&&KXNOPRE?' · building ahead off':'')+' · kept '+(typeof KXC!=='undefined'?Object.keys(KXC).join(','):'')+' · now '+(typeof CUR!=='undefined'?CUR:''),
+    'time(s) kind ms what'];
+  return head.concat(MPERF.ev.map(e=>(e.t/1000).toFixed(1).padStart(7)+' '+e.k.padEnd(5)+' '+String(e.ms).padStart(6)+' '+(e.k==='call'?e.n+(e.in&&e.in!==e.n?' (in '+e.in+')':'')+' · '+e.map+' '+e.mode:e.k==='map'?'→ '+e.n:e.map+' '+e.mode))).join('\n')}
+function mPerfShow(){const t=mPerfText(),o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(6,6,20,.94);display:flex;flex-direction:column;padding:12px;gap:8px';
+  const ta=document.createElement('textarea');ta.value=t;ta.readOnly=true;ta.style.cssText='flex:1;width:100%;font:11px/1.35 monospace;color:#e8ecf8;background:#101028;border:1px solid #556;padding:6px';
+  const row=document.createElement('div');row.style.cssText='display:flex;gap:8px';
+  const btn=(l,f)=>{const b=document.createElement('button');b.textContent=l;b.style.cssText='flex:1;padding:12px;font:14px sans-serif;background:#2e3a78;color:#fff;border:1px solid #8890b8;border-radius:4px';b.onclick=f;row.appendChild(b)};
+  btn(LANG==='en'?'Copy':'Copiar',()=>{ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{},()=>{})}catch(e){}});
+  btn(LANG==='en'?'Clear':'Borrar',()=>{MPERF.ev.length=0;ta.value=mPerfText()});
+  btn(LANG==='en'?'Close':'Cerrar',()=>o.remove());
+  ['touchstart','pointerdown','mousedown','keydown'].forEach(ev=>o.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+  o.appendChild(ta);o.appendChild(row);document.body.appendChild(o)}
