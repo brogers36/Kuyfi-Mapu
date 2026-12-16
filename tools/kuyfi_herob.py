@@ -13,7 +13,7 @@ import kuyfi_sprites as KS
 import kuyfi_land as KL
 ROOT = os.path.dirname(HERE); SRC = os.path.join(ROOT, 'art', 'kuyfi'); OUT = os.path.join(ROOT, 'src', 'kuyherob_data.js')
 # the opaque height of Game 1's battle frames, per pose (measured in the game: GEMI.pc[look].battle)
-H1 = {'llanka': [56, 54, 55, 54], 'millaray': [56, 56, 57, 55], 'ayelen': [56, 56, 57, 56], 'kallfurungi': [56, 56, 56, 57]}
+H1 = {'llanka': [56, 54, 55, 54], 'millaray': [56, 56, 57, 55], 'ayelen': [56, 56, 57, 56], 'kallfurungi': [56, 56, 56, 57], 'lienkura': [56, 56, 57, 56]}
 
 def uri(im):
     b = io.BytesIO(); im.save(b, 'WEBP', lossless=True, method=4); return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
