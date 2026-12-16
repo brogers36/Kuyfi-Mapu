@@ -108,6 +108,48 @@ kpTile('kp_rupu',28,11,'C');MAPS.kp_rupu.chests=MAPS.kp_rupu.chests||{};MAPS.kp_
 MAPS.kp_lof.ents.push({id:'kq_wente',kind:'npc',look:'wentelao',fem:1,x:6,y:11,dir:'down',fixed:1,talk:()=>kqWenteTalk(),bub:['Tañi kasete...','Mari mari.']});
 
 /* ============================================================
+   CARMEN LIENKURA (Dec 16, Brandon): in Pukem's lof, in the old time. She came to kuyfi looking for the one who made this
+   game, whom she has never met. Her first words are hers, in Mapudungun only, untranslated (as Brandon wrote them); the
+   mini quest after is translated. She sends her chillka to the frozen lake, because everyone says his eyes are like the
+   lafken; the ice answers «Pewayu», and you tell her who will see whom: -yu, the two of them. They meet in the third game.
+   ============================================================ */
+function kqCarmenTalk(){const F=S.flags,C='Carmen Lienkura';
+  if(F.kq_carm_done)return say([L(C,'Pewayu.','Nos vamos a ver, los dos.','We two will see each other.'),N('Carmen mira hacia el lago, sonriendo, con la chillka de vuelta en la mano: «En el próximo juego. Puedo esperar.»','Carmen looks toward the lake, smiling, her letter back in her hand: "In the next game. I can wait."')]);
+  if(!F.liwen)return say([L(C,'Mari mari.','Hola.','Hello.')]);
+  if(!F.kq_carm_ask){F.kq_carm_ask=1;persist();
+    return say([
+      L(C,'Feychi dewmafilu fachi awkantun kimnielafiñ petu.','',''),
+      L(C,'Feymu mülepan kuyfi mew ñi kintuafiel faw püle tati.','',''),
+      L(C,'"\'Na küme lonko nierkey" pikeenew kom pu che. "Ñi nge ta lafken kechiley" pingeken tati.','',''),
+      L(C,'Müley ñi kimnieafiel. Müle ñi leliñmayafiel feychi nge...','',''),
+      L(C,'Re rakiduamfiel mew müten, pürümpürmkey ñi piwke.','',''),
+      N('Se ríe, avergonzada, y te pone una carta doblada en la mano: una chillka.','She laughs, embarrassed, and puts a folded letter in your hand: a chillka.'),
+      N('«Si sus ojos son como el lafken, el lafken lo tiene que conocer. Déjale esto en la orilla del lago helado, en la piedra de la marca roja. A lo mejor el agua se la lleva.»','"If his eyes are like the lafken, the lafken must know him. Leave this for him on the shore of the frozen lake, on the stone with the red mark. Maybe the water will carry it to him."')])}
+  if(!F.kq_carm_left)return say([L(C,'Chillka!','¡La carta!','The letter!'),N('«En el lago helado, en la piedra de la marca roja. Anda, anda.»','"At the frozen lake, on the stone with the red mark. Go, go."')]);
+  // the ice answered: who will see whom?
+  say([L(C,'Chumley? Chem pi?','¿Y? ¿Qué dijo?','Well? What did it say?'),N('Le cuentas lo que viste escrito en la escarcha: «Pewayu».','You tell her what you saw written in the frost: "Pewayu".'),
+    N('«Pewayu... ¿Quiénes se van a ver? Dímelo bien, que el corazón no me deja pensar.»','"Pewayu... Who is going to see whom? Tell me properly, my heart won\'t let me think."')],()=>{
+    const ask=()=>choose({m:'pe-w-a-yu',es:'¿Quiénes se van a ver?',en:'Who is going to see whom?'},kyShuf([
+        {m:'-yu: los dos, él y tú',v:'yu'},{m:'-iñ: todos nosotros',v:'in'},{m:'-ymi: solo tú',v:'ymi'}]),v=>{if(v===null)return;
+      if(v!=='yu'){sfx('bad');return say([N(v==='in'?'-iñ es «nosotros», tres o más. Aquí la terminación es -yu: nosotros dos.':'-ymi es «tú». Aquí la terminación es -yu: nosotros dos.',v==='in'?'-iñ is "we", three or more. Here the ending is -yu: the two of us.':'-ymi is "you". Here the ending is -yu: the two of us.')],ask)}
+      sfx('lvl');F.kq_carm_done=1;S.gold+=30;S.items.lawen=(S.items.lawen||0)+1;persist();
+      say([L(C,'Pewayu! Epu, iñchiu!','¡Nos vamos a ver! ¡Los dos!','We will see each other! The two of us!'),
+        N('Carmen se tapa la cara con las manos y se ríe. «Y abajo decía algo más chico, ¿no? "En el próximo juego". Entonces lo voy a esperar.»','Carmen covers her face with her hands and laughs. "And underneath it said something smaller, didn\'t it? \'In the next game.\' Then I will wait for him."'),
+        N('Te da küla mari (30) ngülliw y un lawen. «Por llevar la carta. No le cuentes a nadie.»','She gives you küla mari (30) ngülliw and a lawen. "For carrying the letter. Don\'t tell anyone."')])},true);
+    ask()})}
+MAPS.k_lof.ents.push({id:'kq_carmen',kind:'npc',look:'carmen',fem:1,x:12,y:4,dir:'down',fixed:1,talk:()=>kqCarmenTalk(),bub:['Pürümpürmkey ñi piwke...','Mari mari.']});
+/* the stone with the red mark, on the shore of the frozen lake */
+MAPS.k_lafken.rows=MAPS.k_lafken.rows.map((r,y)=>y===11?r.slice(0,13)+'x'+r.slice(14):r);MAPS.k_lafken.pickStyle='kqword';
+KQ_PICK['k_lafken:13,11']='carm';
+{const _ps=pickSpot;pickSpot=function(x,y){if(KQ_PICK[CUR+':'+x+','+y]!=='carm')return _ps.apply(this,arguments);const F=S.flags;
+  if(!F.kq_carm_ask||F.kq_carm_done)return say([N('Una piedra plana en la orilla, con una marca roja. El hielo del lago brilla como un ojo.','A flat stone on the shore, with a red mark. The ice on the lake shines like an eye.')]);
+  if(F.kq_carm_left)return say([N('En la escarcha, junto a la piedra, sigue escrito: «Pewayu». Y abajo, más chico: «en el próximo juego».','In the frost beside the stone it is still written: "Pewayu". And underneath, smaller: "in the next game".')]);
+  F.kq_carm_left=1;persist();sfx('pick');
+  say([N('Dejas la chillka de Carmen sobre la piedra. El viento la levanta y la lleva sobre el hielo, lejos, hasta que no se ve.','You leave Carmen\'s letter on the stone. The wind lifts it and carries it over the ice, far, until you cannot see it.'),
+    N('El hielo cruje, despacio. En la escarcha, junto a la piedra, aparecen letras que nadie escribió: «Pewayu».','The ice creaks, slowly. In the frost beside the stone, letters appear that no one wrote: "Pewayu".'),
+    N('Y abajo, más chico: «en el próximo juego». Vuelve con Carmen.','And underneath, smaller: "in the next game". Go back to Carmen.')])}}
+
+/* ============================================================
    THE PRESENT: east of the lof
    ============================================================ */
 MAPS.kp_lof.edges.right={to:'kp_kuyum',x:1,y:7,req:'kp_task',reqMsg:[N('Tu kuku te está llamando desde el kütral. Habla con ella primero.','Your kuku is calling you from the kütral. Talk to her first.')]};

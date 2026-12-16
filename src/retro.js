@@ -41,6 +41,7 @@ const LOOKS={
   seller:{t:'M',p:'#9a6a30',P:'#6e4a1c',b:'#2f8d4a',r:'#2f8d4a',s:'#d8986a'},
   fisher:{t:'M',p:'#4a6a5a',P:'#30483c',b:'#2a64a8',r:'#2a64a8',s:'#c88858'},
   fisherw:{t:'F',c:'#2a64a8',C:'#1a4078',r:'#e0b040'},
+  carmen:{t:'F',c:'#1e1e2a',C:'#12121a',r:'#c8ccd4',b:'#c8ccd4',B:'#eef2f6'},   // Dec 16: Carmen Lienkura: black küpam, silver trarilonko and trapelakucha, glasses
   wentelao:{t:'F',c:'#2a2430',C:'#18141c',r:'#c8ccd4',b:'#c8ccd4',B:'#eef2f6'},   // Dec 15: Papay Wentelao, Lienkura's ñuke: black küpam, wine-red shawl, trapelakucha
   weaver:{t:'F',c:'#c06020',C:'#8a4010',r:'#d83030'},
   cook:{t:'F',c:'#2f8d4a',C:'#1c6030',r:'#e0b040'},

@@ -847,3 +847,13 @@ Her role: she recorded the old people of the lof on cassette when she was young;
 | Tañi pu püñeñ, mapudungumün! | ¡Hijos míos, hablen mapudungun! | gap 2: -mün (wrong: -nge, -mu) |
 | Mapudungun ñamlayay. | El mapudungun no se va a perder. | gap 3: -layay (wrong: -ay, -küley) |
 | Allkütunge. | Escucha. | after the quest |
+
+## Dec 16 · Carmen Lienkura, in Pukem's lof (src/kuymore.js, kqCarmenTalk)
+Her opening speech is Brandon's, shown untranslated, exactly as he wrote it: «Feychi dewmafilu fachi awkantun kimnielafiñ petu. Feymu mülepan kuyfi mew ñi kintuafiel faw püle tati. "'Na küme lonko nierkey" pikeenew kom pu che. "Ñi nge ta lafken kechiley" pingeken tati. Müley ñi kimnieafiel. Müle ñi leliñmayafiel feychi nge... Re rakiduamfiel mew müten, pürümpürmkey ñi piwke.» (Possible typos kept as written: «Müle ñi leliñmayafiel» (Müley?), «pürümpürmkey» (pürümpürümkey?).)
+The mini quest's lines (drafted by Claude, not yet checked):
+| Mapudungun | Spanish | note |
+|---|---|---|
+| Chillka! | ¡La carta! | |
+| Chumley? Chem pi? | ¿Y? ¿Qué dijo? | |
+| Pewayu. | Nos vamos a ver, los dos. | written in the frost; the lesson is -yu (we two), against -iñ and -ymi |
+| Pewayu! Epu, iñchiu! | ¡Nos vamos a ver! ¡Los dos! | |

@@ -36,6 +36,7 @@ questLines=function(){const F=S.flags,ls=[];
       if(F.kq_fogn)Q('Tromü ñi kura · '+(F.kq_fogn||0)+'/3',F.ky_sb2,'Tres piedras de la niebla: camino, paso, monte oscuro. Cuando hablen las tres, algo despierta en la cornisa del paso.','Three fog stones: road, pass, dark forest. When all three have spoken, something wakes on the ledge of the pass.')}
     else Q('Pewün',0,'Pukem terminó. Pewün, la primavera, se está construyendo.','Pukem is over. Pewün, spring, is being built.');
     if(F.liwen){Q('Ngürü',F.kq_hunt_done,'El cazador de la llanura del sur sigue a un zorro ladrón: lee sus huellas.','The hunter on the southern plain is after a thieving fox: read its tracks.');
+      if(F.kq_carm_ask)Q('Chillka',F.kq_carm_done,F.kq_carm_left?'El lago respondió. Vuelve con Carmen Lienkura, en el lof.':'Lleva la carta de Carmen Lienkura a la piedra de la marca roja, en la orilla del lago helado.',F.kq_carm_left?'The lake answered. Go back to Carmen Lienkura, in the lof.':'Take Carmen Lienkura\'s letter to the stone with the red mark, on the shore of the frozen lake.');
       if(F.kq_dye_ask)Q('Küla kolü',F.kq_dye_done,'La hija de la tejedora necesita relfün, michay y külon.','The weaver\'s daughter needs relfün, michay and külon.');
       if(F.kq_wood_ask)Q('Mamüll',F.kq_wood_done,'Tres atados de leña para el kona: monte, loma y llanura.','Three bundles of firewood for the kona: forest, hill and plain.');
       if(F.kq_hid_ask)Q('Epu peñi',F.kq_hid_done,'Los dos hermanos de la niña se esconden detrás de las rukas de arriba.','The girl\'s two brothers are hiding behind the upper rukas.');
@@ -160,6 +161,7 @@ const KQM={
  kp_elder:F=>F.kp_task&&!F.kq_word_done,
  kp_palife:F=>F.kp_task&&!F.kq_wino_done,
  kq_wente:F=>F.kp_task&&!F.kq_tape_done,
+ kq_carmen:F=>F.liwen&&!F.kq_carm_done,
  kp_fisher:F=>F.kq_net_ask&&!F.kq_pesc_done, kq_pesc:F=>F.kq_net_ask&&!F.kq_pesc_done, kq_pdog:F=>F.kq_net_ask&&!F.kq_pesc_done,
  kq_gath:F=>F.kq_dau_ask&&!F.kq_dau_done, kq_dau1:F=>F.kq_dau_ask&&!F.kq_dau_done, kq_dau2:F=>F.kq_dau_ask&&!F.kq_dau_done,
  /* Pukem: the way in, and the lof's tasks */
