@@ -421,9 +421,9 @@ kyMap('kx2',Object.assign({},KXD,{pbg:'tw_hands',name:'Epu kuwü',g:{es:'La torr
   climb:2,chests:kxCh('7,17','25,17'),edges:{down:{to:'kx1',x:10,y:1},up:{to:'kx3',x:10,y:38,req:'tw_hands',reqMsg:KF_NO}},
   konew:{'16,31':kfRing('Nütramkalayay','Nütramkape',['no conversarán','que conversen'],['they will not talk together','let them talk together'],['Nütramkayu','conversemos los dos','let\'s talk, the two of us'],['Nütramkan','conversé','I talked'])},
   ents:[KF_KUKU(2,17,36),{kind:'enemy',x:16,y:26,party:['tromu','kuruf']},
-    kfBoss('tw_hand_grab','tw_grab',2,18,[N('La mano del Santa Lucía se abre sobre ti. Cada dedo es más largo que una calle.','The hand of Santa Lucía opens over you. Each finger is longer than a street.')],
+    kfBoss('tw_hand_grab','tw_grab',2,26,[N('La mano del Santa Lucía se abre sobre ti. Cada dedo es más largo que una calle.','The hand of Santa Lucía opens over you. Each finger is longer than a street.')],
       ()=>kfWon('tw_grab',[N('La mano suelta el cerro y queda abierta, quieta, como un puente.','The hand lets go of the hill and lies open and still, like a bridge.')],kfHands)),
-    kfBoss('tw_hand_crush','tw_crush',30,18,[N('La mano del San Cristóbal se cierra en puño y se levanta.','The hand of San Cristóbal closes into a fist and rises.')],
+    kfBoss('tw_hand_crush','tw_crush',30,26,[N('La mano del San Cristóbal se cierra en puño y se levanta.','The hand of San Cristóbal closes into a fist and rises.')],
       ()=>kfWon('tw_crush',[N('El puño se abre. Adentro no había nada.','The fist opens. There was nothing inside.')],kfHands))]}));
 function kfHands(){const F=S.flags;if(F.tw_grab&&F.tw_crush&&!F.tw_hands){F.tw_hands=1;persist();say([N('Las dos manos soltaron. Los brazos quedan tendidos, quietos: ahora el camino sigue por el tronco, hacia arriba.','Both hands have let go. The arms lie stretched out, still: now the way goes on up the trunk.')])}}
 kyMap('kx3',Object.assign({},KXD,{pbg:'tw_arm',name:'Lipang',g:{es:'La torre: los brazos y los hombros',en:'The tower: the arms and the shoulders'},

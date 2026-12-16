@@ -554,7 +554,7 @@ M['kx1']=tclimb([(9,39,11,39),(3,34,17,38),(15,31,17,33),(2,28,18,30),(2,25,4,27
 # thick, and at their ends the two fists hang over the hills: the open hand of Santa Lucía on the left (fingers up),
 # the closed fist of San Cristóbal on the right. Each boss stands on its fist; both must let go before the way up opens.
 M['kx2']=tclimb([(15,33,17,39),(16,30,16,32),(12,24,20,29),(15,2,17,23),(16,0,16,1),
-    (5,17,14,20),(1,13,3,24),(0,14,4,23),(18,17,27,20),(29,13,31,24),(28,14,32,23)]+[(x,9,x,12) for x in (0,2,4)],
+    (5,17,14,20),(0,17,4,30),(18,17,27,20),(28,17,32,30)],   # Dec 16: each arm turns down at its end into the hand (tw_fist_left/right drawn over it)
     [(10,18,10,18),(22,19,22,19),(16,14,16,14),(16,20,16,20)],[(16,31,'K'),(7,17,'C'),(25,17,'C')],w=33)
 M['kx3']=tclimb([(9,39,11,39),(10,32,16,38),(7,26,13,32),(4,20,10,26),(2,15,8,20),(5,12,5,14),(2,5,18,11),(10,0,10,4)],
     [(13,35,13,35),(10,29,10,29),(7,23,7,23),(8,8,8,8),(13,8,13,8)],[(5,13,'K'),(16,33,'C'),(18,5,'C')])
@@ -589,7 +589,7 @@ for k,start,extra in [('kv_kellu',(16,1),''),('kv_leufu',(1,7),''),('kv_leufu_lo
             if ch in 'CIKEhHJ':
                 assert any((cx+dx,cy+dy) in seen for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]),'%s: %s at %d,%d unreachable'%(k,ch,cx,cy)
     print(k,'ok',len(seen),'tiles')
-for k,goals in [('kx1',[(10,0),(10,3)]),('kx2',[(16,0),(2,18),(30,18)]),('kx3',[(10,0),(10,3)]),('kx4',[(10,0),(10,3)]),('kx5',[(10,15),(10,18)])]:
+for k,goals in [('kx1',[(10,0),(10,3)]),('kx2',[(16,0),(2,26),(30,26)]),('kx3',[(10,0),(10,3)]),('kx4',[(10,0),(10,3)]),('kx5',[(10,15),(10,18)])]:
     r=M[k];seen=reach(r,(16,38) if k=='kx2' else (10,38),'K')
     for g in goals:assert g in seen,'%s: %s unreachable'%(k,g)
     for cy,row in enumerate(r):

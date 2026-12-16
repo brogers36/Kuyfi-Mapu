@@ -15,6 +15,7 @@
 const KX={n:0,cell:null,body:null,scr:[],hz:[],t:0,inv:0,flash:0,sky:null,city:null,crown:null};
 /* the painted pieces (Gemini, Dec 13; tools/kuyfi_climb.py): used wherever they have loaded, the code drawing otherwise */
 const KXA={n:0,need:0};
+const KXFI={};if(typeof KXFIST!=='undefined')for(const k of ['left','right']){const i=new Image();i.onload=()=>{if(typeof CUR!=='undefined'&&CUR==='kx2'&&KX.cell&&kxReady())KX.body=[0,1,2].map(kxPaintBody)};i.src=KXFIST[k];KXFI[k]=i}
 if(typeof KXAD!=='undefined'){const ld=(u,set)=>{KXA.need++;const i=new Image();i.onload=()=>{set(i);if(++KXA.n>=KXA.need&&typeof M!=='undefined'&&M&&M.climb&&KX.cell){KX.body=[0,1,2].map(kxPaintBody);kxParts()}};i.src=u};
   ld(KXAD.bronze,i=>KXA.bronze=i);if(KXAD.giant)ld(KXAD.giant,i=>KXA.giant=i);ld(KXAD.ring,i=>KXA.ring=i);ld(KXAD.burst,i=>KXA.burst=i);
   KXA.cracks=[];KXAD.cracks.forEach((u,k)=>ld(u,i=>KXA.cracks[k]=i));KXA.plates=[];KXAD.plates.forEach((u,k)=>ld(u,i=>KXA.plates[k]=i));KXA.stones=[];KXAD.stones.forEach((u,k)=>ld(u,i=>KXA.stones[k]=i));
@@ -90,10 +91,6 @@ function kxPaintBody(f){const w=M.w,h=M.h,[cv,c]=mk(w*T,h*T),C=KX.cell,n=KX.n;
     c.fillStyle='#7a5628';c.fillRect(X,Y,T,10);c.fillStyle='#c79a52';c.fillRect(X,Y,T,2);c.fillStyle='#4a3014';c.fillRect(X,Y+8,T,2);
     c.fillStyle='#5a3c1a';for(let i=0;i<4;i++){c.fillRect(X+i*4+1,Y+3+(i%2),2,1);c.fillRect(X+i*4+1,Y+6-(i%2),2,1)}
     c.fillStyle='#e0bc78';c.fillRect(X+((x*5)%13),Y+1,2,1)}
-  // kx2: a bronze cuff round each wrist, where the arm ends and the fist begins (as in the picture of the tower)
-  if(CUR==='kx2'&&kxReady()&&KXA.bronze)for(const cx of [5,27]){const X=cx*T+4,Y0=17*T-6,L=4*T+12;c.save();c.translate(X+12,Y0);c.rotate(Math.PI/2);
-    for(let i=0;i<L;i+=T){c.drawImage(KXA.bronze,(i*3)%(KXA.bronze.width-T),0,T,KXA.bronze.height,i,0,T,KXA.bronze.height)}c.restore();
-    c.fillStyle='rgba(0,0,0,.4)';c.fillRect(X+12,Y0,2,L);c.fillStyle='rgba(255,220,150,.25)';c.fillRect(X,Y0,1,L)}
   // violet light in the cracks: more of it the higher you are
   c.lineCap='round';
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(C[y][x]!==1||kxH(x,y,77)>.10+n*.018)continue;
@@ -109,6 +106,10 @@ function kxPaintBody(f){const w=M.w,h=M.h,[cv,c]=mk(w*T,h*T),C=KX.cell,n=KX.n;
     if(!at(x-1,y)){c.fillStyle='#7c7c94';c.fillRect(X,Y,1,T);c.fillStyle='rgba(140,140,165,.3)';c.fillRect(X+1,Y,2,T)}
     if(!at(x+1,y)){c.fillStyle='#07070c';c.fillRect(X+T-1,Y,1,T);c.fillStyle='rgba(0,0,0,.45)';c.fillRect(X+T-4,Y,3,T)}
     if(!at(x,y+1)){c.fillStyle='#07070c';c.fillRect(X,Y+T-2,T,2);c.fillStyle='rgba(0,0,0,.5)';c.fillRect(X,Y+T-6,T,4)}}
+  // kx2 (Dec 16): the hands at the ends of the arms, Gemini's drawings over the five tiles where each arm turns down;
+  // where the drawing is empty (between the fingers) the sky shows through
+  if(CUR==='kx2'&&KXFI.left&&KXFI.left.naturalWidth&&KXFI.right&&KXFI.right.naturalWidth)for(const [im,x0] of [[KXFI.left,0],[KXFI.right,28]]){
+    const X=x0*T,Y=17*T;c.clearRect(X,Y,5*T,14*T);c.drawImage(im,X,Y)}
   return cv}
 /* the sky behind: cut once from the crown backdrop (its rings in the cloud, and the strip of city and mountains under them) */
 function kxArt(){if(KX.city||typeof PBGI==='undefined')return;const im=PBGI.tw_crown;if(!im||!im.complete||!im.naturalWidth)return;
