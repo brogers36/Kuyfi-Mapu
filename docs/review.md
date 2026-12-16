@@ -823,11 +823,11 @@ Source: tools_sting/opening/film2.py. To change a line: edit it there, re-render
 |---|---|---|
 | Ka kiñe feychi pewmafimi. | Otra vez soñaste ese sueño. | Brandon's ruling (Dec 15) |
 | Eymi! | ¡Tú! | |
-| Trepeymi. Ka kiñe rupa. | Despiertas. Otra vez. | trepe- 'wake up' |
+| Trepeymi. Ka kiñe rupa. | Despiertas. Otra vez. | approved (Dec 15) |
 | Amurpuley ti ngoyman. | El olvido avanza. | Brandon's line |
-| Tranay ti Fütra Ngoyman, welu petu ñamküley ti kimün ka ti nemül. | Ti Fütra Ngoyman cayó, pero el kimün y las palabras siguen desapareciendo. | trana- 'fall'; ñam-küle- 'be getting lost' |
-| Iney no rume pekelafi. | Nadie la ve. | pe-ke-la-fi |
-| Welu Ngoymatulfe kimfilu kimtukefi: kiñe kimnofalchi weda newen weñekefilu kimün ka nemül. | Pero quien conoció al Ngoymatulfe la reconoce: una fuerza maligna desconocida que roba kimün y nemül. | Brandon's ruling (Dec 15): kimnofalchi weda newen, weñekefilu |
+| Tranay ti Fütra Ngoyman, welu petu ñamkülerpuy ti kimün ka ti nemül. | Ti Fütra Ngoyman cayó, pero el kimün y las palabras siguen desapareciendo. | Brandon's ruling (Dec 15): ñamkülerpuy |
+| Iney no rume pekelafi. | Nadie la ve. | approved (Dec 15) |
+| Welu Ngoymatulfe feychi kimniefilu kimtukefi: kiñe kimnofalchi weda newen weñekefilu kimün ka nemül. | Pero quien conoció al Ngoymatulfe la reconoce: una fuerza maligna desconocida que roba kimün y nemül. | Brandon's ruling (Dec 15): kimnofalchi weda newen, weñekefilu |
 | Femngechi, kuyfi mew müten müleay ti mapudungun. | A este paso, el mapudungun solo existirá en el pasado. | |
 | Fewla, kiñeke che wirin ka nütram kuyfi mew müten kintukefi. | Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes. | wirin 'writing'; word order? |
 | Tüfachi rupa, pepi femlayaymi kidu. | Esta vez no puedes solo. | Brandon's ruling (Dec 15) |
