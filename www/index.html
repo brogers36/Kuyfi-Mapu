@@ -13,15 +13,17 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KEWUN_BUILD='2a58706-202612161118';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='ee17910-202612161121';
 (function(){
   let shown=0;
-  const go=v=>{try{sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
+  /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
+  const tried=v=>{try{return localStorage.getItem('kv:'+v)||sessionStorage.getItem('kv:'+v)}catch(e){return 0}};
+  const go=v=>{try{localStorage.setItem('kv:'+v,'1');sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
   const chk=()=>{fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{
     v=(v||'').trim();
     if(!v||v.length>40||v===window.KEWUN_BUILD)return;
-    let done=0;try{done=sessionStorage.getItem('kv:'+v)}catch(e){}
-    if(!done&&typeof mode!=='undefined'&&mode==='title')return go(v);
+    if(tried(v))return;
+    if(typeof mode!=='undefined'&&mode==='title')return go(v);
     if(shown)return;shown=1;
     const b=document.createElement('div');
     b.style.cssText='position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:99;background:#18186af2;border:2px solid #e8d49a;color:#f4ecd8;border-radius:6px;padding:6px 12px;font:12px ui-monospace,Menlo,monospace;cursor:pointer;box-shadow:0 2px 10px #000';
@@ -11097,9 +11099,18 @@ function kyPlayFilm(src,done){
   let fin=false;const end=()=>{if(fin)return;fin=true;try{v.pause()}catch(e){}ov.remove();mode='map';done()};
   const ov=document.createElement('div');ov.id='kyfilm';ov.style.cssText='position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center';
   const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.style.cssText='width:100%;height:100%;object-fit:contain;background:#000';
-  const vq=window.KEWUN_BUILD&&!/BUILD_ID/.test(window.KEWUN_BUILD)?'?v='+encodeURIComponent(window.KEWUN_BUILD):'';   // Dec 15: never an old film cached against new subtitles
+  const vq=window.KY_FILM_V&&!/_ID$/.test(window.KY_FILM_V)?'?f='+window.KY_FILM_V:'';   // Dec 16: keyed to the film file itself, so a game update does not download the film again
   for(const u of [src+vq,'../www/'+src+vq]){const so=document.createElement('source');so.src=u;so.type='video/mp4';v.appendChild(so)}
-  v.lastElementChild.addEventListener('error',end);v.addEventListener('ended',end);
+  v.lastElementChild.addEventListener('error',()=>{if(v.currentTime>0.5)fix();else end()});
+  /* Dec 16: a dropped or stalled stream on a phone resumes where it stopped instead of ending the film (it used to jump to the lafken rupu) */
+  let tries=0,lastT=-1,still=0;
+  const fix=()=>{if(fin)return;if(++tries>4)return end();const t=v.currentTime;
+    const go=()=>{v.removeEventListener('loadedmetadata',go);try{v.currentTime=t}catch(e){}v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})};
+    v.addEventListener('loadedmetadata',go);try{v.load()}catch(e){end()}};
+  v.addEventListener('ended',()=>{if(v.duration&&isFinite(v.duration)&&v.currentTime<v.duration-1.5)fix();else end()});
+  v.addEventListener('error',()=>{if(v.currentTime>0.5)fix()});
+  const wd=setInterval(()=>{if(fin)return clearInterval(wd);if(v.paused||v.seeking){still=0;return}
+    if(Math.abs(v.currentTime-lastT)<0.01){if(++still>=7){still=0;fix()}}else{still=0;lastT=v.currentTime}},1000);
   const sk=document.createElement('button');sk.textContent=((S&&S.gloss==='en')||LANG==='en')?'Skip ▶':'Saltar ▶';
   sk.style.cssText='position:absolute;right:14px;bottom:14px;padding:8px 14px;font:600 14px sans-serif;color:#f3ead2;background:rgba(0,0,0,.55);border:1px solid rgba(243,234,210,.5);border-radius:6px;opacity:.75';
   sk.onclick=e=>{e.stopPropagation();end()};

@@ -11,7 +11,10 @@ try:BUILD=subprocess.run(['git','rev-parse','--short','HEAD'],cwd=ROOT,capture_o
 except Exception:BUILD=time.strftime('%Y%m%d%H%M%S')
 BUILD+='-'+time.strftime('%Y%m%d%H%M')
 js='\n'.join(src(f+'.js') for f in ORDER).replace('</script>\n</body>\n</html>\n','')
-head=src('head.html').replace('KEWUN_BUILD_ID',BUILD)
+import hashlib
+try:FILMV=hashlib.md5(open(os.path.join(ROOT,'www','intro.mp4'),'rb').read()).hexdigest()[:10]
+except Exception:FILMV='KY_FILM_V_ID'
+head=src('head.html').replace('KEWUN_BUILD_ID',BUILD).replace("window.KEWUN_BUILD=","window.KY_FILM_V='"+FILMV+"';window.KEWUN_BUILD=",1)
 if MASTER:
     js='window.KEWUN_MASTER=1;window.KEWUN_BUILD="'+BUILD+'";\n'+js+'\n'+src('master.js')
     head=head.replace('<title>Kewün Newen','<title>MAESTRO · Kewün Newen',1)
