@@ -184,7 +184,7 @@ function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk
   s.fillStyle=g;s.fillRect(vx,cy,vw,LH);s.restore();
   /* the sky, bent the other way beforehand so that it comes out straight */
   const [skv,skc]=kxTmp('sky');kxSky(skc,0,0,LW);s.save();s.globalCompositeOperation='destination-over';
-  for(let sx=Math.max(0,vx-cx);sx<Math.min(LW,vx-cx+vw);sx+=2){const th=(sx+.5-hx)/R;if(th<=-1.5707||th>=1.5707)continue;const dy=KX_BOW*(1-Math.cos(th)),k=LH/(LH+dy);s.drawImage(skv,Math.max(0,Math.min(LW-2,Math.round(LW/2+R*Math.sin(th))-1)),0,2,LH,cx+sx,cy+dy*k,2,LH*k)}   // two columns at a time: half the work
+  for(let sx=Math.max(0,vx-cx);sx<Math.min(LW,vx-cx+vw);sx+=2){const th=(sx+.5-hx)/R;if(th<=-1.5707||th>=1.5707)continue;const dy=KX_BOW*(1-Math.cos(th)),k=LH/(LH+dy);s.drawImage(skv,Math.max(0,Math.min(LW-2,Math.round(hx+R*Math.sin(th))-1)),0,2,LH,cx+sx,cy+dy*k,2,LH*k)}   // two columns at a time: half the work
   s.drawImage(skv,0,0,LW,LH,cx,cy,LW,LH);   // Dec 15: and straight behind it all, so no strip beyond the bend is left black (it showed against Gemini's lit city)
   s.restore();
   {const B2=kx2Body2();if(B2){if(!KX.scr2||KX.scr2[0][0].width!==mw*2)KX.scr2=[0,1,2].map(()=>mk(mw*2,mh*2));const s2=KX.scr2[wf][1],bt=typeof kxBeat==='function'?kxBeat():wf;
@@ -201,10 +201,12 @@ const KX_AT=[[[.47,.88],[.47,.6]],[[.42,.6],[.17,.7]],[[.17,.62],[.3,.3]],[[.33,
 function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.height,X=3,Y=LH-h-9;
   c.fillStyle='rgba(8,6,20,.72)';c.fillRect(X,Y,w+6,h+6);c.strokeStyle='rgba(190,160,255,.75)';c.lineWidth=1;c.strokeRect(X+.5,Y+.5,w+5,h+5);
   c.globalAlpha=.9;c.drawImage(im,X+3,Y+3);c.globalAlpha=1;
-  const q=KX_AT[KX.n-1],f=Math.max(0,Math.min(1,1-P.fy/(M.h-1))),px=X+3+(q[0][0]+(q[1][0]-q[0][0])*f)*w,py=Y+3+(q[0][1]+(q[1][1]-q[0][1])*f)*h,pl=.55+.45*Math.sin(frame/9);
+  const q=KX_AT[KX.n-1],f=Math.max(0,Math.min(1,1-P.fy/(M.h-1)));let ux=q[0][0]+(q[1][0]-q[0][0])*f,uy=q[0][1]+(q[1][1]-q[0][1])*f;
+  if(CUR==='kx2'){const dx=P.fx-16.5,out=Math.max(0,Math.abs(dx)-10);ux=.47+dx/14.5*.31;uy=Math.max(.24,.32+(P.fy-10)*.0147+out/4.5*.09)}   // Dec 16: across the chest and out along the arms to the hands, not just up
+  const px=X+3+ux*w,py=Y+3+uy*h,pl=.55+.45*Math.sin(frame/9);
   c.fillStyle='rgba(255,232,144,'+(.25*pl)+')';c.beginPath();c.arc(px,py,5,0,6.3);c.fill();c.fillStyle='#ffe890';c.fillRect(Math.round(px)-1,Math.round(py)-1,3,3);c.fillStyle='#fff';c.fillRect(Math.round(px),Math.round(py),1,1)}
 {const _dh=drawHUD;drawHUD=function(c){
-  if(M&&M.climb&&KX.n&&KX.body&&mode==='map'&&c===lx&&KX.hx!=null){try{const cx=KX.cx,cy=KX.cy,hx=KX.hx,R=kxRad(),X0=LW>>1;
+  if(M&&M.climb&&KX.n&&KX.body&&mode==='map'&&c===lx&&KX.hx!=null){try{const cx=KX.cx,cy=KX.cy,hx=KX.hx,R=kxRad(),X0=hx;   // Dec 16: the stone turns away around the hero, not the screen's middle (at the map's edges the hero is off centre, and the stone under him was drawn beside him)
     for(const o of KX.hz){const y=kxHzY(o);if(y<o.y0-.6||y>o.y1+.8)continue;const X=o.x*T-cx,Y=Math.round(y*T)-cy+VY;if(X>-T&&X<LW&&Y>-T&&Y<LH)kxDrawStone(c,X,Y,o)}
     if(KX.burst&&KX.burst[2]>0){const q=KX.burst;q[2]--;if(kxReady()&&KXA.burst){const im=KXA.burst;c.globalAlpha=Math.min(1,q[2]/8);c.drawImage(im,q[0]*T-cx+8-(im.width>>1),q[1]*T-cy+VY+4-(im.height>>1));c.globalAlpha=1}}
     const [av,ac]=kxTmpLO(),[skv]=kxTmp('sky'),K=av.width/LW;ac.clearRect(0,0,av.width,av.height);ac.drawImage(LO,0,0);c.drawImage(skv,0,0);   // av is the frame at its own resolution (2x on the overworld)
@@ -212,7 +214,7 @@ function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.h
     /* only the part of the frame that is the map: where the map is narrower than the screen, the frame beyond it is empty (black)
        and, bent, it showed as a dark strip beside the body (Dec 15); the straight sky behind shows there instead */
     const Lo=Math.max(0,-cx),Hi=Math.min(LW,M.w*T-cx);
-    for(let x=X0-R+1;x<X0+R;){const w=Math.abs(x-X0)<R*.6?4:Math.abs(x-X0)<R*.85?2:1,u0=(x-X0)/R,u1=Math.min(.9999,(x+w-X0)/R),s0=hx+R*Math.asin(u0),s1=hx+R*Math.asin(u1),um=(u0+u1)/2,dy=KX_BOW*(1-Math.sqrt(1-um*um));
+    for(let x=Math.max(X0-R+1,-4);x<Math.min(X0+R,LW+4);){const w=Math.abs(x-X0)<R*.6?4:Math.abs(x-X0)<R*.85?2:1,u0=(x-X0)/R,u1=Math.min(.9999,(x+w-X0)/R),s0=hx+R*Math.asin(u0),s1=hx+R*Math.asin(u1),um=(u0+u1)/2,dy=KX_BOW*(1-Math.sqrt(1-um*um));
       if(s1>Lo&&s0<Hi){const a=Math.max(Lo,s0),b2=Math.min(Hi,s1);if(b2-a>.2)c.drawImage(av,a*K,0,(b2-a)*K,LH*K,x+(a-s0)/(s1-s0)*w,-dy,w*(b2-a)/(s1-s0),LH+dy)}x+=w}
     if(KX.flash>0){KX.flash--;c.fillStyle='rgba(190,120,255,'+(KX.flash/14*.3)+')';c.fillRect(0,0,LW,LH)}
     kxInset(c)}catch(e){}}
