@@ -1,0 +1,47 @@
+Kuyfi Mapu · the chachay · Gemini prompts (see docs/Kuyfi_Mapu_fists_call_Gemini.docx)
+
+==============================================================================
+1. battle_millaray · Millaray
+==============================================================================
+Edit the attached sprite sheet (ref_battle_millaray.png). Keep it EXACTLY the same sheet: the same four poses in the same order, layout, size and scale, the same character, face, colours, clothes, outlines and 16-bit pixel-art finish, every pose facing LEFT, on the same flat #FF00FF magenta background.
+Change ONLY the THIRD pose (the third from the left). Now it is a punch, the same as the second pose. Redraw it as the "call" pose, as in the third pose of the attached ref_call_pose_ayelen: Millaray stands with feet apart, BOTH arms raised high above the head with open hands, palms up and fingers spread, face lifted and mouth open, calling out a word of power. Same height and ground line as the other three poses.
+The first, second and fourth poses stay exactly as they are. Nothing may cross into another cell or touch the edge of the image. No effects, no text.
+
+==============================================================================
+2. battle_millaray_wind · Millaray in the wind
+==============================================================================
+Edit the attached sprite sheet (ref_battle_millaray_wind.png). Keep it EXACTLY the same sheet: the same four poses in the same order, layout, size and scale, the same character, face, colours, clothes, outlines and 16-bit pixel-art finish, the same wind blowing hair and cloth to the right, every pose facing LEFT, on the same flat #FF00FF magenta background.
+Change ONLY the THIRD pose (the third from the left). Now it is a punch, the same as the second pose. Redraw it as the "call" pose, as in the third pose of the attached ref_call_pose_ayelen: Millaray stands with feet apart, BOTH arms raised high above the head with open hands, palms up and fingers spread, face lifted and mouth open, calling out a word of power. Hair and cloth still blow to the right, as strongly as in the other poses. Same height and ground line as the other three poses.
+The first, second and fourth poses stay exactly as they are. Nothing may cross into another cell or touch the edge of the image. No effects, no text.
+
+==============================================================================
+3. battle_kallfurungi · Kallfürüngi
+==============================================================================
+Edit the attached sprite sheet (ref_battle_kallfurungi.png). Keep it EXACTLY the same sheet: the same four poses in the same order, layout, size and scale, the same character, face, colours, clothes, outlines and 16-bit pixel-art finish, every pose facing LEFT, on the same flat #FF00FF magenta background.
+Change ONLY the THIRD pose (the third from the left). Now it is a punch, the same as the second pose. Redraw it as the "call" pose, as in the third pose of the attached ref_call_pose_ayelen: Kallfürüngi stands with feet apart, BOTH arms raised high above the head with open hands, palms up and fingers spread, face lifted and mouth open, calling out a word of power. Same height and ground line as the other three poses.
+The first, second and fourth poses stay exactly as they are. Nothing may cross into another cell or touch the edge of the image. No effects, no text.
+
+==============================================================================
+4. battle_kallfurungi_wind · Kallfürüngi in the wind
+==============================================================================
+Edit the attached sprite sheet (ref_battle_kallfurungi_wind.png). Keep it EXACTLY the same sheet: the same four poses in the same order, layout, size and scale, the same character, face, colours, clothes, outlines and 16-bit pixel-art finish, the same wind blowing hair and cloth to the right, every pose facing LEFT, on the same flat #FF00FF magenta background.
+Change ONLY the THIRD pose (the third from the left). Now it is a punch, the same as the second pose. Redraw it as the "call" pose, as in the third pose of the attached ref_call_pose_ayelen: Kallfürüngi stands with feet apart, BOTH arms raised high above the head with open hands, palms up and fingers spread, face lifted and mouth open, calling out a word of power. Hair and cloth still blow to the right, as strongly as in the other poses. Same height and ground line as the other three poses.
+The first, second and fourth poses stay exactly as they are. Nothing may cross into another cell or touch the edge of the image. No effects, no text.
+
+==============================================================================
+5. tw_fist_left · The hand of Santa Lucía (left arm)
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG: ONE giant stone hand of the tower in the attached ref_tower_whole, seen from the front, flat on, as a climber clinging to it would see it. Match the finish of the attached ref_tower_left_hand and now_arms: big angular slabs of dark charcoal stone like a giant's armour, thin violet light glowing in some of the seams between the slabs, dark one-pixel outlines, cel shading lit from the top left. No anti-aliasing, no blur, no painterly rendering.
+The hand: the arm comes in level from the RIGHT edge of the image at the top, ends in a wide bronze cuff carved with a meander pattern (the wrist), and below the cuff the hand hangs straight DOWN: the back of the hand toward us, the fingers pointing down. Under the arm the hand of the tower over Cerro Santa Lucía, as in ref_tower_left_hand: the same stone, the same cuff.
+This is the hand that GRABS: its fingers are curled under like a claw, as if still gripping the hill it held, the knuckles big and angular, violet light in the cracks across the back of the hand.
+Shape: much taller than wide (about 1 wide to 2.5 tall): the cuff and the back of the hand fill the upper two thirds, the fingers the lower third. The hand fills the image from top to bottom.
+Background: flat, solid #FF00FF magenta everywhere else. No hill, no sky, no city, no ground, no shadow, no text. Nothing touches the edges except the arm where it comes in.
+
+==============================================================================
+6. tw_fist_right · The hand of San Cristóbal (right arm)
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG: ONE giant stone hand of the tower in the attached ref_tower_whole, seen from the front, flat on, as a climber clinging to it would see it. Match the finish of the attached ref_tower_right_hand and now_arms: big angular slabs of dark charcoal stone like a giant's armour, thin violet light glowing in some of the seams between the slabs, dark one-pixel outlines, cel shading lit from the top left. No anti-aliasing, no blur, no painterly rendering.
+The hand: the arm comes in level from the LEFT edge of the image at the top, ends in a wide bronze cuff carved with a meander pattern (the wrist), and below the cuff the hand hangs straight DOWN: the back of the hand toward us, the fingers pointing down. Under the arm the hand of the tower over Cerro San Cristóbal, as in ref_tower_right_hand: the same stone, the same cuff.
+This is the hand that CRUSHES: open for now, the long stone fingers spread and hanging, each joint a separate slab, a violet glow in the palm side showing through the gaps between the fingers.
+Shape: much taller than wide (about 1 wide to 2.5 tall): the cuff and the back of the hand fill the upper two thirds, the fingers the lower third. The hand fills the image from top to bottom.
+Background: flat, solid #FF00FF magenta everywhere else. No hill, no sky, no city, no ground, no shadow, no text. Nothing touches the edges except the arm where it comes in.
