@@ -40,14 +40,24 @@ def grunt(dur,f0,vowel,amp):
     v=bp(src,F[0],4)+.6*bp(src,F[1],6)+.3*bp(src,F[2],8)
     env=np.interp(tt,[0,.03,dur*.45,dur],[0,1,.8,0])
     return np.tanh(v*env*3)*amp
-G=[('ng',165),('uh',155),('ah',170),('ng',150),('uh',160)]
+# Dec 15: Brandon's own recordings (voice/*.wav, from his .m4a): a grunt, then ragged breath, in each black gap
+def clip(name,a,b,peak=.55,fade=.04):
+    w=wave.open('voice/%s.wav'%name);v=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32767;w.close()
+    v=v[int(a*SR):int(b*SR)].copy();v=sg.lfilter(*sg.butter(2,80/(SR/2),'high'),v)
+    f=int(fade*SR);v[:f]*=np.linspace(0,1,f);v[-f:]*=np.linspace(1,0,f)
+    return v/(np.abs(v).max()+1e-9)*peak
+GR=[('Grunt_2',.7,1.5),('Grunt_1',2.65,3.25),('Grunt_1',1.8,2.15),('Grunt_1',3.75,4.1),('Grunt_1',4.65,5.2)]
+BR=[('Breath_1',1.55,2.2),('Breath_1',2.25,2.65),('Breath_1',2.85,3.25),('Breath_1',3.65,4.05),('Breath_1',4.2,4.6)]
 for k,g in enumerate(gaps):
-    v,f0=G[k];add(g+.08,grunt(.42+.05*k,f0,v,.32))                     # the grunt as the memory hits
-    at=g+.5
-    for j in range(3):                                                    # quick, exhausted breaths
-        d=.22+.04*rng.random();add(at,breath(d,j%2==0,.22));at+=d+.02
+    gc=clip(*GR[k],peak=.6);add(g+.02,gc)
+    add(g+.02+len(gc)/SR-.05,clip(*BR[k],peak=.38))
 y=np.tanh(y*1.3)*.8;y=y/np.max(np.abs(y))*.82
 y*=np.interp(t,[0,.15,D-.15,D],[0,1,1,0])
+# the wake (19.6 s in op_audio.wav): the gasp on the jolt, then «Wewafiel...» with its breathing (film2.py Wake: words on screen 2.6-4.8)
+def mixin(at,v):
+    i0=int(at*SR);L=min(len(v),len(x)-i0);x[i0:i0+L]+=v[:L,None]
+mixin(19.6+.40,clip('Breath_1',.4,1.35,.5))
+mixin(19.6+1.4,clip('Wewafiel',1.5,6.42,.62,fade=.08))
 i3=int(3.6*SR);f=int(.15*SR)
 a=x[:i3].copy();a[-f:]*=np.linspace(1,0,f)[:,None]
 b=x[i3:].copy();b[:f]*=np.linspace(0,1,f)[:,None]

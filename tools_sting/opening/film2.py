@@ -174,7 +174,7 @@ class Dream:
         return np.asarray(img.convert('RGB'),np.float32)
 # ======================= the wake (7.6 s) =======================
 class Wake:
-    D=8.8   # Dec 15: longer, so the line can be read
+    D=9.6   # Dec 15: longer, so the line can be read; and room for Brandon's recorded «Wewafiel...»
     def __init__(s):s.w1=load('op_wake_1');s.w2=load('op_wake_2')
     def frame(s,i):
         t=i/FPS;h,w=s.w1.shape[:2]
@@ -194,12 +194,12 @@ class Wake:
         gl=Image.new('RGBA',(W,H));gd=ImageDraw.Draw(gl);ex,ey=int(410*W/w),int(760*H/h)
         gd.ellipse([ex-60,ey-34,ex+60,ey+34],fill=(255,110,40,int(42*fl)))
         img.alpha_composite(gl)
-        cap(img,t,2.0,7.4,'Trepeymi. Ka kiñe rupa.')
+        cap(img,t,2.6,4.8,'Wewafiel...');cap(img,t,5.2,9.0,'Trepeymi. Ka kiñe rupa.')
         a=np.asarray(img.convert('RGB'),np.float32)
         wf=1-ease(t/.35)
         if wf>0:a=a*(1-wf)+255*wf
         if .45<t<.52:a=a+60
-        a=a*(1-ease((t-7.5)/1.2))
+        a=a*(1-ease((t-(s.D-1.1))/1.1))
         return np.clip(a,0,255).astype(np.uint8)
 # ======================= the cards (20.4 s) =======================
 CARDS=[('op_card_words',7.0,(.5,.48,1.0,1.08,-40,0),[('Amurpuley ti ngoyman.','m'),('Tranay ti Fütra Ngoyman,','es'),('welu petu ñamkülerpuy ti kimün ka ti nemül.','es')]),

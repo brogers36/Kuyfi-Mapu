@@ -3,7 +3,7 @@
 whispers, the lunge boom at 16.6, white smash at 19.2) | 19.6-27.2 the wake (silence, slowing heart,
 rain outside, breath) | 27.2-47.6 the cards (dark pad, wind) | 47.6-53.8 the title (kultrun, warm pad)."""
 import numpy as np,wave
-SR=44100;W0=19.6;C0=W0+8.8;T0=C0+30.0;D=T0+7.4;n=int(SR*D);t=np.arange(n)/SR
+SR=44100;W0=19.6;C0=W0+9.6;T0=C0+30.0;D=T0+7.4;n=int(SR*D);t=np.arange(n)/SR
 rng=np.random.default_rng(3)
 def lpf(x,a):
     import scipy.signal as sg
@@ -52,7 +52,7 @@ for at,ampb in [(16.6,.7),(19.15,.9)]:
     x+=bo*ampb
 # the gasp at the wake: a sharp intake of breath
 g0=int(19.6*SR);L=int(.5*SR)
-if g0+L<n:
+if False:   # Dec 15: the gasp and the breathing are Brandon's recordings now (aud_fb.py)
     tt=np.arange(L)/SR
     x[g0:g0+L]+=(lpf(rng.standard_normal(L),.6)-lpf(rng.standard_normal(L),.2))*np.interp(tt,[0,.12,.3,.5],[0,.5,.2,0])*.5
 # breath after the wake: slow filtered swells
@@ -60,7 +60,7 @@ br=np.zeros(n)
 for at in np.arange(20.4,W0+7.6,1.5):
     i0=int(at*SR);L=int(1.0*SR)
     if i0+L<n:br[i0:i0+L]+=np.hanning(L)*.3
-x+=(lpf(rng.standard_normal(n),.35)-lpf(rng.standard_normal(n),.1))*br*.2
+pass   # breathing: recorded (aud_fb.py)
 # the cards: a cold wind
 wind=lpf(rng.standard_normal(n),.06)*(1+.4*np.sin(2*np.pi*.17*t))
 x+=wind*env([(C0,0),(C0+1.8,.16),(T0-1.1,.16),(T0+.9,.05),(D,0)])
