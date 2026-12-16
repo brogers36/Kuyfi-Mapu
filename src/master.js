@@ -182,21 +182,22 @@ function mMenu(){
 /* Dec 16 (Brandon's phone froze 15 s in the tower; it never did on a computer): the master copy times itself. Every call of the
    heavy functions that takes over 0.1 s, every frame that comes more than a quarter of a second late, and every map loaded, with
    what the game was doing; MAESTRO menu → Informe de pausas shows it to copy into the chat. */
-const MPERF={t0:performance.now(),ev:[],busy:[]};
+const MPERF={t0:performance.now(),ev:[],busy:[],rec:[]};function mMem(){return performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):''}
 {const now=()=>Math.round(performance.now()-MPERF.t0),push=e=>{MPERF.ev.push(e);if(MPERF.ev.length>400)MPERF.ev.splice(0,100)};
-  const names=['loadMap','buildLayers','renderMap','drawHUD','present','say','choose','kxStep','kxSectionIn','kxPaintBody','kxGhost','kxGhost2','kxGhostPaint','kx2Static1','kx2Static2','kx2Body2','kxFacets','kxCells','kxSpeed','kxHazards','atmos','softenGround','startBattle','battleStart','drawBattle','kyAsk'];
+  const auto=Object.getOwnPropertyNames(window).filter(k=>/^(kx|ky|kf|kq|ks|kw)[A-Z0-9]/.test(k)&&typeof window[k]==='function'&&!/^[A-Z]/.test(k));
+  const names=[...new Set(auto.concat(['updateMap','loopBody','playSong','sfx','mkSong','showCut','cutStart','startCut','drawCut','cine','loadMap','buildLayers','renderMap','drawHUD','present','say','choose','atmos','softenGround','startBattle','drawBattle']))];
   for(const n of names){const f=window[n];if(typeof f!=='function')continue;
-    window[n]=function(){const a=performance.now();MPERF.busy.push(n);try{return f.apply(this,arguments)}finally{MPERF.busy.pop();const d=performance.now()-a;
-      if(d>100)push({t:now(),k:'call',n,ms:Math.round(d),in:MPERF.busy.slice(-2).join('>'),map:typeof CUR!=='undefined'?CUR:'',mode:typeof mode!=='undefined'?mode:''});
+    window[n]=function(){const a=performance.now();MPERF.busy.push(n);try{return f.apply(this,arguments)}finally{MPERF.busy.pop();const d=performance.now()-a;if(!MPERF.busy.length){MPERF.rec.push([performance.now(),d]);if(MPERF.rec.length>300)MPERF.rec.splice(0,100)}
+      if(d>100)push({t:now(),k:'call',n,ms:Math.round(d),in:MPERF.busy.slice(-2).join('>'),map:typeof CUR!=='undefined'?CUR:'',mode:typeof mode!=='undefined'?mode:'',mem:mMem()});
       if(n==='loadMap')push({t:now(),k:'map',n:String(arguments[0]),ms:Math.round(d)})}}}
-  let last=0;const tick=t=>{if(last&&!document.hidden&&t-last>250)push({t:now(),k:'frame',ms:Math.round(t-last),map:typeof CUR!=='undefined'?CUR:'',mode:typeof mode!=='undefined'?mode:''});last=document.hidden?0:t;requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  let last=0;const tick=t=>{if(last&&!document.hidden&&t-last>250){const a=performance.now()-(t-last)-5,R=MPERF.rec.filter(r=>r[0]>=a);push({t:now(),k:'frame',ms:Math.round(t-last),map:typeof CUR!=='undefined'?CUR:'',mode:typeof mode!=='undefined'?mode:'',mem:mMem(),js:Math.round(R.reduce((x,r)=>x+r[1],0)),calls:R.length})}last=document.hidden?0:t;requestAnimationFrame(tick)};requestAnimationFrame(tick);
   document.addEventListener('visibilitychange',()=>{last=0})}
 function mPerfText(){const nav=navigator,mem=performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576)+'/'+Math.round(performance.memory.jsHeapSizeLimit/1048576)+' MB':'?';
   const head=['Kuyfi Mapu '+(window.KEWUN_BUILD||'')+' · pause report',
     'device: '+nav.userAgent,'screen '+screen.width+'x'+screen.height+' dpr '+(window.devicePixelRatio||1)+' · canvas '+cv.width+'x'+cv.height+' · memory '+(nav.deviceMemory||'?')+' GB · JS heap '+mem,
     'tower: '+(typeof KXLITE!=='undefined'?(KXLITE?'light':'sharp'):'?')+' · speed test '+(typeof KXSPD!=='undefined'&&KXSPD!=null?Math.round(KXSPD)+' ms':'not run')+(typeof KXNOPRE!=='undefined'&&KXNOPRE?' · building ahead off':'')+' · kept '+(typeof KXC!=='undefined'?Object.keys(KXC).join(','):'')+' · now '+(typeof CUR!=='undefined'?CUR:''),
     'time(s) kind ms what'];
-  return head.concat(MPERF.ev.map(e=>(e.t/1000).toFixed(1).padStart(7)+' '+e.k.padEnd(5)+' '+String(e.ms).padStart(6)+' '+(e.k==='call'?e.n+(e.in&&e.in!==e.n?' (in '+e.in+')':'')+' · '+e.map+' '+e.mode:e.k==='map'?'→ '+e.n:e.map+' '+e.mode))).join('\n')}
+  return head.concat(MPERF.ev.map(e=>(e.t/1000).toFixed(1).padStart(7)+' '+e.k.padEnd(5)+' '+String(e.ms).padStart(6)+' '+(e.k==='call'?e.n+(e.in&&e.in!==e.n?' (in '+e.in+')':'')+' · '+e.map+' '+e.mode:e.k==='map'?'→ '+e.n:e.map+' '+e.mode+' · game code '+e.js+' ms in '+e.calls+' calls')+(e.mem!==''&&e.mem!=null?' · heap '+e.mem+' MB':''))).join('\n')}
 function mPerfShow(){const t=mPerfText(),o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(6,6,20,.94);display:flex;flex-direction:column;padding:12px;gap:8px';
   const ta=document.createElement('textarea');ta.value=t;ta.readOnly=true;ta.style.cssText='flex:1;width:100%;font:11px/1.35 monospace;color:#e8ecf8;background:#101028;border:1px solid #556;padding:6px';
   const row=document.createElement('div');row.style.cssText='display:flex;gap:8px';

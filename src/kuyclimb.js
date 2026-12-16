@@ -443,7 +443,8 @@ function kxSectionIn(){
   const j=KXQ.find(q=>q.name===CUR);if(j){while(j.steps.length)kxStep(j);KXQ.splice(KXQ.indexOf(j),1)}   // started ahead: finish it now
   const e=KXC[CUR];
   if(e&&e.ver===kxVer(CUR)&&e.cell&&e.body){for(const k of KXCF)KX[k]=e[k];e.t=Date.now()}
-  else{KX.cell=kxCells();KX.body=[0,1,2].map(kxPaintBody);KX.b2=null;KX.k2s=null;KX.k2s2=null}
+  else{KX.cell=kxCells();const b0=kxPaintBody(0);KX.body=[b0,b0,b0];KX.b2=null;KX.k2s=null;KX.k2s2=null;   // Dec 16 (Brandon's phone: 0.7 s a frame): the first frame now,
+    const tag=CUR,src=KX.body;[1,2].forEach((f,i)=>setTimeout(()=>{if(CUR!==tag||KX.body!==src)return;src[f]=kxPaintBody(f);KX.key=[]},500+i*700))}   // the heartbeat's other two a moment later
   KX.cur=CUR;
   const n=M.climb;if(n<5)kxPrebuild('kx'+(n+1))}   // Dec 16 (memory): only the section above
 /* Dec 16 (memory): the big pictures are decoded only on the way into the tower, not when the game opens */
