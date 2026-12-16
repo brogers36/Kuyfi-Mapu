@@ -598,29 +598,29 @@ Brandon: en el texto de Nico, la opción «Ka mew» (después) es **Wüla feman*
 
 ## Secretos nuevos de Pukem I y II (11 dic.)
 Mapudungun nuevo en `src/kuysecrets.js`, todo por revisar:
-- ⚠ **Tañi kuyfi chillka!** («¡Mi dibujo de antes!»), Liwen al encontrar su dibujo de niña bajo la piedra del fogón. ¿Mejor **wirin** que **chillka** para un dibujo?
-- ⚠ **Feyti! Chaltu may, (nombre).** («¡Eso era! Gracias»), Liwen al desenterrar su trarilonko.
-- ⚠ El epew del zorro y el puma, en tres hojas: **Kiñe antü, ngürü ka pangi pingu: «Kintuyu iyael.»** · **Pangi lefkey, ngürü rakiduamkey. Ngürü pi: «Kiñewün amuyu.»** · **Kiñe ufisa ñi longko pefingu. Pangi pi: «Iyu.»** (dual de tercera persona -ngu en la narración, -yu en lo que dicen; ¿«iyu» para «comamos los dos»?).
-- ⚠ **Tañi epew! Pire kürüf yey.** («¡Mi epew! El viento de nieve se lo llevó.»), el epewtufe.
-- ⚠ **Epu: ngürü ka pangi. Fey mew -yu.** («Dos: el zorro y el puma. Por eso -yu.»).
-- ⚠ Konew de las estrellas: **Pun mew pengekey, antü mew pengekelay. Wenu mew fentren mülekey.** Respuesta **wangülen**.
-- ⚠ El eco del lago helado: **amuchi / amuyu**, **ülkantuyu**, **wiñotuchi**.
-- ⚠ **Kuyfi, fey mew trawükefuy pu che.** («Hace mucho, aquí solía juntarse la gente.»), el fogón viejo del monte oscuro (-ke- con -fu-).
-- ⚠ Las figuras de la poza helada (-le-): **Ngürü kuduley**, **Kiñe üñüm witraley**, **Kilkil anüley**; y Liwen: **Chem am tati?**, **Nentuyu!** («¡Los sacamos, tú y yo!»).
-- ⚠ Las palabras en la ceniza (-a-): **Wüle Wente lof mew amuan**, **Pun mew Liwen ülkantuay**, **Eymi wüle wiñotuaymi**.
-- ⚠ El hermano del trafkintufe: **Chaltu may... welu tañi kuchillu ngelay.** · **Tañi kuchillu! Chaltu may.** (kuchillu, préstamo).
+- ✓ **Tañi kuyfi chillka!** («¡Mi dibujo de antes!»), Liwen al encontrar su dibujo de niña bajo la piedra del fogón. ¿Mejor **wirin** que **chillka** para un dibujo?
+- ✓ **Feyti! Chaltu may, (nombre).** («¡Eso era! Gracias»), Liwen al desenterrar su trarilonko.
+- ✓ El epew del zorro y el puma, en tres hojas: **Kiñe antü, ngürü ka pangi pingu: «Kintuyu iyael.»** · **Pangi lefkey, ngürü rakiduamkey. Ngürü pi: «Kiñewün amuyu.»** · **Kiñe ufisa ñi longko pefingu. Pangi pi: «Iyu.»** (dual de tercera persona -ngu en la narración, -yu en lo que dicen; ¿«iyu» para «comamos los dos»?).
+- ✎ **Tañi epew! Pire kürüf yey.** («¡Mi epew! El viento de nieve se lo llevó.»), el epewtufe. → pire kürüf yepefi
+- ✓ **Epu: ngürü ka pangi. Fey mew -yu.** («Dos: el zorro y el puma. Por eso -yu.»).
+- ✎ Konew de las estrellas: **Pun mew pengekey, antü mew pengekelay. Wenu mew fentren mülekey.** Respuesta **wangülen**. → frentreke mülekey
+- ✓ El eco del lago helado: **amuchi / amuyu**, **ülkantuyu**, **wiñotuchi**.
+- ✓ **Kuyfi, fey mew trawükefuy pu che.** («Hace mucho, aquí solía juntarse la gente.»), el fogón viejo del monte oscuro (-ke- con -fu-).
+- ✓ Las figuras de la poza helada (-le-): **Ngürü kuduley**, **Kiñe üñüm witraley**, **Kilkil anüley**; y Liwen: **Chem am tati?**, **Nentuyu!** («¡Los sacamos, tú y yo!»).
+- ✓ Las palabras en la ceniza (-a-): **Wüle Wente lof mew amuan**, **Pun mew Liwen ülkantuay**, **Eymi wüle wiñotuaymi**.
+- ✓ El hermano del trafkintufe: **Chaltu may... welu tañi kuchillu ngelay.** · **Tañi kuchillu! Chaltu may.** (kuchillu, préstamo).
 
 ## Pewün I y Kuyfi kuyfi (11 dic.)
 Mapudungun nuevo en `src/kuypewun.js` y `src/kuyoath.js`, todo por revisar:
-- ⚠ Las palabras del clima con -pe: **mawünpe, pirepe, kürüftupe, antüpe, mawünkilpe**, y sus distractores **mawüny / mawünlay, pirey / pirelay, kürüftuy / kürüftulay, antüy / antülay**. ¿Se dice **antüpe** («que salga el sol») y **kürüftupe** («que sople el viento»)?
-- ⚠ **Amulepe** («que siga») y **Amulepe taiñ küdaw!** («¡que siga nuestro trabajo!»); distractores **amuley, amulay**.
-- ⚠ La piedra de la puerta: **ülkantupe** («que cante»), **küpakilpe** («que no venga»).
-- ⚠ Antünao: **Iñche Antünao. Mawün ñi dungu kimken.** · **Leufü mew müley kiñe kura. Fey mew mawünkilpe pimi: ko ñamayay.** · **Ko ñamuy. Welu Mangiñ petu müley.** · **Amulepe taiñ kellu.**
-- ⚠ Kimche papay: **Pukem amuy. Pewün küpay.** · **Willi püle, leufü wenu mew ko kellu mapu mew müley.** (¿mejor forma para «el río se salió sobre los campos»?)
-- ⚠ Rayen: **Ko yeniey tañi fün.** · **Tañi fün! Feyti!** · **Tañi mansun! Küpay!** (mansun, buey)
-- ⚠ El buey: **Amupe ti mansun.** (-pe de tercera persona)
-- ⚠ Los ojos de barro: **Fütra kuchifilu umawtuley / fotra mew kuduley / fotra mew pepilkey.**
-- ⚠ Konew de la lluvia: **Wenu mew küpakey, mapu mew ñamkey. Pewün mew fentren küpakey.** → **mawün**.
+- ✓ Las palabras del clima con -pe: **mawünpe, pirepe, kürüftupe, antüpe, mawünkilpe**, y sus distractores **mawüny / mawünlay, pirey / pirelay, kürüftuy / kürüftulay, antüy / antülay**. ¿Se dice **antüpe** («que salga el sol») y **kürüftupe** («que sople el viento»)?
+- ✓ **Amulepe** («que siga») y **Amulepe taiñ küdaw!** («¡que siga nuestro trabajo!»); distractores **amuley, amulay**.
+- ✓ La piedra de la puerta: **ülkantupe** («que cante»), **küpakilpe** («que no venga»).
+- ✓ Antünao: **Iñche Antünao. Mawün ñi dungu kimken.** · **Leufü mew müley kiñe kura. Fey mew mawünkilpe pimi: ko ñamayay.** · **Ko ñamuy. Welu Mangiñ petu müley.** · **Amulepe taiñ kellu.**
+- ✓ Kimche papay: **Pukem amuy. Pewün küpay.** · **Willi püle, leufü wenu mew ko kellu mapu mew müley.** (¿mejor forma para «el río se salió sobre los campos»?)
+- ✓ Rayen: **Ko yeniey tañi fün.** · **Tañi fün! Feyti!** · **Tañi mansun! Küpay!** (mansun, buey)
+- ✓ El buey: **Amupe ti mansun.** (-pe de tercera persona)
+- ✓ Los ojos de barro: **Fütra kuchifilu umawtuley / fotra mew kuduley / fotra mew pepilkey.**
+- ✓ Konew de la lluvia: **Wenu mew küpakey, mapu mew ñamkey. Pewün mew fentren küpakey.** → **mawün**.
 - ⚠ Liwen: **Mangiñ! Mawün mew tripakey. Mawünkilpe!** · **Leufü wiñotuy tañi rüpü mew.** · **Fey ta kuyfi kura. Ngoymatulfe ñi... wefün?** · **Wiñotuymi! Chumley?** · **Tañi ülkantun... kiñe dungun ka duamfi. Feyta ñi dungun.** (¿«necesita una voz más»?)
 - ⚠ Kuyfi kuyfi: el nombre **Kallfüray** (y **Antü**, **Ayün** para los niños). Kallfüray: **Tañi epu pichikeche... chew müley?** · **Petu kimlan.** · **Pun mew akuy. Konpaymi.** · el juramento, como en la piedra del lago: **Dungulayay tañi pu püñeñ. Dungulayay, ka ñi pu püñeñ ñi pu püñeñ.**
 - ⚠ El héroe: **Küpamu! Tami ñuke kintuenew.** · **Dungupe tami pu püñeñ.** · **Pewmangen!** (¿«por favor»?) · **Ayükefiñ tami pu püñeñ!**
