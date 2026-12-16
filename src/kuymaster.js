@@ -18,7 +18,7 @@ setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
   const up=MCHK.find(c=>c.m==='Kuyfi · Final 4 · la subida'),top=MCHK.findIndex(c=>c.m==='Kuyfi · Final 5 · la corona');
   if(up&&top>=0){const b=up.set;
     MCHK.splice(top,0,
-      {m:'Kuyfi · Final 4 · las manos',es:'La torre, las manos: la que agarra y la que aprieta',en:'The tower, the hands: the one that grabs and the one that crushes',lvl:26,at:['kx2',10,38],set:b.concat(['kytw1'])},
+      {m:'Kuyfi · Final 4 · las manos',es:'La torre, las manos: la que agarra y la que aprieta',en:'The tower, the hands: the one that grabs and the one that crushes',lvl:26,at:['kx2',16,38],set:b.concat(['kytw1'])},
       {m:'Kuyfi · Final 4 · el brazo',es:'La torre, el brazo y el hombro: la boca de fuego',en:'The tower, the arm and the shoulder: the fire vent',lvl:27,at:['kx3',10,38],set:b.concat(['kytw1','kytw2'])},
       {m:'Kuyfi · Final 4 · las esferas',es:'La torre, la cabeza: una esfera, y los juramentos que se reparten',en:'The tower, the head: a sphere, and the oaths that scatter',lvl:27,at:['kx4',10,38],set:b.concat(['kytw1','kytw2','kytw3'])});
     MCHK.push({m:'Kuyfi · Final 5 · el final',es:'Solo el final: Kallfüray, la puerta, la espiral',en:'Only the ending: Kallfüray, the door, the spiral',lvl:28,at:['kx5',10,18],set:b.concat(['kytw4']),run:()=>{S.flags['t:kx5:'+KX_RING.kx5]=1;kfEnd()}})}

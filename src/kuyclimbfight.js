@@ -50,14 +50,21 @@ function kxfClouds(c,n){if(!KXF.clouds){KXF.clouds=[];for(let k=0;k<26;k++)KXF.c
   if(n<2)return;const lvl=[0,0,112,104,96,88][n],th=[0,0,.55,.75,.9,1][n];
   const g=c.createLinearGradient(0,lvl-14,0,lvl+30);g.addColorStop(0,'rgba(150,160,205,0)');g.addColorStop(.45,'rgba(150,160,205,'+(th*.55).toFixed(2)+')');g.addColorStop(1,'rgba(120,128,180,'+(th*.8).toFixed(2)+')');
   c.fillStyle=g;c.fillRect(0,lvl-14,LW,LH-lvl+14);
-  for(const q of KXF.clouds){const x=((q.x-frame*q.s)%(LW+80)+LW+80)%(LW+80)-40,y=lvl+q.y-8;
+  for(const q of KXF.clouds){const x=((q.x+(KXF.cd||0)*q.s)%(LW+80)+LW+80)%(LW+80)-40,y=lvl+q.y-8;
     c.fillStyle='rgba(190,198,235,'+(th*.35).toFixed(2)+')';c.beginPath();c.ellipse(x,y,q.w/2,q.h,0,0,6.283);c.fill();
     c.fillStyle='rgba(235,238,255,'+(th*.22).toFixed(2)+')';c.beginPath();c.ellipse(x-3,y-2,q.w/3,q.h*.6,0,0,6.283);c.fill()}}
 
+/* the wind comes and goes (Dec 16, Brandon: "the ebbing and flowing of the wind at times, as opposed to it being constant"):
+   calm stretches, then a gust that builds, holds a few seconds and dies away. In a gust the fighters' hair and cloth blow
+   back (the _wind battle sheets, src/kuyherob.js), the streaks thicken and the clouds race. Two slow waves, so no two
+   gusts come at the same interval. */
+function kxfGust(){const t=frame;let g=Math.sin(t/150)*.75+Math.sin(t/61+1.7)*.45-.42;return Math.max(0,Math.min(1,g*1.6))}
+const kxfWindy=()=>kxfOn()&&kxfGust()>.3;
 /* wind, and the stones the tower sheds, behind the fighters */
 function kxfAir(c,n){c.save();
-  for(let k=0;k<4+n*3;k++){const sp=2.2+(k%4)*.7,len=10+(k*7)%22,y=12+((k*41)%100),x=-40+((frame*sp+k*113)%(LW+120));
-    c.strokeStyle='rgba(225,230,255,'+(.12+.05*(k%3)).toFixed(2)+')';c.lineWidth=.6;c.beginPath();c.moveTo(x,y);c.lineTo(x-len,y+len*.08);c.stroke()}   // Dec 16: the wind blows from the enemies toward you, so hair and shawls stream out behind (the _wind sheets)
+  const gu=kxfGust(),ns=Math.round(2+n+gu*(6+n*3));if(KXF.lf!==frame){KXF.lf=frame;KXF.wx=(KXF.wx||0)+1+gu*1.4;KXF.cd=(KXF.cd||0)+1+gu*2}   // accumulated, so a gust speeds things up without a jump
+  for(let k=0;k<ns;k++){const sp=(1.6+(k%4)*.7),len=(10+(k*7)%22)*(1+gu*.8),y=12+((k*41)%100),x=-40+((KXF.wx*sp+k*113)%(LW+120));
+    c.strokeStyle='rgba(225,230,255,'+((.08+.05*(k%3))*(.6+gu)).toFixed(2)+')';c.lineWidth=.6;c.beginPath();c.moveTo(x,y);c.lineTo(x-len,y+len*.08);c.stroke()}   // Dec 16: the wind blows from the enemies toward you, so hair and shawls stream out behind (the _wind sheets)
   if(frame>=KXF.next){KXF.next=frame+120+((frame*7)%140);KXF.rocks.push({x:30+((frame*53)%(LW-60)),y:-10,vy:.4,r:2+(frame%3),a:0})}
   KXF.rocks=KXF.rocks.filter(r=>r.y<KXF_Y+6);
   for(const r of KXF.rocks){r.vy+=.05;r.y+=r.vy;r.x+=.35;r.a+=.08;c.save();c.translate(r.x,r.y);c.rotate(r.a);

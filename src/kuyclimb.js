@@ -48,6 +48,8 @@ function kxFacets(){if(KX.fac&&KX.fac.map===CUR)return KX.fac;const w=M.w,h=M.h,
   const at=(x,y)=>x<0||y<0||x>=w||y>=h?0:C[y][x];
   // the cylinder: for each row of cells, where its run of body starts and ends
   const run=[];for(let y=0;y<h;y++){run.push([]);let x=0;while(x<w){if(!C[y][x]){x++;continue}const a=x;while(x<w&&C[y][x])x++;run[y].push([a*T,x*T])}}
+  // and down each column, for limbs that lie across (the arms): only where the body is a few tiles tall
+  const vrun=[];for(let x=0;x<w;x++){vrun.push([]);let y=0;while(y<h){if(!C[y][x]){y++;continue}const a=y;while(y<h&&C[y][x])y++;if(y-a<=6)vrun[x].push([a*T,y*T])}}
   for(let py=0;py<H;py++){const cy=(py/T)|0,rr=run[cy],j=Math.floor(py/(sp*.8))+1;
     for(let px=0;px<W;px++){const cx=(px/T)|0;if(!C[cy][cx])continue;const i=Math.floor(px/sp)+1;
       let d1=1e9,d2=1e9,s1=null;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const q=sd[(j+dj)*gw+(i+di)];if(!q)continue;const dx=px-q[0],dy=(py-q[1])*1.25,d=dx*dx+dy*dy;if(d<d1){d2=d1;d1=d;s1=q}else if(d<d2)d2=d}
@@ -56,6 +58,7 @@ function kxFacets(){if(KX.fac&&KX.fac.map===CUR)return KX.fac;const w=M.w,h=M.h,
       const vx=px-s1[0],vy=py-s1[1],len=Math.sqrt(vx*vx+vy*vy)+.01,face=(-vx*.7-vy*.7)/len*Math.min(1,len/12);
       let tone=40+s1[2]*16+face*14;
       let cyl=1;for(const [a,z] of rr)if(px>=a&&px<z){const t=(px-a+.5)/(z-a);cyl=.5+.62*Math.sin(Math.PI*t);break}
+      for(const [a,z] of vrun[cx])if(py>=a&&py<z){const t=(py-a+.5)/(z-a);cyl=Math.min(cyl,.45+.7*Math.sin(Math.PI*t));break}
       tone*=Math.min(1.12,cyl);
       if(edge<1.4){tone*=.35}else if(edge<2.4){tone*=.75}
       D[o]=tone*.95;D[o+1]=tone*.96;D[o+2]=tone*1.12+6;D[o+3]=255;
@@ -87,6 +90,10 @@ function kxPaintBody(f){const w=M.w,h=M.h,[cv,c]=mk(w*T,h*T),C=KX.cell,n=KX.n;
     c.fillStyle='#7a5628';c.fillRect(X,Y,T,10);c.fillStyle='#c79a52';c.fillRect(X,Y,T,2);c.fillStyle='#4a3014';c.fillRect(X,Y+8,T,2);
     c.fillStyle='#5a3c1a';for(let i=0;i<4;i++){c.fillRect(X+i*4+1,Y+3+(i%2),2,1);c.fillRect(X+i*4+1,Y+6-(i%2),2,1)}
     c.fillStyle='#e0bc78';c.fillRect(X+((x*5)%13),Y+1,2,1)}
+  // kx2: a bronze cuff round each wrist, where the arm ends and the fist begins (as in the picture of the tower)
+  if(CUR==='kx2'&&kxReady()&&KXA.bronze)for(const cx of [5,27]){const X=cx*T+4,Y0=17*T-6,L=4*T+12;c.save();c.translate(X+12,Y0);c.rotate(Math.PI/2);
+    for(let i=0;i<L;i+=T){c.drawImage(KXA.bronze,(i*3)%(KXA.bronze.width-T),0,T,KXA.bronze.height,i,0,T,KXA.bronze.height)}c.restore();
+    c.fillStyle='rgba(0,0,0,.4)';c.fillRect(X+12,Y0,2,L);c.fillStyle='rgba(255,220,150,.25)';c.fillRect(X,Y0,1,L)}
   // violet light in the cracks: more of it the higher you are
   c.lineCap='round';
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(C[y][x]!==1||kxH(x,y,77)>.10+n*.018)continue;

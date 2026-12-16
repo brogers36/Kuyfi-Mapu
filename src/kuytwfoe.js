@@ -48,7 +48,7 @@ for(const id of ['kx1','kx2','kx3','kx4'])for(const e of (MAPS[id]&&MAPS[id].ent
 /* more on every floor (tiles checked against the floors' rows) */
 const KF_GROUPS={
   kx1:[[16,32,['tw_kura','tw_llalin']],[4,26,['tw_filu','tromu']],[15,17,['tw_kutral','tw_kura']]],
-  kx2:[[4,22,['tw_llalin','tw_kutral']],[16,22,['tw_filu','tw_kura']],[10,9,['tw_dungu','tw_kutral']]],
+  kx2:[[8,19,['tw_llalin','tw_kutral']],[24,18,['tw_filu','tw_kura']],[16,9,['tw_dungu','tw_kutral']]],
   kx3:[[14,36,['tw_kutral','tw_kutral']],[5,22,['tw_llalin','tw_filu']],[3,17,['tw_kutral','tw_filu']],[15,7,['tw_kura','tw_kutral','tw_kura']]],
   kx4:[[11,35,['tw_dungu','tw_dungu']],[3,30,['tw_dungu','tw_filu']],[16,26,['tw_dungu','tw_kutral']],[7,16,['tw_dungu','tw_dungu','tw_kura']],[13,9,['tw_filu','tw_dungu']]],
   kx5:[[10,30,['tw_dungu','tw_kura']],[3,20,['tw_dungu','tw_kutral','tw_filu']],[17,20,['tw_llalin','tw_dungu','tw_kutral']],[10,5,['tw_filu','tw_kutral','tw_dungu']]]};
