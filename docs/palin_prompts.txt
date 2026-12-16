@@ -1,0 +1,69 @@
+Kuyfi Mapu · the opening film · Gemini prompts (see docs/Kuyfi_Mapu_opening_film_Gemini.docx)
+
+==============================================================================
+1. ow_palinA · the red team's first player
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the finish of the attached ref_finish_ow_kona.png (a walk sheet from the same game at this detail): dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: a palin player, a young Mapuche man, short black hair, a red trarilonko (headband) tied with its tails hanging at the back, a loose RED shirt to the hips with a woven belt, dark trousers, bare feet or plain dark sandals. Copy the face, colours and clothes of the attached ref_body_palinA.png exactly.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together; frame 2 the right foot forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward. The legs, feet and the hem of the shirt visibly move between frames; the head, face and hair stay the same drawing, with the hair and the headband's tails swaying slightly.
+HANDS: a palin player carries a wiño (the long curved wooden stick), but DO NOT DRAW THE STICK: the game draws it. Draw both hands held a little in front of the body at waist height, closed as if gripping a stick, in every frame and every direction.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no stick, no ball, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+2. ow_palinA2 · the red team's second player
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the finish of the attached ref_finish_ow_kona.png (a walk sheet from the same game at this detail): dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: a palin player, another player of the RED team, dressed in the same team colours as ref_body_palinA.png (red shirt to the hips, woven belt, dark trousers, red trarilonko), but a different person: an older, broader man with a short black beard and his hair tied back in a short tail.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together; frame 2 the right foot forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward. The legs, feet and the hem of the shirt visibly move between frames; the head, face and hair stay the same drawing, with the hair and the headband's tails swaying slightly.
+HANDS: a palin player carries a wiño (the long curved wooden stick), but DO NOT DRAW THE STICK: the game draws it. Draw both hands held a little in front of the body at waist height, closed as if gripping a stick, in every frame and every direction.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no stick, no ball, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+3. ow_palinB · the blue team's first player
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the finish of the attached ref_finish_ow_kona.png (a walk sheet from the same game at this detail): dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: a palin player, a young Mapuche man, black hair, a grey-and-white trarilonko, a loose BLUE shirt to the hips with a white woven belt, dark trousers, bare feet or plain dark sandals. Copy the face, colours and clothes of the attached ref_body_palinB.png exactly.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together; frame 2 the right foot forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward. The legs, feet and the hem of the shirt visibly move between frames; the head, face and hair stay the same drawing, with the hair and the headband's tails swaying slightly.
+HANDS: a palin player carries a wiño (the long curved wooden stick), but DO NOT DRAW THE STICK: the game draws it. Draw both hands held a little in front of the body at waist height, closed as if gripping a stick, in every frame and every direction.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no stick, no ball, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+==============================================================================
+4. ow_palinB2 · the blue team's second player
+==============================================================================
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG overworld. Match the finish of the attached ref_finish_ow_kona.png (a walk sheet from the same game at this detail): dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, chibi proportions (big head, short body). No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: a palin player, another player of the BLUE team, dressed in the same team colours as ref_body_palinB.png (blue shirt to the hips, white woven belt, dark trousers, grey-and-white trarilonko), but a different person: a tall, thin young man with longer black hair to his shoulders.
+
+Draw a walk-cycle sprite sheet: 12 frames in a grid of 4 columns and 3 rows, read left to right, top to bottom.
+Row 1: walking TOWARD the viewer (front view).
+Row 2: walking to the LEFT (side view, the character faces the left edge of the image).
+Row 3: walking AWAY from the viewer (back view).
+In every row the four frames are one walk cycle: frame 1 standing, feet together; frame 2 the right foot forward; frame 3 standing again (the passing pose, the body about one pixel higher); frame 4 the left foot forward. The legs, feet and the hem of the shirt visibly move between frames; the head, face and hair stay the same drawing, with the hair and the headband's tails swaying slightly.
+HANDS: a palin player carries a wiño (the long curved wooden stick), but DO NOT DRAW THE STICK: the game draws it. Draw both hands held a little in front of the body at waist height, closed as if gripping a stick, in every frame and every direction.
+
+Layout: 4 columns x 3 rows of equal cells on one image (1024 wide, about 1024 tall), one frame centred in each cell, all twelve at the SAME scale: the standing front frame fills about two thirds of its cell's height, and every frame stands on the same ground line in its row.
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no shadow, no motion lines, no stick, no ball, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
