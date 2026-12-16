@@ -186,8 +186,8 @@ function palinStart(tour){
   const mk=(team,look,x,y,me)=>({team,look,x,y,hx:x,hy:y,me:!!me,dir:team?'left':'right',fr:0,an:0,sw:0,cd:0,boost:0,stun:0,conf:0});
   const cx=PF.w/2,cy=PF.h/2,hm=S.hm?1.12:1;
   PG={t:0,us:0,them:0,ball:{x:cx,y:cy,vx:0,vy:0},cam:cx-LW/2,intro:48,next:420,zone:0,fx:[],hm,
-    pl:[mk(0,heroLook(),cx-26,cy,1),mk(0,'walker',cx-70,cy-42),mk(0,'child',cx-70,cy+42),
-        mk(1,'kona',cx+26,cy),mk(1,'fisher',cx+70,cy-42),mk(1,'lonko2',cx+70,cy+42)]};
+    pl:[mk(0,heroLook(),cx-26,cy,1),mk(0,'palinB',cx-70,cy-42),mk(0,'palinB2',cx-70,cy+42),
+        mk(1,'palinA2',cx+26,cy),mk(1,'palinA',cx+70,cy-42),mk(1,'palinA2',cx+70,cy+42)]};   // team kits (Dec 15): blue with us, red against; a tournament dresses the other side in its lof's looks
   if(typeof tour==='number'&&PALT[tour]){PG.tour=tour;PG.hm=hm*PALT[tour].hm;PALT[tour].look.forEach((l,i)=>PG.pl[3+i].look=l)}
   held.up=held.down=held.left=held.right=0;banner.style.display='none';
   mode='palin';sfx('enc');playSong('palin');
@@ -294,7 +294,7 @@ function renderPalin(c){
   for(const p of L2){if(!ballDrawn&&b.y<p.y)drawBall();
     const x=Math.round(p.x-cam),y=Math.round(T+p.y);if(x<-20||x>LW+20)continue;
     ell(c,x,y,7,2.5,'rgba(0,0,0,.32)');const s={height:palChar(c,p.look,p.dir,p.sw?2:(p.an>>3)%4,x,y+1)};
-    if(HDK===2){c.fillStyle=p.team?'#d83a2a':'#3a6ad8';c.fillRect(x-4,y-s.height+5.5,8,1)}else R(c,x-4,y-s.height+5,8,1,p.team?'#d83a2a':'#3a6ad8');   // team headband colour
+    if(/^palin/.test(p.look)){}else if(HDK===2){c.fillStyle=p.team?'#d83a2a':'#3a6ad8';c.fillRect(x-4,y-s.height+5.5,8,1)}else R(c,x-4,y-s.height+5,8,1,p.team?'#d83a2a':'#3a6ad8');   // team headband colour
     // the wiño: a curved stick held low in front, swung through when striking
     const fd=p.dir==='left'?-1:p.dir==='right'?1:(p.team?-1:1),k=p.sw?Math.max(0,p.sw-6)/8:0,hx=x+fd*4,hy=y-8;
     const ex=hx+fd*Math.round(9-10*k),ey=hy+Math.round(7-9*k);

@@ -48,6 +48,8 @@ const LOOKS={
   child:{t:'M',p:'#8e2c4c',P:'#661c34',b:'#e8641e',r:'#e8641e',small:1},
   childf:{t:'F',c:'#e8641e',C:'#a8440e',r:'#2f8d4a',small:1},
   palinA:{t:'M',p:'#c02828',P:'#801818',b:'#f8f8f8',r:'#f8f8f8',w:'#f8f8f8'},
+  palinA2:{t:'M',p:'#c02828',P:'#801818',b:'#f8f8f8',r:'#f8f8f8',w:'#f8f8f8'},
+  palinB2:{t:'M',p:'#2a64c8',P:'#1a4088',b:'#f8f8f8',r:'#f8f8f8',w:'#f8f8f8'},
   palinB:{t:'M',p:'#2a64c8',P:'#1a4088',b:'#f8f8f8',r:'#f8f8f8',w:'#f8f8f8'},
   walker:{t:'M',p:'#7a6a4a',P:'#5a4a30',b:'#c0a020',r:'#c0a020'},
   kona:{t:'M',p:'#2a5a3a',P:'#1a3a26',b:'#f0f0f0',r:'#e0b040'},
