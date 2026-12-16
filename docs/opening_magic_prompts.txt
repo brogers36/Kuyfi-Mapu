@@ -1,0 +1,23 @@
+Kuyfi Mapu · the opening film · Gemini prompts (see docs/Kuyfi_Mapu_opening_film_Gemini.docx)
+
+==============================================================================
+1. op_dream_cast · The casting, painted whole
+==============================================================================
+Edit the attached picture (op_dream_city). Keep it EXACTLY the same picture: the same rooftop, towers, neon signs, mountains, storm, rain, camera, colours and pixel-art finish. Add two things.
+
+1. NGOYMATULFE, floating in the middle of the picture above the rooftop, the same figure as in the attached op_ngoy_low.jpg and ref_kewun_end.jpg: a towering hooded figure with two long curved horns, two burning red-magenta eyes in the darkness of the hood and no face, a ragged near-black violet cloak that frays into smoky tatters at the hem, floating with no feet. His arms are raised high and wide above his head, the long clawed hands open.
+
+2. HIS MAGIC: from the open claws of BOTH hands, violet fire rises in two great streams of twisting light and energy, unbroken from the fingertips all the way up, curving inward over his horns, and pouring into a swirling violet portal high in the storm sky above his head (rings of violet light around a dark centre, like a vortex). The two streams join the portal at its centre, where the light flares white-violet. The streams are wide and bright at his hands, narrower and brighter as they rise, with sparks and wisps around them. Every part of both streams and of the portal is inside the picture: nothing touches or is cut by the edges.
+
+Leave the upper-middle sky between the streams a little darker and clear, because the film will write small floating words there. No text, no letters, no numbers, no logos anywhere in the picture.
+
+==============================================================================
+2. op_ngoy_high · Arms raised, casting (cut-out, redrawn)
+==============================================================================
+Create a pixel-art character picture in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, visible pixel clusters, no smooth gradients. The figure alone, whole, on a flat pure green background (#00FF00), with nothing else in the picture: no ground, no shadow on the green, no glow spilling onto the green. Portrait, 1536 wide by 2048 tall.
+
+NGOYMATULFE exactly as in the attached op_ngoy_low.jpg (same figure, same proportions, same colours): towering, hooded, two long curved horns, burning red-magenta eyes and no face, a ragged near-black violet cloak fraying into tatters at the hem, floating.
+
+The pose: both arms raised high and wide above his head, clawed hands open, cloak flaring outward. From each open hand a tongue of violet fire rises and curls inward, about as tall as his head and horns together, ending in a soft point of light. THE WHOLE FIGURE AND BOTH FLAMES MUST FIT INSIDE THE PICTURE, with a wide band of empty green (at least a fifth of the picture) ABOVE the highest flame tip, and green on both sides of the hands. Nothing may touch or be cut by any edge.
+
+No text, no letters, no numbers, no logos anywhere in the picture.
