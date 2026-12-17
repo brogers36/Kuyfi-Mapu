@@ -426,7 +426,7 @@ kyMap('kx2',Object.assign({},KXD,{pbg:'tw_hands',name:'Epu kuwü',g:{es:'La torr
     kfBoss('tw_hand_crush','tw_crush',30,26,[N('La mano del San Cristóbal se cierra en puño y se levanta.','The hand of San Cristóbal closes into a fist and rises.')],
       ()=>kfWon('tw_crush',[N('El puño se abre. Adentro no había nada.','The fist opens. There was nothing inside.')],kfHands))]}));
 function kfHands(){const F=S.flags;if(F.tw_grab&&F.tw_crush&&!F.tw_hands){F.tw_hands=1;persist();say([N('Las dos manos soltaron. Los brazos quedan tendidos, quietos: ahora el camino sigue por el tronco y el cuello, hacia el hombro.','Both hands have let go. The arms lie stretched out, still: now the way goes on up the trunk and the neck, toward the shoulder.')])}}
-kyMap('kx3',Object.assign({},KXD,{pbg:'tw_arm',name:'Lipang',g:{es:'La torre: el hombro, junto al cuello',en:'The tower: the shoulder, beside the neck'},
+kyMap('kx3',Object.assign({},KXD,{pbg:'tw_arm',name:'Falke',g:{es:'La torre: el hombro, junto al cuello',en:'The tower: the shoulder, beside the neck'},
   climb:3,chests:kxCh('16,33','18,5'),edges:{down:{to:'kx2',x:16,y:1},up:{to:'kx4',x:10,y:38,req:'tw_vent',reqMsg:KF_NO}},
   konew:{'5,13':kfRing('Kimlayay','Kimpe',['no sabrán','que sepan'],['they will not know','let them know'],['Kimyu','sepamos los dos','let us two know'],['Kimün','supe','I knew'])},
   ents:[KF_KUKU(3,12,37),{kind:'enemy',x:9,y:29,party:['tromu','kuruf','tromu']},
