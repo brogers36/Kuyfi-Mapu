@@ -21,7 +21,7 @@ def key_out(im):
     rgba = np.dstack([np.clip(out, 0, 255), al * 255]).astype(np.uint8)
     return Image.fromarray(rgba, 'RGBA')
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-SHEETS = {'amutu': ('fx_amutu', 6), 'lef': ('fx_lef', 6), 'trana': ('fx_trana', 6), 'trafo': ('fx_trafo', 6), 'wüñotreka': ('fx_wunotreka', 6), 'kutrantu': ('fx_kutrantu', 6), 'sick': ('fx_kutrantu_icon', 2)}
+SHEETS = {'amutu': ('fx_amutu', 6), 'lef': ('fx_lef', 6), 'trana': ('fx_trana', 6), 'trafo': ('fx_trafo', 6), 'wüñotreka': ('fx_wunotreka', 6), 'kutrantu': ('fx_kutrantu', 6), 'sick': ('fx_kutrantu_icon', 2), 'pifilka': ('fx_kura_pifilka', 6)}
 out = {}
 for k, (f, n) in SHEETS.items():
     p = os.path.join(ROOT, 'art', 'kuyfi', f + '.png')

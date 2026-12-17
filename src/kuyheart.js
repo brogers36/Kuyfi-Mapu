@@ -224,7 +224,7 @@ function rmPif(){const fx=[],fxe=[];kmCost(2);B.rmPifUsed=1;
   for(const e of aliveE()){if(e.hp<=0)continue;const base=e.rmLost||0,d=Math.max(Math.round(atk()*.5)+rnd(3),Math.round(base*(ET[e.t].boss||ET[e.t].mini?.8:1)));
     fx.push(base?'El tiempo vuelve sobre '+e.label+': le caen otra vez los golpes de la última ronda.':'El tiempo pasa por encima de '+e.label+'.');fxe.push(base?'Time comes back over '+e.label+': the blows of the last round land on it again.':'Time passes over '+e.label+'.');
     const hid=e.hidden;e.hidden=0;kyHit(e,d,fx,fxe);e.hidden=hid}
-  if(typeof rmVfxPlay==='function')rmVfxPlay('wüñotreka',aliveE());
+  if(typeof rmVfxPlay==='function')rmVfxPlay(typeof RMVFX!=='undefined'&&RMVFX.pifilka?'pifilka':'wüñotreka',aliveE());   // fx_kura_pifilka.png when Gemini's sheet is in
   const eff=N(fx.join('\n'),fxe.join('\n'));eff.fx=kyHitFx;kyAfterHits([head,eff])}
 {const _sb=startBattle;startBattle=function(){const r=_sb.apply(this,arguments);if(B)B.rmPifUsed=0;return r}}
 
