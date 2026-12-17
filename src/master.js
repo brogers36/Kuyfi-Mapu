@@ -150,8 +150,11 @@ function mMenu(){
     {m:(en?'Battles: ':'Peleas: ')+(MNOENC?(en?'off':'no'):(en?'on':'sí')),g:en?'Off: only minibosses and bosses fight':'No: solo pelean minijefes y jefes',v:'enc'},
     ...(typeof kxLite==='function'?[{m:(en?'Tower: ':'Torre: ')+(KXLITE?(en?'light':'liviana'):(en?'sharp (2x)':'nítida (2x)')),
       g:(en?'Speed test ':'Prueba de velocidad ')+(KXSPD==null?'—':Math.round(KXSPD)+' ms')+' · '+(navigator.deviceMemory?navigator.deviceMemory+' GB':'?')+(KXNOPRE?(en?' · building ahead off':' · sin construir antes'):'')+(en?' · tap to switch':' · toca para cambiar'),v:'tower'}]:[]),
+    ...(typeof kxBend==='function'?[{m:(en?'Tower curve: ':'Curva de la torre: ')+({full:en?'full':'completa',coarse:en?'coarser strips':'franjas más anchas',flat:en?'flat':'plana'})[kxBend()]+(KXBENDU?'':(en?' (automatic)':' (automática)')),
+      g:en?'Tap to switch: automatic → full → coarser → flat':'Toca para cambiar: automática → completa → más anchas → plana',v:'bend'}]:[]),
     {m:en?'Pause report':'Informe de pausas',g:(en?'Every stall over 0.1 s since the game opened, to copy and paste into the chat':'Cada pausa de más de 0,1 s desde que se abrió el juego, para copiar y pegar en el chat')+' ('+MPERF.ev.length+')',v:'perf'},
     {m:en?'Close':'Cerrar',v:'x'}],v=>{
+    if(v==='bend'){const o=[null,'full','coarse','flat'];KXBENDU=o[(o.indexOf(KXBENDU)+1)%4];KX.key=[];return mMenu()}   // Dec 16: to try on his phone
     if(v==='perf')return mPerfShow();
     if(v==='tower'){KXLITE=!KXLITE;KX.scr2=null;KX.s2on=false;KX.ghost2=null;KX.k2s2=null;KX.key=[];return mMenu()}   // Dec 16: to compare the two on his phone
     if(v==='chk')return mCheckpoints(mMenu);

@@ -190,7 +190,7 @@ function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk
   KX.cx=cx;KX.cy=cy;KX.hx=hx;
   /* Dec 16 (speed): the layers are drawn again only when something in them changed (the camera, the heartbeat, the paintings
      arriving); standing still costs nothing */
-  const bt0=typeof kxBeat==='function'?kxBeat():wf,B2p=kxLite()?null:kx2Body2(),G2p=kxLite()?null:kxGhost2(),key=[cx,cy,hx,bt0,KX.n,CUR,!!B2p,!!G2p,KX.ghost?1:0,kxLite()?1:0].join(',');
+  const bt0=typeof kxBeat==='function'?kxBeat():wf,B2p=kxLite()?null:kx2Body2(),G2p=kxLite()?null:kxGhost2(),key=[cx,cy,hx,bt0,KX.n,CUR,kxBend(),!!B2p,!!G2p,KX.ghost?1:0,kxLite()?1:0].join(',');
   if(!KX.key)KX.key=[];if(KX.key[0]!==key){KX.key[0]=key;const on2=!!(B2p||G2p);
   s.clearRect(vx,cy,vw,LH);if(!on2)s.drawImage(KX.body[bt0],vx,cy,vw,LH,vx,cy,vw,LH);   // Dec 16: the cracks glow on the tower's heartbeat (src/kuyclimblive.js); with the 2x layer on, the 1x layer is only the sky
   /* the stone turns away from you: dark toward both edges, a little moonlight left of the middle */
@@ -200,7 +200,7 @@ function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk
   {const gh=on2?null:kxGhost();if(gh){s.save();s.globalCompositeOperation='destination-over';s.drawImage(gh,vx,cy,vw,LH,vx,cy,vw,LH);s.restore()}}   // Dec 16: the rest of her body, faint, behind
   /* the sky, bent the other way beforehand so that it comes out straight */
   const [skv,skc]=kxTmp('sky');kxSky(skc,0,0,LW);s.save();s.globalCompositeOperation='destination-over';
-  for(let sx=Math.max(0,vx-cx);sx<Math.min(LW,vx-cx+vw);sx+=4){const th=(sx+1.5-hx)/R;if(th<=-1.5707||th>=1.5707)continue;const dy=KX_BOW*(1-Math.cos(th)),k=LH/(LH+dy);s.drawImage(skv,Math.max(0,Math.min(LW-4,Math.round(hx+R*Math.sin(th))-2)),0,4,LH,cx+sx,cy+dy*k,4,LH*k)}   // two columns at a time: half the work
+  if(kxBend()!=='flat')for(let sx=Math.max(0,vx-cx);sx<Math.min(LW,vx-cx+vw);sx+=4){const th=(sx+1.5-hx)/R;if(th<=-1.5707||th>=1.5707)continue;const dy=KX_BOW*(1-Math.cos(th)),k=LH/(LH+dy);s.drawImage(skv,Math.max(0,Math.min(LW-4,Math.round(hx+R*Math.sin(th))-2)),0,4,LH,cx+sx,cy+dy*k,4,LH*k)}   // two columns at a time: half the work
   s.drawImage(skv,0,0,LW,LH,cx,cy,LW,LH);   // Dec 15: and straight behind it all, so no strip beyond the bend is left black (it showed against Gemini's lit city)
   s.restore();
   /* Dec 16: the 2x layer for the 2x screen, in every section: the body (kx2: drawn at 2x; elsewhere the 1x stone doubled), the painted
@@ -232,12 +232,13 @@ function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.h
   if(M&&M.climb&&KX.n&&KX.body&&mode==='map'&&c===lx&&KX.hx!=null){try{const cx=KX.cx,cy=KX.cy,hx=KX.hx,R=kxRad(),X0=hx;   // Dec 16: the stone turns away around the hero, not the screen's middle (at the map's edges the hero is off centre, and the stone under him was drawn beside him)
     for(const o of KX.hz){const y=kxHzY(o);if(y<o.y0-.6||y>o.y1+.8)continue;const X=o.x*T-cx,Y=Math.round(y*T)-cy+VY;if(X>-T&&X<LW&&Y>-T&&Y<LH)kxDrawStone(c,X,Y,o)}
     if(KX.burst&&KX.burst[2]>0){const q=KX.burst;q[2]--;if(kxReady()&&KXA.burst){const im=KXA.burst;c.globalAlpha=Math.min(1,q[2]/8);c.drawImage(im,q[0]*T-cx+8-(im.width>>1),q[1]*T-cy+VY+4-(im.height>>1));c.globalAlpha=1}}
+    if(kxBend()==='flat'){if(KX.flash>0){KX.flash--;c.fillStyle='rgba(190,120,255,'+(KX.flash/14*.3)+')';c.fillRect(0,0,LW,LH)}kxInset(c);return _dh.apply(this,arguments)}   // no bend: the frame as it is
     const [av,ac]=kxTmpLO(),[skv]=kxTmp('sky'),K=av.width/LW;ac.clearRect(0,0,av.width,av.height);ac.drawImage(LO,0,0);c.drawImage(skv,0,0);   // av is the frame at its own resolution (2x on the overworld)
     /* in the middle, where the stone hardly turns, four screen columns are copied at once; one at a time only near the edges */
     /* only the part of the frame that is the map: where the map is narrower than the screen, the frame beyond it is empty (black)
        and, bent, it showed as a dark strip beside the body (Dec 15); the straight sky behind shows there instead */
     const Lo=Math.max(0,-cx),Hi=Math.min(LW,M.w*T-cx);
-    for(let x=Math.max(X0-R+1,-4);x<Math.min(X0+R,LW+4);){const w=Math.abs(x-X0)<R*.55?16:Math.abs(x-X0)<R*.82?8:4,u0=(x-X0)/R,u1=Math.min(.9999,(x+w-X0)/R),s0=hx+R*Math.asin(u0),s1=hx+R*Math.asin(u1),um=(u0+u1)/2,dy=KX_BOW*(1-Math.sqrt(1-um*um));
+    for(let x=Math.max(X0-R+1,-4);x<Math.min(X0+R,LW+4);){const w=kxBend()==='coarse'?(Math.abs(x-X0)<R*.55?32:Math.abs(x-X0)<R*.82?16:8):(Math.abs(x-X0)<R*.55?16:Math.abs(x-X0)<R*.82?8:4),u0=(x-X0)/R,u1=Math.min(.9999,(x+w-X0)/R),s0=hx+R*Math.asin(u0),s1=hx+R*Math.asin(u1),um=(u0+u1)/2,dy=KX_BOW*(1-Math.sqrt(1-um*um));
       if(s1>Lo&&s0<Hi){const a=Math.max(Lo,s0),b2=Math.min(Hi,s1);if(b2-a>.2)c.drawImage(av,a*K,0,(b2-a)*K,LH*K,x+(a-s0)/(s1-s0)*w,-dy,w*(b2-a)/(s1-s0),LH+dy)}x+=w}
     if(KX.flash>0){KX.flash--;c.fillStyle='rgba(190,120,255,'+(KX.flash/14*.3)+')';c.fillRect(0,0,LW,LH)}
     kxInset(c)}catch(e){}}
@@ -445,6 +446,9 @@ function kxGhost2(){const pi=KXGI[CUR];if(!(pi&&pi.naturalWidth))return null;if(
      (a conversation, a question, a battle, a menu): when the kuku asks «Pürayu?», on the way in, and for the sections above and
      below while you are in one (every section has its oath ring, a question, before you leave it).
    - if you arrive before it is done, what is left is finished then. Nothing is drawn differently. */
+/* Dec 16: how the stone is bent around the tower: 'full' (as designed), 'coarse' (wider strips, looks the same, lighter), 'flat'
+   (none); automatic: coarse on the light tower (phones), full elsewhere; MAESTRO can choose */
+let KXBENDU=null;const kxBend=()=>KXBENDU||(typeof KXLITE!=='undefined'&&KXLITE?'coarse':'full');
 const KXC={},KXQ=[];
 function kxVer(name){return [kxReady()?1:0,KXBI.body&&KXBI.body.naturalWidth?1:0,KXBI.body2&&KXBI.body2.naturalWidth?1:0,KXGI[name]&&KXGI[name].naturalWidth?1:0].join('')}
 const KXCF=['cell','body','fac','ghost','ghost2','b2','k2s','k2s2'];
