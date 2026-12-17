@@ -10,7 +10,7 @@
      strength, never the last heart). The rings' own verbs, already reviewed.
    ============================================================ */
 const KXF={strip:{},clouds:null,rocks:[],next:0};
-const kxfOn=()=>typeof B!=='undefined'&&B&&typeof M!=='undefined'&&M&&M.climb&&mode==='battle';
+const kxfOn=()=>typeof B!=='undefined'&&B&&!B.crownHead&&typeof M!=='undefined'&&M&&M.climb&&mode==='battle';   // Dec 16: not in the last battle: its painting has its own shoulder and sky
 const kxfN=()=>{const n=+(String(CUR||'').match(/^kx(\d)/)||[])[1];return n>=1&&n<=5?n:1};
 const KXF_Y=124;   // where the tower's rim runs (the fighters' feet are at 138)
 const kxfEdge=x=>KXF_Y+2.2*Math.sin(x/41)+1.4*Math.sin(x/17+1);
