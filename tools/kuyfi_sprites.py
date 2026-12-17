@@ -23,7 +23,7 @@ def grid_cells(im,cols,rows,boxrow=None,solo=False):
             bb=cell.getbbox()
             out.append(cell.crop(bb) if bb else None)
     return out
-BS={'ed_aeon':56,'sg_gear':54,'sg_shard':56,'ed_echo':44,'ed_rewind':48,'ed_late':52,'ed_stop':48,'ed_circle':46,'ed_rumor':44,'ed_dusk':44,'ed_morning':40,'ed_noon':104,'ed_counter':96,   # the time eddy (Dec 17)
+BS={'ed_aeon':56,'sg_gear':54,'sg_shard':56,'ed_echo':44,'ed_rewind':48,'ed_late':52,'ed_stop':48,'ed_circle':46,'ed_rumor':44,'ed_dusk':44,'ed_morning':40,'ed_noon':104,'ed_counter':96,'ed_heart0':108,'ed_heart1':108,'ed_heart2':108,   # the time eddy (Dec 17)
   'ng_ad1':104,'ng_ad2':104,'ng_ad3':104,   # the three forms of the chase (Dec 15; drawn on green, keyed by tools/kuyfi_land.key_green into the png)
   'trangli':54,'kuchifilu':52,'llufken':58,'piretrewa':42,'kuruf':56,'tromu':46,'kilkil':40,'aliwen':74,'pirepiru':30,'fiura':60,'ngurufe':58,'ftrewa':64,'ifunche':96,'ftrangli':96,
     'trufkenw':48,'ayling':44,'trufken':96,'ftromu':96,'mangin':100,'fkuchifilu':96,
@@ -179,6 +179,8 @@ def main(keys):
             if not fr:print('no frames in',f);continue
             data['en'][k]=uri(fr[0]);data['idl'][k]=[uri(c) for c in fr];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':fr[0].width+6,'ch':fr[0].height+4,'bw':fr[0].width,'bh':fr[0].height};print(k,'grid frames',len(fr),fr[0].size);continue
         fr=cells(Image.open(f))
+        if k.startswith('ed_heart'):   # Dec 17: the heart of the eddy is one spiral whose loose arms the cell finder splits; take the whole figure
+            w0=key_out(Image.open(f));fr=[w0.crop(w0.getbbox())]
         if not fr:print('no figure found in',f);continue
         bs=BS.get(k,44);base=fit(fr[0],bs)
         data['en'][k]=uri(base);data['sz'][k]={'cw':base.width+6,'ch':base.height+4,'bw':base.width,'bh':base.height}

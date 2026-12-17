@@ -127,12 +127,14 @@ function kcTeam(){const en=S.gloss==='en';
   const opts=Object.keys(KC_TW).map(r=>({m:r+'-',g:KC_TW[r][en?'en':'es'],v:r,dis:!!(B.kyOnlyVerb&&B.kyOnlyVerb!==r)})).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:'___',es:'¿Qué hacen juntos? Elige el verbo.',en:'What do you do together? Choose the verb.'},opts,r=>{if(!r||r==='x')return kcTop();kcEnd(r)},true)}
 function kcEnd(r){const en=S.gloss==='en',h=!!S.hints,V=KC_TW[r],pt=B.pt,inn=kcIn(r);
-  const ends=Object.keys(V.ok).concat(V.no),opts=kyShuf(ends).map(e=>{let g=h?KC_PER[e][en?1:0].replace('ella',pt.name).replace('she',pt.name):'';
+  const ends=Object.keys(V.ok).concat(V.no).concat(typeof rmKeyuOK==='function'&&rmKeyuOK(r)?['keyu']:[]),opts=kyShuf(ends).map(e=>{let g=h?KC_PER[e][en?1:0].replace('ella',pt.name).replace('she',pt.name):'';
+      if(e==='keyu')g+=(g?' · ':'')+(en?'three rounds · 2 newen':'tres rondas · 2 newen');
       if(e in V.ok&&e!=='iñ')g+=(g?' · ':'')+(V.ok[e]?V.ok[e]+' newen':(en?'free':'gratis'));
       if(e==='iñ'&&inn.ok)g+=(g?' · ':'')+(inn.three?(en?'the three of you · 2 newen':'los tres · 2 newen'):inn.dis?(en?'the lof already came (once per fight)':'el lof ya vino (1 vez por pelea)'):(en?'the lof comes (once per fight)':'viene el lof (1 vez por pelea)'));
       return{m:r+e,g,v:e,dis:(e==='iñ'&&!!inn.dis)||!!(B.kyOnlyEnd&&e!==B.kyOnlyEnd)}}).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:r+'___',es:'¿Quién lo hace? La terminación lo dice.',en:'Who does it? The ending says.'},opts,e=>{
     if(!e||e==='x')return kcTeam();
+    if(e==='keyu')return rmKeyu(r);   // the eddy's reward (src/kuyheart.js): -ke- with -yu
     const right=(e in V.ok)&&(e!=='iñ'||inn.ok);
     if(!right)return kcWrong(r,e);
     const cost=e==='iñ'?(inn.three?2:0):V.ok[e],need=r==='ülkantu'?kmPtWhy(en,1):kmPtWhy(en);

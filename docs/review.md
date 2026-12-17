@@ -935,3 +935,26 @@ Names ruled: kuyfi kura wekufü, nüfe wekufü, lif kura wekufü, Antükura (the
 | Müley · Müleay · Mülekey kiñe rüpü | (traps: plain, -a-, -ke-) | | |
 | Deumawey ti rüpü | El sendero ya está hecho | The path is already made | seals the path (-we-) |
 | Kiñe antü ñamürkey | Dicen que un día se perdió | They say a day was lost | the carved stone in the clearing; **ñamürkey or ñamrkey?** |
+
+## The time eddy: the heart (Dec 17)
+The gathering, Ñamlu antü (three forms: past, present, future), the -afu- question, the trawün and its rewards. No new names, except that I call the cook and the weaver only by their trade.
+| Mapudungun | Español | English | where |
+|---|---|---|---|
+| Fachantü trawüayiñ | Hoy nos vamos a reunir | Today we will gather | the lonko (-a-, right) |
+| Fachantü trawükeiñ · trawüaymi · trawürkeiñ | (traps: -ke-; -aymi; -rke-) | | |
+| Deumawey ti makuñ | El makuñ ya está hecho | The poncho is already made | the weaver (-we-, right); **makuñ, or another word for what she weaves?** |
+| Deumaley · Deumakey · Deumaay ti makuñ | (traps: -le-, -ke-, -a-) | | |
+| Iyael müley | Hay comida | There is food | the cook (already in the game) |
+| Konün antü mew küpakey ta che | Al atardecer suele venir la gente | In the evening people usually come | the cook (-ke-, right) |
+| küpay · küparkey ta che · küpaymi | (traps) | | |
+| Kuyfi mew trawürkey ta che | Dicen que antes la gente se reunía | They say people used to gather | Antüray (-rke-, right); **trawürkey, or trawürkefuy?** |
+| Kuyfi mew trawükey · trawüay · trawüley ta che | (traps) | | |
+| Ñamlu antü | El día perdido | The lost day | the heart's name (from the mouth stone) |
+| Puliwen mew wüñokey · Rangiantü mew witrakey · Wüle mew küpakey | Suele volver a la mañana · suele quedarse parado al mediodía · suele venir mañana | It usually goes back to the morning · stands still at noon · comes tomorrow | its habits (Kimün -ke-); **witrakey for 'stands still'?** |
+| Kiñe ramtun | Una pregunta | One question | Antüray |
+| Trawüafuiñ · Amuafun | Nos habríamos reunido · yo habría ido | We would have gathered · I would have gone | Antüray teaches -afu- |
+| Trawüafuiñ | Nos habríamos reunido | We would have gathered | the answer (right); traps: trawüayiñ, trawüiñ, trawürkeiñ |
+| Fachantü trawüiñ | Hoy nos reunimos | Today we gather | the trawün, at last |
+| Ülkantukeyu! · Kewakeyu! | Cantemos / peleemos tú y yo, una y otra vez | Let us sing / fight, you and I, again and again | the rewards (-ke- with -yu, in Trawün); **is -ke- + -yu right as a dual 'let us keep...'?** |
+| Afwey tañi rakin | Mi cuenta ya terminó | My counting is already over | Antüray's last stone |
+| Kiñe antü yefi ti Ngoymatulfe. Ka pu antü yeafi. | El olvido se llevó un día. Se llevará otros días también. | The forgetting took a day. It will take other days too. | the eighth carving; **yefi / yeafi?** |
