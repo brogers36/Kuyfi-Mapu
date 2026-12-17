@@ -889,3 +889,20 @@ Points to check:
 - The damaging roots (lef-, trana-, trafo-, wüñotreka-, kutrantu-) are orders to the wekufü (-nge/-mu/-mün). They are not offered with -yu, since «lefyu» or «kutrantuyu» would mean "let's run" / "let's get sick". Is that the right call?
 - wüñotreka-: kept with **wüño-**, as in Kewün (Brandon: wüño is the form to use; speakers alternate wiño/wüño by dialect).
 - «wüñotrekange» is marked wrong in Trawün (it would send Liwen back alone), while «wüñotrekange» is right in Dungun (an order to a wekufü). The contrast is meant to teach who the ending points at.
+
+## The time eddy, the loop and the -ke- district (Dec 17)
+Names ruled by Brandon: Wentemapu, Antüray, llampüdken wekufü, füw wekufü, inagkülelu, fütra witrakünulelu, miyawmiyawmekelu, rüngküyawlu, konantü wekufü, puliwen wekufü, rangiantü wekufü, rakikurafe. New lines to check:
+| Mapudungun | Español | English | where |
+|---|---|---|---|
+| Puliwen mew umawtukey ti trewa / Rangiantü mew umawtukey ti trewa | De mañana / al mediodía suele dormir el perro | The dog usually sleeps in the morning / at noon | the dog's habit (correct answers) |
+| Puliwen mew lefkey ti ofisa / Rangiantü mew lefkey ti ofisa | De mañana / al mediodía suelen salir corriendo las ovejas | The sheep usually run off in the morning / at noon | the sheep's habit; **is singular «ti ofisa ... lefkey» acceptable for a flock, or «ti pu ofisa ... lefkeyngün»?** |
+| Puliwen mew umawtukeymi ti trewa · Fewla umawtuley ti trewa | (wrong answers: -ymi «tú»; -le- «ahora») | (wrong: -ymi "you"; -le- "now") | the traps |
+| Amulepe ti antü | que siga el día | let the day go on | resting at the kütral (built on your «Amulepe ti mawün») |
+| Amuan · Mülekayan faw · Amutuan | iré · me quedo aquí · me iré | I will go · I stay here · I will leave | entering and leaving the eddy |
+| Fachantü trawüiñ | hoy nos reunimos | today we gather | the lonko, stuck in the present |
+| Fachantü trawüayiñ | hoy nos vamos a reunir | today we will gather | carved on the old count stone (the future, before the day was stolen) |
+| Iyael müley | hay comida | there is food | the cook |
+| Kütral mew ürkütun | (already in the game) | | |
+| witraley (Kimün -le- on fütra witrakünulelu: «está parado, quieto») | | | breaks its frost for good |
+| Kimün habits: Konün antü mew küpakey · Lelfün mew lefkey · Pun mew tripakey · Puliwen mew tripakey / küpakey · Ruka mew tripakey · Aliwen mew nagtukey | | | one per creature |
+| Ñamlu antü | el día perdido | the lost day | the carved stone at the eddy's mouth (the heart's name) |

@@ -23,7 +23,8 @@ def grid_cells(im,cols,rows,boxrow=None,solo=False):
             bb=cell.getbbox()
             out.append(cell.crop(bb) if bb else None)
     return out
-BS={'ng_ad1':104,'ng_ad2':104,'ng_ad3':104,   # the three forms of the chase (Dec 15; drawn on green, keyed by tools/kuyfi_land.key_green into the png)
+BS={'ed_echo':44,'ed_rewind':48,'ed_late':52,'ed_stop':48,'ed_circle':46,'ed_rumor':44,'ed_dusk':44,'ed_morning':40,'ed_noon':104,'ed_counter':96,   # the time eddy (Dec 17)
+  'ng_ad1':104,'ng_ad2':104,'ng_ad3':104,   # the three forms of the chase (Dec 15; drawn on green, keyed by tools/kuyfi_land.key_green into the png)
   'trangli':54,'kuchifilu':52,'llufken':58,'piretrewa':42,'kuruf':56,'tromu':46,'kilkil':40,'aliwen':74,'pirepiru':30,'fiura':60,'ngurufe':58,'ftrewa':64,'ifunche':96,'ftrangli':96,
     'trufkenw':48,'ayling':44,'trufken':96,'ftromu':96,'mangin':100,'fkuchifilu':96,
     'pullu_kultrun':44,'pullu_pifilka':48,'pullu_trutruka':48,'pullu_kaskawilla':40,'pullu_trompe':48,'pullu_kullkull':40,'pullu_wada':44,'pullu_nolkin':52,

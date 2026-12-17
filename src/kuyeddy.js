@@ -1,0 +1,237 @@
+/* ============================================================
+   KUYFI MAPU · THE TIME EDDY (Dec 17): the repeating day of Wentemapu, and its first district (-ke-)
+   Design: docs/Kuyfi_Mapu_remolino_diseno.docx. Brandon's rulings: the lof is Wentemapu, the girl Antüray, the door is
+   in the time stream, -afu- is in (for the heart, later), and the names of the creatures (see ET below).
+   - The door: once all seven carved stones are read (kq_walls), after any trip through time a small eddy is offered;
+     going in remembers where you were (ed_ret), and the eddy's mouth (the carved stone at the south of the lof) takes
+     you back there.
+   - The day: puliwen (morning), rangiantü (noon), konün antü (evening). Only the kütral moves it on («Amulepe ti antü»);
+     after the evening comes the night and the same morning again (ed_loop counts the turns). Flags that start with
+     edl_ last one loop; everything else stays. The player, Antüray and what was made habitual stay outside the loop.
+   - The rule (Antüray): what you say in time becomes time. Here, -ke-: a habit you state about something happens every
+     loop from the next one on, at the time of day you gave it.
+   - The -ke- district (ed_kelf, the pasture): the shepherd's dog lies across the only gap in the fence and never sleeps,
+     and beyond it his sheep block the lane between the trees. Give each a habit and a time of day: the dog sleeps,
+     the sheep run off, but only from the next loop, and only at the hour you said. Beyond: a piwke and the old count
+     stone, where the future was carved before the day was stolen.
+   - The creatures: eight of the eleven, each built around a battle word the player has (the minibosses and the heart
+     come with their districts).
+   ============================================================ */
+Object.assign(KYROWS,{"ed_lof": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T................................T", "T.RRR...RRR...........RRR..RRR...T", "T.RRR...RRR...........RRR..RRR...T", "T................................T", "T............\"...\"...............T", "T....\"......I................\"...T", "..................................", "T...............F................T", "T............\"...\"...............T", "T..RRR....................RRR....T", "T..RRR....................RRR....T", "T......\"........I.......\"........T", "TTT................\"...........TTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "ed_kelf": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T................f..W..W.T.......T", "T.......\"........f.W..W..T.......T", "T................f..\"W...T.....C.T", "T....F...........f..W..W.T.......T", "T................f.W..W..T.......T", "T................f.......T..\"....T", ".........................T.......T", "T................f.......T....\"..T", "T................f.......T.......T", "T................f...............T", "T..\".............f.......T....I..T", "T...........\"....f....\"..T.......T", "T................f.......T.......T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"]});
+RFLAG.eddy='ed_done';
+const RM_OUT={floor:'.',bg:'field',pal:'nagche',wxk:'walung',trees:'koyam',era:'past',region:'eddy',song:'pew'};
+const RM_PH=[['puliwen','de mañana','in the morning','mañana','morning'],['rangiantü','al mediodía','at noon','mediodía','noon'],['konün antü','al atardecer','in the evening','atardecer','evening']];
+const rmF=()=>S.flags,rmPh=()=>rmF().ed_ph||0,rmLoop=()=>rmF().ed_loop||1;
+const RM_STUCK=[N('Hacia allá el día sigue trabado: una niebla quieta, que no se mueve ni con el viento.','That way the day is still stuck: a still fog that does not move even with the wind.')];
+
+/* ---------- the creatures (names: Brandon, 17 Dec) ---------- */
+Object.assign(ET,{
+  ed_echo:{name:'llampüdken wekufü',hp:40,atk:11,xp:34,gold:[15,19],bs:44,fly:true,echo:1},
+  ed_rewind:{name:'füw wekufü',hp:48,atk:11,xp:36,gold:[15,19],bs:48,rewind:1},
+  ed_late:{name:'inagkülelu',hp:52,atk:13,xp:38,gold:[16,20],bs:52,late:1},
+  ed_stop:{name:'fütra witrakünulelu',hp:46,atk:11,xp:38,gold:[16,20],bs:48,stopped:1},
+  ed_circle:{name:'miyawmiyawmekelu',hp:50,atk:12,xp:38,gold:[16,20],bs:46,circle:1},
+  ed_rumor:{name:'rüngküyawlu',hp:36,atk:9,xp:34,gold:[15,19],bs:44,rumor:1},
+  ed_dusk:{name:'konantü wekufü',hp:38,atk:10,xp:34,gold:[15,19],bs:44,fly:true,dusk:1},
+  ed_morning:{name:'puliwen wekufü',hp:26,atk:6,xp:28,gold:[12,16],bs:40,morning:1},
+  /* the two minibosses: drawn and named, fought when their districts are built */
+  ed_noon:{name:'rangiantü wekufü',hp:220,atk:14,xp:220,gold:[90,90],bs:104,mini:true},
+  ed_counter:{name:'rakikurafe',hp:240,atk:13,xp:240,gold:[100,100],bs:96,mini:true}});
+Object.assign(KY_HABIT,{
+  ed_echo:{r:'nagtu',pre:'Aliwen mew ',es:'Del árbol suele bajar.',en:'It usually comes down from the tree.'},
+  ed_rewind:{r:'tripa',pre:'Ruka mew ',es:'De la ruka suele salir.',en:'It usually comes out of the ruka.'},
+  ed_late:{r:'küpa',pre:'Konün antü mew ',es:'Al atardecer suele venir.',en:'It usually comes in the evening.'},
+  ed_stop:{r:'tripa',pre:'Puliwen mew ',es:'De mañana suele salir.',en:'It usually comes out in the morning.'},
+  ed_circle:{r:'lef',pre:'Lelfün mew ',es:'En el campo suele correr.',en:'In the field it usually runs.'},
+  ed_rumor:{r:'tripa',pre:'Pun mew ',es:'De noche suele salir.',en:'It usually comes out at night.'},
+  ed_dusk:{r:'küpa',pre:'Konün antü mew ',es:'Al atardecer suele venir.',en:'It usually comes in the evening.'},
+  ed_morning:{r:'küpa',pre:'Puliwen mew ',es:'De mañana suele venir.',en:'It usually comes in the morning.'}});
+if(typeof BEST!=='undefined')Object.assign(BEST,{
+  ed_echo:['Una polilla gris con bocas en las alas. Te devuelve tu palabra si la dices dos veces seguidas.','A grey moth with mouths on its wings. It throws your word back at you if you say it twice in a row.'],
+  ed_rewind:['Una figura de hilo enrollado. Al final de cada ronda se rebobina y recupera la mitad de lo que perdió.','A figure of wound thread. At the end of each round it winds itself back and gets back half of what it lost.'],
+  ed_late:['Una sombra que se soltó de su cuerpo. Siempre llega una ronda tarde: primero se prepara, después pega fuerte.','A shadow come loose from its body. It is always a round late: first it gets ready, then it hits hard.'],
+  ed_stop:['Quieto a medio paso, cubierto de escarcha de luz. La escarcha se cierra cada ronda.','Stopped in mid-stride, crusted with frost of light. The frost closes again every round.'],
+  ed_circle:['Un perro hecho anillo. Da tres vueltas, y a la tercera embiste a todo el grupo.','A dog made into a ring. It goes round three times, and on the third it rams the whole party.'],
+  ed_rumor:['Un hilo de humo que susurra. No se deja ver, y sus susurros les pegan a todos.','A whispering thread of smoke. It does not let itself be seen, and its whispers hit everyone.'],
+  ed_dusk:['Una polilla color atardecer que se come la luz. Cada ronda se come un newen.','A dusk-coloured moth that eats the light. Each round it eats one newen.'],
+  ed_morning:['Una figurita que carga la misma jarra de agua, una y otra vez. No pelea: cura a los demás.','A little figure carrying the same water jug, over and over. It does not fight: it heals the others.']});
+if(typeof bestTips==='function'){const _bt=bestTips;bestTips=function(t){const r=_bt.apply(this,arguments),T=ET[t]||{},es=[],en=[];
+  if(T.echo){es.push('no digas la misma raíz dos rondas seguidas');en.push('do not say the same root two rounds running')}
+  if(T.rewind){es.push('kutrantu- o su costumbre (-ke-) lo detienen');en.push('kutrantu- or its habit (-ke-) stop it')}
+  if(T.late){es.push('una promesa (-a-) pendiente le quita la mitad al golpe');en.push('a pending promise (-a-) takes half off the blow')}
+  if(T.stopped){es.push('di lo que está haciendo (-le-), o rómpele la escarcha con trafo-');en.push('say what it is doing (-le-), or break its frost with trafo-')}
+  if(T.circle){es.push('wüñotreka- le corta la vuelta');en.push('wüñotreka- breaks its circle')}
+  if(T.rumor){es.push('búsquenlo juntos (kintuyu) o sácalo con tripa-');en.push('look for it together (kintuyu) or bring it out with tripa-')}
+  if(T.dusk){es.push('con una promesa (-a-) pendiente no puede comer newen');en.push('with a pending promise (-a-) it cannot eat newen')}
+  if(T.morning){es.push('su costumbre (-ke-) lo deja quieto; lef- lo manda a casa');en.push('its habit (-ke-) keeps it still; lef- sends it home')}
+  if(!es.length)return r;if(!r)return{es:es.join(' · '),en:en.join(' · ')};
+  return{es:r.es?r.es+' · '+es.join(' · '):es.join(' · '),en:r.en?r.en+' · '+en.join(' · '):en.join(' · ')}}}
+
+/* the Stopped One: what it is doing right now is «witrale-» (standing still); saying it (-le-) breaks the frost for good */
+KY_NOW.witrale=['está parado, quieto','it is standing still'];
+{const _ns=kyNowState;kyNowState=function(e){if(e&&e.t==='ed_stop'&&!e.open){e.kimT=B.turn;return'witrale'}return _ns.apply(this,arguments)}}
+{const _kh=kyHit;kyHit=function(e,d,fx,fxe){if(e&&e.t==='ed_stop'&&!e.open&&e.kimT===B.turn&&e.armor){e.armor=0;e.open=1;
+    fx.push('Al nombrar lo que hace, la escarcha se le quiebra entera: ya no vuelve a cerrarse.');fxe.push('As you name what it is doing, its frost shatters whole: it will not close again.')}return _kh.apply(this,arguments)}}
+{const _sb=startBattle;startBattle=function(party,o){const r=_sb.apply(this,arguments);
+  if(B&&B.en)for(const e of B.en){if(e.t==='ed_stop')e.armor=1;if(e.t==='ed_rumor')e.hidden=1}return r}}
+/* the Echo and the Circler watch the orders (src/kuycore.js: kcRootDmg runs for every order) */
+{const _rd=kcRootDmg;kcRootDmg=function(r,targets,coll,kil,fx,fxe){
+  if(!kil&&aliveE().some(e=>e.t==='ed_echo'&&e.hp>0)){if(B.rmLastR===r&&B.rmLastT===B.turn-1)B.rmEcho=r;B.rmLastR=r;B.rmLastT=B.turn}
+  if(r==='wüñotreka'&&!kil)for(const e of targets)if(e.t==='ed_circle'&&e.cyc){e.cyc=0;fx.push(e.label+' pierde la vuelta: tiene que empezarla de nuevo.');fxe.push(e.label+' loses its circle: it has to start over.')}
+  return _rd.apply(this,arguments)}}
+{const _pre=kyEnemyPre;kyEnemyPre=function(fx,fxe,hitsFx){const r=_pre.apply(this,arguments);
+  if(B.rmEcho){const w=B.rmEcho,d=Math.round(ET.ed_echo.atk*1.4);B.rmEcho=null;S.hp=Math.max(1,S.hp-d);
+    fx.push('llampüdken wekufü abre todas las bocas de sus alas y te devuelve tu palabra, «'+w+'», dos veces más fuerte (−'+d+').');fxe.push('llampüdken wekufü opens all the mouths on its wings and throws your word, «'+w+'», back at you twice as loud (−'+d+').');
+    hitsFx.push(()=>{B.heroHit=12;B.shake=6;pop(60,40,'-'+d,'#ff9070');sfx('bad')})}
+  for(const e of aliveE()){
+    if(e.t==='ed_rewind'&&e.hp>0&&e.h0!=null&&e.hp<e.h0){
+      if(e.sick>0||e.read>0){fx.push(e.label+' intenta rebobinarse, pero '+(e.sick>0?'está enfermo':'ya le conoces la costumbre')+'.');fxe.push(e.label+' tries to wind itself back, but '+(e.sick>0?'it is sick':'you know its habit')+'.')}
+      else{const k=Math.ceil((e.h0-e.hp)/2);e.hp+=k;fx.push(e.label+' se rebobina: el hilo vuelve a enrollarse (+'+k+').');fxe.push(e.label+' winds itself back: the thread rolls up again (+'+k+').');hitsFx.push(()=>{const p=epos(e);pop(p.x,p.y-10,'+'+k,'#a8f0c0')})}}
+    if(e.t==='ed_stop'&&!e.open&&!e.armor&&e.hp>0){e.armor=1;fx.push('La escarcha de '+e.label+' se vuelve a cerrar.');fxe.push(e.label+'\'s frost closes again.')}}
+  return r}}
+{const _post=kyEnemyPost;kyEnemyPost=function(){const r=_post.apply(this,arguments);if(B&&B.en)for(const e of B.en)if(e.t==='ed_rewind')e.h0=e.hp;return r}}
+{const _act=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){const T=ET[e.t]||{},pt=B.pt;
+  if(T.late){e.lt=(e.lt||0)+1;
+    if(e.lt%2===1){fx.push(e.label+' se estira hacia ustedes y se queda así, esperando: el golpe viene en la próxima ronda.');fxe.push(e.label+' stretches toward you and stays like that, waiting: the blow comes next round.');B.rmWarn=1;return true}
+    hitP(e,B.promise?1:2,B.promise?{es:' llega tarde con todo, pero lo viste venir',en:' arrives late with everything, but you saw it coming'}:{es:' llega tarde con todo',en:' arrives late with everything'});hitsFx.push(()=>{B.shake=8});return true}
+  if(T.circle){e.cyc=(e.cyc||0)+1;
+    if(e.cyc<3){fx.push(e.label+' da una vuelta alrededor de ustedes ('+e.cyc+'/3).');fxe.push(e.label+' goes round you once ('+e.cyc+'/3).');return true}
+    e.cyc=0;hitP(e,1.3,{es:' cierra la vuelta y embiste a todo el grupo',en:' closes the circle and rams the whole party'});
+    if(pt&&pt.hp>0){const k=Math.max(2,Math.round(T.atk*.9));pt.hp=Math.max(0,pt.hp-k);fx.push(pt.name+' también (−'+k+').');fxe.push(pt.name+' too (−'+k+').');hitsFx.push(()=>{pt.hit=10;pop(LW-70,60,'-'+k,'#ff9070')})}
+    hitsFx.push(()=>{B.shake=8});return true}
+  if(T.rumor&&e.hidden){const k=Math.max(2,Math.round(T.atk*.6));S.hp=Math.max(1,S.hp-k);let pk=0;if(pt&&pt.hp>0){pk=Math.max(1,Math.round(T.atk*.5));pt.hp=Math.max(0,pt.hp-pk)}
+    fx.push('Desde ningún lado, '+e.label+' susurra algo que no se entiende (tú −'+k+(pk?', '+pt.name+' −'+pk:'')+').');fxe.push('From nowhere, '+e.label+' whispers something you cannot make out (you −'+k+(pk?', '+pt.name+' −'+pk:'')+').');
+    hitsFx.push(()=>{pop(60,40,'-'+k,'#ff9070');if(pk){pt.hit=10;pop(LW-70,60,'-'+pk,'#ff9070')}sfx('bad')});return true}
+  if(T.dusk){if(!B.promise&&(S.sp||0)>0){S.sp--;fx.push(e.label+' bate las alas y la luz se oscurece: se come un newen (−✦).');fxe.push(e.label+' beats its wings and the light dims: it eats a newen (−✦).');hitsFx.push(()=>{pop(60,30,'−✦','#c0b8ff');sfx('bad')});return true}
+    if(B.promise){fx.push(e.label+' busca tu newen, pero está guardado en tu promesa.');fxe.push(e.label+' looks for your newen, but it is kept in your promise.')}return false}
+  if(T.morning){if(e.read>0){fx.push(e.label+' sigue con su jarra, como siempre. No hace nada más.');fxe.push(e.label+' goes on with its jug, as always. It does nothing else.');return true}
+    const hurt=aliveE().filter(x=>x!==e&&x.hp>0&&x.hp<x.max).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
+    if(hurt){const k=Math.min(hurt.max-hurt.hp,9);hurt.hp+=k;fx.push(e.label+' le echa agua de su jarra a '+hurt.label+' (+'+k+').');fxe.push(e.label+' pours water from its jug over '+hurt.label+' (+'+k+').');hitsFx.push(()=>{const p=epos(hurt);pop(p.x,p.y-10,'+'+k,'#a8f0c0')})}
+    else{fx.push(e.label+' echa agua al suelo, como cada mañana.');fxe.push(e.label+' pours water on the ground, as every morning.')}return true}
+  return _act.apply(this,arguments)}}
+
+/* ---------- the maps ---------- */
+const RM_HAB=(k)=>{const F=rmF();return F['ed_'+k]&&F['ed_'+k+'_at']<rmLoop()&&rmPh()===F['ed_'+k]-1};
+const rmDogSleeps=()=>RM_HAB('dog'),rmSheepGone=()=>RM_HAB('sheep');
+kyMap('ed_lof',Object.assign({},RM_OUT,{name:'Wentemapu',g:{es:'El día robado',en:'The stolen day'},
+  edges:{right:{to:'ed_kelf',x:1,y:7},left:{req:'_never',reqMsg:RM_STUCK},up:{req:'_never',reqMsg:RM_STUCK},down:{req:'_never',reqMsg:RM_STUCK}},
+  signs:{'12,6':()=>rmStones(),'16,12':()=>rmMouth()},
+  ents:[{kind:'npc',look:'childf',x:11,y:6,dir:'down',fixed:1,talk:()=>rmAnturay(),bub:['Kiñe, epu, küla...']},
+    {kind:'npc',look:'lonko',x:23,y:5,dir:'down',fixed:1,talk:()=>rmLonko(),bub:['Fachantü trawüiñ.']},
+    {kind:'npc',look:'weaver',x:7,y:8,dir:'right',talk:()=>rmPerson(0)},{kind:'npc',look:'cook',x:25,y:8,dir:'left',talk:()=>rmPerson(1)},
+    {kind:'enemy',x:6,y:4,party:['ed_morning','ed_echo']},{kind:'enemy',x:28,y:13,party:['ed_circle']}]}));
+kyMap('ed_kelf',Object.assign({},RM_OUT,{name:'Wentemapu · kalel',g:{es:'El potrero',en:'The pasture'},
+  edges:{left:{to:'ed_lof',x:32,y:7},right:{req:'_never',reqMsg:RM_STUCK},up:{req:'_never',reqMsg:RM_STUCK},down:{req:'_never',reqMsg:RM_STUCK}},
+  chests:{'31,3':'piwke'},signs:{'30,11':()=>rmCountStone()},
+  ents:[{kind:'npc',look:'child',x:10,y:9,dir:'right',fixed:1,talk:()=>rmShepherd(),bub:['Tañi ofisa...']},
+    {kind:'npc',look:'dog',x:17,y:7,dir:'down',fixed:1,when:()=>!rmDogSleeps(),talk:()=>rmDog()},
+    {kind:'npc',look:'dog',x:15,y:9,dir:'down',fixed:1,when:rmDogSleeps,talk:()=>say([N('El perro duerme a la sombra del cerco, con una oreja doblada. Es su costumbre a esta hora.','The dog sleeps in the shade of the fence, one ear folded. It is its habit at this hour.')])},
+    {kind:'animal',look:'ofisa',x:25,y:10,still:1,fixed:1,when:()=>!rmSheepGone(),talk:()=>rmSheep()},
+    {kind:'animal',look:'ofisa',x:24,y:11,still:1,fixed:1,when:()=>!rmSheepGone(),talk:()=>rmSheep()},
+    {kind:'animal',look:'ofisa',x:26,y:9,still:1,fixed:1,when:()=>!rmSheepGone(),talk:()=>rmSheep()},
+    {kind:'enemy',x:8,y:4,party:['ed_rewind','ed_morning']},{kind:'enemy',x:12,y:12,party:['ed_dusk','ed_echo']},
+    {kind:'enemy',x:21,y:9,party:['ed_late','ed_rumor']},{kind:'enemy',x:29,y:6,party:['ed_stop','ed_circle']}]}));
+{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);
+  if(M&&M.region==='eddy'){ents=ents.filter(e=>!e.when||e.when());
+    const p=RM_PH[rmPh()];setTimeout(()=>{if(typeof showBanner==='function'&&M&&M.region==='eddy')showBanner(M.name+' · '+p[0],G({es:p[3],en:p[4]}))},60)}
+  return r}}
+/* the light of each part of the day, over a day seen through old glass */
+{const _dh=drawHUD;drawHUD=function(c){if(M&&M.region==='eddy'&&mode==='map'){try{const ph=rmPh();
+    c.fillStyle='rgba(120,92,60,.10)';c.fillRect(0,0,LW,LH);
+    c.fillStyle=ph===0?'rgba(255,196,170,.10)':ph===1?'rgba(255,250,215,.07)':'rgba(255,130,50,.20)';c.fillRect(0,0,LW,LH)}catch(e){}}
+  return _dh.apply(this,arguments)}}
+
+/* ---------- the kütral moves the day on; after the evening, the night and the same morning ---------- */
+{const _fs=fireSave;fireSave=function(){if(!(M&&M.region==='eddy'))return _fs.apply(this,arguments);
+  S.hp=maxHP();S.sp=SPMAX;if(B&&B.pt)B.pt.hp=B.pt.max;S.save={map:CUR,x:P.x,y:P.y};persist();sfx('heal');const ph=rmPh(),nx=RM_PH[ph+1];
+  choose({m:'Kütral mew ürkütun.',es:'Descansas junto al kütral y recuperas todo. Ahora es '+RM_PH[ph][3]+'. ¿Dejas que el día siga?',en:'You rest by the fire and recover everything. It is '+RM_PH[ph][4]+' now. Do you let the day go on?'},
+    [{m:'Amulepe ti antü',g:nx?(S.gloss==='en'?'let the day go on: to '+nx[4]:'que siga el día: al '+nx[3]):(S.gloss==='en'?'let the day go on: night falls, and it starts again':'que siga el día: cae la noche, y vuelve a empezar'),v:'go'},
+     {m:'Mülekayan faw',g:S.gloss==='en'?'I stay here (the hour does not change)':'me quedo aquí (la hora no cambia)',v:'no'}],v=>{
+      if(v!=='go')return;
+      if(nx){rmF().ed_ph=ph+1;persist();sfx('ok');return say([N(ph===0?'El sol sube hasta quedar sobre tu cabeza. Mediodía.':'Las sombras se alargan y el cielo se pone naranja. Atardece.',ph===0?'The sun climbs until it stands over your head. Noon.':'The shadows grow long and the sky turns orange. Evening.')],()=>loadMap(CUR,P.x,P.y,true))}
+      rmNight()},true)}}
+function rmNight(){const F=rmF();for(const k of Object.keys(F))if(k.startsWith('edl_'))delete F[k];
+  F.ed_loop=rmLoop()+1;F.ed_ph=0;persist();sfx('door');
+  say([N('Cae la noche. Por un momento no hay nada: ni estrellas, ni ruido, ni frío.','Night falls. For a moment there is nothing: no stars, no sound, no cold.'),
+    N('Y otra vez es de mañana. La misma mañana. En el centro del lof, Antüray pone una piedra más en su montón, y esta vez te mira a ti.','And it is morning again. The same morning. In the middle of the lof, Antüray puts one more stone on her pile, and this time she looks at you.')],
+    ()=>loadMap('ed_lof',14,7))}
+
+/* ---------- the people of the day ---------- */
+function rmAnturay(){const F=rmF();
+  if(!F.ed_met){F.ed_met=1;F.ed_rule=1;persist();
+    return say([N('Una niña está sentada junto a un montón de piedras chicas, todas iguales. Pone una más encima, despacio, y te mira como si te hubiera estado esperando.','A girl sits beside a pile of small stones, all alike. She puts one more on top, slowly, and looks at you as if she had been waiting for you.'),
+      L('Antüray','Mari mari.','Hola.','Hello.'),
+      N('«Tú no eres de este día», dice. «Te vi llegar por el remolino. Yo cuento los días: una piedra por cada uno. Pero hace mucho que pongo siempre la misma piedra. Aquí todos dicen lo que es, nunca lo que suele ser ni lo que será. Por eso el día no avanza: a la noche, vuelve a ser esta mañana.»','"You are not from this day," she says. "I saw you come through the eddy. I count the days: one stone for each. But for a long time now I have been putting down the same stone. Here everyone says what is, never what usually is or what will be. That is why the day does not move: at night, it is this morning again."'),
+      N('«Aquí lo que dices del tiempo se vuelve tiempo. Si dices lo que algo suele hacer, con -ke-, desde el día siguiente lo hace siempre, a la hora que dijiste. Pero el día siguiente es este mismo día, otra vez.»','"Here what you say about time becomes time. If you say what something usually does, with -ke-, from the next day on it always does it, at the hour you said. But the next day is this same day, again."'),
+      N('«Descansa en el kütral y el día avanza: puliwen, rangiantü, konün antü. Después viene la noche, y todo vuelve a empezar. Menos yo. Y menos tú, creo.»','"Rest by the kütral and the day moves on: puliwen, rangiantü, konün antü. Then comes the night, and everything starts again. Except me. And except you, I think."')])}
+  const n=rmLoop(),lines=[N('Antüray tiene '+n+' piedra'+(n>1?'s':'')+' nuevas en su montón. «Esta es la vuelta '+n+'», dice.','Antüray has '+n+' new stone'+(n>1?'s':'')+' on her pile. "This is turn '+n+'," she says.')];
+  if(!F.ed_dog)lines.push(N('«Al este, en el potrero, el perro del pastor no deja pasar a nadie. Nunca duerme: en este día no tiene costumbres. Dale una.»','"To the east, in the pasture, the shepherd\'s dog lets no one through. It never sleeps: in this day it has no habits. Give it one."'));
+  else if(!F.ed_sheep)lines.push(N('«Más allá del perro, las ovejas tapan el camino entre los árboles. El niño pastor dice que antes salían corriendo a cierta hora.»','"Beyond the dog, the sheep block the path between the trees. The shepherd boy says they used to run off at a certain hour."'));
+  else if(!S.flags['t:ed_kelf:31,3'])lines.push(N('«Las costumbres se cumplen a la hora que les diste. Piensa en qué hora vas a pasar.»','"Habits keep to the hour you gave them. Think about the hour you will go through."'));
+  else lines.push(N('«El potrero ya tiene sus costumbres. El resto del día sigue trabado: lo que será, lo que dicen que fue, lo que ya está hecho... todavía no se puede decir aquí.»','"The pasture has its habits now. The rest of the day is still stuck: what will be, what they say was, what is already done... none of it can be said here yet."'));
+  say(lines)}
+function rmStones(){const n=rmLoop();say([N('El montón de Antüray: piedras chicas, todas iguales, y '+n+' nueva'+(n>1?'s':'')+' encima, una por cada vez que el día volvió a empezar.','Antüray\'s pile: small stones, all alike, and '+n+' new one'+(n>1?'s':'')+' on top, one for each time the day started over.')])}
+function rmLonko(){say([L('Lonko','Fachantü trawüiñ.','Hoy nos reunimos.','Today we gather.'),
+  N('El lonko de Wentemapu mira el campo vacío donde iba a ser la reunión, para darles a los jóvenes las palabras del lof antes del invierno. «Fachantü trawüiñ», repite, como si ya estuviera pasando. Pero la tarde de la reunión nunca llega.','The lonko of Wentemapu looks at the empty field where the gathering was to be, to give the young ones the words of the lof before winter. «Fachantü trawüiñ», he repeats, as if it were already happening. But the evening of the gathering never comes.')])}
+function rmPerson(i){say([i===0?N('Una mujer teje en el witral la misma vuelta que ayer, y que mañana. No levanta la vista.','A woman weaves the same row on the loom as yesterday, and as tomorrow. She does not look up.'):
+  N('Un hombre revuelve la olla y dice, a nadie: «Iyael müley.» La comida está, siempre está, pero nadie viene a comer.','A man stirs the pot and says, to no one: «Iyael müley.» The food is there, it is always there, but no one comes to eat.')])}
+function rmMouth(){choose({m:'Ñamlu antü',es:'Una piedra tallada en la boca del remolino: un sol dibujado dos veces, el segundo sin terminar. Por aquí se vuelve a la corriente del tiempo. Lo que hiciste aquí se queda.',en:'A carved stone at the mouth of the eddy: a sun drawn twice, the second one unfinished. This is the way back to the current of time. What you did here stays.'},
+  [{m:'Amutuan',g:S.gloss==='en'?'I will leave: back to where you came from':'me iré: de vuelta a donde estabas',v:'go'},{m:'Mülekayan faw',g:S.gloss==='en'?'I stay here':'me quedo aquí',v:'no'}],v=>{if(v==='go')rmLeave()},true)}
+
+/* ---------- the -ke- district ---------- */
+function rmHabitAsk(k){const F=rmF(),dog=k==='dog',V=dog?'umawtu':'lef',who=dog?'ti trewa':'ti ofisa',es=dog?['duerme','dormir']:['sale corriendo','salir corriendo'],en=dog?['sleeps','sleep']:['runs off','run off'];
+  const opts=[[ 'Puliwen mew '+V+'key '+who,'De mañana suele '+es[1]+'.','It usually '+en[0]+' in the morning.'],['Rangiantü mew '+V+'key '+who,'Al mediodía suele '+es[1]+'.','It usually '+en[0]+' at noon.'],
+    ['Puliwen mew '+V+'keymi '+who,'(-ymi: tú)','(-ymi: you)'],['Fewla '+V+'ley '+who,'Ahora '+(dog?'está durmiendo':'está corriendo')+'.','Right now it is '+(dog?'sleeping':'running')+'.']];
+  const h=!!S.hints;
+  choose({m:'___',es:'¿Qué costumbre le das? (-ke-: lo que suele hacer)',en:'What habit do you give it? (-ke-: what it usually does)'},kyShuf(opts).map(o=>({m:o[0],v:o[0],g:h?o[S.gloss==='en'?2:1]:''})).concat([{m:S.gloss==='en'?'Not now':'Ahora no',v:'x'}]),v=>{
+    if(!v||v==='x')return;
+    if(/keymi/.test(v)){sfx('bad');return say([N('-keymi le habla a él: «tú sueles...». Pero la costumbre la dices de él, para que el día la oiga: -key.','-keymi speaks to it: "you usually...". But you say the habit about it, so the day can hear it: -key.')],()=>rmHabitAsk(k))}
+    if(/^Fewla/.test(v)){sfx('bad');return say([N('-le- dice lo que está pasando ahora, y '+(dog?'el perro está bien despierto':'las ovejas están bien quietas')+'. Una costumbre se dice con -ke-.','-le- says what is happening now, and '+(dog?'the dog is wide awake':'the sheep are standing quite still')+'. A habit is said with -ke-.')],()=>rmHabitAsk(k))}
+    const ph=/^Puliwen/.test(v)?1:2;F['ed_'+k]=ph;F['ed_'+k+'_at']=rmLoop();persist();sfx('ok');
+    say([L(S.name,v+'.',opts.find(o=>o[0]===v)[1],opts.find(o=>o[0]===v)[2]),
+      N('La palabra se queda en el aire, como un eco que no termina de irse. Hoy no pasa nada. Pero cuando el día vuelva a empezar, '+(dog?'el perro':'las ovejas')+' ya tendr'+(dog?'á':'án')+' su costumbre: '+RM_PH[ph-1][1]+'.','The word hangs in the air, like an echo that will not quite leave. Nothing happens today. But when the day starts over, '+(dog?'the dog':'the sheep')+' will have '+(dog?'its':'their')+' habit: '+RM_PH[ph-1][2]+'.')])},true)}
+function rmDog(){const F=rmF();
+  const l=[N('El perro del pastor está echado justo en el hueco del cerco, despierto, con los ojos abiertos. Te gruñe bajito. No te deja pasar.','The shepherd\'s dog lies right across the gap in the fence, awake, eyes open. It growls low. It will not let you through.')];
+  if(F.ed_dog&&F.ed_dog_at>=rmLoop())l.push(N('Todavía no: la costumbre que le diste empieza el próximo día.','Not yet: the habit you gave it starts on the next day.'));
+  else if(F.ed_dog)l.push(N('Su costumbre es dormir '+RM_PH[F.ed_dog-1][1]+'. Ahora es '+RM_PH[rmPh()][3]+'.','Its habit is to sleep '+RM_PH[F.ed_dog-1][2]+'. It is '+RM_PH[rmPh()][4]+' now.'));
+  if(!F.ed_rule)return say(l.concat([N('Algo no está bien en este perro: parece que nunca durmiera. Quizá alguien en el lof sepa por qué.','Something is not right with this dog: it seems never to sleep. Maybe someone in the lof knows why.')]));
+  say(l,()=>rmHabitAsk('dog'))}
+function rmSheep(){const F=rmF();
+  const l=[N('Tres ovejas paradas en el único paso entre los árboles, mascando, sin moverse. No hay forma de pasar.','Three sheep standing in the only gap between the trees, chewing, not moving. There is no way through.')];
+  if(F.ed_sheep&&F.ed_sheep_at>=rmLoop())l.push(N('Todavía no: la costumbre que les diste empieza el próximo día.','Not yet: the habit you gave them starts on the next day.'));
+  else if(F.ed_sheep)l.push(N('Su costumbre es salir corriendo '+RM_PH[F.ed_sheep-1][1]+'. Ahora es '+RM_PH[rmPh()][3]+'.','Their habit is to run off '+RM_PH[F.ed_sheep-1][2]+'. It is '+RM_PH[rmPh()][4]+' now.'));
+  if(!F.ed_rule)return say(l);
+  say(l,()=>rmHabitAsk('sheep'))}
+function rmShepherd(){const F=rmF();
+  say([L('Kona','Tañi ofisa...','Mis ovejas...','My sheep...'),
+    N('Un niño pastor, con una varilla en la mano. «Mis ovejas se quedan paradas en el paso de los árboles todo el día. Antes salían corriendo al estero a una hora, siempre a la misma... ¿cuál era? Ya no me acuerdo. Y mi perro ya no duerme nunca. Antes dormía a su hora, como todos.»','A shepherd boy, a switch in his hand. "My sheep stand in the gap between the trees all day. They used to run off to the stream at an hour, always the same one... which was it? I cannot remember. And my dog never sleeps anymore. It used to sleep at its hour, like everyone."')].concat(
+    F.ed_dog&&F.ed_sheep?[N('«Tienen que dormir y correr a la hora que les diste. Si pasas, que sea cuando el perro duerme y las ovejas ya se fueron.»','"They will sleep and run at the hour you gave them. If you go through, make it when the dog is asleep and the sheep are already gone."')]:[]))}
+function rmCountStone(){say([N('Un montón viejo de piedras chicas, de antes del día robado: muchas, muy ordenadas. La de arriba tiene rayado, con cuidado:','An old pile of small stones, from before the day was stolen: many, very neatly kept. The top one has scratched on it, with care:'),
+  L('','Fachantü trawüayiñ.','Hoy nos vamos a reunir.','Today we will gather.'),
+  N('Es la misma frase del lonko, pero con -a-: lo que será. Alguien la escribió aquí antes de que el olvido se llevara la tarde. Esa forma, aquí, todavía no la puede decir nadie.','It is the lonko\'s sentence, but with -a-: what will be. Someone wrote it here before the forgetting took the evening away. That form, here, no one can say yet.')])}
+
+/* ---------- the door: in the time stream, once the seven stones are read ---------- */
+let RM_SKIP=0;
+function rmEnter(){const F=rmF();if(!F.ed_loop){F.ed_loop=1;F.ed_ph=0}persist();
+  loadMap('ed_lof',14,7);
+  if(!F.ed_seen){F.ed_seen=1;persist();setTimeout(()=>say([N('Caes en la mañana de un lof que no conoces. El aire tiene el color de una foto vieja, y todo se mueve un poco despacio, como si ya lo hubieras visto.','You land in the morning of a lof you do not know. The air has the colour of an old photograph, and everything moves a little slowly, as if you had seen it before.'),
+    N('Alguien canta la misma frase de una canción, una y otra vez, sin pasar a la siguiente.','Someone sings the same line of a song, over and over, never moving on to the next.')]),500)}}
+function rmLeave(){const r=rmF().ed_ret||{map:'k_lof',x:14,y:6};RM_SKIP=1;
+  const go=()=>{RM_SKIP=0;loadMap(r.map,r.x,r.y)};if(typeof kyTimeTravel==='function')kyTimeTravel(go);else go()}
+function rmOffer(){if(!(mode==='map'&&!active)){return setTimeout(rmOffer,700)}
+  const F=rmF();if(!F.kq_walls||(M&&M.region==='eddy'))return;
+  choose({m:'Ñamlu antü',es:(F.ed_seen?'Otra vez, al pasar por la corriente del tiempo, viste el remolino pequeño de Wentemapu. ¿Vuelves a él?':'Mientras caías por el tiempo viste algo que no estaba antes: un remolino pequeño que se apartaba de la corriente, girando sobre sí mismo, como el sol tallado dos veces en la séptima piedra. ¿Vas hacia él?'),
+    en:(F.ed_seen?'Again, passing through the current of time, you saw the little eddy of Wentemapu. Do you go back to it?':'As you fell through time you saw something that was not there before: a little eddy turning off the current, spinning on itself, like the sun carved twice on the seventh stone. Do you go to it?')},
+    [{m:'Amuan',g:S.gloss==='en'?'I will go':'iré',v:'go'},{m:'Mülekayan faw',g:S.gloss==='en'?'I stay here':'me quedo aquí',v:'no'}],v=>{
+      if(v!=='go')return;F.ed_ret={map:CUR,x:P.x,y:P.y};persist();RM_SKIP=1;kyTimeTravel(()=>{RM_SKIP=0;rmEnter()})},true)}
+{const _tt=kyTimeTravel;kyTimeTravel=function(done){if(RM_SKIP)return _tt.apply(this,arguments);
+  return _tt.call(this,()=>{done();const F=S&&S.flags;if(F&&F.kq_walls&&!F.ed_done)setTimeout(rmOffer,1500)})}}
+
+/* ---------- MAESTRO: a checkpoint for the eddy ---------- */
+function rmMaster(n){let ok=false;try{ok=typeof MSET!=='undefined'&&typeof MCHK!=='undefined'&&MCHK.length>0}catch(e){ok=false}
+  if(!ok){if(n<40)setTimeout(()=>rmMaster(n+1),250);return}
+  if(MCHK.some(c=>c.m==='Kuyfi · Remolino · Wentemapu'))return;
+  MSET.edwalls=s=>{s.flags.kq_walls=1;for(let i=0;i<7;i++)s.flags['kq_wall_'+i]=1;s.flags.ed_loop=1;s.flags.ed_ph=0;s.flags.ed_ret={map:'k_lof',x:14,y:6}};
+  const ks=MCHK.filter(c=>/^Kuyfi · /.test(c.m)&&!/Final/.test(c.m)&&c.at&&MAPS[c.at[0]]&&MAPS[c.at[0]].era==='past');const b=ks[ks.length-1];if(!b)return;
+  MCHK.splice(MCHK.indexOf(b)+1,0,{m:'Kuyfi · Remolino · Wentemapu',es:'El remolino del tiempo: el día robado de Wentemapu, y el potrero (-ke-)',en:'The time eddy: the stolen day of Wentemapu, and the pasture (-ke-)',lvl:Math.max(b.lvl||20,22),at:['ed_lof',14,7],set:(b.set||[]).concat(['edwalls'])})}
+setTimeout(()=>rmMaster(0),300);
