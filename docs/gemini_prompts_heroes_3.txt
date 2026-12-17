@@ -1,0 +1,563 @@
+Kuyfi Mapu · Gemini prompts, batch 3 (rewritten) · 17 Dec 2026
+
+======================================================================
+Call pose · battle_kallfurungi → save as art/kuyfi/call/battle_kallfurungi.png
+Attach: ref_battle_kallfurungi_ready.png
+======================================================================
+Edit this pixel-art sprite of Kallfürüngi: raise BOTH of his arms high above his head, hands open, palms up, face lifted, mouth open as if he is calling out to the sky.
+
+Keep everything else of him exactly as it is in the image: his SHORT hair (it stays above his collar), his grey-and-white headband, his charcoal poncho shirt with the white zig-zag, his dark trousers, his boots, his face, his colours, the pixel-art style and the size. He keeps facing left.
+Only one figure. Keep the flat magenta (#FF00FF) background. No text.
+
+======================================================================
+Call pose · battle_kallfurungi_wind → save as art/kuyfi/call/battle_kallfurungi_wind.png
+Attach: ref_battle_kallfurungi_wind_ready.png
+======================================================================
+Edit this pixel-art sprite of Kallfürüngi: raise BOTH of his arms high above his head, hands open, palms up, face lifted, mouth open as if he is calling out to the sky.
+
+Keep everything else of him exactly as it is in the image: his SHORT hair (it stays above his collar), his grey-and-white headband, his charcoal poncho shirt with the white zig-zag, his dark trousers, his boots, his face, his colours, the pixel-art style and the size. He keeps facing left. Keep the strong wind blowing to the right, as in the image.
+Only one figure. Keep the flat magenta (#FF00FF) background. No text.
+
+======================================================================
+3. ilu_deep_millaray · Millaray → save as art/kuyfi/hero_crops/deep_millaray.png
+Attach: crop_deep.png, ref_hero_millaray.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, with a shoulder bag and a spear, and draw Millaray (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots.
+Pose: standing in the same spot, seen from behind, looking toward the stones; no spear (the hand hangs relaxed); keep a shoulder bag only if the character sheet has one.
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Millaray holds no spear.
+Keep: the girl with the teal headband (Liwen) on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+4. ilu_deep_ayelen · Ayelen → save as art/kuyfi/hero_crops/deep_ayelen.png
+Attach: crop_deep.png, ref_hero_ayelen.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, with a shoulder bag and a spear, and draw Ayelen (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots.
+Pose: standing in the same spot, seen from behind, looking toward the stones; no spear (the hand hangs relaxed); keep a shoulder bag only if the character sheet has one.
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Ayelen holds no spear.
+Keep: the girl with the teal headband (Liwen) on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+5. ilu_deep_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/deep_kallfurungi.png
+Attach: crop_deep.png, ref_hero_kallfurungi.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, with a shoulder bag and a spear, and draw Kallfürüngi (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+Pose: standing in the same spot, seen from behind, looking toward the stones; no spear (the hand hangs relaxed); keep a shoulder bag only if the character sheet has one.
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Kallfürüngi holds no spear.
+Keep: the girl with the teal headband (Liwen) on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+6. ilu_deep_lienkura · Lienkura → save as art/kuyfi/hero_crops/deep_lienkura.png
+Attach: crop_deep.png, ref_hero_lienkura.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, with a shoulder bag and a spear, and draw Lienkura (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots.
+Pose: standing in the same spot, seen from behind, looking toward the stones; no spear (the hand hangs relaxed); keep a shoulder bag only if the character sheet has one.
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Lienkura holds no spear.
+Keep: the girl with the teal headband (Liwen) on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+7. ilu_epilogue_city_walk_millaray · Millaray → save as art/kuyfi/hero_crops/epilogue_city_walk_millaray.png
+Attach: crop_epilogue_city_walk.png, ref_hero_millaray.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt with a backpack, seen from BEHIND, walking, and draw Millaray (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots.
+Pose: walking in the same spot, same stride, seen from behind, carrying the same backpack.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku (the old woman with white hair and a cane) walking on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+8. ilu_epilogue_city_walk_ayelen · Ayelen → save as art/kuyfi/hero_crops/epilogue_city_walk_ayelen.png
+Attach: crop_epilogue_city_walk.png, ref_hero_ayelen.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt with a backpack, seen from BEHIND, walking, and draw Ayelen (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots.
+Pose: walking in the same spot, same stride, seen from behind, carrying the same backpack.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku (the old woman with white hair and a cane) walking on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+9. ilu_epilogue_city_walk_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/epilogue_city_walk_kallfurungi.png
+Attach: crop_epilogue_city_walk.png, ref_hero_kallfurungi.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt with a backpack, seen from BEHIND, walking, and draw Kallfürüngi (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+Pose: walking in the same spot, same stride, seen from behind, carrying the same backpack.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku (the old woman with white hair and a cane) walking on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+10. ilu_epilogue_city_walk_lienkura · Lienkura → save as art/kuyfi/hero_crops/epilogue_city_walk_lienkura.png
+Attach: crop_epilogue_city_walk.png, ref_hero_lienkura.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt with a backpack, seen from BEHIND, walking, and draw Lienkura (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots.
+Pose: walking in the same spot, same stride, seen from behind, carrying the same backpack.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku (the old woman with white hair and a cane) walking on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+11. ilu_epilogue_mate_overlook_millaray · Millaray → save as art/kuyfi/hero_crops/epilogue_mate_overlook_millaray.png
+Attach: crop_epilogue_mate_overlook.png, ref_hero_millaray.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt, seated on the bench, seen from BEHIND and a little from the side, and draw Millaray (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots.
+Pose: seated on the bench in the same spot and the same posture, seen from behind.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku seated on the right (and anyone else on the bench), unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+12. ilu_epilogue_mate_overlook_ayelen · Ayelen → save as art/kuyfi/hero_crops/epilogue_mate_overlook_ayelen.png
+Attach: crop_epilogue_mate_overlook.png, ref_hero_ayelen.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt, seated on the bench, seen from BEHIND and a little from the side, and draw Ayelen (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots.
+Pose: seated on the bench in the same spot and the same posture, seen from behind.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku seated on the right (and anyone else on the bench), unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+13. ilu_epilogue_mate_overlook_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/epilogue_mate_overlook_kallfurungi.png
+Attach: crop_epilogue_mate_overlook.png, ref_hero_kallfurungi.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt, seated on the bench, seen from BEHIND and a little from the side, and draw Kallfürüngi (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+Pose: seated on the bench in the same spot and the same posture, seen from behind.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku seated on the right (and anyone else on the bench), unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+14. ilu_epilogue_mate_overlook_lienkura · Lienkura → save as art/kuyfi/hero_crops/epilogue_mate_overlook_lienkura.png
+Attach: crop_epilogue_mate_overlook.png, ref_hero_lienkura.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt, seated on the bench, seen from BEHIND and a little from the side, and draw Lienkura (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots.
+Pose: seated on the bench in the same spot and the same posture, seen from behind.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku seated on the right (and anyone else on the bench), unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+15. ilu_epilogue_ngillatun_millaray · Millaray → save as art/kuyfi/hero_crops/epilogue_ngillatun_millaray.png
+Attach: crop_epilogue_ngillatun.png, ref_hero_millaray.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, FACING US, smiling, holding a leafy branch, and draw Millaray (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots.
+Pose: standing in the same spot, facing us, smiling, holding the same leafy branch in the same hand.
+Place and size: exactly where the old figure was, the same size.
+Keep: everyone else in the gathering, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+16. ilu_epilogue_ngillatun_ayelen · Ayelen → save as art/kuyfi/hero_crops/epilogue_ngillatun_ayelen.png
+Attach: crop_epilogue_ngillatun.png, ref_hero_ayelen.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, FACING US, smiling, holding a leafy branch, and draw Ayelen (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots.
+Pose: standing in the same spot, facing us, smiling, holding the same leafy branch in the same hand.
+Place and size: exactly where the old figure was, the same size.
+Keep: everyone else in the gathering, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+17. ilu_epilogue_ngillatun_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/epilogue_ngillatun_kallfurungi.png
+Attach: crop_epilogue_ngillatun.png, ref_hero_kallfurungi.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, FACING US, smiling, holding a leafy branch, and draw Kallfürüngi (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+Pose: standing in the same spot, facing us, smiling, holding the same leafy branch in the same hand.
+Place and size: exactly where the old figure was, the same size.
+Keep: everyone else in the gathering, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+18. ilu_epilogue_ngillatun_lienkura · Lienkura → save as art/kuyfi/hero_crops/epilogue_ngillatun_lienkura.png
+Attach: crop_epilogue_ngillatun.png, ref_hero_lienkura.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, FACING US, smiling, holding a leafy branch, and draw Lienkura (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots.
+Pose: standing in the same spot, facing us, smiling, holding the same leafy branch in the same hand.
+Place and size: exactly where the old figure was, the same size.
+Keep: everyone else in the gathering, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+19. ilu_epilogue_starlight_millaray · Millaray → save as art/kuyfi/hero_crops/epilogue_starlight_millaray.png
+Attach: crop_epilogue_starlight.png, ref_hero_millaray.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt, seen from BEHIND, pointing up at the sky with one arm, and draw Millaray (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots.
+Pose: standing in the same spot, seen from behind, pointing up with the same arm at the same angle.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku standing on the left, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+20. ilu_epilogue_starlight_ayelen · Ayelen → save as art/kuyfi/hero_crops/epilogue_starlight_ayelen.png
+Attach: crop_epilogue_starlight.png, ref_hero_ayelen.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt, seen from BEHIND, pointing up at the sky with one arm, and draw Ayelen (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots.
+Pose: standing in the same spot, seen from behind, pointing up with the same arm at the same angle.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku standing on the left, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+21. ilu_epilogue_starlight_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/epilogue_starlight_kallfurungi.png
+Attach: crop_epilogue_starlight.png, ref_hero_kallfurungi.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt, seen from BEHIND, pointing up at the sky with one arm, and draw Kallfürüngi (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+Pose: standing in the same spot, seen from behind, pointing up with the same arm at the same angle.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku standing on the left, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+22. ilu_epilogue_starlight_lienkura · Lienkura → save as art/kuyfi/hero_crops/epilogue_starlight_lienkura.png
+Attach: crop_epilogue_starlight.png, ref_hero_lienkura.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt, seen from BEHIND, pointing up at the sky with one arm, and draw Lienkura (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots.
+Pose: standing in the same spot, seen from behind, pointing up with the same arm at the same angle.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku standing on the left, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+23. ilu_finale_dawn_millaray · Millaray → save as art/kuyfi/hero_crops/finale_dawn_millaray.png
+Attach: crop_finale_dawn.png, ref_hero_millaray.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, one arm around the kuku, and draw Millaray (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots.
+Pose: standing in the same spot, seen from behind, the same arm around the kuku in the same way.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+24. ilu_finale_dawn_ayelen · Ayelen → save as art/kuyfi/hero_crops/finale_dawn_ayelen.png
+Attach: crop_finale_dawn.png, ref_hero_ayelen.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, one arm around the kuku, and draw Ayelen (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots.
+Pose: standing in the same spot, seen from behind, the same arm around the kuku in the same way.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+25. ilu_finale_dawn_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/finale_dawn_kallfurungi.png
+Attach: crop_finale_dawn.png, ref_hero_kallfurungi.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, one arm around the kuku, and draw Kallfürüngi (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+Pose: standing in the same spot, seen from behind, the same arm around the kuku in the same way.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+26. ilu_finale_dawn_lienkura · Lienkura → save as art/kuyfi/hero_crops/finale_dawn_lienkura.png
+Attach: crop_finale_dawn.png, ref_hero_lienkura.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, one arm around the kuku, and draw Lienkura (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots.
+Pose: standing in the same spot, seen from behind, the same arm around the kuku in the same way.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+27. ilu_finale_song_01_millaray · Millaray → save as art/kuyfi/hero_crops/finale_song_01_millaray.png
+Attach: crop_finale_song_01.png, ref_hero_millaray.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back, and draw Millaray (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots.
+Pose: standing in the same spot, seen from behind, the same hand on the kuku's back.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku on the right, her arm raised, and the light coming from her, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+28. ilu_finale_song_01_ayelen · Ayelen → save as art/kuyfi/hero_crops/finale_song_01_ayelen.png
+Attach: crop_finale_song_01.png, ref_hero_ayelen.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back, and draw Ayelen (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots.
+Pose: standing in the same spot, seen from behind, the same hand on the kuku's back.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku on the right, her arm raised, and the light coming from her, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+29. ilu_finale_song_01_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/finale_song_01_kallfurungi.png
+Attach: crop_finale_song_01.png, ref_hero_kallfurungi.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back, and draw Kallfürüngi (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+Pose: standing in the same spot, seen from behind, the same hand on the kuku's back.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku on the right, her arm raised, and the light coming from her, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+30. ilu_finale_song_01_lienkura · Lienkura → save as art/kuyfi/hero_crops/finale_song_01_lienkura.png
+Attach: crop_finale_song_01.png, ref_hero_lienkura.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back, and draw Lienkura (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots.
+Pose: standing in the same spot, seen from behind, the same hand on the kuku's back.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku on the right, her arm raised, and the light coming from her, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+31. ilu_finale_song_02_millaray · Millaray → save as art/kuyfi/hero_crops/finale_song_02_millaray.png
+Attach: crop_finale_song_02.png, ref_hero_millaray.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back, and draw Millaray (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots.
+Pose: standing in the same spot, seen from behind, the same hand on the kuku's back.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku on the right, her arms raised, and the light coming from her, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+32. ilu_finale_song_02_ayelen · Ayelen → save as art/kuyfi/hero_crops/finale_song_02_ayelen.png
+Attach: crop_finale_song_02.png, ref_hero_ayelen.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back, and draw Ayelen (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots.
+Pose: standing in the same spot, seen from behind, the same hand on the kuku's back.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku on the right, her arms raised, and the light coming from her, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+33. ilu_finale_song_02_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/finale_song_02_kallfurungi.png
+Attach: crop_finale_song_02.png, ref_hero_kallfurungi.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back, and draw Kallfürüngi (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+Pose: standing in the same spot, seen from behind, the same hand on the kuku's back.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku on the right, her arms raised, and the light coming from her, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+34. ilu_finale_song_02_lienkura · Lienkura → save as art/kuyfi/hero_crops/finale_song_02_lienkura.png
+Attach: crop_finale_song_02.png, ref_hero_lienkura.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back, and draw Lienkura (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots.
+Pose: standing in the same spot, seen from behind, the same hand on the kuku's back.
+Place and size: exactly where the old figure was, the same size.
+Keep: the kuku on the right, her arms raised, and the light coming from her, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+35. ilu_first_end_millaray · Millaray → save as art/kuyfi/hero_crops/first_end_millaray.png
+Attach: crop_first_end.png, ref_hero_millaray.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, holding a spear, and draw Millaray (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots.
+Pose: standing in the same spot, seen from behind; no spear (the hand hangs relaxed).
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Millaray holds no spear.
+Keep: the girl with the teal headband and the drum (Liwen) on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+36. ilu_first_end_ayelen · Ayelen → save as art/kuyfi/hero_crops/first_end_ayelen.png
+Attach: crop_first_end.png, ref_hero_ayelen.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, holding a spear, and draw Ayelen (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots.
+Pose: standing in the same spot, seen from behind; no spear (the hand hangs relaxed).
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Ayelen holds no spear.
+Keep: the girl with the teal headband and the drum (Liwen) on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+37. ilu_first_end_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/first_end_kallfurungi.png
+Attach: crop_first_end.png, ref_hero_kallfurungi.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, holding a spear, and draw Kallfürüngi (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+Pose: standing in the same spot, seen from behind; no spear (the hand hangs relaxed).
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Kallfürüngi holds no spear.
+Keep: the girl with the teal headband and the drum (Liwen) on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+38. ilu_first_end_lienkura · Lienkura → save as art/kuyfi/hero_crops/first_end_lienkura.png
+Attach: crop_first_end.png, ref_hero_lienkura.png
+======================================================================
+Edit the first image. Take out the boy in the blue shirt and red headband, seen from BEHIND, holding a spear, and draw Lienkura (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots.
+Pose: standing in the same spot, seen from behind; no spear (the hand hangs relaxed).
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Lienkura holds no spear.
+Keep: the girl with the teal headband and the drum (Liwen) on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+39. ilu_kuku_reveal_millaray · Millaray → save as art/kuyfi/hero_crops/kuku_reveal_millaray.png
+Attach: crop_kuku_reveal.png, ref_hero_millaray.png
+======================================================================
+Edit the first image. Take out the young person seen from the SIDE, mid-stride into the light, one hand holding the kuku's hand, a spear in the other hand, a shoulder bag, and draw Millaray (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots.
+Pose: in the same spot and the same stride, seen from the side; the same hand still holding the kuku's hand at exactly the same place; no spear (that hand open, swinging with the stride); a shoulder bag only if the character sheet has one.
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Millaray holds no spear.
+Keep: the kuku seated on the left and her hand, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+40. ilu_kuku_reveal_ayelen · Ayelen → save as art/kuyfi/hero_crops/kuku_reveal_ayelen.png
+Attach: crop_kuku_reveal.png, ref_hero_ayelen.png
+======================================================================
+Edit the first image. Take out the young person seen from the SIDE, mid-stride into the light, one hand holding the kuku's hand, a spear in the other hand, a shoulder bag, and draw Ayelen (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots.
+Pose: in the same spot and the same stride, seen from the side; the same hand still holding the kuku's hand at exactly the same place; no spear (that hand open, swinging with the stride); a shoulder bag only if the character sheet has one.
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Ayelen holds no spear.
+Keep: the kuku seated on the left and her hand, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+41. ilu_kuku_reveal_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/kuku_reveal_kallfurungi.png
+Attach: crop_kuku_reveal.png, ref_hero_kallfurungi.png
+======================================================================
+Edit the first image. Take out the young person seen from the SIDE, mid-stride into the light, one hand holding the kuku's hand, a spear in the other hand, a shoulder bag, and draw Kallfürüngi (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+Pose: in the same spot and the same stride, seen from the side; the same hand still holding the kuku's hand at exactly the same place; no spear (that hand open, swinging with the stride); a shoulder bag only if the character sheet has one.
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Kallfürüngi holds no spear.
+Keep: the kuku seated on the left and her hand, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+42. ilu_kuku_reveal_lienkura · Lienkura → save as art/kuyfi/hero_crops/kuku_reveal_lienkura.png
+Attach: crop_kuku_reveal.png, ref_hero_lienkura.png
+======================================================================
+Edit the first image. Take out the young person seen from the SIDE, mid-stride into the light, one hand holding the kuku's hand, a spear in the other hand, a shoulder bag, and draw Lienkura (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots.
+Pose: in the same spot and the same stride, seen from the side; the same hand still holding the kuku's hand at exactly the same place; no spear (that hand open, swinging with the stride); a shoulder bag only if the character sheet has one.
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Lienkura holds no spear.
+Keep: the kuku seated on the left and her hand, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+43. ilu_scatter_millaray · Millaray → save as art/kuyfi/hero_crops/scatter_millaray.png
+Attach: crop_scatter.png, ref_hero_millaray.png
+======================================================================
+Edit the first image. Take out the small boy seen from BEHIND, standing, holding a spear, and draw Millaray (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots.
+Pose: standing in the same spot at the same small size, seen from behind; no spear.
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Millaray holds no spear.
+Keep: the kuku standing on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+44. ilu_scatter_ayelen · Ayelen → save as art/kuyfi/hero_crops/scatter_ayelen.png
+Attach: crop_scatter.png, ref_hero_ayelen.png
+======================================================================
+Edit the first image. Take out the small boy seen from BEHIND, standing, holding a spear, and draw Ayelen (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots.
+Pose: standing in the same spot at the same small size, seen from behind; no spear.
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Ayelen holds no spear.
+Keep: the kuku standing on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+45. ilu_scatter_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/scatter_kallfurungi.png
+Attach: crop_scatter.png, ref_hero_kallfurungi.png
+======================================================================
+Edit the first image. Take out the small boy seen from BEHIND, standing, holding a spear, and draw Kallfürüngi (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+Pose: standing in the same spot at the same small size, seen from behind; no spear.
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Kallfürüngi holds no spear.
+Keep: the kuku standing on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+46. ilu_scatter_lienkura · Lienkura → save as art/kuyfi/hero_crops/scatter_lienkura.png
+Attach: crop_scatter.png, ref_hero_lienkura.png
+======================================================================
+Edit the first image. Take out the small boy seen from BEHIND, standing, holding a spear, and draw Lienkura (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots.
+Pose: standing in the same spot at the same small size, seen from behind; no spear.
+Place and size: exactly where the old figure was, the same size.
+Spear: remove the old spear and the hand that held it completely. Lienkura holds no spear.
+Keep: the kuku standing on the right, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+47. ilu_spiral_millaray · Millaray → save as art/kuyfi/hero_crops/spiral_millaray.png
+Attach: crop_spiral.png, ref_hero_millaray.png
+======================================================================
+Edit the first image. Take out the small figure falling head-first into the spiral, seen from behind and a little from the side, arms spread; behind it, a faint see-through afterimage of the same figure, and draw Millaray (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots.
+Pose: falling in the same spot, same size, same pose, arms spread; also redraw the faint see-through afterimage behind it so it is the new hero's silhouette (long hair if the hero has long hair), just as faint as before.
+Place and size: exactly where the old figure was, the same size.
+Keep: the golden thread and the spiral, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+48. ilu_spiral_ayelen · Ayelen → save as art/kuyfi/hero_crops/spiral_ayelen.png
+Attach: crop_spiral.png, ref_hero_ayelen.png
+======================================================================
+Edit the first image. Take out the small figure falling head-first into the spiral, seen from behind and a little from the side, arms spread; behind it, a faint see-through afterimage of the same figure, and draw Ayelen (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots.
+Pose: falling in the same spot, same size, same pose, arms spread; also redraw the faint see-through afterimage behind it so it is the new hero's silhouette (long hair if the hero has long hair), just as faint as before.
+Place and size: exactly where the old figure was, the same size.
+Keep: the golden thread and the spiral, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+49. ilu_spiral_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/spiral_kallfurungi.png
+Attach: crop_spiral.png, ref_hero_kallfurungi.png
+======================================================================
+Edit the first image. Take out the small figure falling head-first into the spiral, seen from behind and a little from the side, arms spread; behind it, a faint see-through afterimage of the same figure, and draw Kallfürüngi (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+Pose: falling in the same spot, same size, same pose, arms spread; also redraw the faint see-through afterimage behind it so it is the new hero's silhouette (long hair if the hero has long hair), just as faint as before.
+Place and size: exactly where the old figure was, the same size.
+Keep: the golden thread and the spiral, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
+
+======================================================================
+50. ilu_spiral_lienkura · Lienkura → save as art/kuyfi/hero_crops/spiral_lienkura.png
+Attach: crop_spiral.png, ref_hero_lienkura.png
+======================================================================
+Edit the first image. Take out the small figure falling head-first into the spiral, seen from behind and a little from the side, arms spread; behind it, a faint see-through afterimage of the same figure, and draw Lienkura (the character in the second image) in that figure's place. The answer is WRONG if the old figure is still there.
+
+Who: Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots.
+Pose: falling in the same spot, same size, same pose, arms spread; also redraw the faint see-through afterimage behind it so it is the new hero's silhouette (long hair if the hero has long hair), just as faint as before.
+Place and size: exactly where the old figure was, the same size.
+Keep: the golden thread and the spiral, unchanged. The same pixel-art painting style and the same light. The same image size and framing. No text.
