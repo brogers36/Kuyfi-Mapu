@@ -198,7 +198,7 @@ function kyKit(){if(!S)return;const F=S.flags;
 function kyKomCheck(){const F=S.flags;if(F.ky_kom||!(F.ky_q_sheep&&F.ky_q_foye&&F.ky_q_epew))return;F.ky_kom=1;persist();sfx('lvl');
   say([N('Al volver al lof, la gente te rodea: el pastor, la lawentuchefe, el viejo de los epew, los jóvenes del palín. La papay sabia habla por todos.','When you come back to the lof the people gather round you: the shepherd, the herbalist, the old man of the epew, the palin players. The wise papay speaks for them all.'),
     L('Kimche papay','Kom iñchiñ. Mütrümmuiñ, küpaiñ.','Todos nosotros. Llámennos, y vendremos.','All of us. Call us, and we will come.'),
-    N('-iñ es «todos nosotros», tres o más: wirarüiñ «gritemos todos», kewaiñ «peleemos todos». En las peleas, en «Llamar», -iñ trae al lof entero, una vez por pelea.','-iñ is "all of us", three or more: wirarüiñ "let\'s all shout", kewaiñ "let\'s all fight". In battle, in «Call», -iñ brings the whole lof, once per fight.')])}
+    N('-iñ es «todos nosotros», tres o más: wirarüiñ «gritemos todos», kewaiñ «peleemos todos». En las peleas, en «Trawün», -iñ trae al lof entero, una vez por pelea.','-iñ is "all of us", three or more: wirarüiñ "let\'s all shout", kewaiñ "let\'s all fight". In battle, in «Trawün», -iñ brings the whole lof, once per fight.')])}
 {const _lm=loadMap;loadMap=function(id){kyKit();const r=_lm.apply(this,arguments);
   if(id==='k_lof'){const w=()=>{if(active)return setTimeout(w,300);if(CUR==='k_lof')kyKomCheck()};setTimeout(w,600)}
   if(id==='kp_heart'){const w=()=>{if(active)return setTimeout(w,200);if(!S.flags.kp_heart)kpHeartEnter();else kpPagesDone()};setTimeout(w,400)}return r}}
@@ -299,7 +299,7 @@ function kyKimcheTalk(){
   if(!S.flags.kimke){S.flags.kimke=1;persist();sfx('lvl');
     return say([L('Kimche papay','Pukem mew, pire küpakey.','En invierno suele venir la nieve.','In winter, the snow usually comes.'),
       N('-ke- es lo que pasa siempre, la costumbre. Küpa-ke-y: «suele venir». Quien sabe lo que el otro hace siempre, sabe lo que va a hacer.','-ke- is what always happens, the habit. Küpa-ke-y: "it usually comes". Whoever knows what the other always does knows what it will do.'),
-      Object.assign(L('','Kimün!','En las peleas, en «Estados», aparece «Kimün»: dices lo que un wekufü hace siempre (…key) y le ves venir los golpes.','In battle, in «States», «Kimün» appears: you say what a wekufü always does (…key) and you see its blows coming.'),{fx:()=>sfx('lvl')}),
+      Object.assign(L('','Kimün!','En las peleas, en «Newen», aparece «Kimün»: dices lo que un wekufü hace siempre (…key) y le ves venir los golpes.','In battle, in «Newen», «Kimün» appears: you say what a wekufü always does (…key) and you see its blows coming.'),{fx:()=>sfx('lvl')}),
       L('Kimche papay','Ifünche pun mew küpakey.','El Ifünche suele venir de noche.','The Ifünche usually comes at night.'),
       N('«Se mete en esa ruka vacía y les roba el aliento y las palabras a los que duermen. Por eso en este lof se nos olvidan las cosas. Búsquenlo los dos, pero primero ayuden en el lof: así se aprende a hablar.»','"It creeps into that empty ruka and steals the breath and the words of those who sleep. That is why in this lof we forget things. Seek it out, the two of you, but first help in the lof: that is how one learns to speak."')])}
   if(S.flags.ky_ifun)return say([L('Kimche papay','Kümey, weche. Pewün ka küpakey.','Bien, joven. La primavera también suele llegar.','Good, young one. Spring usually comes too.')]);

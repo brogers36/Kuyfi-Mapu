@@ -69,10 +69,11 @@ function battleMenu(){
      (once per kind, per save); after a blow that cannot land, the next menu shows the word to use («Vuela → nagtu-», «Duerme → nepe-»). */
   if(B&&!B.o.tut&&!B.tipDone){B.tipDone=1;const ak=aliveE(),ls=[],F=S.flags,R=S.roots||[];
     if(!F.tipFly&&R.includes('nagtu')&&ak.some(e=>ET[e.t]&&ET[e.t].fly&&e.gr<=0)){F.tipFly=1;
-      ls.push(N('Ese vuela: tus golpes no lo alcanzan allá arriba. Primero dile que baje: nagtu- (en Estados). Ya en el suelo, pégale.','That one flies: your blows will not reach it up there. First tell it to come down: nagtu- (under States). Once it is on the ground, hit it.'))}
+      ls.push(N('Ese vuela: tus golpes no lo alcanzan allá arriba. Primero dile que baje: nagtu- (en Dungun). Ya en el suelo, pégale.','That one flies: your blows will not reach it up there. First tell it to come down: nagtu- (under Dungun). Once it is on the ground, hit it.'))}
     if(!F.tipDream&&R.includes('nepe')&&ak.some(e=>e.dreaming)){F.tipDream=1;
-      ls.push(N('Ese duerme caminando: mientras sueñe, tus golpes se pierden. Primero despiértalo: nepe- (en Estados). Después pégale.','That one sleeps as it walks: while it dreams, your blows are lost. First wake it: nepe- (under States). Then hit it.'))}
+      ls.push(N('Ese duerme caminando: mientras sueñe, tus golpes se pierden. Primero despiértalo: nepe- (en Dungun). Después pégale.','That one sleeps as it walks: while it dreams, your blows are lost. First wake it: nepe- (under Dungun). Then hit it.'))}
     if(ls.length){persist();return say(ls,battleMenu)}}
+  if(typeof kcOn==='function'&&kcOn()){B.actor=null;return kcTop()}   // Kuyfi: Kewün's menu again, with Trawün (src/kuycore.js)
   if(typeof kmOn==='function'&&kmOn()){B.actor=null;return kmTop()}   // Kuyfi: one word a round, five categories (src/kuymenu.js)
   const en=S.gloss==='en';B.cursor=null;
   const KT=S.flags&&S.flags.ky_open?S.name+' · ':'';if(B)B.turnOf='hero';
@@ -258,6 +259,7 @@ function resolve(r,kil,tg,ei){
   const castFx=()=>{sfx('cast');B.flash=8};
   lines[0].fx=castFx;
   let burnT=0;
+  const kcd=typeof kcRootDmg==='function'?kcRootDmg(r,targets,coll,kil,fx,fxe):0;   // Kuyfi: the roots that now do damage
   if(r==='amutu'&&!kil){
     for(const e of targets){const T=ET[e.t];
       if(T.fly&&e.gr<=0){B.hintRoot='nagtu';const stol=!S.roots.includes('nagtu');
@@ -283,10 +285,11 @@ function resolve(r,kil,tg,ei){
   else if(r==='nagtu'&&!kil){let any=0;for(const e of targets)if(ET[e.t].fly){e.gr=3;any=1;fx.push(e.label+' baja al suelo.');fxe.push(e.label+' comes down to the ground.')}
       if(!any){fx.push('No vuela: ya está abajo.');fxe.push('It does not fly: it is already down.')}}
   else if(r==='nagtu'){fx.push('Les dijiste que no bajaran. Siguen donde estaban.');fxe.push('You told them not to come down. They stay where they were.')}
-  else if(r==='lef'&&!kil){for(const e of targets){const T=ET[e.t];
+  else if(r==='lef'&&!kil&&kcd!=='done'){for(const e of targets){const T=ET[e.t];
       if(T.boss||T.mini){fx.push(e.label+' no tiene miedo: no va a correr.');fxe.push(e.label+' is not afraid: it will not run.');continue}
       if(e.hp<=e.max*.5){e.hp=0;e.pend=0;e.dead=true;e.fadeT=20;fx.push(e.label+' sale corriendo y no vuelve.');fxe.push(e.label+' runs off and does not come back.')}
       else{fx.push(e.label+' todavía tiene fuerzas: no quiere correr.');fxe.push(e.label+' still has strength: it does not want to run.')}}}
+  else if(r==='lef'&&!kil){}
   else if(r==='lef'){fx.push('Les dijiste que no corrieran. Se quedan.');fxe.push('You told them not to run. They stay.')}
   else if(r==='ñam'&&!kil){for(const e of targets){const T=ET[e.t];
       if(T.boss){fx.push(e.label+' es demasiado fuerte para perderse.');fxe.push(e.label+' is too strong to get lost.');continue}

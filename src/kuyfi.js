@@ -204,7 +204,7 @@ function kyDrawPanel(c,px,py,pw){const pt=B&&B.pt;if(!pt)return;const en=S.gloss
   if(S.curse)tags.push([en?'cursed: strength −2':'maldición: fuerza −2','#ff9a8a']);
   if(B.promise)tags.push(['-a-: '+kyAF(B.promise.r,B.promise.e)+(en?' (next turn)':' (próximo turno)'),'#ffe890']);
   if(B.kuku)tags.push(['♪ ülkantuley','#ffe890']);else if(B.coverHero>0)tags.push(['kelluaeyu · '+T(B.coverHero),'#ffe890']);if(B.coverPt>0)tags.push(['kelluaen · '+T(B.coverPt),'#ffe890']);
-  if(S.flags&&S.flags.ky_kom&&!B.kuku)tags.push([B.komUsed?(en?'the lof (-iñ): used':'el lof (-iñ): ya vino'):(en?'the lof (-iñ): ready, in Call':'el lof (-iñ): listo, en Llamar'),B.komUsed?'#a8a0b8':'#a8e8b0']);
+  if(S.flags&&S.flags.ky_kom&&!B.kuku)tags.push([B.komUsed?(en?'the lof (-iñ): used':'el lof (-iñ): ya vino'):(en?'the lof (-iñ): ready, in Trawün':'el lof (-iñ): listo, en Trawün'),B.komUsed?'#a8a0b8':'#a8e8b0']);
   /* Dec 12: the panel sat under the hero's, right over Liwen's and the hero's heads. Now it is a compact strip on the top row,
      to the left of the hero's panel: her name, a life bar and the tags, so nothing covers the party */
   if(B._wantTags){B._tags=tags;return}

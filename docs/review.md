@@ -875,3 +875,17 @@ Brandon asked for more gusts, to review more. Besides the person endings, the oa
 
 ## The tower's third part is now the shoulder (Dec 16)
 The arm section (kx2) now takes you up the arms, the chest and the neck, so the third part (kx3) became the shoulder beside the neck: its caption, its arrival line and the small map changed (Spanish and English only). Renamed **Lipang → Falke** (Brandon, Dec 16: *lipang* is the arm, *falke* the shoulder). ✔
+
+## Battle core back to Kewün, with damaging roots and teamwork (Dec 17)
+The battle menu is Kewün's again (Dungun, Newen, Chemkün, Lef), plus «Trawün» for teamwork. New Mapudungun:
+| Mapudungun | Español | English | note |
+|---|---|---|---|
+| kutrantu- | enfermarse | get sick | new root; as an order it damages a little, more each round, and the wekufü hits weaker |
+| Kutrantunge! / kutrantumu / kutrantumün | ¡Enférmate! / ¡Enférmense (ustedes dos)! / ¡Enférmense (todos)! | Get sick! (one / two / all) | Liwen teaches it: «Kutrantunge!» |
+| kutrantukilnge | ¡No te enfermes! | Don't get sick! | with -kil- |
+| kewaiñ, ütrüftuiñ, wirarüiñ, ülkantuiñ, trawüiñ, kintuiñ, awkantuiñ, wüñotrekaiñ | peleemos / tiremos / gritemos / cantemos / juntémonos / busquemos / juguemos / retrocedamos (los tres) | let's fight / throw / shout / sing / come together / look / play / step back (the three of us) | -iñ when Nawel is in the party |
+| wirarüyu, wüñotrekayu | gritemos / retrocedamos, tú y yo | let's shout / step back, you and I | -yu, already in the game, now in Trawün |
+Points to check:
+- The damaging roots (lef-, trana-, trafo-, wüñotreka-, kutrantu-) are orders to the wekufü (-nge/-mu/-mün). They are not offered with -yu, since «lefyu» or «kutrantuyu» would mean "let's run" / "let's get sick". Is that the right call?
+- wüñotreka-: kept with **wüño-**, as in Kewün (Brandon: wüño is the form to use; speakers alternate wiño/wüño by dialect).
+- «wüñotrekange» is marked wrong in Trawün (it would send Liwen back alone), while «wüñotrekange» is right in Dungun (an order to a wekufü). The contrast is meant to teach who the ending points at.

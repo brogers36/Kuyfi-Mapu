@@ -61,9 +61,10 @@ function kyWxEnd(k){const W=KY_WX[k],en=S.gloss==='en',h=!!S.hints;
       if(W.k==='antu'){B.kyFrozen=0;if(B.pt)B.pt.mute=0;fx.push('Sale el sol: se va la escarcha y vuelve la voz.');fxe.push('The sun comes out: the frost goes and the voice comes back.')}
       if(W.k==='mawun'){fx.push('Empieza a llover, suave y parejo.');fxe.push('It starts to rain, soft and steady.')}
       if(W.k==='pire'){fx.push('Cae nieve de un cielo de primavera.');fxe.push('Snow falls from a spring sky.')}
+      if(typeof kcWxHit==='function')kcWxHit(W.k,fx,fxe);   /* Dec 17: the weather is a blow to all when it comes (src/kuycore.js) */
       if(W.k==='nomawun'){fx.push('Las nubes se abren. No va a llover, y el agua no puede subir.');fxe.push('The clouds part. It will not rain, and the water cannot rise.')}}
     const head=L(S.name,f+'!',W.es.split(':')[0][0].toUpperCase()+W.es.split(':')[0].slice(1)+'.',W.en.split(':')[0][0].toUpperCase()+W.en.split(':')[0].slice(1)+'.');head.fx=()=>{sfx('ok');B.heroA=10};
-    say([head,N(fx.join(' '),fxe.join(' '))],enemyPhase)},true)}
+    const eff=N(fx.join('\n'),fxe.join('\n'));eff.fx=kyHitFx;kyAfterHits([head,eff])},true)}
 /* what the weather does */
 {const _rd=kyRedirect;kyRedirect=function(e,d){const w=B&&B.wx&&B.wx.t>0?B.wx.k:null;
   if(w&&e){if(w==='mawun'&&KY_FIRE.includes(e.t))arguments[1]=Math.round(d*.6);
@@ -103,7 +104,7 @@ function kvAntunaoTalk(){const F=S.flags;
       F.ky_pe=1;persist();sfx('lvl');
       say([praise(),L('Antünao','Fey ta. Mawünpe, pirepe, kürüftupe, antüpe. Ka mawünkilpe.','Eso es. Que llueva, que nieve, que sople, que salga el sol. Y que no llueva.','That is it. Let it rain, let it snow, let it blow, let the sun shine. And let it not rain.'),
         N('«-pe es pedir que algo pase, a algo que no eres tú ni yo: al cielo, al río, a otro. Para que no pase, -kil- antes de -pe.»','"-pe is asking that something happen, of something that is not you or me: the sky, the river, someone else. For it not to happen, -kil- goes before -pe."'),
-        N('Desde ahora, en las peleas, en «Llamar» está «-pe · Mawün»: Liwen llama el clima (y tú también, cuando peleas solo) por un newen, y dura tres turnos.','From now on, in battle, «-pe · Mawün» is in «Call»: Liwen calls the weather (and so do you, when you fight alone) for one newen, and it lasts three turns.'),
+        N('Desde ahora, en las peleas, en «Newen» está «-pe · Mawün»: Liwen llama el clima (y tú también, cuando peleas solo) por un newen, y dura tres turnos.','From now on, in battle, «-pe · Mawün» is in «Newen»: Liwen calls the weather (and so do you, when you fight alone) for one newen, and it lasts three turns.'),
         L('Antünao','Leufü mew müley kiñe kura. Fey mew mawünkilpe pimi: ko ñamayay.','En el río hay una piedra. Ahí di «que no llueva»: el agua bajará.','In the river there is a stone. There say "let it not rain": the water will go down.')])},true);
     return say([L('Antünao','Mari mari. Iñche Antünao. Mawün ñi dungu kimken.','Buenas. Soy Antünao. Sé las palabras de la lluvia.','Hello. I am Antünao. I know the words of the rain.'),
       N('Un viejo con un bastón, los pies en el barro, mirando el cielo gris como quien mira a un pariente. «Al sembrar, los viejos le hablaban al cielo. ¿Cómo se pide «que llueva»?»','An old man with a staff, his feet in the mud, looking at the grey sky the way one looks at a relative. "When sowing, the old ones spoke to the sky. How do you ask "let it rain"?"')],ask)}
