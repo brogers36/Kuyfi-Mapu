@@ -17,6 +17,9 @@ PASTE = {   # the hero's own box (what is taken back), a little larger than the 
  'epilogue_mate_overlook': (.20, .57, .34, .96), 'epilogue_ngillatun': (.23, .48, .33, .93), 'epilogue_starlight': (.41, .58, .50, .94),
  'finale_dawn': (.28, .58, .37, .91), 'finale_song_01': (.28, .58, .36, .90), 'finale_song_02': (.29, .50, .37, .82),
  'first_end': (.38, .67, .485, .96), 'kuku_reveal': (.505, .08, .74, .97), 'scatter': (.45, .73, .493, .96), 'spiral': (.52, .38, .79, .88)}
+CLEAN = {   # Dec 17: Gemini kept Llanka's spear (and the hand on it) in the barrier crops: painted out after the paste (pixels of the full picture)
+ 'barrier': [[(810, 540), (848, 540), (848, 650), (834, 650), (834, 905), (812, 905), (812, 650), (810, 650)]]}
+BLACK = {'ayelen'}   # her dress and leggings are black, never navy: any blue in the dark pixels of her box is taken out
 RATIOS = [(1, 1), (3, 4), (4, 3), (2, 3), (9, 16), (16, 9)]
 def crop_box(k, W, H):
     x0, y0, x1, y1 = PASTE[k]; bw, bh = (x1 - x0) * W, (y1 - y0) * H
@@ -52,6 +55,18 @@ def register(src, ref):
         return Image.fromarray(out), M
     except cv2.error:
         return src, None
+def fix(out, k, h, W, H):
+    import cv2
+    a = np.asarray(out).copy()
+    if h in BLACK:
+        x0, y0, x1, y1 = PASTE[k]; X0, Y0, X1, Y1 = int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H)
+        r = a[Y0:Y1, X0:X1].astype(int); lum = r.mean(2); blue = (r[..., 2] > r[..., 0] + 8) & (lum < 95)
+        g = (lum * .9).astype(int); r[blue] = np.stack([g, g, g], -1)[blue]; a[Y0:Y1, X0:X1] = r.astype(np.uint8)
+    if k in CLEAN:
+        m = Image.new('L', (W, H), 0); d = ImageDraw.Draw(m)
+        for poly in CLEAN[k]: d.polygon(poly, fill=255)
+        a = cv2.inpaint(a, np.asarray(m), 7, cv2.INPAINT_TELEA)
+    return Image.fromarray(a)
 def paste(keys):
     info = json.load(open(os.path.join(OUT, 'crops.json')))
     for k in keys or PASTE:
@@ -66,6 +81,7 @@ def paste(keys):
             mask = Image.new('L', orig.size, 0); ImageDraw.Draw(mask).rectangle([pb[0] + feather, pb[1] + feather, pb[2] - feather, pb[3] - feather], fill=255)
             mask = mask.filter(ImageFilter.GaussianBlur(feather / 2))
             out = im.copy(); out.paste(Image.composite(g, orig, mask), box[:2])
+            out = fix(out, k, h, W, H)
             out.save(os.path.join(ART, 'ilu_' + k + '_' + h + '.png')); print(k, h, 'registered' if M is not None else 'NOT registered (check by eye)')
 if __name__ == '__main__':
     if sys.argv[1:2] == ['crops']: crops()
