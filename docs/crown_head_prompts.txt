@@ -1,0 +1,24 @@
+Kuyfi Mapu · the tower's body (the arm section of the climb) · Gemini prompts (see docs/Kuyfi_Mapu_crown_head_Gemini.docx)
+
+==============================================================================
+1. bg_tw_crown_head · The last battle: her head, seen from her shoulder
+==============================================================================
+A battle backdrop for an RPG. Detailed hand-painted pixel art for a Chrono Trigger-style 16-bit RPG battle backdrop, the same finish as the attached ref_bg_tw_crown_now: night, dark violet clouds, moonlight from the top left, the stone of the giant in big charcoal slabs with thin violet light in some seams, bronze bands carved with the meander. Wide landscape, 16:9, about 1360 x 765.
+We are standing ON the shoulder of a colossal stone woman, the tower in the attached ref_tower_whole, so big that her shoulder is a whole terrace. Use the attached ref_layout for where everything goes (its words and shapes are only a guide: do not draw them).
+- THE GROUND: the bottom third of the picture is her shoulder and trapezius, a broad gently curving surface of fitted stone slabs, the same stone as her body in ref_body_kx2, with a wide bronze band carved with the meander running along it. It is fairly flat across the right two thirds, where the small heroes will stand, and it rises on the left into her neck.
+- THE HEAD: on the left half, rising from her neck, her enormous head, so big that its top goes out of the picture: in the middle of it, the white mask face with its mouth open, set in a glowing violet ring, exactly as in ref_tw_crown_sprite_now and ref_tower_whole; around the head, the crown: great bronze rings carved with the meander, crossing at different angles like an armillary sphere, some passing in front of the head, some behind. Violet fire flickers from cracks where the neck meets the shoulder.
+- BEYOND THE SHOULDER, far below on the right: Santiago at night, its lights, the river as a line, the Andes with snow, and drifting cloud, very far down, to show how high we are.
+- The right third, above the shoulder, stays open (sky and the far city only), with nothing standing on the shoulder there: the heroes will be added by the game.
+No people, no heroes, no text.
+
+==============================================================================
+2. bg_tw_crown_head_attack · The same, as the head attacks
+==============================================================================
+Edit the attached picture (bg_tw_crown_head, the one just made). Keep EVERYTHING exactly in place: the shoulder, the bronze band, the neck, the head, the mask, the rings, the city, the framing.
+Change only this: the head is attacking. The violet ring around the mask blazes much brighter and throws violet light across the shoulder; the mask's open mouth glows from inside; the crown's bronze rings have swung around faster (a little motion blur along them) and one of them is sweeping low over the shoulder; the violet fire at the neck flares up. No people, no text.
+
+==============================================================================
+3. bg_tw_crown_head_worn · The same, worn down: the moment the kuku goes to the centre ring
+==============================================================================
+Edit the attached picture (bg_tw_crown_head, the one first made). Keep EVERYTHING exactly in place: the shoulder, the bronze band, the neck, the head, the mask, the rings, the city, the framing.
+Change only this: the head is worn down. Cracks run across the stone of the head and neck; two of the crown's bronze rings are broken and hang still; the rest have nearly stopped turning; the violet ring around the mask still glows, steady and quiet, the only bright thing left; the fire at the neck has gone out, leaving dark scorch marks. No people, no text.
