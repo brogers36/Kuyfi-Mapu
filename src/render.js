@@ -885,6 +885,7 @@ function renderBattle(){
     c.strokeStyle='rgba(255,255,255,'+(.5*(1-k)).toFixed(2)+')';c.lineWidth=3;
     c.beginPath();c.ellipse(LW/2,LH/2,Math.max(.01,rr),Math.max(.01,rr*.78),0,0,6.283);c.stroke();c.lineWidth=1;
     if(B.wipe<=0)B.snap=null}
+  if(typeof rmVfxDraw==='function')rmVfxDraw(c);   /* Dec 17: the orders' hit animations and the sickness bubbles (src/kuycore.js) */
   if(!window.FILM){   // FILM: the credits recorder hides the HUD
   // hero panel (LttP-style box)
   if(typeof kyPartyPanel==='function'&&kyPartyPanel(c)){/* Kuyfi: one panel for the whole party (src/kuyhud.js) */}else{

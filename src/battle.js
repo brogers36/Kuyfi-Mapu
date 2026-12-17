@@ -347,6 +347,7 @@ function resolve(r,kil,tg,ei){
       else if(r==='umawtu'&&e.sl){pop(p.x,p.y-10,'zZ','#c0e0ff');sfx('sleep')}
       else if(r==='nagtu'&&e.gr===3){pop(p.x,p.y-10,'↓','#ffe080')}
       else if(r==='küpa'&&kil){pop(p.x,p.y-10,'✋','#ffe080');sfx('block')}}};
+  {const f0=eff.fx;eff.fx=()=>{const hit=targets.filter(e=>e.pend||!e.miss);f0();if(!kil&&typeof rmVfxPlay==='function')rmVfxPlay(r,hit)}}   // Kuyfi: the order's own hit animation (src/kuycore.js)
   lines.push(eff);
   say(lines,()=>{for(const e of targets)if(e.hp<=0&&!e.dead&&!quizPend(e)){e.dead=true;e.fadeT=20}bossSweep();if(!aliveE().some(x=>x.hp>0))return victory();enemyPhase()});
 }

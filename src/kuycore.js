@@ -220,3 +220,22 @@ kyHelp=function(){const pt=B.pt?B.pt.name:'Liwen';
     N('«Dungun»: órdenes a los wekufü, como siempre. La terminación dice a cuántos les hablas: -nge a uno, -mu a dos, -mün a tres o más. Bien dicha, ganas 1 newen. Las raíces con ★ dañan, y cada una hace además lo suyo.','«Dungun»: orders to the wekufü, as always. The ending says how many you speak to: -nge to one, -mu to two, -mün to three or more. Said right, you gain 1 newen. The roots marked ★ do damage, and each also does its own thing.'),
     N('«Trawün»: lo que hacen juntos. Eliges el verbo y después quién lo hace: -nge, '+pt+' sola (gratis); -yu, '+pt+' y tú (1 newen); -iñ, todos: los tres cuando está Nawel (2 newen), o el lof una vez por pelea. -mu y -n no sirven aquí: se pierde la ronda.','«Trawün»: what you do together. You choose the verb, then who does it: -nge, '+pt+' alone (free); -yu, '+pt+' and you (1 newen); -iñ, all of you: the three of you when Nawel is there (2 newen), or the lof once per fight. -mu and -n do not work here: the round is lost.'),
     N('«Newen»: los golpes de newen y los poderes que vas ganando: -pe, el clima; -a-, las promesas; -ke- y -le-, Kimün.','«Newen»: the newen strikes and the powers you win along the way: -pe, the weather; -a-, the promises; -ke- and -le-, Kimün.')],kcTop)};
+
+/* ---------- the orders' hit animations (Gemini, Dec 17; tools/kuyfi_vfx.py -> RMVFX) ----------
+   amutu- wind, lef- a blow and a dust trail, trana- a slash and dizzy stars, trafo- cracks and flying shards,
+   wüñotreka- chevrons sliding back, kutrantu- a green haze; six frames over each wekufü the order reached.
+   And while a wekufü is sick, the bubbles rise over its head. */
+const RMVFXI={};
+function rmVfxFrames(k){if(typeof RMVFX==='undefined'||!RMVFX[k])return null;let q=RMVFXI[k];
+  if(!q)q=RMVFXI[k]=RMVFX[k].map(u=>{const i=new Image();i.src=u;return i});return q.every(i=>i.complete&&i.naturalWidth)?q:null}
+setTimeout(()=>{if(typeof RMVFX!=='undefined')for(const k in RMVFX)rmVfxFrames(k)},2000);
+function rmVfxPlay(r,targets){if(!B||typeof RMVFX==='undefined'||!RMVFX[r])return;B.rmVfx=B.rmVfx||[];
+  for(const e of targets){const p=epos(e);B.rmVfx.push({k:r,x:p.x,y:p.y,t:0})}}
+function rmVfxDraw(c){if(!B)return;
+  if(B.rmVfx&&B.rmVfx.length){const S0=64,per=5;
+    for(const v of B.rmVfx){const fr=rmVfxFrames(v.k);v.t++;if(!fr)continue;const i=Math.floor(v.t/per);if(i>=fr.length){v.done=1;continue}
+      c.drawImage(fr[i],Math.round(v.x-S0/2),Math.round(v.y-S0/2),S0,S0)}
+    B.rmVfx=B.rmVfx.filter(v=>!v.done)}
+  const bub=rmVfxFrames('sick');if(!bub||!B.en)return;
+  for(const e of B.en){if(e.dead||e.hp<=0||!(e.sick>0))continue;const p=epos(e),h=(ET[e.t]&&ET[e.t].bs)||48;
+    c.drawImage(bub[Math.floor(frame/18)%2],Math.round(p.x-16),Math.round(p.y-h*.55-28),32,32)}}
