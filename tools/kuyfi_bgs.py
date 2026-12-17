@@ -12,6 +12,8 @@ BGS=BGS+[k for k in ['bg_metro','bg_metro_ruin'] if os.path.exists(os.path.join(
 out={}
 def load(k):
     im=Image.open(os.path.join(ROOT,'art','kuyfi',k+'.png')).convert('RGB')
+    if k.startswith('bg_ed_'):   # Dec 17: the eddy's backdrops raised 18% so the rukas and trees stand behind the fighters' heads, with more open ground below
+        W,H=im.size;d=int(H*.18);n=Image.new('RGB',(W,H));n.paste(im.crop((0,d,W,H)),(0,0));n.paste(im.crop((0,H-d,W,H)).transpose(Image.FLIP_TOP_BOTTOM),(0,H-d));im=n
     if k.startswith('bg_tw_crown_head'):   # Dec 16: raised 15% so her shoulder is where the heroes stand, above the dialogue box; the slabs continue below
         W,H=im.size;d=int(H*.15);n=Image.new('RGB',(W,H));n.paste(im.crop((0,d,W,H)),(0,0));n.paste(im.crop((0,H-d,W,H)).transpose(Image.FLIP_TOP_BOTTOM),(0,H-d));im=n
     return im

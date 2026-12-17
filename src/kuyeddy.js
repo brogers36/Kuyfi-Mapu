@@ -283,3 +283,19 @@ for(const [id,x,y,pa] of [['kf_calle',14,8,['sg_gear']],['kf_feria',12,6,['sg_sh
    until they come, Game 1's field */
 {const _sb=startBattle;startBattle=function(party,o){const r=_sb.apply(this,arguments);
   if(B&&M&&M.region==='eddy'&&typeof PBGI!=='undefined'){const k='ed_'+(CUR==='ed_kelf'?'kelf':'lof')+'_'+['morning','noon','evening'][rmPh()];if(PBGI[k])B.area=k}return r}}
+
+/* the three stones of the story (Dec 17, Gemini; tools/kuyfi_eddy_stones.py -> RMSTONE): Antüray's pile and the eddy's
+   mouth in the lof, the old count stone in the pasture. They stand on their sign tiles as objects (sorted with the
+   people), drawn at 2x where the 2x landscape is on and at half size otherwise; the wooden sign post under them is left out. */
+const RM_STONES={ed_lof:{'12,6':'pile','16,12':'mouth'},ed_kelf:{'30,11':'count'}};
+const RMSI={};
+function rmStoneCv(k){if(typeof RMSTONE==='undefined'||!RMSTONE[k])return null;let q=RMSI[k];
+  if(!q){const im=new Image();im.src=RMSTONE[k];q=RMSI[k]={im,cv:null}}
+  if(!q.im.complete||!q.im.naturalWidth)return null;
+  if(!q.cv){const w=Math.ceil(q.im.naturalWidth/2),h=Math.ceil(q.im.naturalHeight/2),[cv,c]=mk(w,h);c.imageSmoothingEnabled=true;c.drawImage(q.im,0,0,w,h);cv._hd2=()=>q.im;q.cv=cv}
+  return q.cv}
+function rmStoneProps(){const st=M&&RM_STONES[CUR];if(!st||typeof PROPS==='undefined')return;
+  for(const k in st){const cv=rmStoneCv(st[k]);if(!cv){setTimeout(()=>{if(RM_STONES[CUR]&&!PROPS.some(p=>p.rm))rmStoneProps()},300);return}}
+  for(const k in st){const [x,y]=k.split(',').map(Number),cv=rmStoneCv(st[k]);PROPS.push({y:y+.9,cvs:cv,dx:x*T+8-(cv.width>>1),dy:y*T+15-cv.height,sh:[x*T+8,y*T+14,8,2],rm:1})}}
+{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);if(RM_STONES[id])rmStoneProps();return r}}
+{const _dc=dynCanvas;dynCanvas=function(ch,f){if(ch==='I'&&M&&RM_STONES[CUR]&&typeof RMSTONE!=='undefined'){if(!dynCanvas._blank){const [cv]=mk(16,16);dynCanvas._blank=cv}return dynCanvas._blank}return _dc.apply(this,arguments)}}
