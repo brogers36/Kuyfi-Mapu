@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='296f455-202612161657';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='f0dc158-202612161732';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -15847,8 +15847,18 @@ function kxFacets(){if(KX.fac&&KX.fac.map===CUR)return KX.fac;const w=M.w,h=M.h,
   return KX.fac={map:CUR,base:bc,glow:hc}}
 function kxPaintBody(f){const w=M.w,h=M.h,[cv,c]=mk(w*T,h*T),C=KX.cell,n=KX.n;
   const at=(x,y)=>x<0||y<0||x>=w||y>=h?0:C[y][x];
+  /* Dec 16 (Brandon's phone: 8,000 little draws took 7 s there): the stone, its facets, their glow and the shading in a few draws
+     over the whole section, kept to the body's tiles by one mask; the same pixels as tile by tile */
+  const whole=kxReady()&&KXA.stone;let LW2=null;
+  if(whole){const FA=kxFacets(),W=w*T,H=h*T;if(!KX.stonePat||KX.stonePat[1]!==KXA.stone)KX.stonePat=[c.createPattern(KXA.stone,'repeat'),KXA.stone];
+    const [L,g]=mk(W,H);g.save();g.globalAlpha=.3;g.translate(-n*37,-n*53);g.fillStyle=g.createPattern(KXA.stone,'repeat');g.fillRect(n*37,n*53,W,H);g.restore();
+    g.drawImage(FA.base,0,0);g.globalAlpha=[.55,.85,1][f%3];g.drawImage(FA.glow,0,0);g.globalAlpha=1;
+    if(CUR!=='kx2')for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(!C[y][x])continue;const v=kxH(x>>1,y>>1,n);if(v<.3){g.fillStyle='rgba(0,0,10,'+(.18-.5*v*.3)+')';g.fillRect(x*T,y*T,T,T)}}
+    g.globalCompositeOperation='destination-in';g.beginPath();for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(C[y][x])g.rect(x*T,y*T,T,T);g.fillStyle='#000';g.fill();
+    c.drawImage(L,0,0);LW2=L;if(!FA.bright){const [bv,bc]=mk(W,H);bc.filter='brightness(1.45)';bc.drawImage(FA.base,0,0);FA.bright=bv}}   // the raised slabs' brighter stone, once
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=C[y][x];if(!k)continue;const X=x*T,Y=y*T;
-    if(kxReady()&&KXA.stone){   // Dec 16: the tower's own skin, big faceted slabs with violet seams (kxFacets), over the stone grain
+    if(whole){}
+    else if(false){   // Dec 16: the tower's own skin, big faceted slabs with violet seams (kxFacets), over the stone grain
       const FA=kxFacets();if(!KX.stonePat||KX.stonePat[1]!==KXA.stone)KX.stonePat=[c.createPattern(KXA.stone,'repeat'),KXA.stone];
       c.save();c.globalAlpha=.3;c.translate(-n*37,-n*53);c.fillStyle=KX.stonePat[0];c.fillRect(X+n*37,Y+n*53,T,T);c.restore();
       c.drawImage(FA.base,X,Y,T,T,X,Y,T,T);c.globalAlpha=[.55,.85,1][f%3];c.drawImage(FA.glow,X,Y,T,T,X,Y,T,T);c.globalAlpha=1;
@@ -15860,8 +15870,9 @@ function kxPaintBody(f){const w=M.w,h=M.h,[cv,c]=mk(w*T,h*T),C=KX.cell,n=KX.n;
     c.fillStyle='rgba(8,8,14,.75)';c.fillRect(X,Y+T-1,T,1);if(((x+(y%2))%2)===0)c.fillRect(X,Y,1,T);
     c.fillStyle='rgba(110,110,130,.18)';c.fillRect(X,Y,T,1)}
     if(k===2){const pl=kxReady()&&KX.fac;if(pl){   // a slab standing proud of the body: its own stone, lifted, lit on top, its shadow below (Dec 16)
-      c.fillStyle='rgba(0,0,6,.6)';c.fillRect(X+2,Y+3,T,T);c.save();c.filter='brightness(1.45)';c.drawImage(KX.fac.base,X,Y,T,T,X,Y-2,T,T);c.restore();
-      c.fillStyle='rgba(200,205,235,.55)';c.fillRect(X,Y-2,T,1);c.fillRect(X,Y-2,1,T);c.fillStyle='rgba(0,0,8,.7)';c.fillRect(X,Y+T-3,T,1);c.fillRect(X+T-1,Y-2,1,T)}else{c.fillStyle='rgba(150,150,170,.35)';c.fillRect(X,Y,T,2);c.fillRect(X,Y,2,T);c.fillStyle='rgba(0,0,0,.55)';c.fillRect(X,Y+T-4,T,4);c.fillRect(X+T-2,Y,2,T)}}}
+      c.fillStyle='rgba(0,0,6,.6)';c.fillRect(X+2,Y+3,T,T);if(KX.fac.bright)c.drawImage(KX.fac.bright,X,Y,T,T,X,Y-2,T,T);else{c.save();c.filter='brightness(1.45)';c.drawImage(KX.fac.base,X,Y,T,T,X,Y-2,T,T);c.restore()}
+      c.fillStyle='rgba(200,205,235,.55)';c.fillRect(X,Y-2,T,1);c.fillRect(X,Y-2,1,T);c.fillStyle='rgba(0,0,8,.7)';c.fillRect(X,Y+T-3,T,1);c.fillRect(X+T-1,Y-2,1,T);
+      if(LW2)for(const [dx,dy] of [[1,0],[0,1],[1,1]])if(at(x+dx,y+dy))c.drawImage(LW2,(x+dx)*T,(y+dy)*T,T,T,(x+dx)*T,(y+dy)*T,T,T)}/* the tiles drawn after it, as tile by tile */else{c.fillStyle='rgba(150,150,170,.35)';c.fillRect(X,Y,T,2);c.fillRect(X,Y,2,T);c.fillStyle='rgba(0,0,0,.55)';c.fillRect(X,Y+T-4,T,4);c.fillRect(X+T-2,Y,2,T)}}}
   // bronze bands: every sixth course, carved
   for(let y=2;y<h;y+=6)for(let x=0;x<w;x++){if(!C[y][x])continue;const X=x*T,Y=y*T+3;
     if(kxReady()&&KXA.bronze){const b=KXA.bronze,sx=(x*T)%(b.width-T);c.drawImage(b,sx,0,T,b.height,X,Y-1,T,b.height);c.fillStyle='rgba(0,0,0,.4)';c.fillRect(X,Y-1+b.height,T,2);continue}
