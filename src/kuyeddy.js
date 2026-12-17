@@ -35,6 +35,7 @@ Object.assign(ET,{
   ed_dusk:{name:'konantü wekufü',hp:38,atk:10,xp:34,gold:[15,19],bs:44,fly:true,dusk:1},
   ed_morning:{name:'puliwen wekufü',hp:26,atk:6,xp:28,gold:[12,16],bs:40,morning:1},
   /* the two minibosses: drawn and named, fought when their districts are built */
+  ed_aeon:{name:'Rusted Aeon',hp:70,atk:13,xp:44,gold:[18,22],bs:56,aeon:1},   /* Brandon's design; his name for it to come */
   ed_noon:{name:'rangiantü wekufü',hp:220,atk:14,xp:220,gold:[90,90],bs:104,mini:true},
   ed_counter:{name:'rakikurafe',hp:240,atk:13,xp:240,gold:[100,100],bs:96,mini:true}});
 Object.assign(KY_HABIT,{
@@ -130,7 +131,7 @@ kyMap('ed_kelf',Object.assign({},RM_OUT,{name:'Wentemapu · kalel',g:{es:'El pot
     {kind:'animal',look:'ofisa',x:24,y:11,still:1,fixed:1,when:()=>!rmSheepGone(),talk:()=>rmSheep()},
     {kind:'animal',look:'ofisa',x:26,y:9,still:1,fixed:1,when:()=>!rmSheepGone(),talk:()=>rmSheep()},
     {kind:'enemy',x:8,y:4,party:['ed_rewind','ed_morning']},{kind:'enemy',x:12,y:12,party:['ed_dusk','ed_echo']},
-    {kind:'enemy',x:21,y:9,party:['ed_late','ed_rumor']},{kind:'enemy',x:29,y:6,party:['ed_stop','ed_circle']}]}));
+    {kind:'enemy',x:21,y:9,party:['ed_late','ed_rumor']},{kind:'enemy',x:29,y:6,party:['ed_stop','ed_circle']},{kind:'enemy',x:28,y:3,party:['ed_aeon']}]}));
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);
   if(M&&M.region==='eddy'){ents=ents.filter(e=>!e.when||e.when());
     const p=RM_PH[rmPh()];setTimeout(()=>{if(typeof showBanner==='function'&&M&&M.region==='eddy')showBanner(M.name+' · '+p[0],G({es:p[3],en:p[4]}))},60)}
@@ -235,3 +236,50 @@ function rmMaster(n){let ok=false;try{ok=typeof MSET!=='undefined'&&typeof MCHK!
   const ks=MCHK.filter(c=>/^Kuyfi · /.test(c.m)&&!/Final/.test(c.m)&&c.at&&MAPS[c.at[0]]&&MAPS[c.at[0]].era==='past');const b=ks[ks.length-1];if(!b)return;
   MCHK.splice(MCHK.indexOf(b)+1,0,{m:'Kuyfi · Remolino · Wentemapu',es:'El remolino del tiempo: el día robado de Wentemapu, y el potrero (-ke-)',en:'The time eddy: the stolen day of Wentemapu, and the pasture (-ke-)',lvl:Math.max(b.lvl||20,22),at:['ed_lof',14,7],set:(b.set||[]).concat(['edwalls'])})}
 setTimeout(()=>rmMaster(0),300);
+
+/* ============================================================
+   Brandon's three designs (Dec 17), redrawn on magenta from his concepts (docs/Kuyfi_Mapu_tres_disenos_Gemini.docx).
+   Names are working names until he gives his.
+     ed_aeon   Rusted Aeon, the oldest thing in the stolen day: a stone crust that only trafo- breaks (and it hits harder
+               for it); every third round it hurls a stone at the whole party. Guards the piwke beyond the sheep.
+     sg_gear   Gear-Stalker, future Santiago: a clock with an empty face. Every second round its pincers seize Liwen
+               (no -yu for two rounds). Top-heavy: trana- topples it, and it lies kicking for two rounds.
+     sg_shard  Quantum Shard, future Santiago: crystal. trafo- strikes it double; at half its strength it splits in two.
+   ============================================================ */
+Object.assign(ET,{sg_gear:{name:'Gear-Stalker',hp:58,atk:13,xp:46,gold:[18,22],bs:54,gear:1},sg_shard:{name:'Quantum Shard',hp:54,atk:12,xp:46,gold:[18,22],bs:56,shard:1}});
+Object.assign(KY_HABIT,{ed_aeon:{r:'tripa',pre:'Mapu mew ',es:'De la tierra suele salir.',en:'It usually comes out of the earth.'},
+  sg_gear:{r:'küpa',pre:'Rüpü mew ',es:'Por el camino suele venir.',en:'It usually comes along the road.'},sg_shard:{r:'nagtu',pre:'Wenu mew ',es:'De arriba suele bajar.',en:'It usually comes down from above.'}});
+if(typeof BEST!=='undefined')Object.assign(BEST,{
+  ed_aeon:['Lo más viejo del día robado: una costra de piedra con musgo, una lanza y raíces. Cada tres rondas les tira una piedra a todos.','The oldest thing in the stolen day: a crust of mossy stone, a spear and roots. Every third round it hurls a stone at everyone.'],
+  sg_gear:['Un reloj con patas y la cara vacía: el olvido le borró los números. Con sus pinzas agarra a quien te acompaña.','A clock on legs with an empty face: the forgetting wiped its numbers. Its pincers seize whoever is with you.'],
+  sg_shard:['Un cuerpo de cristal con líneas de luz por dentro. Si lo partes a medias, sigue peleando en dos.','A body of crystal with lines of light inside. Break it halfway and it fights on as two.']});
+{const _bt=bestTips;bestTips=function(t){const r=_bt.apply(this,arguments),T=ET[t]||{},es=[],en=[];
+  if(T.aeon){es.push('trafo- le rompe la costra');en.push('trafo- breaks its crust')}
+  if(T.gear){es.push('trana- lo bota de espaldas');en.push('trana- knocks it on its back')}
+  if(T.shard){es.push('trafo- le pega el doble; a la mitad se parte en dos');en.push('trafo- hits it double; at half it splits in two')}
+  if(!es.length)return r;if(!r)return{es:es.join(' · '),en:en.join(' · ')};
+  return{es:r.es?r.es+' · '+es.join(' · '):es.join(' · '),en:r.en?r.en+' · '+en.join(' · '):en.join(' · ')}}}
+{const _sb=startBattle;startBattle=function(party,o){const r=_sb.apply(this,arguments);if(B&&B.en)for(const e of B.en)if(e.t==='ed_aeon')e.armor=1;return r}}
+{const _rd=kcRootDmg;kcRootDmg=function(r,targets,coll,kil){B.rmRoot=kil?null:r;
+  if(r==='trana'&&!kil)for(const e of targets)if(e.t==='sg_gear'&&e.hp>0)e.topple=2;
+  const x=_rd.apply(this,arguments);B.rmRoot=null;return x}}
+{const _kh=kyHit;kyHit=function(e,d){if(e&&e.t==='sg_shard'&&B.rmRoot==='trafo')arguments[1]=d*2;return _kh.apply(this,arguments)}}
+{const _act=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){const T=ET[e.t]||{},pt=B.pt;
+  if(T.aeon){e.ak=(e.ak||0)+1;if(e.ak%3)return false;
+    hitP(e,1.1,{es:' arranca una piedra de su costra y se la tira a todos',en:' tears a stone from its crust and hurls it at everyone'});
+    if(pt&&pt.hp>0){const k=Math.max(2,Math.round(T.atk*.8));pt.hp=Math.max(0,pt.hp-k);fx.push(pt.name+' también (−'+k+').');fxe.push(pt.name+' too (−'+k+').');hitsFx.push(()=>{pt.hit=10;pop(LW-70,60,'-'+k,'#ff9070')})}
+    hitsFx.push(()=>{B.shake=8});return true}
+  if(T.gear){if(e.topple>0){e.topple--;fx.push(e.label+' está de espaldas, pataleando: no se puede parar.');fxe.push(e.label+' lies on its back, legs kicking: it cannot get up.');return true}
+    e.gk=(e.gk||0)+1;if(e.gk%2===0&&pt&&pt.hp>0&&!(pt.mute>0)){pt.mute=2;fx.push(e.label+' agarra a '+pt.name+' con las pinzas: por dos rondas no pueden hacer nada juntos (-yu).');fxe.push(e.label+' seizes '+pt.name+' in its pincers: for two rounds you cannot do anything together (-yu).');hitsFx.push(()=>{pt.hit=10;sfx('bad')});return true}
+    return false}
+  if(T.shard&&!e.split&&e.hp>2&&e.hp<=e.max/2&&B.en.length<4){e.split=1;const ne=mkEnemy('sg_shard');ne.hp=ne.max=Math.max(2,Math.round(e.hp));ne.split=1;e.max=e.hp;B.en.push(ne);relabel();
+    fx.push(e.label+' se parte en dos con un chasquido de vidrio: ahora son dos.');fxe.push(e.label+' splits in two with a crack of glass: now there are two.');hitsFx.push(()=>sfx('enc'));return true}
+  return _act.apply(this,arguments)}}
+/* where they are met: the metro's regulars, and one band each on the avenue and in the market */
+for(const id of ['kf_metro','kf_m1'])if(MAPS[id]&&MAPS[id].ents)for(const e of MAPS[id].ents)if(e.kind==='enemy'&&!e.boss&&e.party&&e.party.every(t=>t==='tromu'||t==='kuruf'))e.party=e.party.length>2?['sg_gear','sg_shard','sg_gear']:['sg_shard','sg_gear'];
+for(const [id,x,y,pa] of [['kf_calle',14,8,['sg_gear']],['kf_feria',12,6,['sg_shard','sg_gear']]])if(MAPS[id]&&MAPS[id].ents)MAPS[id].ents.push({kind:'enemy',x,y,party:pa});
+
+/* the eddy's battle backdrops, by place and hour (docs/Kuyfi_Mapu_remolino_arte_Gemini.docx): bg_ed_<lof|kelf>_<morning|noon|evening>;
+   until they come, Game 1's field */
+{const _sb=startBattle;startBattle=function(party,o){const r=_sb.apply(this,arguments);
+  if(B&&M&&M.region==='eddy'&&typeof PBGI!=='undefined'){const k='ed_'+(CUR==='ed_kelf'?'kelf':'lof')+'_'+['morning','noon','evening'][rmPh()];if(PBGI[k])B.area=k}return r}}

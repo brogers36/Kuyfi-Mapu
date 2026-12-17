@@ -7,6 +7,7 @@ from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 BGS=['bg_future','bg_deep','bg_passage','bg_tw_coil','bg_tw_hands','bg_tw_arm','bg_tw_spheres','bg_tw_crown']   # the very old time (Dec 12); the tower's five (bg_tw_*) join when the climb is built
 BGS=BGS+[k for k in ['bg_tw_crown_head','bg_tw_crown_head_attack','bg_tw_crown_head_worn'] if os.path.exists(os.path.join(ROOT,'art','kuyfi',k+'.png'))]   # Dec 16: the last battle, seen from her shoulder
+BGS=BGS+[k for k in ['bg_ed_'+p+'_'+h for p in ('lof','kelf') for h in ('morning','noon','evening')] if os.path.exists(os.path.join(ROOT,'art','kuyfi',k+'.png'))]   # Dec 17: the time eddy, by place and hour
 BGS=BGS+[k for k in ['bg_metro','bg_metro_ruin'] if os.path.exists(os.path.join(ROOT,'art','kuyfi',k+'.png'))]   # Dec 15: the metro's own, when Gemini's come back
 out={}
 def load(k):

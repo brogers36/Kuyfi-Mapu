@@ -21,7 +21,8 @@ GROUPS = {
   'lamp': ['lamp@future'], 'stall': ['stall_0@future', 'stall_1@future', 'stall_2@future'], 'shelter': ['shelter@future'],
   'car': ['car_0@future', 'car_1@future', 'car_2@future'], 'moto': ['moto@future'], 'bus': ['bus@future'],
   'metro_stair': ['metro_stair@future'], 'metro_totem': ['metro_totem@future'],
-  'tree_koyam_future': ['tree_koyam_0@future', 'tree_koyam_1@future', 'tree_koyam_2@future']}
+  'tree_koyam_future': ['tree_koyam_0@future', 'tree_koyam_1@future', 'tree_koyam_2@future'],
+  'tree_koyam_eddy': ['tree_koyam_0@eddy', 'tree_koyam_1@eddy', 'tree_koyam_2@eddy'], 'ruka_3x2_eddy': ['ruka_3x2@eddy']}   # Dec 17: the time eddy (its three stones are cut by src/kuyeddy.js's tool step when they come)
 GREEN = {g for g, ks in GROUPS.items() if all(k.endswith('@future') for k in ks)}
 BOX = json.load(open(os.path.join(HERE, 'land_boxes.json')))
 

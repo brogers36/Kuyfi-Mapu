@@ -840,11 +840,12 @@ function renderBattle(){
     const col=!tall&&!ET[e.t].boss&&(bossI<0?n>1:others.length>1)&&!(fi>=0&&bossI<0&&!grd.length);
     const bw2=col?28:bw,bx2=col?Math.round(cx+sz/2+6):bx,by2=col?bse-10:by;
     if(!window.FILM&&!inDef){R(c,bx2-1,by2-1,bw2+2,5,'#181018');R(c,bx2,by2,bw2,3,'#4a1a1f');R(c,bx2,by2,Math.max(0,Math.round(bw2*e.hp/e.max)),3,'#f07028');R(c,bx2,by2,Math.max(0,Math.round(bw2*e.hp/e.max)),1,'#ffb070');}
-    if(!window.FILM&&!inDef){if(col)OV.push(()=>txt(e.label,bx2,by2-3,'#ffffff',e.label.length>11?9:12,'left'));else{const crowd=!!(B.pt&&S.flags&&S.flags.ky_open&&B.en.filter(x=>!x.dead).length>=3),lab=crowd?e.label.replace(' wekufü',''):e.label,ly=by2+13+(crowd&&B.en.indexOf(e)%2?9:0);OV.push(()=>txt(lab,cx,ly,'#ffffff',crowd?11:13,'center'))}}   /* Dec 12: in a crowd, short names on two levels */
+    if(!window.FILM&&!inDef){if(col)rmLab(e,e.label,bx2,by2-3,e.label.length>11?9:12,'left',cx);else{const crowd=!!(B.pt&&S.flags&&S.flags.ky_open&&B.en.filter(x=>!x.dead).length>=3),lab=crowd?e.label.replace(' wekufü',''):e.label;rmLab(e,lab,cx,by2+13,crowd?11:13,'center',cx)}}   /* Dec 12: in a crowd, short names on two levels */
     if(!window.FILM&&!inDef&&typeof kyEnemyTags==='function')kyEnemyTags(e,col?bx2:cx,col?by2+10:by2+24,col);
     const tg=B.cursor==='all'||B.cursor===B.en.indexOf(e);
     if(tg&&frame%20<15){const ay=y-8+Math.round(Math.sin(frame/5)*2);for(let k=0;k<5;k++){R(c,cx-5+k,ay+k,11-k*2,1,'#ffe040');R(c,cx-6+k,ay+k,1,1,'#181018');R(c,cx+5-k,ay+k,1,1,'#181018')}R(c,cx-6,ay-1,13,1,'#181018')}
   });
+  rmLabFlush();   /* Dec 17: the names laid out together, so none covers another */
   if(!B.ngenA){
     const hsc=B.crownHead?1.3:2,hb=0,HB=138;   // where the feet stand (the last battle's paintings are raised so her shoulder is here)   // feet stay planted (no idle bob); Dec 16: small on the giant's shoulder in the last battle
     let hx=LW-52,hfr=0;
@@ -870,7 +871,7 @@ function renderBattle(){
   c.restore();
   if(typeof drawTrafoFx==='function')drawTrafoFx(c);
   for(const p of B.parts){p.t--;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;const z=p.big?(p.t>20?4:p.t>10?3:2):(p.t>15?2:1);R(c,p.x,p.y,z,z,p.col)}B.parts=B.parts.filter(p=>p.t>0);
-  if(!B.en.some(e=>/^ngoyman/.test(e.t)&&!e.dead)&&!/^(waria|feria|blocks)/.test(B.area))dayTint(c);   // the city backdrops already carry their hour
+  if(!B.en.some(e=>/^ngoyman/.test(e.t)&&!e.dead)&&!/^(waria|feria|blocks|ed_)/.test(B.area))dayTint(c);   // the city backdrops already carry their hour
   else if(/@night$/.test(B.area)){c.fillStyle='rgba(14,18,48,.16)';c.fillRect(0,0,LW,LH)}   // ...but the fighters still stand in the dark
   if(typeof kyEraTint==='function')kyEraTint(c);
   if(B.wipe>0&&B.snap){B.wipe--;
@@ -1277,3 +1278,26 @@ function ngamThread(c,cx,y,cvs){let q=NGT[cvs.width+'x'+cvs.height];
   // where it leaves the body: a knot of silk
   ell(c,sx,sy+1,3,2,'rgba(40,36,44,.9)');ell(c,sx-1,sy,1.4,1,'rgba(160,156,170,.7)');
   c.restore()}
+
+/* ---- enemy names in battle (Dec 17, Brandon: "if two enemy names overlap, change their position or move where one of the
+   names is, or, if they're the same enemy, put one label in the middle of both or all three, with the name and ×2 or ×3").
+   Each enemy's name is collected during the draw, then: the same creature shown more than once gets one name between them
+   with ×n; any names that still touch are moved down a line, one under the other. ---- */
+let RMLAB=[];
+function rmLab(e,s,x,y,size,align,cx){RMLAB.push({e,s,x,y,size,align,cx})}
+function rmLabFlush(){const L0=RMLAB;RMLAB=[];if(!L0.length)return;
+  const W=l=>{ctx.font='bold '+l.size+'px ui-monospace,Menlo,Consolas,monospace';return ctx.measureText(l.s).width};
+  const out=[],byT={};for(const l of L0)(byT[l.e.t]=byT[l.e.t]||[]).push(l);
+  for(const t in byT){const g=byT[t];
+    if(g.length>1){const base=GR(ET[t].name);
+      out.push({s:base+' ×'+g.length,x:g.reduce((a,l)=>a+l.cx,0)/g.length,y:Math.max(...g.map(l=>l.align==='left'?l.y+30:l.y)),size:Math.min(13,Math.max(...g.map(l=>l.size))),align:'center',base})}
+    else out.push(Object.assign({},g[0],{base:g[0].s}))}
+  const box=l=>{const w=W(l);return l.align==='left'?[l.x,l.x+w]:[l.x-w/2,l.x+w/2]};
+  const fit=l=>{if(l.align!=='center')return;const [a,b]=box(l);if(a<2)l.x+=2-a;else if(b>LW-2)l.x-=b-(LW-2)};
+  const clash=(l,done)=>{const [a,b]=box(l);return done.some(o=>{const [c,d]=box(o);return a<d+2&&c<b+2&&Math.abs(o.y-l.y)<Math.max(o.size,l.size)})};
+  out.sort((p,q)=>p.x-q.x);const done=[],YMAX=156;   /* below this the dialogue box covers the stage */
+  for(const l of out){fit(l);if(l.y>YMAX)l.y=Math.max(l.size+4,l.y-(l.size+12));if(l.y>YMAX)l.y=YMAX;
+    if(clash(l,done)){l.s=l.s.replace(' wekufü','');l.size=Math.min(l.size,10);fit(l)}
+    if(clash(l,done)){const y0=l.y;l.y=y0-(l.size+10);if(clash(l,done))l.y=y0}
+    done.push(l)}
+  for(const l of done)OV.push(()=>txt(l.s,Math.round(l.x),Math.round(l.y),'#ffffff',l.size,l.align))}
