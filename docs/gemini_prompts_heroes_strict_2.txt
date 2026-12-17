@@ -1,0 +1,1223 @@
+Kuyfi Mapu · strict Gemini prompts, batch 2: Kallfürüngi call pose (2) and the heroes in the finale pictures (48) · 17 Dec 2026
+
+======================================================================
+battle_kallfurungi → save as art/kuyfi/call/battle_kallfurungi.png
+Attach: ref_battle_kallfurungi.png, ref_kallfurungi_head.png, ref_call_pose_ayelen.png
+======================================================================
+STRICT TASK. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (ref_battle_kallfurungi.png): a 16-bit pixel-art battle sprite sheet of Kallfürüngi, four poses.
+Image 2 (ref_kallfurungi_head.png): a close-up of Kallfürüngi's head and hair from Image 1.
+Image 3 (ref_call_pose_ayelen.png): another character's sheet. Its THIRD pose is the "call" pose. Use it ONLY for the pose, never for the person or the clothes.
+
+TASK
+Draw ONE single figure: Kallfürüngi from Image 1, in the call pose of the third figure of Image 3. Image 3 is a GIRL with long hair and a dress: copy ONLY her pose, nothing of her body, hair or clothes.
+
+RULES
+1. Exactly one figure in the image. No other poses, no copies, no sheet, no labels.
+2. The person is Kallfürüngi exactly as in Image 1: the same face, skin, hair, headband, clothes, colours, proportions and outlines. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+2a. HAIR: short, exactly as in Image 2. It ends at the back of the neck, ABOVE the collar. It does NOT reach the shoulders. No locks of hair in front of or over the shoulders. The only things that hang down are the two short tails of the headband. In the wind it is ruffled but stays this short.
+2b. CLOTHES: a short poncho shirt that ends at the hips, and dark TROUSERS: two separate trouser legs down to the boots. NO dress, NO skirt, NO long poncho, nothing that hangs below the hips.
+2c. He is a BOY, with a boy's face and build as in Image 1.
+3. The pose: standing, feet apart, BOTH arms raised high above the head, hands open with palms up and fingers spread, face lifted, mouth open, calling out. Body facing LEFT (the same direction as every pose in Image 1).
+4. The style is the style of Image 1: the same 16-bit pixel art, the same pixel size, the same dark outlines, the same flat shading. Not smoother, not more detailed, not painted, not 3D.
+5. No wind: hair and cloth hang as in Image 1.
+6. No weapon, nothing in the hands. No effects, no glow, no sparks, no shadow on the ground.
+7. The whole figure is visible from the top of the raised hands to the soles of the boots, centred, with empty space all round. Nothing touches the edges.
+8. Background: flat, solid #FF00FF magenta, one single colour, everywhere except the figure. No gradient, no floor, no frame.
+9. Square image (1:1). No text, letters, numbers or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+battle_kallfurungi_wind → save as art/kuyfi/call/battle_kallfurungi_wind.png
+Attach: ref_battle_kallfurungi_wind.png, ref_kallfurungi_head.png, ref_call_pose_ayelen.png
+======================================================================
+STRICT TASK. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (ref_battle_kallfurungi_wind.png): a 16-bit pixel-art battle sprite sheet of Kallfürüngi, four poses, drawn in strong wind.
+Image 2 (ref_kallfurungi_head.png): a close-up of Kallfürüngi's head and hair from Image 1.
+Image 3 (ref_call_pose_ayelen.png): another character's sheet. Its THIRD pose is the "call" pose. Use it ONLY for the pose, never for the person or the clothes.
+
+TASK
+Draw ONE single figure: Kallfürüngi from Image 1, in the call pose of the third figure of Image 3. Image 3 is a GIRL with long hair and a dress: copy ONLY her pose, nothing of her body, hair or clothes.
+
+RULES
+1. Exactly one figure in the image. No other poses, no copies, no sheet, no labels.
+2. The person is Kallfürüngi exactly as in Image 1: the same face, skin, hair, headband, clothes, colours, proportions and outlines. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots.
+2a. HAIR: short, exactly as in Image 2. It ends at the back of the neck, ABOVE the collar. It does NOT reach the shoulders. No locks of hair in front of or over the shoulders. The only things that hang down are the two short tails of the headband. In the wind it is ruffled but stays this short.
+2b. CLOTHES: a short poncho shirt that ends at the hips, and dark TROUSERS: two separate trouser legs down to the boots. NO dress, NO skirt, NO long poncho, nothing that hangs below the hips.
+2c. He is a BOY, with a boy's face and build as in Image 1.
+3. The pose: standing, feet apart, BOTH arms raised high above the head, hands open with palms up and fingers spread, face lifted, mouth open, calling out. Body facing LEFT (the same direction as every pose in Image 1).
+4. The style is the style of Image 1: the same 16-bit pixel art, the same pixel size, the same dark outlines, the same flat shading. Not smoother, not more detailed, not painted, not 3D.
+5. The wind blows from the LEFT to the RIGHT, as strongly as in Image 1: the hair and the cloth stream to the RIGHT.
+6. No weapon, nothing in the hands. No effects, no glow, no sparks, no shadow on the ground.
+7. The whole figure is visible from the top of the raised hands to the soles of the boots, centred, with empty space all round. Nothing touches the edges.
+8. Background: flat, solid #FF00FF magenta, one single colour, everywhere except the figure. No gradient, no floor, no frame.
+9. Square image (1:1). No text, letters, numbers or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+1. ilu_deep_millaray · Millaray → save as art/kuyfi/hero_crops/deep_millaray.png
+Attach: crop_deep.png, ref_hero_millaray.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_deep.png): part of a finished game illustration, 768 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, with a shoulder bag and a spear.
+Image 2 (ref_hero_millaray.png): the character sheet of Millaray: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Millaray. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (768 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the girl with the teal headband (Liwen) on the right. Do not touch anyone else, even where they touch the figure.
+3. Millaray is standing in the same spot, seen from behind, looking toward the stones; no spear (the hand hangs relaxed); keep a shoulder bag only if the character sheet has one.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Millaray carries no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+2. ilu_deep_ayelen · Ayelen → save as art/kuyfi/hero_crops/deep_ayelen.png
+Attach: crop_deep.png, ref_hero_ayelen.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_deep.png): part of a finished game illustration, 768 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, with a shoulder bag and a spear.
+Image 2 (ref_hero_ayelen.png): the character sheet of Ayelen: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Ayelen. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (768 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the girl with the teal headband (Liwen) on the right. Do not touch anyone else, even where they touch the figure.
+3. Ayelen is standing in the same spot, seen from behind, looking toward the stones; no spear (the hand hangs relaxed); keep a shoulder bag only if the character sheet has one.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Ayelen carries no weapon of any kind.
+6a. AYELEN'S COLOURS: her dress and her leggings are PURE BLACK (#111111 to #222222), with only dark-grey highlights. NOT navy, NOT dark blue, NOT blue-black, NOT brown, NOT grey.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+3. ilu_deep_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/deep_kallfurungi.png
+Attach: crop_deep.png, ref_hero_kallfurungi.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_deep.png): part of a finished game illustration, 768 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, with a shoulder bag and a spear.
+Image 2 (ref_hero_kallfurungi.png): the character sheet of Kallfürüngi: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Kallfürüngi. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (768 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the girl with the teal headband (Liwen) on the right. Do not touch anyone else, even where they touch the figure.
+3. Kallfürüngi is standing in the same spot, seen from behind, looking toward the stones; no spear (the hand hangs relaxed); keep a shoulder bag only if the character sheet has one.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Kallfürüngi carries no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+4. ilu_deep_lienkura · Lienkura → save as art/kuyfi/hero_crops/deep_lienkura.png
+Attach: crop_deep.png, ref_hero_lienkura.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_deep.png): part of a finished game illustration, 768 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, with a shoulder bag and a spear.
+Image 2 (ref_hero_lienkura.png): the character sheet of Lienkura: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Lienkura. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (768 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the girl with the teal headband (Liwen) on the right. Do not touch anyone else, even where they touch the figure.
+3. Lienkura is standing in the same spot, seen from behind, looking toward the stones; no spear (the hand hangs relaxed); keep a shoulder bag only if the character sheet has one.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Lienkura carries no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+5. ilu_epilogue_city_walk_millaray · Millaray → save as art/kuyfi/hero_crops/epilogue_city_walk_millaray.png
+Attach: crop_epilogue_city_walk.png, ref_hero_millaray.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_city_walk.png): part of a finished game illustration, 766 x 1024 pixels (3:4). It shows the boy in the blue shirt with a backpack, seen from BEHIND, walking.
+Image 2 (ref_hero_millaray.png): the character sheet of Millaray: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Millaray. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (766 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku (the old woman with white hair and a cane) walking on the right. Do not touch anyone else, even where they touch the figure.
+3. Millaray is walking in the same spot, same stride, seen from behind, carrying the same backpack.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Millaray carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+6. ilu_epilogue_city_walk_ayelen · Ayelen → save as art/kuyfi/hero_crops/epilogue_city_walk_ayelen.png
+Attach: crop_epilogue_city_walk.png, ref_hero_ayelen.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_city_walk.png): part of a finished game illustration, 766 x 1024 pixels (3:4). It shows the boy in the blue shirt with a backpack, seen from BEHIND, walking.
+Image 2 (ref_hero_ayelen.png): the character sheet of Ayelen: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Ayelen. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (766 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku (the old woman with white hair and a cane) walking on the right. Do not touch anyone else, even where they touch the figure.
+3. Ayelen is walking in the same spot, same stride, seen from behind, carrying the same backpack.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Ayelen carries no spear and no weapon of any kind.
+6a. AYELEN'S COLOURS: her dress and her leggings are PURE BLACK (#111111 to #222222), with only dark-grey highlights. NOT navy, NOT dark blue, NOT blue-black, NOT brown, NOT grey.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+7. ilu_epilogue_city_walk_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/epilogue_city_walk_kallfurungi.png
+Attach: crop_epilogue_city_walk.png, ref_hero_kallfurungi.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_city_walk.png): part of a finished game illustration, 766 x 1024 pixels (3:4). It shows the boy in the blue shirt with a backpack, seen from BEHIND, walking.
+Image 2 (ref_hero_kallfurungi.png): the character sheet of Kallfürüngi: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Kallfürüngi. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (766 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku (the old woman with white hair and a cane) walking on the right. Do not touch anyone else, even where they touch the figure.
+3. Kallfürüngi is walking in the same spot, same stride, seen from behind, carrying the same backpack.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Kallfürüngi carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+8. ilu_epilogue_city_walk_lienkura · Lienkura → save as art/kuyfi/hero_crops/epilogue_city_walk_lienkura.png
+Attach: crop_epilogue_city_walk.png, ref_hero_lienkura.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_city_walk.png): part of a finished game illustration, 766 x 1024 pixels (3:4). It shows the boy in the blue shirt with a backpack, seen from BEHIND, walking.
+Image 2 (ref_hero_lienkura.png): the character sheet of Lienkura: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Lienkura. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (766 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku (the old woman with white hair and a cane) walking on the right. Do not touch anyone else, even where they touch the figure.
+3. Lienkura is walking in the same spot, same stride, seen from behind, carrying the same backpack.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Lienkura carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+9. ilu_epilogue_mate_overlook_millaray · Millaray → save as art/kuyfi/hero_crops/epilogue_mate_overlook_millaray.png
+Attach: crop_epilogue_mate_overlook.png, ref_hero_millaray.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_mate_overlook.png): part of a finished game illustration, 575 x 1024 pixels (9:16). It shows the boy in the blue shirt, seated on the bench, seen from BEHIND and a little from the side.
+Image 2 (ref_hero_millaray.png): the character sheet of Millaray: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Millaray. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (575 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku seated on the right (and anyone else on the bench). Do not touch anyone else, even where they touch the figure.
+3. Millaray is seated on the bench in the same spot and the same posture, seen from behind.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Millaray carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+10. ilu_epilogue_mate_overlook_ayelen · Ayelen → save as art/kuyfi/hero_crops/epilogue_mate_overlook_ayelen.png
+Attach: crop_epilogue_mate_overlook.png, ref_hero_ayelen.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_mate_overlook.png): part of a finished game illustration, 575 x 1024 pixels (9:16). It shows the boy in the blue shirt, seated on the bench, seen from BEHIND and a little from the side.
+Image 2 (ref_hero_ayelen.png): the character sheet of Ayelen: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Ayelen. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (575 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku seated on the right (and anyone else on the bench). Do not touch anyone else, even where they touch the figure.
+3. Ayelen is seated on the bench in the same spot and the same posture, seen from behind.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Ayelen carries no spear and no weapon of any kind.
+6a. AYELEN'S COLOURS: her dress and her leggings are PURE BLACK (#111111 to #222222), with only dark-grey highlights. NOT navy, NOT dark blue, NOT blue-black, NOT brown, NOT grey.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+11. ilu_epilogue_mate_overlook_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/epilogue_mate_overlook_kallfurungi.png
+Attach: crop_epilogue_mate_overlook.png, ref_hero_kallfurungi.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_mate_overlook.png): part of a finished game illustration, 575 x 1024 pixels (9:16). It shows the boy in the blue shirt, seated on the bench, seen from BEHIND and a little from the side.
+Image 2 (ref_hero_kallfurungi.png): the character sheet of Kallfürüngi: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Kallfürüngi. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (575 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku seated on the right (and anyone else on the bench). Do not touch anyone else, even where they touch the figure.
+3. Kallfürüngi is seated on the bench in the same spot and the same posture, seen from behind.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Kallfürüngi carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+12. ilu_epilogue_mate_overlook_lienkura · Lienkura → save as art/kuyfi/hero_crops/epilogue_mate_overlook_lienkura.png
+Attach: crop_epilogue_mate_overlook.png, ref_hero_lienkura.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_mate_overlook.png): part of a finished game illustration, 575 x 1024 pixels (9:16). It shows the boy in the blue shirt, seated on the bench, seen from BEHIND and a little from the side.
+Image 2 (ref_hero_lienkura.png): the character sheet of Lienkura: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Lienkura. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (575 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku seated on the right (and anyone else on the bench). Do not touch anyone else, even where they touch the figure.
+3. Lienkura is seated on the bench in the same spot and the same posture, seen from behind.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Lienkura carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+13. ilu_epilogue_ngillatun_millaray · Millaray → save as art/kuyfi/hero_crops/epilogue_ngillatun_millaray.png
+Attach: crop_epilogue_ngillatun.png, ref_hero_millaray.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_ngillatun.png): part of a finished game illustration, 575 x 1024 pixels (9:16). It shows the boy in the blue shirt and red headband, FACING US, smiling, holding a leafy branch.
+Image 2 (ref_hero_millaray.png): the character sheet of Millaray: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Millaray. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (575 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and everyone else in the gathering. Do not touch anyone else, even where they touch the figure.
+3. Millaray is standing in the same spot, facing us, smiling, holding the same leafy branch in the same hand.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Millaray carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+14. ilu_epilogue_ngillatun_ayelen · Ayelen → save as art/kuyfi/hero_crops/epilogue_ngillatun_ayelen.png
+Attach: crop_epilogue_ngillatun.png, ref_hero_ayelen.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_ngillatun.png): part of a finished game illustration, 575 x 1024 pixels (9:16). It shows the boy in the blue shirt and red headband, FACING US, smiling, holding a leafy branch.
+Image 2 (ref_hero_ayelen.png): the character sheet of Ayelen: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Ayelen. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (575 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and everyone else in the gathering. Do not touch anyone else, even where they touch the figure.
+3. Ayelen is standing in the same spot, facing us, smiling, holding the same leafy branch in the same hand.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Ayelen carries no spear and no weapon of any kind.
+6a. AYELEN'S COLOURS: her dress and her leggings are PURE BLACK (#111111 to #222222), with only dark-grey highlights. NOT navy, NOT dark blue, NOT blue-black, NOT brown, NOT grey.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+15. ilu_epilogue_ngillatun_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/epilogue_ngillatun_kallfurungi.png
+Attach: crop_epilogue_ngillatun.png, ref_hero_kallfurungi.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_ngillatun.png): part of a finished game illustration, 575 x 1024 pixels (9:16). It shows the boy in the blue shirt and red headband, FACING US, smiling, holding a leafy branch.
+Image 2 (ref_hero_kallfurungi.png): the character sheet of Kallfürüngi: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Kallfürüngi. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (575 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and everyone else in the gathering. Do not touch anyone else, even where they touch the figure.
+3. Kallfürüngi is standing in the same spot, facing us, smiling, holding the same leafy branch in the same hand.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Kallfürüngi carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+16. ilu_epilogue_ngillatun_lienkura · Lienkura → save as art/kuyfi/hero_crops/epilogue_ngillatun_lienkura.png
+Attach: crop_epilogue_ngillatun.png, ref_hero_lienkura.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_ngillatun.png): part of a finished game illustration, 575 x 1024 pixels (9:16). It shows the boy in the blue shirt and red headband, FACING US, smiling, holding a leafy branch.
+Image 2 (ref_hero_lienkura.png): the character sheet of Lienkura: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Lienkura. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (575 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and everyone else in the gathering. Do not touch anyone else, even where they touch the figure.
+3. Lienkura is standing in the same spot, facing us, smiling, holding the same leafy branch in the same hand.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Lienkura carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+17. ilu_epilogue_starlight_millaray · Millaray → save as art/kuyfi/hero_crops/epilogue_starlight_millaray.png
+Attach: crop_epilogue_starlight.png, ref_hero_millaray.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_starlight.png): part of a finished game illustration, 767 x 1024 pixels (3:4). It shows the boy in the blue shirt, seen from BEHIND, pointing up at the sky with one arm.
+Image 2 (ref_hero_millaray.png): the character sheet of Millaray: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Millaray. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (767 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku standing on the left. Do not touch anyone else, even where they touch the figure.
+3. Millaray is standing in the same spot, seen from behind, pointing up with the same arm at the same angle.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Millaray carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+18. ilu_epilogue_starlight_ayelen · Ayelen → save as art/kuyfi/hero_crops/epilogue_starlight_ayelen.png
+Attach: crop_epilogue_starlight.png, ref_hero_ayelen.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_starlight.png): part of a finished game illustration, 767 x 1024 pixels (3:4). It shows the boy in the blue shirt, seen from BEHIND, pointing up at the sky with one arm.
+Image 2 (ref_hero_ayelen.png): the character sheet of Ayelen: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Ayelen. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (767 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku standing on the left. Do not touch anyone else, even where they touch the figure.
+3. Ayelen is standing in the same spot, seen from behind, pointing up with the same arm at the same angle.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Ayelen carries no spear and no weapon of any kind.
+6a. AYELEN'S COLOURS: her dress and her leggings are PURE BLACK (#111111 to #222222), with only dark-grey highlights. NOT navy, NOT dark blue, NOT blue-black, NOT brown, NOT grey.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+19. ilu_epilogue_starlight_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/epilogue_starlight_kallfurungi.png
+Attach: crop_epilogue_starlight.png, ref_hero_kallfurungi.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_starlight.png): part of a finished game illustration, 767 x 1024 pixels (3:4). It shows the boy in the blue shirt, seen from BEHIND, pointing up at the sky with one arm.
+Image 2 (ref_hero_kallfurungi.png): the character sheet of Kallfürüngi: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Kallfürüngi. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (767 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku standing on the left. Do not touch anyone else, even where they touch the figure.
+3. Kallfürüngi is standing in the same spot, seen from behind, pointing up with the same arm at the same angle.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Kallfürüngi carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+20. ilu_epilogue_starlight_lienkura · Lienkura → save as art/kuyfi/hero_crops/epilogue_starlight_lienkura.png
+Attach: crop_epilogue_starlight.png, ref_hero_lienkura.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_epilogue_starlight.png): part of a finished game illustration, 767 x 1024 pixels (3:4). It shows the boy in the blue shirt, seen from BEHIND, pointing up at the sky with one arm.
+Image 2 (ref_hero_lienkura.png): the character sheet of Lienkura: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Lienkura. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (767 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku standing on the left. Do not touch anyone else, even where they touch the figure.
+3. Lienkura is standing in the same spot, seen from behind, pointing up with the same arm at the same angle.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Lienkura carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+21. ilu_finale_dawn_millaray · Millaray → save as art/kuyfi/hero_crops/finale_dawn_millaray.png
+Attach: crop_finale_dawn.png, ref_hero_millaray.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_finale_dawn.png): part of a finished game illustration, 768 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, one arm around the kuku.
+Image 2 (ref_hero_millaray.png): the character sheet of Millaray: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Millaray. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (768 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku on the right. Do not touch anyone else, even where they touch the figure.
+3. Millaray is standing in the same spot, seen from behind, the same arm around the kuku in the same way.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Millaray carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+22. ilu_finale_dawn_ayelen · Ayelen → save as art/kuyfi/hero_crops/finale_dawn_ayelen.png
+Attach: crop_finale_dawn.png, ref_hero_ayelen.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_finale_dawn.png): part of a finished game illustration, 768 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, one arm around the kuku.
+Image 2 (ref_hero_ayelen.png): the character sheet of Ayelen: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Ayelen. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (768 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku on the right. Do not touch anyone else, even where they touch the figure.
+3. Ayelen is standing in the same spot, seen from behind, the same arm around the kuku in the same way.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Ayelen carries no spear and no weapon of any kind.
+6a. AYELEN'S COLOURS: her dress and her leggings are PURE BLACK (#111111 to #222222), with only dark-grey highlights. NOT navy, NOT dark blue, NOT blue-black, NOT brown, NOT grey.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+23. ilu_finale_dawn_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/finale_dawn_kallfurungi.png
+Attach: crop_finale_dawn.png, ref_hero_kallfurungi.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_finale_dawn.png): part of a finished game illustration, 768 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, one arm around the kuku.
+Image 2 (ref_hero_kallfurungi.png): the character sheet of Kallfürüngi: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Kallfürüngi. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (768 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku on the right. Do not touch anyone else, even where they touch the figure.
+3. Kallfürüngi is standing in the same spot, seen from behind, the same arm around the kuku in the same way.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Kallfürüngi carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+24. ilu_finale_dawn_lienkura · Lienkura → save as art/kuyfi/hero_crops/finale_dawn_lienkura.png
+Attach: crop_finale_dawn.png, ref_hero_lienkura.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_finale_dawn.png): part of a finished game illustration, 768 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, one arm around the kuku.
+Image 2 (ref_hero_lienkura.png): the character sheet of Lienkura: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Lienkura. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (768 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku on the right. Do not touch anyone else, even where they touch the figure.
+3. Lienkura is standing in the same spot, seen from behind, the same arm around the kuku in the same way.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Lienkura carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+25. ilu_finale_song_01_millaray · Millaray → save as art/kuyfi/hero_crops/finale_song_01_millaray.png
+Attach: crop_finale_song_01.png, ref_hero_millaray.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_finale_song_01.png): part of a finished game illustration, 769 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back.
+Image 2 (ref_hero_millaray.png): the character sheet of Millaray: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Millaray. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (769 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku on the right, her arm raised, and the light coming from her. Do not touch anyone else, even where they touch the figure.
+3. Millaray is standing in the same spot, seen from behind, the same hand on the kuku's back.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Millaray carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+26. ilu_finale_song_01_ayelen · Ayelen → save as art/kuyfi/hero_crops/finale_song_01_ayelen.png
+Attach: crop_finale_song_01.png, ref_hero_ayelen.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_finale_song_01.png): part of a finished game illustration, 769 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back.
+Image 2 (ref_hero_ayelen.png): the character sheet of Ayelen: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Ayelen. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (769 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku on the right, her arm raised, and the light coming from her. Do not touch anyone else, even where they touch the figure.
+3. Ayelen is standing in the same spot, seen from behind, the same hand on the kuku's back.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Ayelen carries no spear and no weapon of any kind.
+6a. AYELEN'S COLOURS: her dress and her leggings are PURE BLACK (#111111 to #222222), with only dark-grey highlights. NOT navy, NOT dark blue, NOT blue-black, NOT brown, NOT grey.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+27. ilu_finale_song_01_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/finale_song_01_kallfurungi.png
+Attach: crop_finale_song_01.png, ref_hero_kallfurungi.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_finale_song_01.png): part of a finished game illustration, 769 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back.
+Image 2 (ref_hero_kallfurungi.png): the character sheet of Kallfürüngi: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Kallfürüngi. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (769 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku on the right, her arm raised, and the light coming from her. Do not touch anyone else, even where they touch the figure.
+3. Kallfürüngi is standing in the same spot, seen from behind, the same hand on the kuku's back.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Kallfürüngi carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+28. ilu_finale_song_01_lienkura · Lienkura → save as art/kuyfi/hero_crops/finale_song_01_lienkura.png
+Attach: crop_finale_song_01.png, ref_hero_lienkura.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_finale_song_01.png): part of a finished game illustration, 769 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back.
+Image 2 (ref_hero_lienkura.png): the character sheet of Lienkura: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Lienkura. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (769 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku on the right, her arm raised, and the light coming from her. Do not touch anyone else, even where they touch the figure.
+3. Lienkura is standing in the same spot, seen from behind, the same hand on the kuku's back.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Lienkura carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+29. ilu_finale_song_02_millaray · Millaray → save as art/kuyfi/hero_crops/finale_song_02_millaray.png
+Attach: crop_finale_song_02.png, ref_hero_millaray.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_finale_song_02.png): part of a finished game illustration, 769 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back.
+Image 2 (ref_hero_millaray.png): the character sheet of Millaray: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Millaray. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (769 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku on the right, her arms raised, and the light coming from her. Do not touch anyone else, even where they touch the figure.
+3. Millaray is standing in the same spot, seen from behind, the same hand on the kuku's back.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Millaray carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+30. ilu_finale_song_02_ayelen · Ayelen → save as art/kuyfi/hero_crops/finale_song_02_ayelen.png
+Attach: crop_finale_song_02.png, ref_hero_ayelen.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_finale_song_02.png): part of a finished game illustration, 769 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back.
+Image 2 (ref_hero_ayelen.png): the character sheet of Ayelen: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Ayelen. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (769 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku on the right, her arms raised, and the light coming from her. Do not touch anyone else, even where they touch the figure.
+3. Ayelen is standing in the same spot, seen from behind, the same hand on the kuku's back.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Ayelen carries no spear and no weapon of any kind.
+6a. AYELEN'S COLOURS: her dress and her leggings are PURE BLACK (#111111 to #222222), with only dark-grey highlights. NOT navy, NOT dark blue, NOT blue-black, NOT brown, NOT grey.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+31. ilu_finale_song_02_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/finale_song_02_kallfurungi.png
+Attach: crop_finale_song_02.png, ref_hero_kallfurungi.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_finale_song_02.png): part of a finished game illustration, 769 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back.
+Image 2 (ref_hero_kallfurungi.png): the character sheet of Kallfürüngi: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Kallfürüngi. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (769 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku on the right, her arms raised, and the light coming from her. Do not touch anyone else, even where they touch the figure.
+3. Kallfürüngi is standing in the same spot, seen from behind, the same hand on the kuku's back.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Kallfürüngi carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+32. ilu_finale_song_02_lienkura · Lienkura → save as art/kuyfi/hero_crops/finale_song_02_lienkura.png
+Attach: crop_finale_song_02.png, ref_hero_lienkura.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_finale_song_02.png): part of a finished game illustration, 769 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, one hand on the kuku's back.
+Image 2 (ref_hero_lienkura.png): the character sheet of Lienkura: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Lienkura. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (769 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku on the right, her arms raised, and the light coming from her. Do not touch anyone else, even where they touch the figure.
+3. Lienkura is standing in the same spot, seen from behind, the same hand on the kuku's back.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Lienkura carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+33. ilu_first_end_millaray · Millaray → save as art/kuyfi/hero_crops/first_end_millaray.png
+Attach: crop_first_end.png, ref_hero_millaray.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_first_end.png): part of a finished game illustration, 768 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, holding a spear.
+Image 2 (ref_hero_millaray.png): the character sheet of Millaray: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Millaray. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (768 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the girl with the teal headband and the drum (Liwen) on the right. Do not touch anyone else, even where they touch the figure.
+3. Millaray is standing in the same spot, seen from behind; no spear (the hand hangs relaxed).
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Millaray carries no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+34. ilu_first_end_ayelen · Ayelen → save as art/kuyfi/hero_crops/first_end_ayelen.png
+Attach: crop_first_end.png, ref_hero_ayelen.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_first_end.png): part of a finished game illustration, 768 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, holding a spear.
+Image 2 (ref_hero_ayelen.png): the character sheet of Ayelen: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Ayelen. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (768 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the girl with the teal headband and the drum (Liwen) on the right. Do not touch anyone else, even where they touch the figure.
+3. Ayelen is standing in the same spot, seen from behind; no spear (the hand hangs relaxed).
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Ayelen carries no weapon of any kind.
+6a. AYELEN'S COLOURS: her dress and her leggings are PURE BLACK (#111111 to #222222), with only dark-grey highlights. NOT navy, NOT dark blue, NOT blue-black, NOT brown, NOT grey.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+35. ilu_first_end_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/first_end_kallfurungi.png
+Attach: crop_first_end.png, ref_hero_kallfurungi.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_first_end.png): part of a finished game illustration, 768 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, holding a spear.
+Image 2 (ref_hero_kallfurungi.png): the character sheet of Kallfürüngi: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Kallfürüngi. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (768 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the girl with the teal headband and the drum (Liwen) on the right. Do not touch anyone else, even where they touch the figure.
+3. Kallfürüngi is standing in the same spot, seen from behind; no spear (the hand hangs relaxed).
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Kallfürüngi carries no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+36. ilu_first_end_lienkura · Lienkura → save as art/kuyfi/hero_crops/first_end_lienkura.png
+Attach: crop_first_end.png, ref_hero_lienkura.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_first_end.png): part of a finished game illustration, 768 x 1024 pixels (3:4). It shows the boy in the blue shirt and red headband, seen from BEHIND, holding a spear.
+Image 2 (ref_hero_lienkura.png): the character sheet of Lienkura: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Lienkura. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (768 x 1024), the same 3:4 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the girl with the teal headband and the drum (Liwen) on the right. Do not touch anyone else, even where they touch the figure.
+3. Lienkura is standing in the same spot, seen from behind; no spear (the hand hangs relaxed).
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Lienkura carries no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+37. ilu_kuku_reveal_millaray · Millaray → save as art/kuyfi/hero_crops/kuku_reveal_millaray.png
+Attach: crop_kuku_reveal.png, ref_hero_millaray.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_kuku_reveal.png): part of a finished game illustration, 576 x 1024 pixels (9:16). It shows the young person seen from the SIDE, mid-stride into the light, one hand holding the kuku's hand, a spear in the other hand, a shoulder bag.
+Image 2 (ref_hero_millaray.png): the character sheet of Millaray: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Millaray. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (576 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku seated on the left and her hand. Do not touch anyone else, even where they touch the figure.
+3. Millaray is in the same spot and the same stride, seen from the side; the same hand still holding the kuku's hand at exactly the same place; no spear (that hand open, swinging with the stride); a shoulder bag only if the character sheet has one.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Millaray carries no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+38. ilu_kuku_reveal_ayelen · Ayelen → save as art/kuyfi/hero_crops/kuku_reveal_ayelen.png
+Attach: crop_kuku_reveal.png, ref_hero_ayelen.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_kuku_reveal.png): part of a finished game illustration, 576 x 1024 pixels (9:16). It shows the young person seen from the SIDE, mid-stride into the light, one hand holding the kuku's hand, a spear in the other hand, a shoulder bag.
+Image 2 (ref_hero_ayelen.png): the character sheet of Ayelen: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Ayelen. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (576 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku seated on the left and her hand. Do not touch anyone else, even where they touch the figure.
+3. Ayelen is in the same spot and the same stride, seen from the side; the same hand still holding the kuku's hand at exactly the same place; no spear (that hand open, swinging with the stride); a shoulder bag only if the character sheet has one.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Ayelen carries no weapon of any kind.
+6a. AYELEN'S COLOURS: her dress and her leggings are PURE BLACK (#111111 to #222222), with only dark-grey highlights. NOT navy, NOT dark blue, NOT blue-black, NOT brown, NOT grey.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+39. ilu_kuku_reveal_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/kuku_reveal_kallfurungi.png
+Attach: crop_kuku_reveal.png, ref_hero_kallfurungi.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_kuku_reveal.png): part of a finished game illustration, 576 x 1024 pixels (9:16). It shows the young person seen from the SIDE, mid-stride into the light, one hand holding the kuku's hand, a spear in the other hand, a shoulder bag.
+Image 2 (ref_hero_kallfurungi.png): the character sheet of Kallfürüngi: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Kallfürüngi. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (576 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku seated on the left and her hand. Do not touch anyone else, even where they touch the figure.
+3. Kallfürüngi is in the same spot and the same stride, seen from the side; the same hand still holding the kuku's hand at exactly the same place; no spear (that hand open, swinging with the stride); a shoulder bag only if the character sheet has one.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Kallfürüngi carries no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+40. ilu_kuku_reveal_lienkura · Lienkura → save as art/kuyfi/hero_crops/kuku_reveal_lienkura.png
+Attach: crop_kuku_reveal.png, ref_hero_lienkura.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_kuku_reveal.png): part of a finished game illustration, 576 x 1024 pixels (9:16). It shows the young person seen from the SIDE, mid-stride into the light, one hand holding the kuku's hand, a spear in the other hand, a shoulder bag.
+Image 2 (ref_hero_lienkura.png): the character sheet of Lienkura: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Lienkura. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (576 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku seated on the left and her hand. Do not touch anyone else, even where they touch the figure.
+3. Lienkura is in the same spot and the same stride, seen from the side; the same hand still holding the kuku's hand at exactly the same place; no spear (that hand open, swinging with the stride); a shoulder bag only if the character sheet has one.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Lienkura carries no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+41. ilu_scatter_millaray · Millaray → save as art/kuyfi/hero_crops/scatter_millaray.png
+Attach: crop_scatter.png, ref_hero_millaray.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_scatter.png): part of a finished game illustration, 683 x 1024 pixels (2:3). It shows the small boy seen from BEHIND, standing, holding a spear.
+Image 2 (ref_hero_millaray.png): the character sheet of Millaray: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Millaray. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (683 x 1024), the same 2:3 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku standing on the right. Do not touch anyone else, even where they touch the figure.
+3. Millaray is standing in the same spot at the same small size, seen from behind; no spear.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Millaray carries no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+42. ilu_scatter_ayelen · Ayelen → save as art/kuyfi/hero_crops/scatter_ayelen.png
+Attach: crop_scatter.png, ref_hero_ayelen.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_scatter.png): part of a finished game illustration, 683 x 1024 pixels (2:3). It shows the small boy seen from BEHIND, standing, holding a spear.
+Image 2 (ref_hero_ayelen.png): the character sheet of Ayelen: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Ayelen. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (683 x 1024), the same 2:3 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku standing on the right. Do not touch anyone else, even where they touch the figure.
+3. Ayelen is standing in the same spot at the same small size, seen from behind; no spear.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Ayelen carries no weapon of any kind.
+6a. AYELEN'S COLOURS: her dress and her leggings are PURE BLACK (#111111 to #222222), with only dark-grey highlights. NOT navy, NOT dark blue, NOT blue-black, NOT brown, NOT grey.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+43. ilu_scatter_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/scatter_kallfurungi.png
+Attach: crop_scatter.png, ref_hero_kallfurungi.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_scatter.png): part of a finished game illustration, 683 x 1024 pixels (2:3). It shows the small boy seen from BEHIND, standing, holding a spear.
+Image 2 (ref_hero_kallfurungi.png): the character sheet of Kallfürüngi: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Kallfürüngi. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (683 x 1024), the same 2:3 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku standing on the right. Do not touch anyone else, even where they touch the figure.
+3. Kallfürüngi is standing in the same spot at the same small size, seen from behind; no spear.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Kallfürüngi carries no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+44. ilu_scatter_lienkura · Lienkura → save as art/kuyfi/hero_crops/scatter_lienkura.png
+Attach: crop_scatter.png, ref_hero_lienkura.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_scatter.png): part of a finished game illustration, 683 x 1024 pixels (2:3). It shows the small boy seen from BEHIND, standing, holding a spear.
+Image 2 (ref_hero_lienkura.png): the character sheet of Lienkura: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Lienkura. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (683 x 1024), the same 2:3 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the kuku standing on the right. Do not touch anyone else, even where they touch the figure.
+3. Lienkura is standing in the same spot at the same small size, seen from behind; no spear.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. NO SPEAR. The old figure held a spear: remove the spear completely, from its tip to its butt, AND the old hand that held it. Where the spear was, paint what is behind it (sky, mountains, ground, light), matching the rest of the picture. No spear may stand, lean or lie anywhere in the image. Lienkura carries no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+45. ilu_spiral_millaray · Millaray → save as art/kuyfi/hero_crops/spiral_millaray.png
+Attach: crop_spiral.png, ref_hero_millaray.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_spiral.png): part of a finished game illustration, 576 x 1024 pixels (9:16). It shows the small figure falling head-first into the spiral, seen from behind and a little from the side, arms spread; behind it, a faint see-through afterimage of the same figure.
+Image 2 (ref_hero_millaray.png): the character sheet of Millaray: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Millaray. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (576 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the golden thread and the spiral. Do not touch anyone else, even where they touch the figure.
+3. Millaray is falling in the same spot, same size, same pose, arms spread; also redraw the faint see-through afterimage behind it so it is the new hero's silhouette (long hair if the hero has long hair), just as faint as before.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Millaray is a girl: long black hair; a pink-and-red woven headband (trarilonko); a plum-red küpam dress with a matching plum-red shawl; a woven belt; a silver chest ornament (trapelakucha); brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Millaray carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+46. ilu_spiral_ayelen · Ayelen → save as art/kuyfi/hero_crops/spiral_ayelen.png
+Attach: crop_spiral.png, ref_hero_ayelen.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_spiral.png): part of a finished game illustration, 576 x 1024 pixels (9:16). It shows the small figure falling head-first into the spiral, seen from behind and a little from the side, arms spread; behind it, a faint see-through afterimage of the same figure.
+Image 2 (ref_hero_ayelen.png): the character sheet of Ayelen: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Ayelen. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (576 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the golden thread and the spiral. Do not touch anyone else, even where they touch the figure.
+3. Ayelen is falling in the same spot, same size, same pose, arms spread; also redraw the faint see-through afterimage behind it so it is the new hero's silhouette (long hair if the hero has long hair), just as faint as before.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Ayelen is a girl: long black hair; a red woven headband; a BLACK dress and BLACK leggings (pure black: never navy, never brown, never grey); a white bead necklace; a small woven shoulder bag; dark boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Ayelen carries no spear and no weapon of any kind.
+6a. AYELEN'S COLOURS: her dress and her leggings are PURE BLACK (#111111 to #222222), with only dark-grey highlights. NOT navy, NOT dark blue, NOT blue-black, NOT brown, NOT grey.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+47. ilu_spiral_kallfurungi · Kallfürüngi → save as art/kuyfi/hero_crops/spiral_kallfurungi.png
+Attach: crop_spiral.png, ref_hero_kallfurungi.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_spiral.png): part of a finished game illustration, 576 x 1024 pixels (9:16). It shows the small figure falling head-first into the spiral, seen from behind and a little from the side, arms spread; behind it, a faint see-through afterimage of the same figure.
+Image 2 (ref_hero_kallfurungi.png): the character sheet of Kallfürüngi: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Kallfürüngi. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (576 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the golden thread and the spiral. Do not touch anyone else, even where they touch the figure.
+3. Kallfürüngi is falling in the same spot, same size, same pose, arms spread; also redraw the faint see-through afterimage behind it so it is the new hero's silhouette (long hair if the hero has long hair), just as faint as before.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Kallfürüngi is a boy: short black hair; a grey-and-white patterned trarilonko; a charcoal-black short poncho shirt with one white zig-zag stripe across the chest; dark trousers; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Kallfürüngi carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
+
+======================================================================
+48. ilu_spiral_lienkura · Lienkura → save as art/kuyfi/hero_crops/spiral_lienkura.png
+Attach: crop_spiral.png, ref_hero_lienkura.png
+======================================================================
+STRICT EDIT. Follow every rule exactly. Do not add, improve or reinterpret anything.
+
+INPUTS
+Image 1 (crop_spiral.png): part of a finished game illustration, 576 x 1024 pixels (9:16). It shows the small figure falling head-first into the spiral, seen from behind and a little from the side, arms spread; behind it, a faint see-through afterimage of the same figure.
+Image 2 (ref_hero_lienkura.png): the character sheet of Lienkura: front, battle and climbing poses. The climbing poses show the back.
+
+TASK
+Replace that one figure with Lienkura. Nothing else in the image changes.
+
+RULES
+1. Return the SAME image: the same size (576 x 1024), the same 9:16 shape, the same framing. Do not crop, zoom, pan, rotate, extend or add a border.
+2. Change ONLY the pixels of that one figure. Every other pixel stays exactly as it is: background, sky, ground, light, colours, and the golden thread and the spiral. Do not touch anyone else, even where they touch the figure.
+3. Lienkura is falling in the same spot, same size, same pose, arms spread; also redraw the faint see-through afterimage behind it so it is the new hero's silhouette (long hair if the hero has long hair), just as faint as before.
+4. Same place and size: the feet stand exactly where the old figure's feet were, and the top of the head is at the same height. Not bigger, not smaller, not moved.
+5. Lienkura is a girl: long black hair; a silver trarilonko; a pale sky-blue küpam with a pale-blue shawl; a green woven trariwe belt; a silver ornament on her chest; brown boots. Use exactly the face, hair, clothes and colours of Image 2. Same age and build as the old figure.
+6. Lienkura carries no spear and no weapon of any kind.
+7. Same style as the rest of Image 1: the same painterly pixel art, the same pixel size, the same light and shadow direction. Not sharper, not smoother, not more detailed, not cartoon, not 3D.
+8. No text, letters, numbers, logos or signature anywhere.
+If any rule cannot be followed, change less, never more.
