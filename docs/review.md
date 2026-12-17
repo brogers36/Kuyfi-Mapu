@@ -915,3 +915,23 @@ Names ruled by Brandon: Wentemapu, Antüray, llampüdken wekufü, füw wekufü, 
 | Witrakey ti waka · Kuduleymi ti waka | (traps: -ke- habit; -ymi «tú») | (traps) | |
 | Witraley ti antü | El sol está parado | The sun is standing still | the carved stone of noon |
 | Rangiantü wekufü! | ¡El que sostiene el mediodía! | | Antüray, before the Keeper of Noon |
+
+## The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)
+Names ruled: kuyfi kura wekufü, nüfe wekufü, lif kura wekufü, Antükura (the lonko). Names I gave and you may change: Challwafe (the boatman), Papay (the old woman on the island), Kuse (the grandmother on the old road).
+| Mapudungun | Español | English | where |
+|---|---|---|---|
+| Challwaan... | Voy a pescar... | I am going fishing... | the boatman |
+| Rangiantü mew küpaan / Konün antü mew küpaan | Vendré al mediodía / al atardecer | I will come at noon / in the evening | the promise to the boatman (right) |
+| Rangiantü mew küpan · Rangiantü mew küpaymi | (traps: -n; -ymi) | | |
+| Amuyu! | ¡Vamos, tú y yo! | Let's go, you and I! | the crossing |
+| Puwwey ti wampo | La canoa ya llegó | The canoe has already arrived | seals the crossing (-we-); **is «puwwey» right?** |
+| Küpaymi. Kümey. | Viniste. Qué bueno. | You came. Good. | Papay |
+| Deuma afi tañi antü | Mi día ya terminó | My day is already over | Papay |
+| Deumawey · Puwwey · Afwey | Ya está hecho · ya llegó · ya se acabó | It is already done · has already arrived · is already over | Papay teaches -we- |
+| Afwey ti antü | El día ya se acabó | The day is already over | the -we- battle word |
+| Wüla küpaay | Después vendrá | It will come later | the carved stone on the island |
+| Kuyfi mew... | Antes... | Long ago... | Kuse |
+| Mülerkey kiñe rüpü | Dicen que hay un sendero | They say there is a path | -rke- (right); **or «mülerkefuy»?** |
+| Müley · Müleay · Mülekey kiñe rüpü | (traps: plain, -a-, -ke-) | | |
+| Deumawey ti rüpü | El sendero ya está hecho | The path is already made | seals the path (-we-) |
+| Kiñe antü ñamürkey | Dicen que un día se perdió | They say a day was lost | the carved stone in the clearing; **ñamürkey or ñamrkey?** |

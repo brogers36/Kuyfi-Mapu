@@ -17,7 +17,7 @@
    - The creatures: eight of the eleven, each built around a battle word the player has (the minibosses and the heart
      come with their districts).
    ============================================================ */
-Object.assign(KYROWS,{"ed_lof": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T................................T", "T.RRR...RRR...........RRR..RRR...T", "T.RRR...RRR...........RRR..RRR...T", "T................................T", "T............\"...\"...............T", "T....\"......I................\"...T", "..................................", "T...............F................T", "T............\"...\"...............T", "T..RRR....................RRR....T", "T..RRR....................RRR....T", "T......\"........I.......\"........T", "TTT................\"...........TTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "ed_kelf": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T................f..W..W.T.......T", "T.......\"........f.W..W..T.......T", "T................f..\"W...T.....C.T", "T....F...........f..W..W.T.......T", "T................f.W..W..T.......T", "T................f.......T..\"....T", ".........................T.......T", "T................f.......T....\"..T", "T................f.......T.......T", "T................f...............T", "T..\".............f.......T....I..T", "T...........\"....f....\"..T.......T", "T................f.......T.......T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"]});
+Object.assign(KYROWS,{"ed_lof": ["TTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTT", "T................................T", "T.RRR...RRR...........RRR..RRR...T", "T.RRR...RRR...........RRR..RRR...T", "T................................T", "T............\"...\"...............T", "T....\"......I................\"...T", "..................................", "T...............F................T", "T............\"...\"...............T", "T..RRR....................RRR....T", "T..RRR....................RRR....T", "T......\"........I.......\"........T", "TTT................\"...........TTT", "TTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTT"], "ed_kelf": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T................f..W..W.T.......T", "T.......\"........f.W..W..T.......T", "T................f..\"W...T.....C.T", "T....F...........f..W..W.T.......T", "T................f.W..W..T.......T", "T................f.......T..\"....T", ".........................T.......T", "T................f.......T....\"..T", "T................f.......T.......T", "T................f...............T", "T..\".............f.......T....I..T", "T...........\"....f....\"..T.......T", "T................f.......T.......T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"]});
 RFLAG.eddy='ed_done';
 const RM_OUT={floor:'.',bg:'field',pal:'nagche',wxk:'walung',trees:'koyam',era:'past',region:'eddy',song:'pew'};
 const RM_PH=[['puliwen','de mañana','in the morning','mañana','morning'],['rangiantü','al mediodía','at noon','mediodía','noon'],['konün antü','al atardecer','in the evening','atardecer','evening']];
@@ -35,7 +35,7 @@ Object.assign(ET,{
   ed_dusk:{name:'konantü wekufü',hp:38,atk:10,xp:34,gold:[15,19],bs:44,fly:true,dusk:1},
   ed_morning:{name:'puliwen wekufü',hp:26,atk:6,xp:28,gold:[12,16],bs:40,morning:1},
   /* the two minibosses: drawn and named, fought when their districts are built */
-  ed_aeon:{name:'Rusted Aeon',hp:70,atk:13,xp:44,gold:[18,22],bs:56,aeon:1},   /* Brandon's design; his name for it to come */
+  ed_aeon:{name:'kuyfi kura wekufü',hp:70,atk:13,xp:44,gold:[18,22],bs:56,aeon:1},   /* Brandon's design and name */
   ed_noon:{name:'rangiantü wekufü',hp:220,atk:14,xp:220,gold:[90,90],bs:104,mini:true},
   ed_counter:{name:'rakikurafe',hp:240,atk:13,xp:240,gold:[100,100],bs:96,mini:true}});
 Object.assign(KY_HABIT,{
@@ -115,7 +115,7 @@ KY_NOW.witrale=['está parado, quieto','it is standing still'];
 const RM_HAB=(k)=>{const F=rmF();return F['ed_'+k]&&F['ed_'+k+'_at']<rmLoop()&&rmPh()===F['ed_'+k]-1};
 const rmDogSleeps=()=>RM_HAB('dog'),rmSheepGone=()=>RM_HAB('sheep');
 kyMap('ed_lof',Object.assign({},RM_OUT,{name:'Wentemapu',g:{es:'El día robado',en:'The stolen day'},
-  edges:{right:{to:'ed_kelf',x:1,y:7},left:{to:'ed_leuf',x:32,y:7},up:{req:'_never',reqMsg:RM_STUCK},down:{req:'_never',reqMsg:RM_STUCK}},
+  edges:{right:{to:'ed_kelf',x:1,y:7},left:{to:'ed_leuf',x:32,y:7},up:{to:'ed_lafk',x:16,y:13},down:{to:'ed_pilla',x:16,y:1}},
   signs:{'12,6':()=>rmStones(),'16,12':()=>rmMouth()},
   ents:[{kind:'npc',look:'childf',x:11,y:6,dir:'down',fixed:1,talk:()=>rmAnturay(),bub:['Kiñe, epu, küla...']},
     {kind:'npc',look:'lonko',x:23,y:5,dir:'down',fixed:1,talk:()=>rmLonko(),bub:['Fachantü trawüiñ.']},
@@ -171,11 +171,14 @@ function rmAnturay(){const F=rmF();
   else if(!S.flags['t:ed_kelf:31,3'])lines.push(N('«Las costumbres se cumplen a la hora que les diste. Piensa en qué hora vas a pasar.»','"Habits keep to the hour you gave them. Think about the hour you will go through."'));
   else if(!F.ed_le_ox)lines.push(N('«Al oeste, en el río, el buey nunca se queda quieto: se para en el vado, se echa en la orilla, se para otra vez. Aquí lo que dices de lo que algo está haciendo ahora, con -le-, se queda así hasta la noche. Míralo bien antes de hablar.»','"To the west, at the river, the ox never stays still: it stands in the ford, lies down on the bank, stands up again. Here what you say about what something is doing right now, with -le-, stays that way until night. Watch it closely before you speak."'));
   else if(!F.ed_noon_won)lines.push(N('«Al otro lado del río, en el paso entre los árboles, alguien sostiene el sol del mediodía y no lo suelta. Cuando lo sostiene, se queda quieto como piedra: dile lo que está haciendo.»','"Across the river, in the gap between the trees, someone holds up the noon sun and will not let it go. While it holds it, it stands still as stone: tell it what it is doing."'));
-  else lines.push(N('«El potrero tiene sus costumbres y el río su quietud. El resto del día sigue trabado: lo que será, lo que dicen que fue, lo que ya está hecho... todavía no se puede decir aquí.»','"The pasture has its habits and the river its stillness. The rest of the day is still stuck: what will be, what they say was, what is already done... none of it can be said here yet."'));
+  else if(!F.ed_we)lines.push(N('«Al norte, en la laguna, el balsero dice que va a pescar y nunca vuelve: aquí nadie puede decir lo que hará. Dile tú lo que vas a hacer, con -a-, y a qué hora. En la isla vive alguien que se acuerda de cuando las cosas terminaban.»','"To the north, at the lake, the boatman says he is going fishing and never comes back: here no one can say what they will do. Tell him what you will do, with -a-, and at what hour. On the island lives someone who remembers when things used to end."'));
+  else if(!S.flags['t:ed_pilla:27,9'])lines.push(N('«Al sur, por el camino viejo, una abuela cuenta de un sendero que ya nadie ve. Repite lo que cuenta, con -rke-: lo que dicen que fue. Y lo que abras, ciérralo como hecho, con -we-, para que la noche no te lo quite.»','"To the south, along the old road, a grandmother tells of a path no one sees anymore. Repeat what she tells, with -rke-: what they say was. And whatever you open, seal it as done, with -we-, so the night does not take it from you."'));
+  else if(!F.ed_counter_won)lines.push(N('«Detrás del sendero, alguien está contando mis piedras. Cada vez que cuenta una, el día empieza otra vez. Dile que el día ya terminó.»','"Behind the path, someone is counting my stones. Every time it counts one, the day starts again. Tell it the day is already over."'));
+  else lines.push(N('«Ahora el día tiene costumbres, quietud, lo que será, lo que dicen que fue y lo que ya está hecho. Solo falta llevarlo hasta la tarde, a la reunión. Pero en el centro del día hay algo que no quiere que llegue.»','"Now the day has habits, stillness, what will be, what they say was and what is already done. All that is left is to carry it to the evening, to the gathering. But at the heart of the day there is something that does not want it to come."'));
   say(lines)}
 function rmStones(){const n=rmLoop();say([N('El montón de Antüray: piedras chicas, todas iguales, y '+n+' nueva'+(n>1?'s':'')+' encima, una por cada vez que el día volvió a empezar.','Antüray\'s pile: small stones, all alike, and '+n+' new one'+(n>1?'s':'')+' on top, one for each time the day started over.')])}
-function rmLonko(){say([L('Lonko','Fachantü trawüiñ.','Hoy nos reunimos.','Today we gather.'),
-  N('El lonko de Wentemapu mira el campo vacío donde iba a ser la reunión, para darles a los jóvenes las palabras del lof antes del invierno. «Fachantü trawüiñ», repite, como si ya estuviera pasando. Pero la tarde de la reunión nunca llega.','The lonko of Wentemapu looks at the empty field where the gathering was to be, to give the young ones the words of the lof before winter. «Fachantü trawüiñ», he repeats, as if it were already happening. But the evening of the gathering never comes.')])}
+function rmLonko(){say([L('Antükura','Fachantü trawüiñ.','Hoy nos reunimos.','Today we gather.'),
+  N('Antükura, el lonko de Wentemapu, mira el campo vacío donde iba a ser la reunión, para darles a los jóvenes las palabras del lof antes del invierno. «Fachantü trawüiñ», repite, como si ya estuviera pasando. Pero la tarde de la reunión nunca llega.','The lonko of Wentemapu looks at the empty field where the gathering was to be, to give the young ones the words of the lof before winter. «Fachantü trawüiñ», he repeats, as if it were already happening. But the evening of the gathering never comes.')])}
 function rmPerson(i){say([i===0?N('Una mujer teje en el witral la misma vuelta que ayer, y que mañana. No levanta la vista.','A woman weaves the same row on the loom as yesterday, and as tomorrow. She does not look up.'):
   N('Un hombre revuelve la olla y dice, a nadie: «Iyael müley.» La comida está, siempre está, pero nadie viene a comer.','A man stirs the pot and says, to no one: «Iyael müley.» The food is there, it is always there, but no one comes to eat.')])}
 function rmMouth(){choose({m:'Ñamlu antü',es:'Una piedra tallada en la boca del remolino: un sol dibujado dos veces, el segundo sin terminar. Por aquí se vuelve a la corriente del tiempo. Lo que hiciste aquí se queda.',en:'A carved stone at the mouth of the eddy: a sun drawn twice, the second one unfinished. This is the way back to the current of time. What you did here stays.'},
@@ -241,14 +244,14 @@ setTimeout(()=>rmMaster(0),300);
 
 /* ============================================================
    Brandon's three designs (Dec 17), redrawn on magenta from his concepts (docs/Kuyfi_Mapu_tres_disenos_Gemini.docx).
-   Names are working names until he gives his.
+   Names (Brandon, 17 Dec): kuyfi kura wekufü, nüfe wekufü, lif kura wekufü.
      ed_aeon   Rusted Aeon, the oldest thing in the stolen day: a stone crust that only trafo- breaks (and it hits harder
                for it); every third round it hurls a stone at the whole party. Guards the piwke beyond the sheep.
      sg_gear   Gear-Stalker, future Santiago: a clock with an empty face. Every second round its pincers seize Liwen
                (no -yu for two rounds). Top-heavy: trana- topples it, and it lies kicking for two rounds.
      sg_shard  Quantum Shard, future Santiago: crystal. trafo- strikes it double; at half its strength it splits in two.
    ============================================================ */
-Object.assign(ET,{sg_gear:{name:'Gear-Stalker',hp:58,atk:13,xp:46,gold:[18,22],bs:54,gear:1},sg_shard:{name:'Quantum Shard',hp:54,atk:12,xp:46,gold:[18,22],bs:56,shard:1}});
+Object.assign(ET,{sg_gear:{name:'nüfe wekufü',hp:58,atk:13,xp:46,gold:[18,22],bs:54,gear:1},sg_shard:{name:'lif kura wekufü',hp:54,atk:12,xp:46,gold:[18,22],bs:56,shard:1}});
 Object.assign(KY_HABIT,{ed_aeon:{r:'tripa',pre:'Mapu mew ',es:'De la tierra suele salir.',en:'It usually comes out of the earth.'},
   sg_gear:{r:'küpa',pre:'Rüpü mew ',es:'Por el camino suele venir.',en:'It usually comes along the road.'},sg_shard:{r:'nagtu',pre:'Wenu mew ',es:'De arriba suele bajar.',en:'It usually comes down from above.'}});
 if(typeof BEST!=='undefined')Object.assign(BEST,{
@@ -358,3 +361,127 @@ function rmNoonStone(){say([N('Una piedra tallada, gastada: un sol con los rayos
   e.frozen=0;e.armor=0;const rain=B.wx&&B.wx.k==='mawun';
   hitP(e,rain?.6:1.6,rain?{es:' deja arder el sol, pero la lluvia lo apaga a medias',en:' lets the sun blaze, but the rain half puts it out'}:{es:' deja arder el sol sobre ustedes',en:' lets the sun blaze down on you'});hitsFx.push(()=>{B.flash=14;B.shake=6});return true}}
 if(typeof BEST!=='undefined')BEST.ed_noon=['El que sostiene el sol del mediodía. Cuando lo alza, se queda quieto y nada lo atraviesa; cuando lo deja arder, quema.','The one who holds the noon sun. When it raises it, it stands still and nothing gets through; when it lets it blaze, it burns.'];
+
+/* ============================================================
+   THE -a-, -rke- AND -we- DISTRICTS (Dec 17)
+   - ed_lafk, the lake (north, -a-): the boatman mends his nets and says he will go fishing; he never does, and no one
+     ever says they will come. Tell him, with -a- and an hour, when you will come (in an earlier part of the day), and at
+     that hour he waits at the jetty with his canoe (edl_boat). On the island: an old woman who remembers when things
+     ended, and teaches -we- (ed_we): what is already done stays done when the day starts over. Then «Puwwey ti wampo»
+     seals the crossing (ed_boat_sealed): from then on the canoe always waits.
+   - ed_pilla, the old road (south, -rke-): a grandmother tells of a path behind the trees that no one sees anymore.
+     Repeat it with -rke- (what they say was) and the path is there for the loop (edl_path); «Deumawey ti rüpü» seals it
+     (ed_path_sealed). Behind: a piwke, the carved stone of the lost day, and Rakikurafe, the counter of days.
+   - -we- in battle (Newen, «Afwey ti antü», 1 newen): the last blows the party took are already over (healed back),
+     once per fight; against Rakikurafe, every round, it stops its count and a stone falls from it.
+   ============================================================ */
+Object.assign(KYROWS,{"ed_lafk": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T~~~~~~~~~~~.........~~~~~~~~~~~~T", "T~~~~~~~~~~........C..~~~~~~~~~~~T", "T~~~~~~~~~~..I........~~~~~~~~~~~T", "T~~~~~~~~~~~.........~~~~~~~~~~~~T", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T~~~~~~~~~~~~~~...~~~~~~~~~~~~~~~T", "T.T............................T.T", "T..\"......................\"......T", "TT...F..\".......................TT", "T............................\"...T", "TTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTT"], "ed_pilla": ["TTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTT", "T...................TTT..........T", "T...................TTT..........T", "T...................TTT..........T", "T.......RRR.........TTT..\"....I..T", "T.......RRR.........TTT..........T", "T...................TTT..........T", "T...................TTT..........T", "T...................TTT..........T", "T...\"...............TTT....C.....T", "T...................TTT..........T", "T..F.........\"......TTT......\"...T", "T.....\".............TTT..........T", "T...................TTT..........T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "ed_pilla_open": ["TTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTT", "T...................TTT..........T", "T...................TTT..........T", "T...................TTT..........T", "T.......RRR.........TTT..\"....I..T", "T.......RRR.........TTT..........T", "T...................TTT..........T", "T................................T", "T...................TTT..........T", "T...\"...............TTT....C.....T", "T...................TTT..........T", "T..F.........\"......TTT......\"...T", "T.....\".............TTT..........T", "T...................TTT..........T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"]});
+kyMap('ed_lafk',Object.assign({},RM_OUT,{name:'Wentemapu · lafken',g:{es:'La laguna',en:'The lake'},
+  edges:{down:{to:'ed_lof',x:16,y:1},left:{req:'_never',reqMsg:RM_STUCK},right:{req:'_never',reqMsg:RM_STUCK},up:{req:'_never',reqMsg:RM_STUCK}},
+  chests:{'19,3':'piwke'},signs:{'13,4':()=>rmLakeStone()},
+  ents:[{id:'ed_boatman',kind:'npc',look:'fisher',x:24,y:11,dir:'down',fixed:1,when:()=>!rmBoatHere(),talk:()=>rmBoatman(),bub:['Challwaan...']},
+    {id:'ed_boat',kind:'npc',look:'fisher',x:16,y:10,dir:'up',fixed:1,when:()=>rmBoatHere(),talk:()=>rmCross(true),bub:['Amuyu!']},
+    {id:'ed_boat2',kind:'npc',look:'fisher',x:16,y:5,dir:'down',fixed:1,talk:()=>rmCross(false)},
+    {id:'ed_papay',kind:'npc',look:'elder2',x:15,y:3,dir:'down',fixed:1,talk:()=>rmPapay()},
+    {kind:'enemy',x:8,y:11,party:['ed_dusk','ed_late']},{kind:'enemy',x:28,y:12,party:['ed_aeon','ed_echo']}]}));
+const RM_PILLA_ROWS={closed:KYROWS.ed_pilla,open:KYROWS.ed_pilla_open};
+kyMap('ed_pilla',Object.assign({},RM_OUT,{name:'Wentemapu · kuyfi rüpü',g:{es:'El camino viejo',en:'The old road'},
+  edges:{up:{to:'ed_lof',x:16,y:13},left:{req:'_never',reqMsg:RM_STUCK},right:{req:'_never',reqMsg:RM_STUCK},down:{req:'_never',reqMsg:RM_STUCK}},
+  chests:{'27,9':'piwke'},signs:{'30,4':()=>rmLostDayStone()},
+  ents:[{id:'ed_kuse',kind:'npc',look:'elder',fem:1,x:9,y:7,dir:'down',fixed:1,talk:()=>rmKuse(),bub:['Kuyfi mew...']},
+    {id:'ed_counter',kind:'enemy',x:27,y:7,party:['ed_counter'],fixed:1,mini:1,flag:'ed_counter_won',when:()=>!!rmF().ed_we,
+      pre:[N('En el claro, sentado entre montones de piedras chicas, hay algo hecho de piedras: grande, encorvado, con dos brazos largos. Pone una piedra sobre otra, y otra, y otra. Las piedras de Antüray.','In the clearing, sitting among heaps of small stones, is something made of stones: big, hunched, with two long arms. It puts one stone on another, and another, and another. Antüray\'s stones.'),
+        N('Cada vez que pone una, el aire se aclara como a la mañana.','Each time it puts one down, the air brightens as in the morning.')],
+      post:()=>{S.gold+=100;persist();sfx('lvl');say([N('Rakikurafe se desarma en un montón de piedras chicas, todas iguales. Ya no cuenta. Por primera vez, la luz del claro sigue bajando hacia la tarde.','Rakikurafe falls apart into a heap of small stones, all alike. It no longer counts. For the first time, the light in the clearing keeps sinking toward the evening.'),N('Cien ngülliw entre las piedras.','A hundred ngülliw among the stones.')])}},
+    {kind:'enemy',x:12,y:3,party:['ed_rumor','ed_stop']},{kind:'enemy',x:5,y:12,party:['ed_rewind','ed_rumor']},{kind:'enemy',x:28,y:12,party:['ed_circle','ed_aeon']}]}));
+const rmPathOpen=()=>!!(rmF().edl_path||rmF().ed_path_sealed);
+{const _lm=loadMap;loadMap=function(id){if(id==='ed_pilla'){const R=rmPathOpen()?RM_PILLA_ROWS.open:RM_PILLA_ROWS.closed;MAPS.ed_pilla.rows=R}return _lm.apply(this,arguments)}}
+
+/* the lake: the boatman, -a-, and the island */
+const rmBoatHere=()=>{const F=rmF();return !!(F.ed_boat_sealed||(F.edl_boat&&rmPh()===F.edl_boat-1))};
+function rmBoatman(){const F=rmF(),ph=rmPh();
+  const l=[L('Challwafe','Challwaan...','Voy a pescar...','I am going fishing...'),N('Un hombre remienda una red sentado junto a su canoa. Dice que va a pescar, y lo dice como si ya hubiera ido. Pero no se mueve.','A man mends a net sitting beside his canoe. He says he is going fishing, and he says it as if he had already gone. But he does not move.')];
+  if(F.edl_boat)return say(l.concat([N('«Me dijiste que ibas a venir '+RM_PH[F.edl_boat-1][1]+'. Ahí voy a estar, en el muelle.»','"You told me you would come '+RM_PH[F.edl_boat-1][2]+'. I will be there, at the jetty."')]));
+  if(!F.ed_met)return say(l);
+  if(ph===2)return say(l.concat([N('«Ya es tarde para llevar a nadie. Si me dices temprano que vas a venir, te espero.»','"It is too late to take anyone now. If you tell me early that you will come, I will wait for you."')]));
+  const h=!!S.hints,later=RM_PH.slice(ph+1),opts=[];
+  for(const [i,q] of later.entries()){const name=q[0].replace(' ','')==='konünantü'?'Konün antü':q[0][0].toUpperCase()+q[0].slice(1);opts.push([name+' mew küpaan','Vendré '+q[1]+'.','I will come '+q[2]+'.',ph+1+i])}
+  const nm=opts[0][0].split(' mew')[0];opts.push([nm+' mew küpan','(-n: vine, vengo)','(-n: I came, I come)',-1],[nm+' mew küpaymi','(-ymi: tú)','(-ymi: you)',-2]);
+  say(l.concat([N('«¿Tú? ¿Cuándo?»','"You? When?"')]),()=>choose({m:'___',es:'Dile cuándo vas a venir (-a-: lo que será).',en:'Tell him when you will come (-a-: what will be).'},kyShuf(opts).map(o=>({m:o[0],v:o[0],g:h?o[S.gloss==='en'?2:1]:''})).concat([{m:S.gloss==='en'?'Not now':'Ahora no',v:'x'}]),v=>{
+    if(!v||v==='x')return;const o=opts.find(x=>x[0]===v);
+    if(o[3]===-1){sfx('bad');return say([N('-n dice lo que hiciste o haces. Lo que todavía no pasa se dice con -a-: küpaan.','-n says what you did or do. What has not happened yet is said with -a-: küpaan.')],rmBoatman)}
+    if(o[3]===-2){sfx('bad');return say([N('-ymi dice que vendrá él. Vas a venir tú: küpa-a-n.','-ymi says he will come. You are the one who will come: küpa-a-n.')],rmBoatman)}
+    F.edl_boat=o[3]+1;persist();sfx('ok');
+    say([L(S.name,v+'.',o[1],o[2]),L('Challwafe','Mai.','Sí.','Yes.'),N('El balsero te mira como si fuera la primera vez en mucho tiempo que alguien le dice algo que todavía no pasó. «Entonces te espero en el muelle '+RM_PH[o[3]][1]+'.»','The boatman looks at you as if it were the first time in a long while that someone told him something that has not happened yet. "Then I will wait for you at the jetty '+RM_PH[o[3]][2]+'."')])},true))}
+function rmCross(go){const F=rmF();
+  if(go)return say([L('Challwafe','Amuyu!','¡Vamos, tú y yo!','Let\'s go, you and I!'),N('Suben a la canoa y cruzan la laguna, sin viento, sobre un agua que no se mueve.','You get into the canoe and cross the lake, with no wind, over water that does not move.')],()=>loadMap('ed_lafk',16,5));
+  const opts=[{m:S.gloss==='en'?'Back to the shore':'Volver a la orilla',v:'back'}];
+  if(F.ed_we&&!F.ed_boat_sealed)opts.unshift({m:'Puwwey ti wampo',g:S.gloss==='en'?'the canoe has already arrived: seal the crossing as done':'la canoa ya llegó: deja el cruce como hecho',v:'seal'});
+  choose({m:'Wampo',es:'La canoa espera en la orilla de la isla.',en:'The canoe waits at the island\'s shore.'},opts.concat([{m:S.gloss==='en'?'Stay':'Quedarme',v:'x'}]),v=>{
+    if(v==='seal'){F.ed_boat_sealed=1;persist();sfx('lvl');return say([L(S.name,'Puwwey ti wampo.','La canoa ya llegó.','The canoe has already arrived.'),N('Lo que ya llegó, ya llegó: ni la noche lo deshace. Desde ahora la canoa siempre espera en el muelle, a cualquier hora, en cualquier vuelta del día.','What has already arrived has arrived: not even the night undoes it. From now on the canoe always waits at the jetty, at any hour, on any turn of the day.')])}
+    if(v==='back')say([N('Cruzan de vuelta.','You cross back.')],()=>loadMap('ed_lafk',16,11))},true)}
+function rmPapay(){const F=rmF();
+  if(F.ed_we)return say([L('Papay','Deuma afi tañi antü.','Mi día ya terminó.','My day is already over.'),N('«Lo que ya está hecho, ya está hecho: -we-. Ciérralo así, y la noche no te lo quita. Y en la pelea, lo que ya te pegaron ya pasó.»','"What is already done is done: -we-. Seal it like that, and the night will not take it from you. And in a fight, what has already struck you is already past."')]);
+  F.ed_we=1;persist();sfx('lvl');
+  say([N('En la isla vive una mujer muy vieja, sola, sentada frente al agua. No repite nada. Es la única persona de Wentemapu que no está atrapada en la mañana.','On the island lives a very old woman, alone, sitting facing the water. She repeats nothing. She is the only person in Wentemapu who is not caught in the morning.'),
+    L('Papay','Küpaymi. Kümey.','Viniste. Qué bueno.','You came. Good.'),
+    N('«Yo vine a esta isla antes de que robaran el día, y aquí me quedé. Por eso me acuerdo de cuando las cosas terminaban. Ellos dicen lo que es; yo todavía sé decir lo que ya fue: -we-. Deumawey: ya está hecho. Puwwey: ya llegó. Afwey: ya se acabó.»','"I came to this island before the day was stolen, and here I stayed. That is why I remember when things used to end. They say what is; I still know how to say what is already over: -we-. Deumawey: it is already done. Puwwey: it has already arrived. Afwey: it is already over."'),
+    N('«Lo que digas con -we- se queda hecho, aunque el día vuelva a empezar. Y en las peleas, «Afwey ti antü», el día ya se acabó: lo que te pegaron ya pasó.»','"Whatever you say with -we- stays done, even when the day starts over. And in fights, «Afwey ti antü», the day is already over: what struck you is already past."'),
+    N('Aprendiste -we-. En las peleas está en «Newen». Y la canoa, el sendero: lo que abras, ahora puedes dejarlo hecho.','You learned -we-. In fights it is under «Newen». And the canoe, the path: whatever you open, you can now leave done.')])}
+function rmLakeStone(){say([N('Una piedra tallada en la orilla de la isla: una canoa, y encima un sol que todavía no salió, dibujado con puntos.','A carved stone on the island\'s shore: a canoe, and above it a sun that has not risen yet, drawn in dots.'),
+  L('','Wüla küpaay.','Después vendrá.','It will come later.'),N('Lo que será: alguien lo talló aquí antes de que se perdiera.','What will be: someone carved it here before it was lost.')])}
+
+/* the old road: -rke- opens the path; -we- keeps it */
+function rmKuse(){const F=rmF();
+  const l=[L('Kuse','Kuyfi mew...','Antes...','Long ago...'),N('Una abuela sentada a la puerta de su ruka mira hacia los árboles. «Antes había un sendero por ahí, entre los árboles, hasta el claro donde Antüray juntaba sus piedras. Eso decían. Yo nunca lo vi.»','A grandmother sitting at the door of her ruka looks toward the trees. "There used to be a path there, between the trees, to the clearing where Antüray kept her stones. That is what they said. I never saw it."')];
+  if(rmPathOpen())return say(l.concat([N(F.ed_path_sealed?'El sendero sigue ahí, hecho. La abuela no deja de mirarlo.':'El sendero está ahí, por esta vuelta del día. La abuela lo mira como a algo que le contaron de niña.',F.ed_path_sealed?'The path is still there, made. The grandmother cannot stop looking at it.':'The path is there, for this turn of the day. The grandmother looks at it like something she was told about as a girl.')]));
+  if(!F.ed_met)return say(l);
+  const h=!!S.hints,opts=[['Mülerkey kiñe rüpü','Dicen que hay un sendero.','They say there is a path.'],['Müley kiñe rüpü','Hay un sendero.','There is a path.'],['Müleay kiñe rüpü','Habrá un sendero.','There will be a path.'],['Mülekey kiñe rüpü','Suele haber un sendero.','There usually is a path.']];
+  say(l,()=>choose({m:'___',es:'Repite lo que cuenta: no lo viste, te lo contaron (-rke-).',en:'Repeat what she tells: you did not see it, you were told (-rke-).'},kyShuf(opts).map(o=>({m:o[0],v:o[0],g:h?o[S.gloss==='en'?2:1]:''})).concat([{m:S.gloss==='en'?'Not now':'Ahora no',v:'x'}]),v=>{
+    if(!v||v==='x')return;const o=opts.find(x=>x[0]===v);
+    if(v!=='Mülerkey kiñe rüpü'){sfx('bad');return say([L(S.name,v+'.',o[1],o[2]),N(/ay /.test(v)?'-a- dice lo que será. Esto es lo que dicen que fue: -rke-.':/key /.test(v)&&!/rkey/.test(v)?'-ke- dice una costumbre. Esto es lo que te contaron: -rke-.':'Así lo dices como si lo hubieras visto. No lo viste: te lo contaron. -rke-.',/ay /.test(v)?'-a- says what will be. This is what they say was: -rke-.':/key /.test(v)&&!/rkey/.test(v)?'-ke- says a habit. This is what you were told: -rke-.':'That says it as if you had seen it. You did not: you were told. -rke-.')],rmKuse)}
+    F.edl_path=1;persist();sfx('lvl');
+    say([L(S.name,v+'.',o[1],o[2]),N('Lo dices tal como lo contó la abuela. Entre los árboles, pálido como un recuerdo, aparece un sendero.','You say it just as the grandmother told it. Between the trees, pale as a memory, a path appears.')],()=>loadMap('ed_pilla',P.x,P.y,true))},true))}
+{const _int=interact;interact=function(){
+  if(CUR==='ed_pilla'&&rmF().edl_path&&!rmF().ed_path_sealed&&rmF().ed_we&&P.y===7&&P.x>=19&&P.x<=23){
+    return choose({m:'Kuyfi rüpü',es:'El sendero de lo que dicen que fue. Esta noche se va a borrar.',en:'The path of what they say was. Tonight it will fade.'},[{m:'Deumawey ti rüpü',g:S.gloss==='en'?'the path is already made: seal it as done':'el sendero ya está hecho: déjalo como hecho',v:'seal'},{m:S.gloss==='en'?'Not now':'Ahora no',v:'x'}],v=>{
+      if(v!=='seal')return;rmF().ed_path_sealed=1;persist();sfx('lvl');say([L(S.name,'Deumawey ti rüpü.','El sendero ya está hecho.','The path is already made.'),N('El sendero deja de ser pálido. Ya está hecho: la noche no lo va a borrar.','The path stops being pale. It is already made: the night will not erase it.')])},true)}
+  return _int.apply(this,arguments)}}
+function rmLostDayStone(){say([N('Una piedra tallada en el claro: el lof entero, chiquito, y encima una mano que lo levanta del suelo, como se saca una piedra de un río.','A carved stone in the clearing: the whole lof, tiny, and above it a hand lifting it off the ground, the way you take a stone out of a river.'),
+  L('','Kiñe antü ñamürkey.','Dicen que un día se perdió.','They say a day was lost.'),N('Abajo, más chico, un sol con los rayos a medio tallar.','Below, smaller, a sun with its rays half carved.')])}
+
+/* -we- in battle: «Afwey ti antü» (Newen) */
+{const _pre=kyEnemyPre;kyEnemyPre=function(){if(B){B.rmH0=S.hp;B.rmP0=B.pt?B.pt.hp:null}return _pre.apply(this,arguments)}}
+{const _post=kyEnemyPost;kyEnemyPost=function(){const r=_post.apply(this,arguments);if(B&&B.rmH0!=null){B.rmLoss={h:Math.max(0,B.rmH0-S.hp),p:B.pt&&B.rmP0!=null?Math.max(0,B.rmP0-B.pt.hp):0}}return r}}
+{const _no=kcNewenOpts;kcNewenOpts=function(en){const o=_no.apply(this,arguments);const F=S.flags||{};
+  if(F.ed_we){const cnt=B&&B.en&&B.en.some(e=>e.t==='ed_counter'&&!e.dead);const used=B&&B.rmWeUsed&&!cnt;
+    o.push({m:'-we- · Afwey ti antü',g:used?(en?'already said in this fight':'ya lo dijiste en esta pelea'):kmSp(1,en)||(cnt?(en?'the day is already over: the counter loses a stone · 1 newen':'el día ya se acabó: el contador pierde una piedra · 1 newen'):(en?'the last blows are already past: they heal back · once per fight · 1 newen':'los últimos golpes ya pasaron: se curan · 1 vez por pelea · 1 newen')),v:'kywe',dis:!!used||(S.sp||0)<1})}
+  return o}}
+{const _nw=kcNewen;kcNewen=function(){const en=S.gloss==='en';
+  if(!(S.flags&&S.flags.ed_we))return _nw.apply(this,arguments);
+  choose({es:'Newen: '+(S.sp||0)+'/'+SPMAX+'. Cada orden bien dicha carga uno.',en:'Newen: '+(S.sp||0)+'/'+SPMAX+'. Every order said right charges one.'},kcNewenOpts(en).concat([{m:en?'Back':'Volver',v:'x'}]),v=>{
+    if(v==='kywe')return rmWe();
+    if(!v||v==='x')return kcTop();
+    /* everything else as before: hand the choice back to the original menu's handler */
+    const o=kcNewenOpts(en).find(x=>x.v===v);if(!o)return kcTop();
+    if(v==='pe')return kyPickWx();if(v==='kya')return kyPickPromise();if(v==='kim')return kyPickKnow();if(v==='kychi')return kyPickSolo();
+    if(v.startsWith('sp_')){const k=v.slice(3);if(k==='wino'){const al=aliveE();if(al.length===1)return doSpecial(k,al[0]);
+        return choose({es:'¿A cuál?',en:'Which one?'},al.map(e=>({m:e.label,v:B.en.indexOf(e)})),i=>{B.cursor=null;if(i===null)return kcNewen();doSpecial(k,B.en[i])},true,false,(i,o)=>{B.cursor=o.v})}
+      return doSpecial(k)}
+    kcTop()},true)}}
+function rmWe(){const pt=B.pt,fx=[],fxe=[];kmCost(1);
+  const head=L(S.name,'Afwey ti antü!','¡El día ya se acabó!','The day is already over!');head.fx=()=>{sfx('heal');B.flash=10};
+  const ctr=B.en.find(e=>e.t==='ed_counter'&&!e.dead&&e.hp>0);
+  if(ctr){ctr.weT=B.turn+1;const d=Math.round(ctr.max*.14);kyHit(ctr,d,fx,fxe);fx.push('Rakikurafe se queda con la piedra en la mano: si el día ya se acabó, no hay nada que contar. La piedra se le cae.');fxe.push('Rakikurafe is left holding the stone: if the day is already over, there is nothing to count. The stone falls from it.');
+    const eff=N(fx.join('\n'),fxe.join('\n'));eff.fx=kyHitFx;return kyAfterHits([head,eff])}
+  B.rmWeUsed=1;const L0=B.rmLoss||{h:0,p:0};S.hp=Math.min(maxHP(),S.hp+L0.h);if(pt&&L0.p)pt.hp=Math.min(pt.max,pt.hp+L0.p);
+  fx.push(L0.h||L0.p?'Lo que les pegaron ya pasó: vuelven '+L0.h+(pt&&L0.p?' a ti y '+L0.p+' a '+pt.name:'')+'.':'No hay nada que deshacer todavía: nadie te ha pegado.');
+  fxe.push(L0.h||L0.p?'What struck you is already past: '+L0.h+' comes back to you'+(pt&&L0.p?' and '+L0.p+' to '+pt.name:'')+'.':'There is nothing to undo yet: no one has struck you.');
+  say([head,N(fx.join('\n'),fxe.join('\n'))],enemyPhase)}
+/* Rakikurafe, the counter of days: each round it counts one more stone and heals, unless the day is already over */
+{const _act=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){if(e.t!=='ed_counter')return _act.apply(this,arguments);
+  e.ct=(e.ct||0)+1;
+  if(e.weT===B.turn){fx.push(e.label+' busca otra piedra para contar, y no encuentra ninguna.');fxe.push(e.label+' reaches for another stone to count, and finds none.');hitP(e,.8,{es:' golpea con el puño de piedra',en:' strikes with its fist of stone'});return true}
+  const k=Math.min(e.max-e.hp,14);e.hp+=k;fx.push(e.label+' pone una piedra más ('+e.ct+'): el día vuelve a la mañana'+(k?' (+'+k+')':'')+'.');fxe.push(e.label+' puts down one more stone ('+e.ct+'): the day goes back to morning'+(k?' (+'+k+')':'')+'.');
+  if(k)hitsFx.push(()=>{const p=epos(e);pop(p.x,p.y-10,'+'+k,'#a8f0c0')});hitP(e,1,{es:' golpea con el puño de piedra',en:' strikes with its fist of stone'});return true}}
+if(typeof BEST!=='undefined'){BEST.ed_counter=['Hecho de las piedras de Antüray. Cada ronda pone una más y el día vuelve a la mañana: se cura. Dile que el día ya se acabó.','Made of Antüray\'s stones. Each round it puts down one more and the day goes back to morning: it heals. Tell it the day is already over.']}
