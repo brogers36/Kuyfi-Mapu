@@ -900,7 +900,7 @@ Names ruled by Brandon: Wentemapu, Antüray, llampüdken wekufü, füw wekufü, 
 | Amulepe ti antü | que siga el día | let the day go on | resting at the kütral (built on your «Amulepe ti mawün») |
 | Amuan · Mülekayan faw · Amutuan | iré · me quedo aquí · me iré | I will go · I stay here · I will leave | entering and leaving the eddy |
 | Fachantü trawüiñ | hoy nos reunimos | today we gather | the lonko, stuck in the present |
-| Fachantü trawüayiñ | hoy nos vamos a reunir | today we will gather | carved on the old count stone (the future, before the day was stolen) |
+| Fachantü trawüaiñ | hoy nos vamos a reunir | today we will gather | carved on the old count stone (the future, before the day was stolen) |
 | Iyael müley | hay comida | there is food | the cook |
 | Kütral mew ürkütun | (already in the game) | | |
 | witraley (Kimün -le- on fütra witrakünulelu: «está parado, quieto») | | | breaks its frost for good |
@@ -940,7 +940,7 @@ Names ruled: kuyfi kura wekufü, nüfe wekufü, lif kura wekufü, Antükura (the
 The gathering, Ñamlu antü (three forms: past, present, future), the -afu- question, the trawün and its rewards. No new names, except that I call the cook and the weaver only by their trade.
 | Mapudungun | Español | English | where |
 |---|---|---|---|
-| Fachantü trawüayiñ | Hoy nos vamos a reunir | Today we will gather | the lonko (-a-, right) |
+| Fachantü trawüaiñ | Hoy nos vamos a reunir | Today we will gather | the lonko (-a-, right) |
 | Fachantü trawükeiñ · trawüaymi · trawürkeiñ | (traps: -ke-; -aymi; -rke-) | | |
 | Deumawey ti makuñ | El makuñ ya está hecho | The poncho is already made | the weaver (-we-, right); makuñ confirmed (Brandon, 17 Dec) |
 | Deumaley · Deumakey · Deumaay ti makuñ | (traps: -le-, -ke-, -a-) | | |
@@ -953,8 +953,8 @@ The gathering, Ñamlu antü (three forms: past, present, future), the -afu- ques
 | Puliwen mew wüñokey · Rangiantü mew witralekey · Wüle mew küpakey | Suele volver a la mañana · suele estar parado al mediodía · suele venir mañana | It usually goes back to the morning · stands still at noon · comes tomorrow | its habits (Kimün -ke-); witralekey is yours (you also gave nengümkey; I used witralekey) |
 | Kiñe ramtun | Una pregunta | One question | Antüray |
 | Trawüafuiñ · Amuafun | Nos habríamos reunido · yo habría ido | We would have gathered · I would have gone | Antüray teaches -afu- |
-| Trawüafuiñ | Nos habríamos reunido | We would have gathered | the answer (right); traps: trawüayiñ, trawüiñ, trawürkeiñ |
-| Fachantü trawüiñ | Hoy nos reunimos | Today we gather | the trawün, at last |
+| Trawüafuiñ | Nos habríamos reunido | We would have gathered | the answer (right); traps: trawüaiñ, trawüiñ, trawürkeiñ |
+| Fachantü trawüaiñ | Hoy nos vamos a reunir | Today we will gather | the gathered lonko and the trawün (Brandon, 17 Dec: trawüaiñ, not trawüayiñ) |
 | Amuleyu tayu ülkantuael · Amuleyu tayu kewael | Sigamos cantando / peleando, tú y yo | Let us keep on singing / fighting, you and I | the rewards (yours, 17 Dec; -ke- is a habit, not 'keep doing'), under Trawün as «amule-» |
 | Ülkantukeyu · Amuleiñ taiñ kewael · Amulemu tamu ülkantuael | (traps: -ke- habit; -iñ/taiñ three or more; -mu/tamu an order to two others) | | the amule- choice; **are «Amuleiñ taiñ kewael» and «Amulemu tamu ülkantuael» right as forms?** |
 | Kura pifilka | Pifilka de piedra | Stone pifilka | the reward that replaces the piwke: the gathering's whistle; in Newen, the blows each wekufü took in the last round land again (2 newen, once per fight). **Name it differently if you like: the eight spirits' pifilka already exists** |

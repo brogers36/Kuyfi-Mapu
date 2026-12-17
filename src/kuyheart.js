@@ -79,7 +79,7 @@ function rmHeartStage(n){const e=mkEnemy('ed_heart'+n);if(n===1)e.seals=['witral
   ls.push(N('Recuperas fuerzas (+'+a+').','You get your strength back (+'+a+').'));say(ls,battleMenu)}
 function rmAfuQ(h){h.dead=false;h.fadeT=0;h.hit=0;h.hp=1;const en=S.gloss==='en',hn=!!S.hints;
   const opts=[['Trawüafuiñ','Nos habríamos reunido.','We would have gathered.',''],
-    ['Trawüayiñ','Nos reuniremos.','We will gather.','-a- dice lo que será. Ella pregunta por lo que habría sido y no fue: -afu-.','-a- says what will be. She is asking about what would have been and was not: -afu-.'],
+    ['Trawüaiñ','Nos reuniremos.','We will gather.','-a- dice lo que será. Ella pregunta por lo que habría sido y no fue: -afu-.','-a- says what will be. She is asking about what would have been and was not: -afu-.'],
     ['Trawüiñ','Nos reunimos.','We gather.','Eso dice lo que pasa. Ella pregunta por lo que habría sido y no fue: -afu-.','That says what happens. She is asking about what would have been and was not: -afu-.'],
     ['Trawürkeiñ','Dicen que nos reunimos.','They say we gathered.','-rke- es lo que te contaron. Ella pregunta por lo que habría sido y no fue: -afu-.','-rke- is what you were told. She is asking about what would have been and was not: -afu-.']];
   const ask=()=>choose({m:'___',es:'¿Qué habría pasado si el día hubiera llegado a la tarde? (-afu-: lo que habría sido)',en:'What would have happened if the day had reached the evening? (-afu-: what would have been)'},
@@ -111,11 +111,11 @@ function rmAsk(k,intro,prompt,opts,ok,back){const F=rmF(),en=S.gloss==='en',h=!!
 function rmGLonko(){rmAsk('lonko',[L('Antükura','Fachantü trawüiñ.','Hoy nos reunimos.','Today we gather.'),
     N('«Lo digo y lo digo, y la reunión no llega», dice el lonko. «Lo que digo es lo que ya está pasando, y no pasa. Alguien tendría que decir lo que todavía no es.»','"I say it and say it, and the gathering does not come," says the lonko. "What I say is what is already happening, and it does not happen. Someone would have to say what is not yet."')],
   ['Dile lo que va a pasar hoy (-a-: lo que será). Ya lo viste tallado en una piedra.','Tell him what will happen today (-a-: what will be). You have already seen it carved on a stone.'],
-  [['Fachantü trawüayiñ','Hoy nos vamos a reunir.','Today we will gather.'],
+  [['Fachantü trawüaiñ','Hoy nos vamos a reunir.','Today we will gather.'],
    ['Fachantü trawükeiñ','Hoy solemos reunirnos.','Today we usually gather.','-ke- dice una costumbre. El lonko necesita lo que será: -a-.','-ke- says a habit. The lonko needs what will be: -a-.'],
    ['Fachantü trawüaymi','Hoy te vas a reunir (tú).','Today you will gather (you).','-aymi es «tú». La reunión es de todos: -iñ.','-aymi is "you". The gathering is for everyone: -iñ.'],
    ['Fachantü trawürkeiñ','Dicen que hoy nos reunimos.','They say we gather today.','-rke- es lo que te contaron. El lonko necesita lo que será: -a-.','-rke- is what you were told. The lonko needs what will be: -a-.']],
-  [L('Antükura','Fachantü trawüayiñ.','Hoy nos vamos a reunir.','Today we will gather.'),N('El lonko lo repite despacio, como quien prueba una palabra que había perdido. Por primera vez desde que llegaste, mira hacia la tarde.','The lonko repeats it slowly, like someone trying out a word he had lost. For the first time since you came, he looks toward the evening.')],rmGLonko)}
+  [L('Antükura','Fachantü trawüaiñ.','Hoy nos vamos a reunir.','Today we will gather.'),N('El lonko lo repite despacio, como quien prueba una palabra que había perdido. Por primera vez desde que llegaste, mira hacia la tarde.','The lonko repeats it slowly, like someone trying out a word he had lost. For the first time since you came, he looks toward the evening.')],rmGLonko)}
 function rmGWeaver(){rmAsk('weaver',[N('La mujer del witral termina la vuelta y, sin mirar, empieza la misma vuelta otra vez. «Mi makuñ nunca se termina», dice. «Y sin makuñ no voy a la reunión.»','The woman at the loom finishes the row and, without looking, starts the same row again. "My poncho is never finished," she says. "And without my poncho I am not going to the gathering."')],
   ['Dile que el makuñ ya está hecho (-we-), para que se quede hecho.','Tell her the poncho is already made (-we-), so that it stays made.'],
   [['Deumawey ti makuñ','El makuñ ya está hecho.','The poncho is already made.'],
@@ -141,7 +141,7 @@ function rmGAnturay(){rmAsk('anturay',[N('Antüray deja una piedra en el montón
 /* the people talk about the gathering once the counter is beaten */
 {const R={rmLonko:['lonko',rmGLonko],rmAnturay:['anturay',rmGAnturay]};
  const _lo=rmLonko;rmLonko=function(){const F=rmF();if(F.ed_counter_won&&!F.ed_done&&!F.ed_h_lonko)return rmGLonko();
-   if(F.ed_counter_won&&!F.ed_done)return say([L('Antükura','Fachantü trawüayiñ.','Hoy nos vamos a reunir.','Today we will gather.'),N(rmGathered()?'«Al atardecer, alrededor del kütral.»':'«Faltan algunos. Cada uno está detenido por algo distinto.»',rmGathered()?'"In the evening, round the kütral."':'"Some are still missing. Each one is held back by something different."')]);
+   if(F.ed_counter_won&&!F.ed_done)return say([L('Antükura','Fachantü trawüaiñ.','Hoy nos vamos a reunir.','Today we will gather.'),N(rmGathered()?'«Al atardecer, alrededor del kütral.»':'«Faltan algunos. Cada uno está detenido por algo distinto.»',rmGathered()?'"In the evening, round the kütral."':'"Some are still missing. Each one is held back by something different."')]);
    return _lo.apply(this,arguments)};
  const _an=rmAnturay;rmAnturay=function(){const F=rmF();if(F.ed_counter_won&&!F.ed_done&&!F.ed_h_anturay)return rmGAnturay();return _an.apply(this,arguments)};
  const _pe=rmPerson;rmPerson=function(i){const F=rmF();if(F.ed_counter_won&&!F.ed_done){
@@ -159,7 +159,7 @@ function rmGAnturay(){rmAsk('anturay',[N('Antüray deja una piedra en el montón
 {const M0=MAPS.ed_lof;const keep=l=>e=>e.look===l&&e.kind==='npc';
   for(const l of ['childf','lonko','weaver','cook']){const e=M0.ents.find(keep(l));if(e){const w=e.when;e.when=()=>(!w||w())&&!rmGatherEve()}}
   M0.ents.push(
-    {kind:'npc',look:'lonko',x:15,y:7,dir:'up',fixed:1,when:rmGatherEve,talk:()=>say([L('Antükura','Fachantü trawüiñ.','Hoy nos reunimos.','Today we gather.'),N(rmF().ed_done?'Esta vez es verdad.':'«Esta vez sí... si el día nos deja.»',rmF().ed_done?'This time it is true.':'"This time we will... if the day lets us."')]),bub:['Fachantü trawüiñ.']},
+    {kind:'npc',look:'lonko',x:15,y:7,dir:'up',fixed:1,when:rmGatherEve,talk:()=>say([L('Antükura','Fachantü trawüaiñ.','Hoy nos vamos a reunir.','Today we will gather.'),N(rmF().ed_done?'Esta vez es verdad.':'«Esta vez sí... si el día nos deja.»',rmF().ed_done?'This time it is true.':'"This time we will... if the day lets us."')]),bub:['Fachantü trawüaiñ.']},
     {kind:'npc',look:'childf',x:18,y:7,dir:'up',fixed:1,when:rmGatherEve,talk:()=>say([L('Antüray','Konün antü.','Atardecer.','Evening.'),N(rmF().ed_done?'«Por primera vez, una piedra distinta.»':'«Nunca había visto la tarde.»',rmF().ed_done?'"For the first time, a different stone."':'"I had never seen the evening."')])},
     {kind:'npc',look:'weaver',x:14,y:8,dir:'right',fixed:1,when:rmGatherEve,talk:()=>say([N('La tejedora, con su makuñ terminado sobre los hombros.','The weaver, her finished poncho over her shoulders.')])},
     {kind:'npc',look:'cook',x:18,y:8,dir:'left',fixed:1,when:rmGatherEve,talk:()=>say([N('El cocinero, con un plato para cada uno.','The cook, with a bowl for everyone.')])},
@@ -172,7 +172,7 @@ function rmGAnturay(){rmAsk('anturay',[N('Antüray deja una piedra en el montón
 /* ---------- the trawün: what the lof hands on ---------- */
 function rmTrawun(){const F=rmF();F.ed_heart_won=1;F.ed_done=1;F.ed_keyu=1;F.ed_pifilka=1;F.ed_ph=2;persist();sfx('lvl');
   say([N('La espiral se suelta y se vuelve cielo: un cielo de tarde cualquiera, naranja, con las primeras estrellas. Por primera vez en Wentemapu, el sol se pone.','The spiral comes loose and turns into sky: an ordinary evening sky, orange, with the first stars. For the first time in Wentemapu, the sun goes down.'),
-    L('Antükura','Fachantü trawüiñ.','Hoy nos reunimos.','Today we gather.'),
+    L('Antükura','Fachantü trawüaiñ.','Hoy nos vamos a reunir.','Today we will gather.'),
     N('Esta vez es verdad. Alrededor del kütral, el lonko les da a los jóvenes las palabras del lof, las que tenían que pasar de mano antes del invierno: los nombres de los cerros, de los esteros y de las familias, cómo se saluda, cómo se pide. Todos escuchan. Nadie repite nada.','This time it is true. Round the kütral, the lonko gives the young ones the words of the lof, the ones that were to be handed on before winter: the names of the hills, the streams and the families, how to greet, how to ask. Everyone listens. No one repeats anything.'),
     N('Después el lof te da algo a ti también: dos maneras de hacer las cosas juntos que no se acaban en una sola vez.','Then the lof gives you something too: two ways of doing things together that do not end after a single time.'),
     Object.assign(L('','Amuleyu tayu ülkantuael!','«Sigamos cantando, tú y yo.» Amule- es seguir, seguir adelante; tayu, de nosotros dos; ülkantuael, para cantar. En Trawün: durante tres rondas, al comienzo de cada una, sanan los dos un poco. (2 newen)','"Let us keep on singing, you and I." Amule- is to keep on, go on; tayu, of us two; ülkantuael, to sing. In Trawün: for three rounds, at the start of each one, you both heal a little. (2 newen)'),{fx:()=>sfx('lvl')}),
