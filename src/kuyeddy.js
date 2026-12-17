@@ -461,6 +461,7 @@ function rmLostDayStone(){say([N('Una piedra tallada en el claro: el lof entero,
   if(!(S.flags&&S.flags.ed_we))return _nw.apply(this,arguments);
   choose({es:'Newen: '+(S.sp||0)+'/'+SPMAX+'. Cada orden bien dicha carga uno.',en:'Newen: '+(S.sp||0)+'/'+SPMAX+'. Every order said right charges one.'},kcNewenOpts(en).concat([{m:en?'Back':'Volver',v:'x'}]),v=>{
     if(v==='kywe')return rmWe();
+    if(v==='kypif'&&typeof rmPif==='function')return rmPif();
     if(!v||v==='x')return kcTop();
     /* everything else as before: hand the choice back to the original menu's handler */
     const o=kcNewenOpts(en).find(x=>x.v===v);if(!o)return kcTop();

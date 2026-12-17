@@ -942,7 +942,7 @@ The gathering, Ñamlu antü (three forms: past, present, future), the -afu- ques
 |---|---|---|---|
 | Fachantü trawüayiñ | Hoy nos vamos a reunir | Today we will gather | the lonko (-a-, right) |
 | Fachantü trawükeiñ · trawüaymi · trawürkeiñ | (traps: -ke-; -aymi; -rke-) | | |
-| Deumawey ti makuñ | El makuñ ya está hecho | The poncho is already made | the weaver (-we-, right); **makuñ, or another word for what she weaves?** |
+| Deumawey ti makuñ | El makuñ ya está hecho | The poncho is already made | the weaver (-we-, right); makuñ confirmed (Brandon, 17 Dec) |
 | Deumaley · Deumakey · Deumaay ti makuñ | (traps: -le-, -ke-, -a-) | | |
 | Iyael müley | Hay comida | There is food | the cook (already in the game) |
 | Konün antü mew küpakey ta che | Al atardecer suele venir la gente | In the evening people usually come | the cook (-ke-, right) |
@@ -950,11 +950,13 @@ The gathering, Ñamlu antü (three forms: past, present, future), the -afu- ques
 | Kuyfi mew trawürkey ta che | Dicen que antes la gente se reunía | They say people used to gather | Antüray (-rke-, right); **trawürkey, or trawürkefuy?** |
 | Kuyfi mew trawükey · trawüay · trawüley ta che | (traps) | | |
 | Ñamlu antü | El día perdido | The lost day | the heart's name (from the mouth stone) |
-| Puliwen mew wüñokey · Rangiantü mew witrakey · Wüle mew küpakey | Suele volver a la mañana · suele quedarse parado al mediodía · suele venir mañana | It usually goes back to the morning · stands still at noon · comes tomorrow | its habits (Kimün -ke-); **witrakey for 'stands still'?** |
+| Puliwen mew wüñokey · Rangiantü mew witralekey · Wüle mew küpakey | Suele volver a la mañana · suele estar parado al mediodía · suele venir mañana | It usually goes back to the morning · stands still at noon · comes tomorrow | its habits (Kimün -ke-); witralekey is yours (you also gave nengümkey; I used witralekey) |
 | Kiñe ramtun | Una pregunta | One question | Antüray |
 | Trawüafuiñ · Amuafun | Nos habríamos reunido · yo habría ido | We would have gathered · I would have gone | Antüray teaches -afu- |
 | Trawüafuiñ | Nos habríamos reunido | We would have gathered | the answer (right); traps: trawüayiñ, trawüiñ, trawürkeiñ |
 | Fachantü trawüiñ | Hoy nos reunimos | Today we gather | the trawün, at last |
-| Ülkantukeyu! · Kewakeyu! | Cantemos / peleemos tú y yo, una y otra vez | Let us sing / fight, you and I, again and again | the rewards (-ke- with -yu, in Trawün); **is -ke- + -yu right as a dual 'let us keep...'?** |
+| Amuleyu tayu ülkantuael · Amuleyu tayu kewael | Sigamos cantando / peleando, tú y yo | Let us keep on singing / fighting, you and I | the rewards (yours, 17 Dec; -ke- is a habit, not 'keep doing'), under Trawün as «amule-» |
+| Ülkantukeyu · Amuleiñ taiñ kewael · Amulemu tamu ülkantuael | (traps: -ke- habit; -iñ/taiñ three or more; -mu/tamu an order to two others) | | the amule- choice; **are «Amuleiñ taiñ kewael» and «Amulemu tamu ülkantuael» right as forms?** |
+| Kura pifilka | Pifilka de piedra | Stone pifilka | the reward that replaces the piwke: the gathering's whistle; in Newen, the blows each wekufü took in the last round land again (2 newen, once per fight). **Name it differently if you like: the eight spirits' pifilka already exists** |
 | Afwey tañi rakin | Mi cuenta ya terminó | My counting is already over | Antüray's last stone |
 | Kiñe antü yefi ti Ngoymatulfe. Ka pu antü yeafi. | El olvido se llevó un día. Se llevará otros días también. | The forgetting took a day. It will take other days too. | the eighth carving; **yefi / yeafi?** |

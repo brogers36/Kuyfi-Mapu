@@ -10,8 +10,10 @@
        present (ed_heart1) stopped in the now: a barrier that only saying what it is doing (-le-, in Kimün) opens
        future (ed_heart2)  shows every blow a round ahead, then strikes the whole party; a pending promise (-a-) halves it
      Its last question, from Antüray: what would have happened, answered with -afu-.
-   - The trawün: the lonko hands on the words; the lof hands on «ülkantukeyu» and «kewakeyu» (-ke- with -yu, in Trawün:
-     three rounds of it); Antüray's last stone (a keepsake); the eighth carving; a piwke. ed_done.
+   - The trawün: the lonko hands on the words; the lof hands on two Trawün words, «Amuleyu tayu ülkantuael» and
+     «Amuleyu tayu kewael» (amule-: keep on; three rounds of it; Brandon, 17 Dec:
+     -ke- is a habit, not 'keep doing'); the eighth carving; and Antüray's kura pifilka, the stone whistle of the gathering,
+     which strikes with time: the blows of the last round land again (Newen, 2 newen, once per fight). ed_done.
    Forms for Brandon's review: docs/review.md, "Time eddy: the heart".
    ============================================================ */
 const RM_WHO=['lonko','weaver','cook','anturay'];
@@ -25,7 +27,7 @@ Object.assign(ET,{
   ed_heart2:{name:'ñamlu antü',hp:160,atk:15,xp:420,gold:[160,160],bs:108,mini:true,heart:2}});
 Object.assign(KY_HABIT,{
   ed_heart0:{r:'wüño',pre:'Puliwen mew ',es:'A la mañana suele volver.',en:'It usually goes back to the morning.'},
-  ed_heart1:{r:'witra',pre:'Rangiantü mew ',es:'Al mediodía suele quedarse parado.',en:'At noon it usually stands still.'},
+  ed_heart1:{r:'witrale',pre:'Rangiantü mew ',es:'Al mediodía suele estar parado.',en:'At noon it usually stands still.'},   /* witralekey (Brandon, 17 Dec) */
   ed_heart2:{r:'küpa',pre:'Wüle mew ',es:'Mañana suele venir.',en:'It usually comes tomorrow.'}});
 if(typeof BEST!=='undefined')Object.assign(BEST,{
   ed_heart0:['El día robado, enrollado en espiral, con todo lo que fue: jarras, piedras, palos de cuenta. Cada ronda se rebobina.','The stolen day, wound into a spiral, with everything that was: jugs, stones, counting sticks. Each round it winds itself back.'],
@@ -49,13 +51,13 @@ if(typeof BEST!=='undefined')Object.assign(BEST,{
   for(const e of aliveE())if(e.t==='ed_heart0'&&e.hp>0&&e.h0!=null&&e.hp<e.h0){
     if(e.sick>0||e.read>0){fx.push(e.label+' intenta volver a la mañana, pero '+(e.sick>0?'está enfermo':'ya le conoces la costumbre')+': no puede.');fxe.push(e.label+' tries to go back to the morning, but '+(e.sick>0?'it is sick':'you know its habit')+': it cannot.')}
     else{const k=Math.ceil((e.h0-e.hp)/2);e.hp+=k;fx.push(e.label+' vuelve a la mañana: la mitad de lo que perdió se le enrolla de nuevo (+'+k+').');fxe.push(e.label+' goes back to the morning: half of what it lost winds back onto it (+'+k+').');hitsFx.push(()=>{const p=epos(e);pop(p.x,p.y-10,'+'+k,'#a8f0c0')})}}
-  /* the eddy's reward: -ke- with -yu, three rounds of it */
+  /* the eddy's reward: amule- (keep on) with -yu, three rounds of it */
   const K=B.rmKe;if(K&&K.n>0){K.n--;const pt=B.pt;
     if(K.r==='ülkantu'){const a=Math.ceil(maxHP()*.12),b=pt?Math.ceil(pt.max*.12):0;S.hp=Math.min(maxHP(),S.hp+a);if(pt&&pt.hp>0)pt.hp=Math.min(pt.max,pt.hp+b);
-      fx.push('Siguen cantando, como suelen: tú +'+a+(pt&&pt.hp>0?', '+pt.name+' +'+b:'')+'.');fxe.push('You keep singing, as you do: you +'+a+(pt&&pt.hp>0?', '+pt.name+' +'+b:'')+'.');hitsFx.push(()=>{pop(60,40,'+'+a,'#a8f0c0');sfx('heal')})}
+      fx.push('Siguen cantando: tú +'+a+(pt&&pt.hp>0?', '+pt.name+' +'+b:'')+'.');fxe.push('You keep on singing: you +'+a+(pt&&pt.hp>0?', '+pt.name+' +'+b:'')+'.');hitsFx.push(()=>{pop(60,40,'+'+a,'#a8f0c0');sfx('heal')})}
     else{let tg=K.tg&&!K.tg.dead&&K.tg.hp>0?K.tg:aliveE().find(x=>x.hp>0);
-      if(tg){const d=Math.max(1,Math.min(tg.hp-1,Math.round(atk()*.8+rnd(3))));if(d>0){tg.hp-=d;fx.push('Pelean juntos otra vez, como suelen: '+tg.label+' −'+d+'.');fxe.push('You fight together again, as you do: '+tg.label+' −'+d+'.');hitsFx.push(()=>{const p=epos(tg);tg.hit=10;pop(p.x,p.y-10,'-'+d,'#ffffff');sfx('hit')})}}}
-    if(!K.n){fx.push('La costumbre se cumplió: tres rondas.');fxe.push('The habit has run its course: three rounds.');B.rmKe=null}}
+      if(tg){const d=Math.max(1,Math.min(tg.hp-1,Math.round(atk()*.8+rnd(3))));if(d>0){tg.hp-=d;fx.push('Siguen peleando juntos: '+tg.label+' −'+d+'.');fxe.push('You keep on fighting together: '+tg.label+' −'+d+'.');hitsFx.push(()=>{const p=epos(tg);tg.hit=10;pop(p.x,p.y-10,'-'+d,'#ffffff');sfx('hit')})}}}
+    if(!K.n){fx.push('Tres rondas: se les acaba el aliento.');fxe.push('Three rounds: you run out of breath.');B.rmKe=null}}
   return r}}
 /* future: it shows the blow, then strikes everyone */
 {const _act=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){const T=ET[e.t]||{};if(T.heart==null)return _act.apply(this,arguments);
@@ -168,35 +170,63 @@ function rmGAnturay(){rmAsk('anturay',[N('Antüray deja una piedra en el montón
       post:()=>rmTrawun()});}
 
 /* ---------- the trawün: what the lof hands on ---------- */
-function rmTrawun(){const F=rmF();F.ed_heart_won=1;F.ed_done=1;F.ed_keyu=1;F.ed_stone=1;F.ed_ph=2;persist();sfx('lvl');
+function rmTrawun(){const F=rmF();F.ed_heart_won=1;F.ed_done=1;F.ed_keyu=1;F.ed_pifilka=1;F.ed_ph=2;persist();sfx('lvl');
   say([N('La espiral se suelta y se vuelve cielo: un cielo de tarde cualquiera, naranja, con las primeras estrellas. Por primera vez en Wentemapu, el sol se pone.','The spiral comes loose and turns into sky: an ordinary evening sky, orange, with the first stars. For the first time in Wentemapu, the sun goes down.'),
     L('Antükura','Fachantü trawüiñ.','Hoy nos reunimos.','Today we gather.'),
     N('Esta vez es verdad. Alrededor del kütral, el lonko les da a los jóvenes las palabras del lof, las que tenían que pasar de mano antes del invierno: los nombres de los cerros, de los esteros y de las familias, cómo se saluda, cómo se pide. Todos escuchan. Nadie repite nada.','This time it is true. Round the kütral, the lonko gives the young ones the words of the lof, the ones that were to be handed on before winter: the names of the hills, the streams and the families, how to greet, how to ask. Everyone listens. No one repeats anything.'),
     N('Después el lof te da algo a ti también: dos maneras de hacer las cosas juntos que no se acaban en una sola vez.','Then the lof gives you something too: two ways of doing things together that do not end after a single time.'),
-    Object.assign(L('','Ülkantukeyu!','«Cantemos tú y yo, una y otra vez.» En Trawün, ülkantu- con -keyu: durante tres rondas, al comienzo de cada una, sanan los dos un poco. (2 newen)','"Let us sing, you and I, again and again." In Trawün, ülkantu- with -keyu: for three rounds, at the start of each one, you both heal a little. (2 newen)'),{fx:()=>sfx('lvl')}),
-    L('','Kewakeyu!','«Peleemos tú y yo, una y otra vez.» kewa- con -keyu: durante tres rondas, al comienzo de cada una, le pegan a un wekufü. -ke- hace que siga pasando.','"Let us fight, you and I, again and again." kewa- with -keyu: for three rounds, at the start of each one, you strike a wekufü. -ke- makes it keep happening.'),
+    Object.assign(L('','Amuleyu tayu ülkantuael!','«Sigamos cantando, tú y yo.» Amule- es seguir, seguir adelante; tayu, de nosotros dos; ülkantuael, para cantar. En Trawün: durante tres rondas, al comienzo de cada una, sanan los dos un poco. (2 newen)','"Let us keep on singing, you and I." Amule- is to keep on, go on; tayu, of us two; ülkantuael, to sing. In Trawün: for three rounds, at the start of each one, you both heal a little. (2 newen)'),{fx:()=>sfx('lvl')}),
+    L('','Amuleyu tayu kewael!','«Sigamos peleando, tú y yo.» Durante tres rondas, al comienzo de cada una, le pegan a un wekufü. (2 newen)','"Let us keep on fighting, you and I." For three rounds, at the start of each one, you strike a wekufü. (2 newen)'),
     L('Antüray','Afwey tañi rakin.','Mi cuenta ya terminó.','My counting is already over.'),
-    N('Antüray pone su última piedra en el montón: una distinta, más oscura, la primera distinta en mucho tiempo. Después te da otra a ti. «Para que te acuerdes de un día que sí terminó.»','Antüray puts her last stone on the pile: a different one, darker, the first different one in a long time. Then she gives one to you. "So you remember a day that did end."')],
+    N('Antüray pone su última piedra en el montón: una distinta, más oscura, la primera distinta en mucho tiempo.','Antüray puts her last stone on the pile: a different one, darker, the first different one in a long time.'),
+    N('Después saca algo de entre las piedras de abajo, las más viejas: una piedra chica con dos agujeros, pulida por muchas manos. «La kura pifilka del lof. Con ella se llamaba a la reunión. Fue lo único que sonó el día que se lo llevaron: un silbido que se quedó a medias.»','Then she takes something from among the oldest stones at the bottom: a small stone with two holes, polished by many hands. "The kura pifilka of the lof. It was blown to call the gathering. It was the only thing that sounded on the day it was taken: a whistle left halfway."'),
+    N('«Llévatela. Tú sabes lo que es el tiempo ahora.»','"Take it. You know what time is now."'),
+    Object.assign(L('','Kura pifilka!','Una pifilka de piedra. En las peleas, en «Newen»: silbas y el tiempo vuelve sobre los wekufü: los golpes que recibió cada uno en la última ronda le caen otra vez. (2 newen, una vez por pelea)','A pifilka of stone. In fights, under «Newen»: you whistle and time comes back over the wekufü: the blows each one took in the last round land on it again. (2 newen, once per fight)'),{fx:()=>sfx('lvl')})],
   ()=>{KQW.show=7;say([N('En la piedra de la boca del remolino, el segundo sol por fin está terminado. Y debajo aparece una talla que nadie hizo:','On the stone at the mouth of the eddy, the second sun is finished at last. And beneath it a carving appears that no one cut:'),
       L('Wirin kura','Kiñe antü yefi ti Ngoymatulfe. Ka pu antü yeafi.','«El olvido se llevó un día. Se llevará otros días también».','"The forgetting took a day. It will take other days too".'),
       N('Una mano saca días del río del tiempo, como piedras, y los deja caer más allá, en otros años. Sobre cada piedra, una figura chica dice algo en voz alta, con la mano en alto, como quien jura.','A hand lifts days out of the river of time, like stones, and drops them further on, in other years. On each stone, a small figure says something aloud, hand raised, like someone swearing an oath.')],
-    ()=>{KQW.show=-1;gainPiwke([N('El remolino ya puede cerrarse. Cuando quieras volver a la corriente del tiempo, la piedra de la boca te espera. Y junto a la última piedra de Antüray, algo rojo brilla...','The eddy can close now. When you want to go back to the current of time, the stone at the mouth is waiting. And beside Antüray\'s last stone, something red glints...')])})})}
+    ()=>{KQW.show=-1;say([N('El remolino ya puede cerrarse. Cuando quieras volver a la corriente del tiempo, la piedra de la boca te espera.','The eddy can close now. When you want to go back to the current of time, the stone at the mouth is waiting.')])})})}
 /* the day stays at its evening once it is done */
 {const _n=rmNight;rmNight=function(){if(rmF().ed_done){rmF().ed_ph=2;persist();return say([N('La noche cae, tranquila, y en la mañana Wentemapu sigue adelante, como cualquier lof. Ya no vuelve a ser el mismo día.','Night falls, quietly, and in the morning Wentemapu goes on, like any lof. It is never the same day again.')],()=>loadMap('ed_lof',14,7))}return _n.apply(this,arguments)}}
 
-/* ---------- -ke- with -yu, in Trawün (the eddy's reward) ---------- */
-function rmKeyuOK(r){return !!(S.flags&&S.flags.ed_keyu)&&(r==='ülkantu'||r==='kewa')}
-if(typeof KC_PER!=='undefined')KC_PER.keyu=['tú y yo, una y otra vez (-ke-)','you and I, again and again (-ke-)'];
-function rmKeyu(r){const en=S.gloss==='en',pt=B.pt,need=r==='ülkantu'?kmPtWhy(en,1):kmPtWhy(en);
-  if(need){sfx('bad');return say([N(need+'.',need+'.')],()=>kcEnd(r))}
-  if((S.sp||0)<2){sfx('bad');return say([N('Para '+r+'keyu necesitas 2 newen.','For '+r+'keyu you need 2 newen.')],()=>kcEnd(r))}
-  if(B.rmKe&&B.rmKe.n>0){sfx('bad');return say([N('Ya tienen una costumbre andando. Esperen a que se cumpla.','You already have a habit going. Wait for it to run its course.')],()=>kcEnd(r))}
+/* ---------- amule- with -yu, in Trawün (the eddy's reward): «Amuleyu tayu ülkantuael / kewael» ---------- */
+function rmAmuleOpt(en){if(!(S.flags&&S.flags.ed_keyu))return[];return[{m:'amule-',g:en?'keep on: you and I, three rounds · 2 newen':'seguir: tú y yo, tres rondas · 2 newen',v:'amule'}]}
+function rmAmule(){const en=S.gloss==='en',h=!!S.hints,pt=B.pt;
+  const opts=[['Amuleyu tayu ülkantuael','Sigamos cantando, tú y yo.','Let us keep on singing, you and I.','ülkantu'],
+    ['Amuleyu tayu kewael','Sigamos peleando, tú y yo.','Let us keep on fighting, you and I.','kewa'],
+    ['Ülkantukeyu','Solemos cantar, tú y yo.','We two usually sing.','-ke- es una costumbre, lo que suelen hacer. Para seguir haciendo algo: amule-.','-ke- is a habit, what you usually do. To keep on doing something: amule-.'],
+    ['Amuleiñ taiñ kewael','Sigamos peleando, todos nosotros.','Let us all keep on fighting.','-iñ y taiñ son «todos nosotros», tres o más. Ahora son dos: -yu, tayu.','-iñ and taiñ are "all of us", three or more. Right now you are two: -yu, tayu.'],
+    ['Amulemu tamu ülkantuael','Sigan cantando, ustedes dos.','Keep on singing, you two.','-mu, tamu: «ustedes dos». Es una orden a otros dos. Para los dos, tú y '+(pt?pt.name:'ella')+': -yu, tayu.','-mu, tamu: "you two". It is an order to two others. For the two of you: -yu, tayu.']];
+  choose({m:'___',es:'¿Qué siguen haciendo juntos? (amule-: seguir)',en:'What do you keep on doing together? (amule-: keep on)'},kyShuf(opts).map(o=>({m:o[0],v:o[0],g:h?o[en?2:1]:''})).concat([{m:en?'Back':'Volver',v:'x'}]),v=>{
+    if(!v||v==='x')return kcTeam();const o=opts.find(x=>x[0]===v);
+    if(o.length>4){sfx('bad');return say([L(S.name,v+'!','…','…'),N((pt?pt.name:'Ella')+' te mira sin entender. '+o[3]+' Se te va la ronda.',(pt?pt.name:'She')+' looks at you, puzzled. '+o[4]+' The round slips by.')],enemyPhase)}
+    rmKeep(o[3],o[0])},true)}
+function rmKeep(r,form){const en=S.gloss==='en',pt=B.pt,need=r==='ülkantu'?kmPtWhy(en,1):kmPtWhy(en);
+  if(need){sfx('bad');return say([N(need+'.',need+'.')],rmAmule)}
+  if((S.sp||0)<2){sfx('bad');return say([N('Para eso necesitas 2 newen.','You need 2 newen for that.')],rmAmule)}
+  if(B.rmKe&&B.rmKe.n>0){sfx('bad');return say([N('Ya siguen haciendo algo juntos. Esperen a que se les acabe el aliento.','You are already keeping something up together. Wait until you run out of breath.')],rmAmule)}
   const go=tg=>{kmCost(2);B.ptUsed=1;B.turnOf='both';B.rmKe={r,n:3,tg};
-    const head=L(S.name+' · '+pt.name,r+'keyu!',r==='kewa'?'¡Peleemos tú y yo, una y otra vez!':'¡Cantemos tú y yo, una y otra vez!',r==='kewa'?'Let us fight, you and I, again and again!':'Let us sing, you and I, again and again!');
+    const head=L(S.name+' · '+pt.name,form+'!',r==='kewa'?'¡Sigamos peleando, tú y yo!':'¡Sigamos cantando, tú y yo!',r==='kewa'?'Let us keep on fighting, you and I!':'Let us keep on singing, you and I!');
     head.fx=()=>{sfx('lvl');B.heroA=16;spark(60,30,r==='kewa'?'#ffe890':'#aef2c0',18)};
-    say([head,N(r==='kewa'?'-ke- lo vuelve costumbre: durante tres rondas, al comienzo de cada una, le pegan a '+tg.label+'.':'-ke- lo vuelve costumbre: durante tres rondas, al comienzo de cada una, sanan los dos.',
-      r==='kewa'?'-ke- makes it a habit: for three rounds, at the start of each one, you strike '+tg.label+'.':'-ke- makes it a habit: for three rounds, at the start of each one, you both heal.')],enemyPhase)};
+    say([head,N(r==='kewa'?'Durante tres rondas, al comienzo de cada una, siguen pegándole a '+tg.label+'.':'Durante tres rondas, al comienzo de cada una, siguen cantando: sanan los dos.',
+      r==='kewa'?'For three rounds, at the start of each one, you keep on striking '+tg.label+'.':'For three rounds, at the start of each one, you keep on singing: you both heal.')],enemyPhase)};
   if(r==='kewa')return kyPickTarget(go);go(null)}
+
+/* ---------- the kura pifilka (the eddy's reward): time strikes back. Each wekufü takes again what it lost in the last round ---------- */
+{const _post=kyEnemyPost;kyEnemyPost=function(){const r=_post.apply(this,arguments);if(B&&B.en)for(const e of B.en){e.rmH1=e.hp;e.rmLost=0}return r}}
+{const _pre=kyEnemyPre;kyEnemyPre=function(){if(B&&B.en)for(const e of B.en){const h1=e.rmH1!=null?e.rmH1:e.max;e.rmLost=Math.max(0,h1-Math.max(0,e.hp))}return _pre.apply(this,arguments)}}
+{const _no=kcNewenOpts;kcNewenOpts=function(en){const o=_no.apply(this,arguments);if(S.flags&&S.flags.ed_pifilka){const used=B&&B.rmPifUsed;
+    o.push({m:'Kura pifilka',g:used?(en?'already blown in this fight':'ya la tocaste en esta pelea'):kmSp(2,en)||(en?'time comes back: each wekufü takes again the blows of the last round · once per fight · 2 newen':'el tiempo vuelve: cada wekufü recibe otra vez los golpes de la última ronda · 1 vez por pelea · 2 newen'),v:'kypif',dis:!!used||(S.sp||0)<2})}
+  return o}}
+function rmPif(){const fx=[],fxe=[];kmCost(2);B.rmPifUsed=1;
+  const head=L(S.name,'Kura pifilka!','Silbas la pifilka de piedra: un silbido largo que se quedó a medias hace mucho.','You blow the stone pifilka: a long whistle left halfway long ago.');
+  head.fx=()=>{sfx('lvl');B.flash=12;B.shake=6};
+  for(const e of aliveE()){if(e.hp<=0)continue;const base=e.rmLost||0,d=Math.max(Math.round(atk()*.5)+rnd(3),Math.round(base*(ET[e.t].boss||ET[e.t].mini?.8:1)));
+    fx.push(base?'El tiempo vuelve sobre '+e.label+': le caen otra vez los golpes de la última ronda.':'El tiempo pasa por encima de '+e.label+'.');fxe.push(base?'Time comes back over '+e.label+': the blows of the last round land on it again.':'Time passes over '+e.label+'.');
+    const hid=e.hidden;e.hidden=0;kyHit(e,d,fx,fxe);e.hidden=hid}
+  if(typeof rmVfxPlay==='function')rmVfxPlay('wüñotreka',aliveE());
+  const eff=N(fx.join('\n'),fxe.join('\n'));eff.fx=kyHitFx;kyAfterHits([head,eff])}
+{const _sb=startBattle;startBattle=function(){const r=_sb.apply(this,arguments);if(B)B.rmPifUsed=0;return r}}
 
 /* MAESTRO: a checkpoint at the gathering */
 function rmHeartMaster(n){let ok=false;try{ok=typeof MSET!=='undefined'&&typeof MCHK!=='undefined'&&MCHK.some(c=>c.m==='Kuyfi · Remolino · Wentemapu')}catch(e){ok=false}
