@@ -138,6 +138,9 @@ def main(keys):
                 q=34/max(c.size);ic=crisp(c.resize((max(1,round(c.width*q)),max(1,round(c.height*q))),Image.LANCZOS));kk='inst_'+INST[j]
                 data['en'][kk]=uri(ic);data['idl'][kk]=[];data['mp'][kk]=data['en'][kk];data['mm'][kk]=data['en'][kk];data['sz'][kk]={'cw':ic.width+6,'ch':ic.height+4,'bw':ic.width,'bh':ic.height};print(kk,ic.size)
             continue
+        if k.startswith('inst_') and k!='inst_all':   # Dec 17: a single instrument on magenta (the kura pifilka), the whole figure at 96 px on its longer side, shown over the dialogue when it is given
+            w0=key_out(Image.open(f));w0=w0.crop(w0.getbbox());q=96/max(w0.size);ic=crisp(w0.resize((max(1,round(w0.width*q)),max(1,round(w0.height*q))),Image.LANCZOS))
+            data['en'][k]=uri(ic);data['idl'][k]=[];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':ic.width+6,'ch':ic.height+4,'bw':ic.width,'bh':ic.height};print(k,'item',ic.size);continue
         if k.startswith('wall_'):   # a carved-wall picture: the whole image, 150 px wide, shown over the dialogue when the stone is read
             im=Image.open(f).convert('RGB');im=im.resize((150,round(im.height*150/im.width)),Image.LANCZOS);data['en'][k]=uri(im);data['idl'][k]=[];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':im.width,'ch':im.height,'bw':im.width,'bh':im.height};print(k,'wall picture',im.size);continue
         if k.startswith('tw_') and os.path.exists(os.path.join(os.path.dirname(f),'cut',k+'_0.png')):   # the parts of the tower (Dec 12): frames already cut and keyed by tools/kuyfi_tower.py (art/kuyfi/cut/); the tower's wekufü (Dec 13) are ordinary two-cell sheets
