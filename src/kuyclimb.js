@@ -486,6 +486,10 @@ function kxQuiet(){if(typeof mode!=='undefined'&&mode!=='map')return true;try{co
   if(d>300){KXLITE=true;wait=Math.min(4000,d*4)}if(d>1500){KXNOPRE=true;KXQ.length=0}},100)}
 /* the way in: while the kuku and you talk about climbing, the section you will climb */
 {const _r=kfRaise;kfRaise=function(){if(!S.flags.ky_raised)kxPrebuild('kx1');return _r.apply(this,arguments)}}
+/* Dec 16: the tower now rises out of the metro: «Pürayu!» is said at the end of kmReveal (src/kuymetro.js), a long conversation */
+if(typeof kmReveal==='function'){const _m=kmReveal;kmReveal=function(){if(!S.flags.kx_reveal)kxPrebuild('kx1');return _m.apply(this,arguments)}}
+/* the speed test on the title screen, where a pause costs nothing, not on the way into the tower */
+setTimeout(function t(){try{if(typeof mode!=='undefined'&&mode==='title'&&KXSPD==null)kxSpeed()}catch(e){}},2500);
 {const _k=kfKukuStgo;kfKukuStgo=function(){if(S.flags.ky_raised&&!S.flags.ky_done&&typeof kfStage==='function')kxPrebuild('kx'+Math.min(5,kfStage()+1));return _k.apply(this,arguments)}}
 
 /* Dec 16 (Brandon: still a 7 s freeze on his phone): on phones with little memory, or once any frame of the climb has taken
