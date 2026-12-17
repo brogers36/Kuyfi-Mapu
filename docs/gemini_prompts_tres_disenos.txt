@@ -1,0 +1,40 @@
+Kuyfi Mapu · three of Brandon's designs · prompts for Gemini (see docs/Kuyfi_Mapu_tres_disenos_Gemini.docx)
+
+==============================================================================
+ed_aeon · Rusted Aeon (the eddy; name to come)
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+All the creatures of this place are made of stopped or broken time, not animals or spirits: they belong to a single day that keeps repeating. Give them a shared look: their colours are those of a warm late-afternoon day slightly faded, as if seen through old glass (soft ochres, dusty rose, pale gold, slate blue), and each has a few small pale-gold "time marks" on its body: short tally strokes like a count scratched on stone.
+
+The creature (Rusted Aeon (the eddy; name to come)): Brandon's own design, attached as concept_aeon.png: keep it exactly (the hunched shell of mossy, cracked grey stone plates with an ammonite spiral on its back, the beaked stone head, one big stone hand gripping a wooden spear with a stone point lashed on, a second stone hand floating loose, roots hanging underneath, small stones floating around it). Change only this: NO gear (leave the cog out entirely), and the cracks and the lightning glow in pale gold instead of purple and cyan, with a few short pale-gold tally strokes scratched on its plates, like the other creatures of this place. Eyes pale gold.
+
+Size: about 56 px tall, a little bigger than the other ordinary creatures.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, wings or wisps moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+sg_gear · Gear-Stalker (future Santiago; name to come)
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+This creature belongs to a city of the future at night, all dark steel and neon (cyan, magenta, amber).
+
+The creature (Gear-Stalker (future Santiago; name to come)): Brandon's own design, attached as concept_gear.png: keep its body exactly (a round clock-case body on two jointed mechanical legs, two long jointed arms ending in pincer claws, a bell on top, a bent pipe, cogs at the sides). Change only this, to fit a neon city at night: the metal is dark gunmetal steel instead of brass, with thin glowing cyan and magenta seams in the joints; and the clock face is EMPTY: a pale lit dial with no numerals and no hands, only faint bars of light where the numbers were (in this city the forgetting has taken every word and number off the signs). One eye-lamp glows magenta.
+
+Size: about 54 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, wings or wisps moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
+
+==============================================================================
+sg_shard · Quantum Shard (future Santiago; name to come)
+==============================================================================
+Create a 16-bit, SNES-era pixel-art sprite of a creature for a Chrono Trigger-style RPG, matching the attached reference sprites exactly in finish: the same chunky pixel size (the small creatures are about 40-50 pixels tall, the hero 74), dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, a slightly cartoonish silhouette that reads at a glance. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+This creature belongs to a city of the future at night, all dark steel and neon (cyan, magenta, amber).
+
+The creature (Quantum Shard (future Santiago; name to come)): Brandon's own design, attached as concept_shard.png: keep it exactly (a floating figure of pale cyan and violet crystal shards, a heart-shaped crystal chest with faint circuit lines, a crown of shards, two clawed crystal hands floating at its sides, a long crystal point instead of legs, a glowing ring around its waist). Change only this: the glow must stay INSIDE the outline (no soft halo or glow spilling onto the background), so the figure can be cut out cleanly.
+
+Size: about 56 px tall.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow under the creature, no text, no frame, no logo. Two cells side by side, each with the whole creature at the same size: left cell, the creature standing still; right cell, the same creature a moment later (breathing in, a slight shift of weight, wings or wisps moved) for a two-frame idle animation. The creature faces LEFT in both cells (the game flips it to face the party). Leave empty magenta around each figure; nothing may touch the edges of the image or the other figure.
