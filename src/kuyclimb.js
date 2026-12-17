@@ -220,12 +220,12 @@ function kxTmp(k){const q=KXW[k];if(q&&q[0].width===LW)return q;return KXW[k]=mk
     if(KX.inv<=0&&Math.abs(P.fx-o.x)<.55&&Math.abs(P.fy-y)<.6&&KX.cell[Math.max(0,Math.min(M.h-1,Math.round(y)))][o.x]===1)kxHit()}
   return _rm.apply(this,arguments)}}
 /* where on the giant you are: its whole figure, small, with a light on the part under your hands */
-const KX_AT=[[[.47,.88],[.47,.6]],[[.42,.6],[.17,.7]],[[.17,.62],[.3,.3]],[[.33,.3],[.47,.3]],[[.47,.22],[.47,.12]]];
+const KX_AT=[[[.47,.88],[.47,.6]],[[.42,.6],[.17,.7]],[[.43,.41],[.3,.4]],[[.31,.37],[.45,.27]],[[.47,.25],[.47,.13]]];   // Dec 16: the coils; the chest, arms and neck (by position, below); across the shoulder; past the spheres beside the head; the crown
 function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.height,X=3,Y=LH-h-9;
   c.fillStyle='rgba(8,6,20,.72)';c.fillRect(X,Y,w+6,h+6);c.strokeStyle='rgba(190,160,255,.75)';c.lineWidth=1;c.strokeRect(X+.5,Y+.5,w+5,h+5);
   c.globalAlpha=.9;c.drawImage(im,X+3,Y+3);c.globalAlpha=1;
   const q=KX_AT[KX.n-1],f=Math.max(0,Math.min(1,1-P.fy/(M.h-1)));let ux=q[0][0]+(q[1][0]-q[0][0])*f,uy=q[0][1]+(q[1][1]-q[0][1])*f;
-  if(CUR==='kx2'){const dx=P.fx-16.5,out=Math.max(0,Math.abs(dx)-10);ux=.47+dx/14.5*.31;uy=Math.max(.24,.32+(P.fy-10)*.0147+out/4.5*.09)}   // Dec 16: across the chest and out along the arms to the hands, not just up
+  if(CUR==='kx2'){const dx=P.fx-16.5,out=Math.max(0,Math.abs(dx)-10);ux=.47+dx/14.5*.31;uy=P.fy<10?.42-(10-P.fy)*.002:.42+(P.fy-10)*.0064+out/4.5*.14}   // the neck ends below the face, at the shoulders' height   // Dec 16: across the chest and out along the arms to the hands, not just up
   const px=X+3+ux*w,py=Y+3+uy*h,pl=.55+.45*Math.sin(frame/9);
   c.fillStyle='rgba(255,232,144,'+(.25*pl)+')';c.beginPath();c.arc(px,py,5,0,6.3);c.fill();c.fillStyle='#ffe890';c.fillRect(Math.round(px)-1,Math.round(py)-1,3,3);c.fillStyle='#fff';c.fillRect(Math.round(px),Math.round(py),1,1)}
 {const _dh=drawHUD;drawHUD=function(c){
@@ -251,7 +251,7 @@ function kxInset(c){const im=KXA.giant;if(!im||!M)return;const w=im.width,h=im.h
     L('Kuku','Pürayu. Wenu püle.','Subamos, los dos. Hacia arriba.','Let\'s climb, the two of us. Upward.')],()=>kyHidePanel())},500)}
   /* the climb's pictures (Gemini, Dec 15): the arm and the crown, the first time you reach them, when they are drawn */
   for(const [mid,fl,key] of [['kx3','kx_arm_seen','ilu_climb_arm'],['kx5','kx_crown_seen','ilu_climb_crown']])
-    if(M&&M.climb&&F&&CUR===mid&&!F[fl]&&typeof kyCImg==='function'&&kyCImg(key)){F[fl]=1;persist();setTimeout(()=>{if(CUR===mid&&!active)say([{...N(key==='ilu_climb_arm'?'El brazo del gigante sube como un acantilado. Abajo, toda la ciudad; el río, una línea.':'Arriba de las nubes. Los anillos de la corona giran despacio sobre ustedes.',key==='ilu_climb_arm'?'The giant\'s arm rises like a cliff. Below, the whole city; the river, a line.':'Above the clouds. The rings of the crown turn slowly over you.'),fx:()=>kzPan(key)}],()=>kyHidePanel())},500)}
+    if(M&&M.climb&&F&&CUR===mid&&!F[fl]&&typeof kyCImg==='function'&&kyCImg(key)){F[fl]=1;persist();setTimeout(()=>{if(CUR===mid&&!active)say([{...N(key==='ilu_climb_arm'?'Del cuello pasas al hombro. Desde aquí el brazo baja como un acantilado hacia los cerros. Abajo, toda la ciudad; el río, una línea.':'Arriba de las nubes. Los anillos de la corona giran despacio sobre ustedes.',key==='ilu_climb_arm'?'From the neck you cross onto the shoulder. From here the arm falls away like a cliff toward the hills. Below, the whole city; the river, a line.':'Above the clouds. The rings of the crown turn slowly over you.'),fx:()=>kzPan(key)}],()=>kyHidePanel())},500)}
   return r}}
 /* on the body the hero climbs: up and down by the climbing cycle, sideways hand over hand, clinging when still, torn loose when struck */
 {const _dc=drawChar;drawChar=function(c,look,x,y,dir,fr){const A=typeof M!=='undefined'&&M&&M.climb&&mode==='map'&&look===heroLook()&&kxHeroArt();

@@ -872,3 +872,6 @@ Brandon asked for more gusts, to review more. Besides the person endings, the oa
 | pürange / pürayu / püraiñ | sube (tú) / subamos los dos / subamos todos | climb (you) / let's climb, the two of us / let's all climb | the kuku's lesson at the foot of the tower (kfRaise), same forms |
 | amuan / amun / amulan | iré / fui / no fui | I will go / I went / I did not go | future -a- |
 | küpaan / küpan / küpalan | vendré / vine / no vine | I will come / I came / I did not come | future -a- |
+
+## The tower's third part is now the shoulder (Dec 16)
+The arm section (kx2) now takes you up the arms, the chest and the neck, so the third part (kx3) became the shoulder beside the neck: its caption, its arrival line and the small map changed (Spanish and English only). Its name is still **Lipang**. If *lipang* means the arm rather than the shoulder, it may want another name (the shoulder, or "the shoulder beside the neck").
