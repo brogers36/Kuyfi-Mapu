@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='f026f64-202612171042';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='ce457e4-202612171048';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -18324,7 +18324,7 @@ KY_NOW.witrale=['está parado, quieto','it is standing still'];
 const RM_HAB=(k)=>{const F=rmF();return F['ed_'+k]&&F['ed_'+k+'_at']<rmLoop()&&rmPh()===F['ed_'+k]-1};
 const rmDogSleeps=()=>RM_HAB('dog'),rmSheepGone=()=>RM_HAB('sheep');
 kyMap('ed_lof',Object.assign({},RM_OUT,{name:'Wentemapu',g:{es:'El día robado',en:'The stolen day'},
-  edges:{right:{to:'ed_kelf',x:1,y:7},left:{req:'_never',reqMsg:RM_STUCK},up:{req:'_never',reqMsg:RM_STUCK},down:{req:'_never',reqMsg:RM_STUCK}},
+  edges:{right:{to:'ed_kelf',x:1,y:7},left:{to:'ed_leuf',x:32,y:7},up:{req:'_never',reqMsg:RM_STUCK},down:{req:'_never',reqMsg:RM_STUCK}},
   signs:{'12,6':()=>rmStones(),'16,12':()=>rmMouth()},
   ents:[{kind:'npc',look:'childf',x:11,y:6,dir:'down',fixed:1,talk:()=>rmAnturay(),bub:['Kiñe, epu, küla...']},
     {kind:'npc',look:'lonko',x:23,y:5,dir:'down',fixed:1,talk:()=>rmLonko(),bub:['Fachantü trawüiñ.']},
@@ -18378,7 +18378,9 @@ function rmAnturay(){const F=rmF();
   if(!F.ed_dog)lines.push(N('«Al este, en el potrero, el perro del pastor no deja pasar a nadie. Nunca duerme: en este día no tiene costumbres. Dale una.»','"To the east, in the pasture, the shepherd\'s dog lets no one through. It never sleeps: in this day it has no habits. Give it one."'));
   else if(!F.ed_sheep)lines.push(N('«Más allá del perro, las ovejas tapan el camino entre los árboles. El niño pastor dice que antes salían corriendo a cierta hora.»','"Beyond the dog, the sheep block the path between the trees. The shepherd boy says they used to run off at a certain hour."'));
   else if(!S.flags['t:ed_kelf:31,3'])lines.push(N('«Las costumbres se cumplen a la hora que les diste. Piensa en qué hora vas a pasar.»','"Habits keep to the hour you gave them. Think about the hour you will go through."'));
-  else lines.push(N('«El potrero ya tiene sus costumbres. El resto del día sigue trabado: lo que será, lo que dicen que fue, lo que ya está hecho... todavía no se puede decir aquí.»','"The pasture has its habits now. The rest of the day is still stuck: what will be, what they say was, what is already done... none of it can be said here yet."'));
+  else if(!F.ed_le_ox)lines.push(N('«Al oeste, en el río, el buey nunca se queda quieto: se para en el vado, se echa en la orilla, se para otra vez. Aquí lo que dices de lo que algo está haciendo ahora, con -le-, se queda así hasta la noche. Míralo bien antes de hablar.»','"To the west, at the river, the ox never stays still: it stands in the ford, lies down on the bank, stands up again. Here what you say about what something is doing right now, with -le-, stays that way until night. Watch it closely before you speak."'));
+  else if(!F.ed_noon_won)lines.push(N('«Al otro lado del río, en el paso entre los árboles, alguien sostiene el sol del mediodía y no lo suelta. Cuando lo sostiene, se queda quieto como piedra: dile lo que está haciendo.»','"Across the river, in the gap between the trees, someone holds up the noon sun and will not let it go. While it holds it, it stands still as stone: tell it what it is doing."'));
+  else lines.push(N('«El potrero tiene sus costumbres y el río su quietud. El resto del día sigue trabado: lo que será, lo que dicen que fue, lo que ya está hecho... todavía no se puede decir aquí.»','"The pasture has its habits and the river its stillness. The rest of the day is still stuck: what will be, what they say was, what is already done... none of it can be said here yet."'));
   say(lines)}
 function rmStones(){const n=rmLoop();say([N('El montón de Antüray: piedras chicas, todas iguales, y '+n+' nueva'+(n>1?'s':'')+' encima, una por cada vez que el día volvió a empezar.','Antüray\'s pile: small stones, all alike, and '+n+' new one'+(n>1?'s':'')+' on top, one for each time the day started over.')])}
 function rmLonko(){say([L('Lonko','Fachantü trawüiñ.','Hoy nos reunimos.','Today we gather.'),
@@ -18508,6 +18510,63 @@ function rmStoneProps(){const st=M&&RM_STONES[CUR];if(!st||typeof PROPS==='undef
   for(const k in st){const [x,y]=k.split(',').map(Number),cv=rmStoneCv(st[k]);PROPS.push({y:y+.9,cvs:cv,dx:x*T+8-(cv.width>>1),dy:y*T+15-cv.height,sh:[x*T+8,y*T+14,8,2],rm:1})}}
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);if(RM_STONES[id])rmStoneProps();return r}}
 {const _dc=dynCanvas;dynCanvas=function(ch,f){if(ch==='I'&&M&&RM_STONES[CUR]&&typeof RMSTONE!=='undefined'){if(!dynCanvas._blank){const [cv]=mk(16,16);dynCanvas._blank=cv}return dynCanvas._blank}return _dc.apply(this,arguments)}}
+
+/* ============================================================
+   THE -le- DISTRICT (Dec 17): ed_leuf, the river, west of the lof.
+   The rule here: what you say something is doing right now (-le-) stays that way until night.
+   - The ox in the ford never keeps still: it stands in the ford (witrale-), then lies down on the bank (kudu-), then
+     stands again. Say what it is doing at the moment you speak and it stays that way for the rest of the loop: lying on
+     the bank, the ford is free; standing in the ford, it blocks the way until the day starts over (edl_ox).
+   - Across the river, the Keeper of Noon (rangiantü wekufü) holds the noon sun in the only gap between the trees.
+     In battle it turns between holding the sun still (frozen: nothing gets through, unless you say it with -le-, Kimün
+     «witraley», or break it with trafo-) and letting it blaze (a heavy blow, which rain from -pe halves, and which rain
+     strikes double). Beaten: the gap opens to a piwke and the carved stone of noon.
+   ============================================================ */
+Object.assign(KYROWS,{"ed_leuf": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T.......T......~~~~..............T", "T.......TT.....~~~~..............T", "T.C.....T.T....~~~~...\"..........T", "T.......T......~~~~.......F......T", "T....\"..T......~~~~..............T", "T.......T......~~~~..............T", "T.................................", "T.......T......~~~~..............T", "T..\"....T......~~~~.....\"........T", "T.......T...\"..~~~~..............T", "T...I...TT.....~~~~.........\"....T", "T.......T..T...~~~~..............T", "T.......T......~~~~..............T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"]});
+kyMap('ed_leuf',Object.assign({},RM_OUT,{name:'Wentemapu · leufü',g:{es:'El río',en:'The river'},
+  edges:{right:{to:'ed_lof',x:1,y:7},left:{req:'_never',reqMsg:RM_STUCK},up:{req:'_never',reqMsg:RM_STUCK},down:{req:'_never',reqMsg:RM_STUCK}},
+  chests:{'2,3':'piwke'},signs:{'4,11':()=>rmNoonStone()},
+  ents:[{id:'ed_ox',kind:'animal',look:'waka',x:16,y:7,still:1,fixed:1,talk:()=>rmOx()},
+    {id:'ed_noon',kind:'enemy',x:8,y:7,party:['ed_noon'],fixed:1,mini:1,flag:'ed_noon_won',
+      pre:[N('En el paso entre los árboles hay una figura alta y delgada, con los brazos alzados. Entre las manos sostiene un sol chico y blanco, y no lo suelta. A su alrededor es mediodía, aunque no lo sea.','In the gap between the trees stands a tall, thin figure with its arms raised. Between its hands it holds a small white sun, and it does not let go. Around it it is noon, even when it is not.'),
+        L('Antüray','Rangiantü wekufü!','¡El que sostiene el mediodía!','The one who holds the noon!')],
+      post:()=>{S.gold+=90;S.items.lawen=(S.items.lawen||0)+1;persist();sfx('lvl');say([N('El sol chico se le cae de las manos y rueda por el pasto hasta apagarse. En el paso, por fin, la sombra de los árboles se mueve.','The small sun falls from its hands and rolls through the grass until it goes out. In the gap, at last, the shade of the trees moves.'),N('Noventa ngülliw y un lawen quedan donde estaba.','Ninety ngülliw and a lawen are left where it stood.')])}},
+    {kind:'enemy',x:24,y:3,party:['ed_stop','ed_morning']},{kind:'enemy',x:27,y:11,party:['ed_late','ed_echo']},{kind:'enemy',x:4,y:6,party:['ed_rewind','ed_circle']}]}));
+/* the ox: stands in the ford, lies on the bank, stands again; until -le- holds it */
+const RM_OX={st:'witrale',t:0};
+function rmOxPlace(){const e=ents.find(x=>x.id==='ed_ox');if(!e)return;const st=rmF().edl_ox||RM_OX.st,[x,y]=st==='kudule'?[14,6]:[16,7];
+  if(e.x===x&&e.y===y)return;if(P.x===x&&P.y===y)return;e.x=x;e.y=y;e.fx=x;e.fy=y;e.ox=x;e.oy=y}
+setInterval(()=>{try{if(CUR!=='ed_leuf'||mode!=='map'||active||rmF().edl_ox)return;RM_OX.st=RM_OX.st==='witrale'?'kudule':'witrale';rmOxPlace()}catch(e){}},2600);
+{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);if(id==='ed_leuf')rmOxPlace();return r}}
+function rmOx(){const F=rmF(),st=F.edl_ox||RM_OX.st,lying=st==='kudule';
+  const look=N(lying?'El buey está echado en la orilla, mascando, con las patas dobladas.':'El buey está parado en medio del vado, con el agua hasta las rodillas, mirando a ninguna parte.',lying?'The ox is lying on the bank, chewing, legs folded.':'The ox is standing in the middle of the ford, water up to its knees, looking at nothing.');
+  if(F.edl_ox)return say([look,N('Se queda así, tal como lo dijiste. No se va a mover hasta que el día vuelva a empezar.','It stays like that, just as you said. It will not move until the day starts over.')]);
+  if(!F.ed_met)return say([look]);
+  const h=!!S.hints,opts=[['Witraley ti waka','Está parado el buey.','The ox is standing.'],['Kuduley ti waka','Está echado el buey.','The ox is lying down.'],['Witrakey ti waka','Suele estar parado el buey.','The ox usually stands.'],['Kuduleymi ti waka','(-ymi: tú)','(-ymi: you)']];
+  say([look],()=>choose({m:'___',es:'¿Qué dices de lo que está haciendo ahora? (-le-)',en:'What do you say about what it is doing right now? (-le-)'},kyShuf(opts).map(o=>({m:o[0],v:o[0],g:h?o[S.gloss==='en'?2:1]:''})).concat([{m:S.gloss==='en'?'Not now':'Ahora no',v:'x'}]),v=>{
+    if(!v||v==='x')return;const o=opts.find(x=>x[0]===v);
+    if(/key /.test(v)){sfx('bad');return say([N('-ke- dice lo que suele hacer, su costumbre. Aquí se trata de lo que está haciendo ahora: -le-.','-ke- says what it usually does, its habit. Here it is about what it is doing right now: -le-.')],rmOx)}
+    if(/leymi/.test(v)){sfx('bad');return say([N('-leymi le habla a él: «tú estás...». Dilo de él, para que el día lo oiga: -ley.','-leymi speaks to it: "you are...". Say it about it, so the day can hear it: -ley.')],rmOx)}
+    const said=/^Kudu/.test(v)?'kudule':'witrale',now=rmF().edl_ox||RM_OX.st;
+    if(said!==now){sfx('bad');return say([L(S.name,v+'.',o[1],o[2]),N('Míralo otra vez: no es eso lo que está haciendo ahora.','Look again: that is not what it is doing right now.')])}
+    rmF().edl_ox=said;if(said==='kudule')rmF().ed_le_ox=1;persist();sfx('ok');rmOxPlace();
+    say([L(S.name,v+'.',o[1],o[2]),said==='kudule'?N('El buey se queda echado en la orilla, tal como lo dijiste. El vado queda libre, hasta que vuelva a empezar el día.','The ox stays lying on the bank, just as you said. The ford is free, until the day starts over.'):
+      N('El buey se queda parado en medio del vado, tal como lo dijiste. Hoy ya no se mueve de ahí. (Mañana, que es hoy otra vez, podrás decirlo en otro momento.)','The ox stays standing in the middle of the ford, just as you said. It will not move from there today. (Tomorrow, which is today again, you can say it at another moment.)')])},true))}
+function rmNoonStone(){say([N('Una piedra tallada, gastada: un sol con los rayos rectos, sin sombra debajo. Abajo, rayado:','A worn carved stone: a sun with straight rays, no shadow beneath it. Below, scratched:'),
+  L('','Witraley ti antü.','El sol está parado.','The sun is standing still.'),
+  N('Alguien vio esto antes que tú: el día que el sol se quedó quieto en el mediodía.','Someone saw this before you: the day the sun stood still at noon.')])}
+/* the Keeper of Noon in battle */
+{const _sb=startBattle;startBattle=function(party,o){const r=_sb.apply(this,arguments);if(B&&B.en)for(const e of B.en)if(e.t==='ed_noon'){e.frozen=1;e.armor=1}return r}}
+{const _ns=kyNowState;kyNowState=function(e){if(e&&e.t==='ed_noon'&&e.frozen){e.kimT=B.turn;return'witrale'}return _ns.apply(this,arguments)}}
+{const _kh=kyHit;kyHit=function(e,d,fx,fxe){if(e&&e.t==='ed_noon'&&e.frozen&&e.armor&&e.kimT===B.turn){e.armor=0;
+    fx.push('Al nombrar que está quieto, el sol se le resbala de las manos un momento: ahora sí le llegan los golpes.');fxe.push('As you name it standing still, the sun slips in its hands for a moment: now the blows reach it.')}
+  if(e&&e.t==='ed_noon'&&!e.frozen&&B.wx&&B.wx.k==='mawun'&&B.rmWxHit)arguments[1]=d*2;return _kh.apply(this,arguments)}}
+{const _wx=kcWxHit;kcWxHit=function(k){B.rmWxHit=1;try{return _wx.apply(this,arguments)}finally{B.rmWxHit=0}}}
+{const _act=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){if(e.t!=='ed_noon')return _act.apply(this,arguments);e.nk=(e.nk||0)+1;
+  if(e.nk%2===0){e.frozen=1;e.armor=1;fx.push(e.label+' alza el sol y se queda quieto: todo se detiene a su alrededor, y nada lo atraviesa.');fxe.push(e.label+' raises the sun and stands still: everything around it stops, and nothing gets through.');hitsFx.push(()=>{B.flash=8});return true}
+  e.frozen=0;e.armor=0;const rain=B.wx&&B.wx.k==='mawun';
+  hitP(e,rain?.6:1.6,rain?{es:' deja arder el sol, pero la lluvia lo apaga a medias',en:' lets the sun blaze, but the rain half puts it out'}:{es:' deja arder el sol sobre ustedes',en:' lets the sun blaze down on you'});hitsFx.push(()=>{B.flash=14;B.shake=6});return true}}
+if(typeof BEST!=='undefined')BEST.ed_noon=['El que sostiene el sol del mediodía. Cuando lo alza, se queda quieto y nada lo atraviesa; cuando lo deja arder, quema.','The one who holds the noon sun. When it raises it, it stands still and nothing gets through; when it lets it blaze, it burns.'];
 
 /* ============================================================
    The master copy's list (Dec 12): everything built has a checkpoint, and Kuyfi's are all together.

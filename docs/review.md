@@ -906,3 +906,12 @@ Names ruled by Brandon: Wentemapu, Antüray, llampüdken wekufü, füw wekufü, 
 | witraley (Kimün -le- on fütra witrakünulelu: «está parado, quieto») | | | breaks its frost for good |
 | Kimün habits: Konün antü mew küpakey · Lelfün mew lefkey · Pun mew tripakey · Puliwen mew tripakey / küpakey · Ruka mew tripakey · Aliwen mew nagtukey | | | one per creature |
 | Ñamlu antü | el día perdido | the lost day | the carved stone at the eddy's mouth (the heart's name) |
+
+## The time eddy: the -le- district, the river (Dec 17)
+| Mapudungun | Español | English | where |
+|---|---|---|---|
+| Witraley ti waka | Está parado el buey | The ox is standing | right while it stands in the ford |
+| Kuduley ti waka | Está echado el buey | The ox is lying down | right while it lies on the bank; **is kudu- 'lie down' right here, or another root (e.g. for an animal lying)?** |
+| Witrakey ti waka · Kuduleymi ti waka | (traps: -ke- habit; -ymi «tú») | (traps) | |
+| Witraley ti antü | El sol está parado | The sun is standing still | the carved stone of noon |
+| Rangiantü wekufü! | ¡El que sostiene el mediodía! | | Antüray, before the Keeper of Noon |
