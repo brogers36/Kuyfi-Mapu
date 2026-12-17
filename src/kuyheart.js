@@ -243,3 +243,9 @@ const RMIT={show:0};
 {const _ov=OVW;OVW=function(c){_ov.apply(this,arguments);if(!RMIT.show||!active)return;const im=typeof GEMI!=='undefined'&&GEMI.en&&GEMI.en.inst_kura_pifilka;if(!(im&&im.complete&&im.naturalWidth))return;
   const PW=120,PH=108,px=Math.round((LW-PW)/2),py=14;c.save();c.fillStyle='rgba(10,8,16,.85)';c.fillRect(px-3,py-3,PW+6,PH+6);c.fillStyle='#2a2430';c.fillRect(px,py,PW,PH);
   const s=Math.min((PW-12)/im.naturalWidth,(PH-12)/im.naturalHeight),w=Math.round(im.naturalWidth*s),h=Math.round(im.naturalHeight*s);c.imageSmoothingEnabled=false;c.drawImage(im,px+Math.round((PW-w)/2),py+Math.round((PH-h)/2),w,h);c.restore()}}
+
+/* once the day is done, Wentemapu stays on the warp stones (RFLAG.eddy='ed_done'), and the mouth of the eddy takes you back to where you warped from */
+WARPS.eddy=[{m:'Wentemapu',es:'El lof del día que terminó',en:'The lof of the day that ended',to:['ed_lof',14,7]}];
+{const _lm=loadMap;loadMap=function(id){const was=CUR,wasEddy=MAPS[was]&&MAPS[was].region==='eddy';
+  if(id==='ed_lof'&&!wasEddy&&MAPS[was]&&S&&S.flags&&S.flags.ed_done&&P)S.flags.ed_ret={map:was,x:P.x,y:P.y};
+  return _lm.apply(this,arguments)}}

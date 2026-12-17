@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='5f0c29c-202612171243';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='26aec4e-202612171314';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -8342,7 +8342,7 @@ function renderMap(){
       else{let fr=e.mv?Math.floor(frame/7)%4:0;if(e.act==='weave'||e.act==='teach')fr=Math.floor(frame/24)%2?1:0;
         DCMV=!!(e.mv||e.act==='weave'||e.act==='teach');drawChar(c,e.look,sx,sy,e.dir||'down',fr,e.seated,e.tn,e.ey2,e.hr2);DCMV=null;
         if(e.act==='wood'){R(c,sx+(e.dir==='left'?9:1),sy-6,6,3,'#7a4a22');R(c,sx+(e.dir==='left'?9:1),sy-6,6,1,'#a87040')}}
-      if(e.bub&&(frame+e.bt)%600<400&&Math.abs(e.x-P.x)+Math.abs(e.y-P.y)<9)bubble(sx+8,sy-(e.seated?2:8),wxBubble(e,e.bub[Math.floor((frame+e.bt)/600)%e.bub.length]))}
+      if(e.bub&&!(active&&((typeof KQW!=='undefined'&&KQW.show>=0)||(typeof RMIT!=='undefined'&&RMIT.show)))&&(frame+e.bt)%600<400&&Math.abs(e.x-P.x)+Math.abs(e.y-P.y)<9)bubble(sx+8,sy-(e.seated?2:8),wxBubble(e,e.bub[Math.floor((frame+e.bt)/600)%e.bub.length]))}
     else if(e.kind==='animal'){const ac=animalCanvas(e.look,e.mv?Math.floor(frame/8)%2:0,e.dir==='right'?'right':'left');ell(c,sx+8,sy+15,ac.width*.36,2,'rgba(0,0,0,.3)');c.drawImage(ac,sx+8-(ac.width>>1),sy+17-ac.height)}
     else{const t=e.party[0],sz=e.final?72:e.boss?30:e.mini?22:16,cvs=enemyCanvas(t,sz,Math.floor(frame/10)%2);
       const fly=ET[t].fly?6+Math.round(Math.sin(frame/8)*1.5):0;
@@ -18965,6 +18965,12 @@ const RMIT={show:0};
 {const _ov=OVW;OVW=function(c){_ov.apply(this,arguments);if(!RMIT.show||!active)return;const im=typeof GEMI!=='undefined'&&GEMI.en&&GEMI.en.inst_kura_pifilka;if(!(im&&im.complete&&im.naturalWidth))return;
   const PW=120,PH=108,px=Math.round((LW-PW)/2),py=14;c.save();c.fillStyle='rgba(10,8,16,.85)';c.fillRect(px-3,py-3,PW+6,PH+6);c.fillStyle='#2a2430';c.fillRect(px,py,PW,PH);
   const s=Math.min((PW-12)/im.naturalWidth,(PH-12)/im.naturalHeight),w=Math.round(im.naturalWidth*s),h=Math.round(im.naturalHeight*s);c.imageSmoothingEnabled=false;c.drawImage(im,px+Math.round((PW-w)/2),py+Math.round((PH-h)/2),w,h);c.restore()}}
+
+/* once the day is done, Wentemapu stays on the warp stones (RFLAG.eddy='ed_done'), and the mouth of the eddy takes you back to where you warped from */
+WARPS.eddy=[{m:'Wentemapu',es:'El lof del día que terminó',en:'The lof of the day that ended',to:['ed_lof',14,7]}];
+{const _lm=loadMap;loadMap=function(id){const was=CUR,wasEddy=MAPS[was]&&MAPS[was].region==='eddy';
+  if(id==='ed_lof'&&!wasEddy&&MAPS[was]&&S&&S.flags&&S.flags.ed_done&&P)S.flags.ed_ret={map:was,x:P.x,y:P.y};
+  return _lm.apply(this,arguments)}}
 
 /* ============================================================
    The master copy's list (Dec 12): everything built has a checkpoint, and Kuyfi's are all together.
