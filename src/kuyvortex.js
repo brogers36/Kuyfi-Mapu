@@ -98,3 +98,14 @@ function kyTumble(c,x,y,t,o){o=o||{};const set=o.set||kyTumbleSet();if(!set)retu
   if(flut>.2&&h>8){const st=2;for(let yy=0;yy<h;yy+=st){const up=1-yy/h,dx=Math.sin(t*.45+yy*.35)*flut*up*up;c.drawImage(im,0,yy,w,Math.min(st,h-yy),-w/2+dx,-h/2+yy,w,Math.min(st,h-yy))}}
   else c.drawImage(im,-w/2,-h/2);
   c.restore();return true}
+/* ---- Dec 18 (Brandon): Liwen and the kuku fall through time too, not as stiff little figures. kyTumbleWho(c,who,x,y,t,o):
+   their own Gemini sheet when it has come (tumble_liwen / tumble_kuku, docs/Kuyfi_Mapu_Liwen_kuku_tumble_Gemini.docx: same
+   three rows as the heroes'), else a stand-in from their 2x battle sheets with the same sway, squash and flutter: the hurt
+   pose for the panic and spin (arms flung, hair streaming), the arms-up pose (Liwen) or the singing pose (the kuku) for the
+   steady glide. Returns false when there is no art yet (the caller then draws the small figure). ---- */
+function kyTumbleWho(c,who,x,y,t,o){o=o||{};const ok=i=>i&&i.complete&&i.naturalWidth>0,G=typeof GEMI!=='undefined'?GEMI:null;
+  const T=G&&G.idl&&G.idl['tumble_'+who];
+  if(T&&T.length>=12&&T.every(ok)){const K0=kyTumble.K;kyTumble.K=kyTumbleWho['K'+who];const r=kyTumble(c,x,y,t,Object.assign({},o,{set:{k:'tumble',f:T}}));kyTumbleWho['K'+who]=kyTumble.K;kyTumble.K=K0;return r}
+  if(typeof kyHbOk!=='function'||!kyHbOk('h2',who))return false;
+  const ph=Math.round(o.phase||0),im=KYHBI.h2[who][o.pose!=null?o.pose:(ph>=2?2:3)];if(!ok(im))return false;
+  return kyTumble(c,x,y,t,Object.assign({},o,{set:{k:'fall',f:[]},im,s:(o.s==null?1:o.s)*.66,flut:o.flut==null?1:o.flut}))}

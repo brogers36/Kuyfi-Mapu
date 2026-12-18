@@ -1,0 +1,65 @@
+1. tumble_liwen.png · attach ref_tumble_format.png, liwen_battle.png, liwen_walk.png
+
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, in the exact finish of the attached sheets: dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: Liwen, a Mapuche girl of about twelve from a rural lof seventy years ago, exactly as in the second and third images (liwen_battle.png, liwen_walk.png): round soft face, warm brown skin, dark calm eyes, small nose; two long black braids tied at the ends with teal wool (in the fall the braids fly upward, they never come undone); a black dress to below the knee, a woven teal trarilonko (headband) with a white pattern, a woven teal belt with white diamonds, dark leggings, brown boots. No other colours, no jewellery.
+
+Draw a sprite sheet of twelve frames of Liwen falling down a tunnel through time.
+This is an ANIMATION, not twelve poses of a statue. Between one frame and the next the arms, the legs, the hands, the hair, the clothes and the face must all visibly change, as in a hand-drawn animation cycle. Never draw the same pose turned or rotated: the game turns the sprite itself. In every frame the hair and the loose clothes stream UPWARD (she is falling down), and the way they stream changes with the body's movement.
+
+Row 1, frames 1 to 4, PANIC (a loop: frame 4 leads back into frame 1): pulled into empty air, frightened, the body facing the viewer.
+  Frame 1: both arms flung up and out, fingers spread, legs apart and bent, eyes wide, mouth open in a shout.
+  Frame 2: the right arm sweeps down across the body while the left stays high; the right knee pulls up, the left leg kicks out; eyebrows high, the mouth a small round "o".
+  Frame 3: both arms swing down and back, both knees tucked up, the head pulled down between the shoulders, eyes squeezed shut, teeth clenched.
+  Frame 4: the left arm sweeps up across the body, the right arm reaches out sideways grabbing at nothing (as if for someone's hand), one leg kicks, the other bent; eyes open wide, looking up.
+
+Row 2, frames 5 to 8, SPINNING (a loop): caught in the whirl, tilted and twisting, trying to keep control.
+  Frame 5: leaning hard to the left, the left arm held to the chest, the right arm thrown out for balance, the legs swinging the other way; jaw set, eyes narrowed.
+  Frame 6: twisting: shoulders three quarters toward the viewer, hips the other way, one arm over the head and one across the stomach, legs crossed at the shins; one eye shut.
+  Frame 7: the mirror of frame 5: leaning right, the right arm in, the left out; the brow furrowed, determined.
+  Frame 8: curled into a ball for a moment: arms hugging the knees, chin tucked, eyes shut, the braids and the dress streaming upward off the curled body.
+
+Row 3, frames 9 to 12, STEADYING (a loop): no longer fighting it, gliding down calmly, arms spread like wings, on her way home to her own time.
+  Frame 9: arms spread wide, palms down, legs together and slightly bent; eyes open and wondering, mouth closed in a small amazed line.
+  Frame 10: the arms rise a little like a slow wing beat, the fingers trail, one knee bends; the face softens.
+  Frame 11: the arms dip below the shoulders, the legs drift apart a little; a faint, brave smile.
+  Frame 12: arms level, the head turned a little to the side, eyes half closed and calm, the braids still lifting upward.
+
+Layout: copy the first image (ref_tumble_format.png): a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image, one frame centred in each cell, read left to right and top to bottom. The character is drawn at the SAME scale in every frame (about 74 pixels from head to foot when stretched out; a curled-up frame is simply smaller) and is the same drawing in every frame: same face, hair, clothes and colours.
+
+Background: flat, solid #FF00FF magenta everywhere, in every cell, and nothing else. No vortex, no light, no ground, no shadow, no motion lines, no speed lines, no sparkles, no music notes, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+The girl in the first image is someone else: take ONLY the layout, the size and the idea of the motion from her, never her face, hair or clothes.
+
+2. tumble_kuku.png · attach ref_tumble_format.png, kuku_battle.png, kuku_walk.png
+
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, in the exact finish of the attached sheets: dark one-pixel outlines, warm cel shading lit from the top left with two or three tones per colour, saturated colours, big-head (chibi) proportions. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Character: the kuku, an elderly Mapuche grandmother, exactly as in the second and third images (kuku_battle.png, kuku_walk.png): white hair gathered back, a silver trarilonko of round silver pieces across her brow, a kind lined face with warm brown skin; a dark charcoal shawl (ükülla) with a thin red border over her shoulders, a long purple dress, a silver trapelakucha on her chest, a red and black woven belt with hanging ends, dark shoes. No cane in these frames. She is old, so her movements are smaller and slower than a child's, never acrobatic.
+
+Draw a sprite sheet of twelve frames of the kuku falling down a tunnel through time.
+This is an ANIMATION, not twelve poses of a statue. Between one frame and the next the arms, the legs, the hands, the hair, the clothes and the face must all visibly change, as in a hand-drawn animation cycle. Never draw the same pose turned or rotated: the game turns the sprite itself. In every frame the hair and the loose clothes stream UPWARD (she is falling down), and the way they stream changes with the body's movement.
+
+Row 1, frames 1 to 4, PULLED IN (a loop: frame 4 leads back into frame 1): startled, the body facing the viewer.
+  Frame 1: both hands up at shoulder height, palms out, the shawl billowing up behind her, eyes wide, mouth open in surprise.
+  Frame 2: one hand clutching the shawl closed at her chest, the other arm out to the side for balance, the knees bent together; brows raised.
+  Frame 3: both arms drawn in, hands holding the shawl, the knees drawn up a little, eyes shut tight, lips pressed together.
+  Frame 4: one arm reaching down and out (as if for a grandchild's wrist), the other holding the shawl; eyes open, looking down, worried.
+
+Row 2, frames 5 to 8, TURNING (a loop): turning slowly in the whirl, holding herself together.
+  Frame 5: leaning to the left, both hands holding the shawl, the dress swinging the other way; eyes narrowed against the wind.
+  Frame 6: turned three quarters, one arm raised to shield her face, the other at her waist; one eye shut.
+  Frame 7: the mirror of frame 5: leaning right, the dress swinging left; mouth set, steady.
+  Frame 8: hunched, arms crossed over the chest holding the shawl, chin down, eyes shut, the white hair and the shawl's ends streaming upward.
+
+Row 3, frames 9 to 12, SINGING (a loop): calm now, floating down upright and singing for the one she travels with.
+  Frame 9: upright, one hand raised beside her face, palm open, the other hand at her chest; eyes closed, mouth open, singing.
+  Frame 10: both hands open a little in front of her, the shawl lifting softly; mouth wide on a long note, eyes closed, a gentle face.
+  Frame 11: one hand lowered and open, the other raised higher; head tilted back a little, singing out.
+  Frame 12: hands together at her chest; mouth closing between two notes, a peaceful smile, the shawl and the belt's ends drifting upward.
+
+Layout: copy the first image (ref_tumble_format.png): a 4 columns × 3 rows grid of equal cells on a 1024 × 1024 image, one frame centred in each cell, read left to right and top to bottom. The character is drawn at the SAME scale in every frame (about 74 pixels from head to foot when stretched out; a curled-up frame is simply smaller) and is the same drawing in every frame: same face, hair, clothes and colours.
+
+Background: flat, solid #FF00FF magenta everywhere, in every cell, and nothing else. No vortex, no light, no ground, no shadow, no motion lines, no speed lines, no sparkles, no music notes, no text, no numbers, no cell borders. Nothing may touch the edge of the image or cross into another cell.
+
+The girl in the first image is someone else: take ONLY the layout, the size and the idea of the motion from her, never her face, hair or clothes.

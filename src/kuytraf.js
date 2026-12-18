@@ -33,7 +33,7 @@ Object.assign(KY_INST.find(I=>I.k==='ñolkiñ'),{es:'el ñolkiñ',en:'the ñolki
 ET.koylatufe={name:'Koylatufe',hp:210,atk:12,xp:280,gold:[140,140],boss:true,bs:96,spres:1};
 ET.fkuruf={name:'Fütra kürüf',hp:220,atk:12,xp:220,gold:[110,110],boss:true,bs:96,secret:1,fly:1,spres:1};
 Object.assign(KY_WP,{koylatufe:{c:'Ngillaymi tañi dungu.',ce:['Compraste mis palabras.','You bought my words.'],a:'Ngillalan.',w:['Ngillan.','Ngillalaymi.'],g:{'Ngillalan.':['No compré.','I did not buy.'],'Ngillan.':['Compré.','I bought.'],'Ngillalaymi.':['No compraste.','You did not buy.']}}});
-/* Koylatufe sells false words: every third turn he "trades" with you: a newen for some of his life; the right Weupin answer gets it back */
+/* Koylatufe sells false words: every third turn he "trades" with you: a newen for some of his life; the right Wewpin answer gets it back */
 {const _act=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){
   if(e.t==='koylatufe'){e.kt=(e.kt||0)+1;
     if(e.wpOpen>0&&e.stole){S.sp=Math.min(SPMAX,(S.sp||0)+e.stole);fx.push('Con la guardia caída, a Koylatufe se le rompe una bolsa: '+(e.stole>1?'vuelven tus '+e.stole+' newen.':'vuelve tu newen.'));fxe.push('With his guard down, one of Koylatufe\'s bags tears: '+(e.stole>1?'your '+e.stole+' newen come back.':'your newen comes back.'));e.stole=0}

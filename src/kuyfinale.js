@@ -6,7 +6,7 @@
       Far off, something pulls the rings of the sworn oaths away, forward in time (the anchor: stage 3 makes it plain).
    2. Tromü mapu, the land of the very old time, long before Kallfüray, when the forgetting was only weather: a fog that
       came and went. An old man loses a word in it for a moment and gets it back. In a ring of stones the fog first holds
-      together: Wüne tromü, the first form. It has no voice of its own yet (Weupin meets silence), and being fog it keeps
+      together: Wüne tromü, the first form. It has no voice of its own yet (Wewpin meets silence), and being fog it keeps
       changing its shape in battle (it walks, it flies, it thins to a veil). The whole song, sung in battle, undoes it.
    What follows (the pull into the future, the passage between times) is still to be built: stage 3.
    Placeholder art (Game 1 figures re-tinted) until Gemini's: docs/gemini_prompts_final.txt.
@@ -80,7 +80,7 @@ const KF_FORMTXT={nf_walk:['La niebla se derrama hacia abajo y echa piernas: aho
   if(e.nfT%2===0){const nt=KF_FORMS[(KF_FORMS.indexOf(e.t)+1)%3];e.t=nt;e.gr=0;fx.push(KF_FORMTXT[nt][0]);fxe.push(KF_FORMTXT[nt][1]);hitsFx.push(()=>{sfx('cast');B.flash=8});return true}
   if(e.nfT%5===0){if((S.sp||0)>0){S.sp--;fx.push('La niebla te pasa por la cara. Por un momento no sabes qué ibas a decir (−✦).');fxe.push('The fog crosses your face. For a moment you do not know what you were going to say (−✦).');hitsFx.push(()=>pop(60,30,'−✦','#c0b8ff'));return true}}
   return false}}
-/* it has no voice yet: Weupin meets silence */
+/* it has no voice yet: Wewpin meets silence */
 {const _wu=kyWeupin;kyWeupin=function(){const bo=B&&aliveE().find(e=>ET[e.t].boss&&e.hp>0);
   if(bo&&ET[bo.t].first){B.wpCd=2;return say([N('Le hablas, y esperas que te conteste algo, lo que sea. No contesta. No es que no quiera: todavía no tiene voz. Ni siquiera una mentira.','You speak to it, and wait for it to answer something, anything. It does not. It is not that it will not: it has no voice yet. Not even a lie.')],enemyPhase)}
   return _wu.apply(this,arguments)}}
@@ -212,8 +212,9 @@ function kfOverlay(kind,done){
   if(kind==='pull'){const D=7.2*60;
     (function loop(){if(fin)return;t++;bg();const k=Math.min(1,t/D);
       const hx=W/2-8+Math.sin(t/30)*6,hy=H/2+Math.cos(t/40)*5;if(!kyTumble(c,hx,hy,t,{phase:t<D*.5?0:1,s:.62,rot:t<D*.5?-.2:t*.02}))spr(heroC,hx,hy);
-      if(t<D*.5){spr(liwC,hx+14,hy+2)}
-      else{const u=(t-D*.5)/(D*.5),lx=hx+14+u*120,ly=hy+2-u*70;c.save();c.fillStyle='rgba(255,200,120,'+(.25*u)+')';c.beginPath();c.arc(W-30,30,20+u*30,0,6.283);c.fill();c.restore();spr(liwC,lx,ly,1-u*.6)}
+      /* Dec 18 (Brandon): Liwen tumbles too (src/kuyvortex.js kyTumbleWho): holding on in a panic, then falling away, steadier, toward her own time */
+      if(t<D*.5){if(!kyTumbleWho(c,'liwen',hx+22,hy+4,t+37,{phase:0,s:.62,rot:.25}))spr(liwC,hx+14,hy+2)}
+      else{const u=(t-D*.5)/(D*.5),lx=hx+22+u*120,ly=hy+4-u*70;c.save();c.fillStyle='rgba(255,200,120,'+(.25*u)+')';c.beginPath();c.arc(W-30,30,20+u*30,0,6.283);c.fill();c.restore();if(!kyTumbleWho(c,'liwen',lx,ly,t+37,{phase:u<.35?1:2,s:.62*(1-u*.45),a:1-u*.6,rot:u*3.2}))spr(liwC,lx,ly,1-u*.6)}
       if(t<D*.5)cap(en?'Liwen holds on to your hand.':'Liwen te tiene de la mano.');else cap('«Ka pewayu!»',hints?(en?'we will see each other again, the two of us':'nos volveremos a ver, los dos'):'');
       if(t>=D)return end();requestAnimationFrame(loop)})();return}
   /* the ending: Kallfüray's door. The kuku lets go and stays; the hero alone spirals down the years toward the first oath, a lof in the snow */
@@ -230,7 +231,7 @@ function kfOverlay(kind,done){
         /* snow blowing up out of the far end */
         if(cold>0){c.fillStyle='#fff';for(const f of flakes){f.z+=f.sp*(1+cold*2);if(f.z>1){f.z=0;f.a=Math.random()*6.283}const r=4+f.z*f.z*Math.max(W,H)*.7,a=f.a+f.z*1.5;c.globalAlpha=cold*f.z;c.fillRect(Math.round(cx+Math.cos(a)*r),Math.round(cy+Math.sin(a)*r*.84),f.z>.6?2:1,f.z>.6?2:1)}c.globalAlpha=1}
         /* the kuku lets go and stays behind, in the gold of the crown */
-        if(k<.3){const u=ease(k/.3),kx2=W/2+14+u*W*.42,ky2=H/2+4-u*H*.36;c.fillStyle='rgba(255,214,130,'+(.28*u)+')';c.beginPath();c.arc(kx2,ky2,16+u*34,0,6.283);c.fill();spr(kukuC,kx2,ky2,1-u*.75)}
+        if(k<.3){const u=ease(k/.3),kx2=W/2+14+u*W*.42,ky2=H/2+4-u*H*.36;c.fillStyle='rgba(255,214,130,'+(.28*u)+')';c.beginPath();c.arc(kx2,ky2,16+u*34,0,6.283);c.fill();if(!kyTumbleWho(c,'kuku',kx2,ky2,t,{phase:2,pose:2,s:.6*(1-u*.4),a:1-u*.75,rot:-u*.6}))spr(kukuC,kx2,ky2,1-u*.75)}   // Dec 18: she floats away singing (kyTumbleWho)
         /* the hero: held a moment, then down the spiral, turning, small, leaving a wake */
         const R=(1-fall)*10+(1-fall)*(1-fall)*48*Math.min(1,k/.18),ang=t*.035+fall*fall*16,hx=cx+Math.cos(ang)*R-(1-Math.min(1,k/.18))*6,hy=cy+Math.sin(ang)*R*.84,sc=(FALL?.6:1.4)*(1-fall*.84),rot=fall>0?ang*1.4:Math.sin(t/20)*.08,TS=kyTumbleSet(),ph=k<.3?0:cold<.4?1:2,im=TS?kyTumbleImg(TS,t,ph):heroC;
         if(fall>0&&t%2===0){trail.push([hx,hy,sc,rot,im]);if(trail.length>10)trail.shift()}
@@ -290,7 +291,9 @@ function kfOverlay(kind,done){
     /* the two of you, and her song around you */
     if(inv>0)inv--;const sh=.25+.15*Math.sin(t/8)+(flash>0?.4:0);if(flash>0)flash--;
     c.strokeStyle='rgba(255,232,150,'+sh+')';c.lineWidth=1;for(let i=0;i<3;i++){c.beginPath();c.arc(px,py,14+i*4+Math.sin(t/7+i)*2,0,6.283);c.stroke()}
-    spr(heroC,px-5,py,inv%10>4?.5:1);spr(kukuC,px+8,py+2,inv%10>4?.5:1);
+    {const al=inv%10>4?.5:1;   // Dec 18 (Brandon): in the passage the two of them fall through it, not stand in it: the hero steadied, the kuku singing
+      if(!kyTumble(c,px-6,py,t,{phase:2,s:.42,a:al,rot:Math.sin(t/50)*.15}))spr(heroC,px-5,py,al);
+      if(!kyTumbleWho(c,'kuku',px+12,py+3,t+23,{phase:2,pose:2,s:.42,a:al,rot:Math.sin(t/43+1)*.18}))spr(kukuC,px+8,py+2,al)}
     /* the song meter and her calls */
     const left=Math.max(0,Math.ceil((DUR-t)/60));c.save();c.font='bold 9px sans-serif';c.fillStyle='#fff4d8';c.fillText((en?'Kuku\'s song':'El canto de la kuku')+' · '+left+'s',6,12);c.restore();
     if(warn){const s=SIDES[warn.side];cap('Kuku: «'+s[0]+'»',hints?s[1]:'','#ffe890')}else cap(en?'Move with the arrows, or drag.':'Muévete con las flechas, o arrastrando.');
@@ -366,7 +369,7 @@ if(typeof BEST!=='undefined'){const b=(es,en)=>[es,en];
 {const _df=defeat;defeat=function(){if(B&&B.kuku){S.hp=Math.max(1,Math.round(maxHP()*.5));sfx('heal');
     return say([N('Caes. Y el canto de tu kuku te levanta, como te levantaba cuando eras '+(S.fem?'chica':'chico')+' y te caías en el patio.','You fall. And your kuku\'s song lifts you, the way it lifted you when you were small and fell in the yard.'),L('Kuku','Witrange!','¡Levántate!','Get up!')],battleMenu)}
   return _df.apply(this,arguments)}}
-/* Weupin against the tower: empty stone does not answer; the crown answers with her oath */
+/* Wewpin against the tower: empty stone does not answer; the crown answers with her oath */
 {const _wu=kyWeupin;kyWeupin=function(){const bo=B&&aliveE().find(e=>ET[e.t].boss&&e.hp>0);
   if(bo&&ET[bo.t].twr){B.wpCd=2;
     if(ET[bo.t].crown)return say([L('Kallfüray','Dungulayay tañi pu püñeñ.','No hablarán mis hijos.','My children will not speak.'),N('La cara del centro lo dice sin mirarte. No te lo dice a ti. A ti no te puede oír: a tu kuku, sí. Hay que llevarla hasta el anillo.','The face at the centre says it without looking at you. It is not saying it to you. It cannot hear you: it can hear your kuku. She has to be brought to the ring.')],enemyPhase);

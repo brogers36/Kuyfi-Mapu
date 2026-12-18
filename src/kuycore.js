@@ -35,7 +35,7 @@ function kcTop(){const en=S.gloss==='en',pt=kmPt(),F=S.flags||{};B.cursor=null;B
   const o=[];
   if(typeof kyMenuOpts==='function')for(const x of kyMenuOpts(en))if(!KM_OLD.has(x.v))o.push(Object.assign({},x,{v:'ko_'+x.v}));
   if(B.lanBoon)o.push({m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this round only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo esta ronda)',v:'ww'});
-  if(typeof kyWpBoss==='function'&&kyWpBoss()){const w=kyWpOpt(en);o.push(Object.assign(w,{m:'Weupin',g:w.dis?w.g:(en?'answer the boss in words: its guard drops two rounds · +1 newen':'contéstale al jefe con palabras: se le cae la guardia dos rondas · +1 newen')}))}
+  if(typeof kyWpBoss==='function'&&kyWpBoss()){const w=kyWpOpt(en);o.push(Object.assign(w,{m:'Wewpin',g:w.dis?w.g:(en?'answer the boss in words: its guard drops two rounds · +1 newen':'contéstale al jefe con palabras: se le cae la guardia dos rondas · +1 newen')}))}
   o.push({m:'Dungun',g:en?'an order to the wekufü: -nge · -mu · -mün · ★ the ones that hurt':'una orden al wekufü: -nge · -mu · -mün · ★ las que dañan',v:'d'});
   if(pt)o.push({m:'Trawün',g:kmPtWhy(en)||(en?'together: -nge '+B.pt.name+' alone · -yu you and I · -iñ all of us':'juntos: -nge '+B.pt.name+' sola · -yu tú y yo · -iñ todos nosotros'),v:'tw',dis:!!kmPtWhy(en)});
   if(pt&&kmNw())o.push({m:'Nawel · Pengenge',g:en?'his voice: double on those that hide, and brings them out':'su voz: el doble a los que se esconden, y los saca',v:'nw'});

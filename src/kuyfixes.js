@@ -51,7 +51,7 @@ setInterval(()=>{try{if(!KYF_WAIT.length||mode!=='map'||active||!M||P.moving||B)
 
 /* ---------- a boss or mini-boss shrugs off the same word said over and over (amutunge alone used to win most fights) ---------- */
 /* Dec 18 (round 2): the root counts, not its ending (amutunge, amutumu are one word); a turn spent on anything else
-   (weather, Weupin, Kimün, a promise, an item) breaks the streak; and only this turn's own blows feel it */
+   (weather, Wewpin, Kimün, a promise, an item) breaks the streak; and only this turn's own blows feel it */
 function kyfRepNote(w){if(!B)return;const t=B.turn||0;if(B.repTurn===t&&B.repW===w)return;
   if(B.repW===w&&B.repTurn===t-1)B.repN=(B.repN||1)+1;else{B.repW=w;B.repN=1}B.repTurn=t;B.repTold=0}
 {const _rs=resolve;resolve=function(r,kil){kyfRepNote(r+(kil?'kil':''));return _rs.apply(this,arguments)}}
@@ -83,7 +83,7 @@ ET.kp_am.atk=4;
   if(was&&!now&&F.ed_save0&&S.save&&MAPS[S.save.map]&&MAPS[S.save.map].region==='eddy'){S.save=F.ed_save0;F.ed_save0=null;persist()}
   return r}}
 
-/* ---------- Weupin for the secret bosses (Dec 18): each says its own thing; answer it for yourself, in the right person ----------
+/* ---------- Wewpin for the secret bosses (Dec 18): each says its own thing; answer it for yourself, in the right person ----------
    pattern as KY_WP: c = what it says to you, a = the answer, w = a different person and the claim agreed with. Forms for Brandon: docs/review.md */
 const WP=(c,ce,cn,a,ae,an,w1,w1e,w1n,w2,w2e,w2n)=>({c,ce:[ce,cn],a,w:[w1,w2],g:{[a]:[ae,an],[w1]:[w1e,w1n],[w2]:[w2e,w2n]}});
 Object.assign(KY_WP,{
@@ -246,3 +246,54 @@ function kyLossK(t){return Math.min(3,(S&&S.kyLoss&&S.kyLoss[t])||0)}
 {const _mk=mkEnemy;mkEnemy=function(t){const e=_mk.apply(this,arguments),n=KY_TUNE[t]?kyLossK(t):0;if(n&&!(S&&S.hm)){e.hp=e.max=Math.max(1,Math.round(e.max*(1-.1*n)));e.am=+((e.am||1)*(1-.07*n)).toFixed(3)}return e}}
 {const _d=defeat;defeat=function(){try{if(B&&B.en){S.kyLoss=S.kyLoss||{};for(const e of B.en)if(KY_TUNE[e.t])S.kyLoss[e.t]=(S.kyLoss[e.t]||0)+1}}catch(err){}return _d.apply(this,arguments)}}
 {const _v=victory;victory=function(){try{if(B&&B.en&&S.kyLoss&&!(B.defA&&!B.defA.done))for(const e of B.en)delete S.kyLoss[e.t]}catch(err){}return _v.apply(this,arguments)}}
+
+/* ---------- Dec 18 (Brandon): Wewpin with Ngoymatulfe in Santiago (its three forms in the streets and the wounded one under the
+   tower) is its own line, not the generic «Dungulaymi.» ---------- */
+{const W=WP('Kim mapudungukelaymi.','No sabes hablar mapudungun.','You do not know how to speak Mapudungun.',
+  'Kim mapudunguken llemay.','Sí sé hablar mapudungun.','I do know how to speak Mapudungun.',
+  'Kim mapudungukelan.','No sé hablar mapudungun.','I do not know how to speak Mapudungun.',
+  'Kim mapudungukey.','Sabe hablar mapudungun.','He/she knows how to speak Mapudungun.');
+  for(const t of ['ng_ad1','ng_ad2','ng_ad3','ng_wound'])KY_WP[t]=W}
+
+/* ---------- Dec 18 (Brandon): in Santiago's plaza and streets the fighters floated over the railings. The painted plaza's street
+   lies lower than the battle's ground line, so the picture is drawn higher (its sky trimmed), and its last rows fill the
+   bottom. Fliers stay up in the air as before. ---------- */
+const KY_BGDY={future:24};
+{const _bb=buildBG;buildBG=function(area){const pa=String(area||'').replace('fog:',''),dy=KY_BGDY[pa.split('@')[0]];
+  if(dy&&typeof paintedBG==='function'&&paintedBG(pa)){const [cv,c]=mk(LW,LH),im=PBGI[pa],iw=im.naturalWidth,ih=im.naturalHeight,x=Math.round((LW-iw)/2);
+    c.drawImage(im,x,-dy);c.drawImage(im,0,ih-dy,iw,dy,x,ih-dy,iw,dy);if(ih<LH)c.drawImage(im,0,ih-1,iw,1,x,ih,iw,LH-ih);return cv}
+  return _bb.apply(this,arguments)}}
+
+/* ---------- Dec 18 (Brandon): the passage between the times (the dodge) has its own music: fast, driving, in E phrygian ---------- */
+{const j=a=>a.join(' | '),rep=(s,n)=>Array(n).fill(s).join(' ');
+  const B=[['E2','E3'],['F2','F3'],['E2','E3'],['D2','D3']],
+    bass=j(B.map(([a,b])=>[a,a,b,a,a,b,a,b,a,a,b,a,a,b,a,b].join(' '))),
+    stab=j([['E4','G4','B4'],['F4','A4','C5'],['E4','G4','B4'],['D4','F#4','A4']].map(c=>[c[0],'.',c[1],'.',c[2],'.',c[1],'.',c[0],'.',c[1],c[2],'.',c[2],'.',c[1]].join(' '))),
+    lead=j(['E5 - G5 - F5 - E5 - B4 - - - E5 G5 B5 -','F5 - A5 - G5 - F5 - C5 - - - F5 A5 C6 -','E5 - G5 - F5 - E5 - B4 - - - E5 F5 G5 -','D5 - F#5 - A5 - D6 - C6 - B5 - A5 - F#5 -']),
+    lead2=j(['B5 - - - C6 - B5 - G5 - E5 - G5 - B5 -','C6 - - - D6 - C6 - A5 - F5 - A5 - C6 -','B5 - - - C6 - B5 - G5 - B5 - E6 - - -','D6 - C6 - B5 - A5 - F#5 - A5 - D6 - - -']),
+    siren=j(['B5 - - - - - - - C6 - - - - - - -','C6 - - - - - - - B5 - - - - - - -','B5 - - - - - - - C6 - - - - - - -','A5 - - - - - - - F#5 - - - - - - -']),
+    R4=j(Array(4).fill(rep('.',16)));
+  SONGS.kfDodge=mkSong({bpm:300,loop:1,ch:[
+    {w:'sawtooth',v:.09,t:j([bass,bass])},{w:'square',v:.035,t:j([stab,stab])},{w:'triangle',v:.22,t:j([lead,lead2])},{w:'sine',v:.05,t:j([R4,siren])},
+    {d:1,v:.6,t:rep('k . h k s . h k k . h k s . s s',8)},{d:1,v:.22,t:rep('h h h h h h h h h h h h h h h h',8)}]});
+  for(const c of SONGS.kfDodge.ch)c.v=Math.min(.9,c.v*2.3)}
+{const _ov=kfOverlay;kfOverlay=function(kind){if(kind==='dodge'){try{playSong('kfDodge')}catch(e){}}return _ov.apply(this,arguments)}}
+
+/* ---------- Dec 18 (Brandon): Fütra koypu keeps its strength, but it has a weak word the player knows by then: tripa-. Pulled
+   out of the water onto the bank it takes a heavy blow, and for two rounds it cannot gnaw the bank to heal. The first time it
+   heals, a hint names the word. ---------- */
+{const _rd=kcRootDmg;kcRootDmg=function(r,targets,coll,kil,fx,fxe){
+  const ks=r==='tripa'&&!kil&&targets?targets.filter(e=>e&&e.t==='fkoypu'&&e.hp>0):[];
+  if(!ks.length)return _rd.apply(this,arguments);
+  for(const e of ks){const d=Math.max(1,Math.round((atk()+rnd(4)+2)*1.6));e.dry=2;
+    fx.push(e.label+' sale del agua a la orilla, pesado y torpe: en tierra seca no puede roer la orilla.');fxe.push(e.label+' comes out of the water onto the bank, heavy and clumsy: on dry ground it cannot gnaw the bank.');kyHit(e,d,fx,fxe)}
+  return 'done'}}
+{const _act=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){
+  if(e&&e.t==='fkoypu'&&e.dry>0){e.dry--;e.kt=(e.kt||0)+1;
+    if(e.kt%3===0){fx.push(e.label+' busca la orilla para roerla, pero está en tierra seca: no se cura.');fxe.push(e.label+' looks for the bank to gnaw, but it is on dry ground: it does not heal.');
+      if(!B.kyKoyHint)B.kyKoyHint=1;return true}
+    e.kt--;return _act.apply(this,arguments)}
+  const r=_act.apply(this,arguments);
+  if(e&&e.t==='fkoypu'&&e.kt%3===0&&!B.kyKoyHint){B.kyKoyHint=1;fx.push('Pista: en el agua se cura. Sácalo del agua: tripa-.');fxe.push('Hint: in the water it heals. Bring it out of the water: tripa-.')}
+  return r}}
+KC_FX.tripa=['sale de la niebla; saca del agua lo que nada','comes out of the fog; brings what swims out of the water'];

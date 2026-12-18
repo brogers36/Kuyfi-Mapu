@@ -80,3 +80,11 @@ Left for Brandon: eddy before -a- is taught (13), the thin post-game (14), the M
 - Hint the first time a boss hides: kintuyu in Trawün (narrator text only).
 - Liwen: own battle sheet (KYHB.h2.liwen, poses on strike/song/hurt) and walk sheet (KYOW.liwen); magenta defringed.
 - tools/bot_battle.js: the battle bot (expert / smart / learner; LOSS=n to simulate defeats).
+
+## Dec 18 (Brandon's notes after round 3b)
+- Wewpin (was Weupin) in all menus and help.
+- Santiago Ngoymatulfe (ng_ad1-3, ng_wound): Wewpin «Kim mapudungukelaymi.» → «Kim mapudunguken llemay.»
+- Santiago plaza/streets battles: the painted backdrop is drawn 24 px higher (KY_BGDY.future) so fighters stand on the street; fliers stay in the air.
+- The passage (dodge) has its own song, SONGS.kfDodge (E phrygian, 300 bpm).
+- Fütra koypu unchanged in strength; weak to tripa-: pulled onto the bank it takes ×1.6 and cannot gnaw-heal for two rounds; a hint names tripa- after its first heal.
+- Liwen (the pull) and the kuku (the passage, the spiral) tumble through time (kyTumbleWho): stand-in from their 2x battle poses until tumble_liwen / tumble_kuku come (docs/Kuyfi_Mapu_Liwen_kuku_tumble_Gemini.docx). The hero tumbles in the passage too.

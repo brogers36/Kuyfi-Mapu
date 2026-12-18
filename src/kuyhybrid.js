@@ -2,9 +2,9 @@
    KUYFI MAPU: the party fight, hybrid of Petu Mongeleiñ's turns and Kuyfi's grammar (Dec 11, Brandon: "hybrid works")
    Each member of the party has a turn of their own and a menu of their own.
      The hero:  Amutunge (role word: ×2 on those that walk) · Trawün (-yu the two of you, -iñ the whole lof: uses both turns)
-                · Newen ▸ (Kimün -ke- -le-, Femayu -a-) · Weupin (bosses: answer what it says) · ? · Chemkün · Lef
+                · Newen ▸ (Kimün -ke- -le-, Femayu -a-) · Wewpin (bosses: answer what it says) · ? · Chemkün · Lef
      Liwen:     Ütrüftun (role word: ×2 on those that fly) · Newen ▸ (Ülkantun, her song, 1 newen; -pe · Mawün, the weather)
-                · Weupin (bosses) · ?
+                · Wewpin (bosses) · ?
    The newen is shared. Alone (before Liwen, when she falls, where the party splits) the menu is the same as before.
    ============================================================ */
 const kyKind=t=>{const T=ET[t]||{};if(T.fly)return'fly';if(T.hide||T.thick||T.dream||T.forget)return'fog';return'walk'};
@@ -84,7 +84,7 @@ function kyLiwenSing(){const en=S.gloss==='en',pt=B.pt;
 {const _say=say;say=function(lines,cb){if(B&&B.actor==='pt'&&B.pt&&Array.isArray(lines))lines=lines.map(l=>l&&l.who===S.name?Object.assign({},l,{who:B.pt.name}):l);return _say.call(this,lines,cb)}}
 {const _post=kyEnemyPost;kyEnemyPost=function(){if(B){B.actor=null;if(B.wpCd>0)B.wpCd--;for(const e of B.en)if(e.wpOpen>0)e.wpOpen--}return _post.apply(this,arguments)}}
 
-/* ---------- Weupin: with a boss, the wekufü says something in Mapudungun; answer it, for yourself ----------
+/* ---------- Wewpin: with a boss, the wekufü says something in Mapudungun; answer it, for yourself ----------
    a: the right answer; w: two wrong ones (a different person, or the claim agreed with). es/en: what each one means. */
 const KY_WP={
   _:{c:'Dungulaymi.',ce:['No hablas.','You do not speak.'],a:'Dungun.',w:['Dungulan.','Dunguy.'],g:{'Dungun.':['Hablo.','I speak.'],'Dungulan.':['No hablo.','I do not speak.'],'Dunguy.':['Habló.','He/she spoke.']}},
@@ -96,7 +96,7 @@ const KY_WP={
   mangin:{c:'Kom yeafiñ.',ce:['Me lo voy a llevar todo.','I will carry it all off.'],a:'Yelayaymi.',w:['Yelayan.','Yeaymi.'],g:{'Yelayaymi.':['No te lo vas a llevar.','You will not carry it off.'],'Yelayan.':['No me lo voy a llevar.','I will not carry it off.'],'Yeaymi.':['Te lo vas a llevar.','You will carry it off.']}},
   fkuchifilu:{c:'Llükaymi.',ce:['Tienes miedo.','You are afraid.'],a:'Llükalan.',w:['Llükan.','Llükalaymi.'],g:{'Llükalan.':['No tengo miedo.','I am not afraid.'],'Llükan.':['Tengo miedo.','I am afraid.'],'Llükalaymi.':['No tienes miedo.','You are not afraid.']}}};
 const kyWpBoss=()=>!!(B&&S.flags&&S.flags.ky_open&&aliveE().find(e=>ET[e.t].boss&&e.hp>0));
-function kyWpOpt(en){const cd=B.wpCd>0;return{m:'Weupin',g:cd?(en?'it is still answering: '+B.wpCd+' more turn'+(B.wpCd>1?'s':''):'todavía contesta: '+B.wpCd+' turno'+(B.wpCd>1?'s':'')+' más'):(en?'Answer it in words':'Responderle con palabras'),v:'kywp',dis:cd}}
+function kyWpOpt(en){const cd=B.wpCd>0;return{m:'Wewpin',g:cd?(en?'it is still answering: '+B.wpCd+' more turn'+(B.wpCd>1?'s':''):'todavía contesta: '+B.wpCd+' turno'+(B.wpCd>1?'s':'')+' más'):(en?'Answer it in words':'Responderle con palabras'),v:'kywp',dis:cd}}
 function kyWeupin(){const en=S.gloss==='en',bo=aliveE().find(e=>ET[e.t].boss&&e.hp>0),back=()=>B.actor==='pt'?kyLiwenMenu():battleMenu();if(!bo)return back();
   if(bo.t==='langum'){B.wpCd=2;return say([L('Kallfüray','Dungulayay tañi pichikeche.','…','…'),N('Le contestas, pero no te oye. Su juramento no es contigo: es con ella misma, con sus hijos.','You answer her, but she does not hear you. Her oath is not with you: it is with herself, with her children.')],enemyPhase)}
   const W=KY_WP[bo.t]||KY_WP._,h=!!S.hints,spk=B.actor==='pt'?B.pt.name:S.name;
@@ -116,7 +116,7 @@ function kyHelp(){const back=()=>B.actor==='pt'?kyLiwenMenu():battleMenu(),pt=B.
     N('«Amutunge» es tu palabra: a los que caminan los empuja el doble. «Ütrüftun» es la de '+pt+': a los que vuelan les pega el doble y los baja al suelo.','«Amutunge» is your word: those that walk it pushes back twice as hard. «Ütrüftun» is '+pt+'\'s: those that fly it hits twice as hard, and brings them down.'),
     N('«Trawün»: hablan juntos y usan los dos turnos. Eliges el verbo, y la terminación dice quiénes: -yu, los dos; -iñ, todo el lof (tres o más, una vez por pelea).','«Trawün»: you speak together and use both turns. You choose the verb, and the ending says who: -yu, the two of you; -iñ, the whole lof (three or more, once per fight).'),
     N('«Newen» es lo que aprendieron, y el newen es de los dos. Tú: Kimün (-ke-, -le-) y Femayu (-a-, una promesa). '+pt+': su canto (Ülkantun) y el clima (-pe).','«Newen» is what you have learned, and the newen belongs to both of you. You: Kimün (-ke-, -le-) and Femayu (-a-, a promise). '+pt+': her song (Ülkantun) and the weather (-pe).'),
-    N('«Weupin», solo con los jefes: el jefe dice algo en mapudungun. Contéstale bien, por ti mismo, y se le cae la guardia.','«Weupin», only with bosses: the boss says something in Mapudungun. Answer it rightly, for yourself, and its guard drops.')],back)}
+    N('«Wewpin», solo con los jefes: el jefe dice algo en mapudungun. Contéstale bien, por ti mismo, y se le cae la guardia.','«Wewpin», only with bosses: the boss says something in Mapudungun. Answer it rightly, for yourself, and its guard drops.')],back)}
 
 /* the first fight with Liwen, told for the new menus */
 {const _ts=kyTutStep;kyTutStep=function(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,es,en);

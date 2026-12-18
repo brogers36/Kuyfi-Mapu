@@ -14,7 +14,7 @@
               promises: ülkantuayu, kelluaeyu, kelluaen (2) · Lawentun (2)
      Estados  the orders that change what a wekufü does: umawtu- sleep, llüka- fear, lef- run off, nagtu- come down,
               trana- fall, trafo- break, wütre- cold, tripa- come out, ñam- vanish... (-nge/-mu/-mün, -kil- for "don't")
-              Weupin (bosses) · Kimün (-ke- -le-, +1 newen) · kintuyu (find the hidden · 1) · awkantuyu (distract · 1)
+              Wewpin (bosses) · Kimün (-ke- -le-, +1 newen) · kintuyu (find the hidden · 1) · awkantuyu (distract · 1)
      Llamar   the lof, -iñ (once per fight) · the weather, -pe (Liwen)
      Cosas    items, the trutruka
    Alone (before Liwen, when she falls, where the party splits) the same five, with -chi ("let me...") in place of -yu.
@@ -72,7 +72,7 @@ function kmHeal(en){const F=S.flags||{},o=[],pt=kmPt();
   if(F.lawW)o.push(kmOpt('Lawentuwün',en?'heal yourself whole (each use heals less) · 1 newen':'sanarte entero (cada vez sana menos) · 1 newen','sp_laww',kmSp(1,en)));
   return o}
 function kmState(en){const F=S.flags||{},o=[],pt=kmPt();
-  if(typeof kyWpBoss==='function'&&kyWpBoss()){const w=kyWpOpt(en);o.push(Object.assign(w,{m:'Weupin',g:w.dis?w.g:(en?'answer the boss in words: its guard drops two rounds · +1 newen':'contéstale al jefe con palabras: se le cae la guardia dos rondas · +1 newen')}))}
+  if(typeof kyWpBoss==='function'&&kyWpBoss()){const w=kyWpOpt(en);o.push(Object.assign(w,{m:'Wewpin',g:w.dis?w.g:(en?'answer the boss in words: its guard drops two rounds · +1 newen':'contéstale al jefe con palabras: se le cae la guardia dos rondas · +1 newen')}))}
   if(F.kimke)o.push(kmOpt('Kimün',F.ky_le?(en?'say its habit (-ke-) or what it is doing (-le-) · +1 newen':'di su costumbre (-ke-) o lo que hace ahora (-le-) · +1 newen'):(en?'say its habit (-ke-): its blows land at half · +1 newen':'di su costumbre (-ke-): sus golpes llegan a la mitad · +1 newen'),'kim'));
   if(pt){o.push(kmVerb('kintu',en));o.push(kmVerb('awkantu',en))}
   else if(F.ky_open){o.push(kmVerb('kintu',en));o.push(kmVerb('awkantu',en));o.push(kmVerb('wirarü',en))}
@@ -123,7 +123,7 @@ function kmTop(){const en=S.gloss==='en',pt=kmPt();B.cursor=null;B.kmCat=null;if
   if(B.lanBoon)o.push({m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this round only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo esta ronda)',v:'ww'});
   o.push({m:en?'Attack':'Atacar',g:en?'damage: your blow, '+(pt?B.pt.name+'\'s stone, together...':'-chi, newen...'):'daño: tu golpe, '+(pt?'la piedra de '+B.pt.name+', juntos...':'-chi, newen...'),v:'c_atk'});
   o.push({m:en?'Heal':'Curar',g:en?'life and cover: songs, protection, medicine':'vida y protección: cantos, cubrirse, remedio',v:'c_heal',dis:!n('heal')});
-  o.push({m:en?'States':'Estados',g:(typeof kyWpBoss==='function'&&kyWpBoss()?'Weupin · ':'')+(en?'sleep, fear, run off, come down... (orders give newen)':'dormir, miedo, huir, bajar... (las órdenes dan newen)'),v:'c_st'});
+  o.push({m:en?'States':'Estados',g:(typeof kyWpBoss==='function'&&kyWpBoss()?'Wewpin · ':'')+(en?'sleep, fear, run off, come down... (orders give newen)':'dormir, miedo, huir, bajar... (las órdenes dan newen)'),v:'c_st'});
   if(n('call'))o.push({m:en?'Call':'Llamar',g:en?'the lof (-iñ), the weather (-pe)':'el lof (-iñ), el clima (-pe)',v:'c_call'});
   o.push({m:en?'Items':'Cosas',g:(en?'what you carry':'lo que llevas')+(S.gear.trutruka?(en?', the trutruka':', la trutruka'):''),v:'i'});
   if(!(B.o.boss||B.o.mini))o.push({m:en?'Run':'Huir',g:'Lef',v:'r'});

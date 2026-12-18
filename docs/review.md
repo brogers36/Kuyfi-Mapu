@@ -1002,3 +1002,8 @@ Story text added in Spanish/English only: the bridge at the first form («Todav�
 ## Brandon's corrections (Dec 18)
 - Liwen on the plain: «Tromü mapu... Kallfüray lleglay petu.» (was «petu llegulay»).
 - Kuku on the metro platform: «Fey ta Ngoymatulfe ürke, fey ta chi tati.» (Así que ese es Ngoymatulfe. Es ese mismo.) (was «Fey ta Ngoymatulfe. Fey kisu.»).
+
+## Dec 18 · Wewpin with Ngoymatulfe in Santiago (ng_ad1-3, ng_wound)
+- Challenge (Brandon): «Kim mapudungukelaymi.» · answer (Brandon): «Kim mapudunguken llemay.»
+- Wrong options (mine, please check): «Kim mapudungukelan.» (No sé hablar mapudungun) · «Kim mapudungukey.» (Sabe hablar mapudungun)
+- Menu label Weupin → Wewpin everywhere (Brandon).
