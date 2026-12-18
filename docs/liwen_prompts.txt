@@ -1,0 +1,35 @@
+1. battle_liwen.png · attach ref_battle_format.png, liwen_now_battle.png
+
+Draw a battle sprite sheet of a new character in the exact layout, poses, size and finish of the first image (ref_battle_format.png).
+
+WHO: Liwen, a Mapuche girl of about twelve from a rural lof seventy years ago. Her own face: round and soft, warm brown skin, dark calm eyes, a small nose, a quiet half-smile; she looks kind and stubborn. Her hair is NOT loose: two long black braids over her shoulders, each tied at the end with teal wool. She wears exactly the clothes of the second image: a black dress to below the knee, a woven teal trarilonko (headband) with a white pattern, a woven teal belt with white diamonds, dark leggings and brown boots. No other colours, no jewellery.
+
+Same pixel-art finish as the first image: dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur.
+
+LAYOUT (copy the first image): one row of four poses, all facing LEFT, same scale, feet on the same ground line:
+1. ready: fists up, weight forward;
+2. strike: one fist thrown forward to the left;
+3. call: both arms raised high, mouth open, singing out;
+4. hurt: knocked back, eyes shut, one foot off the ground.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no borders, nothing touching the image edge.
+
+The girl in the first image is someone else: take only the poses, the layout and the size from her, never her face or her loose hair. The second image (liwen_now_battle.png) shows only Liwen's clothes and colours; her face and braids are described above.
+
+2. ow_liwen.png · attach ref_walk_format.png, liwen_now_walk.png
+
+Draw an overworld walking sprite sheet of a new character in the exact layout, size and finish of the first image (ref_walk_format.png).
+
+WHO: Liwen, a Mapuche girl of about twelve from a rural lof seventy years ago. Her own face: round and soft, warm brown skin, dark calm eyes, a small nose, a quiet half-smile; she looks kind and stubborn. Her hair is NOT loose: two long black braids over her shoulders, each tied at the end with teal wool. She wears exactly the clothes of the second image: a black dress to below the knee, a woven teal trarilonko (headband) with a white pattern, a woven teal belt with white diamonds, dark leggings and brown boots. No other colours, no jewellery.
+
+Same pixel-art finish as the first image: dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur.
+
+LAYOUT (copy the first image): 12 frames, 4 columns x 3 rows of equal cells.
+Row 1: walking TOWARD the viewer (front view), 4 frames: stand, step, stand, other step.
+Row 2: walking to the LEFT (side view), 4 frames.
+Row 3: walking AWAY from the viewer (back view: the two braids hang down her back), 4 frames.
+All twelve frames at the same scale, standing on the same ground line in each row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no borders, nothing touching the image edge.
+
+The girl in the first image is someone else: take only the layout and the size from her, never her face or her loose hair. The second image (liwen_now_walk.png) shows only Liwen's clothes and colours.

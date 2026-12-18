@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='dcbc581-202612180814';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='83de6d4-202612180936';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -19317,6 +19317,11 @@ function kyCrownKuku(){say([L('Kuku','Allküfiñ.','Los oigo.','I hear them.'),
 /* MAESTRO: from Rimü II on, the checkpoints include the old pewen (Ayün's cord), now part of the story */
 setTimeout(()=>{try{MSET.kypewen=s=>{for(const f of ['kr_follow','mys5','kr_pewen_done'])s.flags[f]=1};
   for(const c of MCHK)if(/Kuyfi · (Rimü II|Remolino|Final)/.test(c.m)&&c.set&&c.set.indexOf('kypewen')<0)c.set=c.set.concat(['kyayun','kypewen'])}catch(e){}},0);   // MSET and MCHK are declared after this file (kuymaster.js)
+/* the explanations of the endings, built before the hero is known ("-n: yo, solo", "tú solo", "sigues solo"): turned
+   feminine for a heroine where they are shown, in dialogue and in menus */
+function kyFemEs(s){return typeof s==='string'&&S&&S.fem?s.replace(/\b(tú|yo,?|sigues|eres tú|vas) solo\b/gi,'$1 sola'):s}
+{const _g=G;G=function(o){return kyFemEs(_g.apply(this,arguments))}}
+{const _s=say;say=function(ls,cb){if(S&&S.fem&&Array.isArray(ls))ls=ls.map(l=>l&&typeof l.es==='string'&&/ solo\b/.test(l.es)?Object.assign({},l,{es:kyFemEs(l.es)}):l);return _s.call(this,ls,cb)}}
 
 /* ============================================================
    The master copy's list (Dec 12): everything built has a checkpoint, and Kuyfi's are all together.
