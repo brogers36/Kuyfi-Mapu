@@ -90,3 +90,6 @@ Left for Brandon: eddy before -a- is taught (13), the thin post-game (14), the M
 - Liwen (the pull) and the kuku (the passage, the spiral) tumble through time (kyTumbleWho): stand-in from their 2x battle poses until tumble_liwen / tumble_kuku come (docs/Kuyfi_Mapu_Liwen_kuku_tumble_Gemini.docx). The hero tumbles in the passage too.
 - Gemini's tumble_liwen and tumble_kuku sheets wired (kuyfi_sprites.py; magenta defringed).
 - The kuku's leaving in the end spiral (kyKukuLeave): holds the hero's wrist, lets go (gold burst), rises singing into the crown's gold with motes and notes trailing, melts into the light.
+- Time overlays drawn on a 2x canvas; in the passage the hero and kuku are at their art's own size on a dark halo.
+- Passage hits cost 20% of max life (red flash, -N, life bar); at 0 the kuku holds you up and the song restarts with full life; you arrive with what is left.
+- ilu_kuku_reveal (Millaray, Lienkura): the trapelakucha drawn on the back was removed (cloned over from the hair/shawl beside it).

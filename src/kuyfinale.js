@@ -161,7 +161,7 @@ function kfPresent(){const F=S.flags,n=nm();
 function kfArrive(r){const F=S.flags;F.ky_pass=1;F.ky_pass_hits=r&&r.hits||0;persist();
   loadMap('kf_stgo',17,3,true);P.dir='down';
   setTimeout(()=>say([{...N('Salen del túnel a una calle de Santiago. Es Santiago, pero no es el de hoy: las torres son más altas, los letreros brillan en blanco, sin palabras, y la gente camina rápido, callada, sin mirarse.','You come out of the tunnel onto a street in Santiago. It is Santiago, but not the Santiago of today: the towers are taller, the signs glow white with no words on them, and people walk fast, silent, not looking at each other.'),fx:()=>kzPan('ilu_future_street')},
-    N(r&&r.hits<=2?'Tu kuku tiene la voz gastada de tanto cantar, pero no te dejó caer ni una vez.':'Tu kuku tiene la voz gastada de tanto cantar. Te alcanzaron varias veces, pero su canto te mantuvo entero.',r&&r.hits<=2?'Your kuku\'s voice is worn from so much singing, but she did not let you fall once.':'Your kuku\'s voice is worn from so much singing. Several things reached you, but her song kept you whole.'),
+    N(r&&r.hits<=2?'Tu kuku tiene la voz gastada de tanto cantar, pero no te dejó caer ni una vez.':'Tu kuku tiene la voz gastada de tanto cantar. Te alcanzaron varias veces, y llegas '+(S.fem?'herida':'herido')+', pero su canto te sostuvo.',r&&r.hits<=2?'Your kuku\'s voice is worn from so much singing, but she did not let you fall once.':'Your kuku\'s voice is worn from so much singing. Several things reached you, and you arrive hurt, but her song held you up.'),
     L('Kuku','Faw müley.','Aquí está.','It is here.'),
     N('Muy arriba, sobre las torres, un anillo de niebla violeta gira despacio, enorme. Algo, adentro, los está mirando.','High above, over the towers, a ring of violet fog turns slowly, enormous. Something inside it is watching you.'),
     N('Y baja. Se posa en medio de la plaza, a unos pasos, y todos los letreros se encienden a la vez.','And it comes down. It settles in the middle of the plaza, a few steps away, and every sign lights up at once.'),
@@ -180,9 +180,9 @@ MAPS.kf_stgo=Object.assign({},MAPS.s_plaza,{name:'Santiago · ka antü',g:{es:'S
 /* ---------------- the overlay: the pull (a short scene) and the passage (the dodge) ---------------- */
 function kfOverlay(kind,done){
   const cvG=document.getElementById('cv'),rc=cvG.getBoundingClientRect(),W=LW,H=LH;
-  const ov=document.createElement('canvas');ov.width=W;ov.height=H;ov.id='kfov';
+  const ov=document.createElement('canvas');ov.width=W*2;ov.height=H*2;ov.id='kfov';   // Dec 18 (Brandon: clearer sprites): drawn at twice the detail, the same coordinates
   ov.style.cssText='position:fixed;left:'+rc.left+'px;top:'+rc.top+'px;width:'+rc.width+'px;height:'+rc.height+'px;image-rendering:pixelated;z-index:9000;touch-action:none';
-  document.body.appendChild(ov);const c=ov.getContext('2d');c.imageSmoothingEnabled=false;
+  document.body.appendChild(ov);const c=ov.getContext('2d');c.scale(2,2);c.imageSmoothingEnabled=false;
   const en=S.gloss==='en',hints=!!S.hints;
   const sk=document.createElement('button');sk.textContent=en?'Skip ▶':'Saltar ▶';
   sk.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9001;padding:8px 14px;font:600 14px sans-serif;color:#f3ead2;background:rgba(0,0,0,.55);border:1px solid rgba(243,234,210,.5);border-radius:6px;opacity:.7';
@@ -262,7 +262,14 @@ function kfOverlay(kind,done){
       else hz.push({k:'thread',x:Math.max(20,Math.min(W-20,px+(Math.random()-.5)*50)),y:side==='up'?-70:H+70,vx:0,vy:side==='up'?sp*1.5:-sp*1.5,len:64,vert:1})}
     else if(r<.8){/* a broken ring spinning in */const o={k:'ring',a:0};if(side==='left'){o.x=-12;o.y=py;o.vx=sp;o.vy=0}else if(side==='right'){o.x=W+12;o.y=py;o.vx=-sp;o.vy=0}else if(side==='up'){o.x=px;o.y=-12;o.vx=0;o.vy=sp}else{o.x=px;o.y=H+12;o.vx=0;o.vy=-sp}hz.push(o)}
     else{/* a hollow that pulls */hz.push({k:'hollow',x:side==='left'?10:side==='right'?W-10:px,y:side==='up'?10:side==='down'?H-30:py,life:200})}}
+  /* Dec 18 (Brandon): a hit costs a fifth of your newen of life; at none, the kuku holds you up and starts her song again */
+  const pops=[];let failT=0,hurtT=0;
+  function kfHurt(){hits++;inv=50;flash=12;hurtT=16;const d=Math.max(1,Math.round(maxHP()*.2));S.hp=Math.max(0,S.hp-d);pops.push({x:px,y:py-16,l:45,s:'-'+d});try{sfx('bad')}catch(e){}
+    if(S.hp<=0){failT=150;hz.length=0;warn=null}}
   (function loop(){if(fin)return;t++;bg();
+    if(failT>0){failT--;c.fillStyle='rgba(40,0,10,'+Math.min(.6,failT/150)+')';c.fillRect(0,0,W,H);if(!kyTumble(c,W/2,H/2-10,t,{phase:0,s:.5}))spr(heroC,W/2,H/2-10);
+      cap(en?'It hit you too many times. Your kuku holds you up and starts her song again.':'Te alcanzó demasiadas veces. Tu kuku te sostiene y vuelve a empezar su canto.','','#ffd0c0');
+      if(failT===0){S.hp=maxHP();t=0;next=90;px=W/2;py=H/2;inv=60}requestAnimationFrame(loop);return}
     /* move */const spd=1.7;let dx=(held.right?1:0)-(held.left?1:0),dy=(held.down?1:0)-(held.up?1:0);
     if(ptr){const ax=ptr.x-px,ay=ptr.y-py,d=Math.hypot(ax,ay);if(d>2){dx=ax/d;dy=ay/d}}
     px=Math.max(18,Math.min(W-18,px+dx*spd));py=Math.max(18,Math.min(H-44,py+dy*spd));
@@ -274,26 +281,32 @@ function kfOverlay(kind,done){
     /* the hazards */
     for(const h of hz){if(h.dead)continue;
       if(h.k==='thread'&&TT){h.x+=h.vx;h.y+=h.vy;const im=TT[1];c.save();c.translate(h.x,h.y);if(h.vert)c.rotate(Math.PI/2);c.scale(1.6,1.6);c.drawImage(im,-im.width/2,-im.height/2+Math.sin(t/5)*2);c.restore();
-        const hit=h.vert?Math.abs(px-h.x)<7&&Math.abs(py-h.y)<h.len/2:Math.abs(py-h.y)<7&&Math.abs(px-h.x)<h.len/2;if(hit&&!inv){hits++;inv=50;flash=12;h.dead=1}
+        const hit=h.vert?Math.abs(px-h.x)<7&&Math.abs(py-h.y)<h.len/2:Math.abs(py-h.y)<7&&Math.abs(px-h.x)<h.len/2;if(hit&&!inv){kfHurt();h.dead=1}
         if(h.x<-120||h.x>W+120||h.y<-120||h.y>H+120)h.dead=1}
       else if(h.k==='thread'){h.x+=h.vx;h.y+=h.vy;c.strokeStyle='#b8b4c8';c.lineWidth=3;c.beginPath();
         if(h.vert){for(let i=0;i<=8;i++){const yy=h.y-h.len/2+i*h.len/8,xx=h.x+Math.sin(i+t/4)*4;i?c.lineTo(xx,yy):c.moveTo(xx,yy)}}else{for(let i=0;i<=8;i++){const xx=h.x-h.len/2+i*h.len/8,yy=h.y+Math.sin(i+t/4)*4;i?c.lineTo(xx,yy):c.moveTo(xx,yy)}}c.stroke();
-        const hit=h.vert?Math.abs(px-h.x)<7&&Math.abs(py-h.y)<h.len/2:Math.abs(py-h.y)<7&&Math.abs(px-h.x)<h.len/2;if(hit&&!inv){hits++;inv=50;flash=12;h.dead=1}
+        const hit=h.vert?Math.abs(px-h.x)<7&&Math.abs(py-h.y)<h.len/2:Math.abs(py-h.y)<7&&Math.abs(px-h.x)<h.len/2;if(hit&&!inv){kfHurt();h.dead=1}
         if(h.x<-120||h.x>W+120||h.y<-120||h.y>H+120)h.dead=1}
       else if(h.k==='ring'&&TT){h.x+=h.vx;h.y+=h.vy;h.a+=.15;c.save();c.translate(h.x,h.y);c.rotate(h.a);c.drawImage(TT[0],-TT[0].width/2,-TT[0].height/2);c.restore();
-        if(Math.hypot(px-h.x,py-h.y)<13&&!inv){hits++;inv=50;flash=12;h.dead=1}if(h.x<-30||h.x>W+30||h.y<-30||h.y>H+30)h.dead=1}
+        if(Math.hypot(px-h.x,py-h.y)<13&&!inv){kfHurt();h.dead=1}if(h.x<-30||h.x>W+30||h.y<-30||h.y>H+30)h.dead=1}
       else if(h.k==='ring'){h.x+=h.vx;h.y+=h.vy;h.a+=.15;c.save();c.translate(h.x,h.y);c.rotate(h.a);c.strokeStyle='#6a5a48';c.lineWidth=4;c.beginPath();c.arc(0,0,9,0,4.4);c.stroke();c.strokeStyle='#b090ff';c.lineWidth=1;c.beginPath();c.arc(0,0,9,0,4.4);c.stroke();c.restore();
-        if(Math.hypot(px-h.x,py-h.y)<13&&!inv){hits++;inv=50;flash=12;h.dead=1}if(h.x<-30||h.x>W+30||h.y<-30||h.y>H+30)h.dead=1}
+        if(Math.hypot(px-h.x,py-h.y)<13&&!inv){kfHurt();h.dead=1}if(h.x<-30||h.x>W+30||h.y<-30||h.y>H+30)h.dead=1}
       else{h.life--;const ax=px-h.x,ay=py-h.y,d=Math.hypot(ax,ay)||1;h.x+=ax/d*.55;h.y+=ay/d*.55;const r=8+Math.sin(t/6)*2;
         if(TT){const im=TT[2],k=(r+4)/(im.width/2);c.save();c.translate(h.x,h.y);c.rotate(t/20);c.scale(k,k);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}else{
         c.fillStyle='rgba(90,90,110,.8)';c.beginPath();c.arc(h.x,h.y,r+4,0,6.283);c.fill();c.fillStyle='#0a0810';c.beginPath();c.arc(h.x,h.y,r-2,0,6.283);c.fill();}
-        if(d<12&&!inv){hits++;inv=50;flash=12;h.dead=1}if(h.life<=0)h.dead=1}}
+        if(d<12&&!inv){kfHurt();h.dead=1}if(h.life<=0)h.dead=1}}
     /* the two of you, and her song around you */
     if(inv>0)inv--;const sh=.25+.15*Math.sin(t/8)+(flash>0?.4:0);if(flash>0)flash--;
     c.strokeStyle='rgba(255,232,150,'+sh+')';c.lineWidth=1;for(let i=0;i<3;i++){c.beginPath();c.arc(px,py,14+i*4+Math.sin(t/7+i)*2,0,6.283);c.stroke()}
-    {const al=inv%10>4?.5:1;   // Dec 18 (Brandon): in the passage the two of them fall through it, not stand in it: the hero steadied, the kuku singing
-      if(!kyTumble(c,px-6,py,t,{phase:2,s:.42,a:al,rot:Math.sin(t/50)*.15}))spr(heroC,px-5,py,al);
-      if(!kyTumbleWho(c,'kuku',px+12,py+3,t+23,{phase:2,pose:2,s:.42,a:al,rot:Math.sin(t/43+1)*.18}))spr(kukuC,px+8,py+2,al)}
+    {const al=inv%10>4?.5:1;   // Dec 18 (Brandon): in the passage the two of them fall through it, the hero steadied, the kuku singing; drawn at their art's own size (s .5 on the 2x canvas) on a dark halo so they read against the tunnel
+      {const g=c.createRadialGradient(px+3,py,4,px+3,py,34);g.addColorStop(0,'rgba(8,4,18,.62)');g.addColorStop(1,'rgba(8,4,18,0)');c.fillStyle=g;c.fillRect(px-34,py-34,68,68)}
+      if(hurtT>0){hurtT--;c.fillStyle='rgba(255,60,60,'+(hurtT/16*.35)+')';c.fillRect(0,0,W,H)}
+      if(!kyTumble(c,px-7,py,t,{phase:2,s:.5,a:al,rot:Math.sin(t/50)*.15}))spr(heroC,px-5,py,al);
+      if(!kyTumbleWho(c,'kuku',px+13,py+3,t+23,{phase:2,pose:2,s:.5,a:al,rot:Math.sin(t/43+1)*.18}))spr(kukuC,px+8,py+2,al)}
+    /* the blows: what each one took, and your life */
+    c.save();c.font='bold 10px sans-serif';c.textAlign='center';for(const q of pops){if(q.l<=0)continue;q.l--;q.y-=.4;c.fillStyle='rgba(255,90,90,'+Math.min(1,q.l/20)+')';c.fillText(q.s,q.x,q.y)}c.restore();
+    {const bw=70,bx=W-bw-8,by=6,f=Math.max(0,S.hp/maxHP());c.fillStyle='rgba(0,0,0,.55)';c.fillRect(bx-2,by-2,bw+4,9);c.fillStyle='#3a1418';c.fillRect(bx,by,bw,5);c.fillStyle=f>.4?'#60d080':f>.2?'#e0c050':'#e05050';c.fillRect(bx,by,Math.round(bw*f),5);
+      c.save();c.font='8px sans-serif';c.textAlign='right';c.fillStyle='#fff4d8';c.fillText(S.hp+'/'+maxHP(),bx-4,by+5);c.restore()}
     /* the song meter and her calls */
     const left=Math.max(0,Math.ceil((DUR-t)/60));c.save();c.font='bold 9px sans-serif';c.fillStyle='#fff4d8';c.fillText((en?'Kuku\'s song':'El canto de la kuku')+' · '+left+'s',6,12);c.restore();
     if(warn){const s=SIDES[warn.side];cap('Kuku: «'+s[0]+'»',hints?s[1]:'','#ffe890')}else cap(en?'Move with the arrows, or drag.':'Muévete con las flechas, o arrastrando.');
