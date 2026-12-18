@@ -960,3 +960,24 @@ The gathering, Ñamlu antü (three forms: past, present, future), the -afu- ques
 | Kura pifilka | Pifilka de piedra | Stone pifilka | the reward that replaces the piwke: the gathering's whistle; in Newen, the blows each wekufü took in the last round land again (2 newen, once per fight). **Name it differently if you like: the eight spirits' pifilka already exists** |
 | Afwey tañi rakin | Mi cuenta ya terminó | My counting is already over | Antüray's last stone |
 | Kiñe antü yefi ti Ngoymatulfe. Ka pu antü yeafi. | El olvido se llevó un día. Se llevará otros días también. | The forgetting took a day. It will take other days too. | the eighth carving; **yefi / yeafi?** |
+
+
+## Secret bosses' Weupin, and two fixes (Dec 18)
+Each secret boss now says its own line in Weupin; the right answer is in 1st person, the wrong ones are another person or the claim agreed with. All forms are mine: please check.
+| boss | it says | right answer | wrong answers |
+|---|---|---|---|
+| Fütra kürüf | Amutuaymi (te vas a ir) | Amutulayan | Amutuan · Amutulayaymi |
+| Fütra llüfkeñ | Pelayaymi (no vas a ver) | Pean | Pelayan · Peaymi |
+| Fütra aliwen | Kimlaymi (no sabes) | Kimün | Kimlan · Kimi |
+| Fütra kilkil | Umawtuleymi (estás dormido) | Umawtulelan | Umawtulen · Umawtulelaymi |
+| Kurü trapial | Ñamaymi (te vas a perder) | Ñamlayan | Ñaman · Ñamlayaymi |
+| Fütra koypu | Kom ifiñ tami dungun (me comí todas tus palabras) | Ilaymi | Ilan · Imi |
+| Fütra pinda | Lefkelaymi (no eres rápido) | Lefken | Lefkelan · Lefkey |
+| Fütra dewü | Kom iafiñ tami kachilla (me voy a comer todo tu trigo) | Ilayaymi | Ilayan · Iaymi |
+| Fütra mañke | Puwlayaymi (no vas a llegar) | Puwan | Puwlayan · Puwaymi |
+| Fütra ngürü | Koylatuymi (mentiste) | Koylatulan | Koylatun · Koylatulaymi |
+| Fütra püdü | Kintulaymi (no buscas) | Kintun | Kintulan · Kintuy |
+
+Fixes from your note (kintu is 'look for'; 'hide' is ellkawün):
+- The fox: «Weñefe ngürü! Kintuyu: ellkawi.» (was «Kintuyu: se esconde»). **ellkawi, or another form for 'it hides'?**
+- Fütra püdü's habit was «Tapül mew llükakey» glossed 'among the leaves it usually hides' (llüka- is 'be afraid'): now «Tapül mew ellkawkey».

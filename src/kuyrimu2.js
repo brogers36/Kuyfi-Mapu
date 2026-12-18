@@ -29,7 +29,7 @@ Object.assign(ET,{
   fnguru:{name:'Fütra ngürü',hp:270,atk:13,xp:320,gold:[140,140],boss:true,bs:92,secret:1,spres:1},
   fpudu:{name:'Fütra püdü',hp:290,atk:14,xp:320,gold:[140,140],boss:true,bs:96,secret:1,spres:1,hide:1}});
 Object.assign(KY_HABIT,{fnguru:{r:'koyla',pre:'Epew mew ',es:'En los epew suele mentir.',en:'In the epew it usually lies.'},
-  fpudu:{r:'llüka',pre:'Tapül mew ',es:'Entre las hojas suele esconderse.',en:'Among the leaves it usually hides.'}});
+  fpudu:{r:'ellkaw',pre:'Tapül mew ',es:'Entre las hojas suele esconderse.',en:'Among the leaves it usually hides.'}});
 {const _act=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){const pt=B.pt;
   if(e.t==='fnguru'){e.kt=(e.kt||0)+1;
     if(e.kt%3===0){const sp=S.sp||0;if(sp>0)S.sp=sp-1;e.parry=1;

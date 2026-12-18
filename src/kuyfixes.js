@@ -79,3 +79,19 @@ ET.kp_am.atk=4;
   if(now&&!was&&S.save&&!(MAPS[S.save.map]&&MAPS[S.save.map].region==='eddy')){F.ed_save0=S.save;S.save={map:'ed_lof',x:15,y:8};persist()}
   if(was&&!now&&F.ed_save0&&S.save&&MAPS[S.save.map]&&MAPS[S.save.map].region==='eddy'){S.save=F.ed_save0;F.ed_save0=null;persist()}
   return r}}
+
+/* ---------- Weupin for the secret bosses (Dec 18): each says its own thing; answer it for yourself, in the right person ----------
+   pattern as KY_WP: c = what it says to you, a = the answer, w = a different person and the claim agreed with. Forms for Brandon: docs/review.md */
+const WP=(c,ce,cn,a,ae,an,w1,w1e,w1n,w2,w2e,w2n)=>({c,ce:[ce,cn],a,w:[w1,w2],g:{[a]:[ae,an],[w1]:[w1e,w1n],[w2]:[w2e,w2n]}});
+Object.assign(KY_WP,{
+  fkuruf:WP('Amutuaymi.','Te vas a ir.','You will leave.','Amutulayan.','No me voy a ir.','I will not leave.','Amutuan.','Me voy a ir.','I will leave.','Amutulayaymi.','No te vas a ir.','You will not leave.'),
+  fllufken:WP('Pelayaymi.','No vas a ver.','You will not see.','Pean.','Voy a ver.','I will see.','Pelayan.','No voy a ver.','I will not see.','Peaymi.','Vas a ver.','You will see.'),
+  faliwen:WP('Kimlaymi.','No sabes.','You do not know.','Kimün.','Sé.','I know.','Kimlan.','No sé.','I do not know.','Kimi.','Sabe.','He/she knows.'),
+  fkilkil:WP('Umawtuleymi.','Estás dormido.','You are asleep.','Umawtulelan.','No estoy dormido.','I am not asleep.','Umawtulen.','Estoy dormido.','I am asleep.','Umawtulelaymi.','No estás dormido.','You are not asleep.'),
+  ktrapial:WP('Ñamaymi.','Te vas a perder.','You will be lost.','Ñamlayan.','No me voy a perder.','I will not be lost.','Ñaman.','Me voy a perder.','I will be lost.','Ñamlayaymi.','No te vas a perder.','You will not be lost.'),
+  fkoypu:WP('Kom ifiñ tami dungun.','Me comí todas tus palabras.','I ate all your words.','Ilaymi.','No te las comiste.','You did not eat them.','Ilan.','No me las comí.','I did not eat them.','Imi.','Te las comiste.','You ate them.'),
+  fpinda:WP('Lefkelaymi.','No eres rápido.','You are not quick.','Lefken.','Soy rápido.','I am quick.','Lefkelan.','No soy rápido.','I am not quick.','Lefkey.','Es rápido.','He/she is quick.'),
+  fdewu:WP('Kom iafiñ tami kachilla.','Me voy a comer todo tu trigo.','I will eat all your wheat.','Ilayaymi.','No te lo vas a comer.','You will not eat it.','Ilayan.','No me lo voy a comer.','I will not eat it.','Iaymi.','Te lo vas a comer.','You will eat it.'),
+  fmanke:WP('Puwlayaymi.','No vas a llegar.','You will not get there.','Puwan.','Voy a llegar.','I will get there.','Puwlayan.','No voy a llegar.','I will not get there.','Puwaymi.','Vas a llegar.','You will get there.'),
+  fnguru:WP('Koylatuymi.','Mentiste.','You lied.','Koylatulan.','No mentí.','I did not lie.','Koylatun.','Mentí.','I lied.','Koylatulaymi.','No mentiste.','You did not lie.'),
+  fpudu:WP('Kintulaymi.','No buscas.','You do not look.','Kintun.','Busco.','I look.','Kintulan.','No busco.','I do not look.','Kintuy.','Busca.','He/she looks.')});

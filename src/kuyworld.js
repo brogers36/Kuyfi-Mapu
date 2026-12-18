@@ -100,7 +100,7 @@ kyMap('kd2',Object.assign({},KYD,{name:'Ifünche ñi lolo · 2',g:{es:'La cueva 
   ents:[{kind:'enemy',x:5,y:2,party:['piretrewa','piretrewa','tromu']},{kind:'enemy',x:12,y:8,party:['kuruf','kilkil']},
     {id:'kymini2',kind:'enemy',x:16,y:3,party:['ngurufe'],fixed:1,mini:1,flag:'kymini2',
      pre:[N('Entre la paja y la lana robada duerme un zorro negro, flaco y largo, con un collar de hilos de todos los colores. Abre un ojo amarillo: ¡el zorro ladrón!','Among the straw and the stolen wool sleeps a black fox, long and thin, with a collar of threads of every colour. It opens one yellow eye: the thief fox!'),
-       L('Liwen','Weñefe ngürü! Kintuyu: se esconde.','¡El zorro ladrón! Busquémoslo, tú y yo: se esconde.','The thief fox! Let\'s look for it, you and I: it hides.')],post:()=>kyKoloWon()}]}));
+       L('Liwen','Weñefe ngürü! Kintuyu: ellkawi.','¡El zorro ladrón! Busquémoslo, tú y yo: se esconde.','The thief fox! Let\'s look for it, you and I: it hides.')],post:()=>kyKoloWon()}]}));
 kyMap('kd3',Object.assign({},KYD,{name:'Ifünche ñi lolo · 3',g:{es:'La cueva del Ifünche (piso 3)',en:'The Ifünche\'s cave (floor 3)'},
   pz:{kind:'N',tiles:{'17,2':{lab:'pukem',i:0},'3,2':{lab:'pewün',i:1},'10,6':{lab:'walüng',i:2}},hint:N('Pista: otra vez el año en orden: pukem, pewün, walüng.','Hint: the year in order again: pukem, pewün, walüng.')},
   edges:{left:{to:'kd2',x:19,y:3}},stairs:{to:'kd_den',x:8,y:9},chests:{'11,1':'lawen1'},konew:{'18,4':KYK3},
