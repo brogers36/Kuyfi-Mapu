@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='15a35e7-202612180155';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='dcbc581-202612180814';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -15297,7 +15297,7 @@ function kfSong(){const F=S.flags;
           N('Y muy lejos, en otra parte, se oye algo como muchos anillos de piedra que se sueltan a la vez, y muchas voces que alguien arrastra hacia adelante, lejos, lejos.','And very far off, somewhere else, there is a sound like many rings of stone coming loose at once, and many voices being dragged forward, far, far away.'),
           N('Lo último que ves de este lado es a Nawel en la cumbre, con la mano en alto.','The last thing you see on this side is Nawel on the summit, his hand raised.')],()=>{loadMap('kd_deep',2,7,true);
           setTimeout(()=>say([{...N('Aterrizan en un llano gris. No hay lof, ni ruka, ni humo de fogón. Solo niebla que viene y se va, como el tiempo de un día cualquiera.','You land on a grey plain. No lof, no ruka, no hearth smoke. Only fog that comes and goes, like the weather on any day.'),fx:()=>kzPan('ilu_deep')},
-            L('Liwen','Tromü mapu... Kallfüray petu llegulay.','La tierra de la niebla... Kallfüray todavía no ha nacido.','The land of the fog... Kallfüray has not been born yet.')],()=>kyHidePanel()),500)})}))}
+            L('Liwen','Tromü mapu... Kallfüray lleglay petu.','La tierra de la niebla... Kallfüray todavía no ha nacido.','The land of the fog... Kallfüray has not been born yet.')],()=>kyHidePanel()),500)})}))}
 
 /* ---------------- 2. Tromü mapu ---------------- */
 WXT.deep=[['tromu',7],['kuruf',2]];
@@ -16988,7 +16988,7 @@ kmAdd('kf_m1',Object.assign({},kmBase,{name:'Metro · andén',g:{es:'El metro, e
     {id:'kn_ng_wound',kind:'enemy',x:27,y:9,party:['ng_wound'],fixed:1,boss:1,req:'kn3',flag:'kn4',
       pre:[N('Al final del andén, donde empieza el túnel, algo flota un palmo sobre los rieles. Una capucha, dos cuernos, una capa hecha jirones, y en el pecho unas grietas rojas, como una herida que no se ha cerrado. Se aprieta la herida con las manos.','At the end of the platform, where the tunnel begins, something floats a hand\'s breadth above the rails. A hood, two horns, a cloak in rags, and across its chest red cracks, like a wound that has not closed. It is pressing on the wound with its hands.'),
         N('Ya lo viste una vez: por una grieta en el aire, sobre la isla, al final de todo. Flotaba sobre estas mismas torres.','You have seen it once before: through a tear in the air over the island, at the end of everything. It was floating over these same towers.'),
-        L('Kuku','Fey ta Ngoymatulfe. Fey kisu.','Ese es Ngoymatulfe. Él mismo, sin cara prestada.','That is Ngoymatulfe. Itself, with no borrowed face.'),
+        L('Kuku','Fey ta Ngoymatulfe ürke, fey ta chi tati.','Así que ese es Ngoymatulfe. Es ese mismo.','So that is Ngoymatulfe. That is the one.'),
         N('Es el mismo que derrotaste en Ngoyman mapu, el que allá llamaban Ti Fütra Ngoymatulfe. No murió esa vez: retrocedió, herido, y los juramentos lo siguieron alimentando. La herida del pecho es la tuya.','It is the same one you defeated at Ngoyman mapu, the one they called Ti Fütra Ngoymatulfe there. It did not die that time: it drew back, wounded, and the oaths kept feeding it. The wound in its chest is the one you gave it.'),
         {...N('Se da vuelta, despacio, como esa vez. Y abre los ojos.','It turns, slowly, as it did that time. And it opens its eyes.'),fx:()=>knEyes()},
         L('Ngoymatulfe','Ngoymayaymi.','Vas a olvidar.','You will forget.'),

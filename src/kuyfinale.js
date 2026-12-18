@@ -40,7 +40,7 @@ function kfSong(){const F=S.flags;
           N('Y muy lejos, en otra parte, se oye algo como muchos anillos de piedra que se sueltan a la vez, y muchas voces que alguien arrastra hacia adelante, lejos, lejos.','And very far off, somewhere else, there is a sound like many rings of stone coming loose at once, and many voices being dragged forward, far, far away.'),
           N('Lo último que ves de este lado es a Nawel en la cumbre, con la mano en alto.','The last thing you see on this side is Nawel on the summit, his hand raised.')],()=>{loadMap('kd_deep',2,7,true);
           setTimeout(()=>say([{...N('Aterrizan en un llano gris. No hay lof, ni ruka, ni humo de fogón. Solo niebla que viene y se va, como el tiempo de un día cualquiera.','You land on a grey plain. No lof, no ruka, no hearth smoke. Only fog that comes and goes, like the weather on any day.'),fx:()=>kzPan('ilu_deep')},
-            L('Liwen','Tromü mapu... Kallfüray petu llegulay.','La tierra de la niebla... Kallfüray todavía no ha nacido.','The land of the fog... Kallfüray has not been born yet.')],()=>kyHidePanel()),500)})}))}
+            L('Liwen','Tromü mapu... Kallfüray lleglay petu.','La tierra de la niebla... Kallfüray todavía no ha nacido.','The land of the fog... Kallfüray has not been born yet.')],()=>kyHidePanel()),500)})}))}
 
 /* ---------------- 2. Tromü mapu ---------------- */
 WXT.deep=[['tromu',7],['kuruf',2]];

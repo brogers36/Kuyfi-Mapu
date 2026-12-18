@@ -997,3 +997,8 @@ New or changed Mapudungun, **please check**:
 - Liwen on the grey plain of the finale: «Tromü mapu... Kallfüray petu llegulay.» (was «Kuyfi kuyfi...», the name of Kallfüray's own lof; the plain is the map "Tromü mapu").
 - The crown kuku after the end, the choice to go home: «Wiñotuan» (voy a volver) · «Mülekayan faw» (me quedo aquí; the kuku's own words at the crown).
 Story text added in Spanish/English only: the bridge at the first form («Todavía no es Ngoymatulfe... un día una madre le va a prestar la suya»), the crack's wind before the old pewen, the unknown old woman when the coast meeting was skipped, the crown kuku after the end, the whirl after the end.
+
+
+## Brandon's corrections (Dec 18)
+- Liwen on the plain: «Tromü mapu... Kallfüray lleglay petu.» (was «petu llegulay»).
+- Kuku on the metro platform: «Fey ta Ngoymatulfe ürke, fey ta chi tati.» (Así que ese es Ngoymatulfe. Es ese mismo.) (was «Fey ta Ngoymatulfe. Fey kisu.»).
