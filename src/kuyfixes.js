@@ -224,11 +224,25 @@ function kyFemEs(s){return typeof s==='string'&&S&&S.fem?s.replace(/\b(tú|yo,?|
 
 /* Dec 18 (round-3 playtest, balance): the story bosses were measured with two bot players (one that only attacks, one that also
    uses Kimün, Wiño and küpakil-). Several fights were lost even with every answer right. KY_TUNE scales a boss's newen (hp)
-   and its blows (dmg) for the story fights only; the secret bosses keep their numbers. */
-const KY_TUNE={ifunche:{hp:.8},trufken:{hp:.8,dmg:.7},mangin:{hp:.8,dmg:.7},koylatufe:{hp:.75,dmg:.85},fkoypu:{hp:.75,dmg:.85},
-  lupumfe:{hp:.8,dmg:.75},fitrun:{hp:.75,dmg:.85},fllallin:{hp:.7},awkin:{hp:.75,dmg:.9},fdewu:{dmg:.9},fmanke:{hp:.9},fpudu:{hp:.65,dmg:.85}};
+   and its blows (dmg) for the story fights only; the secret Fütra bosses are the optional challenge and keep their numbers
+   (and get no easing after a defeat). */
+const KY_TUNE={ifunche:{hp:.8},trufken:{hp:.75,dmg:.55},mangin:{hp:.8,dmg:.7},koylatufe:{hp:.65,dmg:.65},
+  lupumfe:{hp:.6,dmg:.5},fitrun:{hp:.75,dmg:.85},awkin:{hp:.75,dmg:.9},tw_crown:{},tw_sphere:{}};
 {const _mk=mkEnemy;mkEnemy=function(t){const e=_mk.apply(this,arguments),k=KY_TUNE[t];if(k&&!(S&&S.hm)){if(k.hp){e.hp=e.max=Math.max(1,Math.round(e.max*k.hp))}if(k.dmg)e.am=+((e.am||1)*k.dmg).toFixed(3)}return e}}
 
 /* Dec 18: Liwen's own battle sheet has a strike and a singing pose: she shows them for a moment when she acts */
 for(const [n,k] of [['kmThrow',1],['kmSing',2],['kyCombo',1],['kmPromise',2]]){const f=window[n];if(typeof f!=='function')continue;
   window[n]=function(){if(typeof B!=='undefined'&&B){B.ptPose=k;B.ptPoseT=60}return f.apply(this,arguments)}}
+
+/* Dec 18 (round-3 playtest): a boss that hides (Fütra püdü) could not be found by a player who did not know kintuyu: the first
+   time a boss is hidden on your turn, a hint names it */
+{const _t=kcTop;kcTop=function(){try{if(B&&!B.kyKinHint&&B.pt&&typeof kmPt==='function'&&kmPt()&&aliveE().some(e=>e.hidden&&(ET[e.t].boss||ET[e.t].mini))){B.kyKinHint=1;const e=aliveE().find(e=>e.hidden);
+  return say([N('Pista: '+e.label+' se escondió y tus palabras no lo alcanzan. En «Trawün», kintuyu: lo buscan los dos juntos y sale.','Hint: '+e.label+' has hidden and your words cannot reach it. In "Trawün", kintuyu: the two of you look for it together and it comes out.')],()=>_t.apply(this,arguments))}}catch(err){}
+  return _t.apply(this,arguments)}}
+
+/* Dec 18 (round-3 playtest): a learner who loses to a story boss finds it a little gentler on each try: per defeat, newen -10%
+   and blows -7%, up to three defeats. Beating it clears the count. */
+function kyLossK(t){return Math.min(3,(S&&S.kyLoss&&S.kyLoss[t])||0)}
+{const _mk=mkEnemy;mkEnemy=function(t){const e=_mk.apply(this,arguments),n=KY_TUNE[t]?kyLossK(t):0;if(n&&!(S&&S.hm)){e.hp=e.max=Math.max(1,Math.round(e.max*(1-.1*n)));e.am=+((e.am||1)*(1-.07*n)).toFixed(3)}return e}}
+{const _d=defeat;defeat=function(){try{if(B&&B.en){S.kyLoss=S.kyLoss||{};for(const e of B.en)if(KY_TUNE[e.t])S.kyLoss[e.t]=(S.kyLoss[e.t]||0)+1}}catch(err){}return _d.apply(this,arguments)}}
+{const _v=victory;victory=function(){try{if(B&&B.en&&S.kyLoss&&!(B.defA&&!B.defA.done))for(const e of B.en)delete S.kyLoss[e.t]}catch(err){}return _v.apply(this,arguments)}}

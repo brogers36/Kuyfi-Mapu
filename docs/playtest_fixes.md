@@ -71,3 +71,12 @@ Left for Brandon: eddy before -a- is taught (13), the thin post-game (14), the M
 - Plot 3: at the first form Liwen says it is not Ngoymatulfe yet, only the old forgetting with no voice; one day a mother will lend it hers. The grey plain is "Tromü mapu" in Liwen's line (no longer "Kuyfi kuyfi").
 - Plot 4: after the end the kuku is only in the crown (she asks if you want to go home); not in today's lof, between the towers or on the lower floors. The whirl in the ruined hall says it is her song that carries you to her winter.
 - Ti Fütra Ngoyman → Ti Fütra Ngoymatulfe in the opening; the kuku's-name line reworded.
+
+## Round 3b (Dec 18): Kimün/-kil- bots and balance
+- FREEZE: the round-2 victory guard blocked the second victory() call that bosses with a breaking-apart animation need; the battle froze on the killing blow (confirmed on Mangiñ). Fixed: the guard ignores a call that leaves the animation running. All 16 boss fights end.
+- KY_TUNE (story bosses only): Ifünche hp .8; Trufken hp .75 dmg .55; Mangiñ hp .8 dmg .7; Koylatufe hp .65 dmg .65; Lüpümfe hp .6 dmg .5; Fitruñ hp .75 dmg .85; Weda Awkiñ hp .75 dmg .9. Secret Fütra bosses unchanged.
+- Trufken: one ayliñ at a time, every sixth round.
+- Easing after defeat (story bosses): -10% newen, -7% blows per defeat, up to 3; cleared on victory; saved (S.kyLoss).
+- Hint the first time a boss hides: kintuyu in Trawün (narrator text only).
+- Liwen: own battle sheet (KYHB.h2.liwen, poses on strike/song/hurt) and walk sheet (KYOW.liwen); magenta defringed.
+- tools/bot_battle.js: the battle bot (expert / smart / learner; LOSS=n to simulate defeats).

@@ -47,7 +47,8 @@ Object.assign(KY_HABIT,{trufkenw:{r:'tripa',pre:'Kütral mew ',es:'Del fuego sue
       fx.push('Trufken se derrama sobre el fuego: la ceniza apaga lo que sabías de él.');fxe.push('Trufken pours itself over the fire: the ash puts out what you knew of it.');
       hitsFx.push(()=>{spark(LW-60,100,'#a8a0a0',18);sfx('bad')});return true}
     if(e.kt%3===0&&!(e.read>0)){e.hidden=1;e.hideT=0;fx.push('Trufken se deshace en una nube de ceniza: no se ve dónde está.');fxe.push('Trufken scatters into a cloud of ash: you cannot see where it is.');return true}
-    if(e.kt%5===0&&B.en.length<3){const ne=mkEnemy('ayling');B.en.push(ne);relabel();fx.push('Una brasa salta de la ceniza y se levanta: un ayliñ wekufü.');fxe.push('An ember leaps out of the ash and rises: an ayliñ wekufü.');hitsFx.push(()=>sfx('enc'));return true}
+    if(e.kt%6===0&&aliveE().length<2){const ne=mkEnemy('ayling');   /* Dec 18 (round-3 playtest): one ayliñ at a time, every sixth round (was two, every fifth) */
+      B.en.push(ne);relabel();fx.push('Una brasa salta de la ceniza y se levanta: un ayliñ wekufü.');fxe.push('An ember leaps out of the ash and rises: an ayliñ wekufü.');hitsFx.push(()=>sfx('enc'));return true}
     return false}
   return _act.apply(this,arguments)}}
 
