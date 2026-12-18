@@ -1046,7 +1046,8 @@ function renderBattle(){
    not slow); a 120 Hz screen paints twice per update instead of running
    the game at double speed. */
 let _lt=0,_acc=0;
-function loop(ts){requestAnimationFrame(loop);try{loopBody(ts)}catch(e){console.error(e)}}
+function loop(ts){requestAnimationFrame(loop);try{loopBody(ts);LOOPERR=0}catch(e){console.error(e);if(typeof kyfLoopErr==='function')kyfLoopErr(e)}}
+let LOOPERR=0;
 function loopBody(ts){
   const now=ts||performance.now();
   if(!_lt)_lt=now;

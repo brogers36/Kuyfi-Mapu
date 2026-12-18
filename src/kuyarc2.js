@@ -165,7 +165,7 @@ WARPS.pukem.push({m:'Wente lof',es:'El lof de arriba (río arriba)',en:'The uppe
 /* the secret wekufü of the arc wakes on the ledge of the pass */
 {const _sbw=sbossWake;sbossWake=function(sb){if(sb.boss!=='ftromu')return _sbw.apply(this,arguments);
   say([N('En la cornisa del paso la niebla se junta hasta hacerse cuerpo: una cara ancha y gris, sin boca, con dos ojos de agua. Donde pasa, la nieve se borra y las huellas también. Un Fütra tromü, la niebla entera.','On the ledge of the pass the fog gathers until it has a body: a broad grey face with no mouth and two eyes of water. Where it passes, the snow is erased, and the tracks too. A great tromü, the whole fog.'),
-       L('Liwen','Fütra tromü! Kintuyu: ñamkey.','¡La gran niebla! Busquémosla, tú y yo: se desaparece.','The great fog! Let\'s look for it, you and I: it vanishes.')],()=>startBattle(['ftromu'],{boss:1,sflag:sb.flag}))}}
+       (typeof kyfTwOpen!=='function'||kyfTwOpen('kintu')?L('Liwen','Fütra tromü! Kintuyu: ñamkey.','¡La gran niebla! Busquémosla, tú y yo: se desaparece.','The great fog! Let\'s look for it, you and I: it vanishes.'):L('Liwen','Fütra tromü! Ñamkey.','¡La gran niebla! Se desaparece.','The great fog! It vanishes.'))],()=>startBattle(['ftromu'],{boss:1,sflag:sb.flag}))}}
 {const _eb=endBattle;endBattle=function(how){if(B&&B.o&&B.o.sflag==='ky_sb2'&&how==='win'){S.gold+=60;S.items.lawen=(S.items.lawen||0)+2}return _eb.apply(this,arguments)}}   // the generic secret-wekufü reward (a piwke) follows; the fog also leaves two lawen and 60 ngülliw
 
 /* ---------- the people and their chains ---------- */

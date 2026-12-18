@@ -15,7 +15,7 @@ function kyfWarpOpts(){const o=[];for(const r of KYF_WARP)if(WARPS[r]&&awake(r))
   if(!m||m.region==='eddy'||m.era!=='past'||!kyfWarpOpts().length)return r;
   const w=()=>{if(active)return setTimeout(w,150);
     choose(L('','Chew amuaymi?','¿Quieres ir a otro lugar que ya conoces? Desde cualquier kütral se puede.','Do you want to go to another place you already know? You can from any kütral.'),
-      kyfWarpOpts().concat([{m:'Mülekayan faw',g:S.gloss==='en'?'Stay here':'Quedarme aquí',v:'x'}]),v=>{if(!v||v==='x')return;sfx('cast');if(v==='eddy')return loadMap('eddy');loadMap(v[0],v[1],v[2])},true,true)};
+      kyfWarpOpts().concat([{m:'Mülekayan faw',g:S.gloss==='en'?'Stay here':'Quedarme aquí',v:'x'}]),v=>{if(!v||v==='x')return;sfx('cast');if(v==='eddy')return loadMap('eddy');if(window.kyfWarpLand)return kyfWarpLand(v);loadMap(v[0],v[1],v[2])},true,true)};
   setTimeout(w,200);return r}}
 
 /* ---------- saves: when the app goes to the background, keep where the player is (outside battles and scenes) ---------- */
@@ -30,7 +30,7 @@ function kyfNotice(msg){let d=document.getElementById('kyferr');if(!d){d=documen
   d.textContent=msg;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>{d.style.display='none'},6000)}
 function kyfRecover(){const optsUp=[...document.querySelectorAll('button.opt')].some(b=>b.offsetParent);
   if(active||optsUp)return;
-  if(mode==='battle'&&B){if(!aliveE().some(e=>e.hp>0))return victory();try{battleMenu()}catch(e){}}}
+  if(mode==='battle'&&B){if(S.hp<=0&&!B.kyfOver){B.kyfOver=1;return defeat()}if(!aliveE().some(e=>e.hp>0)){if(B.kyfWon)return;return victory()}try{battleMenu()}catch(e){}}}
 window.addEventListener('error',ev=>{const now=Date.now();if(now-KYF_ERR<1500)return;KYF_ERR=now;
   try{S.lastErr=String(ev.message||ev.error||'').slice(0,160)}catch(e){}
   kyfNotice(S&&S.gloss==='en'?'Something went wrong, but the game carried on. If it happens again, please tell the game\'s creator.':'Algo falló, pero el juego siguió. Si vuelve a pasar, avísale al creador del juego.');
@@ -50,13 +50,16 @@ setInterval(()=>{try{if(!KYF_WAIT.length||mode!=='map'||active||!M||P.moving||B)
   if(KYF_WAIT.some(f=>S.flags[f])){KYF_WAIT=[];loadMap(CUR,P.x,P.y,true)}}catch(e){}},700);
 
 /* ---------- a boss or mini-boss shrugs off the same word said over and over (amutunge alone used to win most fights) ---------- */
-function kyfRepNote(w){if(!B)return;if(B.repW===w)B.repN=(B.repN||1)+1;else{B.repW=w;B.repN=1}B.repTold=0}
+/* Dec 18 (round 2): the root counts, not its ending (amutunge, amutumu are one word); a turn spent on anything else
+   (weather, Weupin, Kimün, a promise, an item) breaks the streak; and only this turn's own blows feel it */
+function kyfRepNote(w){if(!B)return;const t=B.turn||0;if(B.repTurn===t&&B.repW===w)return;
+  if(B.repW===w&&B.repTurn===t-1)B.repN=(B.repN||1)+1;else{B.repW=w;B.repN=1}B.repTurn=t;B.repTold=0}
 {const _rs=resolve;resolve=function(r,kil){kyfRepNote(r+(kil?'kil':''));return _rs.apply(this,arguments)}}
-function kyfRepMul(e,fx,fxe){if(!B||!e)return 1;const T=ET[e.t]||{};if(!(T.boss||T.mini||e.mini||(B.o&&(B.o.boss||B.o.mini))))return 1;
+function kyfRepMul(e,fx,fxe){if(!B||!e||B.repTurn!==(B.turn||0))return 1;const T=ET[e.t]||{};if(!(T.boss||T.mini||e.mini||(B.o&&(B.o.boss||B.o.mini))))return 1;
   const n=B.repN||1;if(n<3)return 1;const m=n>=5?.35:.55;
   if(!B.repTold){B.repTold=1;fx.push(e.label+' ya conoce esa palabra: la has dicho '+n+' veces seguidas, y le duele menos. Cambia de palabra.');fxe.push(e.label+' knows that word by now: you have said it '+n+' times in a row, and it hurts it less. Change words.')}
   return m}
-{const _kh=kyHit;kyHit=function(e,d){if(B&&B.repW&&B.repN>=3&&!/^amutu/.test(B.repW)){const fx=arguments[2]||[],fxe=arguments[3]||[];arguments[1]=Math.max(1,Math.round(d*kyfRepMul(e,fx,fxe)))}return _kh.apply(this,arguments)}}
+{const _kh=kyHit;kyHit=function(e,d){if(B&&B.repW&&B.repN>=3&&B.repTurn===(B.turn||0)&&!/^amutu/.test(B.repW)){const fx=arguments[2]||[],fxe=arguments[3]||[];arguments[1]=Math.max(1,Math.round(d*kyfRepMul(e,fx,fxe)))}return _kh.apply(this,arguments)}}
 
 /* ---------- the Trawün verbs open with the seasons (Brandon, Dec 16: the new words are unlockable) ---------- */
 const KYF_TW={kewa:null,'ülkantu':null,'ütrüftu':'ky_truf',wirarü:'ky_pewun',trawü:'ky_pewun',kintu:'ky_walung',awkantu:'ky_walung',wüñotreka:'ky_rimu'};
@@ -95,3 +98,45 @@ Object.assign(KY_WP,{
   fmanke:WP('Puwlayaymi.','No vas a llegar.','You will not get there.','Puwan.','Voy a llegar.','I will get there.','Puwlayan.','No voy a llegar.','I will not get there.','Puwaymi.','Vas a llegar.','You will get there.'),
   fnguru:WP('Koylatuymi.','Mentiste.','You lied.','Koylatulan.','No mentí.','I did not lie.','Koylatun.','Mentí.','I lied.','Koylatulaymi.','No mentiste.','You did not lie.'),
   fpudu:WP('Kintulaymi.','No buscas.','You do not look.','Kintun.','Busco.','I look.','Kintulan.','No busco.','I do not look.','Kintuy.','Busca.','He/she looks.')});
+
+/* Dec 18 (Brandon): some Wentemapu wekufü were drawn looking left, away from the heroes. Their art is mirrored once,
+   in every table it lives in, so they face the party in battle (and keep one facing on the map) */
+const KY_MIRROR=['ed_circle','ed_stop','ed_morning','ed_counter','ed_late'];
+{const _gf=gemFlush;gemFlush=function(){if(typeof GEMI!=='undefined')for(const tb of ['en','mp','mm','idl','rz','ch']){const T=GEMI[tb];if(!T)continue;
+    for(const t of KY_MIRROR){const s=T[t];if(!s)continue;const mir=im=>{if(!im||im._mir||!(im.width||im.naturalWidth))return im;const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,[cv,c]=mk(w,h);
+        c.imageSmoothingEnabled=false;c.translate(w,0);c.scale(-1,1);c.drawImage(im,0,0);cv._mir=1;return cv};T[t]=Array.isArray(s)?s.map(mir):mir(s)}}
+  return _gf.apply(this,arguments)}}
+
+/* ---------- round 2 of the playtest (Dec 18) ---------- */
+/* BLOCKER 1: the fifth carved stone (k_lelfun 14,2) was written into the rows before kuypewun.js replaced them; set the stones again
+   now, and again whenever a map's rows are swapped at load (kv_leufu) */
+function kyPlaceWalls(){for(const W of KQ_WALLS){const m=MAPS[W.map];if(!m||!m.rows||!m.rows[W.y]||m.rows[W.y][W.x]==='Ŵ')continue;
+  m.rows=m.rows.map((r,y)=>y===W.y?r.slice(0,W.x)+'Ŵ'+r.slice(W.x+1):r)}}
+kyPlaceWalls();
+{const _lm=loadMap;loadMap=function(){kyPlaceWalls();return _lm.apply(this,arguments)}}
+/* BLOCKER 2: closing the app during the tower rise left kn4 set without ky_raised, the boss gone and the stairs shut.
+   Arriving on the platform in that state plays the rise again */
+{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);const F=S&&S.flags;
+  if(id==='kf_m1'&&F&&F.kn4&&!F.ky_raised)setTimeout(()=>{if(CUR==='kf_m1'&&!F.ky_raised&&typeof kmRaise==='function'){if(active&&active.kind==='say')return;kmRaise()}},700);return r}}
+/* MAJOR 4, 5, 9: fast travel lists only places the player has walked into (new games; older saves keep every place of
+   an awake season), never from inside Kuyfi kuyfi, and the landing spot becomes the place you wake after a defeat */
+{const _lm=loadMap;loadMap=function(id){const F=S&&S.flags;if(F){if(!F._vm&&!F.ky_arrive)F._vm=1;if(id&&MAPS[id])F['vm:'+id]=1}return _lm.apply(this,arguments)}}
+{const _wo=kyfWarpOpts;kyfWarpOpts=function(){const F=S.flags||{},m=MAPS[CUR];if(m&&m.region==='kuyfi2')return [];
+  return _wo.apply(this,arguments).filter(o=>o.v==='eddy'||!F._vm||F['vm:'+o.v[0]])}}
+{window.kyfWarpLand=function(v){loadMap(v[0],v[1],v[2]);S.save={map:v[0],x:v[1],y:v[2]};persist()}}
+/* MAJOR 3: the watchdog never pays a battle twice (victory() marks the battle the first time), and a hero at 0 newen loses */
+{const _v=victory;victory=function(){if(B){if(B.kyfWon)return;B.kyfWon=1}return _v.apply(this,arguments)}}
+{const _d=defeat;defeat=function(){if(B)B.kyfOver=1;return _d.apply(this,arguments)}}
+/* MINOR 10: once winter is over Liwen walks with you; she no longer also stands in the Pukem lof waiting for spring */
+{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);const F=S&&S.flags;if(id==='k_lof'&&F&&F.ky_pewun)ents=ents.filter(e=>e.id!=='ky_liwen');return r}}
+/* round-1 major 5, still open: a new game was first saved on Kewün's map (rupu) before the opening film */
+{const _ns=newState;newState=function(){const s=_ns.apply(this,arguments);if(MAPS.kp_rupu){s.map='kp_rupu';s.x=26;s.y=6;s.save={map:'kp_rupu',x:26,y:6}}return s}}
+/* MAJOR 8 (difficulty): the lake shore's only corridor (k_lafken 12,11, fought alone) holds one trangliñ instead of
+   trangliñ + llüfkeñ; Trufken a little softer for a learner who reads and heals (170 newen / 10 -> 150 / 9) */
+for(const e of MAPS.k_lafken.ents)if(e.kind==='enemy'&&e.x===12&&e.y===11&&e.party.join()==='trangli,llufken')e.party=['trangli'];
+ET.trufken.hp=150;ET.trufken.atk=9;
+/* round-2: an error in the game loop itself (drawing) no longer leaves a frozen screen without a word: after a moment of
+   failing frames the player is told, and the scene that keeps failing is let go (back to the battle menu, or the map) */
+function kyfLoopErr(e){LOOPERR++;if(LOOPERR===20){try{S.lastErr=String(e&&e.message||e).slice(0,160)}catch(_){}
+    kyfNotice(S&&S.gloss==='en'?'Something went wrong, but the game carried on. If it happens again, please tell the game\'s creator.':'Algo falló, pero el juego siguió. Si vuelve a pasar, avísale al creador del juego.')}
+  if(LOOPERR===60){try{if(mode==='battle'&&B)kyfRecover();else{if(typeof KQW!=='undefined')KQW.show=-1;if(typeof RMIT!=='undefined')RMIT.show=0;if(!B&&M)mode='map'}}catch(_){}}}

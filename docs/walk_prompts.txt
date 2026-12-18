@@ -1,0 +1,461 @@
+Kuyfi Mapu · walk sheets for the wekufü · Gemini prompts (see docs/Kuyfi_Mapu_caminatas_Gemini.docx)
+
+======================================================================
+1. walk_kuchifilu
+Attach: 1) ref_kuchifilu.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_kuchifilu.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a squat dark-brown boar-like creature with a domed, segmented armoured shell on its back, small tusks, short legs and a thin tail. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it trots on its four short legs, the shell rocking slightly; running, it charges low with its head down. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+2. walk_trangli
+Attach: 1) ref_trangli.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_trangli.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a gaunt ice spirit: pale blue body of frost with icicle spikes on its head and shoulders, a hollow skull-like face, long thin arms and claws, breath of cold mist. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it walks hunched on its two thin legs, arms dangling; running, it lurches forward, claws reaching. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+3. walk_fillkun
+Attach: 1) ref_fillkun.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_fillkun.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a green-and-yellow lizard with a long tail (in its battle picture it lies on a flat stone; the stone is NOT part of the walking sprite). The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it scuttles on four splayed legs, the body and tail swaying side to side; running, it dashes flat to the ground. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+4. walk_kachilla
+Attach: 1) ref_kachilla.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_kachilla.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a walking sheaf of golden wheat bound with twine, with a dark scorched top of burnt stalks and two straw legs. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it walks stiffly on its two straw legs, stalks swaying; running, it hops and bounces. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+5. walk_piretrewa
+Attach: 1) ref_piretrewa.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_piretrewa.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a pale grey-white wolf-like snow dog with a bushy tail. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it trots on four legs, tail low; running, it gallops. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+6. walk_kachu
+Attach: 1) ref_kachu.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_kachu.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a small creature made of a clump of green grass, with two little arms and stubby legs and a grumpy face in the grass. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it waddles on its stubby legs, grass swishing; running, it scurries. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+7. walk_aliwen
+Attach: 1) ref_aliwen.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_aliwen.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a dark, twisted walking tree with bare branches dusted with snow, two root-legs, long branch-arms and a glowing blue crack in its trunk. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it walks slowly and heavily on its two root-legs, branches swaying; running, it lumbers with long strides. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+8. walk_tw_llalin
+Attach: 1) ref_tw_llalin.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_tw_llalin.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a big grey-purple stone spider with eight jointed legs and glowing violet cracks on its round body. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it crawls on its eight legs in a rippling rhythm; running, it skitters fast. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+9. walk_ed_late
+Attach: 1) ref_ed_late.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_ed_late.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a tall, thin, dark navy shadow-person with long arms and small pale eyes. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it walks with long, slow, slightly late steps; running, it strides fast and leaning forward. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+10. walk_ed_stop
+Attach: 1) ref_ed_stop.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_ed_stop.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a golden-brown gingerbread-like figure with a crack and a surprised face, mid-step. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it walks in stiff, jerky steps as if stopping and starting; running, it rushes with arms out. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+11. walk_ed_circle
+Attach: 1) ref_ed_circle.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_ed_circle.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a pink-brown fox-dog whose body is bent into a ring, a hole through its middle, four legs and a bushy tail. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it trots in a bouncy rolling way, the ring body rocking; running, it bounds. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+12. walk_ed_morning
+Attach: 1) ref_ed_morning.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_ed_morning.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a small round white dough-like creature with tiny legs carrying a pouring clay jug, a sleepy face. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it toddles on its tiny legs, the jug sloshing a little water; running, it waddles quickly, jug held tight. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+13. walk_ed_rewind
+Attach: 1) ref_ed_rewind.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_ed_rewind.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a small figure made of wound red-orange thread, like a doll of yarn, with loose thread curling from its head. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it walks on its little yarn legs, loose threads trailing; running, it hurries with threads streaming behind. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+14. walk_ed_aeon
+Attach: 1) ref_ed_aeon.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_ed_aeon.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: an ancient mossy stone turtle-shell creature with cracked stone limbs, a spiral on its shell, holding a spear. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it plods slowly on its stone legs, the spear held upright; running, it lumbers forward, spear pointed ahead. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+15. walk_ed_counter
+Attach: 1) ref_ed_counter.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_ed_counter.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a hulking golem built of grey river stones with moss and a few pale stones, heavy fists, a small stack of pebbles at its feet (the pebbles are NOT part of the walking sprite). The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it walks heavily on its stone legs, fists swinging; running, it charges with great heavy steps. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+16. walk_ftrewa
+Attach: 1) ref_ftrewa.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_ftrewa.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a huge shaggy white snow dog with a thick mane and frosty breath. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it pads heavily on four big paws; running, it bounds powerfully. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+17. walk_ngurufe
+Attach: 1) ref_ngurufe.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_ngurufe.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a dark fox with a red-and-white woven scarf, a white-tipped tail and a small stolen bag. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it slinks on four legs, sly and low; running, it darts with the tail streaming. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+18. walk_fiura
+Attach: 1) ref_fiura.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_fiura.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a hunched little forest hag with long tangled dark hair, green skin, a ragged moss-green dress and a comb in one hand, green mist around her. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it shuffles hunched on her two short legs, hair swaying; running, she scurries bent forward. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+19. walk_sg_gear
+Attach: 1) ref_sg_gear.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_sg_gear.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a small metal robot with a round clock face as its body, jointed arms with claw hands and two jointed metal legs. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it walks on its two jointed legs with clockwork steps; running, it clatters fast. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.
+
+======================================================================
+20. walk_basilisko
+Attach: 1) ref_basilisko.png  2) ref_walk_format.png
+======================================================================
+Draw an overworld walking sprite sheet of the creature in the first image (ref_basilisko.png), in the exact layout of the second image (ref_walk_format.png).
+
+WHO: a rooster with a red comb and white feathers whose body ends in a long coiled green snake tail, two chicken legs. The first image may show two copies of it: they are the same creature. Copy it exactly: same shape, same colours, same face, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur). Do not add anything it does not have.
+
+HOW IT MOVES: it struts on its two chicken legs, head bobbing, the snake tail dragging and curling behind; running, it rushes with wings half open. Its feet touch the ground in every frame: it walks, it never floats.
+
+LAYOUT (copy the second image): 16 frames, 4 columns x 4 rows of equal cells.
+Row 1: walking to the LEFT (side view, facing the left edge of the image), 4 frames of one walk cycle.
+Row 2: walking TOWARD the viewer (front view), 4 frames.
+Row 3: walking AWAY from the viewer (back view), 4 frames.
+Row 4: RUNNING to the LEFT (side view), 4 frames, stretched and faster.
+In each row, frame 1 and frame 3 are the in-between poses and frames 2 and 4 are the opposite steps, so the four loop.
+
+SIZE: all sixteen frames at the same scale, each about two thirds of its cell's height, every frame standing on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the grey cat of the second image: take only its layout from it. The creature is the one in the first image.

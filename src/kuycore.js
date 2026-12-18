@@ -134,7 +134,7 @@ function kcEnd(r){const en=S.gloss==='en',h=!!S.hints,V=KC_TW[r],pt=B.pt,inn=kcI
     if(!e||e==='x')return kcTeam();
     const right=(e in V.ok)&&(e!=='iñ'||inn.ok);
     if(!right)return kcWrong(r,e);
-    if(typeof kyfRepNote==='function')kyfRepNote(r+e);
+    if(typeof kyfRepNote==='function')kyfRepNote(r);
     const cost=e==='iñ'?(inn.three?V.ok['iñ']:0):V.ok[e],need=r==='ülkantu'?kmPtWhy(en,1):kmPtWhy(en);
     if(need){sfx('bad');return say([N(need+'.',need+'.')],()=>kcEnd(r))}
     if((S.sp||0)<cost){sfx('bad');return say([N('Para '+r+e+' necesitas '+cost+' newen.','For '+r+e+' you need '+cost+' newen.')],()=>kcEnd(r))}
@@ -208,7 +208,7 @@ kyTutStep=function(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,e
   if(!T.a){T.a=1;B.kyOnly='kc_tw';B.kyOnlyVerb='kewa';B.kyOnlyEnd='yu';S.sp=Math.max(S.sp||0,1);S.flags.kc_kutr=1;if(!S.roots.includes('kutrantu'))S.roots.push('kutrantu');return say([
     lw('Epu wekufü!','¡Dos wekufü!','Two wekufü!'),
     N('Peleas como siempre: «Dungun» para darles órdenes. Pero ahora no estás solo: en «Trawün» está lo que hacen juntos.','You fight as always: «Dungun» to give them orders. But you are not alone now: «Trawün» holds what you do together.'),
-    N('En «Trawün» eliges un verbo y después la terminación, que dice quién lo hace: -yu es «tú y yo». Juntos pegan fuerte, y cuesta 1 newen.','In «Trawün» you choose a verb, then the ending, which says who does it: -yu is "you and I". Together you hit hard, and it costs 1 newen.'),
+    N('En «Trawün» eliges un verbo y después la terminación, que dice quién lo hace: -yu es «tú y yo». Juntos pegan fuerte, y cuesta 1 newen (kewa-, 2).','In «Trawün» you choose a verb, then the ending, which says who does it: -yu is "you and I". Together you hit hard, and it costs 1 newen (kewa-, 2).'),
     lw('Kewayu!','¡Peleemos, tú y yo! «Trawün», «kewa-», y después -yu.','Let\'s fight, you and I! «Trawün», «kewa-», then -yu.')],kcTop),true}
   if(T.a&&!T.b&&B.turn>=1){T.b=1;B.kyOnly=null;B.kyOnlyVerb=null;B.kyOnlyEnd=null;return say([
     lw('Fentren kümey!','¡Muy bien!','Very good!'),
@@ -218,7 +218,8 @@ kyTutStep=function(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,e
 kyHelp=function(){const pt=B.pt?B.pt.name:'Liwen';
   say([N('Cada ronda dices una sola palabra.','Each round you say a single word.'),
     N('«Dungun»: órdenes a los wekufü, como siempre. La terminación dice a cuántos les hablas: -nge a uno, -mu a dos, -mün a tres o más. Bien dicha, ganas 1 newen. Las raíces con ★ dañan, y cada una hace además lo suyo.','«Dungun»: orders to the wekufü, as always. The ending says how many you speak to: -nge to one, -mu to two, -mün to three or more. Said right, you gain 1 newen. The roots marked ★ do damage, and each also does its own thing.'),
-    N('«Trawün»: lo que hacen juntos. Eliges el verbo y después quién lo hace: -nge, '+pt+' sola (gratis); -yu, '+pt+' y tú (1 newen); -iñ, todos: los tres cuando está Nawel (2 newen), o el lof una vez por pelea. -mu y -n no sirven aquí: se pierde la ronda.','«Trawün»: what you do together. You choose the verb, then who does it: -nge, '+pt+' alone (free); -yu, '+pt+' and you (1 newen); -iñ, all of you: the three of you when Nawel is there (2 newen), or the lof once per fight. -mu and -n do not work here: the round is lost.'),
+    N('«Trawün»: lo que hacen juntos. Eliges el verbo y después quién lo hace: -nge, '+pt+' sola (gratis); -yu, '+pt+' y tú (1 newen; kewa-, 2); -iñ, todos: los tres cuando está Nawel (2 newen; kewa-, 3), o el lof una vez por pelea. -mu y -n no sirven aquí: se pierde la ronda.','«Trawün»: what you do together. You choose the verb, then who does it: -nge, '+pt+' alone (free); -yu, '+pt+' and you (1 newen; kewa-, 2); -iñ, all of you: the three of you when Nawel is there (2 newen; kewa-, 3), or the lof once per fight. -mu and -n do not work here: the round is lost.'),
+    N('Los wekufü grandes se acostumbran: la misma raíz tres turnos seguidos les duele menos. Cambia de palabra, o haz otra cosa un turno, y vuelve a doler.','The big wekufü get used to it: the same root three turns in a row hurts them less. Change words, or do something else for a turn, and it hurts again.'),
     N('«Newen»: los golpes de newen y los poderes que vas ganando: -pe, el clima; -a-, las promesas; -ke- y -le-, Kimün.','«Newen»: the newen strikes and the powers you win along the way: -pe, the weather; -a-, the promises; -ke- and -le-, Kimün.')],kcTop)};
 
 /* ---------- the orders' hit animations (Gemini, Dec 17; tools/kuyfi_vfx.py -> RMVFX) ----------

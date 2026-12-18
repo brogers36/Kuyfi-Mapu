@@ -165,7 +165,7 @@ function kyTutStep(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,e
     lw('Fentren kümey!','¡Muy bien!','Very good!'),
     N('Cada verbo hace algo distinto; el menú te dice qué. Lo que está activo aparece bajo la barra de Liwen, arriba a la derecha: en amarillo lo que ayuda, en rojo lo que estorba.','Each verb does something different; the menu tells you what. Whatever is active shows under Liwen\'s bar, top right: yellow helps, red hinders.'),
     N('Si Liwen cae, o si se separan, peleas solo: vuelven «Dungun» (órdenes: -nge, -mu, -mün) y «-chi · Femchi» («déjame...»).','If Liwen falls, or if you are separated, you fight alone: «Dungun» (orders: -nge, -mu, -mün) and «-chi · Femchi» ("let me...") come back.'),
-    ...(aliveE().some(e=>ET[e.t].fly&&!(e.gr>0))?[lw('','Si vuelan alto, tiremos piedras: ütrüftuyu.','If they fly high, let\'s throw stones: ütrüftuyu.')]:[])],battleMenu),true}
+    ...(aliveE().some(e=>ET[e.t].fly&&!(e.gr>0))?[(typeof kyfTwOpen!=='function'||kyfTwOpen('ütrüftu'))?lw('','Si vuelan alto, tiremos piedras: ütrüftuyu.','If they fly high, let\'s throw stones: ütrüftuyu.'):lw('','Si vuelan alto, hazlos bajar: nagtunge.','If they fly high, bring them down: nagtunge.')]:[])],battleMenu),true}
   return false}
 
 /* ---------- unlocks: -le- from the hunter (or after the Ifünche), -a- from the lonko of Wente lof ---------- */

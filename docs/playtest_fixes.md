@@ -47,3 +47,18 @@ Report: `Kuyfi_Mapu_playtest_report.docx` (build 94c2b31). Fixes are in `src/kuy
 - Secret bosses' Weupin lines are all "Dungulaymi / Dungun": each needs its own line (Mapudungun).
 - The Fox's line "Kintuyu: se esconde" has Spanish in it.
 - Difficulty of the Pukem mini-bosses for a player who never uses -ke- or healing: left as is.
+
+## Round 2 (Dec 18, from Kuyfi_Mapu_playtest_report_round2.docx)
+Fixed:
+- BLOCKER 1: the fifth carved stone (k_lelfun 14,2) is placed again after kuypewun.js swaps the rows, and on every map load.
+- BLOCKER 2: arriving on kf_m1 with kn4 but no ky_raised replays the tower rise.
+- MAJOR 3: victory() pays once per battle; the watchdog sends a hero at 0 newen to defeat().
+- MAJOR 4, 5 and MINOR 9: fast travel lists only places walked into (new games; older saves keep the old list), never from Kuyfi kuyfi, and the landing spot becomes the wake-up spot.
+- MAJOR 6: the repetition count is per root (endings are one word), a turn spent on anything else breaks it, and only that turn's blows feel it; the "?" help explains it.
+- MAJOR 7: Liwen's hints name kintu- and ütrüftu- only once they are open (otherwise: nagtunge for flyers, no kintuyu before Fütra tromü).
+- MAJOR 8, partly: the lake-shore corridor holds one trangliñ; Trufken 150 newen / 9 (was 170 / 10).
+- Round-1 major 5: a new game starts saved on kp_rupu 26,6.
+- Game-loop errors: a notice after a moment of failing frames, then the failing scene is let go.
+- MINOR 10: Liwen no longer also stands in the Pukem lof once pewün has begun. MINOR 11: help gives kewa-'s costs. MINOR 12: k_lafken pickStyle restored. Climb defeat line: chico/chica.
+Also (Brandon): five Wentemapu wekufü mirrored to face the party; Liwen's battle figure uses the heroine's 2x Gemini drawing, dyed.
+Left for Brandon: eddy before -a- is taught (13), the thin post-game (14), the Mapudungun questions, menu depth (B7), boss lengths after the penalty change (replay).

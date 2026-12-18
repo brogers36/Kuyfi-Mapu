@@ -363,7 +363,7 @@ if(typeof BEST!=='undefined'){const b=(es,en)=>[es,en];
   return _dp.apply(this,arguments)}}
 {const _post=kyEnemyPost;kyEnemyPost=function(){const r=_post.apply(this,arguments);if(B&&B.kuku){B.coverHero=99;if(B.pt)B.pt.hp=B.pt.max}return r}}
 {const _df=defeat;defeat=function(){if(B&&B.kuku){S.hp=Math.max(1,Math.round(maxHP()*.5));sfx('heal');
-    return say([N('Caes. Y el canto de tu kuku te levanta, como te levantaba cuando eras chico y te caías en el patio.','You fall. And your kuku\'s song lifts you, the way it lifted you when you were small and fell in the yard.'),L('Kuku','Witrange!','¡Levántate!','Get up!')],battleMenu)}
+    return say([N('Caes. Y el canto de tu kuku te levanta, como te levantaba cuando eras '+(S.fem?'chica':'chico')+' y te caías en el patio.','You fall. And your kuku\'s song lifts you, the way it lifted you when you were small and fell in the yard.'),L('Kuku','Witrange!','¡Levántate!','Get up!')],battleMenu)}
   return _df.apply(this,arguments)}}
 /* Weupin against the tower: empty stone does not answer; the crown answers with her oath */
 {const _wu=kyWeupin;kyWeupin=function(){const bo=B&&aliveE().find(e=>ET[e.t].boss&&e.hp>0);

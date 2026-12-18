@@ -183,7 +183,9 @@ function kyDrawPartner(c){const pt=B&&B.pt;if(!pt)return;
   let cvs=ctCharSpriteBig(pt.look,'left',0);
   /* with the new graphics, Liwen wears the new-art battle figure of a heroine the player did not choose, re-dyed teal, so she has the hero's polish and size */
   if(typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY){const base=heroLook()==='ayelen'?'millaray':'ayelen';
-    if(GEMI.pc[base]){const key='KYPT'+base;if(!CCACHE[key])CCACHE[key]=kyDye(ctCharSpriteBig(base,'left',0));cvs=CCACHE[key]}}
+    if(GEMI.pc[base]){const key='KYPT'+base;if(!CCACHE[key]){const src=ctCharSpriteBig(base,'left',0),d=kyDye(src);
+      /* Dec 18 (Brandon): her 2x figure too, the heroine's Gemini battle drawing dyed the same way, so she has the polish of Nawel and the heroes */
+      if(src._hd2)d._hd2=()=>{if(d._hdd)return d._hdd;const h=src._hd2();return h?(d._hdd=kyDye(h)):null};CCACHE[key]=d}cvs=CCACHE[key]}}
   const hw=cvs.width,hh=cvs.height,x=LW-88+(B.intro>0?Math.round(B.intro*1.2):0),base=136;   /* Dec 12: six lower, so her head clears the hero's panel */
   if(pt.hit>0)pt.hit--;
   ell(c,x+hw/2,base,hw*.46,3,'rgba(0,0,14,.34)');

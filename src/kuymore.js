@@ -139,7 +139,8 @@ function kqCarmenTalk(){const F=S.flags,C='Carmen Lienkura';
     ask()})}
 MAPS.k_lof.ents.push({id:'kq_carmen',kind:'npc',look:'carmen',fem:1,x:12,y:4,dir:'down',fixed:1,talk:()=>kqCarmenTalk(),bub:['Pürümpürümkey ñi piwke...','Mari mari.']});
 /* the stone with the red mark, on the shore of the frozen lake */
-MAPS.k_lafken.rows=MAPS.k_lafken.rows.map((r,y)=>y===12?r.slice(0,13)+'x'+r.slice(14):r);   // Dec 18 playtest: on the shore's edge, not across the only pathMAPS.k_lafken.pickStyle='kqword';
+MAPS.k_lafken.rows=MAPS.k_lafken.rows.map((r,y)=>y===12?r.slice(0,13)+'x'+r.slice(14):r);   // Dec 18 playtest: on the shore's edge, not across the only path
+MAPS.k_lafken.pickStyle='kqword';
 KQ_PICK['k_lafken:13,12']='carm';
 {const _ps=pickSpot;pickSpot=function(x,y){if(KQ_PICK[CUR+':'+x+','+y]!=='carm')return _ps.apply(this,arguments);const F=S.flags;
   if(!F.kq_carm_ask||F.kq_carm_done)return say([N('Una piedra plana en la orilla, con una marca roja. El hielo del lago brilla como un ojo.','A flat stone on the shore, with a red mark. The ice on the lake shines like an eye.')]);
