@@ -88,3 +88,5 @@ Left for Brandon: eddy before -a- is taught (13), the thin post-game (14), the M
 - The passage (dodge) has its own song, SONGS.kfDodge (E phrygian, 300 bpm).
 - Fütra koypu unchanged in strength; weak to tripa-: pulled onto the bank it takes ×1.6 and cannot gnaw-heal for two rounds; a hint names tripa- after its first heal.
 - Liwen (the pull) and the kuku (the passage, the spiral) tumble through time (kyTumbleWho): stand-in from their 2x battle poses until tumble_liwen / tumble_kuku come (docs/Kuyfi_Mapu_Liwen_kuku_tumble_Gemini.docx). The hero tumbles in the passage too.
+- Gemini's tumble_liwen and tumble_kuku sheets wired (kuyfi_sprites.py; magenta defringed).
+- The kuku's leaving in the end spiral (kyKukuLeave): holds the hero's wrist, lets go (gold burst), rises singing into the crown's gold with motes and notes trailing, melts into the light.

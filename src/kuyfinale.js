@@ -230,10 +230,10 @@ function kfOverlay(kind,done){
         MEM.forEach((im,i)=>{const ph=(k-.2-i*.085)/.2;if(ph>0&&ph<1)kvCard(c,W,H,ex,ey,im,ph,i*2.3+1,76)});
         /* snow blowing up out of the far end */
         if(cold>0){c.fillStyle='#fff';for(const f of flakes){f.z+=f.sp*(1+cold*2);if(f.z>1){f.z=0;f.a=Math.random()*6.283}const r=4+f.z*f.z*Math.max(W,H)*.7,a=f.a+f.z*1.5;c.globalAlpha=cold*f.z;c.fillRect(Math.round(cx+Math.cos(a)*r),Math.round(cy+Math.sin(a)*r*.84),f.z>.6?2:1,f.z>.6?2:1)}c.globalAlpha=1}
-        /* the kuku lets go and stays behind, in the gold of the crown */
-        if(k<.3){const u=ease(k/.3),kx2=W/2+14+u*W*.42,ky2=H/2+4-u*H*.36;c.fillStyle='rgba(255,214,130,'+(.28*u)+')';c.beginPath();c.arc(kx2,ky2,16+u*34,0,6.283);c.fill();if(!kyTumbleWho(c,'kuku',kx2,ky2,t,{phase:2,pose:2,s:.6*(1-u*.4),a:1-u*.75,rot:-u*.6}))spr(kukuC,kx2,ky2,1-u*.75)}   // Dec 18: she floats away singing (kyTumbleWho)
         /* the hero: held a moment, then down the spiral, turning, small, leaving a wake */
         const R=(1-fall)*10+(1-fall)*(1-fall)*48*Math.min(1,k/.18),ang=t*.035+fall*fall*16,hx=cx+Math.cos(ang)*R-(1-Math.min(1,k/.18))*6,hy=cy+Math.sin(ang)*R*.84,sc=(FALL?.6:1.4)*(1-fall*.84),rot=fall>0?ang*1.4:Math.sin(t/20)*.08,TS=kyTumbleSet(),ph=k<.3?0:cold<.4?1:2,im=TS?kyTumbleImg(TS,t,ph):heroC;
+        /* the kuku lets go and stays behind, in the gold of the crown (Dec 18, Brandon: her own leaving, src/kuyfinale.js kyKukuLeave) */
+        if(k<.3&&!kyKukuLeave(c,W,H,k/.3,t,hx,hy,kukuC)){const u=ease(k/.3),kx2=W/2+14+u*W*.42,ky2=H/2+4-u*H*.36;spr(kukuC,kx2,ky2,1-u*.75)}
         if(fall>0&&t%2===0){trail.push([hx,hy,sc,rot,im]);if(trail.length>10)trail.shift()}
         trail.forEach((q,i)=>{if(!q[4])return;c.save();c.globalAlpha=(i+1)/trail.length*.28;c.translate(q[0],q[1]);c.rotate(q[3]);c.scale(q[2],q[2]);c.drawImage(q[4],-q[4].width/2,-q[4].height/2);c.restore()});
         if(im&&sc>.05&&open<.9){if(!(TS&&kyTumble(c,hx,hy,t,{set:TS,im,phase:ph,s:sc,rot,a:1-open}))){c.save();c.globalAlpha=1-open;c.translate(hx,hy);c.rotate(rot);c.scale(sc,sc);c.drawImage(im,-im.width/2,-im.height/2);c.restore()}}
@@ -510,3 +510,37 @@ setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
     {m:'Kuyfi · Final 4 · la subida',es:'El pie de la torre: los anillos de abajo',en:'The foot of the tower: the lowest rings',lvl:26,at:['kx1',10,38],set:B0.concat(['kyraised','kmrev'])},
     {m:'Kuyfi · Final 5 · la corona',es:'Lo más alto: la corona y Dungupe',en:'The very top: the crown and Dungupe',lvl:28,at:['kx5',10,38],set:B0.concat(['kyraised','kytw4'])},
     {m:'Kuyfi · Final 5 · Fütra Langümkewünfe',es:'Prueba: la corona',en:'Test: the crown',lvl:28,at:['kx5',10,27],set:B0.concat(['kyraised','kytw4']),fight:['tw_crown']})},0);
+
+/* Dec 18 (Brandon): the kuku leaving the time stream while the hero falls, in four beats over the first part of the spiral
+   (p from 0 to 1): she holds the hero's wrist (her reaching frame, a warm glow where the hands meet); she lets go (hands to
+   her chest, a burst of gold where the hands parted, the gap opening); she rises away into the crown's gold, singing (her
+   singing frames), smaller and smaller, gold motes and little notes trailing back toward the hero; and she melts into the
+   light with a ring of gold. Her own tumble sheet (tumble_kuku) when it has loaded, else her 2x battle poses. */
+function kyKukuLeave(c,W,H,p,t,hx,hy,fb){const G=typeof GEMI!=='undefined'?GEMI:null,ok=i=>i&&i.complete&&i.naturalWidth>0,T=G&&G.idl&&G.idl.tumble_kuku,own=T&&T.length>=12&&T.every(ok);
+  const St=kyKukuLeave.S&&kyKukuLeave.S.t0<=t&&p>0.005?kyKukuLeave.S:(kyKukuLeave.S={t0:t,parts:[],notes:[],rel:null,burst:0});
+  const ease=x=>x*x*(3-2*x),eo=x=>1-(1-x)*(1-x)*(1-x),gx=W*.84,gy=H*.16,draw=(x,y,o)=>kyTumbleWho(c,'kuku',x,y,t,Object.assign({phase:2},o));   // kyTumbleWho keeps her own lean apart from the hero's
+  const gold=(x,y,r,a)=>{c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,236,170,'+a+')');g.addColorStop(1,'rgba(255,200,110,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()};
+  // the crown's gold, growing as she goes toward it
+  gold(gx,gy,18+Math.max(0,p-.2)*60,.25+Math.max(0,p-.3)*.5);
+  let x,y,s,a=1,rot,im,pose;
+  if(p<.24){// 1 · holding on: beside the hero, her hand on the wrist
+    const w=Math.sin(t*.06)*1.5;x=hx+17;y=hy-3+w;s=.58;rot=-.35+Math.sin(t*.05)*.06;im=own?T[3]:null;pose=3;
+    gold(hx+9,hy+1,7+Math.sin(t*.2)*1.5,.55)}
+  else if(p<.38){// 2 · letting go: the gap opens, her hands come to her chest
+    const u=ease((p-.24)/.14);x=hx+17+u*16;y=hy-3-u*10;s=.58;rot=-.35+u*.3;im=own?T[11]:null;pose=2;
+    if(!St.burst){St.burst=1;for(let i=0;i<22;i++){const an=Math.random()*6.283,v=.4+Math.random()*1.4;St.parts.push({x:hx+10,y:hy,vx:Math.cos(an)*v,vy:Math.sin(an)*v,l:40+Math.random()*30,L:70})}}
+    St.rel={x,y}}
+  else{// 3 and 4 · rising into the gold, singing, then gone into the light
+    const r0=St.rel||{x:hx+33,y:hy-13},u=eo((p-.38)/.62);x=r0.x+(gx-r0.x)*u+Math.sin(t*.04)*3*(1-u);y=r0.y+(gy-r0.y)*u;s=.58*(1-u*.62);rot=-.05+Math.sin(t*.03)*.08;
+    a=p<.86?1:Math.max(0,1-(p-.86)/.12);im=own?T[8+Math.floor(t/14)%3]:null;pose=2;
+    if(t%3===0&&a>.2)St.parts.push({x:x+(Math.random()-.5)*10,y:y+8,vx:(hx-x)*.004+(Math.random()-.5)*.3,vy:(hy-y)*.004+.2,l:50,L:50});
+    if(t%24===0&&a>.3)St.notes.push({x:x+8,y:y-10,l:70});
+    if(p>.84){const q=(p-.84)/.16;c.save();c.strokeStyle='rgba(255,230,160,'+(1-q)*.8+')';c.lineWidth=2;c.beginPath();c.arc(gx,gy,10+q*40,0,6.283);c.stroke();c.restore()}}
+  // the motes and the notes
+  c.save();c.globalCompositeOperation='lighter';for(const m of St.parts){if(m.l<=0)continue;m.x+=m.vx;m.y+=m.vy;m.vx*=.98;m.vy*=.98;m.l--;c.fillStyle='rgba(255,226,150,'+(m.l/m.L)+')';c.fillRect(Math.round(m.x),Math.round(m.y),m.l>m.L*.6?2:1,m.l>m.L*.6?2:1)}c.restore();
+  St.parts=St.parts.filter(m=>m.l>0);
+  c.save();c.font='9px sans-serif';c.textAlign='center';for(const n of St.notes){if(n.l<=0)continue;n.l--;n.y-=.35;n.x+=Math.sin(n.l*.12)*.3;c.fillStyle='rgba(255,232,150,'+Math.min(1,n.l/30)+')';c.fillText('♪',n.x,n.y)}c.restore();St.notes=St.notes.filter(n=>n.l>0);
+  if(a<=0)return true;
+  if(draw(x,y,{im,pose,s,rot,a}))return true;
+  if(fb){c.save();c.globalAlpha=a;c.drawImage(fb,Math.round(x-fb.width/2),Math.round(y-fb.height/2));c.restore();return true}
+  return false}

@@ -180,6 +180,8 @@ def main(keys):
             else:fr=[fit(c,hh) if c is not None else None for c in grid_cells(Image.open(f),cols,rows,None,k.startswith('fall_'))]
             fr=[c for c in fr if c is not None];
             if not fr:print('no frames in',f);continue
+            if k in ('tumble_liwen','tumble_kuku'):   # Dec 18: magenta caught in Liwen's dark hair (deep: she has none of her own); the kuku's purple dress is hers, so only her edges
+                from kuyfi_walk import defringe; fr=[defringe(c,k=='tumble_liwen') for c in fr]
             data['en'][k]=uri(fr[0]);data['idl'][k]=[uri(c) for c in fr];data['mp'][k]=data['en'][k];data['mm'][k]=data['en'][k];data['sz'][k]={'cw':fr[0].width+6,'ch':fr[0].height+4,'bw':fr[0].width,'bh':fr[0].height};print(k,'grid frames',len(fr),fr[0].size);continue
         fr=cells(Image.open(f))
         if k.startswith('ed_heart'):   # Dec 17: the heart of the eddy is one spiral whose loose arms the cell finder splits; take the whole figure
