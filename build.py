@@ -14,6 +14,32 @@ js='\n'.join(src(f+'.js') for f in ORDER).replace('</script>\n</body>\n</html>\n
 import hashlib
 try:FILMV=hashlib.md5(open(os.path.join(ROOT,'www','intro.mp4'),'rb').read()).hexdigest()[:10]
 except Exception:FILMV='KY_FILM_V_ID'
+# Dec 18: every embedded PNG goes into the page as lossless WebP when that is smaller (the same pixels, alpha and the
+# colours under it kept exactly). The sources and the art tools keep their PNGs; results are cached in .webpcache/.
+def webpify(js):
+    import re,base64,io
+    try:from PIL import Image
+    except Exception:return js
+    cd=os.path.join(ROOT,'.webpcache');os.makedirs(cd,exist_ok=True);n=[0,0,0]
+    def rep(m):
+        b64=m.group(1);h=hashlib.md5(b64.encode()).hexdigest();f=os.path.join(cd,h+'.b64')
+        if os.path.exists(f):out=open(f).read()
+        else:
+            try:
+                im=Image.open(io.BytesIO(base64.b64decode(b64)));im.load()
+                if getattr(im,'is_animated',False):out=''
+                else:
+                    if im.mode not in('RGBA','RGB'):im=im.convert('RGBA')
+                    bb=io.BytesIO();im.save(bb,'WEBP',lossless=True,quality=100,method=4,exact=True);w=base64.b64encode(bb.getvalue()).decode()
+                    out=w if len(w)<len(b64)*.95 else ''
+            except Exception:out=''
+            open(f,'w').write(out)
+        n[0]+=1
+        if out:n[1]+=len(b64)-len(out);return 'data:image/webp;base64,'+out
+        return m.group(0)
+    js=re.sub(r'data:image/png;base64,([A-Za-z0-9+/=]+)',rep,js)
+    print('webp: %d images, %.1f MB saved'%(n[0],n[1]/1e6));return js
+if '--png' not in sys.argv:js=webpify(js)
 head=src('head.html').replace('KEWUN_BUILD_ID',BUILD).replace("window.KEWUN_BUILD=","window.KY_FILM_V='"+FILMV+"';window.KEWUN_BUILD=",1)
 if MASTER:
     js='window.KEWUN_MASTER=1;window.KEWUN_BUILD="'+BUILD+'";\n'+js+'\n'+src('master.js')
