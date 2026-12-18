@@ -13,7 +13,7 @@ import kuyfi_sprites as KS
 import kuyfi_land as KL
 ROOT = os.path.dirname(HERE); SRC = os.path.join(ROOT, 'art', 'kuyfi'); OUT = os.path.join(ROOT, 'src', 'kuyherob_data.js')
 # the opaque height of Game 1's battle frames, per pose (measured in the game: GEMI.pc[look].battle)
-H1 = {'llanka': [56, 54, 55, 54], 'millaray': [56, 56, 57, 55], 'ayelen': [56, 56, 57, 56], 'kallfurungi': [56, 56, 56, 57], 'lienkura': [56, 56, 57, 56]}
+H1 = {'llanka': [56, 54, 55, 54], 'millaray': [56, 56, 57, 55], 'ayelen': [56, 56, 57, 56], 'kallfurungi': [56, 56, 56, 57], 'lienkura': [56, 56, 57, 56], 'liwen': [56, 56, 57, 56]}
 
 def uri(im):
     b = io.BytesIO(); im.save(b, 'WEBP', lossless=True, method=4); return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
@@ -29,7 +29,10 @@ def main():
         if not os.path.exists(f): print('not drawn yet', f); continue
         im = KS.key_out(Image.open(f)); spans = KL.spans(im, 4)
         cells = [KL.keep_blobs(im.crop((a, 0, b, im.height))) for a, b in spans]
-        data[key][look] = [uri(fit(c, 2 * h)) for c, h in zip(cells, hs)]; print(key, look, [fit(c, 2 * h).size for c, h in zip(cells, hs)])
+        fr = [fit(c, 2 * h) for c, h in zip(cells, hs)]
+        if look == 'liwen':   # Dec 18: magenta caught in her dark braids (she has no magenta of her own)
+            from kuyfi_walk import defringe; fr = [defringe(x, True) for x in fr]
+        data[key][look] = [uri(x) for x in fr]; print(key, look, [fit(c, 2 * h).size for c, h in zip(cells, hs)])
     for fn, key in [('kuku_battle.png', 'h2'), ('kuku_battle_wind.png', 'w2')]:   # Dec 16: and her sheet in the wind, for the tower
         f = os.path.join(SRC, fn)
         if not os.path.exists(f): continue

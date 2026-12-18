@@ -18,11 +18,11 @@ function kyOwFrames(look){if(typeof KYOW==='undefined'||!KYOW[look])return null;
 function hdChar(look,dir,fr){
   const d=dir==='right'?'left':(dir||'down'),flip=dir==='right',moving=DCMV==null?!!fr:DCMV;
   // Liwen is the heroine the player did not choose, re-dyed teal (kuyworld.js): her 2x art is that heroine's, dyed the same way
-  const lw=look==='liwen',src=lw?(heroLook()==='ayelen'?'millaray':'ayelen'):look,dye=(im,k)=>!lw?im:(CCACHE['HDL'+src+k]||(CCACHE['HDL'+src+k]=kyDye(gemCv(im,false,im.naturalWidth||im.width,im.naturalHeight||im.height))));
+  const own=look==='liwen'&&!!kyOwFrames('liwen'),lw=look==='liwen'&&!own,src=lw?(heroLook()==='ayelen'?'millaray':'ayelen'):look,dye=(im,k)=>!lw?im:(CCACHE['HDL'+src+k]||(CCACHE['HDL'+src+k]=kyDye(gemCv(im,false,im.naturalWidth||im.width,im.naturalHeight||im.height))));
   const W=kyOwFrames(src);
   if(W&&W[d]){const i=[0,1,0,2][fr%4]===0?0:fr%4,j=moving?i:0,im=W[d][j];return im?{im:dye(im,'w'+d+j),flip}:null}
   if(moving||!(typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY))return null;
-  if(look===heroLook()||lw)return null;   // the hero and Liwen walk nearly all the time: they wait for their walk sheets, so they never switch detail on every stop
+  if(look===heroLook()||look==='liwen')return null;   // the hero and Liwen walk nearly all the time: they wait for their walk sheets, so they never switch detail on every stop
   const q=GEMI.cc&&GEMI.cc[src],im=q&&q[d];return im&&im.complete&&im.naturalWidth?{im:dye(im,'c'+d),flip}:null}
 var HDLAST=null;   // the last 2x walk frame drawn and where (Dec 15: the palin players grip the wiño with that frame's hand)
 /* seated people at 2x (Dec 16): KYSIT (tools/kuyfi_sit.py), on their own stool; the nod comes every few seconds, each at its own time */

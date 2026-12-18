@@ -125,7 +125,10 @@ kyPlaceWalls();
   return _wo.apply(this,arguments).filter(o=>o.v==='eddy'||!F._vm||F['vm:'+o.v[0]])}}
 {window.kyfWarpLand=function(v){loadMap(v[0],v[1],v[2]);S.save={map:v[0],x:v[1],y:v[2]};persist()}}
 /* MAJOR 3: the watchdog never pays a battle twice (victory() marks the battle the first time), and a hero at 0 newen loses */
-{const _v=victory;victory=function(){if(B){if(B.kyfWon)return;B.kyfWon=1}return _v.apply(this,arguments)}}
+/* Dec 18 (round-3 playtest): victory() is called twice for a boss with a breaking-apart animation (DEFEAT / dseq): the first call
+   starts the animation and returns, the second (from the animation's last frame) pays the battle. The guard counts only the call
+   that does not leave an animation running, or those bosses froze on their last blow. */
+{const _v=victory;victory=function(){if(B){if(B.kyfWon)return;B.kyfWon=1}const r=_v.apply(this,arguments);if(B&&B.defA&&!B.defA.done)B.kyfWon=0;return r}}
 {const _d=defeat;defeat=function(){if(B)B.kyfOver=1;return _d.apply(this,arguments)}}
 /* MINOR 10: once winter is over Liwen walks with you; she no longer also stands in the Pukem lof waiting for spring */
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);const F=S&&S.flags;if(id==='k_lof'&&F&&F.ky_pewun)ents=ents.filter(e=>e.id!=='ky_liwen');return r}}
@@ -218,3 +221,14 @@ setTimeout(()=>{try{MSET.kypewen=s=>{for(const f of ['kr_follow','mys5','kr_pewe
 function kyFemEs(s){return typeof s==='string'&&S&&S.fem?s.replace(/\b(tú|yo,?|sigues|eres tú|vas) solo\b/gi,'$1 sola'):s}
 {const _g=G;G=function(o){return kyFemEs(_g.apply(this,arguments))}}
 {const _s=say;say=function(ls,cb){if(S&&S.fem&&Array.isArray(ls))ls=ls.map(l=>l&&typeof l.es==='string'&&/ solo\b/.test(l.es)?Object.assign({},l,{es:kyFemEs(l.es)}):l);return _s.call(this,ls,cb)}}
+
+/* Dec 18 (round-3 playtest, balance): the story bosses were measured with two bot players (one that only attacks, one that also
+   uses Kimün, Wiño and küpakil-). Several fights were lost even with every answer right. KY_TUNE scales a boss's newen (hp)
+   and its blows (dmg) for the story fights only; the secret bosses keep their numbers. */
+const KY_TUNE={ifunche:{hp:.8},trufken:{hp:.8,dmg:.7},mangin:{hp:.8,dmg:.7},koylatufe:{hp:.75,dmg:.85},fkoypu:{hp:.75,dmg:.85},
+  lupumfe:{hp:.8,dmg:.75},fitrun:{hp:.75,dmg:.85},fllallin:{hp:.7},awkin:{hp:.75,dmg:.9},fdewu:{dmg:.9},fmanke:{hp:.9},fpudu:{hp:.65,dmg:.85}};
+{const _mk=mkEnemy;mkEnemy=function(t){const e=_mk.apply(this,arguments),k=KY_TUNE[t];if(k&&!(S&&S.hm)){if(k.hp){e.hp=e.max=Math.max(1,Math.round(e.max*k.hp))}if(k.dmg)e.am=+((e.am||1)*k.dmg).toFixed(3)}return e}}
+
+/* Dec 18: Liwen's own battle sheet has a strike and a singing pose: she shows them for a moment when she acts */
+for(const [n,k] of [['kmThrow',1],['kmSing',2],['kyCombo',1],['kmPromise',2]]){const f=window[n];if(typeof f!=='function')continue;
+  window[n]=function(){if(typeof B!=='undefined'&&B){B.ptPose=k;B.ptPoseT=60}return f.apply(this,arguments)}}

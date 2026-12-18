@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 SRC = os.path.join(ROOT, 'art', 'kuyfi'); OUT = os.path.join(ROOT, 'src', 'kuyowart.js')
 HEAD = '/* built by tools/kuyfi_ow.py from art/kuyfi/ow_<look>.png: overworld walk sheets at 2x (down / left / up, four frames each) */\n'
 TARGET = 64
+DEFR = {'liwen'}   # Dec 18: magenta caught in the dark braids (no magenta of her own): kuyfi_walk.defringe, deep
 DIRS = ['down', 'left', 'up']
 # looks whose 2x walk art already exists in another sheet: (file, row order, height of the standing front frame)
 EXTRA = {'nawel': ('nawel_walk.png', ['down', 'up', 'left'], 62)}   # Nawel's own Gemini walk sheet (Dec 12), drawn at 31 px in the classic frame
@@ -42,7 +43,7 @@ def col_spans(im, y0, y1, cw):
     if len(runs) == 4: return [(max(0, s - 2), min(w, e + 2)) for s, e in runs]
     return [(c * cw, (c + 1) * cw) for c in range(4)]
 
-def sheet(path, dirs=DIRS, target=TARGET):
+def sheet(path, dirs=DIRS, target=TARGET, defr=False):
     im = key_out(Image.open(path)); w, h = im.size; cw, ch = w // 4, h // 3
     cells = [[largest_blob(im.crop((x0, r * ch, x1, (r + 1) * ch))) for x0, x1 in col_spans(im, r * ch, (r + 1) * ch, cw)] for r in range(3)]
     bbs = [[cl.getbbox() for cl in row] for row in cells]
@@ -54,7 +55,10 @@ def sheet(path, dirs=DIRS, target=TARGET):
         fr = []
         for cl in cells[r]:
             c = cl.crop((x0, y0, x1, y1)); W = max(1, round(c.width * k)); H = max(1, round(c.height * k))
-            fr.append(uri(crisp(c.resize((W, H), Image.LANCZOS))))
+            f2 = crisp(c.resize((W, H), Image.LANCZOS))
+            if defr:
+                from kuyfi_walk import defringe; f2 = defringe(f2, True)
+            fr.append(uri(f2))
         out[d] = fr
     return out
 
@@ -78,7 +82,7 @@ def main(looks):
             f, dirs, hh = EXTRA[lk]; data[lk] = sheet(os.path.join(SRC, f), dirs, hh); print(lk, 'ok (from', f + ')'); continue
         p = os.path.join(SRC, 'ow_' + lk + '.png')
         if not os.path.exists(p): print('missing', p); continue
-        hh = CCH.get(lk, TARGET); data[lk] = sheet(p, DIRS, hh); print(lk, 'ok', hh)
+        hh = CCH.get(lk, TARGET); data[lk] = sheet(p, DIRS, hh, lk in DEFR); print(lk, 'ok', hh)
     open(OUT, 'w', encoding='utf-8').write(HEAD + 'const KYOW=' + json.dumps(data, separators=(',', ':')) + ';\n')
     print('wrote', OUT, len(data), 'looks')
 

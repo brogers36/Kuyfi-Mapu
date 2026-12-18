@@ -185,8 +185,14 @@ function kyDrawPartner(c){const pt=B&&B.pt;if(!pt)return;
   if(typeof GEM_ON!=='undefined'&&GEM_ON&&GEM_READY){const base=heroLook()==='ayelen'?'millaray':'ayelen';
     if(GEMI.pc[base]){const key='KYPT'+base;if(!CCACHE[key]){const src=ctCharSpriteBig(base,'left',0),d=kyDye(src);
       /* Dec 18 (Brandon): her 2x figure too, the heroine's Gemini battle drawing dyed the same way, so she has the polish of Nawel and the heroes */
-      if(src._hd2)d._hd2=()=>{if(d._hdd)return d._hdd;const h=src._hd2();return h?(d._hdd=kyDye(h)):null};CCACHE[key]=d}cvs=CCACHE[key]}}
-  const hw=cvs.width,hh=cvs.height,x=LW-88+(B.intro>0?Math.round(B.intro*1.2):0),base=136;   /* Dec 12: six lower, so her head clears the hero's panel */
+      if(src._hd2)d._hd2=()=>{if(d._hdd)return d._hdd;const h=src._hd2();return h?(d._hdd=kyDye(h)):null};CCACHE[key]=d}cvs=CCACHE[key]}
+    /* Dec 18 (Brandon): now her own Gemini sheet (art/kuyfi/battle_liwen.png, KYHB.h2.liwen): ready, strike, sing, hurt. No dye: her own
+       colours, and her open mouth stays a mouth. Placed by the 1x frame she stood on before, padded so the strike is not cut. */
+    if(GEMI.pc[base]&&GEMI.pc[base].battle&&typeof kyHbOk==='function'&&kyHbOk('h2','liwen')){if(B.ptPoseT>0)B.ptPoseT--;
+      const k=pt.hit>0?3:B.ptPoseT>0?(B.ptPose||0):0,key='KYLW2'+base+k;
+      if(!CCACHE[key]){const src=GEMI.pc[base].battle[0],p=14,[P,c2]=mk(cvs.width+2*p,cvs.height);c2.drawImage(cvs,p,0);P._padL=p;P._hd2=()=>kyHb2(P,'liwen',k,'left',src);CCACHE[key]=P}
+      cvs=CCACHE[key]}}
+  const hw=cvs.width,hh=cvs.height,x=LW-88-(cvs._padL||0)+(B.intro>0?Math.round(B.intro*1.2):0),base=136;   /* Dec 12: six lower, so her head clears the hero's panel */
   if(pt.hit>0)pt.hit--;
   ell(c,x+hw/2,base,hw*.46,3,'rgba(0,0,14,.34)');
   c.save();if(pt.hp<=0)c.globalAlpha=.35;if(pt.hit&&frame%6<3)c.globalAlpha=.5;
