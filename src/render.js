@@ -203,10 +203,10 @@ function renderMap(){
         DCMV=!!(e.mv||e.act==='weave'||e.act==='teach');drawChar(c,e.look,sx,sy,e.dir||'down',fr,e.seated,e.tn,e.ey2,e.hr2);DCMV=null;
         if(e.act==='wood'){R(c,sx+(e.dir==='left'?9:1),sy-6,6,3,'#7a4a22');R(c,sx+(e.dir==='left'?9:1),sy-6,6,1,'#a87040')}}
       if(e.bub&&!(active&&((typeof KQW!=='undefined'&&KQW.show>=0)||(typeof RMIT!=='undefined'&&RMIT.show)))&&(frame+e.bt)%600<400&&Math.abs(e.x-P.x)+Math.abs(e.y-P.y)<9)bubble(sx+8,sy-(e.seated?2:8),wxBubble(e,e.bub[Math.floor((frame+e.bt)/600)%e.bub.length]))}
-    else if(e.kind==='animal'){const ac=animalCanvas(e.look,e.mv?Math.floor(frame/8)%2:0,e.dir==='right'?'right':'left');ell(c,sx+8,sy+15,ac.width*.36,2,'rgba(0,0,0,.3)');c.drawImage(ac,sx+8-(ac.width>>1),sy+17-ac.height)}
-    else{const t=e.party[0],sz=e.final?72:e.boss?30:e.mini?22:16,cvs=enemyCanvas(t,sz,Math.floor(frame/10)%2);
+    else if(e.kind==='animal'){const ac=(typeof owAnimal==='function'&&owAnimal(e))||animalCanvas(e.look,e.mv?Math.floor(frame/8)%2:0,e.dir==='right'?'right':'left');ell(c,sx+8,sy+15,ac.width*.36,2,'rgba(0,0,0,.3)');c.drawImage(ac,sx+8-(ac.width>>1),sy+17-ac.height)}
+    else{const t=e.party[0],sz=e.final?72:e.boss?30:e.mini?22:16,cvs=typeof owEnemy==='function'?owEnemy(e,t,sz):enemyCanvas(t,sz,Math.floor(frame/10)%2);   // Dec 18 (from Kewün): the walkers walk
       const fly=ET[t].fly?6+Math.round(Math.sin(frame/8)*1.5):0;
-      ell(c,sx+8,sy+14,sz/3,2,'rgba(0,0,0,.3)');
+      if(e.final)ell(c,sx+8,sy+14,sz/3,2,'rgba(0,0,0,.3)');else{const sw=Math.max(sz/3,Math.min(cvs.width*.36,20));ell(c,sx+8,sy+15,sw,Math.max(2,sw*.22),'rgba(0,0,0,.22)');ell(c,sx+8,sy+15,sw*.6,Math.max(1.5,sw*.13),'rgba(0,0,0,.2)')}   // ground shadow as wide as the creature
       if(e.final){const cxp=sx+8,cyp=sy+16-Math.round(cvs.height/2),loom=Math.round(Math.sin(frame/34)*2);
         ell(c,cxp,sy+15,cvs.width*.75,7,'rgba(14,18,8,.55)');ell(c,cxp,sy+15,cvs.width*.5,4,'rgba(26,32,14,.5)');
         for(const [r,a] of [[1.35,.34],[1.0,.24],[.68,.16]])ell(c,cxp,cyp+loom,cvs.width*.72*r,cvs.height*.58*r,'rgba(3,5,2,'+a+')');
@@ -218,7 +218,7 @@ function renderMap(){
           ell(c,vx+2,vy+1,vr*.6,vr*.35,'rgba(140,184,108,'+(.12*(1-ph)).toFixed(2)+')')}
         for(let k=0;k<4;k++){R(c,Math.round(cxp+Math.sin(frame/7+k*3)*cvs.width*.4),Math.round(cyp+Math.cos(frame/9+k*2)*cvs.height*.3),1,1,'rgba(14,18,8,.85)')}}
       if(S.pw.pewen>0&&frame%10<5)c.globalAlpha=.55;
-      {const hd=sz===16&&HDK>1&&typeof enemyCanvasHD==='function'?enemyCanvasHD(t,Math.floor(frame/10)%2):null;   // twice the detail, same place and size (src/kuyhd.js)
+      {const hd=sz===16&&HDK>1&&typeof enemyCanvasHD==='function'&&!(typeof owWalks==='function'&&owWalks(t))?enemyCanvasHD(t,Math.floor(frame/10)%2):null;   // twice the detail, same place and size (src/kuyhd.js)
         if(hd)c.drawImage(hd,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2),cvs.width,cvs.height);else c.drawImage(cvs,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2))}c.globalAlpha=1;
       if(e.party.length>1)OV.push(()=>txt('×'+e.party.length,sx+13,sy+3,'#ffffff',12))}}});
   list.push({y:P.fy+.5,d:()=>{DCMV=!!P.moving;drawChar(c,heroLook(),Math.round(P.fx*T-cx),Math.round(P.fy*T-cy+VY),P.dir,P.moving?Math.floor(frame/6)%4:0);DCMV=null}});
@@ -227,7 +227,7 @@ function renderMap(){
   for(const e of ents){if(e.kind!=='enemy'||!e.party)continue;
     const bx=e.x,by=e.y+1;
     if(by<M.h&&grid[by][bx]==='T'){
-      const t=e.party[0],sz=e.boss?30:e.mini?22:16,cvs=enemyCanvas(t,sz,Math.floor(frame/10)%2);
+      const t=e.party[0],sz=e.boss?30:e.mini?22:16,cvs=typeof owEnemy==='function'?owEnemy(e,t,sz):enemyCanvas(t,sz,Math.floor(frame/10)%2);
       const sx=Math.round(e.fx*T-cx),sy=Math.round(e.fy*T-cy+VY);
       const fly=ET[t].fly?6+Math.round(Math.sin(frame/8)*1.5):0;
       c.globalAlpha=.5;c.drawImage(cvs,Math.round(sx+8-cvs.width/2),Math.round(sy+16-cvs.height-fly+2));c.globalAlpha=1;
