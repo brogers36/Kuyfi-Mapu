@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='b0a3999-202612172301';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='6cb8b44-202612180130';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -11169,7 +11169,7 @@ function kyKomCheck(){const F=S.flags;if(F.ky_kom||!(F.ky_q_sheep&&F.ky_q_foye&&
 function kyOpening(){
   $('title').style.display='none';mode='map';S.wtime=Math.round(.15*43200);
   loadMap('kp_rupu',26,6,true);P.dir='left';playSong('coast');const n=nm();S.save={map:'kp_lof',x:16,y:9};persist();   // Dec 18 playtest: saved at once, so Continuar never lands on Kewün's map
-  say([N('Pasó un tiempo desde que cayó Ti Fütra Ngoyman. Caminas solo por el camino del mar.','Some time has passed since Ti Fütra Ngoyman fell. You walk alone along the sea road.'),
+  say([N('Pasó un tiempo desde que cayó Ti Fütra Ngoymatulfe. Caminas '+kySolo()+' por el camino del mar.','Some time has passed since Ti Fütra Ngoymatulfe fell. You walk alone along the sea road.'),
     N('Anoche volviste a soñar con él. Y esta mañana faltan más palabras: las sabías, las usaste contra él... y ya no están.','Last night you dreamed of him again. And this morning more words are missing: you knew them, you used them against him... and they are gone.'),
     L('Kuku','Küpange, '+n+'!','¡Ven, '+n+'!','Come here, '+n+'!'),
     N('Es la voz de tu kuku, desde el lof (al este).','It is your kuku\'s voice, from the lof (to the east).')]);
@@ -11198,7 +11198,7 @@ function kyAfterMeet(){const n=nm();S.flags.ky_meet=1;persist();
     L(n,'Iñche '+n+' pingen.','Me llamo '+n+'.','My name is '+n+'.'),
     L('Liwen','Iñche Liwen pingen.','Yo me llamo Liwen.','My name is Liwen.'),
     N('Recoge su leña y vuelve a tararear. Es la canción de tu kuku, entera, con todas sus palabras.','She picks up her firewood and starts humming again. It is your kuku\'s song, whole, with all its words.'),
-    N('Liwen. Nunca supiste cómo se llamaba tu kuku de joven.','Liwen. You never knew what your kuku was called when she was young.'),
+    N('Liwen. Nunca habías oído el nombre de tu kuku: para ti siempre fue solo «kuku».','Liwen. You had never heard your kuku\'s name: to you she was always just "kuku".'),
     Object.assign(N('Y mientras la escuchas, algo se destraba en tu pecho: las palabras robadas vuelven, una por una, como si nunca se hubieran ido. Aquí todavía están todas.','And as you listen, something comes loose in your chest: the stolen words come back, one by one, as if they had never left. Here they are all still alive.'),{fx:()=>{kyKit();sfx('lvl')}}),
     N('Amu-yu: «vamos, los dos». En Kewün Newen aprendiste a darles órdenes a los wekufü (-nge, -mu, -mün). Aquí aprenderás a hablar CON otros: -yu es «tú y yo».','Amu-yu: "let\'s go, the two of us". In Kewün Newen you learned to give orders to the wekufü (-nge, -mu, -mün). Here you will learn to speak WITH others: -yu is "you and I".'),
     Object.assign(L('','Liwen kellueyu!','Liwen se une a ti.','Liwen joins you.'),{fx:()=>sfx('lvl')}),
@@ -11215,7 +11215,7 @@ const KY_FILM_SUBS={'intro.mp4':[
  [16.05,19.35,'Debo vencerlo...','I must defeat him...'],
  [34.0,36.0,'¡Tú!','You!'],
  [38.5,45.1,'Despiertas. Otra vez.','You wake. Again.'],
- [46.15,53.0,'El olvido avanza. Ti Fütra Ngoyman cayó, pero el kimün y las palabras siguen desapareciendo.','Forgetting advances. Ti Fütra Ngoyman fell, but kimün and words keep disappearing.'],
+ [46.15,53.0,'El olvido avanza. Ti Fütra Ngoymatulfe cayó, pero el kimün y las palabras siguen desapareciendo.','Forgetting advances. Ti Fütra Ngoymatulfe fell, but kimün and words keep disappearing.'],
  [53.15,61.2,'Nadie la ve. Pero quien conoció al Ngoymatulfe la reconoce: una fuerza maligna desconocida que roba kimün y nemül.','No one sees it. But whoever knew the Ngoymatulfe recognizes it: an unknown evil force that steals kimün and nemül.'],
  [61.35,70.4,'A este paso, el mapudungun solo existirá en el pasado. Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes.','At this rate, Mapudungun will only exist in the past. Some can already seek it only in what was written and told long ago.'],
  [70.55,76.0,'Esta vez no puedes solo.','This time you cannot do it alone.'],
@@ -12716,11 +12716,11 @@ const KS_PAGE_AT={'k_mawida:2,12':0,'k_winkul:30,13':1,'k_lil:16,8':2};
 function ksEcho(){const F=ksF();
   if(F.ks_4)return say([N('El hielo está callado. Ya no contesta.','The ice is silent. It no longer answers.')]);
   ksQuiz([N('Una piedra en la orilla, con una marca: una boca abierta y dos rayas, como ecos. Aquí el lago contesta.','A stone on the shore, with a mark: an open mouth and two lines, like echoes. Here the lake answers.'),
-      N('Estás solo sobre el hielo: Liwen se quedó atrás. Uno solo dice -chi: amuchi, «que me vaya yo».','You are alone on the ice: Liwen stayed behind. One person alone says -chi: amuchi, "let me go".')],
-    [{q:N('Grita al lago, solo: «¡que me vaya yo!»','Shout at the lake, alone: "let me go!"'),o:['amuchi','amuyu','amuiñ'],a:'amuchi',no:{es:'Estás solo: -chi.',en:'You are alone: -chi.'},
+      N('Estás '+kySolo()+' sobre el hielo: Liwen se quedó atrás. Uno solo dice -chi: amuchi, «que me vaya yo».','You are alone on the ice: Liwen stayed behind. One person alone says -chi: amuchi, "let me go".')],
+    [{q:N('Grita al lago, '+kySolo()+': «¡que me vaya yo!»','Shout at the lake, alone: "let me go!"'),o:['amuchi','amuyu','amuiñ'],a:'amuchi',no:{es:'Estás solo: -chi.',en:'You are alone: -chi.'},
       after:[L('Lafken','...amuyu... amuyu...','...vamos, tú y yo... vamos, tú y yo...','...let\'s go, you and I... let\'s go, you and I...'),N('El eco no repite lo que dijiste. Contesta con -yu, como si alguien estuviera a tu lado.','The echo does not repeat what you said. It answers with -yu, as if someone stood beside you.')]},
      {q:N('El hielo dice ahora: «...ülkantuyu...». ¿Qué te pide?','Now the ice says: "...ülkantuyu...". What is it asking you?'),o:[{k:'yu',es:'que cantemos, tú y yo',en:'that we sing, you and I'},{k:'nge',es:'que cantes tú',en:'that you sing'},{k:'in',es:'que cantemos todos',en:'that we all sing'}],a:'yu',no:{es:'-yu es «tú y yo».',en:'-yu is "you and I".'}},
-     {q:N('No hay nadie a tu lado. Contesta, solo: «¡que me vuelva yo!»','There is no one beside you. Answer, alone: "let me go back!"'),o:['wiñotuchi','wiñotuyu','wiñotuiñ'],a:'wiñotuchi',no:{es:'Estás solo: -chi.',en:'You are alone: -chi.'}}],
+     {q:N('No hay nadie a tu lado. Contesta, '+kySolo()+': «¡que me vuelva yo!»','There is no one beside you. Answer, alone: "let me go back!"'),o:['wiñotuchi','wiñotuyu','wiñotuiñ'],a:'wiñotuchi',no:{es:'Estás solo: -chi.',en:'You are alone: -chi.'}}],
     ()=>{F.ks_4=1;persist();gainPiwke([N('El eco se calla de golpe. Bajo el hielo, muy hondo, algo se aleja: una voz que no era la tuya, y que quería ser la segunda de un -yu.','The echo stops at once. Under the ice, very deep, something moves away: a voice that was not yours, and that wanted to be the second of a -yu.'),
       N('En la grieta de la piedra brilla un pedazo de piwke.','In the crack of the stone a piwke piece glints.')])})}
 
@@ -12806,7 +12806,7 @@ function kyPickEnd(r){const en=S.gloss==='en',h=!!S.hints,kw=kyKomWhy(r,en);
 
 /* ---------- Femchi (alone): verb, then -chi; -yu and -nge are the traps ---------- */
 function kyPickSolo(){const en=S.gloss==='en',opts=['kewa','ütrüftu','ülkantu','kintu','trawü'].map(r=>({m:KY_COMBOS[r].m,g:en?KY_COMBOS[r].en:KY_COMBOS[r].es,v:r})).concat([{m:en?'Back':'Volver',v:'x'}]);
-  choose({m:'___',es:'Estás solo. ¿Qué haces? Elige el verbo.',en:'You are alone. What do you do? Choose the verb.'},opts,r=>{if(!r||r==='x')return battleMenu();kySoloEnd(r)},true)}
+  choose({m:'___',es:'Estás '+kySolo()+'. ¿Qué haces? Elige el verbo.',en:'You are alone. What do you do? Choose the verb.'},opts,r=>{if(!r||r==='x')return battleMenu();kySoloEnd(r)},true)}
 function kySoloEnd(r){const en=S.gloss==='en',h=!!S.hints;
   const opts=['chi','yu','nge'].map(e=>({m:r+e,g:e==='chi'?((h?(en?'just you · ':'tú solo · '):'')+(KY_CHI[r]?KY_CHI[r][en?1:0]:(en?'not done alone':'no se hace solo'))):(h?(e==='yu'?(en?'you and someone':'tú y alguien'):(en?'an order to one':'una orden a uno')):''),v:e})).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:r+'___',es:'¿Quién lo hace?',en:'Who does it?'},opts,e=>{
@@ -13450,7 +13450,7 @@ TILEX['Ω']={draw(c,X,Y){R(c,X+1,Y+4,14,11,'#4a4650');R(c,X+2,Y+5,12,9,'#6a6672'
       N('Te acercas. El remolino te toma de la mano, como el de la cueva del olvido. Liwen grita tu nombre, y la voz se le estira como un hilo.','You come closer. The whirl takes you by the hand, like the one in the cave of forgetting. Liwen calls your name, and her voice stretches out like a thread.')],kzStart)}};
 function kzStart(){const F=S.flags;F.kz_on=1;F.ky_solo_kz_lof=1;F.ky_solo_kz_ruka=1;persist();sfx('enc');
   const go=()=>{loadMap('kz_lof',15,8);setTimeout(()=>say([{...N('Caes de pie, en un verano que no conoces. Hace calor; huele a humo y a pasto seco. Junto al río, unos niños gritan y se ríen en mapudungun, fuerte, como si nadie pudiera oírlos.','You land on your feet, in a summer you do not know. It is warm; it smells of smoke and dry grass. By the river some children shout and laugh in Mapudungun, loudly, as if no one could hear them.'),fx:()=>kzPan('ilu_kz_river')},
-    N('Liwen no está. Aquí estás solo: «Dungun», «-chi · Femchi» y «-pe · Mawün».','Liwen is not here. Here you are alone: «Dungun», «-chi · Femchi» and «-pe · Mawün».'),
+    N('Liwen no está. Aquí estás '+kySolo()+': «Dungun», «-chi · Femchi» y «-pe · Mawün».','Liwen is not here. Here you are alone: «Dungun», «-chi · Femchi» and «-pe · Mawün».'),
     N('En la piedra del río había una mujer con dos niños. Si es aquí donde empezó todo... quizá todavía se pueda impedir.','On the river stone there was a woman with two children. If this is where it all began... maybe it can still be stopped.')]),400)};
   if(typeof kyTimeTravel==='function')kyTimeTravel(go);else go()}
 /* ---------- the people of the time before ---------- */
@@ -13657,7 +13657,7 @@ function kyWeupin(){const en=S.gloss==='en',bo=aliveE().find(e=>ET[e.t].boss&&e.
 
 /* ---------- ? : what each choice does ---------- */
 function kyHelp(){const back=()=>B.actor==='pt'?kyLiwenMenu():battleMenu(),pt=B.pt?B.pt.name:'Liwen';
-  if(!KY_PARTY())return say([N('Estás solo. «Dungun»: una orden al wekufü (-nge a uno, -mu a dos, -mün a tres o más). «-chi · Femchi»: lo que haces tú, «déjame...». «Newen»: tu golpe especial, 2 newen.','You are alone. «Dungun»: an order to the wekufü (-nge to one, -mu to two, -mün to three or more). «-chi · Femchi»: what you do yourself, "let me...". «Newen»: your special strike, 2 newen.')],back);
+  if(!KY_PARTY())return say([N('Estás '+kySolo()+'. «Dungun»: una orden al wekufü (-nge a uno, -mu a dos, -mün a tres o más). «-chi · Femchi»: lo que haces tú, «déjame...». «Newen»: tu golpe especial, 2 newen.','You are alone. «Dungun»: an order to the wekufü (-nge to one, -mu to two, -mün to three or more). «-chi · Femchi»: what you do yourself, "let me...". «Newen»: your special strike, 2 newen.')],back);
   say([N('En corto: cada uno ataca con su palabra, y la palabra vale el doble contra un tipo de wekufü. Arriba del menú dice qué tienes enfrente; la opción con ★ es la que vale el doble ahora.','In short: each of you attacks with their own word, and the word counts double against one kind of wekufü. The top of the menu says what you are facing; the choice with ★ is the one that counts double right now.'),
     N('Cada uno tiene su turno: primero tú, después '+pt+', después los wekufü.','Each of you has a turn: first you, then '+pt+', then the wekufü.'),
     N('«Amutunge» es tu palabra: a los que caminan los empuja el doble. «Ütrüftun» es la de '+pt+': a los que vuelan les pega el doble y los baja al suelo.','«Amutunge» is your word: those that walk it pushes back twice as hard. «Ütrüftun» is '+pt+'\'s: those that fly it hits twice as hard, and brings them down.'),
@@ -15297,7 +15297,7 @@ function kfSong(){const F=S.flags;
           N('Y muy lejos, en otra parte, se oye algo como muchos anillos de piedra que se sueltan a la vez, y muchas voces que alguien arrastra hacia adelante, lejos, lejos.','And very far off, somewhere else, there is a sound like many rings of stone coming loose at once, and many voices being dragged forward, far, far away.'),
           N('Lo último que ves de este lado es a Nawel en la cumbre, con la mano en alto.','The last thing you see on this side is Nawel on the summit, his hand raised.')],()=>{loadMap('kd_deep',2,7,true);
           setTimeout(()=>say([{...N('Aterrizan en un llano gris. No hay lof, ni ruka, ni humo de fogón. Solo niebla que viene y se va, como el tiempo de un día cualquiera.','You land on a grey plain. No lof, no ruka, no hearth smoke. Only fog that comes and goes, like the weather on any day.'),fx:()=>kzPan('ilu_deep')},
-            L('Liwen','Kuyfi kuyfi... Kallfüray petu llegulay.','Lo muy antiguo... Kallfüray todavía no ha nacido.','The very old time... Kallfüray has not been born yet.')],()=>kyHidePanel()),500)})}))}
+            L('Liwen','Tromü mapu... Kallfüray petu llegulay.','La tierra de la niebla... Kallfüray todavía no ha nacido.','The land of the fog... Kallfüray has not been born yet.')],()=>kyHidePanel()),500)})}))}
 
 /* ---------------- 2. Tromü mapu ---------------- */
 WXT.deep=[['tromu',7],['kuruf',2]];
@@ -15311,6 +15311,7 @@ kyMap('kd_deep',{floor:'.',bg:'field',fog:1,pal:'ash',wxk:'deep',trees:'koyam',e
     {id:'kd_first',kind:'enemy',x:29,y:7,party:['nf_walk'],fixed:1,boss:1,flag:'ky_first',
      pre:[N('En el anillo de piedras la niebla no se va. Se junta, y se junta, como agua que encuentra un hoyo. No tiene cara. No tiene voz. Pero algo, por primera vez, se queda.','In the ring of stones the fog does not go. It gathers, and gathers, like water finding a hollow. It has no face. It has no voice. But something, for the first time, stays.'),
        L('Liwen','Fey ta... ñi wüne ngen.','Es eso... su primera forma.','That is it... its first form.'),
+       N('Liwen baja la voz: «Todavía no es Ngoymatulfe. Es el olvido de siempre, el que viene y se va, que se quedó atrapado en un hoyo. No tiene voz. Un día una madre le va a prestar la suya, y entonces tendrá nombre.»','Liwen lowers her voice: "It is not Ngoymatulfe yet. It is the old forgetting, the kind that comes and goes, caught in a hollow. It has no voice. One day a mother will lend it hers, and then it will have a name."'),
        L('Liwen','Kom ül mew! Petu dungulay: ülkantuyu!','¡Con todo el canto! Todavía no habla: ¡cantemos los dos!','With the whole song! It cannot speak yet: let\'s sing, the two of us!')],post:()=>kfFirstWon()}]});
 function kfElder(){const F=S.flags;
   if(F.kd_word)return say([L('Chachay','Tromü küpay, tromü amuy.','La niebla viene, la niebla se va.','The fog comes, the fog goes.'),N('«Así ha sido siempre. Se te va una palabra, y vuelve. Nadie se queda sin palabras para siempre.» Mira hacia el anillo de piedras, al este, y frunce la frente.','"That is how it has always been. A word slips away, and comes back. Nobody is left without words forever." He looks toward the ring of stones, to the east, and frowns.')]);
@@ -17653,7 +17654,7 @@ function kmEnd(r){const en=S.gloss==='en',h=!!S.hints,pt=kmPt();
   const ends=pt?Object.keys(KM_PV[r].ok).filter(e=>S.flags.ky_a||!/^a/.test(e)).concat(KM_PV[r].no):['chi','yu','nge'];
   const opts=kyShuf(ends).map(e=>({m:kmWord(r,e),g:h?KM_PER[e][en?1:0]:'',v:e})).concat([{m:en?'Back':'Volver',v:'x'}]);
   if(B.kyOnly)for(const o of opts)if(o.v!=='x'&&o.v!==B.kyOnlyEnd)o.dis=true;
-  choose({m:r+'___',es:pt?'¿Quién lo hace? La terminación lo dice.':'Estás solo. ¿Quién lo hace?',en:pt?'Who does it? The ending says.':'You are alone. Who does it?'},opts,e=>{
+  choose({m:r+'___',es:pt?'¿Quién lo hace? La terminación lo dice.':'Estás '+kySolo()+'. ¿Quién lo hace?',en:pt?'Who does it? The ending says.':'You are alone. Who does it?'},opts,e=>{
     if(!e||e==='x')return kmCatMenu(B.kmCat);
     const ok=pt?KM_PV[r].ok:{chi:0};
     if(!(e in ok))return kmWrong(r,e);
@@ -18322,7 +18323,7 @@ function kcWxHit(k,fx,fxe){if(!/^(mawun|pire|kuruf|antu)$/.test(k))return;B.wxBu
 kyTutStep=function(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,es,en);
   if(!T.a){T.a=1;B.kyOnly='kc_tw';B.kyOnlyVerb='kewa';B.kyOnlyEnd='yu';S.sp=Math.max(S.sp||0,1);S.flags.kc_kutr=1;if(!S.roots.includes('kutrantu'))S.roots.push('kutrantu');return say([
     lw('Epu wekufü!','¡Dos wekufü!','Two wekufü!'),
-    N('Peleas como siempre: «Dungun» para darles órdenes. Pero ahora no estás solo: en «Trawün» está lo que hacen juntos.','You fight as always: «Dungun» to give them orders. But you are not alone now: «Trawün» holds what you do together.'),
+    N('Peleas como siempre: «Dungun» para darles órdenes. Pero ahora no estás '+kySolo()+': en «Trawün» está lo que hacen juntos.','You fight as always: «Dungun» to give them orders. But you are not alone now: «Trawün» holds what you do together.'),
     N('En «Trawün» eliges un verbo y después la terminación, que dice quién lo hace: -yu es «tú y yo». Juntos pegan fuerte, y cuesta 1 newen (kewa-, 2).','In «Trawün» you choose a verb, then the ending, which says who does it: -yu is "you and I". Together you hit hard, and it costs 1 newen (kewa-, 2).'),
     lw('Kewayu!','¡Peleemos, tú y yo! «Trawün», «kewa-», y después -yu.','Let\'s fight, you and I! «Trawün», «kewa-», then -yu.')],kcTop),true}
   if(T.a&&!T.b&&B.turn>=1){T.b=1;B.kyOnly=null;B.kyOnlyVerb=null;B.kyOnlyEnd=null;return say([
@@ -19251,6 +19252,69 @@ function kyfWoodGlints(c,cx,cy){const F=S&&S.flags;if(!F||!F.kp_q_fire_ask||F.kp
     c.moveTo(X,Y-r);c.lineTo(X+r*.28,Y-r*.28);c.lineTo(X+r,Y);c.lineTo(X+r*.28,Y+r*.28);c.lineTo(X,Y+r);c.lineTo(X-r*.28,Y+r*.28);c.lineTo(X-r,Y);c.lineTo(X-r*.28,Y-r*.28);c.closePath();c.fill();
     c.fillStyle='rgba(255,220,120,'+(.25*a).toFixed(2)+')';c.beginPath();c.arc(X,Y,r*1.6,0,6.283);c.fill();c.restore()}}
 {const _dm=drawMainMarks;drawMainMarks=function(c,cx,cy){kyfWoodGlints(c,cx,cy);return _dm.apply(this,arguments)}}
+
+/* ============================================================ Dec 18 · the audit: arrows, gender, plot holes ============================================================ */
+/* the Spanish speaks to a heroine in the feminine (S.fem); the Mapudungun does not change */
+function kySolo(){return S&&S.fem?'sola':'solo'}
+{const fem=s=>typeof s==='string'?s.replace(/\b(estás|estoy|soy|eres)( muy)? (solo|dormido|rápido)\b/gi,(m,v,mu,a)=>v+(mu||'')+' '+({solo:'sola',dormido:'dormida',rápido:'rápida'}[a.toLowerCase()])):s;
+  for(const k of ['ftrangli','fkilkil','fpinda']){const base=KY_WP[k];if(!base)continue;
+    Object.defineProperty(KY_WP,k,{configurable:true,enumerable:true,get(){if(!(S&&S.fem))return base;const o=JSON.parse(JSON.stringify(base));
+      o.ce=[fem(o.ce[0]),o.ce[1]];for(const f in o.g)o.g[f]=[fem(o.g[f][0]),o.g[f][1]];return o}})}}
+
+/* the arrows: right after the time jump (before Liwen), during the pull through time, after the end; inside the cave of
+   forgetting and inside the eddy they no longer point outside */
+{const _gt=guideTarget;guideTarget=function(){const F=S.flags;
+  if(F.ky_first&&!F.ky_pass)return{map:'kp_lof',q:'Kuku',es:'Tu kuku, en el lof de hoy.',en:'Your kuku, in today\'s lof.'};
+  const g=_gt.apply(this,arguments);
+  if(g&&g.map==='kp_ngoyman'&&CUR&&(/^kp_fd/.test(CUR)||CUR==='kp_heart'))return Object.assign({},g,{map:'kp_heart'});
+  return g}}
+
+/* PLOT 1 · the old pewen is part of the story now: the finale remembers Ayün's cord and Liwen's chuchu. After the epew
+   (Rimü I) the guide leads to Ñanku, the piñoneo and the old pewen, and the crack up to Weda Awkiñ opens only once Ayün
+   has tied her cord on you (mys5) as well as the echoes being silenced (kr_echo3) */
+{const st=MAPS.kr_kuru&&MAPS.kr_kuru.stairs;if(st){const msg0=st.reqMsg;st.req='kr_open2';
+  Object.defineProperty(st,'reqMsg',{configurable:true,get(){const F=S.flags||{};if(!F.kr_echo3)return msg0;
+    return [N('Los ecos callaron, pero la grieta sigue cerrada. Liwen escucha el viento que sale de la roca y niega con la cabeza: «Dice que nadie sube mientras al lof le falte para el invierno. Primero el pewen: Ñanku nos espera.»',
+      'The echoes are silent, but the crack is still shut. Liwen listens to the wind coming out of the rock and shakes her head: "It says no one goes up while the lof is short for the winter. The pewen first: Ñanku is waiting for us."')]}})}}
+{const _p=persist;persist=function(){const F=S&&S.flags;if(F&&F.kr_echo3&&F.mys5&&!F.kr_open2)F.kr_open2=1;return _p.apply(this,arguments)}}
+{const _gt=guideTarget;guideTarget=function(){const F=S.flags;
+  if(F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.mys5){
+    if(!F.kr_pin0)return{map:'kr_lof',q:'Ngülliw',es:'Ñanku, la tejedora pewenche, en el lof.',en:'Ñanku, the Pewenche weaver, in the lof.'};
+    if(!F.kr_asked||!F.kr_pinon_done)return{map:'kr_pewen',q:'Ngülliw',es:'El bosque de pewen.',en:'The pewen forest.'};
+    if(!F.kr_follow)return{map:'kr_pewen',q:'Ngülliw',es:'La anciana del sendero, al norte del bosque.',en:'The old woman on the path, north of the forest.'};
+    return{map:'kr_kuyfi',q:'Ngülliw',es:'El pewen viejo.',en:'The old pewen.'}}
+  return _gt.apply(this,arguments)}}
+
+/* PLOT 2 · the old woman on the path is "the woman from the coast" only if you met her there (mys2) */
+{const _sb=krSilentBeckon;krSilentBeckon=function(){const F=S.flags;if(!F.ky_rimu1_done||F.mys2)return _sb.apply(this,arguments);
+  const _s=say;say=function(ls,cb){say=_s;if(Array.isArray(ls)&&ls[0]&&/anciana de la costa/.test(ls[0].es||''))ls[0]=N('Una anciana que no conoces, con un cordón rojo y negro en la muñeca. No habla. Te toma de la muñeca, con fuerza para alguien tan vieja, y señala el sendero que sube entre los pewen más viejos. Después sube ella, despacio, sin mirar atrás.',
+      'An old woman you have never seen, with a red and black cord on her wrist. She does not speak. She takes you by the wrist, strongly for someone so old, and points at the path that climbs between the oldest pewen. Then she goes up herself, slowly, without looking back.');return _s(ls,cb)};
+  try{return _sb.apply(this,arguments)}finally{say=_s}}}
+{const _lm=loadMap;loadMap=function(){const F=S&&S.flags;if(F&&((F.kr_echo3&&F.mys5)||F.ky_rimu2_done))F.kr_open2=1;return _lm.apply(this,arguments)}}
+
+/* PLOT 4 · after the end the kuku is where she said she would be: sitting in the crown, singing. She is no longer also
+   in today's lof, between the towers or on the lower floors; the way home is asked of her in the crown */
+{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);const F=S&&S.flags;
+  if(F&&F.ky_done){ents=ents.filter(e=>!(e.id==='kp_kuku'||e.id==='kf_kuku'||(/^kx_kuku[1-4]$/.test(e.id||''))));
+    const k=ents.find(e=>e.id==='kx_kuku5');if(k)k.talk=()=>kyCrownKuku()}return r}}
+function kyCrownKuku(){say([L('Kuku','Allküfiñ.','Los oigo.','I hear them.'),
+    N('Tu kuku está sentada en el centro de la corona, con la mano en la piedra. «Cada juramento, en su año. Los oigo como se oye llover lejos. Yo me quedo aquí, cantando: donde estés, me vas a oír.»','Your kuku sits at the centre of the crown, her hand on the stone. "Each oath, in its year. I hear them the way you hear rain far off. I am staying here, singing: wherever you are, you will hear me."'),KYHEAL()],
+  ()=>choose({es:'¿Vuelves al lof?',en:'Go back to the lof?'},[{m:'Wiñotuan',g:G({es:'voy a volver',en:'I will go back'}),v:1},{m:'Mülekayan faw',g:G({es:'me quedo aquí',en:'I am staying here'}),v:0}],v=>{if(v)loadMap('kp_lof',17,9,true)},true))}
+/* the ruined hall after the end: the whirl still turns, and it is the kuku's song that carries you to her winter */
+{const _pm=portalMenu;portalMenu=function(){if(!(CUR==='kp_heart'&&S.flags.ky_done))return _pm.apply(this,arguments);
+  const _s=say;say=function(ls,cb){say=_s;
+    if(Array.isArray(ls))ls=[N('El remolino todavía gira. Adentro, muy débil, se oye a tu kuku cantando desde la corona. El canto te lleva a su invierno, cuando se llamaba Liwen y tenía tu edad.','The whirl still turns. Inside, very faint, you hear your kuku singing from the crown. The song carries you to her winter, when she was called Liwen and was your age.')].concat(ls.slice(1));
+    return _s(ls,cb)};
+  const r=_pm.apply(this,arguments);say=_s;return r}}
+/* the arrows' last word (outermost): after the time jump, before Liwen; inside the eddy; after the end */
+{const _gt=guideTarget;guideTarget=function(){const F=S.flags;
+  if(F.ky_done||F.ky_cleared)return null;
+  if(CUR&&/^ed_/.test(CUR))return null;
+  if(!F.ky_arrive&&(F.ky_woke||CUR==='k_mawida'))return{map:'k_mawida',q:'Pukem',es:'Alguien canta entre los árboles.',en:'Someone is singing among the trees.'};
+  return _gt.apply(this,arguments)}}
+/* MAESTRO: from Rimü II on, the checkpoints include the old pewen (Ayün's cord), now part of the story */
+setTimeout(()=>{try{MSET.kypewen=s=>{for(const f of ['kr_follow','mys5','kr_pewen_done'])s.flags[f]=1};
+  for(const c of MCHK)if(/Kuyfi · (Rimü II|Remolino|Final)/.test(c.m)&&c.set&&c.set.indexOf('kypewen')<0)c.set=c.set.concat(['kyayun','kypewen'])}catch(e){}},0);   // MSET and MCHK are declared after this file (kuymaster.js)
 
 /* ============================================================
    The master copy's list (Dec 12): everything built has a checkpoint, and Kuyfi's are all together.

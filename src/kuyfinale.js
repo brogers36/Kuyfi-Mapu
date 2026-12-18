@@ -40,7 +40,7 @@ function kfSong(){const F=S.flags;
           N('Y muy lejos, en otra parte, se oye algo como muchos anillos de piedra que se sueltan a la vez, y muchas voces que alguien arrastra hacia adelante, lejos, lejos.','And very far off, somewhere else, there is a sound like many rings of stone coming loose at once, and many voices being dragged forward, far, far away.'),
           N('Lo último que ves de este lado es a Nawel en la cumbre, con la mano en alto.','The last thing you see on this side is Nawel on the summit, his hand raised.')],()=>{loadMap('kd_deep',2,7,true);
           setTimeout(()=>say([{...N('Aterrizan en un llano gris. No hay lof, ni ruka, ni humo de fogón. Solo niebla que viene y se va, como el tiempo de un día cualquiera.','You land on a grey plain. No lof, no ruka, no hearth smoke. Only fog that comes and goes, like the weather on any day.'),fx:()=>kzPan('ilu_deep')},
-            L('Liwen','Kuyfi kuyfi... Kallfüray petu llegulay.','Lo muy antiguo... Kallfüray todavía no ha nacido.','The very old time... Kallfüray has not been born yet.')],()=>kyHidePanel()),500)})}))}
+            L('Liwen','Tromü mapu... Kallfüray petu llegulay.','La tierra de la niebla... Kallfüray todavía no ha nacido.','The land of the fog... Kallfüray has not been born yet.')],()=>kyHidePanel()),500)})}))}
 
 /* ---------------- 2. Tromü mapu ---------------- */
 WXT.deep=[['tromu',7],['kuruf',2]];
@@ -54,6 +54,7 @@ kyMap('kd_deep',{floor:'.',bg:'field',fog:1,pal:'ash',wxk:'deep',trees:'koyam',e
     {id:'kd_first',kind:'enemy',x:29,y:7,party:['nf_walk'],fixed:1,boss:1,flag:'ky_first',
      pre:[N('En el anillo de piedras la niebla no se va. Se junta, y se junta, como agua que encuentra un hoyo. No tiene cara. No tiene voz. Pero algo, por primera vez, se queda.','In the ring of stones the fog does not go. It gathers, and gathers, like water finding a hollow. It has no face. It has no voice. But something, for the first time, stays.'),
        L('Liwen','Fey ta... ñi wüne ngen.','Es eso... su primera forma.','That is it... its first form.'),
+       N('Liwen baja la voz: «Todavía no es Ngoymatulfe. Es el olvido de siempre, el que viene y se va, que se quedó atrapado en un hoyo. No tiene voz. Un día una madre le va a prestar la suya, y entonces tendrá nombre.»','Liwen lowers her voice: "It is not Ngoymatulfe yet. It is the old forgetting, the kind that comes and goes, caught in a hollow. It has no voice. One day a mother will lend it hers, and then it will have a name."'),
        L('Liwen','Kom ül mew! Petu dungulay: ülkantuyu!','¡Con todo el canto! Todavía no habla: ¡cantemos los dos!','With the whole song! It cannot speak yet: let\'s sing, the two of us!')],post:()=>kfFirstWon()}]});
 function kfElder(){const F=S.flags;
   if(F.kd_word)return say([L('Chachay','Tromü küpay, tromü amuy.','La niebla viene, la niebla se va.','The fog comes, the fog goes.'),N('«Así ha sido siempre. Se te va una palabra, y vuelve. Nadie se queda sin palabras para siempre.» Mira hacia el anillo de piedras, al este, y frunce la frente.','"That is how it has always been. A word slips away, and comes back. Nobody is left without words forever." He looks toward the ring of stones, to the east, and frowns.')]);

@@ -62,3 +62,12 @@ Fixed:
 - MINOR 10: Liwen no longer also stands in the Pukem lof once pewün has begun. MINOR 11: help gives kewa-'s costs. MINOR 12: k_lafken pickStyle restored. Climb defeat line: chico/chica.
 Also (Brandon): five Wentemapu wekufü mirrored to face the party; Liwen's battle figure uses the heroine's 2x Gemini drawing, dyed.
 Left for Brandon: eddy before -a- is taught (13), the thin post-game (14), the Mapudungun questions, menu depth (B7), boss lengths after the penalty change (replay).
+
+## The audit (Dec 18, docs/Kuyfi_Mapu_auditoria.docx): fixed
+- Arrows: after the time jump (before Liwen) → the song in k_mawida; the pull through time → the kuku in today's lof; after the end → none; inside the cave of forgetting → the ruined hall; inside the eddy → none.
+- Spanish for heroines: sola, dormida, rápida (kySolo() and a gendered KY_WP for trangliñ, kilkil, pinda).
+- Plot 1: the old pewen is on the main path: after Rimü I the guide leads to Ñanku, the piñoneo and the old pewen; Weda Awkiñ's crack needs Ayün's cord (mys5) as well as the echoes (flag kr_open2). MAESTRO checkpoints from Rimü II on include it.
+- Plot 2: the old woman on the path is "from the coast" only if you met her there; otherwise an unknown woman with a red and black cord.
+- Plot 3: at the first form Liwen says it is not Ngoymatulfe yet, only the old forgetting with no voice; one day a mother will lend it hers. The grey plain is "Tromü mapu" in Liwen's line (no longer "Kuyfi kuyfi").
+- Plot 4: after the end the kuku is only in the crown (she asks if you want to go home); not in today's lof, between the towers or on the lower floors. The whirl in the ruined hall says it is her song that carries you to her winter.
+- Ti Fütra Ngoyman → Ti Fütra Ngoymatulfe in the opening; the kuku's-name line reworded.

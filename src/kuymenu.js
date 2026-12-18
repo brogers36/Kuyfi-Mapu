@@ -87,7 +87,7 @@ function kmEnd(r){const en=S.gloss==='en',h=!!S.hints,pt=kmPt();
   const ends=pt?Object.keys(KM_PV[r].ok).filter(e=>S.flags.ky_a||!/^a/.test(e)).concat(KM_PV[r].no):['chi','yu','nge'];
   const opts=kyShuf(ends).map(e=>({m:kmWord(r,e),g:h?KM_PER[e][en?1:0]:'',v:e})).concat([{m:en?'Back':'Volver',v:'x'}]);
   if(B.kyOnly)for(const o of opts)if(o.v!=='x'&&o.v!==B.kyOnlyEnd)o.dis=true;
-  choose({m:r+'___',es:pt?'¿Quién lo hace? La terminación lo dice.':'Estás solo. ¿Quién lo hace?',en:pt?'Who does it? The ending says.':'You are alone. Who does it?'},opts,e=>{
+  choose({m:r+'___',es:pt?'¿Quién lo hace? La terminación lo dice.':'Estás '+kySolo()+'. ¿Quién lo hace?',en:pt?'Who does it? The ending says.':'You are alone. Who does it?'},opts,e=>{
     if(!e||e==='x')return kmCatMenu(B.kmCat);
     const ok=pt?KM_PV[r].ok:{chi:0};
     if(!(e in ok))return kmWrong(r,e);

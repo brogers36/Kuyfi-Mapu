@@ -149,3 +149,67 @@ function kyfWoodGlints(c,cx,cy){const F=S&&S.flags;if(!F||!F.kp_q_fire_ask||F.kp
     c.moveTo(X,Y-r);c.lineTo(X+r*.28,Y-r*.28);c.lineTo(X+r,Y);c.lineTo(X+r*.28,Y+r*.28);c.lineTo(X,Y+r);c.lineTo(X-r*.28,Y+r*.28);c.lineTo(X-r,Y);c.lineTo(X-r*.28,Y-r*.28);c.closePath();c.fill();
     c.fillStyle='rgba(255,220,120,'+(.25*a).toFixed(2)+')';c.beginPath();c.arc(X,Y,r*1.6,0,6.283);c.fill();c.restore()}}
 {const _dm=drawMainMarks;drawMainMarks=function(c,cx,cy){kyfWoodGlints(c,cx,cy);return _dm.apply(this,arguments)}}
+
+/* ============================================================ Dec 18 · the audit: arrows, gender, plot holes ============================================================ */
+/* the Spanish speaks to a heroine in the feminine (S.fem); the Mapudungun does not change */
+function kySolo(){return S&&S.fem?'sola':'solo'}
+{const fem=s=>typeof s==='string'?s.replace(/\b(estás|estoy|soy|eres)( muy)? (solo|dormido|rápido)\b/gi,(m,v,mu,a)=>v+(mu||'')+' '+({solo:'sola',dormido:'dormida',rápido:'rápida'}[a.toLowerCase()])):s;
+  for(const k of ['ftrangli','fkilkil','fpinda']){const base=KY_WP[k];if(!base)continue;
+    Object.defineProperty(KY_WP,k,{configurable:true,enumerable:true,get(){if(!(S&&S.fem))return base;const o=JSON.parse(JSON.stringify(base));
+      o.ce=[fem(o.ce[0]),o.ce[1]];for(const f in o.g)o.g[f]=[fem(o.g[f][0]),o.g[f][1]];return o}})}}
+
+/* the arrows: right after the time jump (before Liwen), during the pull through time, after the end; inside the cave of
+   forgetting and inside the eddy they no longer point outside */
+{const _gt=guideTarget;guideTarget=function(){const F=S.flags;
+  if(F.ky_first&&!F.ky_pass)return{map:'kp_lof',q:'Kuku',es:'Tu kuku, en el lof de hoy.',en:'Your kuku, in today\'s lof.'};
+  const g=_gt.apply(this,arguments);
+  if(g&&g.map==='kp_ngoyman'&&CUR&&(/^kp_fd/.test(CUR)||CUR==='kp_heart'))return Object.assign({},g,{map:'kp_heart'});
+  return g}}
+
+/* PLOT 1 · the old pewen is part of the story now: the finale remembers Ayün's cord and Liwen's chuchu. After the epew
+   (Rimü I) the guide leads to Ñanku, the piñoneo and the old pewen, and the crack up to Weda Awkiñ opens only once Ayün
+   has tied her cord on you (mys5) as well as the echoes being silenced (kr_echo3) */
+{const st=MAPS.kr_kuru&&MAPS.kr_kuru.stairs;if(st){const msg0=st.reqMsg;st.req='kr_open2';
+  Object.defineProperty(st,'reqMsg',{configurable:true,get(){const F=S.flags||{};if(!F.kr_echo3)return msg0;
+    return [N('Los ecos callaron, pero la grieta sigue cerrada. Liwen escucha el viento que sale de la roca y niega con la cabeza: «Dice que nadie sube mientras al lof le falte para el invierno. Primero el pewen: Ñanku nos espera.»',
+      'The echoes are silent, but the crack is still shut. Liwen listens to the wind coming out of the rock and shakes her head: "It says no one goes up while the lof is short for the winter. The pewen first: Ñanku is waiting for us."')]}})}}
+{const _p=persist;persist=function(){const F=S&&S.flags;if(F&&F.kr_echo3&&F.mys5&&!F.kr_open2)F.kr_open2=1;return _p.apply(this,arguments)}}
+{const _gt=guideTarget;guideTarget=function(){const F=S.flags;
+  if(F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.mys5){
+    if(!F.kr_pin0)return{map:'kr_lof',q:'Ngülliw',es:'Ñanku, la tejedora pewenche, en el lof.',en:'Ñanku, the Pewenche weaver, in the lof.'};
+    if(!F.kr_asked||!F.kr_pinon_done)return{map:'kr_pewen',q:'Ngülliw',es:'El bosque de pewen.',en:'The pewen forest.'};
+    if(!F.kr_follow)return{map:'kr_pewen',q:'Ngülliw',es:'La anciana del sendero, al norte del bosque.',en:'The old woman on the path, north of the forest.'};
+    return{map:'kr_kuyfi',q:'Ngülliw',es:'El pewen viejo.',en:'The old pewen.'}}
+  return _gt.apply(this,arguments)}}
+
+/* PLOT 2 · the old woman on the path is "the woman from the coast" only if you met her there (mys2) */
+{const _sb=krSilentBeckon;krSilentBeckon=function(){const F=S.flags;if(!F.ky_rimu1_done||F.mys2)return _sb.apply(this,arguments);
+  const _s=say;say=function(ls,cb){say=_s;if(Array.isArray(ls)&&ls[0]&&/anciana de la costa/.test(ls[0].es||''))ls[0]=N('Una anciana que no conoces, con un cordón rojo y negro en la muñeca. No habla. Te toma de la muñeca, con fuerza para alguien tan vieja, y señala el sendero que sube entre los pewen más viejos. Después sube ella, despacio, sin mirar atrás.',
+      'An old woman you have never seen, with a red and black cord on her wrist. She does not speak. She takes you by the wrist, strongly for someone so old, and points at the path that climbs between the oldest pewen. Then she goes up herself, slowly, without looking back.');return _s(ls,cb)};
+  try{return _sb.apply(this,arguments)}finally{say=_s}}}
+{const _lm=loadMap;loadMap=function(){const F=S&&S.flags;if(F&&((F.kr_echo3&&F.mys5)||F.ky_rimu2_done))F.kr_open2=1;return _lm.apply(this,arguments)}}
+
+/* PLOT 4 · after the end the kuku is where she said she would be: sitting in the crown, singing. She is no longer also
+   in today's lof, between the towers or on the lower floors; the way home is asked of her in the crown */
+{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);const F=S&&S.flags;
+  if(F&&F.ky_done){ents=ents.filter(e=>!(e.id==='kp_kuku'||e.id==='kf_kuku'||(/^kx_kuku[1-4]$/.test(e.id||''))));
+    let k=ents.find(e=>e.id==='kx_kuku5');if(!k&&id==='kx5'&&typeof KF_KUKU==='function'){k=Object.assign(KF_KUKU(5,10,31),{x:10,y:31,fx:10,fy:31});ents.push(k)}
+    if(k)k.talk=()=>kyCrownKuku()}return r}}
+function kyCrownKuku(){say([L('Kuku','Allküfiñ.','Los oigo.','I hear them.'),
+    N('Tu kuku está sentada en el centro de la corona, con la mano en la piedra. «Cada juramento, en su año. Los oigo como se oye llover lejos. Yo me quedo aquí, cantando: donde estés, me vas a oír.»','Your kuku sits at the centre of the crown, her hand on the stone. "Each oath, in its year. I hear them the way you hear rain far off. I am staying here, singing: wherever you are, you will hear me."'),KYHEAL()],
+  ()=>choose({es:'¿Vuelves al lof?',en:'Go back to the lof?'},[{m:'Wiñotuan',g:G({es:'voy a volver',en:'I will go back'}),v:1},{m:'Mülekayan faw',g:G({es:'me quedo aquí',en:'I am staying here'}),v:0}],v=>{if(v)loadMap('kp_lof',17,9,true)},true))}
+/* the ruined hall after the end: the whirl still turns, and it is the kuku's song that carries you to her winter */
+{const _pm=portalMenu;portalMenu=function(){if(!(CUR==='kp_heart'&&S.flags.ky_done))return _pm.apply(this,arguments);
+  const _s=say;say=function(ls,cb){say=_s;
+    if(Array.isArray(ls))ls=[N('El remolino todavía gira. Adentro, muy débil, se oye a tu kuku cantando desde la corona. El canto te lleva a su invierno, cuando se llamaba Liwen y tenía tu edad.','The whirl still turns. Inside, very faint, you hear your kuku singing from the crown. The song carries you to her winter, when she was called Liwen and was your age.')].concat(ls.slice(1));
+    return _s(ls,cb)};
+  const r=_pm.apply(this,arguments);say=_s;return r}}
+/* the arrows' last word (outermost): after the time jump, before Liwen; inside the eddy; after the end */
+{const _gt=guideTarget;guideTarget=function(){const F=S.flags;
+  if(F.ky_done||F.ky_cleared)return null;
+  if(CUR&&/^ed_/.test(CUR))return null;
+  if(!F.ky_arrive&&(F.ky_woke||CUR==='k_mawida'))return{map:'k_mawida',q:'Pukem',es:'Alguien canta entre los árboles.',en:'Someone is singing among the trees.'};
+  return _gt.apply(this,arguments)}}
+/* MAESTRO: from Rimü II on, the checkpoints include the old pewen (Ayün's cord), now part of the story */
+setTimeout(()=>{try{MSET.kypewen=s=>{for(const f of ['kr_follow','mys5','kr_pewen_done'])s.flags[f]=1};
+  for(const c of MCHK)if(/Kuyfi · (Rimü II|Remolino|Final)/.test(c.m)&&c.set&&c.set.indexOf('kypewen')<0)c.set=c.set.concat(['kyayun','kypewen'])}catch(e){}},0);   // MSET and MCHK are declared after this file (kuymaster.js)

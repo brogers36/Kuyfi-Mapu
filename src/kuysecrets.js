@@ -119,11 +119,11 @@ const KS_PAGE_AT={'k_mawida:2,12':0,'k_winkul:30,13':1,'k_lil:16,8':2};
 function ksEcho(){const F=ksF();
   if(F.ks_4)return say([N('El hielo está callado. Ya no contesta.','The ice is silent. It no longer answers.')]);
   ksQuiz([N('Una piedra en la orilla, con una marca: una boca abierta y dos rayas, como ecos. Aquí el lago contesta.','A stone on the shore, with a mark: an open mouth and two lines, like echoes. Here the lake answers.'),
-      N('Estás solo sobre el hielo: Liwen se quedó atrás. Uno solo dice -chi: amuchi, «que me vaya yo».','You are alone on the ice: Liwen stayed behind. One person alone says -chi: amuchi, "let me go".')],
-    [{q:N('Grita al lago, solo: «¡que me vaya yo!»','Shout at the lake, alone: "let me go!"'),o:['amuchi','amuyu','amuiñ'],a:'amuchi',no:{es:'Estás solo: -chi.',en:'You are alone: -chi.'},
+      N('Estás '+kySolo()+' sobre el hielo: Liwen se quedó atrás. Uno solo dice -chi: amuchi, «que me vaya yo».','You are alone on the ice: Liwen stayed behind. One person alone says -chi: amuchi, "let me go".')],
+    [{q:N('Grita al lago, '+kySolo()+': «¡que me vaya yo!»','Shout at the lake, alone: "let me go!"'),o:['amuchi','amuyu','amuiñ'],a:'amuchi',no:{es:'Estás solo: -chi.',en:'You are alone: -chi.'},
       after:[L('Lafken','...amuyu... amuyu...','...vamos, tú y yo... vamos, tú y yo...','...let\'s go, you and I... let\'s go, you and I...'),N('El eco no repite lo que dijiste. Contesta con -yu, como si alguien estuviera a tu lado.','The echo does not repeat what you said. It answers with -yu, as if someone stood beside you.')]},
      {q:N('El hielo dice ahora: «...ülkantuyu...». ¿Qué te pide?','Now the ice says: "...ülkantuyu...". What is it asking you?'),o:[{k:'yu',es:'que cantemos, tú y yo',en:'that we sing, you and I'},{k:'nge',es:'que cantes tú',en:'that you sing'},{k:'in',es:'que cantemos todos',en:'that we all sing'}],a:'yu',no:{es:'-yu es «tú y yo».',en:'-yu is "you and I".'}},
-     {q:N('No hay nadie a tu lado. Contesta, solo: «¡que me vuelva yo!»','There is no one beside you. Answer, alone: "let me go back!"'),o:['wiñotuchi','wiñotuyu','wiñotuiñ'],a:'wiñotuchi',no:{es:'Estás solo: -chi.',en:'You are alone: -chi.'}}],
+     {q:N('No hay nadie a tu lado. Contesta, '+kySolo()+': «¡que me vuelva yo!»','There is no one beside you. Answer, alone: "let me go back!"'),o:['wiñotuchi','wiñotuyu','wiñotuiñ'],a:'wiñotuchi',no:{es:'Estás solo: -chi.',en:'You are alone: -chi.'}}],
     ()=>{F.ks_4=1;persist();gainPiwke([N('El eco se calla de golpe. Bajo el hielo, muy hondo, algo se aleja: una voz que no era la tuya, y que quería ser la segunda de un -yu.','The echo stops at once. Under the ice, very deep, something moves away: a voice that was not yours, and that wanted to be the second of a -yu.'),
       N('En la grieta de la piedra brilla un pedazo de piwke.','In the crack of the stone a piwke piece glints.')])})}
 

@@ -207,7 +207,7 @@ function kcWxHit(k,fx,fxe){if(!/^(mawun|pire|kuruf|antu)$/.test(k))return;B.wxBu
 kyTutStep=function(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,es,en);
   if(!T.a){T.a=1;B.kyOnly='kc_tw';B.kyOnlyVerb='kewa';B.kyOnlyEnd='yu';S.sp=Math.max(S.sp||0,1);S.flags.kc_kutr=1;if(!S.roots.includes('kutrantu'))S.roots.push('kutrantu');return say([
     lw('Epu wekufü!','¡Dos wekufü!','Two wekufü!'),
-    N('Peleas como siempre: «Dungun» para darles órdenes. Pero ahora no estás solo: en «Trawün» está lo que hacen juntos.','You fight as always: «Dungun» to give them orders. But you are not alone now: «Trawün» holds what you do together.'),
+    N('Peleas como siempre: «Dungun» para darles órdenes. Pero ahora no estás '+kySolo()+': en «Trawün» está lo que hacen juntos.','You fight as always: «Dungun» to give them orders. But you are not alone now: «Trawün» holds what you do together.'),
     N('En «Trawün» eliges un verbo y después la terminación, que dice quién lo hace: -yu es «tú y yo». Juntos pegan fuerte, y cuesta 1 newen (kewa-, 2).','In «Trawün» you choose a verb, then the ending, which says who does it: -yu is "you and I". Together you hit hard, and it costs 1 newen (kewa-, 2).'),
     lw('Kewayu!','¡Peleemos, tú y yo! «Trawün», «kewa-», y después -yu.','Let\'s fight, you and I! «Trawün», «kewa-», then -yu.')],kcTop),true}
   if(T.a&&!T.b&&B.turn>=1){T.b=1;B.kyOnly=null;B.kyOnlyVerb=null;B.kyOnlyEnd=null;return say([

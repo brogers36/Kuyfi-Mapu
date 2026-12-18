@@ -41,7 +41,7 @@ function kyPickEnd(r){const en=S.gloss==='en',h=!!S.hints,kw=kyKomWhy(r,en);
 
 /* ---------- Femchi (alone): verb, then -chi; -yu and -nge are the traps ---------- */
 function kyPickSolo(){const en=S.gloss==='en',opts=['kewa','ütrüftu','ülkantu','kintu','trawü'].map(r=>({m:KY_COMBOS[r].m,g:en?KY_COMBOS[r].en:KY_COMBOS[r].es,v:r})).concat([{m:en?'Back':'Volver',v:'x'}]);
-  choose({m:'___',es:'Estás solo. ¿Qué haces? Elige el verbo.',en:'You are alone. What do you do? Choose the verb.'},opts,r=>{if(!r||r==='x')return battleMenu();kySoloEnd(r)},true)}
+  choose({m:'___',es:'Estás '+kySolo()+'. ¿Qué haces? Elige el verbo.',en:'You are alone. What do you do? Choose the verb.'},opts,r=>{if(!r||r==='x')return battleMenu();kySoloEnd(r)},true)}
 function kySoloEnd(r){const en=S.gloss==='en',h=!!S.hints;
   const opts=['chi','yu','nge'].map(e=>({m:r+e,g:e==='chi'?((h?(en?'just you · ':'tú solo · '):'')+(KY_CHI[r]?KY_CHI[r][en?1:0]:(en?'not done alone':'no se hace solo'))):(h?(e==='yu'?(en?'you and someone':'tú y alguien'):(en?'an order to one':'una orden a uno')):''),v:e})).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:r+'___',es:'¿Quién lo hace?',en:'Who does it?'},opts,e=>{

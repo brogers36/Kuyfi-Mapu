@@ -207,7 +207,7 @@ function kyKomCheck(){const F=S.flags;if(F.ky_kom||!(F.ky_q_sheep&&F.ky_q_foye&&
 function kyOpening(){
   $('title').style.display='none';mode='map';S.wtime=Math.round(.15*43200);
   loadMap('kp_rupu',26,6,true);P.dir='left';playSong('coast');const n=nm();S.save={map:'kp_lof',x:16,y:9};persist();   // Dec 18 playtest: saved at once, so Continuar never lands on Kewün's map
-  say([N('Pasó un tiempo desde que cayó Ti Fütra Ngoyman. Caminas solo por el camino del mar.','Some time has passed since Ti Fütra Ngoyman fell. You walk alone along the sea road.'),
+  say([N('Pasó un tiempo desde que cayó Ti Fütra Ngoymatulfe. Caminas '+kySolo()+' por el camino del mar.','Some time has passed since Ti Fütra Ngoymatulfe fell. You walk alone along the sea road.'),
     N('Anoche volviste a soñar con él. Y esta mañana faltan más palabras: las sabías, las usaste contra él... y ya no están.','Last night you dreamed of him again. And this morning more words are missing: you knew them, you used them against him... and they are gone.'),
     L('Kuku','Küpange, '+n+'!','¡Ven, '+n+'!','Come here, '+n+'!'),
     N('Es la voz de tu kuku, desde el lof (al este).','It is your kuku\'s voice, from the lof (to the east).')]);
@@ -236,7 +236,7 @@ function kyAfterMeet(){const n=nm();S.flags.ky_meet=1;persist();
     L(n,'Iñche '+n+' pingen.','Me llamo '+n+'.','My name is '+n+'.'),
     L('Liwen','Iñche Liwen pingen.','Yo me llamo Liwen.','My name is Liwen.'),
     N('Recoge su leña y vuelve a tararear. Es la canción de tu kuku, entera, con todas sus palabras.','She picks up her firewood and starts humming again. It is your kuku\'s song, whole, with all its words.'),
-    N('Liwen. Nunca supiste cómo se llamaba tu kuku de joven.','Liwen. You never knew what your kuku was called when she was young.'),
+    N('Liwen. Nunca habías oído el nombre de tu kuku: para ti siempre fue solo «kuku».','Liwen. You had never heard your kuku\'s name: to you she was always just "kuku".'),
     Object.assign(N('Y mientras la escuchas, algo se destraba en tu pecho: las palabras robadas vuelven, una por una, como si nunca se hubieran ido. Aquí todavía están todas.','And as you listen, something comes loose in your chest: the stolen words come back, one by one, as if they had never left. Here they are all still alive.'),{fx:()=>{kyKit();sfx('lvl')}}),
     N('Amu-yu: «vamos, los dos». En Kewün Newen aprendiste a darles órdenes a los wekufü (-nge, -mu, -mün). Aquí aprenderás a hablar CON otros: -yu es «tú y yo».','Amu-yu: "let\'s go, the two of us". In Kewün Newen you learned to give orders to the wekufü (-nge, -mu, -mün). Here you will learn to speak WITH others: -yu is "you and I".'),
     Object.assign(L('','Liwen kellueyu!','Liwen se une a ti.','Liwen joins you.'),{fx:()=>sfx('lvl')}),
@@ -253,7 +253,7 @@ const KY_FILM_SUBS={'intro.mp4':[
  [16.05,19.35,'Debo vencerlo...','I must defeat him...'],
  [34.0,36.0,'¡Tú!','You!'],
  [38.5,45.1,'Despiertas. Otra vez.','You wake. Again.'],
- [46.15,53.0,'El olvido avanza. Ti Fütra Ngoyman cayó, pero el kimün y las palabras siguen desapareciendo.','Forgetting advances. Ti Fütra Ngoyman fell, but kimün and words keep disappearing.'],
+ [46.15,53.0,'El olvido avanza. Ti Fütra Ngoymatulfe cayó, pero el kimün y las palabras siguen desapareciendo.','Forgetting advances. Ti Fütra Ngoymatulfe fell, but kimün and words keep disappearing.'],
  [53.15,61.2,'Nadie la ve. Pero quien conoció al Ngoymatulfe la reconoce: una fuerza maligna desconocida que roba kimün y nemül.','No one sees it. But whoever knew the Ngoymatulfe recognizes it: an unknown evil force that steals kimün and nemül.'],
  [61.35,70.4,'A este paso, el mapudungun solo existirá en el pasado. Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes.','At this rate, Mapudungun will only exist in the past. Some can already seek it only in what was written and told long ago.'],
  [70.55,76.0,'Esta vez no puedes solo.','This time you cannot do it alone.'],

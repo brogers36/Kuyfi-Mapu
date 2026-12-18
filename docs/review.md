@@ -991,3 +991,9 @@ Forms I built from your pattern, **please check**:
 - Fütra koypu: wrong Femlan tati, Femimi tati
 - Fütra dewü (the other 'eat' line): «Iñmaaeyu kom tami kachilla» (te voy a comer todo tu trigo) → right Femlayaymi tati · wrong Femlayan tati, Femaymi tati. **Is iñmaaeyu the right future of iñmaeyu?**
 - Fütra püdü: you wrote «ellkawkay»; the habit quiz builds every habit as root + -key (with -keymi as the trap), so it reads «ellkawkey». **-kay intended?** Also «lew» kept as written (not mew).
+
+## The audit fixes (Dec 18)
+New or changed Mapudungun, **please check**:
+- Liwen on the grey plain of the finale: «Tromü mapu... Kallfüray petu llegulay.» (was «Kuyfi kuyfi...», the name of Kallfüray's own lof; the plain is the map "Tromü mapu").
+- The crown kuku after the end, the choice to go home: «Wiñotuan» (voy a volver) · «Mülekayan faw» (me quedo aquí; the kuku's own words at the crown).
+Story text added in Spanish/English only: the bridge at the first form («Todavía no es Ngoymatulfe... un día una madre le va a prestar la suya»), the crack's wind before the old pewen, the unknown old woman when the coast meeting was skipped, the crown kuku after the end, the whirl after the end.
