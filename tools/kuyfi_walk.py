@@ -12,6 +12,25 @@ sys.path.insert(0, os.path.dirname(__file__))
 from kuyfi_sprites import key_out
 from kuyfi_ow import uri, crisp
 from kuyfi_sit import big_blobs, body_h
+import io, base64
+DEEP = {'fiura', 'ed_late'}   # magenta specks caught inside the hair / limbs too, not only on the edge (no magenta of their own)
+def defringe(im, deep=False):
+    """Dec 18: magenta left on the edges (a blend with the background that key_out kept): any pixel within two of the
+    transparent area whose red and blue both stand well above its green loses the magenta (r, b brought down to green's
+    level, a dark outline tone), and a faint one goes"""
+    im = im.copy(); px = im.load(); w, h = im.size; a = [[px[x, y][3] for x in range(w)] for y in range(h)]
+    near = lambda x, y: any(0 <= x + dx < w and 0 <= y + dy < h and a[y + dy][x + dx] == 0 for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2))
+    for y in range(h):
+        for x in range(w):
+            r, g, b, al = px[x, y]
+            if al == 0 or not (r > g + 28 and b > g + 28 and abs(r - b) < 90): continue
+            if not deep and not near(x, y): continue
+            if al < 150: px[x, y] = (0, 0, 0, 0)
+            else: m = g + 12; px[x, y] = (min(r, m), g, min(b, m), al)
+    return im
+def wuri(im):
+    """WebP, lossless (pixel art stays exact), about a third of the PNG"""
+    b = io.BytesIO(); im.save(b, 'WEBP', lossless=True, quality=100, method=6); return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 SRC = os.path.join(ROOT, 'art', 'kuyfi', 'walk'); OUT = os.path.join(ROOT, 'src', 'kuywalkart.js')
 WALK = 0.92
@@ -25,7 +44,7 @@ def sheet(t, sizes):
         for r, d in enumerate(['L', 'D', 'U', 'R']):
             bbs = [cl.getbbox() for cl in cells[r]]
             x0 = min(b[0] for b in bbs); y0 = min(b[1] for b in bbs); x1 = max(b[2] for b in bbs); y1 = max(b[3] for b in bbs)
-            fr = [uri(crisp(cl.crop((x0, y0, x1, y1)).resize((max(1, round((x1 - x0) * k)), max(1, round((y1 - y0) * k))), Image.LANCZOS))) for cl in cells[r]]
+            fr = [wuri(defringe(crisp(cl.crop((x0, y0, x1, y1)).resize((max(1, round((x1 - x0) * k)), max(1, round((y1 - y0) * k))), Image.LANCZOS)), t in DEEP)) for cl in cells[r]]
             o[d] = [fr[i] for i in ORDER.get(t, {}).get(d, [0, 1, 2, 3])]
         out[sz] = o
     return out
