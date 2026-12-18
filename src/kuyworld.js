@@ -128,7 +128,8 @@ MAPS.kp_rupu=KPR('rupu',{name:'Lafken rüpü',g:{es:'El camino del mar, hoy',en:
   ents:[{kind:'enemy',x:11,y:4,party:['laftrache']},{kind:'enemy',x:20,y:7,party:['laftrache','chonchon']},
     {id:'kp_fisher',kind:'npc',look:'fisher',x:4,y:3,dir:'down',fixed:1,talk:()=>kpFisherTalk(),bub:['Challwa...','Ngoyman!']},
     {id:'kp_dog',kind:'npc',look:'dog',x:24,y:9,path:[[24,9],[27,9],[27,10],[24,10]],pause:50,req:'kp_dog_ask',talk:()=>kpDogTalk()}]});
-kpTile('kp_rupu',14,3,'y');kpTile('kp_rupu',2,10,'y');
+kpTile('kp_rupu',14,3,'y');kpTile('kp_rupu',11,5,'y');   // Dec 18: was 2,10, hidden among the trees by the west way out
+
 MAPS.kp_lof=KPR('lof',{name:'Lof',g:{es:'El lof, hoy',en:'The lof, today'},doors:{},scenes:(MAPS.lof.scenes||[]).map(x=>Object.assign({},x)),
   edges:{left:{to:'kp_rupu',x:28,y:6},right:{req:'_never',reqMsg:[N('Tu kuku te pidió ayudar en el lof, y después ir al oeste.','Your kuku asked you to help in the lof, and then to go west.')]},up:{req:'_never',reqMsg:[N('Tu kuku te pidió ayudar en el lof, y después ir al oeste.','Your kuku asked you to help in the lof, and then to go west.')]}},
   ents:[{id:'kp_kuku',kind:'npc',look:'kuku',fem:1,x:18,y:8,dir:'left',fixed:1,talk:()=>kpKukuTalk(),bub:['Küpange!','♪ ...']},
@@ -142,7 +143,8 @@ MAPS.kp_lof=KPR('lof',{name:'Lof',g:{es:'El lof, hoy',en:'The lof, today'},doors
     {id:'kp_kona',kind:'npc',look:'kona',x:8,y:13,act:'wood',path:[[8,13],[12,13]],pause:100,talk:()=>say([L('Kona','Mamüll yelen.','Llevo leña.','I am carrying firewood.'),N('«Si necesitas leña, hay atados junto a las rukas», dice el joven.','"If you need firewood, there are bundles by the rukas," says the young man.')]),bub:['Mamüll yelen.']},
     {id:'kp_palife',kind:'npc',look:'walker',x:31,y:7,dir:'left',fixed:1,talk:()=>palinTalk(),bub:['Palituaiñ?','Kom pu che!']},
     {id:'kp_gath',kind:'npc',look:'gatherer',fem:1,x:9,y:7,path:[[9,7],[13,7]],pause:120,talk:()=>say([L('Domo','Ngoyman mapu...','Ngoyman mapu...','Ngoyman mapu...'),N('«Pensábamos que se había acabado», dice la mujer en voz baja.','"We thought it was over," the woman says quietly.')]),bub:['Niebla...']}]});
-kpTile('kp_lof',8,14,'y');kpTile('kp_lof',26,6,'y');kpTile('kp_lof',32,1,',');
+kpTile('kp_lof',10,12,'y');   // Dec 18 (Brandon): was 8,14, under the tree line
+kpTile('kp_lof',26,6,'y');kpTile('kp_lof',32,1,',');
 MAPS.kp_ngoyman=KPR('ngoyman',{name:'Ngoyman mapu',g:{es:'La tierra del olvido, hoy: la niebla vuelve',en:'The land of forgetting, today: the fog is back'},
   edges:{right:{to:'kp_rupu',x:1,y:6},left:{to:'kp_glafken',x:30,y:7}},
   signs:{'8,5':[L('','Kiñe wirintungechi kura pi: «Faw müley Ti Fütra Ngoymatulfe ñi wülngiñ».','La piedra tallada del umbral sigue aquí, pero alguien rayó encima, con letras torcidas: «...mu ...chi ...yu...».','The carved stone of the threshold is still here, but someone has scratched over it in crooked letters: «...mu ...chi ...yu...».')]},

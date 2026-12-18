@@ -140,3 +140,12 @@ ET.trufken.hp=150;ET.trufken.atk=9;
 function kyfLoopErr(e){LOOPERR++;if(LOOPERR===20){try{S.lastErr=String(e&&e.message||e).slice(0,160)}catch(_){}
     kyfNotice(S&&S.gloss==='en'?'Something went wrong, but the game carried on. If it happens again, please tell the game\'s creator.':'Algo falló, pero el juego siguió. Si vuelve a pasar, avísale al creador del juego.')}
   if(LOOPERR===60){try{if(mode==='battle'&&B)kyfRecover();else{if(typeof KQW!=='undefined')KQW.show=-1;if(typeof RMIT!=='undefined')RMIT.show=0;if(!B&&M)mode='map'}}catch(_){}}}
+/* Dec 18 (Brandon): the papay's firewood is hard to find. While her errand is open, every bundle still on the ground
+   twinkles (a gold star that grows and fades, each at its own time) */
+function kyfWoodGlints(c,cx,cy){const F=S&&S.flags;if(!F||!F.kp_q_fire_ask||F.kp_q_fire||(F.kp_wood||0)>=3||!grid)return;
+  for(let y=0;y<grid.length;y++)for(let x=0;x<grid[y].length;x++){if(grid[y][x]!=='y')continue;
+    const ph=((frame+x*29+y*53)%90)/90,a=Math.sin(ph*Math.PI),X=x*T-cx+8+((x*7)%5)-2,Y=y*T-cy+VY+4+((y*5)%4)-2;if(X<-8||X>LW+8||Y<-8||Y>LH+8)continue;
+    const r=1.5+a*3.5;c.save();c.globalAlpha=.35+.65*a;c.fillStyle='#fff6c8';c.beginPath();
+    c.moveTo(X,Y-r);c.lineTo(X+r*.28,Y-r*.28);c.lineTo(X+r,Y);c.lineTo(X+r*.28,Y+r*.28);c.lineTo(X,Y+r);c.lineTo(X-r*.28,Y+r*.28);c.lineTo(X-r,Y);c.lineTo(X-r*.28,Y-r*.28);c.closePath();c.fill();
+    c.fillStyle='rgba(255,220,120,'+(.25*a).toFixed(2)+')';c.beginPath();c.arc(X,Y,r*1.6,0,6.283);c.fill();c.restore()}}
+{const _dm=drawMainMarks;drawMainMarks=function(c,cx,cy){kyfWoodGlints(c,cx,cy);return _dm.apply(this,arguments)}}
