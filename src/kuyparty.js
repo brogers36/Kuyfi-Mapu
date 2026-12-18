@@ -106,8 +106,8 @@ function kyKeepPromise(){const P0=B.promise;B.promise=null;B.ptUsed=1;B.turnOf='
 {const _post=kyEnemyPost;kyEnemyPost=function(){if(B.coverHero>0)B.coverHero--;if(B.coverPt>0)B.coverPt--;return _post.apply(this,arguments)}}
 
 /* ---------- Kimün (-ke- and -le-): choose a wekufü; the form you say decides what happens ---------- */
-function kyNowState(e){if(e.sl>0)return'umawtu';if(e.hidden)return'ellkaw';if(e.fear>0)return'llüka';if(e.now==='lef')return'lef';return'küpa'}
-const KY_NOW={umawtu:['está durmiendo','it is asleep'],ellkaw:['se está escondiendo','it is hiding'],llüka:['tiene miedo','it is afraid'],lef:['está corriendo','it is running'],küpa:['se está viniendo encima','it is coming at you']};
+function kyNowState(e){if(e.sl>0)return'umawtu';if(e.hidden)return'ellka';if(e.fear>0)return'llüka';if(e.now==='lef')return'lef';return'küpa'}
+const KY_NOW={umawtu:['está durmiendo','it is asleep'],ellka:['se está escondiendo','it is hiding'],llüka:['tiene miedo','it is afraid'],lef:['está corriendo','it is running'],küpa:['se está viniendo encima','it is coming at you']};
 function kyPickKnow(){const en=S.gloss==='en',al=aliveE(),le=!!(S.flags&&S.flags.ky_le);
   const go=e=>{const h=kyHabit(e.t),st=kyNowState(e),opts=[];
     if(!e.hidden)opts.push({m:h.pre+h.r+'key',k:'key'},{m:h.pre+h.r+'keymi',k:'bad'});
@@ -171,7 +171,7 @@ function kyTutStep(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,e
 /* ---------- unlocks: -le- from the hunter (or after the Ifünche), -a- from the lonko of Wente lof ---------- */
 function kyTeachLe(){const F=S.flags;if(F.ky_le)return[];F.ky_le=1;persist();sfx('lvl');
   return [N('-le- es lo que está pasando ahora mismo: lefley «está corriendo», umawtuley «está durmiendo». -ke- es lo de siempre; -le-, lo de este momento.','-le- is what is happening right now: lefley "it is running", umawtuley "it is sleeping". -ke- is the usual; -le-, this very moment.'),
-    N('En las peleas, mira a cada wekufü: zZ duerme (umawtuley), >>> corre (lefley), ~ ~ tiembla (llükaley), si se desvanece se esconde (ellkawley); si no, se te viene encima (küpaley).','In battle, watch each wekufü: zZ it sleeps (umawtuley), >>> it runs (lefley), ~ ~ it trembles (llükaley), if it fades it hides (ellkawley); otherwise it is coming at you (küpaley).'),
+    N('En las peleas, mira a cada wekufü: zZ duerme (umawtuley), >>> corre (lefley), ~ ~ tiembla (llükaley), si se desvanece se esconde (ellkaley); si no, se te viene encima (küpaley).','In battle, watch each wekufü: zZ it sleeps (umawtuley), >>> it runs (lefley), ~ ~ it trembles (llükaley), if it fades it hides (ellkaley); otherwise it is coming at you (küpaley).'),
     Object.assign(L('','Kimün · -le-','En «Kimün» ahora puedes decir también lo que hace ahora (-ley): aprovechas la abertura. Lo que suele hacer (-key) sigue bajando sus golpes.','In «Kimün» you can now also say what it is doing now (-ley): you take the opening. What it usually does (-key) still softens its blows.'),{fx:()=>sfx('lvl')})]}
 function kyTeachA(){const F=S.flags;if(F.ky_a)return[];F.ky_a=1;persist();sfx('lvl');
   return [N('-a- es lo que se va a hacer: küpalaeyu «te lo traeré», amuayu «iremos los dos». Lo dicho con -a- es una promesa.','-a- is what is going to be done: küpalaeyu "I will bring it to you", amuayu "the two of us will go". What is said with -a- is a promise.'),

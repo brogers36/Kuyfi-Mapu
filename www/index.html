@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='08a910b-202612171819';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='9c501f9-202612172057';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -10983,7 +10983,7 @@ kyMap('kd2',Object.assign({},KYD,{name:'Ifünche ñi lolo · 2',g:{es:'La cueva 
   ents:[{kind:'enemy',x:5,y:2,party:['piretrewa','piretrewa','tromu']},{kind:'enemy',x:12,y:8,party:['kuruf','kilkil']},
     {id:'kymini2',kind:'enemy',x:16,y:3,party:['ngurufe'],fixed:1,mini:1,flag:'kymini2',
      pre:[N('Entre la paja y la lana robada duerme un zorro negro, flaco y largo, con un collar de hilos de todos los colores. Abre un ojo amarillo: ¡el zorro ladrón!','Among the straw and the stolen wool sleeps a black fox, long and thin, with a collar of threads of every colour. It opens one yellow eye: the thief fox!'),
-       L('Liwen','Weñefe ngürü! Kintuyu: ellkawi.','¡El zorro ladrón! Busquémoslo, tú y yo: se esconde.','The thief fox! Let\'s look for it, you and I: it hides.')],post:()=>kyKoloWon()}]}));
+       L('Liwen','Eymi ta weñefe ürke ngürü!','¡Así que tú eras el zorro ladrón!','So you are the thief fox!')],post:()=>kyKoloWon()}]}));
 kyMap('kd3',Object.assign({},KYD,{name:'Ifünche ñi lolo · 3',g:{es:'La cueva del Ifünche (piso 3)',en:'The Ifünche\'s cave (floor 3)'},
   pz:{kind:'N',tiles:{'17,2':{lab:'pukem',i:0},'3,2':{lab:'pewün',i:1},'10,6':{lab:'walüng',i:2}},hint:N('Pista: otra vez el año en orden: pukem, pewün, walüng.','Hint: the year in order again: pukem, pewün, walüng.')},
   edges:{left:{to:'kd2',x:19,y:3}},stairs:{to:'kd_den',x:8,y:9},chests:{'11,1':'lawen1'},konew:{'18,4':KYK3},
@@ -12755,8 +12755,8 @@ function kyKeepPromise(){const P0=B.promise;B.promise=null;B.ptUsed=1;B.turnOf='
 {const _post=kyEnemyPost;kyEnemyPost=function(){if(B.coverHero>0)B.coverHero--;if(B.coverPt>0)B.coverPt--;return _post.apply(this,arguments)}}
 
 /* ---------- Kimün (-ke- and -le-): choose a wekufü; the form you say decides what happens ---------- */
-function kyNowState(e){if(e.sl>0)return'umawtu';if(e.hidden)return'ellkaw';if(e.fear>0)return'llüka';if(e.now==='lef')return'lef';return'küpa'}
-const KY_NOW={umawtu:['está durmiendo','it is asleep'],ellkaw:['se está escondiendo','it is hiding'],llüka:['tiene miedo','it is afraid'],lef:['está corriendo','it is running'],küpa:['se está viniendo encima','it is coming at you']};
+function kyNowState(e){if(e.sl>0)return'umawtu';if(e.hidden)return'ellka';if(e.fear>0)return'llüka';if(e.now==='lef')return'lef';return'küpa'}
+const KY_NOW={umawtu:['está durmiendo','it is asleep'],ellka:['se está escondiendo','it is hiding'],llüka:['tiene miedo','it is afraid'],lef:['está corriendo','it is running'],küpa:['se está viniendo encima','it is coming at you']};
 function kyPickKnow(){const en=S.gloss==='en',al=aliveE(),le=!!(S.flags&&S.flags.ky_le);
   const go=e=>{const h=kyHabit(e.t),st=kyNowState(e),opts=[];
     if(!e.hidden)opts.push({m:h.pre+h.r+'key',k:'key'},{m:h.pre+h.r+'keymi',k:'bad'});
@@ -12820,7 +12820,7 @@ function kyTutStep(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,e
 /* ---------- unlocks: -le- from the hunter (or after the Ifünche), -a- from the lonko of Wente lof ---------- */
 function kyTeachLe(){const F=S.flags;if(F.ky_le)return[];F.ky_le=1;persist();sfx('lvl');
   return [N('-le- es lo que está pasando ahora mismo: lefley «está corriendo», umawtuley «está durmiendo». -ke- es lo de siempre; -le-, lo de este momento.','-le- is what is happening right now: lefley "it is running", umawtuley "it is sleeping". -ke- is the usual; -le-, this very moment.'),
-    N('En las peleas, mira a cada wekufü: zZ duerme (umawtuley), >>> corre (lefley), ~ ~ tiembla (llükaley), si se desvanece se esconde (ellkawley); si no, se te viene encima (küpaley).','In battle, watch each wekufü: zZ it sleeps (umawtuley), >>> it runs (lefley), ~ ~ it trembles (llükaley), if it fades it hides (ellkawley); otherwise it is coming at you (küpaley).'),
+    N('En las peleas, mira a cada wekufü: zZ duerme (umawtuley), >>> corre (lefley), ~ ~ tiembla (llükaley), si se desvanece se esconde (ellkaley); si no, se te viene encima (küpaley).','In battle, watch each wekufü: zZ it sleeps (umawtuley), >>> it runs (lefley), ~ ~ it trembles (llükaley), if it fades it hides (ellkaley); otherwise it is coming at you (küpaley).'),
     Object.assign(L('','Kimün · -le-','En «Kimün» ahora puedes decir también lo que hace ahora (-ley): aprovechas la abertura. Lo que suele hacer (-key) sigue bajando sus golpes.','In «Kimün» you can now also say what it is doing now (-ley): you take the opening. What it usually does (-key) still softens its blows.'),{fx:()=>sfx('lvl')})]}
 function kyTeachA(){const F=S.flags;if(F.ky_a)return[];F.ky_a=1;persist();sfx('lvl');
   return [N('-a- es lo que se va a hacer: küpalaeyu «te lo traeré», amuayu «iremos los dos». Lo dicho con -a- es una promesa.','-a- is what is going to be done: küpalaeyu "I will bring it to you", amuayu "the two of us will go". What is said with -a- is a promise.'),
@@ -14466,7 +14466,7 @@ Object.assign(ET,{
   fnguru:{name:'Fütra ngürü',hp:270,atk:13,xp:320,gold:[140,140],boss:true,bs:92,secret:1,spres:1},
   fpudu:{name:'Fütra püdü',hp:290,atk:14,xp:320,gold:[140,140],boss:true,bs:96,secret:1,spres:1,hide:1}});
 Object.assign(KY_HABIT,{fnguru:{r:'koyla',pre:'Epew mew ',es:'En los epew suele mentir.',en:'In the epew it usually lies.'},
-  fpudu:{r:'ellkaw',pre:'Tapül mew ',es:'Entre las hojas suele esconderse.',en:'Among the leaves it usually hides.'}});
+  fpudu:{r:'ellkaw',pre:'Pu tapül lew ',es:'Entre las hojas suele esconderse.',en:'Among the leaves it usually hides.'}});
 {const _act=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){const pt=B.pt;
   if(e.t==='fnguru'){e.kt=(e.kt||0)+1;
     if(e.kt%3===0){const sp=S.sp||0;if(sp>0)S.sp=sp-1;e.parry=1;
@@ -19073,10 +19073,10 @@ Object.assign(KY_WP,{
   fllufken:WP('Pelayaymi.','No vas a ver.','You will not see.','Pean.','Voy a ver.','I will see.','Pelayan.','No voy a ver.','I will not see.','Peaymi.','Vas a ver.','You will see.'),
   faliwen:WP('Kimlaymi.','No sabes.','You do not know.','Kimün.','Sé.','I know.','Kimlan.','No sé.','I do not know.','Kimi.','Sabe.','He/she knows.'),
   fkilkil:WP('Umawtuleymi.','Estás dormido.','You are asleep.','Umawtulelan.','No estoy dormido.','I am not asleep.','Umawtulen.','Estoy dormido.','I am asleep.','Umawtulelaymi.','No estás dormido.','You are not asleep.'),
-  ktrapial:WP('Ñamaymi.','Te vas a perder.','You will be lost.','Ñamlayan.','No me voy a perder.','I will not be lost.','Ñaman.','Me voy a perder.','I will be lost.','Ñamlayaymi.','No te vas a perder.','You will not be lost.'),
-  fkoypu:WP('Kom ifiñ tami dungun.','Me comí todas tus palabras.','I ate all your words.','Ilaymi.','No te las comiste.','You did not eat them.','Ilan.','No me las comí.','I did not eat them.','Imi.','Te las comiste.','You ate them.'),
-  fpinda:WP('Lefkelaymi.','No eres rápido.','You are not quick.','Lefken.','Soy rápido.','I am quick.','Lefkelan.','No soy rápido.','I am not quick.','Lefkey.','Es rápido.','He/she is quick.'),
-  fdewu:WP('Kom iafiñ tami kachilla.','Me voy a comer todo tu trigo.','I will eat all your wheat.','Ilayaymi.','No te lo vas a comer.','You will not eat it.','Ilayan.','No me lo voy a comer.','I will not eat it.','Iaymi.','Te lo vas a comer.','You will eat it.'),
+  ktrapial:WP('Ñamngeaymi.','Te vas a perder.','You will be lost.','Ñamngelayan.','No me voy a perder.','I will not be lost.','Ñamngean.','Me voy a perder.','I will be lost.','Ñamngelayaymi.','No te vas a perder.','You will not be lost.'),
+  fkoypu:WP('Iñmaeyu kom tami nemül.','Te comí todas tus palabras.','I ate all your words.','Femlaymi tati.','No hiciste eso.','You did not do that.','Femlan tati.','No hice eso.','I did not do that.','Femimi tati.','Hiciste eso.','You did that.'),
+  fpinda:WP('Fütra lefngelaymi.','No eres muy rápido.','You are not very quick.','Fütra lefngen.','Soy muy rápido.','I am very quick.','Fütra lefngelan.','No soy muy rápido.','I am not very quick.','Fütra lefngey.','Es muy rápido.','He/she is very quick.'),
+  fdewu:WP('Iñmaaeyu kom tami kachilla.','Te voy a comer todo tu trigo.','I will eat all your wheat.','Femlayaymi tati.','No vas a hacer eso.','You will not do that.','Femlayan tati.','No voy a hacer eso.','I will not do that.','Femaymi tati.','Vas a hacer eso.','You will do that.'),
   fmanke:WP('Puwlayaymi.','No vas a llegar.','You will not get there.','Puwan.','Voy a llegar.','I will get there.','Puwlayan.','No voy a llegar.','I will not get there.','Puwaymi.','Vas a llegar.','You will get there.'),
   fnguru:WP('Koylatuymi.','Mentiste.','You lied.','Koylatulan.','No mentí.','I did not lie.','Koylatun.','Mentí.','I lied.','Koylatulaymi.','No mentiste.','You did not lie.'),
   fpudu:WP('Kintulaymi.','No buscas.','You do not look.','Kintun.','Busco.','I look.','Kintulan.','No busco.','I do not look.','Kintuy.','Busca.','He/she looks.')});

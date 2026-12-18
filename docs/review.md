@@ -981,3 +981,13 @@ Each secret boss now says its own line in Weupin; the right answer is in 1st per
 Fixes from your note (kintu is 'look for'; 'hide' is ellkawün):
 - The fox: «Weñefe ngürü! Kintuyu: ellkawi.» (was «Kintuyu: se esconde»). **ellkawi, or another form for 'it hides'?**
 - Fütra püdü's habit was «Tapül mew llükakey» glossed 'among the leaves it usually hides' (llüka- is 'be afraid'): now «Tapül mew ellkawkey».
+
+
+## Your corrections to the secret bosses (Dec 18)
+Applied as you gave them: Kurü trapial «Ñamngeaymi»; Fütra pinda «Fütra lefngelaymi»; Fütra koypu «Iñmaeyu kom tami nemül» → «Femlaymi tati»; Liwen «Eymi ta weñefe ürke ngürü!»; Fütra püdü habit «Pu tapül lew ellkawkey»; 'it hides (now)' is ellkaley (the Kimün -le- state for a hidden wekufü, and the battle tip, now say ellkaley).
+Forms I built from your pattern, **please check**:
+- Kurü trapial: right Ñamngelayan · wrong Ñamngean, Ñamngelayaymi
+- Fütra pinda: right Fütra lefngen · wrong Fütra lefngelan, Fütra lefngey
+- Fütra koypu: wrong Femlan tati, Femimi tati
+- Fütra dewü (the other 'eat' line): «Iñmaaeyu kom tami kachilla» (te voy a comer todo tu trigo) → right Femlayaymi tati · wrong Femlayan tati, Femaymi tati. **Is iñmaaeyu the right future of iñmaeyu?**
+- Fütra püdü: you wrote «ellkawkay»; the habit quiz builds every habit as root + -key (with -keymi as the trap), so it reads «ellkawkey». **-kay intended?** Also «lew» kept as written (not mew).
