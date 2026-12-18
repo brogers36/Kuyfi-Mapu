@@ -151,7 +151,7 @@ kyMap('kt1',Object.assign({},KYD,{name:'Trufken ñi lolo · 1',g:{es:'La cueva d
   signs:{'13,8':[L('Kura','Kiñe wirintungechi kura pi: «Puliwen, rangiantü, pun.»','Una piedra tallada: «mañana, mediodía, noche». El día camina en orden. Tres braseros esperan su fuego.','A carved stone: "morning, midday, night". The day walks in order. Three braziers wait for their fire.')]},
   ents:[{kind:'enemy',x:4,y:3,party:['trufkenw','kolokolo']},{kind:'enemy',x:13,y:5,party:['ayling','kutral']},{kind:'enemy',x:16,y:7,party:['dewu','dewu','trufkenw']}]}));
 kyMap('kt2',Object.assign({},KYD,{name:'Trufken ñi lolo · 2',g:{es:'La cueva de la Ceniza (piso 2)',en:'The Ash\'s cave (floor 2)'},
-  edges:{left:{to:'kt1',x:19,y:9}},stairs:{to:'kt_den',x:19,y:6},chests:{'13,2':'lawen1','19,1':'piwke'},stones:{'14,5':'ke2'},
+  edges:{left:{to:'kt1',x:19,y:9}},stairs:{to:'kt_den',x:8,y:9},chests:{'13,2':'lawen1','19,1':'piwke'},stones:{'14,5':'ke2'},
   signs:{'16,8':[N('Rayado en la pared, con un dedo de ceniza: «Lo que la gente hace siempre, la Ceniza se lo come primero».','Scratched on the wall with an ashy finger: "What people always do, the Ash eats first".')]},
   ents:[{kind:'enemy',x:5,y:2,party:['kutral','ayling','dewu']},{kind:'enemy',x:12,y:8,party:['kolokolo','kolokolo','trufkenw']},
     {id:'ktmini',kind:'enemy',x:16,y:3,party:['ayling','ayling','ayling'],fixed:1,mini:1,flag:'ktmini',pre:[N('Tres brasas grandes cuidan la bajada: ayliñ wekufü, encendidos por dentro.','Three big embers guard the way down: ayliñ wekufü, burning inside.')]}]}));
@@ -278,7 +278,7 @@ function kyTrufWon(){sfx('lvl');S.flags.ky_truf=1;S.flags.ky_pukem2_done=1;persi
       N('Esa noche Wente lof come con sal alrededor de tres fuegos. El lonko lleva el makuñ gris, la papay canta las costumbres de su marido y el niño grita «awkantuken» hasta dormirse.','That night Wente lof eats with salt around three fires. The lonko wears the grey makuñ, the papay sings her husband\'s habits and the child shouts "awkantuken" until he falls asleep.'),
       L('Liwen','Pukem mew, pire küpakey. Welu pewün ka küpakey.','En invierno suele venir la nieve. Pero la primavera también suele llegar.','In winter the snow usually comes. But spring usually comes too.'),
       N('Liwen mira hacia el este, donde la nieve empieza a ceder.','Liwen looks east, where the snow is starting to give way.'),
-      N('(Fin de Pukem. Pewün, la primavera, se está construyendo.)','(End of Pukem. Pewün, spring, is being built.)')]),500)})}
+      N('Pukem terminó. Cuando quieras seguir, la papay sabia te espera en el lof de abajo: ella sabe cuándo llega la primavera.','Pukem is over. When you want to go on, the wise papay is waiting for you in the lower lof: she knows when spring is coming.')]),500)})}
 /* Liwen and the lonko of the lower lof, after the Ifünche */
 {const _lt=kyLiwenTalk;kyLiwenTalk=function(){const F=S.flags;
   if(F.ky_ifun&&!F.ky_truf&&F.kq_arc2)return say([L('Liwen','Wente lof mew amuyu. Menoko püle, fey wente leufü.','Vamos a Wente lof, tú y yo. Por el humedal, y después río arriba.','Let\'s go to Wente lof, you and I. Through the wetland, and then upriver.'),N('«Allá los fogones se apagan solos», dice Liwen, y se arrebuja en su makuñ.','"Up there the hearths go out by themselves," says Liwen, and wraps herself tighter in her makuñ.')]);

@@ -118,8 +118,8 @@ WALK.add('i');WALK.add('w');WALK.add('y');DYN.add('i');DYN.add('w');DYN.add('y')
 /* ---------- the torn pages of the kuku's chillka: each one has a word with the wrong ending; put it right ---------- */
 const KY_PAGES={
   'kp_fd1:14,8':{q:['«Küpa-chi, pichi che!» le dice la kuku a un niño: «¡Ven, niño!». Pero -chi es «déjame». La terminación correcta era:','"Küpa-chi, pichi che!" the kuku says to a child: "Come, child!". But -chi is "let me". The right ending was:'],m:'küpa___',o:['nge','chi','mu'],a:'nge'},
-  'kp_fd2:7,8':{q:['«Umawtu-nge, pu pichikeche» les dice a tres niños: «¡Duerman!». A tres o más se les dice:','"Umawtu-nge, pu pichikeche" she tells three children: "Sleep!". To three or more you say:'],m:'umawtu___',o:['nge','mün','yu'],a:'mün'},
-  'kp_fd3:5,8':{q:['«Amu-mu, epu kona» les dice a dos jóvenes: «¡Vayan, ustedes dos!». ¿Está bien?','"Amu-mu, epu kona" she tells two young men: "Go, you two!". Is it right?'],m:'amu___',o:['mu','mün','nge'],a:'mu'},
+  'kp_fd2:5,8':{q:['«Umawtu-nge, pu pichikeche» les dice a tres niños: «¡Duerman!». A tres o más se les dice:','"Umawtu-nge, pu pichikeche" she tells three children: "Sleep!". To three or more you say:'],m:'umawtu___',o:['nge','mün','yu'],a:'mün'},
+  'kp_fd3:2,8':{q:['«Amu-mu, epu kona» les dice a dos jóvenes: «¡Vayan, ustedes dos!». ¿Está bien?','"Amu-mu, epu kona" she tells two young men: "Go, you two!". Is it right?'],m:'amu___',o:['mu','mün','nge'],a:'mu'},
   'kp_fd4:14,8':{q:['«Ülkantu-mu» quería decirle a su amiga: «¡cantemos, tú y yo!». Pero -mu habla de otros dos. Debía decir:','"Ülkantu-mu" she wanted to tell her friend: "let\'s sing, you and I!". But -mu speaks of two others. She should have said:'],m:'ülkantu___',o:['yu','mu','iñ']  ,a:'yu'},
   'kp_fd5:15,8':{q:['«Küpa-iñ» le dice a su cheche, los dos solos: «vengamos». Si son dos, no es -iñ. Es:','"Küpa-iñ" she tells her cheche, just the two of them: "let\'s come". If there are two, it is not -iñ. It is:'],m:'küpa___',o:['iñ','yu','chi'],a:'yu'}};
 function kyPage(x,y){const pg=KY_PAGES[CUR+':'+x+','+y];if(!pg)return;const en=S.gloss==='en';

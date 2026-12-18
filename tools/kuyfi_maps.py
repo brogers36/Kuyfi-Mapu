@@ -220,6 +220,7 @@ g.rect(2,10,4,13,'T');g.rect(27,1,27,1,'~')
 g.scatter('"',8,91,(1,1,15,13))
 for (x,y) in [(8,3),(9,3),(11,3),(12,3),(13,3),(8,11),(9,11),(11,11),(12,11),(13,11)]:g.put(x,y,'.')   # the blocks' lanes stay clear
 M['k_wechun']=g.rows()
+M['k_wechun']=[r[:19]+'#'+r[20:] if y in (1,2,3,4,10,11,12,13) else r for y,r in enumerate(M['k_wechun'])]   # Dec 18 playtest: the slide wall runs the whole height, so the pass can't be walked around
 _r=M['k_wechun'];_s=slides(_r,(22,6))
 assert any(_s.get((29+dx,2+dy)) is not None for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]),'pass chest unreachable'
 # ---- Kurü mawida, the dark forest: 30x13. exit: south (cols 16-17) -> the pass
@@ -270,7 +271,8 @@ M['k_wruka1']=G1['l_ruka1'];M['k_wruka2']=G1['l_trawun'];M['k_wruka3']=G1['l_tra
 # ============================================================
 # PEWÜN, FIRST ARC (Dec 11): the fields, the river in flood, the wet forest, Mangiñ's flooded cave; and the time before
 # ============================================================
-_lel=[list(r) for r in M['k_lelfun']];_lel[12][16]='.';_lel[12][17]='.';M['k_lelfun']=[''.join(r) for r in _lel]   # spring opens a way south
+_lel=[list(r) for r in M['k_lelfun']];_lel[12][16]='.';_lel[12][17]='.';_lel[8][26]='K';_lel[11][26]='#'   # Dec 18 playtest: the konew moves to the top wall of the pen, where it can be faced
+M['k_lelfun']=[''.join(r) for r in _lel]   # spring opens a way south
 # ---- Ketrawe, the fields: 34x15. exits: north (cols 16-17) -> the plain, east (row 7) -> the river, south (cols 16-17) -> the wet forest
 g=Grid(34,15);g.border()
 g.vline(16,0,14,'=');g.vline(17,0,14,'=');g.hline(7,17,33,'=')
@@ -421,6 +423,7 @@ g.put(2,2,'C');g.rect(31,1,32,3,'T')
 g.put(12,3,'.');g.put(21,9,'.');g.put(22,9,'.');g.put(22,10,'.')                  # paths onto the islets
 g.scatter('"',8,131,(1,1,9,12))
 M['kv_menoko']=g.rows()
+M['kv_menoko'][6]=M['kv_menoko'][6][:29]+'=='+M['kv_menoko'][6][31:]   # Dec 18 playtest: a bridge from the stairs pocket to the east bank (the stairs were walled in by water)
 g=dg(22,11)                                                                       # the coypu's lodge: three logs onto three plates open the gnawed gate
 g.rect(1,1,6,9,'_');g.hline(5,0,7,'_');g.rect(8,1,14,9,'_');g.vline(7,4,7,'_')
 g.rect(16,1,20,9,'_');g.put(15,5,'G')

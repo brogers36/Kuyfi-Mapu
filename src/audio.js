@@ -524,13 +524,19 @@ const KULTRUN_SONGS=['ngoyHeart','boss','nagBoss','pewBoss','wilBoss','puelBoss'
     so.len=L}})();
 for(const n of KULTRUN_SONGS)if(SONGS[n])for(const c of SONGS[n].ch)if(c.dist)c.soft=1;   // every boss song plays through the gentler amps
 function playSong(name){
-  if(AU.name===name)return;AU.name=name;AU.song=SONGS[name]||null;AU.step=0;
-  if(AU.c)AU.next=AU.c.currentTime+.06;
+  if(AU.name===name)return;const had=!!AU.song;AU.name=name;AU.song=SONGS[name]||null;AU.step=0;
+  if(AU.c){AU.next=AU.c.currentTime+.06;
+    /* Dec 18 playtest: notes of the old song are already scheduled up to half a second ahead; duck the music bus over
+       them so two songs never overlap (the crown), and start the new one when the old notes are gone */
+    if(had&&AU.mus&&!AU.muted){const t=AU.c.currentTime,g=AU.mus.gain,v=AU.musV||g.value;AU.musV=v;
+      try{g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.05);g.setValueAtTime(0,t+.52);g.linearRampToValueAtTime(v,t+.6)}catch(e){}
+      AU.next=t+.55}}
 }
 function tick(){
   const so=AU.song;if(!so||!AU.c)return;const sd=60/so.bpm/2;
-  if(AU.next<AU.c.currentTime-.05)AU.next=AU.c.currentTime+.05;
-  while(AU.next<AU.c.currentTime+.35){
+  /* a stall on the main thread (the tower's repaints): skip the missed steps but keep counting them, so the song comes back on the beat */
+  if(AU.next<AU.c.currentTime-.05){let k=0;while(AU.next<AU.c.currentTime+.02&&k<400){AU.step++;AU.next+=so.tern?sd*(AU.step%2?4/3:2/3):sd;k++}}
+  while(AU.next<AU.c.currentTime+.5){
     for(const ch of so.ch){const ev=ch.at[AU.step%ch.len];if(ev)for(const e of ev)playNote(ch,e,AU.next,sd)}
     AU.step++;AU.next+=so.tern?sd*(AU.step%2?4/3:2/3):sd;   // tern: each pair of steps becomes long-short, the kultrun's gallop
     if(!so.loop&&AU.step>=so.len){AU.song=null;AU.name=null;if(so.after){const n=so.after;so.after=null;playSong(n())}return}

@@ -490,7 +490,8 @@ function kfEpilogue(){const pan=k=>()=>kzPan(k);
     {...N('Y una noche de estrellas en que apuntas hacia allá y dices: ahí fue.','And a night of stars when you point over there and say: that is where it was.'),fx:pan('ilu_epilogue_starlight')},
     L('Kuku','Ka pewayu.','Nos vamos a volver a ver.','We will see each other again.')],()=>{kyHidePanel();kfOverlay('fin',()=>kfAfter())})}
 /* after the ending the game stays where the story can be picked up again: on the crown, before the centre ring */
-function kfAfter(){const F=S.flags;F.ky_cleared=1;persist();try{AU.name=null}catch(e){}loadMap('kx5',10,30,true);
+function kfAfter(){const F=S.flags;F.ky_cleared=1;F.ky_done=1;persist();   // ky_done: the post-game reads it (Dec 18 playtest)
+try{AU.name=null}catch(e){}loadMap('kx5',10,30,true);
   setTimeout(()=>{if(!active)say([N('(Fin de Kuyfi Mapu. Tu partida queda aquí, en la corona, antes del anillo del centro, por si quieres ver el final otra vez o seguir buscando secretos.)','(The end of Kuyfi Mapu. Your game stays here, on the crown, before the centre ring, in case you want to see the ending again or go on looking for secrets.)')])},700)}
 /* the kuku of today, afterwards */
 {const _kt=kpKukuTalk;kpKukuTalk=function(){if(S.flags.ky_done)return say([L('Kuku','Allküfiñ, kuku.','Los oigo, kuku.','I hear them, kuku.'),N('«Cada juramento en su año. Cuando quieras ir, pregúntame. Yo te digo dónde.»','"Each oath in its year. When you want to go, ask me. I will tell you where."'),KYHEAL()]);return _kt.apply(this,arguments)}}

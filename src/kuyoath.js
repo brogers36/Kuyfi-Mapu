@@ -136,7 +136,7 @@ function kzTruth(){const F=S.flags;mode='map';
       N('Le cuentas todo: Kallfüray, los niños, el juramento, la torre, la cara del centro. Liwen escucha sin interrumpir. Al final mira la trutruka, y después sus propias manos.','You tell her everything: Kallfüray, the children, the oath, the tower, the face at the center. Liwen listens without interrupting. At the end she looks at the trutruka, and then at her own hands.'),
       L('Liwen','Tañi ülkantun... kiñe dungun ka duamfi. Feyta ñi dungun.','Mi canción... necesita una voz más. La de ella.','My song... needs one more voice. Hers.'),
       N('Ayün. El cordón. Amulepe. Tal vez, piensas, ese hilo llega más cerca de lo que crees.','Ayün. The cord. Amulepe. Perhaps, you think, that thread reaches closer than you believe.'),
-      N('Pewün I terminó. Pewün II, el trafkintu, se está construyendo.','Pewün I is over. Pewün II, the trafkintu, is being built.')]),500)};
+      N('Pewün I terminó. Rayen, en los campos de la siembra, te espera para el trafkintu.','Pewün I is over. Rayen, in the planting fields, is waiting for you for the trafkintu.')]),500)};
     if(typeof kyTimeTravel==='function')kyTimeTravel(back);else back()})}
 /* the quest list and the guide during the time before */
 {const _ql=questLines;questLines=function(){const F=S.flags;if(!F.kz_on)return _ql.apply(this,arguments);

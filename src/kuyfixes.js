@@ -1,0 +1,81 @@
+/* ============================================================
+   KUYFI MAPU · fixes from the playtest report of Dec 18, 2026 (docs/playtest_fixes.md lists each one)
+   ============================================================ */
+
+/* ---------- Fütra kuchifilu had no waking text: say(undefined) crashed and ky_sb3 could never be set ---------- */
+{const _sbw=sbossWake;sbossWake=function(sb){if(sb&&sb.boss==='fkuchifilu')return say([
+    N('El barro del bajo burbujea, se hincha y se parte. De adentro se levanta un chancho enorme, cubierto de lodo seco como una costra de piedra: Fütra kuchifilu. Abre un ojo pequeño y rojo.','The mud in the hollow bubbles, swells and splits. Out of it rises a huge pig, covered in dried mud like a crust of stone: Fütra kuchifilu. It opens one small red eye.'),
+    N('Los golpes se le hunden en el barro. Pero si duerme en el barro... quizás se le puede decir.','Blows sink into its mud. But if it sleeps in the mud... perhaps it can be told so.')],()=>startBattle([sb.boss],{boss:1,sflag:sb.flag}));
+  return _sbw.apply(this,arguments)}}
+
+/* ---------- a way back: every kütral of the past offers the places you already know (there are no warp stones in Kuyfi) ---------- */
+const KYF_WARP=['pukem','trafkintu','pewun','walung','rimu','eddy'];
+function kyfWarpOpts(){const o=[];for(const r of KYF_WARP)if(WARPS[r]&&awake(r))for(const w of WARPS[r])o.push({m:w.m,g:G(w),v:w.to});return o}
+{const _fs=fireSave;fireSave=function(){const r=_fs.apply(this,arguments);const m=MAPS[CUR];
+  if(!m||m.region==='eddy'||m.era!=='past'||!kyfWarpOpts().length)return r;
+  const w=()=>{if(active)return setTimeout(w,150);
+    choose(L('','Chew amuaymi?','¿Quieres ir a otro lugar que ya conoces? Desde cualquier kütral se puede.','Do you want to go to another place you already know? You can from any kütral.'),
+      kyfWarpOpts().concat([{m:'Mülekayan faw',g:S.gloss==='en'?'Stay here':'Quedarme aquí',v:'x'}]),v=>{if(!v||v==='x')return;sfx('cast');if(v==='eddy')return loadMap('eddy');loadMap(v[0],v[1],v[2])},true,true)};
+  setTimeout(w,200);return r}}
+
+/* ---------- saves: when the app goes to the background, keep where the player is (outside battles and scenes) ---------- */
+function kyfAutoSave(){try{if(S&&M&&mode==='map'&&!B)persist()}catch(e){}}
+window.addEventListener('pagehide',kyfAutoSave);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')kyfAutoSave()});
+
+/* ---------- watchdog: an error inside a menu or dialogue callback no longer freezes a battle; the player is told ---------- */
+let KYF_ERR=0;
+function kyfNotice(msg){let d=document.getElementById('kyferr');if(!d){d=document.createElement('div');d.id='kyferr';
+    d.style.cssText='position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:99;background:rgba(40,10,10,.92);color:#ffd9c0;border:1px solid #c06040;border-radius:6px;padding:6px 10px;font:12px sans-serif;max-width:80%;text-align:center;pointer-events:none';document.body.appendChild(d)}
+  d.textContent=msg;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>{d.style.display='none'},6000)}
+function kyfRecover(){const optsUp=[...document.querySelectorAll('button.opt')].some(b=>b.offsetParent);
+  if(active||optsUp)return;
+  if(mode==='battle'&&B){if(!aliveE().some(e=>e.hp>0))return victory();try{battleMenu()}catch(e){}}}
+window.addEventListener('error',ev=>{const now=Date.now();if(now-KYF_ERR<1500)return;KYF_ERR=now;
+  try{S.lastErr=String(ev.message||ev.error||'').slice(0,160)}catch(e){}
+  kyfNotice(S&&S.gloss==='en'?'Something went wrong, but the game carried on. If it happens again, please tell the game\'s creator.':'Algo falló, pero el juego siguió. Si vuelve a pasar, avísale al creador del juego.');
+  setTimeout(kyfRecover,400)});
+
+/* ---------- after the ending, the tower is quiet: no roaming groups on its floors ---------- */
+{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);
+  if(/^kx\d/.test(id)&&S&&S.flags&&S.flags.ky_cleared&&typeof ents!=='undefined')ents=ents.filter(e=>e.kind!=='enemy'||e.fixed||e.boss||e.mini);
+  return r}}
+
+/* ---------- people who appear with a quest flag show up as soon as the flag is set, not only after leaving the map ---------- */
+let KYF_WAIT=[];
+{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);
+  try{KYF_WAIT=(M&&M.ents||[]).filter(e=>e.kind==='npc'&&e.req&&!S.flags[e.req]&&!(e.flag&&S.flags[e.flag])).map(e=>e.req)}catch(e){KYF_WAIT=[]}
+  return r}}
+setInterval(()=>{try{if(!KYF_WAIT.length||mode!=='map'||active||!M||P.moving||B)return;
+  if(KYF_WAIT.some(f=>S.flags[f])){KYF_WAIT=[];loadMap(CUR,P.x,P.y,true)}}catch(e){}},700);
+
+/* ---------- a boss or mini-boss shrugs off the same word said over and over (amutunge alone used to win most fights) ---------- */
+function kyfRepNote(w){if(!B)return;if(B.repW===w)B.repN=(B.repN||1)+1;else{B.repW=w;B.repN=1}B.repTold=0}
+{const _rs=resolve;resolve=function(r,kil){kyfRepNote(r+(kil?'kil':''));return _rs.apply(this,arguments)}}
+function kyfRepMul(e,fx,fxe){if(!B||!e)return 1;const T=ET[e.t]||{};if(!(T.boss||T.mini||e.mini||(B.o&&(B.o.boss||B.o.mini))))return 1;
+  const n=B.repN||1;if(n<3)return 1;const m=n>=5?.35:.55;
+  if(!B.repTold){B.repTold=1;fx.push(e.label+' ya conoce esa palabra: la has dicho '+n+' veces seguidas, y le duele menos. Cambia de palabra.');fxe.push(e.label+' knows that word by now: you have said it '+n+' times in a row, and it hurts it less. Change words.')}
+  return m}
+{const _kh=kyHit;kyHit=function(e,d){if(B&&B.repW&&B.repN>=3&&!/^amutu/.test(B.repW)){const fx=arguments[2]||[],fxe=arguments[3]||[];arguments[1]=Math.max(1,Math.round(d*kyfRepMul(e,fx,fxe)))}return _kh.apply(this,arguments)}}
+
+/* ---------- the Trawün verbs open with the seasons (Brandon, Dec 16: the new words are unlockable) ---------- */
+const KYF_TW={kewa:null,'ülkantu':null,'ütrüftu':'ky_truf',wirarü:'ky_pewun',trawü:'ky_pewun',kintu:'ky_walung',awkantu:'ky_walung',wüñotreka:'ky_rimu'};
+function kyfTwOpen(r){const f=KYF_TW[r];return !f||!!(S.flags&&S.flags[f])}
+function kyfTwNew(r){const F=S.flags||{};if(!KYF_TW[r]||!kyfTwOpen(r)||F['kytw_'+r])return false;F['kytw_'+r]=1;return true}
+
+/* ---------- present-day balance: no stone crust before trafo- exists; the forest's shadows hit a little softer ---------- */
+ET.kp_am.atk=4;
+{const _sb=startBattle;startBattle=function(){const r=_sb.apply(this,arguments);
+  if(B&&B.en&&!(S.roots||[]).includes('trafo'))for(const e of B.en)if(e.t==='kp_toro'){e.armor=0}
+  return r}}
+
+/* ---------- the eddy: no weather inside it; a kütral reaches it once all seven stones are read (so it can never be missed); after a defeat inside, you wake by its own kütral ---------- */
+{const _wk=wxKey;wxKey=function(){if(M&&M.region==='eddy')return null;return _wk.apply(this,arguments)}}
+{const _wo=kyfWarpOpts;kyfWarpOpts=function(){const o=_wo.apply(this,arguments),F=S.flags||{};
+  if((F.kq_walls||0)>=7&&!F.ed_done)o.unshift({m:'Ñamlu antü',g:S.gloss==='en'?'the little eddy off the current of time (Wentemapu)':'el remolino pequeño, fuera de la corriente del tiempo (Wentemapu)',v:'eddy'});
+  return o}}
+{const _lm=loadMap;loadMap=function(id,x,y){if(id==='eddy'){const F=S.flags;F.ed_ret={map:CUR,x:P.x,y:P.y};persist();RM_SKIP=1;return kyTimeTravel(()=>{RM_SKIP=0;rmEnter()})}
+  const was=MAPS[CUR]&&MAPS[CUR].region==='eddy',r=_lm.apply(this,arguments),now=MAPS[id]&&MAPS[id].region==='eddy',F=S.flags;
+  if(now&&!was&&S.save&&!(MAPS[S.save.map]&&MAPS[S.save.map].region==='eddy')){F.ed_save0=S.save;S.save={map:'ed_lof',x:15,y:8};persist()}
+  if(was&&!now&&F.ed_save0&&S.save&&MAPS[S.save.map]&&MAPS[S.save.map].region==='eddy'){S.save=F.ed_save0;F.ed_save0=null;persist()}
+  return r}}

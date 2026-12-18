@@ -37,7 +37,7 @@ function kcTop(){const en=S.gloss==='en',pt=kmPt(),F=S.flags||{};B.cursor=null;B
   if(B.lanBoon)o.push({m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this round only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo esta ronda)',v:'ww'});
   if(typeof kyWpBoss==='function'&&kyWpBoss()){const w=kyWpOpt(en);o.push(Object.assign(w,{m:'Weupin',g:w.dis?w.g:(en?'answer the boss in words: its guard drops two rounds · +1 newen':'contéstale al jefe con palabras: se le cae la guardia dos rondas · +1 newen')}))}
   o.push({m:'Dungun',g:en?'an order to the wekufü: -nge · -mu · -mün · ★ the ones that hurt':'una orden al wekufü: -nge · -mu · -mün · ★ las que dañan',v:'d'});
-  if(pt)o.push({m:'Trawün',g:kmPtWhy(en)||(en?'together: -nge '+B.pt.name+' alone · -yu you two · -iñ all of you':'juntos: -nge '+B.pt.name+' sola · -yu ustedes dos · -iñ todos'),v:'tw',dis:!!kmPtWhy(en)});
+  if(pt)o.push({m:'Trawün',g:kmPtWhy(en)||(en?'together: -nge '+B.pt.name+' alone · -yu you and I · -iñ all of us':'juntos: -nge '+B.pt.name+' sola · -yu tú y yo · -iñ todos nosotros'),v:'tw',dis:!!kmPtWhy(en)});
   if(pt&&kmNw())o.push({m:'Nawel · Pengenge',g:en?'his voice: double on those that hide, and brings them out':'su voz: el doble a los que se esconden, y los saca',v:'nw'});
   const nw=kcNewenOpts(en).filter(x=>!x.dis);
   o.push({m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:(en?'strikes and powers: ':'golpes y poderes: ')+kcNewenOpts(en).map(x=>x.m.split(' ·')[0]).join(', '),v:'s'});
@@ -112,7 +112,7 @@ function kcTeachKutran(){const F=S.flags;if(!F||F.kc_kutr||!kmPt())return false;
   return true}
 
 /* ---------- Trawün: the verb, then who does it ---------- */
-const KC_TW={kewa:{ok:{yu:1,'iñ':2},no:['mu','n'],es:'pelear · -yu: un golpe grande a uno · -iñ: un golpe enorme',en:'fight · -yu: a heavy blow on one · -iñ: an enormous blow'},
+const KC_TW={kewa:{ok:{yu:2,'iñ':3},no:['mu','n'],es:'pelear · -yu: un golpe grande a uno · -iñ: un golpe enorme',en:'fight · -yu: a heavy blow on one · -iñ: an enormous blow'},
   'ütrüftu':{ok:{nge:0,yu:1,'iñ':2},no:['mu'],es:'tirar piedras · -nge: ella tira (gratis) · -yu: más fuerte · baja a los que vuelan',en:'throw stones · -nge: she throws (free) · -yu: harder · brings flyers down'},
   'wirarü':{ok:{yu:1,'iñ':2},no:['mu','n'],es:'gritar · a todos: daño y miedo',en:'shout · at all of them: damage and fear'},
   'ülkantu':{ok:{nge:0,yu:1,'iñ':2},no:['mu'],es:'cantar · -nge: ella canta para uno (gratis) · -yu: sanan los dos',en:'sing · -nge: she sings for one (free) · -yu: you both heal'},
@@ -124,18 +124,18 @@ const KC_PER={nge:['una orden a uno: '+'ella sola','an order to one: she alone']
 function kcIn(r){const F=S.flags||{};if(kmNw())return{ok:true,three:true};
   if(F.ky_kom&&KY_KOM[r]){if(B.komUsed)return{ok:true,dis:true};return{ok:true,lof:true}}return{ok:false}}
 function kcTeam(){const en=S.gloss==='en';
-  const opts=Object.keys(KC_TW).map(r=>({m:r+'-',g:KC_TW[r][en?'en':'es'],v:r,dis:!!(B.kyOnlyVerb&&B.kyOnlyVerb!==r)})).concat(typeof rmAmuleOpt==='function'?rmAmuleOpt(en):[]).concat([{m:en?'Back':'Volver',v:'x'}]);
+  const opts=Object.keys(KC_TW).filter(r=>typeof kyfTwOpen!=='function'||kyfTwOpen(r)||B.kyOnlyVerb===r).map(r=>({m:r+'-'+(typeof kyfTwNew==='function'&&kyfTwNew(r)?' ✦':''),g:KC_TW[r][en?'en':'es'],v:r,dis:!!(B.kyOnlyVerb&&B.kyOnlyVerb!==r)})).concat(typeof rmAmuleOpt==='function'?rmAmuleOpt(en):[]).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:'___',es:'¿Qué hacen juntos? Elige el verbo.',en:'What do you do together? Choose the verb.'},opts,r=>{if(!r||r==='x')return kcTop();if(r==='amule')return rmAmule();kcEnd(r)},true)}
 function kcEnd(r){const en=S.gloss==='en',h=!!S.hints,V=KC_TW[r],pt=B.pt,inn=kcIn(r);
   const ends=Object.keys(V.ok).concat(V.no),opts=kyShuf(ends).map(e=>{let g=h?KC_PER[e][en?1:0].replace('ella',pt.name).replace('she',pt.name):'';
-      if(e in V.ok&&e!=='iñ')g+=(g?' · ':'')+(V.ok[e]?V.ok[e]+' newen':(en?'free':'gratis'));
-      if(e==='iñ'&&inn.ok)g+=(g?' · ':'')+(inn.three?(en?'the three of you · 2 newen':'los tres · 2 newen'):inn.dis?(en?'the lof already came (once per fight)':'el lof ya vino (1 vez por pelea)'):(en?'the lof comes (once per fight)':'viene el lof (1 vez por pelea)'));
+      /* Dec 18 playtest: no cost tag on any ending (only the right ones had one, so it gave the answer away) */
       return{m:r+e,g,v:e,dis:(e==='iñ'&&!!inn.dis)||!!(B.kyOnlyEnd&&e!==B.kyOnlyEnd)}}).concat([{m:en?'Back':'Volver',v:'x'}]);
-  choose({m:r+'___',es:'¿Quién lo hace? La terminación lo dice.',en:'Who does it? The ending says.'},opts,e=>{
+  choose({m:r+'___',es:'¿Quién lo hace? La terminación lo dice. (Hacerlo juntos cuesta newen.)',en:'Who does it? The ending says. (Doing it together costs newen.)'},opts,e=>{
     if(!e||e==='x')return kcTeam();
     const right=(e in V.ok)&&(e!=='iñ'||inn.ok);
     if(!right)return kcWrong(r,e);
-    const cost=e==='iñ'?(inn.three?2:0):V.ok[e],need=r==='ülkantu'?kmPtWhy(en,1):kmPtWhy(en);
+    if(typeof kyfRepNote==='function')kyfRepNote(r+e);
+    const cost=e==='iñ'?(inn.three?V.ok['iñ']:0):V.ok[e],need=r==='ülkantu'?kmPtWhy(en,1):kmPtWhy(en);
     if(need){sfx('bad');return say([N(need+'.',need+'.')],()=>kcEnd(r))}
     if((S.sp||0)<cost){sfx('bad');return say([N('Para '+r+e+' necesitas '+cost+' newen.','For '+r+e+' you need '+cost+' newen.')],()=>kcEnd(r))}
     if(e==='nge')return r==='ütrüftu'?kmThrow(0):kmSing();

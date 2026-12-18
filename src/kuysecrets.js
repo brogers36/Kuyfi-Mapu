@@ -56,7 +56,7 @@ for(const [x,y,ch] of [[24,1,'#'],[25,1,'#'],[26,1,'#'],[27,1,'#'],[28,1,'#'],[2
 const KYK8={q:L('Konew','Pun mew pengekey, antü mew pengekelay. Wenu mew frentreke mülekey. Chem am ta tatey?','De noche se suele ver, de día no se suele ver. En el cielo hay muchas. ¿Qué será?','At night it is usually seen, by day it is not. In the sky there are many. What could it be?'),
   opts:[{m:'wangülen',es:'estrella',en:'star',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'antü',es:'sol',en:'sun'},{m:'pire',es:'nieve',en:'snow'}]};
 MAPS.k_winkul.konew=Object.assign({},MAPS.k_winkul.konew,{'26,3':KYK8});MAPS.k_winkul.chests=Object.assign({},MAPS.k_winkul.chests,{'26,2':'ks_star'});
-ksPut('k_lafken',30,1,'I');MAPS.k_lafken.signs=Object.assign({},MAPS.k_lafken.signs,{'30,1':()=>ksEcho()});
+ksPut('k_lafken',30,0,'I');MAPS.k_lafken.signs=Object.assign({},MAPS.k_lafken.signs,{'30,0':()=>ksEcho()});   // Dec 18 playtest: in the tree line, read from 30,1, so the corner path stays open
 ksPut('k_kmawida',17,1,'ĝ');
 ksPut('k_wechun',20,5,'I');MAPS.k_wechun.signs=Object.assign({},MAPS.k_wechun.signs,{'20,5':()=>ksPool()});
 ksPut('kt2',16,1,'I');MAPS.kt2.signs=Object.assign({},MAPS.kt2.signs,{'16,1':()=>ksAsh()});

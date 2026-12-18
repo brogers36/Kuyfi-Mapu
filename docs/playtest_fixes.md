@@ -1,0 +1,49 @@
+# Playtest report of Dec 18, 2026: what was fixed
+
+Report: `Kuyfi_Mapu_playtest_report.docx` (build 94c2b31). Fixes are in `src/kuyfixes.js` unless another file is named.
+
+## Blockers
+| # | Problem | Fix |
+|---|---|---|
+| 1 | kt2 stairs landed outside kt_den (19,6) | arrive at 8,9 like the other dens (`kuyarc2.js`) |
+| 2 | Fütra kuchifilu crashed (no waking text) | waking text added; `say()` no longer crashes on a missing text (`ui.js`) |
+| 3 | kv_menoko stairs walled in by water | a two-tile bridge from the stairs pocket to the east bank (`kuyrows.js`, `tools/kuyfi_maps.py`) |
+| 4 | no way back to an earlier season | every kütral of the past offers the places already known (Pukem, Pewün, trafkintu, Walüng, Rimü, Wentemapu) |
+
+## Major
+| Problem | Fix |
+|---|---|
+| new game first saved on Kewün's map | saved right after the opening loads kp_rupu (`kuyworld.js`); an unknown map falls back to the last kütral, never to rupu (`boot.js`); saves when the app goes to the background |
+| an error freezes a battle | a watchdog brings the battle menu back and shows a short notice |
+| two cave pages unobtainable | page keys match the tiles (`kuystage.js`) |
+| k_lafken shore sealed | Carmen's stone and the carved stone moved into the tree line; the echo sign moved off the corner path (`kuymore.js`, `kuywall.js`, `kuysecrets.js`) |
+| k_lelfun konew unfaceable | moved to the pen's top wall (26,8) |
+| post-game unreachable | `ky_done` is set with `ky_cleared` at the end; no gusts or roaming groups on the tower afterwards |
+| quest NPCs appear only after leaving the map | they appear as soon as their flag is set |
+| Trawün label "-yu ustedes dos" | "-yu tú y yo" |
+| only the right endings had a cost tag | no cost tags on endings |
+| wrong endings: lose the round in some menus, retry in others | lose the round everywhere (-chi, -a-, -pe too) |
+| one word wins every fight | a boss or mini-boss takes about half from the same word said 3 times in a row (a third after 5), and says so; kewa- costs 2 (-yu) and 3 (-iñ) |
+| all Trawün verbs from the first fight | kewa- and ülkantu- at first; ütrüftu- after Trufken; wirarü-, trawü- with Pewün; kintu-, awkantu- with Walüng; wüñotreka- with Rimü (✦ marks a new one) |
+| stone quizzes: right answer always first | shuffled (all six stone/quiz lists in `scripts.js`) |
+| "Kümey!" when the word reached no one | no praise when every target was missed (`battle.js`) |
+| eddy after the first stone, at level 5 | only after all seven stones; also reachable from any kütral once open, so it can't be missed; a defeat inside wakes you by its own kütral; no Walüng weather inside |
+| tower music glitch, songs overlapping | the scheduler keeps the beat across a stall and looks further ahead; a song switch ducks the old song's queued notes (`audio.js`) |
+| Kimün offered "witraleley" | -le- stems take only -y: "witraley" (`kuyparty.js`) |
+
+## Minor
+- Present-day kurü toro has no stone crust until trafo- exists; ngoyman ñi püllü hits for 4, not 5.
+- Antüray's -afu- examples no longer contain the answer (`kuyheart.js`).
+- The mouth stone says both suns are finished after the trawün (`kuyeddy.js`).
+- Santiago: the avenue metro gate needs the avenue fight (kn2), the market one the market fight (kn3) (`kuymetro.js`, `maplogic.js`).
+- Quest log: the Ifünche cave is under the empty ruka; after Pukem it points to the papay in the lower lof; after Pewün I to Rayen; no more "se está construyendo" lines.
+- The pass (k_wechun) can no longer be walked around: the slide wall runs the full height.
+- README updated.
+
+## Not done (needs a decision or Mapudungun from Brandon)
+- The ~70 Mapudungun questions in the report (Part E and each area). None changed.
+- "Weupin", "Kimün", "-a- · Femayu", "-chi · Femchi" labels kept: they are working features with Mapudungun names; say if they should go.
+- -pa-/-me- in battle and kuku joint-attack unlocks (Dec 16) not built yet.
+- Secret bosses' Weupin lines are all "Dungulaymi / Dungun": each needs its own line (Mapudungun).
+- The Fox's line "Kintuyu: se esconde" has Spanish in it.
+- Difficulty of the Pukem mini-bosses for a player who never uses -ke- or healing: left as is.

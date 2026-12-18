@@ -204,7 +204,7 @@ function kyKomCheck(){const F=S.flags;if(F.ky_kom||!(F.ky_q_sheep&&F.ky_q_foye&&
   if(id==='kp_heart'){const w=()=>{if(active)return setTimeout(w,200);if(!S.flags.kp_heart)kpHeartEnter();else kpPagesDone()};setTimeout(w,400)}return r}}
 function kyOpening(){
   $('title').style.display='none';mode='map';S.wtime=Math.round(.15*43200);
-  loadMap('kp_rupu',26,6,true);P.dir='left';playSong('coast');const n=nm();S.save={map:'kp_lof',x:16,y:9};
+  loadMap('kp_rupu',26,6,true);P.dir='left';playSong('coast');const n=nm();S.save={map:'kp_lof',x:16,y:9};persist();   // Dec 18 playtest: saved at once, so Continuar never lands on Kewün's map
   say([N('Pasó un tiempo desde que cayó Ti Fütra Ngoyman. Caminas solo por el camino del mar.','Some time has passed since Ti Fütra Ngoyman fell. You walk alone along the sea road.'),
     N('Anoche volviste a soñar con él. Y esta mañana faltan más palabras: las sabías, las usaste contra él... y ya no están.','Last night you dreamed of him again. And this morning more words are missing: you knew them, you used them against him... and they are gone.'),
     L('Kuku','Küpange, '+n+'!','¡Ven, '+n+'!','Come here, '+n+'!'),
@@ -338,7 +338,7 @@ function kyIfunWon(){sfx('lvl');S.flags.ky_ifun=1;S.flags.ky_pukem_done=1;persis
       N('Esa noche, en el lof, nadie se olvida de nada. La papay sabia canta, y todos saben la letra.','That night, in the lof, no one forgets anything. The wise papay sings, and everyone knows the words.'),
       L('Kimche papay','Pukem mew, pire küpakey. Welu pewün ka küpakey.','En invierno suele venir la nieve. Pero la primavera también suele llegar.','In winter the snow usually comes. But spring usually comes too.'),
       N('La papay sabia mira hacia el este, donde la nieve empieza a ceder.','The wise papay looks east, where the snow is starting to give way.'),
-      N('(Fin de Pukem. Pewün, la primavera, se está construyendo.)','(End of Pukem. Pewün, spring, is being built.)')]),500)})}
+      N('Pukem terminó. Cuando quieras seguir, la papay sabia te espera en el lof de abajo: ella sabe cuándo llega la primavera.','Pukem is over. When you want to go on, the wise papay is waiting for you in the lower lof: she knows when spring is coming.')]),500)})}
 
 /* ---------- Liwen looks the same on the map as in battle: the heroine the player did not choose, re-dyed teal ---------- */
 {const _kyCS=ctCharSprite;ctCharSprite=function(look,dir,fr){if(look!=='liwen')return _kyCS.apply(this,arguments);

@@ -70,3 +70,10 @@ Engine: a fork of the Kewün Newen engine, kept in step with it (last sync: Kew�
 - **Rimü I · las tardes largas**: cuatro epew, contados de nuevo con -rke-; -me-, -pa-, -chi. Fütra llalliñ → la wada. Secreto: Fütra kilkil.
 - **Rimü II · la tormenta**: los ecos, negación en cada persona. Weda Awkiñ, la primera cara de Ngoymatulfe → el ñolkiñ (8/8). Secreto: Kurü trapial. Se detiene antes del final.
 - Al sur de Pire lelfün se llega a la estación del momento (primavera, verano u otoño); los viajes rápidos de Pewün, Trafkintu, Walüng y Rimü se abren con cada estación.
+
+## The finale, the eddy and the fixes (13–18 dic.)
+- **Finale** (`src/kuyfinale.js`, `kuychase.js`, `kuyclimb*.js`, `kuymetro.js`, `kuycyber.js`): Kom ül and the distant past; future Santiago (plaza, avenue, market, metro) where you chase Ngoymatulfe before it raises the tower; the climb up the tower's body (kx1–kx5, every hero has climb sheets), gusts, the crown and the ending with the epilogue pictures (one version per hero).
+- **Battles** (`src/kuycore.js`, 16–17 dic.): Kewün's menu (Dungun · Trawün · Newen · Chemkün · Lef); damaging roots marked ★ (amutu-, lef-, trana-, trafo-, wüñotreka-, kutrantu-), each with its own animation (`tools/kuyfi_vfx.py`); Trawün verbs open with the seasons; a boss shrugs off the same word said three times in a row.
+- **The time eddy** (`src/kuyeddy.js`, `kuyheart.js`): Wentemapu, the stolen day; opens after the seventh carved stone (offered after a time trip, or from any kütral of the past); four districts (-ke-, -le-, -a-, -rke-, -we-), the gathering, Ñamlu antü, the -afu- question; rewards amule- in Trawün and the kura pifilka.
+- **Fast travel**: there are no warp stones in Kuyfi; every kütral of the past offers the places you already know.
+- **Playtest fixes, 18 dic.** (`src/kuyfixes.js` and the files it names): see `docs/playtest_fixes.md`.

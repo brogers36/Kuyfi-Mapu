@@ -46,9 +46,9 @@ function kySoloEnd(r){const en=S.gloss==='en',h=!!S.hints;
   const opts=['chi','yu','nge'].map(e=>({m:r+e,g:e==='chi'?((h?(en?'just you · ':'tú solo · '):'')+(KY_CHI[r]?KY_CHI[r][en?1:0]:(en?'not done alone':'no se hace solo'))):(h?(e==='yu'?(en?'you and someone':'tú y alguien'):(en?'an order to one':'una orden a uno')):''),v:e})).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:r+'___',es:'¿Quién lo hace?',en:'Who does it?'},opts,e=>{
     if(e===null||e==='x')return kyPickSolo();
-    if(e==='yu'){sfx('bad');return say([L(S.name,r+'yu!','…','…'),N('-yu es «tú y yo». Ahora no hay nadie contigo: «déjame...» es -chi.','-yu is "you and I". There is no one with you now: "let me..." is -chi.')],()=>kySoloEnd(r))}
-    if(e==='nge'){sfx('bad');return say([L(S.name,r+'nge!','…','…'),N('-nge es una orden a otro. Lo haces tú: -chi, «déjame...».','-nge is an order to someone else. You are the one doing it: -chi, "let me...".')],()=>kySoloEnd(r))}
-    if(KY_CHINO[r]){sfx('bad');return say([L(S.name,r+'chi?','…','…'),N(KY_CHINO[r][0],KY_CHINO[r][1])],()=>kySoloEnd(r))}
+    if(e==='yu'){sfx('bad');return say([L(S.name,r+'yu!','…','…'),N('-yu es «tú y yo». Ahora no hay nadie contigo: «déjame...» es -chi.','-yu is "you and I". There is no one with you now: "let me..." is -chi.')],enemyPhase)}
+    if(e==='nge'){sfx('bad');return say([L(S.name,r+'nge!','…','…'),N('-nge es una orden a otro. Lo haces tú: -chi, «déjame...».','-nge is an order to someone else. You are the one doing it: -chi, "let me...".')],enemyPhase)}
+    if(KY_CHINO[r]){sfx('bad');return say([L(S.name,r+'chi?','…','…'),N(KY_CHINO[r][0],KY_CHINO[r][1])],enemyPhase)}
     kyChi(r)},true)}
 
 /* ---------- Femayu (-a-): a promise. Verb, then the person; kept at the start of your next turn ---------- */
@@ -67,7 +67,7 @@ function kyPromEnd(r){const en=S.gloss==='en',h=!!S.hints;
   const opts=['an','ayu','aeyu','aen'].map(e=>{const f=KY_PROMFX[r+'|'+e];return{m:kyAF(r,e),g:h?(KY_AP[e][en?1:0]+(f?' · '+f[en?1:0]:'')):(f?f[en?1:0]:''),v:e}}).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:r+(/a$/.test(r)?'ya':'a')+'___',es:'¿Quién lo hará? (-a-: después)',en:'Who will do it? (-a-: later)'},opts,e=>{
     if(e===null||e==='x')return kyPickPromise();
-    const k=r+'|'+e;if(!KY_PROMFX[k]){sfx('bad');const w=KY_PROMNO[k]||(r==='kellu'?KY_PROMNO.kellu:KY_PROMNO[e])||['Esa promesa no tiene sentido aquí.','That promise makes no sense here.'];return say([L(S.name,kyAF(r,e)+'?','…','…'),N(w[0],w[1])],()=>kyPromEnd(r))}
+    const k=r+'|'+e;if(!KY_PROMFX[k]){sfx('bad');const w=KY_PROMNO[k]||(r==='kellu'?KY_PROMNO.kellu:KY_PROMNO[e])||['Esa promesa no tiene sentido aquí.','That promise makes no sense here.'];return say([L(S.name,kyAF(r,e)+'?','…','…'),N(w[0],w[1])],enemyPhase)}
     const go=tg=>{S.sp=Math.max(0,(S.sp||0)-2);B.promise={r,e,t:B.turn,tg:tg?B.en.indexOf(tg):-1};
       const head=L(S.name,kyAF(r,e)+'!',({ayu:'¡Lo haremos los dos!',aeyu:'¡Te ayudaré!',aen:'¡Me ayudarás!'})[e],({ayu:'We two will!',aeyu:'I will help you!',aen:'You will help me!'})[e]);head.fx=()=>{sfx('ok');B.heroA=10};
       const ls=[head];
@@ -111,7 +111,8 @@ const KY_NOW={umawtu:['está durmiendo','it is asleep'],ellkaw:['se está escond
 function kyPickKnow(){const en=S.gloss==='en',al=aliveE(),le=!!(S.flags&&S.flags.ky_le);
   const go=e=>{const h=kyHabit(e.t),st=kyNowState(e),opts=[];
     if(!e.hidden)opts.push({m:h.pre+h.r+'key',k:'key'},{m:h.pre+h.r+'keymi',k:'bad'});
-    if(le){opts.push({m:st+'ley',k:'ley'});const o2=kyShuf(Object.keys(KY_NOW).filter(x=>x!==st&&x!==h.r))[0];opts.push({m:o2+'ley',k:'badle'})}
+    const lf=x=>/le$/.test(x)?x+'y':x+'ley';   // Dec 18 playtest: the eddy's states are already -le- stems (witrale → witraley, not witraleley)
+    if(le){opts.push({m:lf(st),k:'ley'});const o2=kyShuf(Object.keys(KY_NOW).filter(x=>x!==st&&x!==h.r))[0];opts.push({m:lf(o2),k:'badle'})}
     if(!opts.length){sfx('bad');return say([N('No lo ves: está escondido.','You cannot see it: it is hiding.')],battleMenu)}
     const sh=kyShuf(opts).map(o=>({m:o.m,g:S.hints?(o.m.endsWith('key')||o.m.endsWith('keymi')?(en?'its habit (-ke-) → its blows at half':'su costumbre (-ke-) → sus golpes a la mitad'):(en?'right now (-le-) → the opening':'ahora mismo (-le-) → la abertura')):'',v:o.m}));
     choose({m:'___',es:le?'¿Qué dices de '+e.label+'? Lo que suele hacer, o lo que hace ahora.':'¿Qué hace siempre '+e.label+'?',en:le?'What do you say about '+e.label+'? What it usually does, or what it is doing now.':'What does '+e.label+' always do?'},sh,v=>{B.cursor=null;if(v===null)return battleMenu();

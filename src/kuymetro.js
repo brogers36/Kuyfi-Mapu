@@ -91,8 +91,8 @@ kmAdd('kf_m1',Object.assign({},kmBase,{name:'Metro · andén',g:{es:'El metro, e
         L(S&&S.name||'','Ngoymalayan!','¡No voy a olvidar!','I will not forget!')],
       post:()=>kmRaise()}]}));
 /* the ways in and out */
-MAPS.kf_calle.metroGate={x:31,y:6,w:2,to:'kf_metro',tx:12,ty:10};
-MAPS.kf_feria.metroGate={x:7,y:3,w:2,to:'kf_m1',tx:3,ty:9};
+MAPS.kf_calle.metroGate={x:31,y:6,w:2,to:'kf_metro',tx:12,ty:10,req:'kn2'};   // Dec 18 playtest: not before the avenue's fight
+MAPS.kf_feria.metroGate={x:7,y:3,w:2,to:'kf_m1',tx:3,ty:9,req:'kn3'};   // nor before the market's
 MAPS.kf_torres.metroGate={x:19,y:6,w:2,to:'kf_m1',tx:28,ty:10};   // back down the emergency stairs
 /* ---- how it looks: drawn once per map on the ground, and live over it ---- */
 {const _kg=kcGround;kcGround=function(cv,f){const r=_kg.apply(this,arguments);if(!M||!M.indoor)return r;const c=cv.getContext('2d'),w=M.w,h=M.h,at=(x,y)=>x<0||y<0||x>=w||y>=h?'%':M.rows[y][x],q=cv.width===w*T*2?.5:1;   // q: a hairline, half a pixel on the 2x ground (src/kuystgo2x.js)

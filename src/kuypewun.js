@@ -52,7 +52,7 @@ function kyWxEnd(k){const W=KY_WX[k],en=S.gloss==='en',h=!!S.hints;
   const opts=kyShuf(W.f.slice()).map(f=>({m:f,g:h?(f===W.f[0]?(en?'let it...':'que...'):/lay$/.test(f)?(en?'it did not':'no pasó'):(en?'it did':'pasó')):'',v:f})).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:W.m+'___',es:'Dilo con -pe («que...»).',en:'Say it with -pe ("let it...").'},opts,f=>{if(f===null||f==='x')return kyPickWx();
     if(f!==W.f[0]){sfx('bad');return say([L(S.name,f+'!','…','…'),N(/lay$/.test(f)?'-lay dice que no pasó. Para pedir que pase: -pe.':f===W.f[0].replace('kilpe','pe')?'Eso pide lluvia. Para pedir que no llueva: -kil- antes de -pe.':'-y cuenta lo que pasó. Para pedir que pase: -pe.',
-      /lay$/.test(f)?'-lay says it did not happen. To ask that it happen: -pe.':f===W.f[0].replace('kilpe','pe')?'That asks for rain. To ask that it not rain: -kil- before -pe.':'-y tells what happened. To ask that it happen: -pe.')],()=>kyWxEnd(k))}
+      /lay$/.test(f)?'-lay says it did not happen. To ask that it happen: -pe.':f===W.f[0].replace('kilpe','pe')?'That asks for rain. To ask that it not rain: -kil- before -pe.':'-y tells what happened. To ask that it happen: -pe.')],enemyPhase)}
     S.sp=Math.max(0,(S.sp||0)-1);const fx=[],fxe=[];
     if(W.k==='amule'){if(B.wx&&B.wx.t>0){B.wx.t+=3;fx.push('Amulepe: la '+KY_WXNAME[B.wx.k][0]+' sigue tres turnos más.');fxe.push('Amulepe: the '+KY_WXNAME[B.wx.k][1]+' goes on three more turns.')}
       else{fx.push('Amulepe... pero no hay ningún clima que siga.');fxe.push('Amulepe... but there is no weather to go on.')}}
@@ -212,7 +212,7 @@ function kyManginWon(){const F=S.flags;F.ky_mangin=1;persist();
   if(!F.ky_pewun||!F.ky_truf)return _ql.apply(this,arguments);
   const ls=_ql.apply(this,arguments);const at=ls.findIndex(l=>/^▶ Pewün$/.test(l.m||''));if(at>=0){ls.splice(at,1);QL=QL.filter(q=>q.t!=='Pewün')}
   const Q=(t,done,es,en)=>{QL.push({t,done:!!done,es,en});ls.splice(Math.max(0,ls.length-1),0,L('',(done?'■ ':'▶ ')+t,(done?'(hecho) ':'')+es,(done?'(done) ':'')+en))};
-  if(F.ky_pewun1_done)Q('Pewün II',0,'Pewün I terminó. El trafkintu, la segunda parte de la primavera, se está construyendo.','Pewün I is over. The trafkintu, the second part of spring, is being built.');
+  if(F.ky_pewun1_done)Q('Pewün II',0,'Pewün I terminó. Busca a Rayen en los campos de la siembra: tiene algo que darte para el trafkintu.','Pewün I is over. Find Rayen in the planting fields: she has something to give you for the trafkintu.');
   if(!F.ky_pewun1_done){
     if(!F.ky_pe)Q('Pewün',0,'Al sur de la llanura el río se salió sobre los campos. Busca a la gente de los campos.','South of the plain the river has come over the fields. Find the people of the fields.');
     else if(!F.kv_low)Q('Mawünkilpe',0,'Antünao dice que en el río hay una piedra: «que no llueva», y el agua bajará.','Antünao says there is a stone at the river: "let it not rain", and the water will go down.');

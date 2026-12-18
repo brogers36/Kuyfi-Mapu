@@ -139,8 +139,8 @@ function kqCarmenTalk(){const F=S.flags,C='Carmen Lienkura';
     ask()})}
 MAPS.k_lof.ents.push({id:'kq_carmen',kind:'npc',look:'carmen',fem:1,x:12,y:4,dir:'down',fixed:1,talk:()=>kqCarmenTalk(),bub:['Pürümpürümkey ñi piwke...','Mari mari.']});
 /* the stone with the red mark, on the shore of the frozen lake */
-MAPS.k_lafken.rows=MAPS.k_lafken.rows.map((r,y)=>y===11?r.slice(0,13)+'x'+r.slice(14):r);MAPS.k_lafken.pickStyle='kqword';
-KQ_PICK['k_lafken:13,11']='carm';
+MAPS.k_lafken.rows=MAPS.k_lafken.rows.map((r,y)=>y===12?r.slice(0,13)+'x'+r.slice(14):r);   // Dec 18 playtest: on the shore's edge, not across the only pathMAPS.k_lafken.pickStyle='kqword';
+KQ_PICK['k_lafken:13,12']='carm';
 {const _ps=pickSpot;pickSpot=function(x,y){if(KQ_PICK[CUR+':'+x+','+y]!=='carm')return _ps.apply(this,arguments);const F=S.flags;
   if(!F.kq_carm_ask||F.kq_carm_done)return say([N('Una piedra plana en la orilla, con una marca roja. El hielo del lago brilla como un ojo.','A flat stone on the shore, with a red mark. The ice on the lake shines like an eye.')]);
   if(F.kq_carm_left)return say([N('En la escarcha, junto a la piedra, sigue escrito: «Pewayu». Y abajo, más chico: «en el próximo juego».','In the frost beside the stone it is still written: "Pewayu". And underneath, smaller: "in the next game".')]);
@@ -250,7 +250,7 @@ MAPS.k_winkul.rows=MAPS.k_winkul.rows.map((r,y)=>y===12?r.slice(0,24)+'y'+r.slic
 const KYK4={q:L('Konew','Pukem mew tripakey, antü mew ñamkey; lig ngey, welu pire no. Chem am ta tatey?','Sale en invierno y con el sol desaparece; es blanco, pero no es nieve. ¿Qué será?','It comes out in winter and vanishes with the sun; it is white, but it is not snow. What could it be?'),
   opts:[{m:'trangliñ',es:'escarcha',en:'frost',ok:1},{m:'kütral',es:'fuego',en:'fire'},{m:'mawün',es:'lluvia',en:'rain'},{m:'küyen',es:'luna',en:'moon'}],reward:'piwke'};
 kyMap('k_lelfun',Object.assign({},KYOUT,{name:'Pire lelfün',g:{es:'La llanura nevada',en:'The snowy plain'},song:'pew',pickStyle:'kqtrack',
-  edges:{up:{to:'k_lof',x:17,y:13},right:{to:'k_lil',x:1,y:5}},chests:{'4,2':'piwke','26,9':'piwke'},konew:{'26,11':KYK4},
+  edges:{up:{to:'k_lof',x:17,y:13},right:{to:'k_lil',x:1,y:5}},chests:{'4,2':'piwke','26,9':'piwke'},konew:{'26,8':KYK4},
   pz:{kind:'N',tiles:{'6,9':{lab:'iñche',i:0},'8,10':{lab:'iñchiw',i:1},'10,9':{lab:'iñchiñ',i:2}},hint:N('Pista: kiñe, epu, küla che. Uno, dos, todos.','Hint: one, two, three people. One, two, all.')},
   signs:{'8,8':[L('Kura','Kiñe wirintungechi kura pi: «Iñche, iñchiw, iñchiñ.»','Una piedra tallada: «yo; nosotros dos; todos nosotros». Tres piedras en círculo. El que cuenta gente en orden abre la puerta de arriba.','A carved stone: "I; we two; all of us". Three stones in a circle. Whoever counts people in order opens the door above.')]},
   digs:{'29,2':{what:'kq_den',req:'kq_track3'}},

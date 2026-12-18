@@ -169,7 +169,8 @@ function kxwGust(){KXG.on=1;sfx('swirl');const qs=kxwQs();let i=0;
     if(!active&&!KXG.on){KXG.t++;
       // Dec 16: a gust gives warning: for a few seconds grit and pebbles skid across the stone first. Reach a bronze band
       // (every sixth course) and you grab it, and the gust passes; caught out in the open, it is the two questions.
-      if(KXG.t>=KXG.next&&!KXG.warn&&S.hp>0){KXG.warn=170;sfx('swirl');if(!S.flags.kx_gustwarn){S.flags.kx_gustwarn=1;persist();say([N('La piedra bajo tus manos empieza a temblar y la arenilla corre de lado: viene una ráfaga. ¡A una banda de bronce! Agarrado al bronce, el viento no te lleva.','The stone under your hands starts to tremble and grit runs sideways: a gust is coming. Get to a bronze band! Holding the bronze, the wind cannot take you.')])}}
+      if(KXG.t>=KXG.next&&!KXG.warn&&S.hp>0&&!S.flags.ky_cleared){   // no gusts once the story is over (Dec 18 playtest)
+KXG.warn=170;sfx('swirl');if(!S.flags.kx_gustwarn){S.flags.kx_gustwarn=1;persist();say([N('La piedra bajo tus manos empieza a temblar y la arenilla corre de lado: viene una ráfaga. ¡A una banda de bronce! Agarrado al bronce, el viento no te lleva.','The stone under your hands starts to tremble and grit runs sideways: a gust is coming. Get to a bronze band! Holding the bronze, the wind cannot take you.')])}}
       if(KXG.warn>0&&!active){KXG.warn--;if(KXG.warn===0){if(P.y%6===2&&!P.moving){KXG.t=0;KXG.next=1000+Math.floor(Math.random()*1300);sfx('block');
             if(typeof kxKuku==='function')kxKuku('Nünge!');say([N('Te aferras a la banda de bronce. La ráfaga pasa con todo, y no te mueve.','You hold fast to the bronze band. The gust goes by with all its force, and does not move you.')])}
           else if(!P.moving)kxwGust();else KXG.warn=1}}}

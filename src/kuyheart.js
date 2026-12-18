@@ -93,7 +93,7 @@ function rmAfuQ(h){h.dead=false;h.fadeT=0;h.hit=0;h.hp=1;const en=S.gloss==='en'
   B.rmAfuT=1;
   say([N('Ñamlu antü se tambalea, a punto de soltarse... y se detiene a escuchar. Antüray camina hasta el centro del campo y se para frente a él.','Ñamlu antü staggers, about to come loose... and stops to listen. Antüray walks to the middle of the field and stands in front of it.'),
     L('Antüray','Kiñe ramtun.','Una pregunta.','One question.'),
-    N('«Papay me enseñó una forma más, la última que le quedaba: -afu-, lo que habría sido y no fue. Trawüafuiñ: nos habríamos reunido. Amuafun: yo habría ido.»','"Papay taught me one more form, the last she had left: -afu-, what would have been and was not. Trawüafuiñ: we would have gathered. Amuafun: I would have gone."'),
+    N('«Papay me enseñó una forma más, la última que le quedaba: -afu-, lo que habría sido y no fue. Amuafun: yo habría ido. Iafun: yo habría comido.»','"Papay taught me one more form, the last she had left: -afu-, what would have been and was not. Amuafun: I would have gone. Iafun: I would have eaten."'),   /* Dec 18 playtest: her examples no longer give away the answer */
     N('«Ahora dímelo tú. Si este día hubiera llegado a la tarde, el día que se lo llevaron... ¿qué habría pasado?»','"Now you tell me. If this day had reached its evening, the day it was taken... what would have happened?"')],ask)}
 {const _v=victory;victory=function(){if(B&&B.en){const h=B.en.find(e=>/^ed_heart[0-2]$/.test(e.t));
     if(h){const n=+h.t.slice(-1);if(n<2)return rmHeartStage(n+1);if(!B.rmAfu)return rmAfuQ(h)}}

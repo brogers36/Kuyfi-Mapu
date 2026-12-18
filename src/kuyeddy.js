@@ -181,7 +181,7 @@ function rmLonko(){say([L('Antükura','Fachantü trawüiñ.','Hoy nos reunimos.'
   N('Antükura, el lonko de Wentemapu, mira el campo vacío donde iba a ser la reunión, para darles a los jóvenes las palabras del lof antes del invierno. «Fachantü trawüiñ», repite, como si ya estuviera pasando. Pero la tarde de la reunión nunca llega.','The lonko of Wentemapu looks at the empty field where the gathering was to be, to give the young ones the words of the lof before winter. «Fachantü trawüiñ», he repeats, as if it were already happening. But the evening of the gathering never comes.')])}
 function rmPerson(i){say([i===0?N('Una mujer teje en el witral la misma vuelta que ayer, y que mañana. No levanta la vista.','A woman weaves the same row on the loom as yesterday, and as tomorrow. She does not look up.'):
   N('Un hombre revuelve la olla y dice, a nadie: «Iyael müley.» La comida está, siempre está, pero nadie viene a comer.','A man stirs the pot and says, to no one: «Iyael müley.» The food is there, it is always there, but no one comes to eat.')])}
-function rmMouth(){choose({m:'Ñamlu antü',es:'Una piedra tallada en la boca del remolino: un sol dibujado dos veces, el segundo sin terminar. Por aquí se vuelve a la corriente del tiempo. Lo que hiciste aquí se queda.',en:'A carved stone at the mouth of the eddy: a sun drawn twice, the second one unfinished. This is the way back to the current of time. What you did here stays.'},
+function rmMouth(){choose({m:'Ñamlu antü',es:(rmF().ed_done?'Una piedra tallada en la boca del remolino: un sol dibujado dos veces, los dos terminados.':'Una piedra tallada en la boca del remolino: un sol dibujado dos veces, el segundo sin terminar.')+' Por aquí se vuelve a la corriente del tiempo. Lo que hiciste aquí se queda.',en:(rmF().ed_done?'A carved stone at the mouth of the eddy: a sun drawn twice, both finished.':'A carved stone at the mouth of the eddy: a sun drawn twice, the second one unfinished.')+' This is the way back to the current of time. What you did here stays.'},
   [{m:'Amutuan',g:S.gloss==='en'?'I will leave: back to where you came from':'me iré: de vuelta a donde estabas',v:'go'},{m:'Mülekayan faw',g:S.gloss==='en'?'I stay here':'me quedo aquí',v:'no'}],v=>{if(v==='go')rmLeave()},true)}
 
 /* ---------- the -ke- district ---------- */
@@ -225,19 +225,19 @@ function rmEnter(){const F=rmF();if(!F.ed_loop){F.ed_loop=1;F.ed_ph=0}persist();
 function rmLeave(){const r=rmF().ed_ret||{map:'k_lof',x:14,y:6};RM_SKIP=1;
   const go=()=>{RM_SKIP=0;loadMap(r.map,r.x,r.y)};if(typeof kyTimeTravel==='function')kyTimeTravel(go);else go()}
 function rmOffer(){if(!(mode==='map'&&!active)){return setTimeout(rmOffer,700)}
-  const F=rmF();if(!F.kq_walls||(M&&M.region==='eddy'))return;
+  const F=rmF();if(!((F.kq_walls||0)>=7)||F.ed_done||(M&&M.region==='eddy'))return;   // Dec 18 playtest: all seven stones, as the text says
   choose({m:'Ñamlu antü',es:(F.ed_seen?'Otra vez, al pasar por la corriente del tiempo, viste el remolino pequeño de Wentemapu. ¿Vuelves a él?':'Mientras caías por el tiempo viste algo que no estaba antes: un remolino pequeño que se apartaba de la corriente, girando sobre sí mismo, como el sol tallado dos veces en la séptima piedra. ¿Vas hacia él?'),
     en:(F.ed_seen?'Again, passing through the current of time, you saw the little eddy of Wentemapu. Do you go back to it?':'As you fell through time you saw something that was not there before: a little eddy turning off the current, spinning on itself, like the sun carved twice on the seventh stone. Do you go to it?')},
     [{m:'Amuan',g:S.gloss==='en'?'I will go':'iré',v:'go'},{m:'Mülekayan faw',g:S.gloss==='en'?'I stay here':'me quedo aquí',v:'no'}],v=>{
       if(v!=='go')return;F.ed_ret={map:CUR,x:P.x,y:P.y};persist();RM_SKIP=1;kyTimeTravel(()=>{RM_SKIP=0;rmEnter()})},true)}
 {const _tt=kyTimeTravel;kyTimeTravel=function(done){if(RM_SKIP)return _tt.apply(this,arguments);
-  return _tt.call(this,()=>{done();const F=S&&S.flags;if(F&&F.kq_walls&&!F.ed_done)setTimeout(rmOffer,1500)})}}
+  return _tt.call(this,()=>{done();const F=S&&S.flags;if(F&&(F.kq_walls||0)>=7&&!F.ed_done)setTimeout(rmOffer,1500)})}}
 
 /* ---------- MAESTRO: a checkpoint for the eddy ---------- */
 function rmMaster(n){let ok=false;try{ok=typeof MSET!=='undefined'&&typeof MCHK!=='undefined'&&MCHK.length>0}catch(e){ok=false}
   if(!ok){if(n<40)setTimeout(()=>rmMaster(n+1),250);return}
   if(MCHK.some(c=>c.m==='Kuyfi · Remolino · Wentemapu'))return;
-  MSET.edwalls=s=>{s.flags.kq_walls=1;for(let i=0;i<7;i++)s.flags['kq_wall_'+i]=1;s.flags.ed_loop=1;s.flags.ed_ph=0;s.flags.ed_ret={map:'k_lof',x:14,y:6}};
+  MSET.edwalls=s=>{s.flags.kq_walls=7;for(let i=0;i<7;i++)s.flags['kq_wall_'+i]=1;s.flags.ed_loop=1;s.flags.ed_ph=0;s.flags.ed_ret={map:'k_lof',x:14,y:6}};
   const ks=MCHK.filter(c=>/^Kuyfi · /.test(c.m)&&!/Final/.test(c.m)&&c.at&&MAPS[c.at[0]]&&MAPS[c.at[0]].era==='past');const b=ks[ks.length-1];if(!b)return;
   MCHK.splice(MCHK.indexOf(b)+1,0,{m:'Kuyfi · Remolino · Wentemapu',es:'El remolino del tiempo: el día robado de Wentemapu, y el potrero (-ke-)',en:'The time eddy: the stolen day of Wentemapu, and the pasture (-ke-)',lvl:Math.max(b.lvl||20,22),at:['ed_lof',14,7],set:(b.set||[]).concat(['edwalls'])})}
 setTimeout(()=>rmMaster(0),300);

@@ -32,7 +32,7 @@ function portraitFor(l){
   c.drawImage(big,0,0,big.width,40,(44-big.width)/2,2,big.width,40);
   return PORT[key]=cv}
 function say(lines,cb){
-  lines=lines.filter(Boolean);
+  lines=(Array.isArray(lines)?lines:lines?[lines]:[]).filter(Boolean);   // Dec 18 playtest: a missing text table must not crash the game
   if(!lines.length){active=null;cb&&cb();return}
   let i=0;
   const show=()=>{const l=lines[i];
