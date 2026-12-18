@@ -15,9 +15,10 @@ HEROES = ['millaray', 'ayelen', 'kallfurungi', 'lienkura']
 PASTE = {   # the hero's own box (what is taken back), a little larger than the figure
  'barrier': (.28, .44, .405, .80), 'deep': (.285, .60, .38, .94), 'epilogue_city_walk': (.32, .68, .39, .99),
  'epilogue_mate_overlook': (.20, .57, .34, .96), 'epilogue_ngillatun': (.23, .48, .33, .93), 'epilogue_starlight': (.41, .58, .50, .94),
- 'finale_dawn': (.28, .58, .37, .91), 'finale_song_01': (.28, .58, .36, .90), 'finale_song_02': (.29, .50, .37, .82),
+ 'finale_dawn': (.28, .58, .392, .91), 'finale_song_01': (.28, .58, .385, .90), 'finale_song_02': (.29, .50, .392, .82),   # Dec 17: widened after the crops were cut, to take the hero's hand on the kuku too (crops.json keeps the crops Gemini got)
  'first_end': (.38, .67, .485, .96), 'kuku_reveal': (.505, .08, .74, .97), 'scatter': (.45, .73, .493, .96), 'spiral': (.52, .38, .79, .88)}
 CLEAN = {   # Dec 17: Gemini kept Llanka's spear (and the hand on it) in the barrier crops: painted out after the paste (pixels of the full picture)
+ 'deep': [[(756, 738), (780, 738), (780, 918), (756, 918)]],
  'barrier': [[(810, 540), (848, 540), (848, 650), (834, 650), (834, 905), (812, 905), (812, 650), (810, 650)]]}
 BLACK = {'ayelen'}   # her dress and leggings are black, never navy: any blue in the dark pixels of her box is taken out
 RATIOS = [(1, 1), (3, 4), (4, 3), (2, 3), (9, 16), (16, 9)]
@@ -61,6 +62,8 @@ def fix(out, k, h, W, H):
     if h in BLACK:
         x0, y0, x1, y1 = PASTE[k]; X0, Y0, X1, Y1 = int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H)
         r = a[Y0:Y1, X0:X1].astype(int); lum = r.mean(2); blue = (r[..., 2] > r[..., 0] + 8) & (lum < 95)
+        o = np.asarray(Image.open(os.path.join(ART, 'ilu_' + k + '.png')).convert('RGB'))[Y0:Y1, X0:X1].astype(int)
+        blue &= np.abs(r - o).mean(2) > 28   # only the new figure (what changed), never the night sky around her
         g = (lum * .9).astype(int); r[blue] = np.stack([g, g, g], -1)[blue]; a[Y0:Y1, X0:X1] = r.astype(np.uint8)
     if k in CLEAN:
         m = Image.new('L', (W, H), 0); d = ImageDraw.Draw(m)
