@@ -1007,3 +1007,12 @@ Story text added in Spanish/English only: the bridge at the first form («Todav�
 - Challenge (Brandon): «Kim mapudungukelaymi.» · answer (Brandon): «Kim mapudunguken llemay.»
 - Wrong options (mine, please check): «Kim mapudungukelan.» (No sé hablar mapudungun) · «Kim mapudungukey.» (Sabe hablar mapudungun)
 - Menu label Weupin → Wewpin everywhere (Brandon).
+
+## Dec 18 · Ngoyman mapu, the island creature (secret boss after all 14 secret bosses)
+- Name used: «Ngoyman mapu» (the island's name in Kewün). Change it if the creature should have its own name.
+- Wewpin (mine, please check): «Kom ngoymaaymi.» (Lo olvidarás todo) → answer «Ngoymalayan.» (No voy a olvidar); wrong: «Ngoymaan.» · «Ngoymalaymi.»
+- Kimün habit (mine): «Lafken mew umawtukey.» (Suele dormir en el mar), same pattern as the koypu's.
+- Reward (Brandon): «Fütrake rew» (olas gigantes); in battle «fütra rewrewngepe» (que haya muchas olas grandes). Wrong options (mine): «fütra rewrewngey» · «fütra rewrewngelay».
+- The fisher's existing line «Lafken mew müley ngoyman.» is reused; everything else he says is narrator text.
+## Dec 18 · Mapa (map of time)
+- Era labels: Kuyfi kuyfi · Pukem · Pewün · Walüng · Rimü · Wentemapu · Fewla (new label, "today") · Ka antü.

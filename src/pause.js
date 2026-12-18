@@ -9,7 +9,7 @@ function openPause(){
     {m:'Chillka',g:en?'Conjugation book':'Libro de conjugación',v:'book'},
     {m:'Dungun',g:en?'Words learned':'Palabras aprendidas',v:'words'},
     {m:'Küdaw',g:en?'Quest log':'Misiones y pistas',v:'kudaw'},
-    {m:'Mapa',g:en?'Progress by land':'Avance por tierra',v:'mapa'},
+    {m:'Mapa',g:en?'The lands of each time':'Las tierras de cada tiempo',v:'mapa'},
     {m:'Kimeltun'+(missList().length?' · '+missList().length:''),g:en?'Practice, wekufü chillka, learning report':'Repaso, wekufü chillka, informe de aprendizaje',v:'kim'},
     ...(window.NO_TRARIWE?[]:[{m:'Trariwe · '+(S.pieces||[]).length+'/5',g:en?'Pieces of the ancient sash':'Pedazos del trariwe antiguo',v:'trariwe'}]),
     {m:en?'Settings':'Configuración',g:en?'Glosses, hints, grafemario, music':'Glosas, pistas, grafemario, música',v:'cfg'},

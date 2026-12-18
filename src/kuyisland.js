@@ -1,0 +1,217 @@
+/* ============================================================
+   NGOYMAN MAPU, THE ISLAND THAT IS A CREATURE (Dec 18, Brandon). The island of Kewün where the tower fight took place
+   was itself made by Ngoymatulfe: a giant that sleeps in the sea with the land on its back. Once every secret boss of
+   Kuyfi is beaten (ky_sb1..ky_sb14), the fisher of Lafken rüpü has seen it move; he lends you his wampo.
+   - Getting there: in today's time, talk to the fisher. From the old time, any kütral offers the trip (the fire shows
+     you today's sea for a while; afterwards you wake by that same fire).
+   - The crossing (kySeaRun): a minute at sea in the wampo, dodging what the island throws (stones that fall where their
+     shadow grows, walls of water with one gap, whirlpools that pull, drifting logs). A blow costs a sixth of your life;
+     at none, the sea throws you back to the shore. What you lose at sea you take into the fight.
+   - The fight: from the wampo, small against it. Hard, like the old Weapons: its stone crust takes three quarters of
+     every blow until trafo- breaks it (and it closes again); every few rounds it rears up to throw the sea at you, and
+     küpakil- ("don't come!") stops the wave; it drinks the sea to heal unless the sun (antüpe) is out; below half it
+     rages. Bring life, food and medicine, and the words.
+   - The reward: the weather word «Fütrake rew», the giant waves: «fütra rewrewngepe», que haya muchas olas grandes.
+   Brandon gave the reward's forms. The island's Wewpin line, the wrong weather forms and its name are for him to check
+   (docs/review.md).
+   ============================================================ */
+const KY_ISL_SB=['ky_sb1','ky_sb2','ky_sb3','ky_sb4','ky_sb5','ky_sb6','ky_sb7','ky_sb8','ky_sb9','ky_sb10','ky_sb11','ky_sb12','ky_sb13','ky_sb14'];
+const kyIslOpen=F=>!!F&&KY_ISL_SB.every(f=>F[f]);
+ET.ngoyisl={name:'Ngoyman mapu',hp:520,atk:22,xp:900,gold:[400,400],boss:true,bs:170,secret:1,armor:1,spres:1};
+if(typeof KY_HABIT!=='undefined')KY_HABIT.ngoyisl={r:'umawtu',pre:'Lafken mew ',es:'Suele dormir en el mar.',en:'It usually sleeps in the sea.'};
+if(typeof KY_WP!=='undefined'&&typeof WP==='function')KY_WP.ngoyisl=WP('Kom ngoymaaymi.','Lo olvidarás todo.','You will forget everything.',
+  'Ngoymalayan.','No voy a olvidar.','I will not forget.','Ngoymaan.','Voy a olvidar.','I will forget.','Ngoymalaymi.','No vas a olvidar.','You will not forget.');
+
+/* ---------- the music: the crossing (driving, D phrygian) and the fight (slow, heavy, D minor) ---------- */
+{const j=a=>a.join(' | '),rep=(s,n)=>Array(n).fill(s).join(' ');
+  const B1=[['D2','D3'],['D#2','D#3'],['D2','D3'],['C2','C3']],bass=j(B1.map(([a,b])=>[a,a,b,a,b,a,a,b,a,a,b,a,b,a,b,b].join(' '))),
+    lead=j(['D5 - F5 - D#5 - D5 - A4 - - - D5 F5 A5 -','D#5 - G5 - F5 - D#5 - A#4 - - - D#5 G5 A#5 -','D5 - F5 - D#5 - D5 - A4 - - - D5 D#5 F5 -','C5 - D#5 - G5 - C6 - A#5 - A5 - G5 - D#5 -']),
+    lead2=j(['A5 - - - A#5 - A5 - F5 - D5 - F5 - A5 -','A#5 - - - C6 - A#5 - G5 - D#5 - G5 - A#5 -','A5 - - - A#5 - A5 - F5 - A5 - D6 - - -','C6 - A#5 - A5 - G5 - D#5 - G5 - C6 - - -']);
+  SONGS.kySea=mkSong({bpm:264,loop:1,ch:[{w:'sawtooth',v:.09,t:j([bass,bass])},{w:'triangle',v:.22,t:j([lead,lead2])},{w:'sine',v:.06,t:j([rep('D3 - - - - - - - - - - - - - - -',4),rep('A3 - - - - - - - - - - - - - - -',4)])},
+    {d:1,v:.55,t:rep('k . . k s . k . k . . k s . s .',8)},{d:1,v:.2,t:rep('h . h h h . h h h . h h h . h h',8)}]});
+  const HB=j(['D1 - - - - - - - D2 - - - - - - -','D#1 - - - - - - - D#2 - - - - - - -','C1 - - - - - - - C2 - - - - - - -','A0 - - - - - - - A1 - - - A1 - A1 -']),
+    stab=j(['D4 . . . F4 . . . A4 . . . D5 . . .','D#4 . . . G4 . . . A#4 . . . D#5 . . .','C4 . . . D#4 . . . G4 . . . C5 . . .','A3 . . . C#4 . . . E4 . . . A4 . . .']),
+    mel=j(['D5 - - - - - - - F5 - - - E5 - D5 -','D#5 - - - - - - - G5 - - - F5 - D#5 -','C5 - - - D#5 - - - G5 - - - - - - -','A4 - - - C#5 - - - E5 - - - A5 - - -']);
+  SONGS.kyIsl=mkSong({bpm:132,loop:1,ch:[{w:'sawtooth',v:.12,t:j([HB,HB])},{w:'square',v:.045,t:j([stab,stab])},{w:'triangle',v:.24,t:j([rep('. - - - - - - - - - - - - - - -',4),mel])},
+    {d:1,v:.65,t:rep('k . . . s . . k k . k . s . . .',8)},{d:1,v:.18,t:rep('h . h . h . h . h . h . h . h h',8)}]});
+  for(const n of ['kySea','kyIsl'])for(const c of SONGS[n].ch)c.v=Math.min(.9,c.v*2.3)}
+
+/* ---------- getting there ---------- */
+{const f0=typeof KQM!=='undefined'?KQM.kp_fisher:null;if(typeof KQM!=='undefined')KQM.kp_fisher=F=>(kyIslOpen(F)&&!F.ky_isl_won)||!!(f0&&f0(F))}
+{const _ft=kpFisherTalk;kpFisherTalk=function(){const F=S.flags;if(!kyIslOpen(F))return _ft.apply(this,arguments);
+  if(F.ky_isl_won)return say([L('Challwafe','Lafken mew müley ngoyman.','En el mar hay olvido.','There is forgetting on the sea.'),N('«Desde aquella tarde el mar está quieto», dice el pescador. «La isla se volvió a dormir. Gracias.»','"Since that afternoon the sea has been still," says the fisher. "The island has gone back to sleep. Thank you."')]);
+  kyIslOffer()}}
+function kyIslOffer(fromPast){const F=S.flags,en=S.gloss==='en',first=!F.ky_isl_seen;F.ky_isl_seen=1;persist();
+  const back=()=>{if(F.ky_isl_trip)kyIslHome()};
+  say((first?[L('Challwafe','Lafken mew müley ngoyman.','En el mar hay olvido.','There is forgetting on the sea.'),
+      N('«Anoche la isla del olvido se movió», dice el pescador, sin mirarte. «No es una isla. Tiene ojos. Respira bajo el agua, y con cada respiro sube la marea.»','"Last night the island of forgetting moved," says the fisher, without looking at you. "It is not an island. It has eyes. It breathes under the water, and with every breath the tide comes up."'),
+      N('«Ngoymatulfe la hizo, hace mucho: le puso la tierra en la espalda para esconder lo que robaba. Ahora que despertaste a tantos grandes, ella también despierta.»','"Ngoymatulfe made it, long ago: it put the land on its back to hide what it stole. Now that you have woken so many great ones, it is waking too."'),
+      N('«Si vas, vas en mi wampo. Será la pelea más dura de tu vida: lleva toda tu fuerza, comida y lawen, y tus palabras.»','"If you go, you go in my wampo. It will be the hardest fight of your life: take all your strength, food and lawen, and your words."')]
+    :[N('El pescador te señala el wampo en la orilla. Al fondo, en el mar gris, la isla respira.','The fisher points to the wampo on the shore. Far out on the grey sea, the island breathes.')]),
+    ()=>choose({m:'Wampo',es:'¿Sales al mar? (vida '+S.hp+'/'+maxHP()+')',en:'Do you go out to sea? (life '+S.hp+'/'+maxHP()+')'},
+      [{m:en?'Get in the wampo':'Subir al wampo',g:en?'a minute at sea, then the island':'un minuto en el mar, y luego la isla',v:'go'}].concat(F.ky_isl_crossed?[{m:en?'Row the way you know':'Remar por el camino que ya conoces',g:en?'no crossing: straight to the island, with the life you have':'sin la travesía: directo a la isla, con la vida que tienes',v:'fast'}]:[]).concat([{m:en?'Not yet':'Todavía no',g:en?'get ready first':'prepararse antes',v:'x'}]),
+      v=>{if(v==='fast')return kyIslFight();if(v!=='go')return back();kySeaRun(r=>{if(r.won){F.ky_isl_crossed=1;persist();return setTimeout(kyIslFight,300)}
+        loadMap('kp_rupu',5,4,true);say([N('El mar te devuelve a la orilla, empapado y sin fuerzas. El pescador te ayuda a sacar el wampo del agua.','The sea throws you back to the shore, soaked and spent. The fisher helps you pull the wampo out of the water.'),
+          N('«Descansa», dice. «La isla no se va a ir.»','"Rest," he says. "The island is not going anywhere."')],()=>{S.hp=maxHP();persist();back()})})},true))}
+/* from the old time: a kütral shows today's sea (only once the island is awake, and until it is beaten) */
+{const _wo=kyfWarpOpts;kyfWarpOpts=function(){const o=_wo.apply(this,arguments),F=S.flags||{},m=MAPS[CUR];
+  if(kyIslOpen(F)&&!F.ky_isl_won&&m&&m.era==='past'&&m.region!=='kuyfi2')o.push({m:'Lafken rüpü · fewla',g:S.gloss==='en'?'the fire shows you today\'s sea: the island is moving':'el fuego te muestra el mar de hoy: la isla se mueve',v:'isl'});return o}}
+{const _wl=window.kyfWarpLand;window.kyfWarpLand=function(v){if(v==='isl')return kyIslTrip();return _wl?_wl.apply(this,arguments):loadMap(v[0],v[1],v[2])}}
+function kyIslTrip(){const F=S.flags;F.ky_isl_trip={map:CUR,x:Math.round(P.x/16),y:Math.round(P.y/16)};persist();
+  loadMap('kp_rupu',5,4,true);P.dir='up';
+  setTimeout(()=>say([N('El humo del kütral se abre como una ventana. Al otro lado está el camino del mar, el de hoy, con su viento salado. Cruzas.','The smoke of the kütral opens like a window. On the other side is the sea road, today\'s, with its salt wind. You step through.')],()=>kyIslOffer(true)),400)}
+function kyIslHome(){const F=S.flags,r=F.ky_isl_trip;if(!r)return;delete F.ky_isl_trip;persist();
+  say([N('El viento salado se apaga. Abres los ojos junto al kütral, en tu tiempo.','The salt wind dies away. You open your eyes by the kütral, in your own time.')],()=>{loadMap(r.map,r.x,r.y,true);persist()})}
+
+/* ---------- the crossing: a minute at sea in the wampo ---------- */
+function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundingClientRect(),W=LW,H=LH,en=S.gloss==='en';
+  const ov=document.createElement('canvas');ov.width=W*2;ov.height=H*2;ov.id='kfov';
+  ov.style.cssText='position:fixed;left:'+rc.left+'px;top:'+rc.top+'px;width:'+rc.width+'px;height:'+rc.height+'px;image-rendering:pixelated;z-index:9000;touch-action:none';
+  document.body.appendChild(ov);const c=ov.getContext('2d');c.scale(2,2);c.imageSmoothingEnabled=false;
+  const bk=document.createElement('button');bk.textContent=en?'Back to shore':'Volver a la orilla';
+  bk.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9001;padding:8px 14px;font:600 14px sans-serif;color:#f3ead2;background:rgba(0,0,0,.55);border:1px solid rgba(243,234,210,.5);border-radius:6px;opacity:.7';document.body.appendChild(bk);
+  if(typeof kyHidePanel==='function')kyHidePanel();
+  const pm=mode;mode='kfpass';try{playSong('kySea')}catch(e){}
+  const DUR=60*60,isl=typeof GEMI!=='undefined'&&GEMI.en&&GEMI.en.ngoyisl,hz=[],pops=[];let t=0,px=W/2,py=H-62,ptr=null,inv=0,hurtT=0,fin=false,hits=0,next=70,warn=null,spr=0;
+  const end=won=>{if(fin)return;fin=true;ov.remove();bk.remove();mode=pm==='kfpass'?'map':pm;for(const k in held)held[k]=0;done&&done({won,hits})};
+  bk.onclick=e=>{e.stopPropagation();end(false)};
+  ov.addEventListener('pointerdown',e=>{const b=ov.getBoundingClientRect();ptr={x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height};ov.setPointerCapture(e.pointerId)});
+  ov.addEventListener('pointermove',e=>{if(!ptr)return;const b=ov.getBoundingClientRect();ptr={x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}});
+  ov.addEventListener('pointerup',()=>{ptr=null});
+  const hurt=()=>{if(inv)return;hits++;inv=50;hurtT=16;const d=Math.max(1,Math.round(maxHP()/6));S.hp=Math.max(0,S.hp-d);pops.push({x:px,y:py-18,l:45,s:'-'+d});try{sfx('bad')}catch(e){}
+    if(S.hp<=0){S.hp=1;setTimeout(()=>end(false),400);fin=fin||false}};
+  const hero=(()=>{try{const q=typeof kyOwFrames==='function'?kyOwFrames(heroLook()):null;return q&&q.up?q.up:null}catch(e){return null}})();
+  function spawn(){const k=t/DUR,r=Math.random();
+    if(r<.36){// a stone: its shadow grows where you are, then it falls
+      hz.push({k:'stone',x:Math.max(16,Math.min(W-16,px+(Math.random()-.5)*60)),y:Math.max(40,Math.min(H-40,py+(Math.random()-.5)*30)),t:0,T:58-Math.round(k*14)})}
+    else if(r<.62){// a wall of water across the sea, with one gap
+      const gw=64-Math.round(k*16);hz.push({k:'wall',y:-14,gx:16+Math.random()*(W-32-gw),gw,v:.7+k*.5})}
+    else if(r<.84){hz.push({k:'whirl',x:20+Math.random()*(W-40),y:-20,v:.45+k*.3,a:0})}
+    else{hz.push({k:'log',x:-30,y:60+Math.random()*(H-120),vx:1+k*.8,len:34})}}
+  function sea(){// the sea, rolling toward you; the island ahead grows out of the fog
+    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a3a4a');g.addColorStop(.25,'#1c3a52');g.addColorStop(1,'#0c2236');c.fillStyle=g;c.fillRect(0,0,W,H);
+    const k=Math.min(1,t/DUR);if(isl){const s=.18+k*.5,iw=isl.naturalWidth*s*.5,ih=isl.naturalHeight*s*.5;c.save();c.globalAlpha=.35+k*.5;c.drawImage(isl,W/2-iw/2,30-ih*.55,iw,ih);c.restore();c.fillStyle='rgba(42,58,74,'+(.55-k*.35)+')';c.fillRect(0,0,W,40)}
+    for(let i=0;i<34;i++){const y=((i*29+t*1.1)%(H+20))-10,x=((i*71)%W)+Math.sin(t/40+i)*6,w=10+(i%5)*6;c.fillStyle='rgba(180,220,240,'+(.12+.1*((i%3)/2))+')';c.fillRect(Math.round(x),Math.round(y),w,1)}
+    for(let i=0;i<60;i++){const x=(i*53+t*.3)%W,y=((i*37+t*2.6)%H);c.fillStyle='rgba(200,220,240,.25)';c.fillRect(Math.round(x),Math.round(y),1,3)}}   // rain
+  function wampo(x,y,a){c.save();c.globalAlpha=a;c.translate(x,y);c.scale(1.5,1.5);c.translate(-x,-y);   // a little bigger than life, so it reads on the sea
+// the canoe from behind: a dugout hull, the hero paddling
+    c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(x,y+10,22,6,0,0,6.283);c.fill();
+    c.fillStyle='#2a1a10';c.beginPath();c.ellipse(x,y+4,18,9,0,0,6.283);c.fill();c.fillStyle='#7a4a24';c.beginPath();c.ellipse(x,y+3,16,7.5,0,0,6.283);c.fill();
+    c.fillStyle='#4a2c16';c.beginPath();c.ellipse(x,y+3,12,5,0,0,6.283);c.fill();
+    if(hero&&hero[0]&&hero[0].naturalWidth){const im=hero[Math.floor(t/12)%2?1:0]||hero[0],s=.42,w=im.naturalWidth*s,h=im.naturalHeight*s;
+      c.drawImage(im,0,0,im.naturalWidth,im.naturalHeight*.62,x-w/2,y+3-h*.62,w,h*.62)}
+    else{c.fillStyle='#c8202a';c.fillRect(x-3,y-8,6,10)}
+    const pa=Math.sin(t/9);c.strokeStyle='#d8b070';c.lineWidth=1.5;c.beginPath();c.moveTo(x+pa*8,y-4);c.lineTo(x+pa*16+(pa>0?6:-6),y+10);c.stroke();
+    c.fillStyle='rgba(230,245,255,.7)';c.fillRect(Math.round(x-14+((t*2)%28)),y+11,3,1);c.restore()}
+  (function loop(){if(fin)return;t++;sea();
+    let dx=(held.right?1:0)-(held.left?1:0),dy=(held.down?1:0)-(held.up?1:0);if(ptr){const ax=ptr.x-px,ay=ptr.y-py,d=Math.hypot(ax,ay);if(d>2){dx=ax/d;dy=ay/d}}
+    px=Math.max(24,Math.min(W-24,px+dx*1.6));py=Math.max(70,Math.min(H-40,py+dy*1.3));
+    if(t>=next&&t<DUR-90){spawn();if(t>DUR*.45&&Math.random()<.4)spawn();next=t+Math.max(34,74-Math.floor(t/DUR*40))}
+    for(const h of hz){if(h.dead)continue;
+      if(h.k==='stone'){h.t++;const u=h.t/h.T;if(u<1){c.fillStyle='rgba(0,0,0,'+(.15+u*.35)+')';c.beginPath();c.ellipse(h.x,h.y+6,4+u*12,2+u*4,0,0,6.283);c.fill();
+          const sy=h.y-140*(1-u);c.fillStyle='#4a463e';c.beginPath();c.arc(h.x,sy,3+u*7,0,6.283);c.fill();c.fillStyle='#7a7466';c.fillRect(Math.round(h.x-2),Math.round(sy-3),3,2)}
+        else if(h.t<h.T+18){if(h.t===h.T){if(Math.hypot(px-h.x,py-h.y)<15)hurt();try{sfx('hit')}catch(e){}}const v=(h.t-h.T)/18;c.strokeStyle='rgba(230,245,255,'+(1-v)+')';c.lineWidth=2;c.beginPath();c.ellipse(h.x,h.y+6,8+v*14,3+v*5,0,0,6.283);c.stroke();
+          for(let i=0;i<6;i++){c.fillStyle='rgba(220,240,255,'+(1-v)+')';c.fillRect(Math.round(h.x+Math.cos(i)*v*14),Math.round(h.y-v*18+Math.sin(i*2)*4+v*v*20),2,2)}}else h.dead=1}
+      else if(h.k==='wall'){h.y+=h.v;const y=Math.round(h.y);c.fillStyle='rgba(30,90,130,.9)';c.fillRect(0,y-6,h.gx,12);c.fillRect(h.gx+h.gw,y-6,W-h.gx-h.gw,12);
+        c.fillStyle='rgba(230,245,255,.9)';for(let x=0;x<W;x+=3){if(x>h.gx&&x<h.gx+h.gw)continue;c.fillRect(x,y-7+Math.round(Math.sin(x/5+t/4)*1.5),3,2)}
+        if(Math.abs(py-h.y)<8&&(px<h.gx+4||px>h.gx+h.gw-4))hurt();if(h.y>H+20)h.dead=1}
+      else if(h.k==='whirl'){h.y+=h.v;h.a+=.12;const ax=h.x-px,ay=h.y-py,d=Math.hypot(ax,ay);if(d<60&&d>1){px+=ax/d*.55;py+=ay/d*.4}
+        c.save();c.translate(h.x,h.y);for(let r=4;r<22;r+=4){c.strokeStyle='rgba(180,220,240,'+(.6-r/40)+')';c.lineWidth=1.5;c.beginPath();c.arc(0,0,r,h.a+r*.3,h.a+r*.3+4);c.stroke()}c.restore();
+        if(d<9)hurt();if(h.y>H+30)h.dead=1}
+      else{h.x+=h.vx;c.save();c.translate(h.x,h.y);c.rotate(Math.sin(t/20+h.y)*.1);c.fillStyle='#3a2414';c.fillRect(-h.len/2,-3,h.len,6);c.fillStyle='#6a4428';c.fillRect(-h.len/2+1,-2,h.len-2,2);c.restore();
+        if(Math.abs(py-h.y)<7&&Math.abs(px-h.x)<h.len/2+4)hurt();if(h.x>W+40)h.dead=1}}
+    if(inv>0)inv--;wampo(px,py,inv%10>4?.5:1);
+    if(hurtT>0){hurtT--;c.fillStyle='rgba(255,60,60,'+(hurtT/16*.35)+')';c.fillRect(0,0,W,H)}
+    c.save();c.font='bold 10px sans-serif';c.textAlign='center';for(const q of pops){if(q.l<=0)continue;q.l--;q.y-=.4;c.fillStyle='rgba(255,90,90,'+Math.min(1,q.l/20)+')';c.fillText(q.s,q.x,q.y)}c.restore();
+    {const bw=70,bx=W-bw-8,by=6,f=Math.max(0,S.hp/maxHP());c.fillStyle='rgba(0,0,0,.55)';c.fillRect(bx-2,by-2,bw+4,9);c.fillStyle='#3a1418';c.fillRect(bx,by,bw,5);c.fillStyle=f>.4?'#60d080':f>.2?'#e0c050':'#e05050';c.fillRect(bx,by,Math.round(bw*f),5);
+      c.save();c.font='8px sans-serif';c.textAlign='right';c.fillStyle='#fff4d8';c.fillText(S.hp+'/'+maxHP(),bx-4,by+5);c.restore()}
+    c.save();c.font='bold 9px sans-serif';c.fillStyle='#fff4d8';c.fillText((en?'To the island':'Hacia la isla')+' · '+Math.max(0,Math.ceil((DUR-t)/60))+'s',6,12);c.restore();
+    c.save();c.font='bold 11px sans-serif';c.textAlign='center';c.fillStyle='rgba(0,0,0,.55)';c.fillRect(0,H-22,W,22);c.fillStyle='#fff4d8';
+    c.fillText(t<240?(en?'Steer the wampo with the arrows, or drag. Watch the shadows.':'Guía el wampo con las flechas, o arrastrando. Mira las sombras.'):(en?'The island is throwing the sea at you.':'La isla te tira el mar encima.'),W/2,H-8);c.restore();
+    if(t>=DUR)return end(S.hp>0);requestAnimationFrame(loop)})()}
+
+/* ---------- the fight ---------- */
+function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist();
+  say([N('El wampo sube y baja al pie de la isla. Es más alta que un cerro. Se abren dos ojos de luz azul entre las piedras, y el mar entero se mueve con su respiración.','The wampo rises and falls at the foot of the island. It is taller than a hill. Two eyes of blue light open among the stones, and the whole sea moves with its breath.'),
+    N('Tiene una coraza de piedra: casi nada la atraviesa hasta que se quiebra (trafo-).','It has a crust of stone: almost nothing gets through until it breaks (trafo-).')],()=>startBattle(['ngoyisl'],{boss:1,sflag:'ky_isl_won'}))}
+{const _sb=startBattle;startBattle=function(party,o){const isl=Array.isArray(party)&&party.indexOf('ngoyisl')>=0;if(isl)o=Object.assign({},o,{boss:1,song:SONGS.kyIsl?'kyIsl':undefined});
+  const r=_sb.call(this,party,o);if(isl&&B){B.kyIsl=1;B.area='isl'}return r}}
+/* the stormy sea behind it, and the swell that rocks the wampo */
+{const _bb=buildBG;buildBG=function(area){if(area!=='isl'||(typeof paintedBG==='function'&&paintedBG('isl')))return _bb.apply(this,arguments);   // Gemini's painted sea (art/kuyfi/bg_isl.png) once it has comeconst [cv,c]=mk(LW,LH);
+  const g=c.createLinearGradient(0,0,0,LH);g.addColorStop(0,'#1a2430');g.addColorStop(.45,'#34485a');g.addColorStop(.52,'#1e3a50');g.addColorStop(1,'#0a1e2e');c.fillStyle=g;c.fillRect(0,0,LW,LH);
+  for(let i=0;i<14;i++){c.fillStyle='rgba(20,26,34,.5)';c.beginPath();c.ellipse((i*61)%LW,14+(i*17)%40,40+(i%4)*12,10,0,0,6.283);c.fill()}
+  for(let y=118;y<LH;y+=3){c.fillStyle='rgba(120,170,200,'+(.05+(y-118)/LH*.12)+')';for(let x=(y*7)%13;x<LW;x+=13)c.fillRect(x,y,6+(y%5),1)}return cv}}
+{const _bf=buildFG;buildFG=function(area){if(area==='isl'){const [cv]=mk(LW,LH);return cv}return _bf.apply(this,arguments)}}
+{const _ab=animBG;animBG=function(area){if(area!=='isl')return _ab.apply(this,arguments);const c=lx;
+  for(let i=0;i<70;i++){const x=(i*53+frame*.6)%LW,y=(i*37+frame*3.2)%LH;c.fillStyle='rgba(200,220,240,.22)';c.fillRect(Math.round(x),Math.round(y),1,4)}
+  if(frame%240<6){c.fillStyle='rgba(220,230,255,'+(.25*(1-(frame%240)/6))+')';c.fillRect(0,0,LW,LH)}}}
+{const _dp=kyDrawPartner;kyDrawPartner=function(c){if(!(B&&B.kyIsl))return _dp.apply(this,arguments);
+  c.save();c.translate(LW-52,161);c.scale(.6,.6);c.translate(-(LW-52),-161);_dp.apply(this,arguments);c.restore();
+  // the wampo under the two of you, and the swell over its hull
+  const x0=LW-84,x1=LW-22,y=146+Math.round(Math.sin(frame/18)*1.5);
+  c.fillStyle='#1a0e08';c.beginPath();c.moveTo(x0-4,y-3);c.quadraticCurveTo((x0+x1)/2,y+12,x1+5,y-4);c.lineTo(x1+2,y-6);c.quadraticCurveTo((x0+x1)/2,y+3,x0-1,y-5);c.fill();
+  c.fillStyle='#7a4a24';c.beginPath();c.moveTo(x0-2,y-3);c.quadraticCurveTo((x0+x1)/2,y+9,x1+3,y-4);c.lineTo(x1+1,y-2);c.quadraticCurveTo((x0+x1)/2,y+10,x0,y-1);c.fill();
+  c.fillStyle='#a06a34';c.fillRect(x0+4,y-3,x1-x0-8,1);
+  for(let k=0;k<3;k++){const yy=y+5+k*4;c.fillStyle='rgba(30,80,110,'+(.75-k*.1)+')';c.fillRect(x0-14,yy,x1-x0+30,5);c.fillStyle='rgba(220,240,255,.7)';
+    for(let x=x0-14;x<x1+16;x+=4)c.fillRect(x,yy+Math.round(Math.sin(x/6+frame/9+k)*1.2),2,1)}}}
+/* how it fights */
+{const _act=kyEnemyAct;kyEnemyAct=function(e,fx,fxe,hitsFx,hitP){if(!e||e.t!=='ngoyisl')return _act.apply(this,arguments);
+  e.kt=(e.kt||0)+1;const rage=e.hp<e.max*.5,every=rage?4:5;
+  if(rage&&!e.rage){e.rage=1;e.am=+((e.am||1)*1.25).toFixed(3);fx.push(e.label+' ruge: la tierra de su espalda se parte y cae al mar. Ahora pega con todo.');fxe.push(e.label+' roars: the land on its back splits and falls into the sea. Now it hits with everything.');hitsFx.push(()=>{B.shake=14;sfx('bad')})}
+  // the crust closes again
+  if(!e.armor){if(e.armorT>=4&&!e.islT){e.islT=1;e.armorT=5}e.armorT=(e.armorT||0)-1;if(e.armorT<=0){e.armor=1;e.islT=0;fx.push('Las piedras de '+e.label+' vuelven a cerrarse sobre la herida.');fxe.push('The stones of '+e.label+' close over the wound again.')}}
+  // the wave it raised: stopped by küpakil- (B.tele is cleared then), else it falls
+  if(e.tsu){e.tsu=0;if(B.tele){B.tele=false;hitP(e,2.7,{es:' te tira el mar encima: una ola más alta que el cerro cae sobre el wampo',en:' throws the sea at you: a wave taller than the hill falls on the wampo'});
+      if(B.pt&&B.pt.hp>0){const d=Math.round(B.pt.max*.35);B.pt.hp=Math.max(1,B.pt.hp-d);fx.push('La ola arrastra también a '+B.pt.name+' (−'+d+').');fxe.push('The wave drags '+B.pt.name+' too (−'+d+').')}
+      hitsFx.push(()=>{B.shake=18;B.flash=10});return true}
+    fx.push('La ola se deshace antes de llegar al wampo.');fxe.push('The wave breaks apart before it reaches the wampo.');return true}
+  if(e.kt%every===0){e.tsu=1;B.tele=true;fx.push(e.label+' se alza fuera del agua: detrás de ella el mar entero se levanta en una ola.');fxe.push(e.label+' rears up out of the water: behind it the whole sea rises into a wave.');hitsFx.push(()=>{B.shake=8;sfx('cast')});return true}
+  // it drinks the sea to heal, unless the sun is out
+  if(e.kt%6===3){const sun=B.wx&&B.wx.t>0&&B.wx.k==='antu';if(sun){fx.push(e.label+' busca el mar para beber, pero el sol le seca la boca.');fxe.push(e.label+' reaches for the sea to drink, but the sun dries its mouth.');return true}
+    const h=Math.round(e.max*.03);e.hp=Math.min(e.max,e.hp+h);fx.push(e.label+' bebe el mar y se cierra (+'+h+'). (Con el sol, no podría.)');fxe.push(e.label+' drinks the sea and closes up (+'+h+'). (With the sun out, it could not.)');hitsFx.push(()=>{const p=epos(e);pop(p.x,p.y-10,'+'+h,'#80ff90')});return true}
+  if(e.kt%2){hitP(e,1.05,{es:' baja una garra de piedra sobre el wampo',en:' brings a claw of stone down on the wampo'});hitsFx.push(()=>B.shake=8);return true}
+  hitP(e,.7,{es:': le caen piedras de la espalda',en:': stones rain down from its back'});if(B.pt&&B.pt.hp>0){const d=Math.max(1,Math.round(ET.ngoyisl.atk*.5));B.pt.hp=Math.max(1,B.pt.hp-d);fx.push('Una piedra alcanza a '+B.pt.name+' (−'+d+').');fxe.push('A stone hits '+B.pt.name+' (−'+d+').')}return true}}
+/* its weakness: where trafo- broke the crust the stone is open, and every blow goes in half again as deep */
+{const _kh=kyHit;kyHit=function(e,d,fx,fxe){if(e&&e.t==='ngoyisl'&&!e.armor&&!e.hidden){arguments[1]=Math.round(d*1.5);if(!B.kyIslWound){B.kyIslWound=1;fx.push('Por la grieta de la coraza se ve la carne de la isla: ahí los golpes entran hondo.');fxe.push('Through the crack in the crust you see the island\'s flesh: there the blows go deep.')}}return _kh.apply(this,arguments)}}
+/* the end: the island sinks back to sleep, and the sea gives you its word */
+{const _eb=endBattle;endBattle=function(how){const isl=B&&B.kyIsl,F=S.flags;const r=_eb.apply(this,arguments);if(!isl)return r;
+  if(how==='win'){F.ky_isl_won=1;F.ky_rew=1;S.items=S.items||{};S.items.lawen=(S.items.lawen||0)+3;persist();
+    setTimeout(()=>say([N('Ngoyman mapu se hunde despacio. Las piedras de su espalda vuelven a ser tierra, y la tierra vuelve a ser isla. Los ojos azules se cierran. Duerme.','Ngoyman mapu sinks slowly. The stones on its back become land again, and the land becomes an island again. The blue eyes close. It sleeps.'),
+      N('Y el mar, que la cargaba, te devuelve algo: la ola grande que levantó para ti, ahora es tuya.','And the sea that carried it gives you something back: the great wave it raised against you is yours now.'),
+      N('Nueva palabra del clima: «Fütrake rew», las olas gigantes. En una pelea: «fütra rewrewngepe», que haya muchas olas grandes.','New weather word: «Fütrake rew», the giant waves. In a fight: «fütra rewrewngepe», may there be many big waves.')],()=>{if(F.ky_isl_trip)kyIslHome()}),400)}
+  else setTimeout(()=>{S.hp=Math.max(1,S.hp);if(F.ky_isl_trip)kyIslHome();else{loadMap('kp_rupu',5,4,true)}},300);
+  return r}}
+
+/* ---------- the reward: «Fütrake rew», the giant waves ---------- */
+KY_WX.rew={m:'fütra rewrew',f:['fütra rewrewngepe','fütra rewrewngey','fütra rewrewngelay'],k:'rew',es:'que haya muchas olas grandes: las olas gigantes caen sobre todos los wekufü, y los que no vuelan quedan tirados',en:'may there be many big waves: the giant waves fall on every wekufü, and those that do not fly are knocked down'};
+KY_WXNAME.rew=['olas gigantes','giant waves'];
+{const _pw=kyPickWx;kyPickWx=function(){if(S.flags&&S.flags.ky_rew)return _pw.apply(this,arguments);const r=KY_WX.rew;delete KY_WX.rew;try{return _pw.apply(this,arguments)}finally{KY_WX.rew=r}}}
+{const _wh=kcWxHit;kcWxHit=function(k,fx,fxe){if(k!=='rew')return _wh.apply(this,arguments);B.wxBurst=80;B.kyRewT=0;
+  fx.push('Del horizonte llega una ola más alta que los árboles, y otra detrás, y otra.');fxe.push('From the horizon comes a wave taller than the trees, and another behind it, and another.');
+  for(const e of aliveE()){if(e.hp<=0)continue;const T=ET[e.t];if(T.fly&&e.gr<=0){fx.push(e.label+' vuela sobre las olas.');fxe.push(e.label+' flies over the waves.');continue}
+    e.hidden=0;kyHit(e,Math.max(1,Math.round((atk()+rnd(4))*1.15)),fx,fxe);e.down=1;if(!T.boss&&!T.mini&&e.hp>0&&Math.random()<.5)e.stun=1}}}
+{const _rd=kyRedirect;kyRedirect=function(e,d){if(B&&B.wx&&B.wx.t>0&&B.wx.k==='rew'&&e&&!ET[e.t].fly)arguments[1]=Math.round(d*.75);return _rd.apply(this,arguments)}}
+/* its own drawing: a wall of water that rises behind the wekufü and breaks over them, foam and spray; then the swell stays */
+function kyRewBurst(c){if(!(B&&B.wx&&B.wx.k==='rew'&&B.wx.t>0&&B.wxBurst>0))return;
+  const T=typeof GEMI!=='undefined'&&GEMI.idl&&GEMI.idl.fx_rew;
+  {const t=80-B.wxBurst,u=t/80;B.wxBurst--;
+    if(T&&T.length&&T.every(i=>i&&i.complete&&i.naturalWidth)){const im=T[Math.min(T.length-1,Math.floor(u*T.length))],h=160,w=h*im.naturalWidth/im.naturalHeight,x=LW*(1-u)-w*.5;for(let k=0;k<3;k++)c.drawImage(im,Math.round(x+k*w*.8-w*.8),LH-26-h,w,h)}   // Gemini's six frames (fx_rew), a wall of three side by side, sweeping right to left
+    else for(let n=0;n<3;n++){const v=u*1.6-n*.28;if(v<0||v>1.2)continue;const x=LW*(1.05-v*.9),hgt=40+Math.sin(Math.min(1,v)*Math.PI)*110,base=LH-34;
+      c.save();const g=c.createLinearGradient(0,base-hgt,0,base);g.addColorStop(0,'rgba(220,245,255,.95)');g.addColorStop(.25,'rgba(70,150,190,.92)');g.addColorStop(1,'rgba(14,60,96,.95)');c.fillStyle=g;
+      c.beginPath();c.moveTo(x+70,base);c.quadraticCurveTo(x+40,base-hgt*.4,x+20,base-hgt);c.quadraticCurveTo(x-6,base-hgt-14,x-24,base-hgt+18);c.quadraticCurveTo(x-6,base-hgt+6,x-2,base-hgt*.55);c.quadraticCurveTo(x-30,base-hgt*.2,x-60,base);c.closePath();c.fill();
+      c.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<26;i++){const a=i/26*Math.PI,r=8+(i*7)%10;c.fillRect(Math.round(x-14+Math.cos(a)*r-i),Math.round(base-hgt+4-Math.sin(a)*r+(i%3)),2,2)}
+      for(let i=0;i<20;i++){const sx=x-30+((i*37+t*3)%90),sy=base-hgt*.6-((i*29+t*4)%60);c.fillStyle='rgba(230,248,255,'+(.4+.4*((i%3)/2))+')';c.fillRect(Math.round(sx),Math.round(sy),1+(i%2),1+(i%2))}
+      c.restore()}}}
+/* the wave breaks over the wekufü (drawn after them, before you: src/render.js calls rmLabFlush there) */
+{const _rf=rmLabFlush;rmLabFlush=function(){const r=_rf.apply(this,arguments);try{kyRewBurst(lx)}catch(e){}return r}}
+{const _wb=wxBattle;wxBattle=function(c,w){if(!(w&&typeof w==='object'&&w.k==='rew'&&w.t>0))return _wb.apply(this,arguments);
+  // the swell that stays while the waves last
+  for(let k=0;k<3;k++){const y=LH-30+k*6;c.fillStyle='rgba(20,80,120,'+(.45-k*.1)+')';c.fillRect(0,y,LW,8);c.fillStyle='rgba(225,245,255,.6)';for(let x=0;x<LW;x+=5)c.fillRect(x,y+Math.round(Math.sin(x/9+frame/10+k*2)*2),3,1)}}}
+
+/* ---------- the master copy: two checkpoints ---------- */
+setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
+  MSET.kysball=s=>{for(const f of KY_ISL_SB)s.flags[f]=1};
+  MSET.kyprep=s=>{s.items=Object.assign({},s.items,{kofke:5,mate:2,lawen:3})};   // a player who came prepared
+  const c=MCHK.find(x=>x.m==='Kuyfi · Final 5 · el final'),b=c?c.set.filter(k=>k!=='kytw4'):[];
+  MCHK.push({m:'Kuyfi · Secreto · el wampo',es:'Los catorce jefes secretos vencidos: el pescador de Lafken rüpü y la isla',en:'All fourteen secret bosses beaten: the fisher at Lafken rüpü and the island',lvl:28,at:['kp_rupu',5,4],set:b.concat(['kysball'])},
+    {m:'Kuyfi · Secreto · Ngoyman mapu',es:'Solo la pelea con la isla, desde el wampo',en:'Only the fight with the island, from the wampo',lvl:28,at:['kp_rupu',5,4],set:b.concat(['kysball','kyprep']),run:()=>kyIslFight()})},300);   // after the finale's checkpoints are in (src/kuymaster.js)

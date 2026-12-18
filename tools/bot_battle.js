@@ -11,7 +11,7 @@ const btns=()=>p.evaluate(()=>[...document.querySelectorAll('button.opt')].filte
 const click=async t=>{await p.waitForTimeout(420);const h=await p.evaluateHandle(t=>[...document.querySelectorAll('button.opt')].filter(b=>b.offsetParent&&!b.disabled).find(b=>b.innerText.replace(/\s+/g,' ').trim().startsWith(t))||null,t);const e=h.asElement();if(e){await e.click();return 1}return 0};
 const st=()=>p.evaluate(()=>{const bo=B&&(B.en.find(e=>!e.dead&&e.hp>0&&(ET[e.t].boss||KY_WP[e.t]))||B.en.find(e=>!e.dead&&e.hp>0));let key=null,ley=null;
  if(bo){try{const h=kyHabit(bo.t);key=h.pre+h.r+'key';const s=kyNowState(bo);ley=/le$/.test(s)?s+'y':s+'ley'}catch(e){}}
- return{B:!!B,hp:S.hp,max:maxHP(),turn:B&&B.turn,al:B?aliveE().length:0,boss:bo&&KY_WP[bo.t]?bo.t:null,bl:bo&&bo.label,read:bo&&bo.read||0,hid:bo&&!!bo.hidden,seal:bo&&bo.seals&&bo.seals.length?bo.seals[0]:null,kilOn:!!(B&&B.kilOn),kim:!!(S.flags&&S.flags.kimke),le:!!(S.flags&&S.flags.ky_le),kil:S.runes.includes('kil'),key,ley,en:B?B.en.filter(e=>!e.dead&&e.hp>0).map(e=>e.t+':'+e.hp+'/'+e.max+(e.hidden?'(h)':'')).join(' '):''}});
+ return{B:!!B,hp:S.hp,max:maxHP(),turn:B&&B.turn,al:B?aliveE().length:0,boss:bo&&KY_WP[bo.t]?bo.t:null,bl:bo&&bo.label,read:bo&&bo.read||0,hid:bo&&!!bo.hidden,seal:bo&&bo.seals&&bo.seals.length?bo.seals[0]:null,tele:!!(B&&B.tele),armor:!!(bo&&bo.armor),armB:!!(bo&&ET[bo.t].armor),kilOn:!!(B&&B.kilOn),kim:!!(S.flags&&S.flags.kimke),le:!!(S.flags&&S.flags.ky_le),kil:S.runes.includes('kil'),key,ley,en:B?B.en.filter(e=>!e.dead&&e.hp>0).map(e=>e.t+':'+e.hp+'/'+e.max+(e.hidden?'(h)':'')).join(' '):''}});
 // after a root is chosen: speak to the boss alone, with -nge
 const finish=async(bl)=>{for(let k=0;k<6;k++){const o=await btns();if(!o.length){await p.waitForTimeout(200);continue}
   if(o.find(x=>x.startsWith('Kom ·'))){if(!await click(bl))await click(o.find(x=>!x.startsWith('Kom')&&!x.startsWith('[x]')));continue}
@@ -28,6 +28,8 @@ for(let it=0;it<1500&&Date.now()-t0<(+cap)*1000;it++){const s=await st();if(s.B)
   if(has('Dungun')){acts++;if(process.env.TR)console.error('T',s.turn,'hp',s.hp,'/',s.max,'en',s.en,'read',s.read,'hid',s.hid);const smart=policy==='smart';
     const nw=has('Newen')&&/Newen \((\d)/.test(has('Newen'))?+has('Newen').match(/Newen \((\d)/)[1]:0;
     if(s.hp<s.max*0.45&&nw>=2){use.heal++;await click('Newen');await click('Lawentun');continue}
+    if(s.hp<s.max*0.45&&has('Chemkün')){await click('Chemkün');const oo=await btns();const it=oo.find(x=>/^(kofke|mate|diweñ|külon) ×[1-9]/.test(x));if(it){use.item=(use.item||0)+1;await click(it.slice(0,6));continue}await click('Volver')}
+    if(smart&&s.tele&&s.kil){use.tele=(use.tele||0)+1;await click('Dungun');await setKil(true);const oo=await btns();const lab=oo.find(x=>x.startsWith('küpakil-'));if(lab){await click(lab);await finish(s.bl);continue}await click('Volver')}
     if(smart&&s.seal){use.seal++;const kil=s.seal.endsWith('kil'),r=kil?s.seal.slice(0,-3):s.seal;await click('Dungun');await setKil(kil);
       const oo=await btns();const lab=oo.find(x=>x.replace('★ ','').startsWith(r+(kil?'kil':'')+'-'));if(lab){await click(lab);await finish(s.bl);continue}await click('Volver');}
     if(s.hid&&has('Trawün')){await click('Trawün');if(await click('kintu-')){use.kintu=(use.kintu||0)+1;const oo=await btns();const k=oo.find(x=>x.startsWith('kintuyu'));if(k){await click('kintuyu');continue}}await click('Volver');}
@@ -38,7 +40,10 @@ for(let it=0;it<1500&&Date.now()-t0<(+cap)*1000;it++){const s=await st();if(s.B)
       await click('Volver');return 0};
     const wino=async()=>{await click('Newen');if(await click('Wiño')){use.wino=(use.wino||0)+1;if(process.env.TR)console.error('  wino');for(let k=0;k<4;k++){const oo=await btns();if(oo.length&&oo.find(x=>x.startsWith(s.bl))){await click(s.bl);break}if(!oo.length)break;await p.waitForTimeout(200)}return 1}await click('Volver');return 0};
     if(smart&&!win&&s.kim&&!s.hid&&s.read<=0&&await kimDo(s.key))continue;
-    if(s.boss&&has('Weupin')&&s.turn-wpLast>=3&&!win){wpLast=s.turn;use.wp++;if(process.env.TR)console.error('  wp');await click('Weupin');
+    if(smart&&s.armor&&!win){use.trafo=(use.trafo||0)+1;await click('Dungun');if(s.kilOn)await setKil(false);const oo=await btns();const lab=oo.find(x=>x.startsWith('★ trafo-'));if(lab){await click(lab);await finish(s.bl);continue}await click('Volver')}
+    if(smart&&s.armB&&!s.armor){if(nw>=2&&await wino())continue;use.verb++;await click('Dungun');if(s.kilOn)await setKil(false);let oo=await btns();let v=null;for(let k=0;k<verbs.length;k++){const c=verbs[(vi+k)%verbs.length];if(c==='trafo')continue;if(oo.find(x=>x.startsWith('★ '+c+'-'))){v=c;vi=(vi+k+1)%verbs.length;break}}
+      if(v){await click('★ '+v+'-');await finish(s.bl);continue}await click('Volver')}
+    if(s.boss&&has('Wewpin')&&s.turn-wpLast>=3&&!win){wpLast=s.turn;use.wp++;if(process.env.TR)console.error('  wp');await click('Wewpin');
       for(let k=0;k<12;k++){const oo=await btns();if(oo.length){const a=await p.evaluate(t=>KY_WP[t].a,s.boss);const bad=policy==='learner'&&rnd()<.2;if(bad)use.err=(use.err||0)+1;await click(((bad?oo.find(x=>!x.startsWith(a)&&!x.startsWith('[x]')):null)||oo.find(x=>x.startsWith(a))||oo[0]).replace('[x]','').slice(0,8));break}await p.keyboard.press('z');await p.waitForTimeout(220)}continue}
     if(smart&&nw>=3&&await wino())continue;
     if(smart&&s.le&&!s.hid&&(leAlt++%2===0)&&await kimDo(s.ley))continue;

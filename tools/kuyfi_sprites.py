@@ -11,7 +11,7 @@ from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
 SRC=os.path.join(ROOT,'art','kuyfi');OUT=os.path.join(ROOT,'src','kuyart.js')
 # grid sheets for the time travel (cols, rows, frame height): fall_<hero> (4x3 tumble/fall/landing), tt_portal (4x2 loop), tt_snow (3x2 burst); tt_tunnel_* are whole pictures
-GRID={'fall_':(4,3,74),'tumble_':(4,3,74),'tt_portal':(4,2,72),'tt_snow':(3,2,48)}   # tumble_<hero> (Dec 13): 3 looping rows of 4 (panic, spinning, steadying), all at one scale
+GRID={'fx_rew':(3,2,110),'fall_':(4,3,74),'tumble_':(4,3,74),'tt_portal':(4,2,72),'tt_snow':(3,2,48)}   # tumble_<hero> (Dec 13): 3 looping rows of 4 (panic, spinning, steadying), all at one scale
 def grid_cells(im,cols,rows,boxrow=None,solo=False):
     """boxrow: the row whose cells sit on a painted pale box to flood out (the landing row of a fall sheet)"""
     im=key_out(im);w,h=im.size;cw,ch=w//cols,h//rows;out=[]

@@ -93,3 +93,9 @@ Left for Brandon: eddy before -a- is taught (13), the thin post-game (14), the M
 - Time overlays drawn on a 2x canvas; in the passage the hero and kuku are at their art's own size on a dark halo.
 - Passage hits cost 20% of max life (red flash, -N, life bar); at 0 the kuku holds you up and the song restarts with full life; you arrive with what is left.
 - ilu_kuku_reveal (Millaray, Lienkura): the trapelakucha drawn on the back was removed (cloned over from the hair/shawl beside it).
+
+## Dec 18 · Map of time and the island creature (Brandon)
+- Mapa (src/kuyatlas.js): Kewün's Wallmapu atlas replaced by a map of time: eras on a line (Kuyfi kuyfi, Pukem, Pewün, Walüng, Rimü, Wentemapu, Fewla, Ka antü); each era's land stitched from the game's maps by their exits and drawn from their tiles; fog on maps not walked; hero, gold task and purple side task marked, and a task in another era lights its stop.
+- Ngoyman mapu (src/kuyisland.js, art from Brandon's sprite via tools/kuyfi_island.py): unlocked by all 14 secret bosses; the fisher in Lafken rüpü (today) or any kütral of the old time; a 60 s crossing in the wampo (stones, walls of water with a gap, whirlpools, logs; 1/6 life per hit; at none, back to shore); once crossed, "the way you know" skips it.
+- The fight: party small in the wampo; stone crust (25%) broken by trafo- for five rounds, and the open wound takes x1.5; a wave every 5 rounds (4 when raging) stopped by küpakil-; drinks the sea (+3%) every 6th round unless antüpe; below half it rages (x1.25). Bots: a strategic bot won 1 of 3 (lost two with 24 and 47 HP left on it); an attack-only bot loses.
+- Reward: KY_WX.rew «fütra rewrewngepe» (Fütrake rew): a hit to all at x1.15, knocked down, half the small ones stunned, fliers untouched; enemy blows x0.75 while it lasts; wave drawn in code (fx_rew art wired).
