@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='6cb8b44-202612180130';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='15a35e7-202612180155';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -16989,6 +16989,7 @@ kmAdd('kf_m1',Object.assign({},kmBase,{name:'Metro · andén',g:{es:'El metro, e
       pre:[N('Al final del andén, donde empieza el túnel, algo flota un palmo sobre los rieles. Una capucha, dos cuernos, una capa hecha jirones, y en el pecho unas grietas rojas, como una herida que no se ha cerrado. Se aprieta la herida con las manos.','At the end of the platform, where the tunnel begins, something floats a hand\'s breadth above the rails. A hood, two horns, a cloak in rags, and across its chest red cracks, like a wound that has not closed. It is pressing on the wound with its hands.'),
         N('Ya lo viste una vez: por una grieta en el aire, sobre la isla, al final de todo. Flotaba sobre estas mismas torres.','You have seen it once before: through a tear in the air over the island, at the end of everything. It was floating over these same towers.'),
         L('Kuku','Fey ta Ngoymatulfe. Fey kisu.','Ese es Ngoymatulfe. Él mismo, sin cara prestada.','That is Ngoymatulfe. Itself, with no borrowed face.'),
+        N('Es el mismo que derrotaste en Ngoyman mapu, el que allá llamaban Ti Fütra Ngoymatulfe. No murió esa vez: retrocedió, herido, y los juramentos lo siguieron alimentando. La herida del pecho es la tuya.','It is the same one you defeated at Ngoyman mapu, the one they called Ti Fütra Ngoymatulfe there. It did not die that time: it drew back, wounded, and the oaths kept feeding it. The wound in its chest is the one you gave it.'),
         {...N('Se da vuelta, despacio, como esa vez. Y abre los ojos.','It turns, slowly, as it did that time. And it opens its eyes.'),fx:()=>knEyes()},
         L('Ngoymatulfe','Ngoymayaymi.','Vas a olvidar.','You will forget.'),
         L(S&&S.name||'','Ngoymalayan!','¡No voy a olvidar!','I will not forget!')],
@@ -19296,7 +19297,8 @@ function kySolo(){return S&&S.fem?'sola':'solo'}
    in today's lof, between the towers or on the lower floors; the way home is asked of her in the crown */
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);const F=S&&S.flags;
   if(F&&F.ky_done){ents=ents.filter(e=>!(e.id==='kp_kuku'||e.id==='kf_kuku'||(/^kx_kuku[1-4]$/.test(e.id||''))));
-    const k=ents.find(e=>e.id==='kx_kuku5');if(k)k.talk=()=>kyCrownKuku()}return r}}
+    let k=ents.find(e=>e.id==='kx_kuku5');if(!k&&id==='kx5'&&typeof KF_KUKU==='function'){k=Object.assign(KF_KUKU(5,10,31),{x:10,y:31,fx:10,fy:31});ents.push(k)}
+    if(k)k.talk=()=>kyCrownKuku()}return r}}
 function kyCrownKuku(){say([L('Kuku','Allküfiñ.','Los oigo.','I hear them.'),
     N('Tu kuku está sentada en el centro de la corona, con la mano en la piedra. «Cada juramento, en su año. Los oigo como se oye llover lejos. Yo me quedo aquí, cantando: donde estés, me vas a oír.»','Your kuku sits at the centre of the crown, her hand on the stone. "Each oath, in its year. I hear them the way you hear rain far off. I am staying here, singing: wherever you are, you will hear me."'),KYHEAL()],
   ()=>choose({es:'¿Vuelves al lof?',en:'Go back to the lof?'},[{m:'Wiñotuan',g:G({es:'voy a volver',en:'I will go back'}),v:1},{m:'Mülekayan faw',g:G({es:'me quedo aquí',en:'I am staying here'}),v:0}],v=>{if(v)loadMap('kp_lof',17,9,true)},true))}
