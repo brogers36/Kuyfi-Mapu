@@ -190,4 +190,4 @@ const KY_PORT_SHEET=new Set(['carmen']);
   const sh=Math.round((ih-top)*.5),k=38/sh,sw=44/k,cx=(x0+x1)/2;   // the upper half of the figure fills the frame
   c.imageSmoothingEnabled=false;c.drawImage(im,cx-sw/2,top,sw,sh,0,2,44,38);return PORT[key]=cv}}
 // the frames are decoded on first use; the portrait can be asked for before the face is ever drawn, so decode these early
-setTimeout(()=>{if(typeof KYOW!=='undefined')for(const k of ['carmen','wentelao','nawel','palinA','palinA2','palinB','palinB2'])kyOwFrames(k);kySitFrames('elder')},1500);
+setTimeout(()=>{if(typeof KYOW!=='undefined')for(const k of ['carmen','wentelao','nawel','palinA','palinA2','palinB','palinB2'])kyOwFrames(k);if(typeof KYSIT!=='undefined')for(const k in KYSIT)kySitFrames(k)},1500);
