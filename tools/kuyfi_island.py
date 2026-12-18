@@ -30,3 +30,47 @@ js+=("(function(){if(typeof GEMI==='undefined')return;const ld=(u,f)=>{const i=n
      "ld(KYISL.b1,i=>{GEMI.en.ngoyisl=i;GEMI.mp.ngoyisl=i;GEMI.mm.ngoyisl=i;GEMI.idl.ngoyisl=[i,i,i];if(typeof GEMD!=='undefined'&&GEMD.sz)GEMD.sz.ngoyisl=KYISL.sz;if(typeof gemFlush==='function')gemFlush()});"
      "if(typeof GEMI2!=='undefined')ld(KYISL.b2,i=>{GEMI2.en.ngoyisl=i;GEMI2.idl.ngoyisl=[i,i,i]})})();\n")
 open(OUT,'w').write(js);print('cut',im.size,'1x',b1.size,'2x',b2.size,len(js)//1024,'KB')
+# Dec 18: Gemini's giant wave («Fütrake rew»), art/kuyfi/fx_rew.png: 3 x 2 frames on magenta, cut cell by cell at ONE scale
+# (the waterline stays put from frame to frame), 320 px tall (drawn 160 tall on the 2x battle frame)
+FX=os.path.join(ROOT,'art','kuyfi','fx_rew.png')
+if os.path.exists(FX):
+    w0=np.array(Image.open(FX).convert('RGB')).astype(int);H0,W0=w0.shape[:2];cw,ch=W0//3,H0//2
+    mag=(w0[...,0]>150)&(w0[...,2]>150)&(w0[...,1]<w0[...,0]*.55)
+    al=np.where(mag,0,255);
+    # a pink fringe left on the spray: pixels next to magenta whose red and blue stand above green lose it
+    near=ndimage.binary_dilation(mag,iterations=1)&~mag;fr=near&(w0[...,0]>w0[...,1]+30)&(w0[...,2]>w0[...,1]+30);al=np.where(fr,0,al)
+    im2=Image.fromarray(np.dstack([w0,al]).astype('uint8'),'RGBA');frames=[]
+    for r in range(2):
+        for c in range(3):
+            cell=im2.crop((c*cw,r*ch,(c+1)*cw,(r+1)*ch));k=320/ch;frames.append(cell.resize((round(cw*k),320),Image.LANCZOS))
+    fx=[]
+    for f in frames:
+        a=np.array(f);a[...,3]=np.where(a[...,3]>110,255,0)
+        # feathered sides, so the frames laid side by side in the battle melt into one long wall (no seams)
+        W1=a.shape[1];ramp=np.clip(np.minimum(np.arange(W1),W1-1-np.arange(W1))/(W1*.22),0,1);a[...,3]=(a[...,3]*ramp[None,:]).astype('uint8')
+        fx.append(uri(Image.fromarray(a,'RGBA')))
+    js=open(OUT).read()+"const KYISLFX="+json.dumps(fx)+";(function(){if(typeof GEMI==='undefined')return;GEMI.idl.fx_rew=[];KYISLFX.forEach((u,j)=>{const i=new Image();i.src=u;GEMI.idl.fx_rew[j]=i})})();\n"
+    open(OUT,'w').write(js);print('fx_rew',len(fx),frames[0].size)
+# Dec 18: the rest of the island's art from Gemini, each optional (docs/Kuyfi_Mapu_isla2_Gemini.docx). Cells are cut on an even
+# grid and scaled all at one scale (no cropping), so frames stay in register; magenta keyed out. -> GEMI.idl[<key>]
+def keyed(path):
+    w=np.array(Image.open(path).convert('RGB')).astype(int);mag=(w[...,0]>150)&(w[...,2]>150)&(w[...,1]<w[...,0]*.55)
+    near=ndimage.binary_dilation(mag,iterations=1)&~mag;fr=near&(w[...,0]>w[...,1]+30)&(w[...,2]>w[...,1]+30)
+    return Image.fromarray(np.dstack([w,np.where(mag|fr,0,255)]).astype('uint8'),'RGBA')
+def grid(path,cols,rows,cell_h,keyit=True):
+    im=keyed(path) if keyit else Image.open(path).convert('RGBA');W,H=im.size;cw,ch=W//cols,H//rows;k=cell_h/ch;out=[]
+    for r in range(rows):
+        for c in range(cols):
+            f=im.crop((c*cw,r*ch,(c+1)*cw,(r+1)*ch)).resize((round(cw*k),cell_h),Image.LANCZOS)
+            a=np.array(f);a[...,3]=np.where(a[...,3]>110,255,0) if keyit else 255;out.append(uri(Image.fromarray(a,'RGBA')))
+    return out
+EXTRA={}
+for look in ['millaray','ayelen','llanka','kallfurungi','lienkura']:
+    f=os.path.join(ROOT,'art','kuyfi','wampo_'+look+'.png')
+    if os.path.exists(f):EXTRA['wampo_'+look]=grid(f,2,2,200)          # the crossing: from behind, paddling (4 frames)
+for key,cols,rows,h,kk in [('wampo_b',1,1,140,True),('sea_tile',1,1,512,False),('sea_front',1,1,128,True),('sea_hz',4,3,128,True),('sea_wall',1,1,96,True)]:
+    f=os.path.join(ROOT,'art','kuyfi',key+'.png')
+    if os.path.exists(f):EXTRA[key]=grid(f,cols,rows,h,kk)
+if EXTRA:
+    js=open(OUT).read()+"const KYISLX="+json.dumps(EXTRA)+";(function(){if(typeof GEMI==='undefined')return;for(const k in KYISLX){GEMI.idl[k]=[];KYISLX[k].forEach((u,j)=>{const i=new Image();i.src=u;GEMI.idl[k][j]=i})}})();\n"
+    open(OUT,'w').write(js);print('extra',{k:len(v) for k,v in EXTRA.items()})

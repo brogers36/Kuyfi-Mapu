@@ -1,0 +1,143 @@
+wampo_millaray.png · Millaray in the wampo (the crossing) · attach ow_millaray.png, bg_isl.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw an animation sprite sheet: the hero Millaray paddling a wampo: a Mapuche dugout canoe carved from a single tree trunk, dark brown wood with lighter adze marks along its sides, a blunt raised bow and stern, about two and a half times as long as the paddler is tall, no sail, no decorations, on the open sea, seen from BEHIND and a little from above (the camera of the overworld map, looking north): the canoe points straight UP the picture, away from the viewer, and we see the hero's back, sitting in the middle of the canoe. We never see the hero's face.
+
+The hero is exactly the character of the attached walk sheet (ow_millaray.png): the same hair, clothes and colours as the BACK view (its bottom row), sitting, at the same pixel size.
+
+Four frames, a 2 × 2 grid of equal cells on a 1024 × 1024 image, read left to right, top to bottom, a looping paddling cycle with one long single-bladed paddle:
+  Frame 1: the paddle reaches forward into the water on the LEFT side, arms stretched, the body leaning forward.
+  Frame 2: the paddle pulls back along the LEFT side, the body leaning back, a small splash at the blade.
+  Frame 3: the paddle reaches forward into the water on the RIGHT side.
+  Frame 4: the paddle pulls back along the RIGHT side, a small splash at the blade.
+The canoe is the same size and in the same place in all four cells (only the hero and the paddle move). A thin line of white foam along the canoe's sides is fine; NO other water.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no cell borders, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+wampo_ayelen.png · Ayelen in the wampo (the crossing) · attach ow_ayelen.png, bg_isl.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw an animation sprite sheet: the hero Ayelen paddling a wampo: a Mapuche dugout canoe carved from a single tree trunk, dark brown wood with lighter adze marks along its sides, a blunt raised bow and stern, about two and a half times as long as the paddler is tall, no sail, no decorations, on the open sea, seen from BEHIND and a little from above (the camera of the overworld map, looking north): the canoe points straight UP the picture, away from the viewer, and we see the hero's back, sitting in the middle of the canoe. We never see the hero's face.
+
+The hero is exactly the character of the attached walk sheet (ow_ayelen.png): the same hair, clothes and colours as the BACK view (its bottom row), sitting, at the same pixel size.
+
+Four frames, a 2 × 2 grid of equal cells on a 1024 × 1024 image, read left to right, top to bottom, a looping paddling cycle with one long single-bladed paddle:
+  Frame 1: the paddle reaches forward into the water on the LEFT side, arms stretched, the body leaning forward.
+  Frame 2: the paddle pulls back along the LEFT side, the body leaning back, a small splash at the blade.
+  Frame 3: the paddle reaches forward into the water on the RIGHT side.
+  Frame 4: the paddle pulls back along the RIGHT side, a small splash at the blade.
+The canoe is the same size and in the same place in all four cells (only the hero and the paddle move). A thin line of white foam along the canoe's sides is fine; NO other water.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no cell borders, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+wampo_llanka.png · Llanka in the wampo (the crossing) · attach ow_llanka.png, bg_isl.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw an animation sprite sheet: the hero Llanka paddling a wampo: a Mapuche dugout canoe carved from a single tree trunk, dark brown wood with lighter adze marks along its sides, a blunt raised bow and stern, about two and a half times as long as the paddler is tall, no sail, no decorations, on the open sea, seen from BEHIND and a little from above (the camera of the overworld map, looking north): the canoe points straight UP the picture, away from the viewer, and we see the hero's back, sitting in the middle of the canoe. We never see the hero's face.
+
+The hero is exactly the character of the attached walk sheet (ow_llanka.png): the same hair, clothes and colours as the BACK view (its bottom row), sitting, at the same pixel size.
+
+Four frames, a 2 × 2 grid of equal cells on a 1024 × 1024 image, read left to right, top to bottom, a looping paddling cycle with one long single-bladed paddle:
+  Frame 1: the paddle reaches forward into the water on the LEFT side, arms stretched, the body leaning forward.
+  Frame 2: the paddle pulls back along the LEFT side, the body leaning back, a small splash at the blade.
+  Frame 3: the paddle reaches forward into the water on the RIGHT side.
+  Frame 4: the paddle pulls back along the RIGHT side, a small splash at the blade.
+The canoe is the same size and in the same place in all four cells (only the hero and the paddle move). A thin line of white foam along the canoe's sides is fine; NO other water.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no cell borders, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+wampo_kallfurungi.png · Kallfürüngi in the wampo (the crossing) · attach ow_kallfurungi.png, bg_isl.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw an animation sprite sheet: the hero Kallfürüngi paddling a wampo: a Mapuche dugout canoe carved from a single tree trunk, dark brown wood with lighter adze marks along its sides, a blunt raised bow and stern, about two and a half times as long as the paddler is tall, no sail, no decorations, on the open sea, seen from BEHIND and a little from above (the camera of the overworld map, looking north): the canoe points straight UP the picture, away from the viewer, and we see the hero's back, sitting in the middle of the canoe. We never see the hero's face.
+
+The hero is exactly the character of the attached walk sheet (ow_kallfurungi.png): the same hair, clothes and colours as the BACK view (its bottom row), sitting, at the same pixel size.
+
+Four frames, a 2 × 2 grid of equal cells on a 1024 × 1024 image, read left to right, top to bottom, a looping paddling cycle with one long single-bladed paddle:
+  Frame 1: the paddle reaches forward into the water on the LEFT side, arms stretched, the body leaning forward.
+  Frame 2: the paddle pulls back along the LEFT side, the body leaning back, a small splash at the blade.
+  Frame 3: the paddle reaches forward into the water on the RIGHT side.
+  Frame 4: the paddle pulls back along the RIGHT side, a small splash at the blade.
+The canoe is the same size and in the same place in all four cells (only the hero and the paddle move). A thin line of white foam along the canoe's sides is fine; NO other water.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no cell borders, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+wampo_lienkura.png · Lienkura in the wampo (the crossing) · attach ow_lienkura.png, bg_isl.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw an animation sprite sheet: the hero Lienkura paddling a wampo: a Mapuche dugout canoe carved from a single tree trunk, dark brown wood with lighter adze marks along its sides, a blunt raised bow and stern, about two and a half times as long as the paddler is tall, no sail, no decorations, on the open sea, seen from BEHIND and a little from above (the camera of the overworld map, looking north): the canoe points straight UP the picture, away from the viewer, and we see the hero's back, sitting in the middle of the canoe. We never see the hero's face.
+
+The hero is exactly the character of the attached walk sheet (ow_lienkura.png): the same hair, clothes and colours as the BACK view (its bottom row), sitting, at the same pixel size.
+
+Four frames, a 2 × 2 grid of equal cells on a 1024 × 1024 image, read left to right, top to bottom, a looping paddling cycle with one long single-bladed paddle:
+  Frame 1: the paddle reaches forward into the water on the LEFT side, arms stretched, the body leaning forward.
+  Frame 2: the paddle pulls back along the LEFT side, the body leaning back, a small splash at the blade.
+  Frame 3: the paddle reaches forward into the water on the RIGHT side.
+  Frame 4: the paddle pulls back along the RIGHT side, a small splash at the blade.
+The canoe is the same size and in the same place in all four cells (only the hero and the paddle move). A thin line of white foam along the canoe's sides is fine; NO other water.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no cell borders, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+wampo_b.png · the wampo in battle · attach battle_scale_ref.png, bg_isl.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw a single sprite: a wampo: a Mapuche dugout canoe carved from a single tree trunk, dark brown wood with lighter adze marks along its sides, a blunt raised bow and stern, about two and a half times as long as the paddler is tall, no sail, no decorations, seen exactly from the SIDE at water level, EMPTY, its bow pointing to the LEFT. It floats low: only the upper two thirds of the hull show, the bottom edge is a straight waterline with a little white foam along it. Two people will stand in it, drawn by the game (the hero sheet attached shows their size: the canoe is about two and a half of those figures long, and its side comes up to their knees). Image 1536 × 512, the canoe filling the width.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no cell borders, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+sea_tile.png · the sea of the crossing (tile) · attach bg_isl.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw a SEAMLESS TILE, 1024 × 1024, of the open stormy sea seen straight from ABOVE: dark blue-green water with rolling swells, white foam streaks and small crests, in the colours of the attached sea (bg_isl.png). It must tile perfectly in both directions (the left edge continues into the right edge, the top into the bottom): no frame, no vignette, no light spot, no boats, no land, no creatures. Even, busy texture all over so it can scroll.
+
+==========
+
+sea_front.png · the waves in front of the canoe in battle (strip) · attach bg_isl.png, fx_rew.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw a SEAMLESS HORIZONTAL STRIP, 2048 × 256, of choppy sea seen from the SIDE at water level: a row of small breaking waves with white foam crests along the top, dark blue-green water below them, in the colours of the attached sea (bg_isl.png) and the attached wave (fx_rew.png). Everything above the waves is flat #FF00FF magenta. The strip must tile left to right (its left end continues its right end). It is laid in front of a canoe in battle, so the crests are uneven and lively, and the water below them fills the lower half of the strip.
+
+==========
+
+sea_hz.png · what the island throws in the crossing · attach kuyfi_mongelechi_wapi.png, fx_rew.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw a sprite sheet of the things a giant stone island creature (attached: kuyfi_mongelechi_wapi.png) throws at a small canoe on the sea, seen from ABOVE, the camera looking down at the water. A 4 × 3 grid of equal cells on a 1024 × 768 image (each cell 256 × 256), read left to right, top to bottom, each thing centred in its cell:
+  Row 1, cell 1: a boulder from the creature's back, mossy grey stone, seen from above while falling (a rough round shape with moss and barnacles).
+  Row 1, cell 2: the same boulder turned a quarter (for a tumbling loop).
+  Row 1, cell 3: a drifting log, a bare dark trunk with a broken branch, lying diagonally.
+  Row 1, cell 4: the same log rocked a little the other way.
+  Row 2, cells 1 to 4: a whirlpool in the sea, seen from above, four frames of one turning loop: a spiral of dark water with white foam arms and a dark centre; the arms advance a quarter turn each frame.
+  Row 3, cells 1 to 4: a splash where a boulder hits the water, four frames: (1) a small white burst, (2) a tall crown of water and spray, (3) the crown falling apart into drops, (4) rings of foam spreading on the water.
+Each frame keeps to its cell; the whirlpool and the splash are drawn on dark sea water only as large as the effect itself; outside that, magenta.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no cell borders, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+sea_wall.png · a wall of water in the crossing (strip) · attach fx_rew.png, bg_isl.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw a SEAMLESS HORIZONTAL STRIP, 2048 × 384, of a WALL OF WATER seen from ABOVE: a long rolling wave crossing the sea from left to right, its crest a thick line of white breaking foam and spray, deep blue-green water on both sides of the crest fading out to the strip's top and bottom edges. In the colours of the attached wave (fx_rew.png). It must tile left to right. Outside the water, flat #FF00FF magenta.

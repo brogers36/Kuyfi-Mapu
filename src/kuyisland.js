@@ -1,5 +1,5 @@
 /* ============================================================
-   NGOYMAN MAPU, THE ISLAND THAT IS A CREATURE (Dec 18, Brandon). The island of Kewün where the tower fight took place
+   KUYFI MONGELECHI WAPI, "the ancient living island" (Dec 18, Brandon names it). The island of Kewün where the tower fight took place
    was itself made by Ngoymatulfe: a giant that sleeps in the sea with the land on its back. Once every secret boss of
    Kuyfi is beaten (ky_sb1..ky_sb14), the fisher of Lafken rüpü has seen it move; he lends you his wampo.
    - Getting there: in today's time, talk to the fisher. From the old time, any kütral offers the trip (the fire shows
@@ -12,12 +12,13 @@
      küpakil- ("don't come!") stops the wave; it drinks the sea to heal unless the sun (antüpe) is out; below half it
      rages. Bring life, food and medicine, and the words.
    - The reward: the weather word «Fütrake rew», the giant waves: «fütra rewrewngepe», que haya muchas olas grandes.
-   Brandon gave the reward's forms. The island's Wewpin line, the wrong weather forms and its name are for him to check
+   Brandon gave the name and the reward's forms. The island's Wewpin line and the wrong weather forms are for him to check
    (docs/review.md).
    ============================================================ */
 const KY_ISL_SB=['ky_sb1','ky_sb2','ky_sb3','ky_sb4','ky_sb5','ky_sb6','ky_sb7','ky_sb8','ky_sb9','ky_sb10','ky_sb11','ky_sb12','ky_sb13','ky_sb14'];
+const kyA=k=>{const T=typeof GEMI!=='undefined'&&GEMI.idl&&GEMI.idl[k];return T&&T.length&&T.every(i=>i&&i.complete&&i.naturalWidth)?T:null};   // Gemini's art for the island, when it has come (tools/kuyfi_island.py)
 const kyIslOpen=F=>!!F&&KY_ISL_SB.every(f=>F[f]);
-ET.ngoyisl={name:'Ngoyman mapu',hp:520,atk:22,xp:900,gold:[400,400],boss:true,bs:170,secret:1,armor:1,spres:1};
+ET.ngoyisl={name:'Kuyfi Mongelechi Wapi',hp:520,atk:22,xp:900,gold:[400,400],boss:true,bs:170,secret:1,armor:1,spres:1};
 if(typeof KY_HABIT!=='undefined')KY_HABIT.ngoyisl={r:'umawtu',pre:'Lafken mew ',es:'Suele dormir en el mar.',en:'It usually sleeps in the sea.'};
 if(typeof KY_WP!=='undefined'&&typeof WP==='function')KY_WP.ngoyisl=WP('Kom ngoymaaymi.','Lo olvidarás todo.','You will forget everything.',
   'Ngoymalayan.','No voy a olvidar.','I will not forget.','Ngoymaan.','Voy a olvidar.','I will forget.','Ngoymalaymi.','No vas a olvidar.','You will not forget.');
@@ -29,11 +30,19 @@ if(typeof KY_WP!=='undefined'&&typeof WP==='function')KY_WP.ngoyisl=WP('Kom ngoy
     lead2=j(['A5 - - - A#5 - A5 - F5 - D5 - F5 - A5 -','A#5 - - - C6 - A#5 - G5 - D#5 - G5 - A#5 -','A5 - - - A#5 - A5 - F5 - A5 - D6 - - -','C6 - A#5 - A5 - G5 - D#5 - G5 - C6 - - -']);
   SONGS.kySea=mkSong({bpm:264,loop:1,ch:[{w:'sawtooth',v:.09,t:j([bass,bass])},{w:'triangle',v:.22,t:j([lead,lead2])},{w:'sine',v:.06,t:j([rep('D3 - - - - - - - - - - - - - - -',4),rep('A3 - - - - - - - - - - - - - - -',4)])},
     {d:1,v:.55,t:rep('k . . k s . k . k . . k s . s .',8)},{d:1,v:.2,t:rep('h . h h h . h h h . h h h . h h',8)}]});
-  const HB=j(['D1 - - - - - - - D2 - - - - - - -','D#1 - - - - - - - D#2 - - - - - - -','C1 - - - - - - - C2 - - - - - - -','A0 - - - - - - - A1 - - - A1 - A1 -']),
-    stab=j(['D4 . . . F4 . . . A4 . . . D5 . . .','D#4 . . . G4 . . . A#4 . . . D#5 . . .','C4 . . . D#4 . . . G4 . . . C5 . . .','A3 . . . C#4 . . . E4 . . . A4 . . .']),
-    mel=j(['D5 - - - - - - - F5 - - - E5 - D5 -','D#5 - - - - - - - G5 - - - F5 - D#5 -','C5 - - - D#5 - - - G5 - - - - - - -','A4 - - - C#5 - - - E5 - - - A5 - - -']);
-  SONGS.kyIsl=mkSong({bpm:132,loop:1,ch:[{w:'sawtooth',v:.12,t:j([HB,HB])},{w:'square',v:.045,t:j([stab,stab])},{w:'triangle',v:.24,t:j([rep('. - - - - - - - - - - - - - - -',4),mel])},
-    {d:1,v:.65,t:rep('k . . . s . . k k . k . s . . .',8)},{d:1,v:.18,t:rep('h . h . h . h . h . h . h . h h',8)}]});
+  {  /* Dec 18 (Brandon: "unique, intense battle music"): its own boss theme, D minor at 172: a driving octave bass, sixteenth-note
+     arpeggios, a heroic lead in two halves (A: Dm Bb C A, B rising: Gm Dm Bb A), long pads, and the drums doubling in the B half */
+  const RT={D:['D2','D3'],Bb:['A#1','A#2'],C:['C2','C3'],A:['A1','A2'],G:['G1','G2']},CH={D:['D4','F4','A4','D5'],Bb:['A#3','D4','F4','A#4'],C:['C4','E4','G4','C5'],A:['A3','C#4','E4','A4'],G:['G3','A#3','D4','G4']},PD={D:'D4',Bb:'A#3',C:'C4',A:'A3',G:'G3'};
+  const PROG=['D','Bb','C','A','G','D','Bb','A'];
+  const bass=j(PROG.map(r=>{const [a,b]=RT[r];return [a,a,b,a,a,b,a,a,a,a,b,a,a,b,a,b].join(' ')}));
+  const arp=j(PROG.map(r=>rep(CH[r].join(' '),4)));
+  const pad=j(PROG.map(r=>PD[r]+' '+rep('-',15)));
+  const lead=j(['D5 - - - F5 - A5 - G5 - F5 - E5 - F5 -','D5 - - - A#4 - D5 - F5 - - - E5 - D5 -','C5 - - - E5 - G5 - C6 - A#5 - A5 - G5 -','A5 - - - - - G#5 - A5 - - - E5 - C#5 -',
+    'A#5 - A5 - G5 - A5 - A#5 - - - A5 - G5 -','F5 - E5 - F5 - A5 - D6 - - - C6 - A#5 -','A#5 - - - A5 - G5 - F5 - G5 - A5 - A#5 -','C#6 - - - - - - - E6 - - - C#6 - A5 -']);
+  const drA='k . h . s . h k k . h . s . h h',drB='k . k . s . k k k . k . s s s s';
+  SONGS.kyIsl=mkSong({bpm:172,loop:1,ch:[{w:'sawtooth',v:.11,t:bass},{w:'square',v:.032,t:arp},{w:'sine',v:.07,t:pad},{w:'square',v:.075,t:lead},{w:'triangle',v:.16,t:lead},
+    {d:1,v:.65,t:j([rep(drA,4),rep(drB,4)].map(x=>x))},{d:1,v:.22,t:rep('h h h h h h h h h h h h h h h h',8)}]});
+  }
   for(const n of ['kySea','kyIsl'])for(const c of SONGS[n].ch)c.v=Math.min(.9,c.v*2.3)}
 
 /* ---------- getting there ---------- */
@@ -89,11 +98,13 @@ function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundi
     else if(r<.84){hz.push({k:'whirl',x:20+Math.random()*(W-40),y:-20,v:.45+k*.3,a:0})}
     else{hz.push({k:'log',x:-30,y:60+Math.random()*(H-120),vx:1+k*.8,len:34})}}
   function sea(){// the sea, rolling toward you; the island ahead grows out of the fog
-    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a3a4a');g.addColorStop(.25,'#1c3a52');g.addColorStop(1,'#0c2236');c.fillStyle=g;c.fillRect(0,0,W,H);
+    const ST=kyA('sea_tile');if(ST){const im=ST[0],ts=256,oy=(t*1.1)%ts;for(let y=-ts+oy;y<H;y+=ts)for(let x=0;x<W;x+=ts)c.drawImage(im,x,Math.round(y),ts,ts);c.fillStyle='rgba(20,30,44,.25)';c.fillRect(0,0,W,46)}
+    else{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a3a4a');g.addColorStop(.25,'#1c3a52');g.addColorStop(1,'#0c2236');c.fillStyle=g;c.fillRect(0,0,W,H)}
     const k=Math.min(1,t/DUR);if(isl){const s=.18+k*.5,iw=isl.naturalWidth*s*.5,ih=isl.naturalHeight*s*.5;c.save();c.globalAlpha=.35+k*.5;c.drawImage(isl,W/2-iw/2,30-ih*.55,iw,ih);c.restore();c.fillStyle='rgba(42,58,74,'+(.55-k*.35)+')';c.fillRect(0,0,W,40)}
-    for(let i=0;i<34;i++){const y=((i*29+t*1.1)%(H+20))-10,x=((i*71)%W)+Math.sin(t/40+i)*6,w=10+(i%5)*6;c.fillStyle='rgba(180,220,240,'+(.12+.1*((i%3)/2))+')';c.fillRect(Math.round(x),Math.round(y),w,1)}
+    if(!ST)for(let i=0;i<34;i++){const y=((i*29+t*1.1)%(H+20))-10,x=((i*71)%W)+Math.sin(t/40+i)*6,w=10+(i%5)*6;c.fillStyle='rgba(180,220,240,'+(.12+.1*((i%3)/2))+')';c.fillRect(Math.round(x),Math.round(y),w,1)}
     for(let i=0;i<60;i++){const x=(i*53+t*.3)%W,y=((i*37+t*2.6)%H);c.fillStyle='rgba(200,220,240,.25)';c.fillRect(Math.round(x),Math.round(y),1,3)}}   // rain
-  function wampo(x,y,a){c.save();c.globalAlpha=a;c.translate(x,y);c.scale(1.5,1.5);c.translate(-x,-y);   // a little bigger than life, so it reads on the sea
+  function wampo(x,y,a){const WA=kyA('wampo_'+heroLook());if(WA){const im=WA[Math.floor(t/10)%WA.length],h=64,w=h*im.naturalWidth/im.naturalHeight;c.save();c.globalAlpha=a;c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(x,y+12,18,7,0,0,6.283);c.fill();c.drawImage(im,Math.round(x-w/2),Math.round(y-h/2),w,h);c.restore();return}   // Gemini's wampo, the hero paddling from behind, when it has come
+    c.save();c.globalAlpha=a;c.translate(x,y);c.scale(1.5,1.5);c.translate(-x,-y);   // a little bigger than life, so it reads on the sea
 // the canoe from behind: a dugout hull, the hero paddling
     c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(x,y+10,22,6,0,0,6.283);c.fill();
     c.fillStyle='#2a1a10';c.beginPath();c.ellipse(x,y+4,18,9,0,0,6.283);c.fill();c.fillStyle='#7a4a24';c.beginPath();c.ellipse(x,y+3,16,7.5,0,0,6.283);c.fill();
@@ -108,17 +119,21 @@ function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundi
     px=Math.max(24,Math.min(W-24,px+dx*1.6));py=Math.max(70,Math.min(H-40,py+dy*1.3));
     if(t>=next&&t<DUR-90){spawn();if(t>DUR*.45&&Math.random()<.4)spawn();next=t+Math.max(34,74-Math.floor(t/DUR*40))}
     for(const h of hz){if(h.dead)continue;
+      const HZ=kyA('sea_hz');
       if(h.k==='stone'){h.t++;const u=h.t/h.T;if(u<1){c.fillStyle='rgba(0,0,0,'+(.15+u*.35)+')';c.beginPath();c.ellipse(h.x,h.y+6,4+u*12,2+u*4,0,0,6.283);c.fill();
-          const sy=h.y-140*(1-u);c.fillStyle='#4a463e';c.beginPath();c.arc(h.x,sy,3+u*7,0,6.283);c.fill();c.fillStyle='#7a7466';c.fillRect(Math.round(h.x-2),Math.round(sy-3),3,2)}
-        else if(h.t<h.T+18){if(h.t===h.T){if(Math.hypot(px-h.x,py-h.y)<15)hurt();try{sfx('hit')}catch(e){}}const v=(h.t-h.T)/18;c.strokeStyle='rgba(230,245,255,'+(1-v)+')';c.lineWidth=2;c.beginPath();c.ellipse(h.x,h.y+6,8+v*14,3+v*5,0,0,6.283);c.stroke();
-          for(let i=0;i<6;i++){c.fillStyle='rgba(220,240,255,'+(1-v)+')';c.fillRect(Math.round(h.x+Math.cos(i)*v*14),Math.round(h.y-v*18+Math.sin(i*2)*4+v*v*20),2,2)}}else h.dead=1}
+          const sy=h.y-140*(1-u);if(HZ){const im=HZ[Math.floor(t/6)%2],z=10+u*16;c.drawImage(im,Math.round(h.x-z/2),Math.round(sy-z/2),z,z)}else{c.fillStyle='#4a463e';c.beginPath();c.arc(h.x,sy,3+u*7,0,6.283);c.fill();c.fillStyle='#7a7466';c.fillRect(Math.round(h.x-2),Math.round(sy-3),3,2)}}
+        else if(h.t<h.T+18){if(h.t===h.T){if(Math.hypot(px-h.x,py-h.y)<15)hurt();try{sfx('hit')}catch(e){}}const v=(h.t-h.T)/18;if(HZ){const im=HZ[8+Math.min(3,Math.floor(v*4))],z=44;c.drawImage(im,Math.round(h.x-z/2),Math.round(h.y-z*.7),z,z)}else{c.strokeStyle='rgba(230,245,255,'+(1-v)+')';c.lineWidth=2;c.beginPath();c.ellipse(h.x,h.y+6,8+v*14,3+v*5,0,0,6.283);c.stroke();
+          for(let i=0;i<6;i++){c.fillStyle='rgba(220,240,255,'+(1-v)+')';c.fillRect(Math.round(h.x+Math.cos(i)*v*14),Math.round(h.y-v*18+Math.sin(i*2)*4+v*v*20),2,2)}}}else h.dead=1}
+      else if(h.k==='wall'&&kyA('sea_wall')){h.y+=h.v;const y=Math.round(h.y),im=kyA('sea_wall')[0],hh=26,ww=hh*im.naturalWidth/im.naturalHeight,ox=(t*.8)%ww;c.save();c.beginPath();c.rect(0,y-hh,h.gx,hh*2);c.rect(h.gx+h.gw,y-hh,W-h.gx-h.gw,hh*2);c.clip();for(let x=-ww+ox;x<W;x+=ww)c.drawImage(im,Math.round(x),y-hh/2,ww,hh);c.restore();
+        if(Math.abs(py-h.y)<8&&(px<h.gx+4||px>h.gx+h.gw-4))hurt();if(h.y>H+20)h.dead=1}
       else if(h.k==='wall'){h.y+=h.v;const y=Math.round(h.y);c.fillStyle='rgba(30,90,130,.9)';c.fillRect(0,y-6,h.gx,12);c.fillRect(h.gx+h.gw,y-6,W-h.gx-h.gw,12);
         c.fillStyle='rgba(230,245,255,.9)';for(let x=0;x<W;x+=3){if(x>h.gx&&x<h.gx+h.gw)continue;c.fillRect(x,y-7+Math.round(Math.sin(x/5+t/4)*1.5),3,2)}
         if(Math.abs(py-h.y)<8&&(px<h.gx+4||px>h.gx+h.gw-4))hurt();if(h.y>H+20)h.dead=1}
       else if(h.k==='whirl'){h.y+=h.v;h.a+=.12;const ax=h.x-px,ay=h.y-py,d=Math.hypot(ax,ay);if(d<60&&d>1){px+=ax/d*.55;py+=ay/d*.4}
-        c.save();c.translate(h.x,h.y);for(let r=4;r<22;r+=4){c.strokeStyle='rgba(180,220,240,'+(.6-r/40)+')';c.lineWidth=1.5;c.beginPath();c.arc(0,0,r,h.a+r*.3,h.a+r*.3+4);c.stroke()}c.restore();
+        if(HZ){const im=HZ[4+Math.floor(t/7)%4],z=50;c.drawImage(im,Math.round(h.x-z/2),Math.round(h.y-z/2),z,z)}else{
+        c.save();c.translate(h.x,h.y);for(let r=4;r<22;r+=4){c.strokeStyle='rgba(180,220,240,'+(.6-r/40)+')';c.lineWidth=1.5;c.beginPath();c.arc(0,0,r,h.a+r*.3,h.a+r*.3+4);c.stroke()}c.restore()}
         if(d<9)hurt();if(h.y>H+30)h.dead=1}
-      else{h.x+=h.vx;c.save();c.translate(h.x,h.y);c.rotate(Math.sin(t/20+h.y)*.1);c.fillStyle='#3a2414';c.fillRect(-h.len/2,-3,h.len,6);c.fillStyle='#6a4428';c.fillRect(-h.len/2+1,-2,h.len-2,2);c.restore();
+      else{h.x+=h.vx;c.save();c.translate(h.x,h.y);c.rotate(Math.sin(t/20+h.y)*.1);if(HZ){const im=HZ[2+Math.floor(t/15)%2],z=h.len*1.4;c.drawImage(im,-z/2,-z/2,z,z)}else{c.fillStyle='#3a2414';c.fillRect(-h.len/2,-3,h.len,6);c.fillStyle='#6a4428';c.fillRect(-h.len/2+1,-2,h.len-2,2)}c.restore();
         if(Math.abs(py-h.y)<7&&Math.abs(px-h.x)<h.len/2+4)hurt();if(h.x>W+40)h.dead=1}}
     if(inv>0)inv--;wampo(px,py,inv%10>4?.5:1);
     if(hurtT>0){hurtT--;c.fillStyle='rgba(255,60,60,'+(hurtT/16*.35)+')';c.fillRect(0,0,W,H)}
@@ -149,9 +164,13 @@ function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist()
   c.save();c.translate(LW-52,161);c.scale(.6,.6);c.translate(-(LW-52),-161);_dp.apply(this,arguments);c.restore();
   // the wampo under the two of you, and the swell over its hull
   const x0=LW-84,x1=LW-22,y=146+Math.round(Math.sin(frame/18)*1.5);
+  const WB=kyA('wampo_b'),SF=kyA('sea_front');
+  if(WB){const im=WB[0],w=x1-x0+22,h=w*im.naturalHeight/im.naturalWidth;c.drawImage(im,Math.round(x0-10),Math.round(y+6-h),w,h)}else{
   c.fillStyle='#1a0e08';c.beginPath();c.moveTo(x0-4,y-3);c.quadraticCurveTo((x0+x1)/2,y+12,x1+5,y-4);c.lineTo(x1+2,y-6);c.quadraticCurveTo((x0+x1)/2,y+3,x0-1,y-5);c.fill();
   c.fillStyle='#7a4a24';c.beginPath();c.moveTo(x0-2,y-3);c.quadraticCurveTo((x0+x1)/2,y+9,x1+3,y-4);c.lineTo(x1+1,y-2);c.quadraticCurveTo((x0+x1)/2,y+10,x0,y-1);c.fill();
   c.fillStyle='#a06a34';c.fillRect(x0+4,y-3,x1-x0-8,1);
+  }
+  if(SF){const im=SF[0],h=22,w=h*im.naturalWidth/im.naturalHeight,ox=(frame*.35)%w;c.save();c.beginPath();c.rect(x0-30,y-8,x1-x0+60,40);c.clip();for(let x=x0-30-ox;x<x1+30;x+=w)c.drawImage(im,Math.round(x),y+1+Math.round(Math.sin(frame/18)*1.5),w,h);c.restore();return}
   for(let k=0;k<3;k++){const yy=y+5+k*4;c.fillStyle='rgba(30,80,110,'+(.75-k*.1)+')';c.fillRect(x0-14,yy,x1-x0+30,5);c.fillStyle='rgba(220,240,255,.7)';
     for(let x=x0-14;x<x1+16;x+=4)c.fillRect(x,yy+Math.round(Math.sin(x/6+frame/9+k)*1.2),2,1)}}}
 /* how it fights */
@@ -176,7 +195,7 @@ function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist()
 /* the end: the island sinks back to sleep, and the sea gives you its word */
 {const _eb=endBattle;endBattle=function(how){const isl=B&&B.kyIsl,F=S.flags;const r=_eb.apply(this,arguments);if(!isl)return r;
   if(how==='win'){F.ky_isl_won=1;F.ky_rew=1;S.items=S.items||{};S.items.lawen=(S.items.lawen||0)+3;persist();
-    setTimeout(()=>say([N('Ngoyman mapu se hunde despacio. Las piedras de su espalda vuelven a ser tierra, y la tierra vuelve a ser isla. Los ojos azules se cierran. Duerme.','Ngoyman mapu sinks slowly. The stones on its back become land again, and the land becomes an island again. The blue eyes close. It sleeps.'),
+    setTimeout(()=>say([N('Kuyfi Mongelechi Wapi se hunde despacio. Las piedras de su espalda vuelven a ser tierra, y la tierra vuelve a ser isla. Los ojos azules se cierran. Duerme.','Kuyfi Mongelechi Wapi sinks slowly. The stones on its back become land again, and the land becomes an island again. The blue eyes close. It sleeps.'),
       N('Y el mar, que la cargaba, te devuelve algo: la ola grande que levantó para ti, ahora es tuya.','And the sea that carried it gives you something back: the great wave it raised against you is yours now.'),
       N('Nueva palabra del clima: «Fütrake rew», las olas gigantes. En una pelea: «fütra rewrewngepe», que haya muchas olas grandes.','New weather word: «Fütrake rew», the giant waves. In a fight: «fütra rewrewngepe», may there be many big waves.')],()=>{if(F.ky_isl_trip)kyIslHome()}),400)}
   else setTimeout(()=>{S.hp=Math.max(1,S.hp);if(F.ky_isl_trip)kyIslHome();else{loadMap('kp_rupu',5,4,true)}},300);
@@ -195,7 +214,7 @@ KY_WXNAME.rew=['olas gigantes','giant waves'];
 function kyRewBurst(c){if(!(B&&B.wx&&B.wx.k==='rew'&&B.wx.t>0&&B.wxBurst>0))return;
   const T=typeof GEMI!=='undefined'&&GEMI.idl&&GEMI.idl.fx_rew;
   {const t=80-B.wxBurst,u=t/80;B.wxBurst--;
-    if(T&&T.length&&T.every(i=>i&&i.complete&&i.naturalWidth)){const im=T[Math.min(T.length-1,Math.floor(u*T.length))],h=160,w=h*im.naturalWidth/im.naturalHeight,x=LW*(1-u)-w*.5;for(let k=0;k<3;k++)c.drawImage(im,Math.round(x+k*w*.8-w*.8),LH-26-h,w,h)}   // Gemini's six frames (fx_rew), a wall of three side by side, sweeping right to left
+    if(T&&T.length&&T.every(i=>i&&i.complete&&i.naturalWidth)){const im=T[Math.min(T.length-1,Math.floor(u*T.length))],h=150,w=h*im.naturalWidth/im.naturalHeight,dx=-u*40;c.save();c.globalAlpha=u>.85?(1-u)/.15:1;for(let x=LW+w*.3+dx;x>-w;x-=w*.62)c.drawImage(im,Math.round(x-w),LH-18-h,w,h);c.restore()}   // Gemini's six frames (fx_rew): a wall of them side by side, rising, breaking and running out, drifting left
     else for(let n=0;n<3;n++){const v=u*1.6-n*.28;if(v<0||v>1.2)continue;const x=LW*(1.05-v*.9),hgt=40+Math.sin(Math.min(1,v)*Math.PI)*110,base=LH-34;
       c.save();const g=c.createLinearGradient(0,base-hgt,0,base);g.addColorStop(0,'rgba(220,245,255,.95)');g.addColorStop(.25,'rgba(70,150,190,.92)');g.addColorStop(1,'rgba(14,60,96,.95)');c.fillStyle=g;
       c.beginPath();c.moveTo(x+70,base);c.quadraticCurveTo(x+40,base-hgt*.4,x+20,base-hgt);c.quadraticCurveTo(x-6,base-hgt-14,x-24,base-hgt+18);c.quadraticCurveTo(x-6,base-hgt+6,x-2,base-hgt*.55);c.quadraticCurveTo(x-30,base-hgt*.2,x-60,base);c.closePath();c.fill();
@@ -214,4 +233,4 @@ setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
   MSET.kyprep=s=>{s.items=Object.assign({},s.items,{kofke:5,mate:2,lawen:3})};   // a player who came prepared
   const c=MCHK.find(x=>x.m==='Kuyfi · Final 5 · el final'),b=c?c.set.filter(k=>k!=='kytw4'):[];
   MCHK.push({m:'Kuyfi · Secreto · el wampo',es:'Los catorce jefes secretos vencidos: el pescador de Lafken rüpü y la isla',en:'All fourteen secret bosses beaten: the fisher at Lafken rüpü and the island',lvl:28,at:['kp_rupu',5,4],set:b.concat(['kysball'])},
-    {m:'Kuyfi · Secreto · Ngoyman mapu',es:'Solo la pelea con la isla, desde el wampo',en:'Only the fight with the island, from the wampo',lvl:28,at:['kp_rupu',5,4],set:b.concat(['kysball','kyprep']),run:()=>kyIslFight()})},300);   // after the finale's checkpoints are in (src/kuymaster.js)
+    {m:'Kuyfi · Secreto · Kuyfi Mongelechi Wapi',es:'Solo la pelea con la isla, desde el wampo',en:'Only the fight with the island, from the wampo',lvl:28,at:['kp_rupu',5,4],set:b.concat(['kysball','kyprep']),run:()=>kyIslFight()})},300);   // after the finale's checkpoints are in (src/kuymaster.js)
