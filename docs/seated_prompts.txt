@@ -1,0 +1,277 @@
+Kuyfi Mapu · seated sheets · Gemini prompts (see docs/Kuyfi_Mapu_sentados_Gemini.docx)
+
+======================================================================
+1. sit_lonko
+Attach: 1) ref_walk_lonko.png  2) ref_sit_elder.png
+======================================================================
+Draw a seated sprite sheet of the character in the first image (ref_walk_lonko.png), in the exact layout of the second image (ref_sit_elder.png).
+
+WHO: the lonko of the present-day lof, a grown Mapuche man. Copy the first image exactly: black hair under a red woven trarilonko (headband), a strong face, a dark brown-maroon poncho jacket with woven patterns at the hem, dark trousers, brown boots, and a tall carved wooden staff with a round knob. Same face, same colours, same clothes, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur).
+
+POSE: seated on a low round wooden wangku (a small stool cut from a log), knees bent, feet flat on the ground; both hands rest on his staff, which stands upright between his knees.
+
+LAYOUT (copy the second image): 6 frames, 2 columns x 3 rows of equal cells.
+Row 1: seated facing the viewer.
+Row 2: seated facing the LEFT edge of the image (side view).
+Row 3: seated facing away from the viewer (back view).
+Column 1: at rest. Column 2: the same frame with one small change, the head nods slightly forward and the eyes half close (in the back view, the head tilts slightly).
+The stool is part of every frame, under the figure.
+
+SIZE: all six frames at the same scale. The seated figure with its stool is about three quarters of the standing height in the first image. Every frame rests on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the old man of the second image: take only its layout, pose and size from it. The person is the one in the first image.
+
+======================================================================
+2. sit_kuku
+Attach: 1) ref_walk_kuku.png  2) ref_sit_elder.png
+======================================================================
+Draw a seated sprite sheet of the character in the first image (ref_walk_kuku.png), in the exact layout of the second image (ref_sit_elder.png).
+
+WHO: a papay (an old Mapuche woman). Copy the first image exactly: long white hair in two braids under a red woven trarilonko, a kind lined face, a purple küpam dress with a lilac shawl over her shoulders, a silver trapelakucha (chest ornament), brown shoes. Same face, same colours, same clothes, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur).
+
+POSE: seated on a low round wooden wangku (a small stool cut from a log), knees bent, feet flat on the ground; her hands rest folded in her lap.
+
+LAYOUT (copy the second image): 6 frames, 2 columns x 3 rows of equal cells.
+Row 1: seated facing the viewer.
+Row 2: seated facing the LEFT edge of the image (side view).
+Row 3: seated facing away from the viewer (back view).
+Column 1: at rest. Column 2: the same frame with one small change, the head nods slightly forward and the eyes half close (in the back view, the head tilts slightly).
+The stool is part of every frame, under the figure.
+
+SIZE: all six frames at the same scale. The seated figure with its stool is about three quarters of the standing height in the first image. Every frame rests on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the old man of the second image: take only its layout, pose and size from it. The person is the one in the first image.
+
+======================================================================
+3. sit_child
+Attach: 1) ref_walk_child.png  2) ref_sit_elder.png
+======================================================================
+Draw a seated sprite sheet of the character in the first image (ref_walk_child.png), in the exact layout of the second image (ref_sit_elder.png).
+
+WHO: a Mapuche boy of about eight. Copy the first image exactly: messy black hair, a maroon shirt with light woven stripes, dark short trousers, bare brown legs and brown sandals, a small slingshot in one hand. Same face, same colours, same clothes, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur).
+
+POSE: seated on a low round wooden wangku (a small stool cut from a log), knees bent, feet flat on the ground; the slingshot rests on his knee in one hand, the other hand on the stool.
+
+LAYOUT (copy the second image): 6 frames, 2 columns x 3 rows of equal cells.
+Row 1: seated facing the viewer.
+Row 2: seated facing the LEFT edge of the image (side view).
+Row 3: seated facing away from the viewer (back view).
+Column 1: at rest. Column 2: the same frame with one small change, the head nods slightly forward and the eyes half close (in the back view, the head tilts slightly).
+The stool is part of every frame, under the figure.
+
+SIZE: all six frames at the same scale. The seated figure with its stool is about three quarters of the standing height in the first image (a child: small, the stool small too). Every frame rests on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the old man of the second image: take only its layout, pose and size from it. The person is the one in the first image.
+
+======================================================================
+4. sit_childf
+Attach: 1) ref_walk_childf.png  2) ref_sit_elder.png
+======================================================================
+Draw a seated sprite sheet of the character in the first image (ref_walk_childf.png), in the exact layout of the second image (ref_sit_elder.png).
+
+WHO: a Mapuche girl of about eight. Copy the first image exactly: long black hair with a thin golden headband, an orange dress with a green woven belt, brown shoes. Same face, same colours, same clothes, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur).
+
+POSE: seated on a low round wooden wangku (a small stool cut from a log), knees bent, feet flat on the ground; her hands rest on her knees.
+
+LAYOUT (copy the second image): 6 frames, 2 columns x 3 rows of equal cells.
+Row 1: seated facing the viewer.
+Row 2: seated facing the LEFT edge of the image (side view).
+Row 3: seated facing away from the viewer (back view).
+Column 1: at rest. Column 2: the same frame with one small change, the head nods slightly forward and the eyes half close (in the back view, the head tilts slightly).
+The stool is part of every frame, under the figure.
+
+SIZE: all six frames at the same scale. The seated figure with its stool is about three quarters of the standing height in the first image (a child: small, the stool small too). Every frame rests on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the old man of the second image: take only its layout, pose and size from it. The person is the one in the first image.
+
+======================================================================
+5. sit_walker
+Attach: 1) ref_walk_walker.png  2) ref_sit_elder.png
+======================================================================
+Draw a seated sprite sheet of the character in the first image (ref_walk_walker.png), in the exact layout of the second image (ref_sit_elder.png).
+
+WHO: a young Mapuche traveller. Copy the first image exactly: short black hair under a yellow headband, a beige long shirt, dark trousers, brown boots, a rolled bundle on his back and a wooden walking stick. Same face, same colours, same clothes, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur).
+
+POSE: seated on a low round wooden wangku (a small stool cut from a log), knees bent, feet flat on the ground; the walking stick leans against his shoulder, held in one hand; the bundle stays on his back.
+
+LAYOUT (copy the second image): 6 frames, 2 columns x 3 rows of equal cells.
+Row 1: seated facing the viewer.
+Row 2: seated facing the LEFT edge of the image (side view).
+Row 3: seated facing away from the viewer (back view).
+Column 1: at rest. Column 2: the same frame with one small change, the head nods slightly forward and the eyes half close (in the back view, the head tilts slightly).
+The stool is part of every frame, under the figure.
+
+SIZE: all six frames at the same scale. The seated figure with its stool is about three quarters of the standing height in the first image. Every frame rests on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the old man of the second image: take only its layout, pose and size from it. The person is the one in the first image.
+
+======================================================================
+6. sit_fisher
+Attach: 1) ref_walk_fisher.png  2) ref_sit_elder.png
+======================================================================
+Draw a seated sprite sheet of the character in the first image (ref_walk_fisher.png), in the exact layout of the second image (ref_sit_elder.png).
+
+WHO: a Mapuche fisherman. Copy the first image exactly: short black hair under a blue headband tied at the side, a light blue shirt, dark blue trousers, a woven belt, brown boots. Same face, same colours, same clothes, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur).
+
+POSE: seated on a low round wooden wangku (a small stool cut from a log), knees bent, feet flat on the ground; his hands rest on his knees.
+
+LAYOUT (copy the second image): 6 frames, 2 columns x 3 rows of equal cells.
+Row 1: seated facing the viewer.
+Row 2: seated facing the LEFT edge of the image (side view).
+Row 3: seated facing away from the viewer (back view).
+Column 1: at rest. Column 2: the same frame with one small change, the head nods slightly forward and the eyes half close (in the back view, the head tilts slightly).
+The stool is part of every frame, under the figure.
+
+SIZE: all six frames at the same scale. The seated figure with its stool is about three quarters of the standing height in the first image. Every frame rests on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the old man of the second image: take only its layout, pose and size from it. The person is the one in the first image.
+
+======================================================================
+7. sit_fisherw
+Attach: 1) ref_walk_fisherw.png  2) ref_sit_elder.png
+======================================================================
+Draw a seated sprite sheet of the character in the first image (ref_walk_fisherw.png), in the exact layout of the second image (ref_sit_elder.png).
+
+WHO: a Mapuche fisherwoman. Copy the first image exactly: long black hair, a blue dress with short sleeves, brown shoes, a flat basket with a fish in it. Same face, same colours, same clothes, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur).
+
+POSE: seated on a low round wooden wangku (a small stool cut from a log), knees bent, feet flat on the ground; the basket sits on her lap, held with both hands.
+
+LAYOUT (copy the second image): 6 frames, 2 columns x 3 rows of equal cells.
+Row 1: seated facing the viewer.
+Row 2: seated facing the LEFT edge of the image (side view).
+Row 3: seated facing away from the viewer (back view).
+Column 1: at rest. Column 2: the same frame with one small change, the head nods slightly forward and the eyes half close (in the back view, the head tilts slightly).
+The stool is part of every frame, under the figure.
+
+SIZE: all six frames at the same scale. The seated figure with its stool is about three quarters of the standing height in the first image. Every frame rests on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the old man of the second image: take only its layout, pose and size from it. The person is the one in the first image.
+
+======================================================================
+8. sit_gatherer
+Attach: 1) ref_walk_gatherer.png  2) ref_sit_elder.png
+======================================================================
+Draw a seated sprite sheet of the character in the first image (ref_walk_gatherer.png), in the exact layout of the second image (ref_sit_elder.png).
+
+WHO: a Mapuche woman who gathers in the forest. Copy the first image exactly: long black hair with a thin red band, a wine-red küpam with a light woven pattern at the hem, a basket of branches on her back. Same face, same colours, same clothes, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur).
+
+POSE: seated on a low round wooden wangku (a small stool cut from a log), knees bent, feet flat on the ground; the basket stands on the ground beside the stool; her hands rest in her lap.
+
+LAYOUT (copy the second image): 6 frames, 2 columns x 3 rows of equal cells.
+Row 1: seated facing the viewer.
+Row 2: seated facing the LEFT edge of the image (side view).
+Row 3: seated facing away from the viewer (back view).
+Column 1: at rest. Column 2: the same frame with one small change, the head nods slightly forward and the eyes half close (in the back view, the head tilts slightly).
+The stool is part of every frame, under the figure.
+
+SIZE: all six frames at the same scale. The seated figure with its stool is about three quarters of the standing height in the first image. Every frame rests on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the old man of the second image: take only its layout, pose and size from it. The person is the one in the first image.
+
+======================================================================
+9. sit_kona
+Attach: 1) ref_walk_kona.png  2) ref_sit_elder.png
+======================================================================
+Draw a seated sprite sheet of the character in the first image (ref_walk_kona.png), in the exact layout of the second image (ref_sit_elder.png).
+
+WHO: a young Mapuche kona (a young man who guards the lof). Copy the first image exactly: short black hair under a white-and-green patterned headband, a green shirt with a woven belt, dark trousers, brown boots, a tall wooden spear with a stone point. Same face, same colours, same clothes, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur).
+
+POSE: seated on a low round wooden wangku (a small stool cut from a log), knees bent, feet flat on the ground; the spear stands upright beside him, held in one hand.
+
+LAYOUT (copy the second image): 6 frames, 2 columns x 3 rows of equal cells.
+Row 1: seated facing the viewer.
+Row 2: seated facing the LEFT edge of the image (side view).
+Row 3: seated facing away from the viewer (back view).
+Column 1: at rest. Column 2: the same frame with one small change, the head nods slightly forward and the eyes half close (in the back view, the head tilts slightly).
+The stool is part of every frame, under the figure.
+
+SIZE: all six frames at the same scale. The seated figure with its stool is about three quarters of the standing height in the first image. Every frame rests on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the old man of the second image: take only its layout, pose and size from it. The person is the one in the first image.
+
+======================================================================
+10. sit_cook
+Attach: 1) ref_walk_cook.png  2) ref_sit_elder.png
+======================================================================
+Draw a seated sprite sheet of the character in the first image (ref_walk_cook.png), in the exact layout of the second image (ref_sit_elder.png).
+
+WHO: the lof's cook, a Mapuche woman. Copy the first image exactly: long black hair with a red band, a green küpam with a white apron, a silver brooch on her chest, dark shoes. Same face, same colours, same clothes, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur).
+
+POSE: seated on a low round wooden wangku (a small stool cut from a log), knees bent, feet flat on the ground; her hands rest on her apron.
+
+LAYOUT (copy the second image): 6 frames, 2 columns x 3 rows of equal cells.
+Row 1: seated facing the viewer.
+Row 2: seated facing the LEFT edge of the image (side view).
+Row 3: seated facing away from the viewer (back view).
+Column 1: at rest. Column 2: the same frame with one small change, the head nods slightly forward and the eyes half close (in the back view, the head tilts slightly).
+The stool is part of every frame, under the figure.
+
+SIZE: all six frames at the same scale. The seated figure with its stool is about three quarters of the standing height in the first image. Every frame rests on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the old man of the second image: take only its layout, pose and size from it. The person is the one in the first image.
+
+======================================================================
+11. sit_seller
+Attach: 1) ref_walk_seller.png  2) ref_sit_elder.png
+======================================================================
+Draw a seated sprite sheet of the character in the first image (ref_walk_seller.png), in the exact layout of the second image (ref_sit_elder.png).
+
+WHO: a young Mapuche trader. Copy the first image exactly: short black hair under a green headband, an ochre-yellow long shirt, dark trousers, brown boots, a small round woven basket. Same face, same colours, same clothes, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur).
+
+POSE: seated on a low round wooden wangku (a small stool cut from a log), knees bent, feet flat on the ground; the basket sits on his knee, held in one hand.
+
+LAYOUT (copy the second image): 6 frames, 2 columns x 3 rows of equal cells.
+Row 1: seated facing the viewer.
+Row 2: seated facing the LEFT edge of the image (side view).
+Row 3: seated facing away from the viewer (back view).
+Column 1: at rest. Column 2: the same frame with one small change, the head nods slightly forward and the eyes half close (in the back view, the head tilts slightly).
+The stool is part of every frame, under the figure.
+
+SIZE: all six frames at the same scale. The seated figure with its stool is about three quarters of the standing height in the first image. Every frame rests on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the old man of the second image: take only its layout, pose and size from it. The person is the one in the first image.
+
+======================================================================
+12. sit_weaver
+Attach: 1) ref_walk_weaver.png  2) ref_sit_elder.png
+======================================================================
+Draw a seated sprite sheet of the character in the first image (ref_walk_weaver.png), in the exact layout of the second image (ref_sit_elder.png).
+
+WHO: the lof's weaver, a Mapuche woman. Copy the first image exactly: long black hair under a red woven trarilonko, an orange küpam, a silver ornament on her chest, a small woven bag at her side. Same face, same colours, same clothes, same pixel-art finish (dark one-pixel outlines, two or three cel-shading tones lit from the top left, no anti-aliasing, no gradients, no blur).
+
+POSE: seated on a low round wooden wangku (a small stool cut from a log), knees bent, feet flat on the ground; her hands rest in her lap, the bag beside her.
+
+LAYOUT (copy the second image): 6 frames, 2 columns x 3 rows of equal cells.
+Row 1: seated facing the viewer.
+Row 2: seated facing the LEFT edge of the image (side view).
+Row 3: seated facing away from the viewer (back view).
+Column 1: at rest. Column 2: the same frame with one small change, the head nods slightly forward and the eyes half close (in the back view, the head tilts slightly).
+The stool is part of every frame, under the figure.
+
+SIZE: all six frames at the same scale. The seated figure with its stool is about three quarters of the standing height in the first image. Every frame rests on the same ground line in its row.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere. No ground, no shadow, no text, no numbers, no cell borders, nothing touching the image edge or crossing into another cell.
+
+Do not copy the old man of the second image: take only its layout, pose and size from it. The person is the one in the first image.
