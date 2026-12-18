@@ -141,7 +141,7 @@ function guideNext(){if(!GUIDE)return null;if(CUR===GUIDE.map)return GUIDE.dir?{
     for(const d in (m.edges||{})){const t=m.edges[d].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,dir:d};q.push(t)}}
     for(const k in (m.doors||{})){const t=m.doors[k].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,door:k};q.push(t)}}}
   if(!(GUIDE.map in prev))return null;let t=GUIDE.map;while(prev[t]&&prev[t].from!==CUR)t=prev[t].from;return prev[t]?Object.assign({to:t},prev[t]):null}
-function guideHint(start){const g=guideTarget(),en=enL();if(!g)return N('Pista: sigue las tareas de tu küdaw; las flechas doradas marcan las salidas.','Hint: follow the tasks in your küdaw; the gold arrows mark the ways out.');
+function guideHint(start){const g=guideTarget(),en=enL();if(!g)return N('Pista: sigue las tareas de tu küdaw; las flechas doradas marcan las salidas; las moradas, las tareas que puedes hacer si quieres.','Hint: follow the tasks in your küdaw; the gold arrows mark the ways out, the purple ones the optional tasks.');
   if(start)GUIDE=g;const nx=guideNext(),here=CUR===g.map&&!g.dir;
   const tail=here?(en?' You are there.':' Ya estás ahí.'):(en?' Follow the big gold arrows.':' Sigue las flechas doradas grandes.');
   return N('Pista · '+g.q+': '+g.es+tail,'Hint · '+g.q+': '+g.en+tail)}
@@ -189,12 +189,46 @@ const KQM={
  kf_lonko:F=>F.ky_traf&&F.kf_salt&&F.kf_wool&&(F.kf_seed||0)>0&&!F.kf_open,
 };
 function kyMainMarked(id){const F=S.flags||{};const f=KQM[id];return !!(f&&f(F))}
+/* Dec 18 (from Kewün, Brandon): gold for the main quest, purple for the optional ones (the mini quests). KQS: the people
+   whose business is a mini quest; the rest of KQM is the main quest. */
+const KQS=new Set(['kp_elder','kp_palife','kq_wente','kq_carmen','kp_fisher','kq_pesc','kq_pdog','kq_gath','kq_dau1','kq_dau2',
+  'kq_hunt','ky_wdau','ky_kona','ky_child2','ky_lonko','ky_palin1','ky_palin2','ky_gran','kq_peni','kq_cook2']);
+function kySideMarked(id){return KQS.has(id)&&kyMainMarked(id)}
+/* the pending mini quest to point at: this map first, else the nearest by the map graph (recomputed on a new map or every two seconds) */
+let KOPT=null,KOPTt=0;
+function kyOptTarget(){const F=S.flags;if(!F||!M||!F.kp_task||M.climb)return null;   // not before the first task: the gold path is all a new player needs
+  if(KOPT&&KOPT.cur===CUR&&frame-KOPTt<120)return KOPT.o;KOPTt=frame;
+  const L=[];for(const k in MAPS)for(const e of (MAPS[k].ents||[]))if(e.id&&KQS.has(e.id)&&!(e.req&&!F[e.req])&&kyMainMarked(e.id))L.push({map:k,id:e.id});
+  let o=L.find(x=>x.map===CUR)||null;
+  if(!o&&L.length){const dist={[CUR]:0},q=[CUR];while(q.length){const id=q.shift(),m=MAPS[id];if(!m)continue;
+      for(const t of [...Object.values(m.edges||{}),...Object.values(m.doors||{})].map(e=>e&&e.to))if(t&&MAPS[t]&&!(t in dist)){dist[t]=dist[id]+1;q.push(t)}}
+    o=L.filter(x=>x.map in dist).sort((a,b)=>dist[a.map]-dist[b.map])[0]||null}
+  KOPT={cur:CUR,o};return o}
+function kyBfsStep(to){if(CUR===to)return null;const prev={[CUR]:null},q=[CUR];
+  while(q.length){const id=q.shift();if(id===to)break;const m=MAPS[id];if(!m)continue;
+    for(const d in (m.edges||{})){const t=m.edges[d].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,dir:d};q.push(t)}}
+    for(const k in (m.doors||{})){const t=m.doors[k].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,door:k};q.push(t)}}}
+  if(!(to in prev))return null;let t=to;while(prev[t]&&prev[t].from!==CUR)t=prev[t].from;return prev[t]?Object.assign({to:t},prev[t]):null}
+let KOPTk=null,KOPTs=null;
+function drawOptGuide(c,cx,cy){const o=kyOptTarget();if(!o)return;const pul=(Math.sin(frame/6+1.5)+1)/2,PUR='rgba(206,150,255,';let X,Y;
+  if(o.map===CUR){const e=typeof ents!=='undefined'&&ents.find(e=>e.id===o.id);if(!e)return;
+    X=(e.fx!=null?e.fx:e.x)*T-cx+T/2;Y=(e.fy!=null?e.fy:e.y)*T-cy+VY+T/2;
+    if(X>8&&X<LW-8&&Y>8&&Y<LH-8){c.save();c.strokeStyle=PUR+(.45+.5*pul).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.ellipse(X,Y+6,10+4*pul,5+2*pul,0,0,6.283);c.stroke();c.restore();return}}
+  else{const k=CUR+'>'+o.map;if(k!==KOPTk){KOPTk=k;KOPTs=kyBfsStep(o.map)}const g=KOPTs;if(!g)return;
+    const gs=GNX&&GUIDE?GNX:null;   // the gold ring already marks this way out: the purple one goes around it
+    if(g.dir){const op=exitOpenings().find(x=>x.d===g.dir);if(!op)return;const mid=op.cells[op.cells.length>>1];X=mid[0]*T-cx+T/2;Y=mid[1]*T-cy+VY+T/2}
+    else if(g.door){const [qx,qy]=g.door.split(',').map(Number);X=qx*T-cx+T/2;Y=qy*T-cy+VY}else return;
+    const same=gs&&((gs.dir&&gs.dir===g.dir)||(gs.door&&gs.door===g.door));
+    if(X>8&&X<LW-8&&Y>8&&Y<LH-8){c.save();c.strokeStyle=PUR+(.5+.5*pul).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.arc(X,Y,(same?18:10)+5*pul,0,6.283);c.stroke();c.restore();return}}
+  const ang=Math.atan2(Y-LH/2,X-LW/2),r=Math.min((LW/2-14)/Math.abs(Math.cos(ang)||1e-6),(LH/2-14)/Math.abs(Math.sin(ang)||1e-6))-10;
+  c.save();c.translate(LW/2+Math.cos(ang)*r,LH/2+Math.sin(ang)*r);c.rotate(ang);c.scale(.85+.15*pul,.85+.15*pul);c.beginPath();c.moveTo(9,0);c.lineTo(-5,-7);c.lineTo(-2,0);c.lineTo(-5,7);c.closePath();
+  c.fillStyle=PUR+'.95)';c.strokeStyle='rgba(30,20,40,.85)';c.lineWidth=2;c.fill();c.stroke();c.restore()}
 function drawMainMarks(c,cx,cy){if(!S||!S.flags||typeof ents==='undefined')return;
   for(const e of ents){if((e.kind!=='npc'&&e.kind!=='animal')||(e.req&&!S.flags[e.req])||!kyMainMarked(e.id))continue;   // the live NPCs, so the arrow walks with them
     const X=(e.fx!=null?e.fx:e.x)*T-cx+8,Y=(e.fy!=null?e.fy:e.y)*T-cy+VY-21-Math.round(Math.abs(Math.sin(frame/9))*4);if(X<-12||X>LW+12||Y<-12||Y>LH+12)continue;
-    c.save();c.translate(Math.round(X),Math.round(Y));c.lineWidth=1.5;c.strokeStyle='#3a1a08';c.fillStyle='#ffd34a';
+    const sd=KQS.has(e.id);c.save();c.translate(Math.round(X),Math.round(Y));c.lineWidth=1.5;c.strokeStyle=sd?'#2a0e44':'#3a1a08';c.fillStyle=sd?'#c896ff':'#ffd34a';
     c.beginPath();c.moveTo(-5,-7);c.lineTo(5,-7);c.lineTo(5,-2);c.lineTo(8,-2);c.lineTo(0,7);c.lineTo(-8,-2);c.lineTo(-5,-2);c.closePath();c.stroke();c.fill();
-    c.fillStyle='#fff2c0';c.fillRect(-1,-6,2,6);c.restore()}}
+    c.fillStyle=sd?'#f0dcff':'#fff2c0';c.fillRect(-1,-6,2,6);c.restore()}}
 function guideStep(){if(!GUIDE)GUIDE=autoGuide();if(!GUIDE)return null;const k=CUR+'>'+GUIDE.map;if(k!==GNXk){GNXk=k;GNX=guideNext();if(CUR===GUIDE.map&&!GUIDE.dir){const g=GUIDE;GUIDE=null;GNX=null;
     if(!g.auto)setTimeout(()=>{if(mode==='map'&&!active)showBanner(g.q,enL()?'You have arrived':'Llegaste')},600)}}return GNX}
 function drawGuide(c,cx,cy){const g=guideStep();if(!g)return;let X,Y,dx=0,dy=0;

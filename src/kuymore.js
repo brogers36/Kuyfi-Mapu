@@ -156,7 +156,7 @@ MAPS.kp_lof.edges.right={to:'kp_kuyum',x:1,y:7,req:'kp_task',reqMsg:[N('Tu kuku 
 MAPS.kp_lof.pickStyle='kqword';MAPS.kp_rupu.pickStyle='kqword';
 MAPS.kp_lof.ents.push(
   {id:'kq_teach',kind:'npc',look:'elder',x:12,y:10,dir:'right',fixed:1,talk:()=>kqTeachTalk(),bub:['Chillkatuaiñ!','Kiñe, epu...']},
-  {id:'kq_oldpal',kind:'npc',look:'walker',x:27,y:4,dir:'left',fixed:1,seated:1,talk:()=>kqOldPalTalk(),bub:['Kuyfi...','Tañi wiño...']});
+  {id:'kq_oldpal',kind:'npc',look:'elder',x:27,y:4,dir:'left',fixed:1,seated:1,talk:()=>kqOldPalTalk(),bub:['Kuyfi...','Tañi wiño...']});
 kpTile('kp_lof',5,13,'x');kpTile('kp_lof',27,13,'x');kpTile('kp_rupu',8,3,'x');
 MAPS.kp_lof.chests['31,1']='kq_wino';kpTile('kp_lof',31,1,'C');kpTile('kp_lof',30,1,'#');kpTile('kp_lof',30,2,'#');kpTile('kp_lof',31,2,'#');   // the old palife's wiño: walled in behind the rukas, reached from the top row
 kpTile('kp_lof',32,1,',');
