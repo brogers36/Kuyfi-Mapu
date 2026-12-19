@@ -68,13 +68,28 @@ EXTRA={}
 for look in ['millaray','ayelen','llanka','kallfurungi','lienkura']:
     f=os.path.join(ROOT,'art','kuyfi','wampo_'+look+'.png')
     if os.path.exists(f):EXTRA['wampo_'+look]=grid(f,2,2,200)          # the crossing: from behind, paddling (4 frames)
-for key,cols,rows,h,kk in [('wampo_b',1,1,140,True),('sea_tile',1,1,512,False),('sea_front',1,1,128,True),('sea_hz',4,3,128,True),('sea_wall',1,1,96,True)]:
+for key,cols,rows,h,kk in [('wampo_b',1,1,140,True),('sea_tile',1,1,512,False),('sea_front',1,1,128,True),('sea_hz',4,3,128,True),('sea_wall',1,1,192,True)]:
     f=os.path.join(ROOT,'art','kuyfi',key+'.png')
     if os.path.exists(f):
         if key=='sea_front':   # the flat calm band at the top of the strip melts into the sea behind (a straight edge read as a stripe)
             im0=keyed(f);a=np.array(im0);H0=a.shape[0];ys=np.arange(H0)[:,None];top=int(H0*.16);ramp=np.clip((ys-top)/(H0*.28),0,1)
             a[...,3]=(a[...,3]*ramp).astype('uint8');tmp='/tmp/_sea_front.png';Image.fromarray(a,'RGBA').save(tmp)
             im1=Image.open(tmp);k=h/im1.height;im1=im1.resize((round(im1.width*k),h),Image.LANCZOS);EXTRA[key]=[uri(im1)];continue
+        if key=='sea_hz':   # Dec 18: the whirlpools and splashes were painted on discs of sea, which read as stickers: the water of the disc goes,
+            # the foam stays (alpha from how light and grey a pixel is), and the disc's edge fades out
+            im0=keyed(f);W0,H0=im0.size;cw,ch=W0//4,H0//3;a=np.array(im0).astype(float);out=[]
+            yy,xx=np.mgrid[0:ch,0:cw];rr=np.hypot(xx-cw/2,yy-ch/2)/(min(cw,ch)/2);edge=np.clip((1-rr)/.35,0,1)
+            for r in range(3):
+                for c in range(4):
+                    cell=a[r*ch:(r+1)*ch,c*cw:(c+1)*cw].copy()
+                    if r>=1:
+                        lum=cell[...,:3].mean(axis=2);sat=cell[...,:3].max(axis=2)-cell[...,:3].min(axis=2)
+                        foam=np.clip((lum-95)/70,0,1)*np.clip(1-(sat-40)/120,0.25,1)
+                        dark=.55 if r==1 else .25   # the whirlpool keeps a little of its dark water, so the pull shows
+                        al=np.maximum(foam,dark*(lum<95))*edge
+                        cell[...,3]=np.minimum(cell[...,3],al*255)
+                    f2=Image.fromarray(cell.astype('uint8'),'RGBA');k=h/ch;f2=f2.resize((round(cw*k),h),Image.LANCZOS);out.append(uri(f2))
+            EXTRA[key]=out;continue
         EXTRA[key]=grid(f,cols,rows,h,kk)
 if EXTRA:
     js=open(OUT).read()+"const KYISLX="+json.dumps(EXTRA)+";(function(){if(typeof GEMI==='undefined')return;for(const k in KYISLX){GEMI.idl[k]=[];KYISLX[k].forEach((u,j)=>{const i=new Image();i.src=u;GEMI.idl[k][j]=i})}})();\n"

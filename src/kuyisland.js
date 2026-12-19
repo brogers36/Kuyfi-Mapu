@@ -72,6 +72,35 @@ function kyIslTrip(){const F=S.flags;F.ky_isl_trip={map:CUR,x:Math.round(P.x/16)
 function kyIslHome(){const F=S.flags,r=F.ky_isl_trip;if(!r)return;delete F.ky_isl_trip;persist();
   say([N('El viento salado se apaga. Abres los ojos junto al kütral, en tu tiempo.','The salt wind dies away. You open your eyes by the kütral, in your own time.')],()=>{loadMap(r.map,r.x,r.y,true);persist()})}
 
+/* ---------- the crossing's water (Dec 18, Brandon: "it looks like gliding over a painting"): the sea tile is drawn in thin
+   horizontal bands, each pushed sideways by two travelling sine waves, so the swells roll and the water breathes; a second,
+   smaller layer drifts across it at another speed; glints twinkle on the crests ---------- */
+function kySeaLayer(c,im,W,H,t,ts,sp,drift,alpha,flip){const iw=im.naturalWidth,k=iw/ts,oy=(t*sp)%ts,ox=((t*drift)%ts+ts)%ts,B=3;c.save();c.globalAlpha=alpha;
+  for(let y=0;y<H;y+=B){const sy=(((y-oy)%ts)+ts)%ts,dx=Math.sin((y+t*1.6)/19)*2.6+Math.sin((y*.6-t*.9)/7)*1.1+(flip?Math.sin(t/60)*6:0),h=Math.min(B,ts-sy);
+    for(let x=-ts+((ox+dx)%ts);x<W;x+=ts){c.drawImage(im,0,sy*k,iw,h*k,Math.round(x),y,ts,h);if(h<B)c.drawImage(im,0,0,iw,(B-h)*k,Math.round(x),y+h,ts,B-h)}}
+  c.restore()}
+function kyGlints(c,W,H,t){c.save();c.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const ph=(t*.05+i*1.37)%6.283,a=Math.max(0,Math.sin(ph))**6;if(a<.05)continue;
+  const x=(i*97+Math.floor(t/120)*31)%W,y=((i*53+t*1.1)%(H+10))-5;c.fillStyle='rgba(220,245,255,'+(a*.8).toFixed(2)+')';c.fillRect(Math.round(x),Math.round(y),a>.6?2:1,1)}c.restore()}
+/* a wall of water: the strip drawn whole into its own canvas, rippled like the sea, the gap cut out with soft ends; a shadow runs
+   in front of it and spray lifts off the crest */
+const KYWALL={cv:null,c:null};
+function kyWall(c,im,h,W,t){const hh=40,ww=hh*im.naturalWidth/im.naturalHeight,y=Math.round(h.y);
+  if(!KYWALL.cv||KYWALL.cv.width!==W*2){const [cv,cc]=mk(W*2,hh*2+8);KYWALL.cv=cv;KYWALL.c=cc}const q=KYWALL.c,cv=KYWALL.cv;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,cv.width,cv.height);q.scale(2,2);
+  const ox=(t*.9)%ww;for(let yy=0;yy<hh;yy+=2){const dx=Math.sin((yy+t*2.2)/6)*1.6,sy=yy/hh*im.naturalHeight,sh=2/hh*im.naturalHeight;for(let x=-ww+ox+dx;x<W;x+=ww)q.drawImage(im,0,sy,im.naturalWidth,sh,x,yy+4,ww,2)}
+  q.globalCompositeOperation='destination-out';const g=q.createLinearGradient(h.gx-14,0,h.gx+h.gw+14,0),f=14/(h.gw+28);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(f,'rgba(0,0,0,1)');g.addColorStop(1-f,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');
+  q.fillStyle=g;q.fillRect(h.gx-14,0,h.gw+28,hh+8);
+  // its top and bottom melt into the sea (no straight edges): the strip is a swell, not a band
+  const v=q.createLinearGradient(0,0,0,hh+8);v.addColorStop(0,'rgba(0,0,0,1)');v.addColorStop(.3,'rgba(0,0,0,0)');v.addColorStop(.68,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,1)');q.fillStyle=v;q.fillRect(0,0,W,hh+8);
+  q.globalCompositeOperation='source-over';
+  const sg=c.createLinearGradient(0,y+hh*.35,0,y+hh*.35+16);sg.addColorStop(0,'rgba(4,14,26,.45)');sg.addColorStop(1,'rgba(4,14,26,0)');c.fillStyle=sg;c.fillRect(0,y+hh*.35,h.gx,16);c.fillRect(h.gx+h.gw,y+hh*.35,W-h.gx-h.gw,16);
+  for(let x=0;x<W;x+=4){const by=Math.round(Math.sin(x/37+t/26+h.gx)*4+Math.sin(x/13-t/15)*1.2);c.drawImage(cv,x*2,0,8,cv.height,x,y-hh/2-4+by,4,hh+8)}   // the crest bends and rolls along its length
+  h.sp=h.sp||[];if(h.sp.length<40&&t%2===0)for(let k=0;k<3;k++){const x=Math.random()*W;if(x>h.gx-4&&x<h.gx+h.gw+4)continue;h.sp.push({x,y:-hh*.2+Math.random()*6,vy:-.3-Math.random()*.5,l:24})}
+  c.save();c.globalCompositeOperation='lighter';for(const p of h.sp){p.l--;p.y+=p.vy;p.vy+=.03;c.fillStyle='rgba(230,248,255,'+(p.l/24*.7).toFixed(2)+')';c.fillRect(Math.round(p.x),Math.round(y+p.y),1,1)}c.restore();h.sp=h.sp.filter(p=>p.l>0)}
+/* the wake: a V of foam behind the canoe that fades as it spreads */
+const KYWAKE=[];
+function kyWake(c,x,y,t){if(t%3===0){KYWAKE.push({x:x-5,y:y+22,vx:-.35,l:50},{x:x+5,y:y+22,vx:.35,l:50})}c.save();c.globalCompositeOperation='lighter';
+  for(const p of KYWAKE){p.l--;p.x+=p.vx;p.y+=1.1;const a=p.l/50*.55;c.fillStyle='rgba(225,245,255,'+a.toFixed(2)+')';c.fillRect(Math.round(p.x),Math.round(p.y),2,1)}c.restore();
+  for(let i=KYWAKE.length-1;i>=0;i--)if(KYWAKE[i].l<=0)KYWAKE.splice(i,1)}
 /* ---------- the crossing: a minute at sea in the wampo ---------- */
 function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundingClientRect(),W=LW,H=LH,en=S.gloss==='en';
   const ov=document.createElement('canvas');ov.width=W*2;ov.height=H*2;ov.id='kfov';
@@ -98,12 +127,12 @@ function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundi
     else if(r<.84){hz.push({k:'whirl',x:20+Math.random()*(W-40),y:-20,v:.45+k*.3,a:0})}
     else{hz.push({k:'log',x:-30,y:60+Math.random()*(H-120),vx:1+k*.8,len:34})}}
   function sea(){// the sea, rolling toward you; the island ahead grows out of the fog
-    const ST=kyA('sea_tile');if(ST){const im=ST[0],ts=256,oy=(t*1.1)%ts;for(let y=-ts+oy;y<H;y+=ts)for(let x=0;x<W;x+=ts)c.drawImage(im,x,Math.round(y),ts,ts);c.fillStyle='rgba(20,30,44,.25)';c.fillRect(0,0,W,46)}
+    const ST=kyA('sea_tile');if(ST){kySeaLayer(c,ST[0],W,H,t,256,1.1,0,1,0);kySeaLayer(c,ST[0],W,H,t+977,190,.55,.35,.33,1);kyGlints(c,W,H,t);c.fillStyle='rgba(20,30,44,.25)';c.fillRect(0,0,W,46)}
     else{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a3a4a');g.addColorStop(.25,'#1c3a52');g.addColorStop(1,'#0c2236');c.fillStyle=g;c.fillRect(0,0,W,H)}
     const k=Math.min(1,t/DUR);if(isl){const s=.18+k*.5,iw=isl.naturalWidth*s*.5,ih=isl.naturalHeight*s*.5;c.save();c.globalAlpha=.35+k*.5;c.drawImage(isl,W/2-iw/2,30-ih*.55,iw,ih);c.restore();c.fillStyle='rgba(42,58,74,'+(.55-k*.35)+')';c.fillRect(0,0,W,40)}
     if(!ST)for(let i=0;i<34;i++){const y=((i*29+t*1.1)%(H+20))-10,x=((i*71)%W)+Math.sin(t/40+i)*6,w=10+(i%5)*6;c.fillStyle='rgba(180,220,240,'+(.12+.1*((i%3)/2))+')';c.fillRect(Math.round(x),Math.round(y),w,1)}
     for(let i=0;i<60;i++){const x=(i*53+t*.3)%W,y=((i*37+t*2.6)%H);c.fillStyle='rgba(200,220,240,.25)';c.fillRect(Math.round(x),Math.round(y),1,3)}}   // rain
-  function wampo(x,y,a){const WA=kyA('wampo_'+heroLook());if(WA){const im=WA[Math.floor(t/10)%WA.length],h=64,w=h*im.naturalWidth/im.naturalHeight;c.save();c.globalAlpha=a;c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(x,y+12,18,7,0,0,6.283);c.fill();c.drawImage(im,Math.round(x-w/2),Math.round(y-h/2),w,h);c.restore();return}   // Gemini's wampo, the hero paddling from behind, when it has come
+  function wampo(x,y,a){const WA=kyA('wampo_'+heroLook());if(WA){kyWake(c,x,y,t);const im=WA[Math.floor(t/10)%WA.length],h=64,w=h*im.naturalWidth/im.naturalHeight;c.save();c.globalAlpha=a;c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(x,y+12,18,7,0,0,6.283);c.fill();c.translate(x,y);c.rotate(Math.sin(t/23)*.05+(held.left?-.08:held.right?.08:0));c.drawImage(im,Math.round(-w/2),Math.round(-h/2+Math.sin(t/17)*1.2),w,h);c.restore();return}   // Gemini's wampo, the hero paddling from behind, when it has come
     c.save();c.globalAlpha=a;c.translate(x,y);c.scale(1.5,1.5);c.translate(-x,-y);   // a little bigger than life, so it reads on the sea
 // the canoe from behind: a dugout hull, the hero paddling
     c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(x,y+10,22,6,0,0,6.283);c.fill();
@@ -122,15 +151,15 @@ function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundi
       const HZ=kyA('sea_hz');
       if(h.k==='stone'){h.t++;const u=h.t/h.T;if(u<1){c.fillStyle='rgba(0,0,0,'+(.15+u*.35)+')';c.beginPath();c.ellipse(h.x,h.y+6,4+u*12,2+u*4,0,0,6.283);c.fill();
           const sy=h.y-140*(1-u);if(HZ){const im=HZ[Math.floor(t/6)%2],z=10+u*16;c.drawImage(im,Math.round(h.x-z/2),Math.round(sy-z/2),z,z)}else{c.fillStyle='#4a463e';c.beginPath();c.arc(h.x,sy,3+u*7,0,6.283);c.fill();c.fillStyle='#7a7466';c.fillRect(Math.round(h.x-2),Math.round(sy-3),3,2)}}
-        else if(h.t<h.T+18){if(h.t===h.T){if(Math.hypot(px-h.x,py-h.y)<15)hurt();try{sfx('hit')}catch(e){}}const v=(h.t-h.T)/18;if(HZ){const im=HZ[8+Math.min(3,Math.floor(v*4))],z=44;c.drawImage(im,Math.round(h.x-z/2),Math.round(h.y-z*.7),z,z)}else{c.strokeStyle='rgba(230,245,255,'+(1-v)+')';c.lineWidth=2;c.beginPath();c.ellipse(h.x,h.y+6,8+v*14,3+v*5,0,0,6.283);c.stroke();
+        else if(h.t<h.T+18){if(h.t===h.T){if(Math.hypot(px-h.x,py-h.y)<15)hurt();try{sfx('hit')}catch(e){}}const v=(h.t-h.T)/18;if(HZ){const im=HZ[8+Math.min(3,Math.floor(v*4))],z=40+v*14;c.save();c.globalAlpha=1-v*.5;c.drawImage(im,Math.round(h.x-z/2),Math.round(h.y-z*.62),z,z);c.restore();c.strokeStyle='rgba(225,245,255,'+(.5*(1-v))+')';c.lineWidth=1;c.beginPath();c.ellipse(h.x,h.y+4,8+v*22,3+v*8,0,0,6.283);c.stroke()}else{c.strokeStyle='rgba(230,245,255,'+(1-v)+')';c.lineWidth=2;c.beginPath();c.ellipse(h.x,h.y+6,8+v*14,3+v*5,0,0,6.283);c.stroke();
           for(let i=0;i<6;i++){c.fillStyle='rgba(220,240,255,'+(1-v)+')';c.fillRect(Math.round(h.x+Math.cos(i)*v*14),Math.round(h.y-v*18+Math.sin(i*2)*4+v*v*20),2,2)}}}else h.dead=1}
-      else if(h.k==='wall'&&kyA('sea_wall')){h.y+=h.v;const y=Math.round(h.y),im=kyA('sea_wall')[0],hh=26,ww=hh*im.naturalWidth/im.naturalHeight,ox=(t*.8)%ww;c.save();c.beginPath();c.rect(0,y-hh,h.gx,hh*2);c.rect(h.gx+h.gw,y-hh,W-h.gx-h.gw,hh*2);c.clip();for(let x=-ww+ox;x<W;x+=ww)c.drawImage(im,Math.round(x),y-hh/2,ww,hh);c.restore();
+      else if(h.k==='wall'&&kyA('sea_wall')){h.y+=h.v;kyWall(c,kyA('sea_wall')[0],h,W,t);
         if(Math.abs(py-h.y)<8&&(px<h.gx+4||px>h.gx+h.gw-4))hurt();if(h.y>H+20)h.dead=1}
       else if(h.k==='wall'){h.y+=h.v;const y=Math.round(h.y);c.fillStyle='rgba(30,90,130,.9)';c.fillRect(0,y-6,h.gx,12);c.fillRect(h.gx+h.gw,y-6,W-h.gx-h.gw,12);
         c.fillStyle='rgba(230,245,255,.9)';for(let x=0;x<W;x+=3){if(x>h.gx&&x<h.gx+h.gw)continue;c.fillRect(x,y-7+Math.round(Math.sin(x/5+t/4)*1.5),3,2)}
         if(Math.abs(py-h.y)<8&&(px<h.gx+4||px>h.gx+h.gw-4))hurt();if(h.y>H+20)h.dead=1}
       else if(h.k==='whirl'){h.y+=h.v;h.a+=.12;const ax=h.x-px,ay=h.y-py,d=Math.hypot(ax,ay);if(d<60&&d>1){px+=ax/d*.55;py+=ay/d*.4}
-        if(HZ){const im=HZ[4+Math.floor(t/7)%4],z=50;c.drawImage(im,Math.round(h.x-z/2),Math.round(h.y-z/2),z,z)}else{
+        if(HZ){const im=HZ[4+Math.floor(t/7)%4],z=54;c.save();c.translate(h.x,h.y);c.rotate(h.a*.6);c.scale(1,.8);c.drawImage(im,-z/2,-z/2,z,z);c.restore()}else{
         c.save();c.translate(h.x,h.y);for(let r=4;r<22;r+=4){c.strokeStyle='rgba(180,220,240,'+(.6-r/40)+')';c.lineWidth=1.5;c.beginPath();c.arc(0,0,r,h.a+r*.3,h.a+r*.3+4);c.stroke()}c.restore()}
         if(d<9)hurt();if(h.y>H+30)h.dead=1}
       else{h.x+=h.vx;c.save();c.translate(h.x,h.y);c.rotate(Math.sin(t/20+h.y)*.1);if(HZ){const im=HZ[2+Math.floor(t/15)%2],z=h.len*1.4;c.drawImage(im,-z/2,-z/2,z,z)}else{c.fillStyle='#3a2414';c.fillRect(-h.len/2,-3,h.len,6);c.fillStyle='#6a4428';c.fillRect(-h.len/2+1,-2,h.len-2,2)}c.restore();
