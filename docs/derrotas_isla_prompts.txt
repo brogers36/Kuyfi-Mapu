@@ -1,0 +1,133 @@
+def_ngoyisl.png · Kuyfi Mongelechi Wapi sinks back into the sea · attach kuyfi_mongelechi_wapi.png, format_example_def_mangin.png, bg_isl.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures exactly in style: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw the DEFEAT of the giant creature in the attached picture (kuyfi_mongelechi_wapi.png): an ancient living island of stone, a huge turtle-like beast with a whole island on its back (mountain, trees, waterfalls, ruined stone columns) and glowing blue eyes, standing in the sea. It has lost the battle and sinks slowly back into the sea, going back to sleep.
+
+A 2 × 2 grid of four equal cells on a 1024 × 1024 image, read like a book (top left, top right, bottom left, bottom right). Same layout as the attached format example (format_example_def_mangin.png): one picture per cell, the creature at the SAME SIZE and the SAME PLACE in every cell, and the WATERLINE at the SAME HEIGHT in every cell (a straight horizontal line about 80% down each cell). The creature faces RIGHT, exactly as in the attached picture.
+  Frame 1 (struck): the whole creature as in the attached picture, its head thrown back roaring, eyes blazing bright blue-white, bright cracks of light running across its stone shell, a few rocks breaking off its back.
+  Frame 2 (sinking): it has sunk to its chest: the sea is now up to its shoulders, its claws are under water, the eyes still glowing but weaker, rocks and earth sliding off its back into the sea, the waterfalls on its back pouring hard, big white foam where the water meets its body.
+  Frame 3 (going under): only the top of its head and its back with the island stay above the water; the eyes are half closed, a dim blue; a wide ring of churning white foam around it; a couple of trees leaning.
+  Frame 4 (asleep): only the island is left above the sea: the mountain, the trees, the ruined columns and the waterfalls, calm, as an ordinary small island; at the waterline in front, the closed eye of the creature can just be seen as a stony ridge; a thin ring of white foam around it; no glow anywhere.
+Draw ONLY what is above the waterline, plus a band of white foam ON the waterline. Everything below the waterline is flat magenta (the game draws the sea). Do not draw the sky.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no labels, no cell borders, no grid lines, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+ko_millaray.png · Millaray falls in battle · attach battle_millaray.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures exactly in style: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+STRICT RULES (do not change these): keep the character exactly as in the attached sheet: the same face, hair, headband, clothes, colours, jewellery and proportions. Do not redesign, restyle, age or recolour anything. Do not add weapons, blood, wounds or tears in the clothes. If the character holds something in the attached sheet (Llanka's spear), it drops from the hand in frame 2 and lies on the ground beside them. Jewellery worn on the chest (the silver trapelakucha) stays on the FRONT of the chest in every frame, never on the back.
+
+Draw the battle DEFEAT of Millaray, a girl, the character of the attached battle sheet (battle_millaray.png): a row of four poses facing LEFT. Draw a new sheet in exactly the same format: ONE ROW of four equal cells, the image as wide and as tall as the attached sheet, the character at the SAME pixel size and standing on the SAME ground line as in the attached sheet, facing LEFT (toward the enemy) in every frame.
+  Frame 1 (hit hard): the same hurt pose as the 4th cell of the attached sheet, but staggering one step back, knees buckling, eyes shut.
+  Frame 2 (down on one knee): one knee on the ground, one hand on the ground in front, head hanging, exhausted.
+  Frame 3 (falling): falling forward (toward the left), both hands reaching for the ground, the body almost flat.
+  Frame 4 (fallen): lying on the ground face down, stretched out toward the left, arms forward, eyes closed, still. The body lies on the same ground line as the feet in frame 1. A small puff of dust is fine.
+Do not show the character lying on their back. Each frame stays inside its own cell.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no labels, no cell borders, no grid lines, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+ko_llanka.png · Llanka falls in battle · attach battle_llanka.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures exactly in style: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+STRICT RULES (do not change these): keep the character exactly as in the attached sheet: the same face, hair, headband, clothes, colours, jewellery and proportions. Do not redesign, restyle, age or recolour anything. Do not add weapons, blood, wounds or tears in the clothes. If the character holds something in the attached sheet (Llanka's spear), it drops from the hand in frame 2 and lies on the ground beside them. Jewellery worn on the chest (the silver trapelakucha) stays on the FRONT of the chest in every frame, never on the back.
+
+Draw the battle DEFEAT of Llanka, a boy, the character of the attached battle sheet (battle_llanka.png): a row of four poses facing LEFT. Draw a new sheet in exactly the same format: ONE ROW of four equal cells, the image as wide and as tall as the attached sheet, the character at the SAME pixel size and standing on the SAME ground line as in the attached sheet, facing LEFT (toward the enemy) in every frame.
+  Frame 1 (hit hard): the same hurt pose as the 4th cell of the attached sheet, but staggering one step back, knees buckling, eyes shut.
+  Frame 2 (down on one knee): one knee on the ground, one hand on the ground in front, head hanging, exhausted.
+  Frame 3 (falling): falling forward (toward the left), both hands reaching for the ground, the body almost flat.
+  Frame 4 (fallen): lying on the ground face down, stretched out toward the left, arms forward, eyes closed, still. The body lies on the same ground line as the feet in frame 1. A small puff of dust is fine.
+Do not show the character lying on their back. Each frame stays inside its own cell.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no labels, no cell borders, no grid lines, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+ko_ayelen.png · Ayelen falls in battle · attach battle_ayelen.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures exactly in style: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+STRICT RULES (do not change these): keep the character exactly as in the attached sheet: the same face, hair, headband, clothes, colours, jewellery and proportions. Do not redesign, restyle, age or recolour anything. Do not add weapons, blood, wounds or tears in the clothes. If the character holds something in the attached sheet (Llanka's spear), it drops from the hand in frame 2 and lies on the ground beside them. Jewellery worn on the chest (the silver trapelakucha) stays on the FRONT of the chest in every frame, never on the back.
+
+Draw the battle DEFEAT of Ayelen, a girl (her clothes are BLACK, as in her sheet; keep them black), the character of the attached battle sheet (battle_ayelen.png): a row of four poses facing LEFT. Draw a new sheet in exactly the same format: ONE ROW of four equal cells, the image as wide and as tall as the attached sheet, the character at the SAME pixel size and standing on the SAME ground line as in the attached sheet, facing LEFT (toward the enemy) in every frame.
+  Frame 1 (hit hard): the same hurt pose as the 4th cell of the attached sheet, but staggering one step back, knees buckling, eyes shut.
+  Frame 2 (down on one knee): one knee on the ground, one hand on the ground in front, head hanging, exhausted.
+  Frame 3 (falling): falling forward (toward the left), both hands reaching for the ground, the body almost flat.
+  Frame 4 (fallen): lying on the ground face down, stretched out toward the left, arms forward, eyes closed, still. The body lies on the same ground line as the feet in frame 1. A small puff of dust is fine.
+Do not show the character lying on their back. Each frame stays inside its own cell.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no labels, no cell borders, no grid lines, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+ko_kallfurungi.png · Kallfürüngi falls in battle · attach battle_kallfurungi.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures exactly in style: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+STRICT RULES (do not change these): keep the character exactly as in the attached sheet: the same face, hair, headband, clothes, colours, jewellery and proportions. Do not redesign, restyle, age or recolour anything. Do not add weapons, blood, wounds or tears in the clothes. If the character holds something in the attached sheet (Llanka's spear), it drops from the hand in frame 2 and lies on the ground beside them. Jewellery worn on the chest (the silver trapelakucha) stays on the FRONT of the chest in every frame, never on the back.
+
+Draw the battle DEFEAT of Kallfürüngi, a boy, the character of the attached battle sheet (battle_kallfurungi.png): a row of four poses facing LEFT. Draw a new sheet in exactly the same format: ONE ROW of four equal cells, the image as wide and as tall as the attached sheet, the character at the SAME pixel size and standing on the SAME ground line as in the attached sheet, facing LEFT (toward the enemy) in every frame.
+  Frame 1 (hit hard): the same hurt pose as the 4th cell of the attached sheet, but staggering one step back, knees buckling, eyes shut.
+  Frame 2 (down on one knee): one knee on the ground, one hand on the ground in front, head hanging, exhausted.
+  Frame 3 (falling): falling forward (toward the left), both hands reaching for the ground, the body almost flat.
+  Frame 4 (fallen): lying on the ground face down, stretched out toward the left, arms forward, eyes closed, still. The body lies on the same ground line as the feet in frame 1. A small puff of dust is fine.
+Do not show the character lying on their back. Each frame stays inside its own cell.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no labels, no cell borders, no grid lines, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+ko_lienkura.png · Lienkura falls in battle · attach battle_lienkura.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures exactly in style: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+STRICT RULES (do not change these): keep the character exactly as in the attached sheet: the same face, hair, headband, clothes, colours, jewellery and proportions. Do not redesign, restyle, age or recolour anything. Do not add weapons, blood, wounds or tears in the clothes. If the character holds something in the attached sheet (Llanka's spear), it drops from the hand in frame 2 and lies on the ground beside them. Jewellery worn on the chest (the silver trapelakucha) stays on the FRONT of the chest in every frame, never on the back.
+
+Draw the battle DEFEAT of Lienkura, a girl (light-blue küpam and cloak, as in her sheet), the character of the attached battle sheet (battle_lienkura.png): a row of four poses facing LEFT. Draw a new sheet in exactly the same format: ONE ROW of four equal cells, the image as wide and as tall as the attached sheet, the character at the SAME pixel size and standing on the SAME ground line as in the attached sheet, facing LEFT (toward the enemy) in every frame.
+  Frame 1 (hit hard): the same hurt pose as the 4th cell of the attached sheet, but staggering one step back, knees buckling, eyes shut.
+  Frame 2 (down on one knee): one knee on the ground, one hand on the ground in front, head hanging, exhausted.
+  Frame 3 (falling): falling forward (toward the left), both hands reaching for the ground, the body almost flat.
+  Frame 4 (fallen): lying on the ground face down, stretched out toward the left, arms forward, eyes closed, still. The body lies on the same ground line as the feet in frame 1. A small puff of dust is fine.
+Do not show the character lying on their back. Each frame stays inside its own cell.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no labels, no cell borders, no grid lines, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+ko_liwen.png · Liwen falls in battle · attach battle_liwen.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures exactly in style: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+STRICT RULES (do not change these): keep the character exactly as in the attached sheet: the same face, hair, headband, clothes, colours, jewellery and proportions. Do not redesign, restyle, age or recolour anything. Do not add weapons, blood, wounds or tears in the clothes. If the character holds something in the attached sheet (Llanka's spear), it drops from the hand in frame 2 and lies on the ground beside them. Jewellery worn on the chest (the silver trapelakucha) stays on the FRONT of the chest in every frame, never on the back.
+
+Draw the battle DEFEAT of Liwen, a girl (black dress with teal bands, teal headband, two braids, as in her sheet), the character of the attached battle sheet (battle_liwen.png): a row of four poses facing LEFT. Draw a new sheet in exactly the same format: ONE ROW of four equal cells, the image as wide and as tall as the attached sheet, the character at the SAME pixel size and standing on the SAME ground line as in the attached sheet, facing LEFT (toward the enemy) in every frame.
+  Frame 1 (hit hard): the same hurt pose as the 4th cell of the attached sheet, but staggering one step back, knees buckling, eyes shut.
+  Frame 2 (down on one knee): one knee on the ground, one hand on the ground in front, head hanging, exhausted.
+  Frame 3 (falling): falling forward (toward the left), both hands reaching for the ground, the body almost flat.
+  Frame 4 (fallen): lying on the ground face down, stretched out toward the left, arms forward, eyes closed, still. The body lies on the same ground line as the feet in frame 1. A small puff of dust is fine.
+Do not show the character lying on their back. Each frame stays inside its own cell.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no labels, no cell borders, no grid lines, no shadows on the background. Nothing touches the image edge or crosses into another cell.
+
+==========
+
+ko_wampo.png · the wampo capsizes · attach wampo_b.png, fx_rew.png, bg_isl.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached pictures exactly in style: dark one-pixel outlines, cel shading with two or three tones per colour lit from the top left, saturated colours. No anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw the wampo of the attached picture (wampo_b.png: a Mapuche dugout canoe carved from one tree trunk, seen from the SIDE at water level, bow to the LEFT) CAPSIZING in a stormy sea after being hit by a giant wave (the attached wave: fx_rew.png). The canoe is EMPTY (the game draws the people falling out).
+
+A row of four equal cells on a 2048 × 512 image, read left to right. The canoe is the SAME SIZE as in the attached picture in every cell, centred, and the WATERLINE is at the SAME HEIGHT in every cell (about 75% down).
+  Frame 1: the canoe tipping: its near side dipping under, the far side rising, a burst of white spray along the hull.
+  Frame 2: the canoe on its side, its open inside facing the viewer, a tall crown of white water breaking over it.
+  Frame 3: the canoe upside down, the dark rounded hull up, half under water, foam and drops falling around it.
+  Frame 4: only the tip of the hull and the bow showing above the water, sinking, a ring of white foam and a few bubbles.
+Draw ONLY what is above the waterline, plus a band of white foam ON the waterline. Everything below the waterline is flat magenta (the game draws the sea).
+
+BACKGROUND: flat solid #FF00FF magenta everywhere outside the drawing. No text, no numbers, no labels, no cell borders, no grid lines, no shadows on the background. Nothing touches the image edge or crosses into another cell.
