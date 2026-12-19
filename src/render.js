@@ -351,6 +351,7 @@ function renderMap(){
   if(CUR==='rupu'){for(let k=0;k<7;k++){const fx=-cx+Math.round(Math.sin(frame/60+k)*6)+6,fy=k*30+((frame/3+k*17)%30)-cy+VY;for(const [rr,al] of [[26,.18],[16,.22],[9,.25]])ell(c,fx,fy,rr,rr*.7,'rgba(200,200,212,'+al+')')}}
   if(M.bg==='forest'){c.fillStyle=awake(M.region)?'rgba(255,240,160,.06)':'rgba(10,30,20,.3)';c.fillRect(0,VY,LW,VH)}
   if(M.bg==='lagoon'){c.fillStyle=S.flags.ngen?'rgba(120,200,255,.08)':'rgba(60,30,90,.22)';c.fillRect(0,VY,LW,VH)}
+  if(typeof kySparkles==='function')kySparkles(c,cx,cy);   // hidden quest items twinkle above the trees
   if(typeof kchDraw==='function')kchDraw(c,cx,cy);   // the afeluwuchi choñchoñ flies: drawn above the trees
   atmos(c);
   if(CT)ctLight(c,glows);

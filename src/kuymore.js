@@ -99,12 +99,25 @@ function kqWenteTalk(){const F=S.flags,lien=kqIsLien(),W='Papay Wentelao';
     N('Lo pone en una radio vieja de la ventana. La voz de su ñuke sale a pedazos: al final de cada frase hay un silbido gris, como niebla. El olvido se comió las terminaciones.','She puts it in an old radio in the window. Her ñuke\'s voice comes out in pieces: at the end of each sentence there is a grey hiss, like fog. The forgetting has eaten the endings.'),
     N('«Tú sabes las terminaciones. Dímelas, y las vuelvo a grabar encima.»','"You know the endings. Tell them to me, and I will record them back over it."')],ask)}
 /* the cassette: in a bundle among the trees at the bottom right of the sea road */
-kpTile('kp_rupu',28,11,'C');MAPS.kp_rupu.chests=MAPS.kp_rupu.chests||{};MAPS.kp_rupu.chests['28,11']='kq_tape';
+kpTile('kp_rupu',26,11,'C');MAPS.kp_rupu.chests=MAPS.kp_rupu.chests||{};MAPS.kp_rupu.chests['26,11']='kq_tape';   // Dec 19: two tiles left of the corner, so the screen's corner button does not cover it
 {const _oc=openChest;openChest=function(x,y,what){
   if(what!=='kq_tape')return _oc.apply(this,arguments);
   if(!S.flags.kq_tape_ask)return say([N('Entre las raíces hay un casete viejo, con una etiqueta escrita a mano: «Ñuke». No es tuyo. Lo dejas donde está.','Among the roots is an old cassette with a handwritten label: "Ñuke". It is not yours. You leave it where it is.')]);
   setTileFlag(x,y);S.flags.kq_tape=1;persist();sfx('pick');
   return say([L('','Kasete','Un casete con una etiqueta escrita a mano: «Ñuke». La cinta está entera. Llévaselo a la papay Wentelao.','A cassette with a handwritten label: "Ñuke". The tape is whole. Take it back to Papay Wentelao.')])}}
+/* Dec 19 (Brandon: "the item doesn't appear where she says it should. Maybe make it sparkle"): the tree canopy hides the bundle,
+   so once Wentelao has asked, the cassette shows above the trees with a twinkle until you pick it up. Same for any other hidden quest item listed in KY_SPARK. */
+const KY_SPARK=[{map:'kp_rupu',x:26,y:11,on:F=>F.kq_tape_ask&&!F.kq_tape,icon:'tape'}];
+function kySparkles(c,cx,cy){if(!S||!M)return;const F=S.flags||{};
+  for(const k of KY_SPARK){if(k.map!==CUR||!k.on(F))continue;
+    const px=k.x*T+8-cx,py=k.y*T+8-cy+VY,t=frame/60,bob=Math.round(Math.sin(t*2.4)*1.5);
+    c.save();const g=c.createRadialGradient(px,py+bob,1,px,py+bob,14);g.addColorStop(0,'rgba(255,240,170,'+(.45+.2*Math.sin(t*3))+')');g.addColorStop(1,'rgba(255,240,170,0)');
+    c.fillStyle=g;c.fillRect(px-14,py-14+bob,28,28);
+    if(k.icon==='tape'){const x=Math.round(px-5),y=Math.round(py-3+bob);   // a little cassette: case, label, two reels
+      c.fillStyle='#1c1a20';c.fillRect(x,y,11,7);c.fillStyle='#e8dcc0';c.fillRect(x+1,y+1,9,2);c.fillStyle='#8a8478';c.fillRect(x+2,y+4,2,2);c.fillRect(x+7,y+4,2,2)}
+    for(let i=0;i<3;i++){const a=t*1.3+i*2.09,ph=(Math.sin(t*4+i*1.7)+1)/2,r=9+3*Math.sin(t+i),sx=Math.round(px+Math.cos(a)*r),sy=Math.round(py+bob+Math.sin(a)*r*.7),L2=1+Math.round(ph*2);
+      c.globalAlpha=.35+.65*ph;c.fillStyle='#fff8d8';c.fillRect(sx-L2,sy,L2*2+1,1);c.fillRect(sx,sy-L2,1,L2*2+1)}
+    c.restore()}}
 MAPS.kp_lof.ents.push({id:'kq_wente',kind:'npc',look:'wentelao',fem:1,x:6,y:11,dir:'down',fixed:1,talk:()=>kqWenteTalk(),bub:['Tañi kasete...','Mari mari.']});
 
 /* ============================================================

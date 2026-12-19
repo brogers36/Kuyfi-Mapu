@@ -170,3 +170,6 @@ Brandon: "all party members should have turns which the player can control. Each
 - Wiñochillkatun now reviews Kuyfi itself: missed questions first, then the stones you have opened, the season teachers you have finished, and short Mapudungun lines you have heard at least twice («¿Qué quiere decir?»), plus one word to build. Kewün's question pool is only used if Kuyfi's is still thin.
 - Misses now also come from Kuyfi's three-option questions (kyAsk3) and the season teachers.
 - Master menu: «Llamar al afeluwuchi choñchoñ (prueba)».
+
+## Dec 19: Wentelao's cassette was hidden
+- The bundle on the sea road (kp_rupu) was under the tree canopy, at the corner where the fullscreen button also covers it. Moved two tiles left (26,11) and, once Wentelao has asked, a small cassette twinkles above the trees until you pick it up (kySparkles in src/kuymore.js; KY_SPARK can list other hidden quest items).
