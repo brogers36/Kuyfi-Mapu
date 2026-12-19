@@ -141,3 +141,15 @@ Left for Brandon: eddy before -a- is taught (13), the thin post-game (14), the M
 - The painted wake now follows the water, not the canoe (Brandon: "it needs to bend and follow correct physics"): it is laid in thin rows, each placed where the stern was when that water was churned and carried down at the sea's speed since, rows stretched to meet so it never tears, and older water's path smoothed over more neighbours, so steering leaves a curving, snaking trail.
 - «Kutrantunge! ¡Enférmate!» opening boss fights (Brandon: Liwen and the kuku kept saying it): the lesson is taught once; it no longer plays if the word is already known, and in the master every checkpoint after Pukem's lof starts knowing kutrantu-.
 - The last card's waking («Abres los ojos. Nieve.») is now a subtitle in Mapudungun, «Neperkeymi. Pire...», with its gloss under it.
+
+## Dec 18 (night): every party member has a turn (src/kuyturns.js)
+Brandon: "all party members should have turns which the player can control. Each party member should have a different arsenal that somewhat can overlap." This reverses the Dec 13 one-word-a-round. His choices: a round goes hero → Liwen (or the kuku) → Nawel → wekufü, and a joint Trawün word uses everyone's turn in it; the drafted lanes; one shared newen; the big wekufü get used to a root counting every member's uses.
+- Hero: Dungun (every root, -kil-), Trawün, Newen (Wiño, Kürüf, Lawentun), Wewpin, Chemkün, Lef.
+- Liwen: Ütrüftun, Dungun (amutu-, kutrantu-), Ülkantun, -pe · Mütrümün, Kimün, Wewpin, Chemkün.
+- Nawel: Pengenge, Dungun (trana-, trafo-), -a- · Femayu, Wewpin, Chemkün.
+- Kuku: Ülkantun (heals you; you keep covering her), Chemkün.
+- A member's powers go back to the hero when that member is not in the fight (alone you keep -pe and Kimün; without Nawel, -a-).
+- -nge (Liwen does it), -yu and -iñ use the partners' turns; a frozen Liwen loses her turn with a line saying so.
+- Repetition: each use of a root counts (two members saying amutu- in one round is two); a round without it, or another root, resets.
+- The first time a partner's turn comes, one narration line explains the turns. The first-fight tutorial (kytut) keeps its own guided flow. «?» explains the lanes.
+- Not re-run: the battle bots (bot3.js) still play the old one-word rounds; balance has not been re-checked for two or three actions a round.
