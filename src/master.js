@@ -210,3 +210,6 @@ function mPerfShow(){const t=mPerfText(),o=document.createElement('div');o.style
   btn(LANG==='en'?'Close':'Cerrar',()=>o.remove());
   ['touchstart','pointerdown','mousedown','keydown'].forEach(ev=>o.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
   o.appendChild(ta);o.appendChild(row);document.body.appendChild(o)}
+/* Dec 18 (Brandon: "for the master copy give the player unlimited murke and mate"): both are topped back up to 99 four times a
+   second, so using one never runs them out. Master copy only (this file is not in the player build). */
+setInterval(()=>{try{if(typeof S!=='undefined'&&S&&S.items){if((S.items.murke||0)<99)S.items.murke=99;if((S.items.mate||0)<99)S.items.mate=99}}catch(e){}},250);

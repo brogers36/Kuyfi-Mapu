@@ -110,3 +110,13 @@ Left for Brandon: eddy before -a- is taught (13), the thin post-game (14), the M
 - **The call.** The first quiet moment on any map after the 14th secret boss (not at Lafken rüpü itself), the ground shakes, the island roars, and a whirl of time opens above you; stepping in takes you to today's Lafken rüpü beside the wampo, with the way back kept. "Ahora no" closes it; the fisher and the past kütral still work. (F.ky_isl_called)
 - Fixed: the return point of a trip through the kütral was saved wrong (tile ÷16), and the temporal map's "you are here" marker had the same error.
 - The giant-wave frames no longer show pink at the crests (magenta key bleeding through the resize).
+
+## Dec 18 (later): the living island, round 3
+- Heroes in the wampo smaller again (hero 0.6, Liwen 0.3 of her frame, side by side at the same size); the island is now about fourteen times their height.
+- After the crossing the screen stays at sea (its own canvas over the map, under the dialogue) until the first blow; the "Remar por el camino que ya conoces" route and the master checkpoint use the same sea scene.
+- Liwen's dialogue portrait: she had no WHOLOOK entry, so her lines showed the last villager's face (a chachay). Now her own face, from her 2x walk art.
+- The island's health bar, name and tags sit on the right under the party panel (the bar under its feet was hidden by the swell).
+- The island calls «Fütrake rew» itself every 7th round: a first wave (hit ×1.25, Liwen −20%), then the waves pound the wampo each round it lasts (−5% life, Liwen −10%). Calling any weather of your own takes the sea back. Its waves do not get the player's ×0.75 damage shield.
+- Battle theme rewritten in the game's metal style (like the Santiago bosses): two distorted, detuned chugging saw guitars on root and fifth, distorted square lead on the same melody, triangle bass, double-kick drums with a crash each bar.
+- Master copy only: mürke and mate are topped up to 99 four times a second.
+- Not re-balanced with the bot: the master's unlimited mürke and mate would make a bot run meaningless; the new waves make the fight harder.

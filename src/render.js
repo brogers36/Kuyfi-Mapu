@@ -840,6 +840,7 @@ function renderBattle(){
     const bw=Math.max(32,Math.min(76,sz*.8)),bx=Math.round(cx-bw/2),by=/^llufu/.test(e.t)?Math.max(bse+4,Math.max(4,bse-cvs.height+4)+cvs.height-1):bse+4;   // a boss taller than the stage keeps its bar below its feet
     const col=!tall&&!ET[e.t].boss&&(bossI<0?n>1:others.length>1)&&!(fi>=0&&bossI<0&&!grd.length);
     const bw2=col?28:bw,bx2=col?Math.round(cx+sz/2+6):bx,by2=col?bse-10:by;
+    if(e.t==='ngoyisl')return;   // the living island's bar, name and tags are drawn at the top of the screen, over the sea (src/kuyisland.js kyIslBar)
     if(!window.FILM&&!inDef){R(c,bx2-1,by2-1,bw2+2,5,'#181018');R(c,bx2,by2,bw2,3,'#4a1a1f');R(c,bx2,by2,Math.max(0,Math.round(bw2*e.hp/e.max)),3,'#f07028');R(c,bx2,by2,Math.max(0,Math.round(bw2*e.hp/e.max)),1,'#ffb070');}
     if(!window.FILM&&!inDef){if(col)rmLab(e,e.label,bx2,by2-3,e.label.length>11?9:12,'left',cx);else{const crowd=!!(B.pt&&S.flags&&S.flags.ky_open&&B.en.filter(x=>!x.dead).length>=3),lab=crowd?e.label.replace(' wekufü',''):e.label;rmLab(e,lab,cx,by2+13,crowd?11:13,'center',cx)}}   /* Dec 12: in a crowd, short names on two levels */
     if(!window.FILM&&!inDef&&typeof kyEnemyTags==='function')kyEnemyTags(e,col?bx2:cx,col?by2+10:by2+24,col);
@@ -848,7 +849,7 @@ function renderBattle(){
   });
   rmLabFlush();   /* Dec 17: the names laid out together, so none covers another */
   if(!B.ngenA){
-    const hsc=B.crownHead?1.3:B.kyIsl?1.05:2,hb=0,HB=B.kyIsl?146:138;   /* Dec 18: small in the wampo against the island (src/kuyisland.js) */   // where the feet stand (the last battle's paintings are raised so her shoulder is here)   // feet stay planted (no idle bob); Dec 16: small on the giant's shoulder in the last battle
+    const hsc=B.crownHead?1.3:B.kyIsl?.6:2,hb=0,HB=B.kyIsl?146:138;   /* Dec 18: small in the wampo against the island (src/kuyisland.js) */   // where the feet stand (the last battle's paintings are raised so her shoulder is here)   // feet stay planted (no idle bob); Dec 16: small on the giant's shoulder in the last battle
     let hx=LW-52,hfr=0;
     if(B.heroA>0){B.heroA--;const ph=Math.sin((16-B.heroA)/16*Math.PI);hx-=Math.round(ph*16);hfr=B.flash>0?1:2}   // Dec 15: the lunge holds the strike pose (the call pose with the flash of a word of power), instead of flickering through all four
     if(B.intro>0)hx+=Math.round(B.intro*1.2);

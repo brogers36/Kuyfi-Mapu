@@ -40,10 +40,18 @@ if(typeof KY_WP!=='undefined'&&typeof WP==='function')KY_WP.ngoyisl=WP('Kom ngoy
   const lead=j(['D5 - - - F5 - A5 - G5 - F5 - E5 - F5 -','D5 - - - A#4 - D5 - F5 - - - E5 - D5 -','C5 - - - E5 - G5 - C6 - A#5 - A5 - G5 -','A5 - - - - - G#5 - A5 - - - E5 - C#5 -',
     'A#5 - A5 - G5 - A5 - A#5 - - - A5 - G5 -','F5 - E5 - F5 - A5 - D6 - - - C6 - A#5 -','A#5 - - - A5 - G5 - F5 - G5 - A5 - A#5 -','C#6 - - - - - - - E6 - - - C#6 - A5 -']);
   const drA='k . h . s . h k k . h . s . h h',drB='k . k . s . k k k . k . s s s s';
-  SONGS.kyIsl=mkSong({bpm:172,loop:1,ch:[{w:'sawtooth',v:.11,t:bass},{w:'square',v:.032,t:arp},{w:'sine',v:.07,t:pad},{w:'square',v:.075,t:lead},{w:'triangle',v:.16,t:lead},
-    {d:1,v:.65,t:j([rep(drA,4),rep(drB,4)].map(x=>x))},{d:1,v:.22,t:rep('h h h h h h h h h h h h h h h h',8)}]});
+  /* Dec 18 (Brandon: "make the battle music more metal", like the game's other metal fights, audio.js stgoBoss1-3): two distorted,
+     detuned saw guitars chugging sixteenths on the root and its fifth (palm-muted rests in between), a distorted square lead on the
+     same melody, a triangle bass, and double-kick drums with a crash at each bar */
+  const R2={D:'D2',Bb:'A#1',C:'C2',A:'A1',G:'G1'},F2={D:'A2',Bb:'F2',C:'G2',A:'E2',G:'D2'},CHUG='a a . a a . a a a . a a b b a a';
+  const gt=m=>j(PROG.map(r=>CHUG.replace(/a/g,m[r]).replace(/b/g,m[r].replace(/\d/,d=>String(+d+1))))),
+    bass2=j(PROG.map(r=>rep(R2[r],2)+' . '+R2[r]+' '+rep(R2[r],2)+' . '+R2[r]+' '+rep(R2[r],4)+' '+rep(R2[r],4)));
+  const dA='c k s k k k s k k k s k k k s k',dB='k k s k k k s k k k s k s s s s',dC='c s k s k s k s k s k s k s k s',dD='k s k s k s k s k k s k s s s s';
+  SONGS.kyIsl=mkSong({bpm:172,loop:1,ch:[{w:'sawtooth',v:.11,dist:2,det:9,t:gt(R2)},{w:'sawtooth',v:.07,dist:2,det:-7,t:gt(F2)},
+    {w:'square',v:.06,dist:1,t:lead},{w:'triangle',v:.42,t:bass2},{w:'sine',v:.04,t:pad},
+    {d:1,v:.64,t:j([dA,dB,dA,dB,dC,dD,dC,dD])},{d:1,v:.26,t:rep('h . h . h . h . h . h . h . h .',8)}]});
   }
-  for(const n of ['kySea','kyIsl'])for(const c of SONGS[n].ch)c.v=Math.min(.9,c.v*2.3)}
+  for(const n of ['kySea'])for(const c of SONGS[n].ch)c.v=Math.min(.9,c.v*2.3)}
 
 /* ---------- getting there ---------- */
 {const f0=typeof KQM!=='undefined'?KQM.kp_fisher:null;if(typeof KQM!=='undefined')KQM.kp_fisher=F=>(kyIslOpen(F)&&!F.ky_isl_won)||!!(f0&&f0(F))}
@@ -59,7 +67,7 @@ function kyIslOffer(fromPast){const F=S.flags,en=S.gloss==='en',first=!F.ky_isl_
     :[N('El pescador te señala el wampo en la orilla. Al fondo, en el mar gris, la isla respira.','The fisher points to the wampo on the shore. Far out on the grey sea, the island breathes.')]),
     ()=>choose({m:'Wampo',es:'¿Sales al mar? (vida '+S.hp+'/'+maxHP()+')',en:'Do you go out to sea? (life '+S.hp+'/'+maxHP()+')'},
       [{m:en?'Get in the wampo':'Subir al wampo',g:en?'a minute at sea, then the island':'un minuto en el mar, y luego la isla',v:'go'}].concat(F.ky_isl_crossed?[{m:en?'Row the way you know':'Remar por el camino que ya conoces',g:en?'no crossing: straight to the island, with the life you have':'sin la travesía: directo a la isla, con la vida que tienes',v:'fast'}]:[]).concat([{m:en?'Not yet':'Todavía no',g:en?'get ready first':'prepararse antes',v:'x'}]),
-      v=>{if(v==='fast')return kyIslFight();if(v!=='go')return back();kySeaRun(r=>{if(r.won){F.ky_isl_crossed=1;persist();return setTimeout(kyIslFight,300)}
+      v=>{if(v==='fast')return kyIslFight();if(v!=='go')return back();kySeaRun(r=>{if(r.won){F.ky_isl_crossed=1;persist();KYARR.on=1;return setTimeout(kyIslFight,300)}
         loadMap('kp_rupu',5,4,true);say([N('El mar te devuelve a la orilla, empapado y sin fuerzas. El pescador te ayuda a sacar el wampo del agua.','The sea throws you back to the shore, soaked and spent. The fisher helps you pull the wampo out of the water.'),
           N('«Descansa», dice. «La isla no se va a ir.»','"Rest," he says. "The island is not going anywhere."')],()=>{S.hp=maxHP();persist();back()})})},true))}
 /* from the old time: a kütral shows today's sea (only once the island is awake, and until it is beaten) */
@@ -186,9 +194,25 @@ function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundi
     if(t>=DUR)return end(S.hp>0);requestAnimationFrame(loop)})()}
 
 /* ---------- the fight ---------- */
-function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist();
+/* Dec 18 (Brandon: "after completing the wapi part, the game goes back to lafken rupu before starting the battle. They are at
+   sea, so they should not return to the mainland"): from the end of the crossing to the first blow the screen stays on the open sea,
+   the wampo in front and the island rising out of the rain (its own canvas over the map, under the dialogue) */
+const KYARR={cv:null,t:0,set on(v){v?kyArrOpen():kyArrClose()},get on(){return !!this.cv}};
+function kyArrClose(){if(KYARR.cv){KYARR.cv.remove();KYARR.cv=null}}
+function kyArrOpen(){if(KYARR.cv)return;const cv=document.getElementById('cv'),o=document.createElement('canvas');o.width=LW*2;o.height=LH*2;
+  o.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none';cv.parentNode.insertBefore(o,cv.nextSibling);   // over the map, under the dialogue (#ui comes after it)
+  KYARR.cv=o;KYARR.t=0;const c=o.getContext('2d');c.scale(2,2);c.imageSmoothingEnabled=false;
+  (function draw(){if(KYARR.cv!==o)return;KYARR.t++;const W=LW,H=LH,t=KYARR.t,ST=kyA('sea_tile');
+    if(ST){kySeaLayer(c,ST[0],W,H,t*.4,256,.5,0,1,0);kySeaLayer(c,ST[0],W,H,t*.4+977,190,.3,.2,.33,1);kyGlints(c,W,H,t)}else{c.fillStyle='#14324a';c.fillRect(0,0,W,H)}
+    const sky=c.createLinearGradient(0,0,0,H*.5);sky.addColorStop(0,'rgba(20,28,38,.97)');sky.addColorStop(1,'rgba(40,56,70,.6)');c.fillStyle=sky;c.fillRect(0,0,W,H*.5);
+    const isl=GEMI.en&&GEMI.en.ngoyisl;if(isl&&isl.width){const h=H*1.02,w=h*isl.width/isl.height,y=H*.66-h+Math.sin(t/60)*2;c.drawImage(isl,Math.round(W/2-w*.55),Math.round(y),Math.round(w),Math.round(h));
+      const fg=c.createLinearGradient(0,H*.5,0,H*.72);fg.addColorStop(0,'rgba(30,60,84,0)');fg.addColorStop(1,'rgba(30,60,84,.85)');c.fillStyle=fg;c.fillRect(0,H*.5,W,H*.22)}
+    const WA=kyA('wampo_'+heroLook());if(WA){const im=WA[Math.floor(t/12)%WA.length],h=64,w=h*im.naturalWidth/im.naturalHeight;c.drawImage(im,Math.round(W/2-w/2),Math.round(H-h-34+Math.sin(t/17)*1.5),w,h)}
+    for(let i=0;i<60;i++){const x=(i*53+t*.3)%W,y=(i*37+t*2.6)%H;c.fillStyle='rgba(200,220,240,.25)';c.fillRect(Math.round(x),Math.round(y),1,3)}
+    requestAnimationFrame(draw)})()}
+function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist();KYARR.on=1;KYARR.t=0;
   say([N('El wampo sube y baja al pie de la isla. Es más alta que un cerro. Se abren dos ojos de luz azul entre las piedras, y el mar entero se mueve con su respiración.','The wampo rises and falls at the foot of the island. It is taller than a hill. Two eyes of blue light open among the stones, and the whole sea moves with its breath.'),
-    N('Tiene una coraza de piedra: casi nada la atraviesa hasta que se quiebra (trafo-).','It has a crust of stone: almost nothing gets through until it breaks (trafo-).')],()=>startBattle(['ngoyisl'],{boss:1,sflag:'ky_isl_won'}))}
+    N('Tiene una coraza de piedra: casi nada la atraviesa hasta que se quiebra (trafo-).','It has a crust of stone: almost nothing gets through until it breaks (trafo-).')],()=>{KYARR.on=0;startBattle(['ngoyisl'],{boss:1,sflag:'ky_isl_won'})})}
 {const _sb=startBattle;startBattle=function(party,o){const isl=Array.isArray(party)&&party.indexOf('ngoyisl')>=0;if(isl)o=Object.assign({},o,{boss:1,song:SONGS.kyIsl?'kyIsl':undefined});
   const r=_sb.call(this,party,o);if(isl&&B){B.kyIsl=1;B.area='isl'}return r}}
 /* the stormy sea behind it, and the swell that rocks the wampo */
@@ -204,16 +228,18 @@ function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist()
   for(let i=0;i<70;i++){const x=(i*53+frame*.6)%LW,y=(i*37+frame*3.2)%LH;c.fillStyle='rgba(200,220,240,.22)';c.fillRect(Math.round(x),Math.round(y),1,4)}
   if(frame%240<6){c.fillStyle='rgba(220,230,255,'+(.25*(1-(frame%240)/6))+')';c.fillRect(0,0,LW,LH)}}}
 {const _dp=kyDrawPartner;kyDrawPartner=function(c){if(!(B&&B.kyIsl))return _dp.apply(this,arguments);
-  c.save();c.translate(LW-52,161);c.scale(.6,.6);c.translate(-(LW-52),-161);_dp.apply(this,arguments);c.restore();
+  c.save();c.translate(LW-34,149);c.scale(.3,.3);c.translate(-(LW-52),-161);   // Dec 18: smaller again beside the island, at the hero's size, a step behind
+  _dp.apply(this,arguments);c.restore();
+  kyIslBar(c);
   // the wampo under the two of you, and the swell over its hull
-  const x0=LW-84,x1=LW-22,y=146+Math.round(Math.sin(frame/18)*1.5);
+  const x0=LW-66,x1=LW-22,y=146+Math.round(Math.sin(frame/18)*1.5);
   const WB=kyA('wampo_b'),SF=kyA('sea_front');
   if(WB){const im=WB[0],w=x1-x0+22,h=w*im.naturalHeight/im.naturalWidth;c.drawImage(im,Math.round(x0-10),Math.round(y+11-h),w,h)}else{
   c.fillStyle='#1a0e08';c.beginPath();c.moveTo(x0-4,y-3);c.quadraticCurveTo((x0+x1)/2,y+12,x1+5,y-4);c.lineTo(x1+2,y-6);c.quadraticCurveTo((x0+x1)/2,y+3,x0-1,y-5);c.fill();
   c.fillStyle='#7a4a24';c.beginPath();c.moveTo(x0-2,y-3);c.quadraticCurveTo((x0+x1)/2,y+9,x1+3,y-4);c.lineTo(x1+1,y-2);c.quadraticCurveTo((x0+x1)/2,y+10,x0,y-1);c.fill();
   c.fillStyle='#a06a34';c.fillRect(x0+4,y-3,x1-x0-8,1);
   }
-  if(SF){const im=SF[0],h=34,w=h*im.naturalWidth/im.naturalHeight,ox=(frame*.35)%w,yy=y-12+Math.round(Math.sin(frame/18)*1.5);for(let x=-ox;x<LW;x+=w)c.drawImage(im,Math.round(x),yy,w,h);return}   // the sea in front of everything, across the whole battle
+  if(SF){const im=SF[0],h=34,w=h*im.naturalWidth/im.naturalHeight,ox=(frame*.35)%w,yy=y-5+Math.round(Math.sin(frame/18)*1.5);for(let x=-ox;x<LW;x+=w)c.drawImage(im,Math.round(x),yy,w,h);return}   // the sea in front of everything, across the whole battle
   for(let k=0;k<3;k++){const yy=y+5+k*4;c.fillStyle='rgba(30,80,110,'+(.75-k*.1)+')';c.fillRect(x0-14,yy,x1-x0+30,5);c.fillStyle='rgba(220,240,255,.7)';
     for(let x=x0-14;x<x1+16;x+=4)c.fillRect(x,yy+Math.round(Math.sin(x/6+frame/9+k)*1.2),2,1)}}}
 /* how it fights */
@@ -228,6 +254,18 @@ function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist()
       hitsFx.push(()=>{B.shake=18;B.flash=10});return true}
     fx.push('La ola se deshace antes de llegar al wampo.');fxe.push('The wave breaks apart before it reaches the wampo.');return true}
   if(e.kt%every===0){e.tsu=1;B.tele=true;fx.push(e.label+' se alza fuera del agua: detrás de ella el mar entero se levanta en una ola.');fxe.push(e.label+' rears up out of the water: behind it the whole sea rises into a wave.');hitsFx.push(()=>{B.shake=8;sfx('cast')});return true}
+  /* Dec 18 (Brandon: "give the wapi the waves weather summoning power as well"): every seventh round it calls «Fütrake rew» itself.
+     Its waves beat on the wampo every round they last (a twentieth of your life, a tenth of Liwen's); calling any weather of your
+     own takes the sea back from it. */
+  if(B.wx&&B.wx.t>0&&B.wx.k==='rew'&&B.wx.isl&&e.kt%7!==2){const d=Math.max(1,Math.round(maxHP()*.05));S.hp=Math.max(1,S.hp-d);
+    fx.push('Las olas de '+e.label+' golpean el wampo (−'+d+').');fxe.push('The waves of '+e.label+' pound the wampo (−'+d+').');
+    if(B.pt&&B.pt.hp>0){const q=Math.max(1,Math.round(B.pt.max*.1));B.pt.hp=Math.max(1,B.pt.hp-q)}hitsFx.push(()=>{B.shake=Math.max(B.shake||0,5)})}
+  if(e.kt%7===2&&!(B.wx&&B.wx.t>0&&B.wx.k==='rew')){B.wx={k:'rew',t:3,isl:1};B.wxBurst=80;B.kyRewT=0;
+    fx.push(e.label+' abre la boca y llama al mar: «Fütrake rew». Olas gigantes se levantan contra el wampo.');fxe.push(e.label+' opens its mouth and calls the sea: «Fütrake rew». Giant waves rise against the wampo.');
+    hitP(e,1.25,{es:': la primera ola cae sobre el wampo',en:': the first wave falls on the wampo'});
+    if(B.pt&&B.pt.hp>0){const q=Math.round(B.pt.max*.2);B.pt.hp=Math.max(1,B.pt.hp-q);fx.push('La ola golpea también a '+B.pt.name+' (−'+q+'). Llama otro clima para quitarle el mar.');fxe.push('The wave strikes '+B.pt.name+' too (−'+q+'). Call another weather to take the sea from it.')}
+    else{fx.push('Llama otro clima para quitarle el mar.');fxe.push('Call another weather to take the sea from it.')}
+    hitsFx.push(()=>{B.shake=16;B.flash=8;sfx('cast')});return true}
   // it drinks the sea to heal, unless the sun is out
   if(e.kt%6===3){const sun=B.wx&&B.wx.t>0&&B.wx.k==='antu';if(sun){fx.push(e.label+' busca el mar para beber, pero el sol le seca la boca.');fxe.push(e.label+' reaches for the sea to drink, but the sun dries its mouth.');return true}
     const h=Math.round(e.max*.03);e.hp=Math.min(e.max,e.hp+h);fx.push(e.label+' bebe el mar y se cierra (+'+h+'). (Con el sol, no podría.)');fxe.push(e.label+' drinks the sea and closes up (+'+h+'). (With the sun out, it could not.)');hitsFx.push(()=>{const p=epos(e);pop(p.x,p.y-10,'+'+h,'#80ff90')});return true}
@@ -252,7 +290,7 @@ KY_WXNAME.rew=['olas gigantes','giant waves'];
   fx.push('Del horizonte llega una ola más alta que los árboles, y otra detrás, y otra.');fxe.push('From the horizon comes a wave taller than the trees, and another behind it, and another.');
   for(const e of aliveE()){if(e.hp<=0)continue;const T=ET[e.t];if(T.fly&&e.gr<=0){fx.push(e.label+' vuela sobre las olas.');fxe.push(e.label+' flies over the waves.');continue}
     e.hidden=0;kyHit(e,Math.max(1,Math.round((atk()+rnd(4))*1.15)),fx,fxe);e.down=1;if(!T.boss&&!T.mini&&e.hp>0&&Math.random()<.5)e.stun=1}}}
-{const _rd=kyRedirect;kyRedirect=function(e,d){if(B&&B.wx&&B.wx.t>0&&B.wx.k==='rew'&&e&&!ET[e.t].fly)arguments[1]=Math.round(d*.75);return _rd.apply(this,arguments)}}
+{const _rd=kyRedirect;kyRedirect=function(e,d){if(B&&B.wx&&B.wx.t>0&&B.wx.k==='rew'&&!B.wx.isl&&e&&!ET[e.t].fly)arguments[1]=Math.round(d*.75);return _rd.apply(this,arguments)}}
 /* its own drawing: a wall of water that rises behind the wekufü and breaks over them, foam and spray; then the swell stays */
 function kyRewBurst(c){if(!(B&&B.wx&&B.wx.k==='rew'&&B.wx.t>0&&B.wxBurst>0))return;
   const T=typeof GEMI!=='undefined'&&GEMI.idl&&GEMI.idl.fx_rew;
@@ -322,3 +360,26 @@ function kyIslCall(){const F=S.flags,en=S.gloss==='en';F.ky_isl_called=1;persist
     for(let i=0;i<14;i++){const ph=((KYCALL.t*.012+i*.071)%1),a=i*2.4+KYCALL.t*.05,rr=R0*1.5*(1-ph);c.fillStyle='rgba(210,240,255,'+(ph*.8*g)+')';c.fillRect(Math.round(Math.cos(a)*rr),Math.round(Math.sin(a)*rr*.78),1,1)}
     c.restore()}
   return r}}
+/* Dec 18 (Brandon: "liwen's conversation profile pic is a chachay, not her"): Liwen had no entry in WHOLOOK, so her lines showed the
+   face of the last villager you spoke to */
+if(typeof WHOLOOK!=='undefined')WHOLOOK.Liwen='liwen';
+{const _pf=portraitFor;portraitFor=function(l){if(!(l&&l.who==='Liwen'))return _pf.apply(this,arguments);
+  const key='KYPLIW';if(PORT[key])return PORT[key];
+  let im=null;try{const sv=DCMV;DCMV=false;const h=hdChar('liwen','down',0);DCMV=sv;im=h&&h.im}catch(e){}
+  if(!im||!(im.naturalWidth||im.width))return _pf.apply(this,arguments);
+  const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,[t,tc]=mk(iw,ih);tc.drawImage(im,0,0);const d=tc.getImageData(0,0,iw,ih).data;let top=ih,x0=iw,x1=0;
+  for(let y=0;y<ih;y++)for(let x=0;x<iw;x++)if(d[(y*iw+x)*4+3]>40){if(y<top)top=y;if(x<x0)x0=x;if(x>x1)x1=x}
+  const [cv,c]=mk(44,40);const gr=c.createLinearGradient(0,0,0,40);gr.addColorStop(0,'#5a6a9e');gr.addColorStop(1,'#1a2250');c.fillStyle=gr;c.fillRect(0,0,44,40);
+  c.fillStyle='rgba(255,230,160,.10)';c.beginPath();c.ellipse(22,14,18,14,0,0,6.283);c.fill();
+  const sh=Math.round((ih-top)*.5),k=38/sh,sw=44/k,cx=(x0+x1)/2;c.imageSmoothingEnabled=sh>40;
+  c.drawImage(t,Math.round(cx-sw/2),top-1,Math.round(sw),sh,0,2,44,38);return PORT[key]=cv}}
+setTimeout(()=>{try{kyOwFrames('liwen')}catch(e){}},2500);
+/* Dec 18 (Brandon: "you can't see the wapi's health bar"): its feet are in the sea, so the usual bar under them was covered by the
+   swell. Its name, bar and tags now sit on the right, under the party panel, on a dark band, over everything */
+function kyIslBar(c){const e=B&&B.en&&B.en.find(x=>x.t==='ngoyisl'&&!x.dead);if(!e||window.FILM)return;
+  const w=Math.min(150,Math.round(LW*.42)),x=LW-w-8,y=62,f=Math.max(0,e.hp/e.max);
+  c.save();c.fillStyle='rgba(8,14,24,.72)';c.fillRect(x-2,y-2,w+4,22);c.strokeStyle='rgba(200,225,240,.45)';c.lineWidth=1;c.strokeRect(x-1.5,y-1.5,w+3,21);
+  c.font='bold 9px sans-serif';c.textAlign='left';c.fillStyle='#fff4d8';c.fillText(e.label||ET.ngoyisl.name,x+2,y+8);
+  c.fillStyle='#181018';c.fillRect(x+1,y+11,w-2,6);c.fillStyle='#4a1a1f';c.fillRect(x+2,y+12,w-4,4);
+  c.fillStyle=e.hp<e.max*.5?'#e0402a':'#f07028';c.fillRect(x+2,y+12,Math.round((w-4)*f),4);c.fillStyle='#ffb070';c.fillRect(x+2,y+12,Math.round((w-4)*f),1);
+  c.restore();if(typeof kyEnemyTags==='function')kyEnemyTags(e,x+2,y+28,true)}
