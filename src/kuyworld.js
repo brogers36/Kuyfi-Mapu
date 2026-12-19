@@ -56,8 +56,6 @@ kyMap('k_mawida',Object.assign({},KYOUT,{name:'Pire mawida',g:{es:'El monte neva
     {kind:'enemy',x:19,y:5,party:['piretrewa','piretrewa'],req:'ky_meet'},{kind:'enemy',x:12,y:8,party:['kilkil','kilkil'],req:'ky_meet'},
     {kind:'enemy',x:24,y:8,party:['aliwen','trangli'],req:'ky_meet'},{kind:'enemy',x:6,y:13,party:['piretrewa','piretrewa','piretrewa'],req:'ky_meet'},
     {id:'ky_sh1',kind:'animal',look:'ofisa',x:3,y:2,pen:[2,2,3,2],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)},
-    {id:'ky_sh2',kind:'animal',look:'ofisa',x:22,y:4,pen:[22,4,23,4],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)},
-    {id:'ky_sh3',kind:'animal',look:'ofisa',x:28,y:12,pen:[28,12,29,12],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)},
     {id:'ky_fiura',kind:'enemy',x:12,y:12,party:['fiura'],fixed:1,mini:1,flag:'ky_fiura',req:'ky_q_foye_ask',pre:KY_FIURA_PRE,post:()=>kyFiuraWon()}]}));
 kyMap('k_menoko',Object.assign({},KYOUT,{name:'Pukem menoko',g:{es:'El humedal helado',en:'The frozen wetland'},song:'pew',
   edges:{left:{to:'k_lof',x:32,y:8},up:{to:'k_winkul',x:26,y:13}},chests:{'16,2':'rune','7,11':'foye'},stones:{'12,5':'ke'},
@@ -352,3 +350,6 @@ MAPS.k_winkul.sbt={t:['12,2','13,2','12,3'],boss:'ftrangli',flag:'ky_sb1',req:'k
 {const _sbw=sbossWake;sbossWake=function(sb){if(sb.boss!=='ftrangli')return _sbw.apply(this,arguments);
   say([N('En lo alto de la loma la escarcha se levanta sola de las piedras y se junta: brazos de hielo, un pecho de cristal, una cara sin ojos. Un Fütra trangliñ, el frío entero hecho cuerpo.','At the top of the hill the hoarfrost rises from the stones by itself and gathers: arms of ice, a chest of crystal, a face with no eyes. A great trangliñ, the whole cold made into a body.'),
        L('Liwen','Fütra trangliñ! Trawüyu, wütrekilnge!','¡El gran trangliñ! Juntémonos, ¡no tengas frío!','The great trangliñ! Let\'s stand together, do not be cold!')],()=>startBattle(['ftrangli'],{boss:1,sflag:sb.flag}))}}
+/* Dec 19 (Brandon: the lost sheep were all in the same area): one stays in the snowy forest, one in the frozen wetland, one up on the hill */
+MAPS.k_menoko.ents.push({id:'ky_sh2',kind:'animal',look:'ofisa',x:22,y:2,pen:[22,2,23,2],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)});
+MAPS.k_winkul.ents.push({id:'ky_sh3',kind:'animal',look:'ofisa',x:26,y:12,pen:[26,12,27,12],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)});

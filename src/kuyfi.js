@@ -194,9 +194,12 @@ function kyDrawPartner(c){const pt=B&&B.pt;if(!pt)return;
       cvs=CCACHE[key]}}
   const hw=cvs.width,hh=cvs.height,x=LW-88-(cvs._padL||0)+(B.intro>0?Math.round(B.intro*1.2):0),base=136;   /* Dec 12: six lower, so her head clears the hero's panel */
   if(pt.hit>0)pt.hit--;
-  ell(c,x+hw/2,base,hw*.46,3,'rgba(0,0,14,.34)');
+  /* Dec 19 (Brandon: "liwen's sprite is notably bigger than the player sprites"): her sheet is as tall as the heroes' but her head and
+     shoulders are drawn larger, so she read bigger; drawn at 85%, feet on the same line, centred where she stood */
+  const LS=.85,dw=Math.round(hw*LS),dh=Math.round(hh*LS),dx=x+Math.round((hw-dw)/2);
+  ell(c,x+hw/2,base,dw*.46,3,'rgba(0,0,14,.34)');
   c.save();if(pt.hp<=0)c.globalAlpha=.35;if(pt.hit&&frame%6<3)c.globalAlpha=.5;
-  c.drawImage(cvs,0,0,hw,hh,x,Math.round(base-hh),hw,hh);c.restore();
+  c.drawImage(cvs,0,0,hw,hh,dx,Math.round(base-dh),dw,dh);c.restore();
   if(!window.FILM){const bw=26,bx=x+Math.round(hw/2)-13,by=base+3;R(c,bx-1,by-1,bw+2,4,'#181018');R(c,bx,by,bw,2,'#1a3a24');R(c,bx,by,Math.round(bw*pt.hp/pt.max),2,'#60d080');
     if(pt.guard>0)R(c,bx,by+3,bw,1,'#ffe080');
 }}

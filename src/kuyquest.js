@@ -25,7 +25,7 @@ questLines=function(){const F=S.flags,ls=[];
     else if(!F.kimke)Q('Kimche papay',0,'Liwen te lleva al lof: la papay sabia sabrá qué hacer contigo.','Liwen takes you to the lof: the wise papay will know what to do with you.');
     else if(!F.ky_kom){Q('Epew',F.ky_q_epew,'El viejo de los epew tiene un cuento con -ke-: escúchalo y respóndele.','The old storyteller has a tale with -ke-: listen and answer him.');
       Q('Foye',F.ky_q_foye,'La lawentuchefe necesita foye del humedal helado.','The lawentuchefe needs foye from the frozen wetland.');
-      Q('Ufisa',F.ky_q_sheep,'Al pastor se le escaparon tres ovejas hacia el monte nevado.','Three of the shepherd\'s sheep ran off into the snowy forest.')}
+      Q('Ufisa',F.ky_q_sheep,'Al pastor se le escaparon tres ovejas: una al monte nevado, otra al humedal helado y otra a la loma.','Three of the shepherd\'s sheep ran off: one into the snowy forest, one to the frozen wetland and one up the hill.')}
     else if(!F.ky_ifun)Q('Ifünche',0,'El lof se juntó. El que se traga las palabras vive en una cueva bajo la ruka vacía del lof: iñchiñ.','The lof has gathered. The swallower of words lives in a cave under the empty ruka of the lof: iñchiñ.');
     else if(!F.kq_arc2)Q('Wüño',0,'El Ifünche cayó. Vuelve al lof: la papay sabia te espera junto al kütral.','The Ifünche has fallen. Go back to the lof: the wise papay is waiting for you by the kütral.');
     else if(!F.ky_truf){if(!F.kq_makun_ask)Q('Wente lof',0,'Río arriba, al este del humedal: el camino de invierno, el paso y el lof de arriba, donde los fogones se apagan solos.','Upriver, east of the wetland: the winter road, the pass and the upper lof, where the hearths go out by themselves.');

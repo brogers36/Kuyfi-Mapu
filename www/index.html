@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='77bdfe7-202612190025';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='08f306c-202612190926';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -7513,9 +7513,12 @@ function kyDrawPartner(c){const pt=B&&B.pt;if(!pt)return;
       cvs=CCACHE[key]}}
   const hw=cvs.width,hh=cvs.height,x=LW-88-(cvs._padL||0)+(B.intro>0?Math.round(B.intro*1.2):0),base=136;   /* Dec 12: six lower, so her head clears the hero's panel */
   if(pt.hit>0)pt.hit--;
-  ell(c,x+hw/2,base,hw*.46,3,'rgba(0,0,14,.34)');
+  /* Dec 19 (Brandon: "liwen's sprite is notably bigger than the player sprites"): her sheet is as tall as the heroes' but her head and
+     shoulders are drawn larger, so she read bigger; drawn at 85%, feet on the same line, centred where she stood */
+  const LS=.85,dw=Math.round(hw*LS),dh=Math.round(hh*LS),dx=x+Math.round((hw-dw)/2);
+  ell(c,x+hw/2,base,dw*.46,3,'rgba(0,0,14,.34)');
   c.save();if(pt.hp<=0)c.globalAlpha=.35;if(pt.hit&&frame%6<3)c.globalAlpha=.5;
-  c.drawImage(cvs,0,0,hw,hh,x,Math.round(base-hh),hw,hh);c.restore();
+  c.drawImage(cvs,0,0,hw,hh,dx,Math.round(base-dh),dw,dh);c.restore();
   if(!window.FILM){const bw=26,bx=x+Math.round(hw/2)-13,by=base+3;R(c,bx-1,by-1,bw+2,4,'#181018');R(c,bx,by,bw,2,'#1a3a24');R(c,bx,by,Math.round(bw*pt.hp/pt.max),2,'#60d080');
     if(pt.guard>0)R(c,bx,by+3,bw,1,'#ffe080');
 }}
@@ -11036,7 +11039,7 @@ function kyShepherdTalk(){const F=S.flags;
   if(n>=3){F.ky_q_sheep=1;S.gear.makun=1;persist();sfx('lvl');return say([L('Kamañ','Chaltu may! Küla ufisa!','¡Gracias! ¡Las tres ovejas!','Thank you! All three sheep!'),
     N('Las tres ovejas vuelven solas al corral detrás de ti. El pastor habla con la tejedora, y esa noche te entregan un makuñ grueso, tejido con su lana (defensa +2).','The three sheep follow you back into the pen. The shepherd speaks with the weaver, and that night they give you a thick makuñ woven from their wool (defense +2).')])}
   say([L('Kamañ','Ñamüy küla ufisa. Kintuyu?','Se perdieron tres ovejas. ¿Las buscamos, tú y yo?','Three sheep are lost. Shall we look for them, you and I?'),
-    N('«Se asustaron con la escarcha y se metieron al monte nevado. Si las encuentras, háblales: ellas entienden.» Llevas '+n+' de 3.','"The frost scared them and they ran into the snow forest. If you find them, speak to them: they understand." You have '+n+' of 3.')])}
+    N('«Se asustaron con la escarcha y se desparramaron: una se metió al monte nevado, otra bajó al humedal helado y otra subió a la loma. Si las encuentras, háblales: ellas entienden.» Llevas '+n+' de 3.','"The frost scared them and they scattered: one went into the snowy forest, one down to the frozen wetland and one up the hill. If you find them, speak to them: they understand." You have '+n+' of 3.')])}
 function kySheepTalk(e){const F=S.flags;if(!F.ky_sheep_ask)return say([L('Ufisa','Mee...','Bee...','Baa...')]);
   const opts=kyShuf(['wüñotrekayu','wüñotrekange','wüñotrekamu']).map(o=>({m:o,v:o}));
   say([N('Una oveja tiembla entre los árboles. Liwen te mira: «Dile que volvamos, los dos: tú y ella.»','A sheep shivers among the trees. Liwen looks at you: "Tell it that we go back, the two of you: you and it."')],()=>
@@ -11128,8 +11131,6 @@ kyMap('k_mawida',Object.assign({},KYOUT,{name:'Pire mawida',g:{es:'El monte neva
     {kind:'enemy',x:19,y:5,party:['piretrewa','piretrewa'],req:'ky_meet'},{kind:'enemy',x:12,y:8,party:['kilkil','kilkil'],req:'ky_meet'},
     {kind:'enemy',x:24,y:8,party:['aliwen','trangli'],req:'ky_meet'},{kind:'enemy',x:6,y:13,party:['piretrewa','piretrewa','piretrewa'],req:'ky_meet'},
     {id:'ky_sh1',kind:'animal',look:'ofisa',x:3,y:2,pen:[2,2,3,2],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)},
-    {id:'ky_sh2',kind:'animal',look:'ofisa',x:22,y:4,pen:[22,4,23,4],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)},
-    {id:'ky_sh3',kind:'animal',look:'ofisa',x:28,y:12,pen:[28,12,29,12],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)},
     {id:'ky_fiura',kind:'enemy',x:12,y:12,party:['fiura'],fixed:1,mini:1,flag:'ky_fiura',req:'ky_q_foye_ask',pre:KY_FIURA_PRE,post:()=>kyFiuraWon()}]}));
 kyMap('k_menoko',Object.assign({},KYOUT,{name:'Pukem menoko',g:{es:'El humedal helado',en:'The frozen wetland'},song:'pew',
   edges:{left:{to:'k_lof',x:32,y:8},up:{to:'k_winkul',x:26,y:13}},chests:{'16,2':'rune','7,11':'foye'},stones:{'12,5':'ke'},
@@ -11424,6 +11425,9 @@ MAPS.k_winkul.sbt={t:['12,2','13,2','12,3'],boss:'ftrangli',flag:'ky_sb1',req:'k
 {const _sbw=sbossWake;sbossWake=function(sb){if(sb.boss!=='ftrangli')return _sbw.apply(this,arguments);
   say([N('En lo alto de la loma la escarcha se levanta sola de las piedras y se junta: brazos de hielo, un pecho de cristal, una cara sin ojos. Un Fütra trangliñ, el frío entero hecho cuerpo.','At the top of the hill the hoarfrost rises from the stones by itself and gathers: arms of ice, a chest of crystal, a face with no eyes. A great trangliñ, the whole cold made into a body.'),
        L('Liwen','Fütra trangliñ! Trawüyu, wütrekilnge!','¡El gran trangliñ! Juntémonos, ¡no tengas frío!','The great trangliñ! Let\'s stand together, do not be cold!')],()=>startBattle(['ftrangli'],{boss:1,sflag:sb.flag}))}}
+/* Dec 19 (Brandon: the lost sheep were all in the same area): one stays in the snowy forest, one in the frozen wetland, one up on the hill */
+MAPS.k_menoko.ents.push({id:'ky_sh2',kind:'animal',look:'ofisa',x:22,y:2,pen:[22,2,23,2],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)});
+MAPS.k_winkul.ents.push({id:'ky_sh3',kind:'animal',look:'ofisa',x:26,y:12,pen:[26,12,27,12],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)});
 
 /* ============================================================
    KUYFI MAPU: the time-travel sequence
@@ -12083,7 +12087,7 @@ questLines=function(){const F=S.flags,ls=[];
     else if(!F.kimke)Q('Kimche papay',0,'Liwen te lleva al lof: la papay sabia sabrá qué hacer contigo.','Liwen takes you to the lof: the wise papay will know what to do with you.');
     else if(!F.ky_kom){Q('Epew',F.ky_q_epew,'El viejo de los epew tiene un cuento con -ke-: escúchalo y respóndele.','The old storyteller has a tale with -ke-: listen and answer him.');
       Q('Foye',F.ky_q_foye,'La lawentuchefe necesita foye del humedal helado.','The lawentuchefe needs foye from the frozen wetland.');
-      Q('Ufisa',F.ky_q_sheep,'Al pastor se le escaparon tres ovejas hacia el monte nevado.','Three of the shepherd\'s sheep ran off into the snowy forest.')}
+      Q('Ufisa',F.ky_q_sheep,'Al pastor se le escaparon tres ovejas: una al monte nevado, otra al humedal helado y otra a la loma.','Three of the shepherd\'s sheep ran off: one into the snowy forest, one to the frozen wetland and one up the hill.')}
     else if(!F.ky_ifun)Q('Ifünche',0,'El lof se juntó. El que se traga las palabras vive en una cueva bajo la ruka vacía del lof: iñchiñ.','The lof has gathered. The swallower of words lives in a cave under the empty ruka of the lof: iñchiñ.');
     else if(!F.kq_arc2)Q('Wüño',0,'El Ifünche cayó. Vuelve al lof: la papay sabia te espera junto al kütral.','The Ifünche has fallen. Go back to the lof: the wise papay is waiting for you by the kütral.');
     else if(!F.ky_truf){if(!F.kq_makun_ask)Q('Wente lof',0,'Río arriba, al este del humedal: el camino de invierno, el paso y el lof de arriba, donde los fogones se apagan solos.','Upriver, east of the wetland: the winter road, the pass and the upper lof, where the hearths go out by themselves.');

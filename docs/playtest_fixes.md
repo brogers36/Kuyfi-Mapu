@@ -173,3 +173,7 @@ Brandon: "all party members should have turns which the player can control. Each
 
 ## Dec 19: Wentelao's cassette was hidden
 - The bundle on the sea road (kp_rupu) was under the tree canopy, at the corner where the fullscreen button also covers it. Moved two tiles left (26,11) and, once Wentelao has asked, a small cassette twinkles above the trees until you pick it up (kySparkles in src/kuymore.js; KY_SPARK can list other hidden quest items).
+
+## Dec 19: Liwen's battle size; the lost sheep spread out
+- Liwen in battle is drawn at 85% (feet on the same line): her sheet is as tall as the heroes' but her head and shoulders read larger (src/kuyfi.js kyDrawPartner).
+- Kamañ's three lost sheep (Pukem I) are no longer all in Pire mawida: one stays in the snowy forest (3,1), one is in the frozen wetland k_menoko (22,2), one up the hill k_winkul (26,12). Kamañ's narration and the quest log say where they scattered.
