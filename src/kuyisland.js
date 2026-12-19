@@ -165,12 +165,12 @@ function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist()
   // the wampo under the two of you, and the swell over its hull
   const x0=LW-84,x1=LW-22,y=146+Math.round(Math.sin(frame/18)*1.5);
   const WB=kyA('wampo_b'),SF=kyA('sea_front');
-  if(WB){const im=WB[0],w=x1-x0+22,h=w*im.naturalHeight/im.naturalWidth;c.drawImage(im,Math.round(x0-10),Math.round(y+6-h),w,h)}else{
+  if(WB){const im=WB[0],w=x1-x0+22,h=w*im.naturalHeight/im.naturalWidth;c.drawImage(im,Math.round(x0-10),Math.round(y+11-h),w,h)}else{
   c.fillStyle='#1a0e08';c.beginPath();c.moveTo(x0-4,y-3);c.quadraticCurveTo((x0+x1)/2,y+12,x1+5,y-4);c.lineTo(x1+2,y-6);c.quadraticCurveTo((x0+x1)/2,y+3,x0-1,y-5);c.fill();
   c.fillStyle='#7a4a24';c.beginPath();c.moveTo(x0-2,y-3);c.quadraticCurveTo((x0+x1)/2,y+9,x1+3,y-4);c.lineTo(x1+1,y-2);c.quadraticCurveTo((x0+x1)/2,y+10,x0,y-1);c.fill();
   c.fillStyle='#a06a34';c.fillRect(x0+4,y-3,x1-x0-8,1);
   }
-  if(SF){const im=SF[0],h=22,w=h*im.naturalWidth/im.naturalHeight,ox=(frame*.35)%w;c.save();c.beginPath();c.rect(x0-30,y-8,x1-x0+60,40);c.clip();for(let x=x0-30-ox;x<x1+30;x+=w)c.drawImage(im,Math.round(x),y+1+Math.round(Math.sin(frame/18)*1.5),w,h);c.restore();return}
+  if(SF){const im=SF[0],h=34,w=h*im.naturalWidth/im.naturalHeight,ox=(frame*.35)%w,yy=y-12+Math.round(Math.sin(frame/18)*1.5);for(let x=-ox;x<LW;x+=w)c.drawImage(im,Math.round(x),yy,w,h);return}   // the sea in front of everything, across the whole battle
   for(let k=0;k<3;k++){const yy=y+5+k*4;c.fillStyle='rgba(30,80,110,'+(.75-k*.1)+')';c.fillRect(x0-14,yy,x1-x0+30,5);c.fillStyle='rgba(220,240,255,.7)';
     for(let x=x0-14;x<x1+16;x+=4)c.fillRect(x,yy+Math.round(Math.sin(x/6+frame/9+k)*1.2),2,1)}}}
 /* how it fights */

@@ -70,7 +70,12 @@ for look in ['millaray','ayelen','llanka','kallfurungi','lienkura']:
     if os.path.exists(f):EXTRA['wampo_'+look]=grid(f,2,2,200)          # the crossing: from behind, paddling (4 frames)
 for key,cols,rows,h,kk in [('wampo_b',1,1,140,True),('sea_tile',1,1,512,False),('sea_front',1,1,128,True),('sea_hz',4,3,128,True),('sea_wall',1,1,96,True)]:
     f=os.path.join(ROOT,'art','kuyfi',key+'.png')
-    if os.path.exists(f):EXTRA[key]=grid(f,cols,rows,h,kk)
+    if os.path.exists(f):
+        if key=='sea_front':   # the flat calm band at the top of the strip melts into the sea behind (a straight edge read as a stripe)
+            im0=keyed(f);a=np.array(im0);H0=a.shape[0];ys=np.arange(H0)[:,None];top=int(H0*.16);ramp=np.clip((ys-top)/(H0*.28),0,1)
+            a[...,3]=(a[...,3]*ramp).astype('uint8');tmp='/tmp/_sea_front.png';Image.fromarray(a,'RGBA').save(tmp)
+            im1=Image.open(tmp);k=h/im1.height;im1=im1.resize((round(im1.width*k),h),Image.LANCZOS);EXTRA[key]=[uri(im1)];continue
+        EXTRA[key]=grid(f,cols,rows,h,kk)
 if EXTRA:
     js=open(OUT).read()+"const KYISLX="+json.dumps(EXTRA)+";(function(){if(typeof GEMI==='undefined')return;for(const k in KYISLX){GEMI.idl[k]=[];KYISLX[k].forEach((u,j)=>{const i=new Image();i.src=u;GEMI.idl[k][j]=i})}})();\n"
     open(OUT,'w').write(js);print('extra',{k:len(v) for k,v in EXTRA.items()})
