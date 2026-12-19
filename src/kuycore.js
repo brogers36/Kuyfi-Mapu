@@ -47,7 +47,11 @@ function kcTop(){const en=S.gloss==='en',pt=kmPt(),F=S.flags||{};B.cursor=null;B
   void nw;
   if(B.kyOnly==='kc_tw')for(const x of o)if(x.v!=='tw')x.dis=true;
   const fr=typeof kyFront==='function'?kyFront(en):'';
-  choose({mh:typeof kmRootHint==='function'?kmRootHint(en):undefined,es:(fr||'¿Qué haces? (Hay '+aliveE().length+')'),en:(fr||'What do you do? ('+aliveE().length+' left)')},o,v=>{
+  /* Dec 18 (Brandon: "people can forget they have kil activated"): while -kil- is on, the menu says so before anything else, and
+     Dungun says it too, so no order goes out as «¡no...!» by mistake */
+  const KO=!!(B.kilOn&&S.runes.includes('kil')),kw=KO?['⚠ -kil- ACTIVADO: tus órdenes dirán «¡no...!» · ','⚠ -kil- ON: your orders will say "don\'t...!" · ']:['',''];
+  if(KO)for(const x of o)if(x.v==='d')x.g=(en?'⚠ -kil- is ON (don\'t...!) · ':'⚠ -kil- ACTIVADO (¡no...!) · ')+x.g;
+  choose({mh:typeof kmRootHint==='function'?kmRootHint(en):undefined,es:kw[0]+(fr||'¿Qué haces? (Hay '+aliveE().length+')'),en:kw[1]+(fr||'What do you do? ('+aliveE().length+' left)')},o,v=>{
     if(v!=='ww')B.lanBoon=0;
     if(v==='ww'){const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
     if(v&&v.startsWith('ko_')){if(!kyMenuPick(v.slice(3)))kcTop();return}
@@ -73,7 +77,7 @@ function kcPickRoot(){const en=S.gloss==='en',kil=S.runes.includes('kil'),kon=ki
   if(kil)opts.unshift({m:kon?'-kil- ✓':'-kil- ·',g:kon?(en?"on: don't...! (tap to turn off)":'activado: ¡no...! (toca para quitarlo)'):(en?"off: tap to add don't...!":'desactivado: toca para agregar ¡no...!'),v:'__kil'});
   if(B.last&&ROOTS[B.last.r])opts.unshift({m:'↻ '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more, the same verb':'Otra vez el mismo verbo',v:'__again'});
   opts.push({m:en?'Back':'Volver',v:'x'});
-  choose({mh:typeof kmRootHint==='function'?kmRootHint(en):undefined,m:'___',es:'Elige la raíz del verbo. ★ = hace daño.',en:'Choose the verb root. ★ = it does damage.'},opts,r=>{
+  choose({mh:typeof kmRootHint==='function'?kmRootHint(en):undefined,m:'___',es:(kon?'⚠ -kil- ACTIVADO: dirás «¡no...!». ':'')+'Elige la raíz del verbo. ★ = hace daño.',en:(kon?'⚠ -kil- ON: you will say "don\'t...!". ':'')+'Choose the verb root. ★ = it does damage.'},opts,r=>{
     if(!r||r==='x')return kcTop();
     if(r==='__again')return pickTarget(B.last.r,B.last.k);
     if(r==='__kil'){B.kilOn=!B.kilOn;sfx('move');return kcPickRoot()}

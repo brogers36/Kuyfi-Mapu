@@ -117,6 +117,7 @@ function kmCall(en){const F=S.flags||{},o=[],pt=kmPt();
   return o}
 const KM_CAT={atk:kmAtk,heal:kmHeal,st:kmState,call:kmCall};
 const KM_IN={v_kewa:'atk',amutu:'atk'};   // for the tutorials' kyOnly
+const kmKilOn=()=>!!(B&&B.kilOn&&S.runes&&S.runes.includes('kil'));
 function kmTop(){const en=S.gloss==='en',pt=kmPt();B.cursor=null;B.kmCat=null;if(B)B.turnOf='hero';
   const n=k=>KM_CAT[k](en).filter(o=>o.v!=='__kil').length,o=[];   // a category is closed only when it is empty
   if(typeof kyMenuOpts==='function')for(const x of kyMenuOpts(en))if(!KM_OLD.has(x.v))o.push(Object.assign({},x,{v:'ko_'+x.v}));
@@ -132,7 +133,10 @@ function kmTop(){const en=S.gloss==='en',pt=kmPt();B.cursor=null;B.kmCat=null;if
   B.actor=null;
   const fr=typeof kyFront==='function'?kyFront(en):'';
   B.kmRmh=kmRootHint(en);
-  choose({mh:B.kmRmh,es:(fr||'¿Qué haces?')+' · una palabra por ronda',en:(fr||'What do you do?')+' · one word a round'},o,v=>{
+  /* Dec 18 (Brandon: "people can forget they have kil activated"): while -kil- is on, every menu says so, and States says it twice */
+  const KO=kmKilOn(),kw=KO?['⚠ -kil- ACTIVADO: tus órdenes dirán «¡no...!» · ','⚠ -kil- ON: your orders will say "don\'t...!" · ']:['',''];
+  if(KO)for(const x of o)if(x.v==='c_st')x.g=(en?'-kil- is ON (don\'t...!) · ':'-kil- ACTIVADO (¡no...!) · ')+x.g;
+  choose({mh:B.kmRmh,es:kw[0]+(fr||'¿Qué haces?')+' · una palabra por ronda',en:kw[1]+(fr||'What do you do?')+' · one word a round'},o,v=>{
     if(v!=='ww')B.lanBoon=0;
     if(v==='ww'){const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
     if(v&&v.startsWith('ko_')){if(!kyMenuPick(v.slice(3)))kmTop();return}
@@ -145,7 +149,8 @@ function kmTop(){const en=S.gloss==='en',pt=kmPt();B.cursor=null;B.kmCat=null;if
 function kmCatMenu(cat){const en=S.gloss==='en';B.kmCat=cat;const o=KM_CAT[cat](en);
   if(B.kyOnly)for(const x of o)if(x.v!==B.kyOnly)x.dis=true;
   const T={atk:['Atacar · daño','Attack · damage'],heal:['Curar · vida y protección','Heal · life and cover'],st:['Estados · cambia lo que hace el wekufü','States · change what the wekufü does'],call:['Llamar','Call']}[cat];
-  choose({mh:cat==='st'?B.kmRmh:undefined,es:T[0]+' · newen '+(S.sp||0)+'/'+SPMAX,en:T[1]+' · newen '+(S.sp||0)+'/'+SPMAX},o.concat([{m:en?'Back':'Volver',v:'x'}]),v=>{
+  const kw=kmKilOn()?['⚠ -kil- ACTIVADO (¡no...!) · ','⚠ -kil- ON (don\'t...!) · ']:['',''];
+  choose({mh:cat==='st'?B.kmRmh:undefined,es:kw[0]+T[0]+' · newen '+(S.sp||0)+'/'+SPMAX,en:kw[1]+T[1]+' · newen '+(S.sp||0)+'/'+SPMAX},o.concat([{m:en?'Back':'Volver',v:'x'}]),v=>{
     if(!v||v==='x'){B.kmCat=null;return kmTop()}
     kmDo(v)},true)}
 function kmItems(){const en=S.gloss==='en';

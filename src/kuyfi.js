@@ -210,6 +210,7 @@ function kyDrawPanel(c,px,py,pw){const pt=B&&B.pt;if(!pt)return;const en=S.gloss
   if(pt.mute>0)tags.push([(en?'mute: no -yu · ':'muda: sin -yu · ')+T(pt.mute),'#ff9a8a']);
   if(B.kyGone){const g=Object.keys(B.kyGone).filter(r=>B.kyGone[r]>0);if(g.length)tags.push([(en?'swallowed: ':'tragada: ')+g.map(r=>r+'-').join(' '),'#ff9a8a'])}
   if(S.curse)tags.push([en?'cursed: strength −2':'maldición: fuerza −2','#ff9a8a']);
+  if(B.kilOn&&S.runes&&S.runes.includes('kil'))tags.push([en?'-kil- ON: orders say "don\'t...!"':'-kil- ACTIVADO: tus órdenes dicen «¡no...!»','#ffb070']);   // Dec 18: easy to forget it is on
   if(B.promise)tags.push(['-a-: '+kyAF(B.promise.r,B.promise.e)+(en?' (next turn)':' (próximo turno)'),'#ffe890']);
   if(B.kuku)tags.push(['♪ ülkantuley','#ffe890']);else if(B.coverHero>0)tags.push(['kelluaeyu · '+T(B.coverHero),'#ffe890']);if(B.coverPt>0)tags.push(['kelluaen · '+T(B.coverPt),'#ffe890']);
   if(S.flags&&S.flags.ky_kom&&!B.kuku)tags.push([B.komUsed?(en?'the lof (-iñ): used':'el lof (-iñ): ya vino'):(en?'the lof (-iñ): ready, in Trawün':'el lof (-iñ): listo, en Trawün'),B.komUsed?'#a8a0b8':'#a8e8b0']);

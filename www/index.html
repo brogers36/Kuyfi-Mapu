@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='81fb6ef-202612181845';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='a9a70fa-202612181851';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -7522,6 +7522,7 @@ function kyDrawPanel(c,px,py,pw){const pt=B&&B.pt;if(!pt)return;const en=S.gloss
   if(pt.mute>0)tags.push([(en?'mute: no -yu · ':'muda: sin -yu · ')+T(pt.mute),'#ff9a8a']);
   if(B.kyGone){const g=Object.keys(B.kyGone).filter(r=>B.kyGone[r]>0);if(g.length)tags.push([(en?'swallowed: ':'tragada: ')+g.map(r=>r+'-').join(' '),'#ff9a8a'])}
   if(S.curse)tags.push([en?'cursed: strength −2':'maldición: fuerza −2','#ff9a8a']);
+  if(B.kilOn&&S.runes&&S.runes.includes('kil'))tags.push([en?'-kil- ON: orders say "don\'t...!"':'-kil- ACTIVADO: tus órdenes dicen «¡no...!»','#ffb070']);   // Dec 18: easy to forget it is on
   if(B.promise)tags.push(['-a-: '+kyAF(B.promise.r,B.promise.e)+(en?' (next turn)':' (próximo turno)'),'#ffe890']);
   if(B.kuku)tags.push(['♪ ülkantuley','#ffe890']);else if(B.coverHero>0)tags.push(['kelluaeyu · '+T(B.coverHero),'#ffe890']);if(B.coverPt>0)tags.push(['kelluaen · '+T(B.coverPt),'#ffe890']);
   if(S.flags&&S.flags.ky_kom&&!B.kuku)tags.push([B.komUsed?(en?'the lof (-iñ): used':'el lof (-iñ): ya vino'):(en?'the lof (-iñ): ready, in Trawün':'el lof (-iñ): listo, en Trawün'),B.komUsed?'#a8a0b8':'#a8e8b0']);
@@ -17846,6 +17847,7 @@ function kmCall(en){const F=S.flags||{},o=[],pt=kmPt();
   return o}
 const KM_CAT={atk:kmAtk,heal:kmHeal,st:kmState,call:kmCall};
 const KM_IN={v_kewa:'atk',amutu:'atk'};   // for the tutorials' kyOnly
+const kmKilOn=()=>!!(B&&B.kilOn&&S.runes&&S.runes.includes('kil'));
 function kmTop(){const en=S.gloss==='en',pt=kmPt();B.cursor=null;B.kmCat=null;if(B)B.turnOf='hero';
   const n=k=>KM_CAT[k](en).filter(o=>o.v!=='__kil').length,o=[];   // a category is closed only when it is empty
   if(typeof kyMenuOpts==='function')for(const x of kyMenuOpts(en))if(!KM_OLD.has(x.v))o.push(Object.assign({},x,{v:'ko_'+x.v}));
@@ -17861,7 +17863,10 @@ function kmTop(){const en=S.gloss==='en',pt=kmPt();B.cursor=null;B.kmCat=null;if
   B.actor=null;
   const fr=typeof kyFront==='function'?kyFront(en):'';
   B.kmRmh=kmRootHint(en);
-  choose({mh:B.kmRmh,es:(fr||'¿Qué haces?')+' · una palabra por ronda',en:(fr||'What do you do?')+' · one word a round'},o,v=>{
+  /* Dec 18 (Brandon: "people can forget they have kil activated"): while -kil- is on, every menu says so, and States says it twice */
+  const KO=kmKilOn(),kw=KO?['⚠ -kil- ACTIVADO: tus órdenes dirán «¡no...!» · ','⚠ -kil- ON: your orders will say "don\'t...!" · ']:['',''];
+  if(KO)for(const x of o)if(x.v==='c_st')x.g=(en?'-kil- is ON (don\'t...!) · ':'-kil- ACTIVADO (¡no...!) · ')+x.g;
+  choose({mh:B.kmRmh,es:kw[0]+(fr||'¿Qué haces?')+' · una palabra por ronda',en:kw[1]+(fr||'What do you do?')+' · one word a round'},o,v=>{
     if(v!=='ww')B.lanBoon=0;
     if(v==='ww'){const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
     if(v&&v.startsWith('ko_')){if(!kyMenuPick(v.slice(3)))kmTop();return}
@@ -17874,7 +17879,8 @@ function kmTop(){const en=S.gloss==='en',pt=kmPt();B.cursor=null;B.kmCat=null;if
 function kmCatMenu(cat){const en=S.gloss==='en';B.kmCat=cat;const o=KM_CAT[cat](en);
   if(B.kyOnly)for(const x of o)if(x.v!==B.kyOnly)x.dis=true;
   const T={atk:['Atacar · daño','Attack · damage'],heal:['Curar · vida y protección','Heal · life and cover'],st:['Estados · cambia lo que hace el wekufü','States · change what the wekufü does'],call:['Llamar','Call']}[cat];
-  choose({mh:cat==='st'?B.kmRmh:undefined,es:T[0]+' · newen '+(S.sp||0)+'/'+SPMAX,en:T[1]+' · newen '+(S.sp||0)+'/'+SPMAX},o.concat([{m:en?'Back':'Volver',v:'x'}]),v=>{
+  const kw=kmKilOn()?['⚠ -kil- ACTIVADO (¡no...!) · ','⚠ -kil- ON (don\'t...!) · ']:['',''];
+  choose({mh:cat==='st'?B.kmRmh:undefined,es:kw[0]+T[0]+' · newen '+(S.sp||0)+'/'+SPMAX,en:kw[1]+T[1]+' · newen '+(S.sp||0)+'/'+SPMAX},o.concat([{m:en?'Back':'Volver',v:'x'}]),v=>{
     if(!v||v==='x'){B.kmCat=null;return kmTop()}
     kmDo(v)},true)}
 function kmItems(){const en=S.gloss==='en';
@@ -18325,7 +18331,11 @@ function kcTop(){const en=S.gloss==='en',pt=kmPt(),F=S.flags||{};B.cursor=null;B
   void nw;
   if(B.kyOnly==='kc_tw')for(const x of o)if(x.v!=='tw')x.dis=true;
   const fr=typeof kyFront==='function'?kyFront(en):'';
-  choose({mh:typeof kmRootHint==='function'?kmRootHint(en):undefined,es:(fr||'¿Qué haces? (Hay '+aliveE().length+')'),en:(fr||'What do you do? ('+aliveE().length+' left)')},o,v=>{
+  /* Dec 18 (Brandon: "people can forget they have kil activated"): while -kil- is on, the menu says so before anything else, and
+     Dungun says it too, so no order goes out as «¡no...!» by mistake */
+  const KO=!!(B.kilOn&&S.runes.includes('kil')),kw=KO?['⚠ -kil- ACTIVADO: tus órdenes dirán «¡no...!» · ','⚠ -kil- ON: your orders will say "don\'t...!" · ']:['',''];
+  if(KO)for(const x of o)if(x.v==='d')x.g=(en?'⚠ -kil- is ON (don\'t...!) · ':'⚠ -kil- ACTIVADO (¡no...!) · ')+x.g;
+  choose({mh:typeof kmRootHint==='function'?kmRootHint(en):undefined,es:kw[0]+(fr||'¿Qué haces? (Hay '+aliveE().length+')'),en:kw[1]+(fr||'What do you do? ('+aliveE().length+' left)')},o,v=>{
     if(v!=='ww')B.lanBoon=0;
     if(v==='ww'){const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
     if(v&&v.startsWith('ko_')){if(!kyMenuPick(v.slice(3)))kcTop();return}
@@ -18351,7 +18361,7 @@ function kcPickRoot(){const en=S.gloss==='en',kil=S.runes.includes('kil'),kon=ki
   if(kil)opts.unshift({m:kon?'-kil- ✓':'-kil- ·',g:kon?(en?"on: don't...! (tap to turn off)":'activado: ¡no...! (toca para quitarlo)'):(en?"off: tap to add don't...!":'desactivado: toca para agregar ¡no...!'),v:'__kil'});
   if(B.last&&ROOTS[B.last.r])opts.unshift({m:'↻ '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more, the same verb':'Otra vez el mismo verbo',v:'__again'});
   opts.push({m:en?'Back':'Volver',v:'x'});
-  choose({mh:typeof kmRootHint==='function'?kmRootHint(en):undefined,m:'___',es:'Elige la raíz del verbo. ★ = hace daño.',en:'Choose the verb root. ★ = it does damage.'},opts,r=>{
+  choose({mh:typeof kmRootHint==='function'?kmRootHint(en):undefined,m:'___',es:(kon?'⚠ -kil- ACTIVADO: dirás «¡no...!». ':'')+'Elige la raíz del verbo. ★ = hace daño.',en:(kon?'⚠ -kil- ON: you will say "don\'t...!". ':'')+'Choose the verb root. ★ = it does damage.'},opts,r=>{
     if(!r||r==='x')return kcTop();
     if(r==='__again')return pickTarget(B.last.r,B.last.k);
     if(r==='__kil'){B.kilOn=!B.kilOn;sfx('move');return kcPickRoot()}
