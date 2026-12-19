@@ -1016,3 +1016,6 @@ Story text added in Spanish/English only: the bridge at the first form («Todav�
 - The fisher's existing line «Lafken mew müley ngoyman.» is reused; everything else he says is narrator text.
 ## Dec 18 · Mapa (map of time)
 - Era labels: Kuyfi kuyfi · Pukem · Pewün · Walüng · Rimü · Wentemapu · Fewla (new label, "today") · Ka antü.
+
+### Kuyfi Mongelechi Wapi: the call (Dec 18)
+- New narration only (Spanish/English), no new Mapudungun: the roar, «remolino de tiempo», the arrival at Lafken rüpü. If you want a line in Mapudungun when the island roars, give me the wording.

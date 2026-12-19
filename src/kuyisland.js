@@ -18,7 +18,7 @@
 const KY_ISL_SB=['ky_sb1','ky_sb2','ky_sb3','ky_sb4','ky_sb5','ky_sb6','ky_sb7','ky_sb8','ky_sb9','ky_sb10','ky_sb11','ky_sb12','ky_sb13','ky_sb14'];
 const kyA=k=>{const T=typeof GEMI!=='undefined'&&GEMI.idl&&GEMI.idl[k];return T&&T.length&&T.every(i=>i&&i.complete&&i.naturalWidth)?T:null};   // Gemini's art for the island, when it has come (tools/kuyfi_island.py)
 const kyIslOpen=F=>!!F&&KY_ISL_SB.every(f=>F[f]);
-ET.ngoyisl={name:'Kuyfi Mongelechi Wapi',hp:520,atk:22,xp:900,gold:[400,400],boss:true,bs:170,secret:1,armor:1,spres:1};
+ET.ngoyisl={name:'Kuyfi Mongelechi Wapi',hp:520,atk:22,xp:900,gold:[400,400],boss:true,bs:300,secret:1,armor:1,spres:1};
 if(typeof KY_HABIT!=='undefined')KY_HABIT.ngoyisl={r:'umawtu',pre:'Lafken mew ',es:'Suele dormir en el mar.',en:'It usually sleeps in the sea.'};
 if(typeof KY_WP!=='undefined'&&typeof WP==='function')KY_WP.ngoyisl=WP('Kom ngoymaaymi.','Lo olvidarás todo.','You will forget everything.',
   'Ngoymalayan.','No voy a olvidar.','I will not forget.','Ngoymaan.','Voy a olvidar.','I will forget.','Ngoymalaymi.','No vas a olvidar.','You will not forget.');
@@ -66,9 +66,9 @@ function kyIslOffer(fromPast){const F=S.flags,en=S.gloss==='en',first=!F.ky_isl_
 {const _wo=kyfWarpOpts;kyfWarpOpts=function(){const o=_wo.apply(this,arguments),F=S.flags||{},m=MAPS[CUR];
   if(kyIslOpen(F)&&!F.ky_isl_won&&m&&m.era==='past'&&m.region!=='kuyfi2')o.push({m:'Lafken rüpü · fewla',g:S.gloss==='en'?'the fire shows you today\'s sea: the island is moving':'el fuego te muestra el mar de hoy: la isla se mueve',v:'isl'});return o}}
 {const _wl=window.kyfWarpLand;window.kyfWarpLand=function(v){if(v==='isl')return kyIslTrip();return _wl?_wl.apply(this,arguments):loadMap(v[0],v[1],v[2])}}
-function kyIslTrip(){const F=S.flags;F.ky_isl_trip={map:CUR,x:Math.round(P.x/16),y:Math.round(P.y/16)};persist();
+function kyIslTrip(byCall){const F=S.flags;F.ky_isl_trip={map:CUR,x:P.x,y:P.y};persist();
   loadMap('kp_rupu',5,4,true);P.dir='up';
-  setTimeout(()=>say([N('El humo del kütral se abre como una ventana. Al otro lado está el camino del mar, el de hoy, con su viento salado. Cruzas.','The smoke of the kütral opens like a window. On the other side is the sea road, today\'s, with its salt wind. You step through.')],()=>kyIslOffer(true)),400)}
+  setTimeout(()=>say([byCall?N('El remolino te suelta en la arena mojada. Es Lafken rüpü, la de hoy: el viento salado, el pescador junto a su wampo, y a lo lejos, en el mar gris, algo enorme que respira.','The whirl lets you go on the wet sand. It is Lafken rüpü, today\'s: the salt wind, the fisher beside his wampo, and far out on the grey sea, something enormous breathing.'):N('El humo del kütral se abre como una ventana. Al otro lado está el camino del mar, el de hoy, con su viento salado. Cruzas.','The smoke of the kütral opens like a window. On the other side is the sea road, today\'s, with its salt wind. You step through.')],()=>kyIslOffer(true)),400)}
 function kyIslHome(){const F=S.flags,r=F.ky_isl_trip;if(!r)return;delete F.ky_isl_trip;persist();
   say([N('El viento salado se apaga. Abres los ojos junto al kütral, en tu tiempo.','The salt wind dies away. You open your eyes by the kütral, in your own time.')],()=>{loadMap(r.map,r.x,r.y,true);persist()})}
 
@@ -111,7 +111,7 @@ function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundi
   if(typeof kyHidePanel==='function')kyHidePanel();
   const pm=mode;mode='kfpass';try{playSong('kySea')}catch(e){}
   const DUR=60*60,isl=typeof GEMI!=='undefined'&&GEMI.en&&GEMI.en.ngoyisl,hz=[],pops=[];let t=0,px=W/2,py=H-62,ptr=null,inv=0,hurtT=0,fin=false,hits=0,next=70,warn=null,spr=0;
-  const end=won=>{if(fin)return;fin=true;ov.remove();bk.remove();mode=pm==='kfpass'?'map':pm;for(const k in held)held[k]=0;done&&done({won,hits})};
+  window.KYSEA={hz,get t(){return t}};const end=won=>{if(fin)return;fin=true;ov.remove();bk.remove();mode=pm==='kfpass'?'map':pm;for(const k in held)held[k]=0;done&&done({won,hits})};
   bk.onclick=e=>{e.stopPropagation();end(false)};
   ov.addEventListener('pointerdown',e=>{const b=ov.getBoundingClientRect();ptr={x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height};ov.setPointerCapture(e.pointerId)});
   ov.addEventListener('pointermove',e=>{if(!ptr)return;const b=ov.getBoundingClientRect();ptr={x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}});
@@ -123,7 +123,18 @@ function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundi
     if(r<.36){// a stone: its shadow grows where you are, then it falls
       hz.push({k:'stone',x:Math.max(16,Math.min(W-16,px+(Math.random()-.5)*60)),y:Math.max(40,Math.min(H-40,py+(Math.random()-.5)*30)),t:0,T:58-Math.round(k*14)})}
     else if(r<.62){// a wall of water across the sea, with one gap
-      const gw=64-Math.round(k*16);hz.push({k:'wall',y:-14,gx:16+Math.random()*(W-32-gw),gw,v:.7+k*.5})}
+      /* Dec 18 (Brandon: "areas that are impossible to avoid with consecutive walls of water"): a new wall comes only when there is
+         time to reach its gap from the last one's. Both are timed to where you ride (the wampo moves 1.6 px a frame across); a wall
+         that would arrive less than 80 frames after the last one becomes a whirlpool instead, and its gap is put no farther from
+         the last gap than you can row in 55% of the time between them */
+      const gw=64-Math.round(k*16),v=.7+k*.5,ry=H-62,T=(ry+14)/v;let lo=16,hi=W-16-gw;
+      const prev=hz.filter(h=>h.k==='wall'&&!h.dead&&h.y<ry).sort((p,q)=>(ry-q.y)/q.v-(ry-p.y)/p.v)[0];
+      if(prev){const dt=T-(ry-prev.y)/prev.v;if(dt<80){hz.push({k:'whirl',x:20+Math.random()*(W-40),y:-20,v:.45+k*.3,a:0});return}
+        const reach=dt*1.6*.55,pc=prev.gx+prev.gw/2;lo=Math.max(lo,pc-reach-gw/2);hi=Math.min(hi,pc+reach-gw/2)}
+      // and the gap does not open onto a whirlpool that reaches your row at the same moment
+      const wh=hz.filter(h=>h.k==='whirl'&&!h.dead&&Math.abs((ry-h.y)/h.v-T)<45);let gx=lo+Math.random()*Math.max(0,hi-lo);
+      for(let n=0;n<16&&wh.some(h=>h.x>gx-22&&h.x<gx+gw+22);n++)gx=lo+Math.random()*Math.max(0,hi-lo);
+      hz.push({k:'wall',y:-14,gx,gw,v})}
     else if(r<.84){hz.push({k:'whirl',x:20+Math.random()*(W-40),y:-20,v:.45+k*.3,a:0})}
     else{hz.push({k:'log',x:-30,y:60+Math.random()*(H-120),vx:1+k*.8,len:34})}}
   function sea(){// the sea, rolling toward you; the island ahead grows out of the fog
@@ -185,6 +196,9 @@ function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist()
   const g=c.createLinearGradient(0,0,0,LH);g.addColorStop(0,'#1a2430');g.addColorStop(.45,'#34485a');g.addColorStop(.52,'#1e3a50');g.addColorStop(1,'#0a1e2e');c.fillStyle=g;c.fillRect(0,0,LW,LH);
   for(let i=0;i<14;i++){c.fillStyle='rgba(20,26,34,.5)';c.beginPath();c.ellipse((i*61)%LW,14+(i*17)%40,40+(i%4)*12,10,0,0,6.283);c.fill()}
   for(let y=118;y<LH;y+=3){c.fillStyle='rgba(120,170,200,'+(.05+(y-118)/LH*.12)+')';for(let x=(y*7)%13;x<LW;x+=13)c.fillRect(x,y,6+(y%5),1)}return cv}}
+/* Dec 18 (Brandon: "much bigger than the players… towering over them, it is a landmass-size creature"): drawn 300 px wide,
+   so its back and ruins run off the top of the screen; it stands at the left and its claws reach toward the wampo */
+{const _kf=kyFit;kyFit=function(cx,w,boss){if(B&&B.kyIsl&&boss)return Math.round(w*.3);return _kf.apply(this,arguments)}}
 {const _bf=buildFG;buildFG=function(area){if(area==='isl'){const [cv]=mk(LW,LH);return cv}return _bf.apply(this,arguments)}}
 {const _ab=animBG;animBG=function(area){if(area!=='isl')return _ab.apply(this,arguments);const c=lx;
   for(let i=0;i<70;i++){const x=(i*53+frame*.6)%LW,y=(i*37+frame*3.2)%LH;c.fillStyle='rgba(200,220,240,.22)';c.fillRect(Math.round(x),Math.round(y),1,4)}
@@ -265,3 +279,46 @@ setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
     {m:'Kuyfi · Secreto · Kuyfi Mongelechi Wapi',es:'Solo la pelea con la isla, desde el wampo',en:'Only the fight with the island, from the wampo',lvl:28,at:['kp_rupu',5,4],set:b.concat(['kysball','kyprep']),run:()=>kyIslFight()});
   // Dec 18 (Brandon): this master copy is for Kuyfi Mapu only: Kewün's checkpoints are left out
   for(let i=MCHK.length-1;i>=0;i--)if(!/^Kuyfi · /.test(MCHK[i].m))MCHK.splice(i,1)},300);   // after the finale's checkpoints are in (src/kuymaster.js)
+
+/* ---------- the island calls (Dec 18, Brandon: "the player could be in another time period when this becomes available, so
+   wherever they are in time, the roar of the island is audible and a warphole opens up that takes them to the present lafken
+   rupu where the wampo is"). Once, the first quiet moment on any map after the fourteenth secret boss: the ground shakes, the
+   roar comes from the sea, and a whirl of time opens in front of you. Through it: today's Lafken rüpü, beside the wampo, with the
+   way back kept (kyIslTrip), so declining at the shore returns you where you stood. If you say no, it closes; the fisher and the
+   kütral of the old time still take you. ---------- */
+const KYCALL={on:0,t:0,x:0,y:0,sh:0,wait:0};
+function kyRoar(){try{if(!AU.c||AU.muted)return;const c=AU.c,t=c.currentTime+.05,D=3.4,out=c.createGain();out.gain.setValueAtTime(.0001,t);
+  out.gain.exponentialRampToValueAtTime(.9,t+.7);out.gain.setValueAtTime(.9,t+1.9);out.gain.exponentialRampToValueAtTime(.001,t+D);
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(420,t);lp.frequency.exponentialRampToValueAtTime(140,t+D);lp.Q.value=4;lp.connect(out);out.connect(AU.sfx);
+  const trem=c.createOscillator(),tg=c.createGain();trem.frequency.value=7;tg.gain.value=.35;trem.connect(tg);
+  for(const [f0,f1] of [[86,44],[91,46],[129,66],[43,30]]){const o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+D);
+    g.gain.value=.22;tg.connect(g.gain);o.connect(g);g.connect(lp);o.start(t);o.stop(t+D+.05)}
+  trem.start(t);trem.stop(t+D+.05);
+  const s=c.createBufferSource();s.buffer=AU.noise;s.loop=true;const ng=c.createGain();ng.gain.value=.5;s.connect(ng);ng.connect(lp);s.start(t);s.stop(t+D+.05)}catch(e){}}
+function kyIslCall(){const F=S.flags,en=S.gloss==='en';F.ky_isl_called=1;persist();
+  const py=P.y*T+8-CAM.y,up=py>64,d=up?[0,-Math.max(2,Math.min(6,Math.ceil((py-84)/T)))]:[(P.x*T+8-CAM.x<LW/2?2:-2),0];KYCALL.on=1;KYCALL.t=0;KYCALL.x=P.x+d[0];KYCALL.y=P.y+d[1];   // above you, high enough to stay clear of the dialogue box (beside you near the top edge)
+  KYCALL.sh=150;kyRoar();
+  setTimeout(()=>say([N('Un rugido inmenso llega de muy lejos, de más allá de todos los tiempos: del mar. El suelo tiembla bajo tus pies.','A vast roar comes from very far away, from beyond every time: from the sea. The ground shakes under your feet.'),
+      N('Es la isla. Kuyfi Mongelechi Wapi despertó, y te llama.','It is the island. Kuyfi Mongelechi Wapi has woken, and it is calling you.'),
+      N('Delante de ti el aire se tuerce y se abre un remolino de tiempo. Del otro lado huele a sal: es Lafken rüpü, la de hoy, y el wampo del pescador está en la orilla.','In front of you the air twists and a whirl of time opens. On the other side it smells of salt: it is Lafken rüpü, today\'s, and the fisher\'s wampo is on the shore.')],
+    ()=>choose({m:'Kuyfi Mongelechi Wapi',es:'¿Entras al remolino? (vida '+S.hp+'/'+maxHP()+')',en:'Do you step into the whirl? (life '+S.hp+'/'+maxHP()+')'},
+      [{m:en?'Step in':'Entrar',g:en?'to today\'s sea road, beside the wampo':'al camino del mar de hoy, junto al wampo',v:'go'},
+       {m:en?'Not now':'Ahora no',g:en?'the whirl closes; the fisher\'s wampo will wait':'el remolino se cierra; el wampo del pescador esperará',v:'no'}],
+      v=>{if(v==='go'){sfx('swirl');KYCALL.on=2;KYCALL.t=0;return setTimeout(()=>{KYCALL.on=0;kyIslTrip(1)},700)}
+        KYCALL.on=0;say([N('El remolino se cierra despacio. El rugido se queda en el aire un rato más.','The whirl slowly closes. The roar hangs in the air a while longer.'),
+          N('Cuando quieras ir, el pescador de Lafken rüpü tiene su wampo, y en el tiempo antiguo cualquier kütral te muestra el mar de hoy.','Whenever you want to go, the fisher at Lafken rüpü has his wampo, and in the old time any kütral shows you today\'s sea.')])},true)),600)}
+{const _um=updateMap;updateMap=function(){const r=_um.apply(this,arguments);try{const F=S.flags;
+  if(!F.ky_isl_called&&!F.ky_isl_won&&kyIslOpen(F)&&mode==='map'&&!active&&!P.moving&&M&&CUR!=='kp_rupu'&&!M.cyber&&M.region!=='eddy'&&!(typeof TOUR!=='undefined'&&TOUR)&&!(typeof kxlOn==='function'&&kxlOn())){
+    if(++KYCALL.wait>=90){KYCALL.wait=0;kyIslCall()}}else KYCALL.wait=0}catch(e){}return r}}
+{const _rm=renderMap;renderMap=function(){const sh=KYCALL.sh>0;if(sh){KYCALL.sh--;lx.save();const k=Math.min(1,KYCALL.sh/60)*2.2;lx.translate(Math.round((Math.random()-.5)*k*2),Math.round((Math.random()-.5)*k))}
+  const r=_rm.apply(this,arguments);if(sh)lx.restore();
+  if(KYCALL.on){KYCALL.t++;const c=lx,X=KYCALL.x*T+8-CAM.x,Y=KYCALL.y*T+8-CAM.y+VY,g=Math.min(1,KYCALL.t/50),big=KYCALL.on===2?1+KYCALL.t/14:1,R0=20*g*big;
+    c.save();c.translate(X,Y);
+    const rg=c.createRadialGradient(0,0,0,0,0,R0*1.6);rg.addColorStop(0,'rgba(10,20,40,.95)');rg.addColorStop(.45,'rgba(30,70,110,.75)');rg.addColorStop(.8,'rgba(90,170,210,.35)');rg.addColorStop(1,'rgba(90,170,210,0)');
+    c.fillStyle=rg;c.beginPath();c.ellipse(0,0,R0*1.6,R0*1.25,0,0,6.283);c.fill();
+    c.globalCompositeOperation='lighter';
+    for(let i=0;i<5;i++){const a0=KYCALL.t*.09+i*1.2566;c.strokeStyle='rgba('+(150+i*15)+',220,255,'+(.55-i*.07)*g+')';c.lineWidth=1.5;c.beginPath();
+      for(let s=0;s<=26;s++){const u=s/26,a=a0+u*4.2,rr=R0*(.15+u*1.1);c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr*.78)}c.stroke()}
+    for(let i=0;i<14;i++){const ph=((KYCALL.t*.012+i*.071)%1),a=i*2.4+KYCALL.t*.05,rr=R0*1.5*(1-ph);c.fillStyle='rgba(210,240,255,'+(ph*.8*g)+')';c.fillRect(Math.round(Math.cos(a)*rr),Math.round(Math.sin(a)*rr*.78),1,1)}
+    c.restore()}
+  return r}}

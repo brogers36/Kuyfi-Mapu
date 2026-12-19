@@ -8,7 +8,7 @@ from PIL import Image
 from scipy import ndimage
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE)
 SRC=os.path.join(ROOT,'art','kuyfi','ngoyisl_src.png');CUT=os.path.join(ROOT,'art','kuyfi','ngoyisl.png');OUT=os.path.join(ROOT,'src','kuyisland_data.js')
-BS=170
+BS=224   # Dec 18: «much bigger, towering over them» (was 170)
 def uri(im):
     b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=4);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 src=Image.open(SRC);A0=np.array(src.convert('RGBA'))[...,3] if src.mode=='RGBA' else None
@@ -39,6 +39,10 @@ if os.path.exists(FX):
     al=np.where(mag,0,255);
     # a pink fringe left on the spray: pixels next to magenta whose red and blue stand above green lose it
     near=ndimage.binary_dilation(mag,iterations=1)&~mag;fr=near&(w0[...,0]>w0[...,1]+30)&(w0[...,2]>w0[...,1]+30);al=np.where(fr,0,al)
+    # Dec 18: the keyed-out magenta must not bleed into the crests when the cells are resized: hidden pixels take the foam's colour,
+    # and anything still pink after keying is pulled back to the water's own blue-white
+    w0=np.where((al==0)[...,None],np.array([214,236,242]),w0)
+    pk=(w0[...,0]>w0[...,1]+20)&(w0[...,2]>w0[...,1]+20);g=w0[...,1];w0=np.where(pk[...,None],np.dstack([g-8,g,np.minimum(255,g+10)]),w0)
     im2=Image.fromarray(np.dstack([w0,al]).astype('uint8'),'RGBA');frames=[]
     for r in range(2):
         for c in range(3):

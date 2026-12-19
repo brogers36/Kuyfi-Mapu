@@ -103,3 +103,10 @@ Left for Brandon: eddy before -a- is taught (13), the thin post-game (14), the M
 - Gemini's wampo sheets (five heroes and the battle canoe), sea tile, battle foreground strip (top faded into the sea), hazards and wall of water wired.
 - Master copy: Kuyfi only (Kewün's checkpoints and maps left out of the menus); the island's two checkpoints after Final 5.
 - Crossing graphics: the sea tile drawn in rippling bands, two layers at different speeds, glints; walls of water rippled, bent along their length, top and bottom faded into the sea, soft gap ends, a shadow and spray; whirlpools and splashes keyed to their foam and rotated/ringed; a wake and a roll for the wampo.
+
+## Dec 18 (late): the living island, round 2
+- **Island size.** The creature is now 224 px tall at 1x (was 170) and stands at the left, rising off the top of the screen, with its claws reaching toward the wampo; the heroes in the wampo are drawn a little smaller (1.05). (tools/kuyfi_island.py BS, src/render.js, src/kuyisland.js kyFit)
+- **Crossing fairness.** A new wall of water now comes only if there is time to row from the last wall's gap to its gap (at least 80 frames between them where you ride, gap within 55% of the rowing distance); otherwise a whirlpool comes instead. A gap is never opened onto a whirlpool that reaches your row at the same moment. Checked on a full 60 s run: 12 walls, none impossible.
+- **The call.** The first quiet moment on any map after the 14th secret boss (not at Lafken rüpü itself), the ground shakes, the island roars, and a whirl of time opens above you; stepping in takes you to today's Lafken rüpü beside the wampo, with the way back kept. "Ahora no" closes it; the fisher and the past kütral still work. (F.ky_isl_called)
+- Fixed: the return point of a trip through the kütral was saved wrong (tile ÷16), and the temporal map's "you are here" marker had the same error.
+- The giant-wave frames no longer show pink at the crests (magenta key bleeding through the resize).

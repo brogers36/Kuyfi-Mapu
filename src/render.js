@@ -767,13 +767,14 @@ function renderBattle(){
       else{const m=Math.max(1,grd.length-1),sp=Math.min(14,Math.round(14/m));cx=36+gi*22;bse=(grd.length===1?138:126)+gi*sp}}   // feet stay on the ground
     else if(bossI<0&&fls.length){cx=36+fi*Math.max(34,sz+10);bse=122+(fi%2)*22} // all airborne: a V across the sky
     else if(bossI<0){const m=Math.max(1,n-1),sp=Math.min(14,Math.round(14/m));cx=(n===1?60:34)+i*Math.min(30,Math.round(96/m));bse=(n===1?138:126)+i*sp}   // a staggered line on the ground, back to front
-    else if(ET[e.t].boss){cx=Math.max(72,Math.round(cvs.width/2)-(e.t==='llufu3'?18:/^llufu/.test(e.t)&&cvs.width>150?4:cvs.width>160?-2:12));bse=138}   // very wide bosses step in so their far edge stays on screen
+    else if(ET[e.t].boss){cx=Math.max(72,Math.round(cvs.width/2)-(e.t==='llufu3'?18:/^llufu/.test(e.t)&&cvs.width>150?4:cvs.width>160?-2:12));bse=e.t==='ngoyisl'?160:138}   // very wide bosses step in so their far edge stays on screen
     else if(tall){cx=Math.round(104+(oi+1)*(LW-184)/(others.length+1));bse=138}
     else if(fi>=0){cx=150+fi*Math.max(30,sz+8);bse=98}
     else{const gm=grd.length,m=Math.max(1,gm-1),sp=Math.min(14,Math.round(14/m));cx=148+gi*20;bse=(gm===1?136:126)+gi*sp}
     if(typeof kyFit==='function')cx=kyFit(cx,cvs.width,!!Tt.boss);
     const gnd=!Tt.fly&&(!Tt.boss||e.t==='ngoyngoyun');   // walkers (and the walking machine Ngoyngoyün) stay planted on the ground (no bob) with a contact shadow
-    let y=bse-cvs.height+4+(gnd?0:Math.round(Math.sin(frame/16+i)));if(y<4)y=4+(gnd?0:Math.round(Math.sin(frame/16+i)));
+    let y=bse-cvs.height+4+(gnd?0:Math.round(Math.sin(frame/16+i)));if(y<4&&e.t!=='ngoyisl')y=4+(gnd?0:Math.round(Math.sin(frame/16+i)));   // the living island alone rises off the top of the screen
+    
     if(Tt.fly&&e.gr<=0)y-=(Tt.boss?10:26)+Math.round(Math.sin(frame/9+i)*3);
     if(Tt.fly&&!Tt.boss&&y<2)y=2+Math.round(Math.sin(frame/9+i)*2);   // flyers hover high but never leave the top of the screen
     if(e.t==='ngamlef'&&!e.dead){y-=14+Math.round(Math.sin(frame/30)*2);if(!e.dying)ell(c,cx,bse+3,Math.round(cvs.width*.3),3,'rgba(0,0,0,.28)')}   // it hangs from its barbed strand, legs clear of the floor
@@ -847,7 +848,7 @@ function renderBattle(){
   });
   rmLabFlush();   /* Dec 17: the names laid out together, so none covers another */
   if(!B.ngenA){
-    const hsc=B.crownHead?1.3:B.kyIsl?1.2:2,hb=0,HB=B.kyIsl?146:138;   /* Dec 18: small in the wampo against the island (src/kuyisland.js) */   // where the feet stand (the last battle's paintings are raised so her shoulder is here)   // feet stay planted (no idle bob); Dec 16: small on the giant's shoulder in the last battle
+    const hsc=B.crownHead?1.3:B.kyIsl?1.05:2,hb=0,HB=B.kyIsl?146:138;   /* Dec 18: small in the wampo against the island (src/kuyisland.js) */   // where the feet stand (the last battle's paintings are raised so her shoulder is here)   // feet stay planted (no idle bob); Dec 16: small on the giant's shoulder in the last battle
     let hx=LW-52,hfr=0;
     if(B.heroA>0){B.heroA--;const ph=Math.sin((16-B.heroA)/16*Math.PI);hx-=Math.round(ph*16);hfr=B.flash>0?1:2}   // Dec 15: the lunge holds the strike pose (the call pose with the flash of a word of power), instead of flickering through all four
     if(B.intro>0)hx+=Math.round(B.intro*1.2);

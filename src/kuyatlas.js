@@ -98,7 +98,7 @@ function openAtlas(back){const en=S.gloss==='en';
         // marks: the task, the side task, you
         if(k===goldH){const s=1+.2*Math.sin(t/8);g.fillStyle='#ffd040';g.font='bold '+Math.round(10*s)+'px sans-serif';g.fillText('★',ix+iw-6,iy+9)}
         if(k===purH){g.fillStyle='#c890ff';g.font='bold 9px sans-serif';g.fillText('◆',ix+6,iy+9)}
-        if(k===here){const px=ix+(P.x/16+.5)/m.w*iw,py=iy+(P.y/16+.5)/m.h*ih,bob=Math.round(Math.sin(t/7)*1.5);
+        if(k===here){const px=ix+(P.x+.5)/m.w*iw,py=iy+(P.y+.5)/m.h*ih,bob=Math.round(Math.sin(t/7)*1.5);
           g.fillStyle='#c8202a';g.beginPath();g.moveTo(px-3,py-6+bob);g.lineTo(px+3,py-6+bob);g.lineTo(px,py-1+bob);g.fill();g.fillStyle='#fff0d0';g.fillRect(px-.5,py-5+bob,1,1)}}}
     else{g.fillStyle='rgba(210,214,226,.25)';for(let k=0;k<9;k++){const a=k*.7+t/200;g.beginPath();g.ellipse(KYA_W/2+Math.cos(a)*90,110+Math.sin(a*1.3)*40,60,22,0,0,6.283);g.fill()}}
     // the line of time
