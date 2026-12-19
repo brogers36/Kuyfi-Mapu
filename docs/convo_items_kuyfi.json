@@ -1,0 +1,1750 @@
+[
+{
+"id": "01-01",
+"w": "«Desde hace días se me van las palabras», te dice. «Y no solo a mí. Hoy la papay no supo prender el fuego, los niños no saben llamarse, y el perro de la tejedora se fue.»",
+"q": "\"For days now the words have been slipping away from me,\" she tells you. \"And not only from me. Today the papay could not light her fire, the children cannot call each other, and the weaver\\'s dog has gone.\"",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"Tu kuku: se van las palabras"
+],
+[
+"Quién habla",
+"Kuku"
+],
+[
+"Archivo",
+"src/kuystage.js (línea 139 el 18 dic.)"
+]
+]
+},
+{
+"id": "01-02",
+"w": "«Fíjate», te dice. «Las palabras que se pierden no se pierden al azar: se van hacia el oeste. Anoche la niebla volvió a juntarse allá donde estaba Ngoyman mapu.»",
+"q": "\"Look,\" she says. \"The words that get lost are not lost at random: they drift west. Last night the fog gathered again over there, where Ngoyman mapu was.\"",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"Tu kuku: se van las palabras"
+],
+[
+"Quién habla",
+"Kuku"
+],
+[
+"Archivo",
+"src/kuystage.js (línea 146 el 18 dic.)"
+]
+]
+},
+{
+"id": "02-01",
+"w": "«Se me apagó el fuego y no me sale la palabra para pedirlo», dice. «Tráeme tres atados de leña, mamüll, y de paso me acuerdo.» Hay leña junto a las rukas y en el camino del mar.",
+"q": "\"My fire went out and the word to ask for it will not come,\" she says. \"Bring me three bundles of firewood, mamüll, and maybe it will come back.\" There is firewood by the rukas and along the sea road.",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"La papay y el fuego apagado"
+],
+[
+"Quién habla",
+"Papay"
+],
+[
+"Archivo",
+"src/kuystage.js (línea 154 el 18 dic.)"
+]
+]
+},
+{
+"id": "03-01",
+"w": "«Tu kuku te anda buscando», te dice sin dejar de tejer.",
+"q": "\"Your kuku is looking for you,\" she says without stopping her weaving.",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"La tejedora y su perro"
+],
+[
+"Quién habla",
+"Ngürekafe"
+],
+[
+"Archivo",
+"src/kuystage.js (línea 178 el 18 dic.)"
+]
+]
+},
+{
+"id": "03-02",
+"w": "«Se me fue por el camino del mar y no supe llamarlo. Se me trabó la palabra en la boca.» Búscalo al oeste, en la playa.",
+"q": "\"It ran off along the sea road and I could not call it. The word stuck in my mouth.\" Look for it to the west, on the beach.",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"La tejedora y su perro"
+],
+[
+"Quién habla",
+"Ngürekafe"
+],
+[
+"Archivo",
+"src/kuystage.js (línea 180 el 18 dic.)"
+]
+]
+},
+{
+"id": "04-01",
+"w": "«Cuando yo era niño», dice el viejo, «los mayores sabían decir cada cosa. Ahora ni ellos.» Se queda mirando el fuego.",
+"q": "\"When I was a boy,\" the old man says, \"the elders knew the word for everything. Now not even they do.\" He stares into the fire.",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"El viejo y el pescador junto al fuego"
+],
+[
+"Quién habla",
+"Chachay / Challwafe"
+],
+[
+"Archivo",
+"src/kuystage.js (línea 190 el 18 dic.)"
+]
+]
+},
+{
+"id": "04-02",
+"w": "«Anoche la niebla llegó hasta las redes», dice el pescador. «Y venía con voces.»",
+"q": "\"Last night the fog came as far as the nets,\" says the fisherman. \"And it came with voices.\"",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"El viejo y el pescador junto al fuego"
+],
+[
+"Quién habla",
+"Chachay / Challwafe"
+],
+[
+"Archivo",
+"src/kuystage.js (línea 191 el 18 dic.)"
+]
+]
+},
+{
+"id": "05-01",
+"w": "«Trae cosas de lejos: sal del mar, ngülliw de la cordillera. Si necesitas algo, háblale afuera.»",
+"q": "\"He brings things from far away: salt from the sea, ngülliw from the mountains. If you need something, talk to him outside.\"",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"La gente del lof"
+],
+[
+"Quién habla",
+"Domo / Papay / Kona"
+],
+[
+"Archivo",
+"src/kuyworld.js (línea 86 el 18 dic.)"
+]
+]
+},
+{
+"id": "05-02",
+"w": "«Y yo siempre las escucho», se ríe.",
+"q": "\"And I always listen,\" she laughs.",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"La gente del lof"
+],
+[
+"Quién habla",
+"Domo / Papay / Kona"
+],
+[
+"Archivo",
+"src/kuyworld.js (línea 90 el 18 dic.)"
+]
+]
+},
+{
+"id": "05-03",
+"w": "«Si necesitas leña, hay atados junto a las rukas», dice el joven.",
+"q": "\"If you need firewood, there are bundles by the rukas,\" says the young man.",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"La gente del lof"
+],
+[
+"Quién habla",
+"Domo / Papay / Kona"
+],
+[
+"Archivo",
+"src/kuyworld.js (línea 143 el 18 dic.)"
+]
+]
+},
+{
+"id": "05-04",
+"w": "«Pensábamos que se había acabado», dice la mujer en voz baja.",
+"q": "\"We thought it was over,\" the woman says quietly.",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"La gente del lof"
+],
+[
+"Quién habla",
+"Domo / Papay / Kona"
+],
+[
+"Archivo",
+"src/kuyworld.js (línea 145 el 18 dic.)"
+]
+]
+},
+{
+"id": "06-01",
+"w": "«Se mete en esa ruka vacía y les roba el aliento y las palabras a los que duermen. Por eso en este lof se nos olvidan las cosas. Búsquenlo los dos, pero primero ayuden en el lof: así se aprende a hablar.»",
+"q": "\"It creeps into that empty ruka and steals the breath and the words of those who sleep. That is why in this lof we forget things. Seek it out, the two of you, but first help in the lof: that is how one learns to speak.\"",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"La kimche papay y el Ifünche"
+],
+[
+"Quién habla",
+"Kimche papay"
+],
+[
+"Archivo",
+"src/kuyworld.js (línea 306 el 18 dic.)"
+]
+]
+},
+{
+"id": "06-02",
+"w": "«El Ifünche está bajo la ruka vacía. Y si sabes lo que hace siempre, no te podrá sorprender.»",
+"q": "\"The Ifünche is under the empty ruka. And if you know what it always does, it cannot surprise you.\"",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"La kimche papay y el Ifünche"
+],
+[
+"Quién habla",
+"Kimche papay"
+],
+[
+"Archivo",
+"src/kuyworld.js (línea 308 el 18 dic.)"
+]
+]
+},
+{
+"id": "07-01",
+"w": "«Algo se la lleva de noche», dice, y mira hacia la ruka vacía.",
+"q": "\"Something takes it at night,\" she says, and glances at the empty ruka.",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"La tejedora mira la ruka vacía"
+],
+[
+"Quién habla",
+"Ngürekafe"
+],
+[
+"Archivo",
+"src/kuyworld.js (línea 325 el 18 dic.)"
+]
+]
+},
+{
+"id": "08-01",
+"w": "«Cuando llegue pewün, la primavera, iremos más lejos», dice Liwen mirando al este.",
+"q": "\"When pewün comes, the spring, we will go further,\" says Liwen, looking east.",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"Liwen mira al este"
+],
+[
+"Quién habla",
+"Liwen"
+],
+[
+"Archivo",
+"src/kuyworld.js (línea 298 el 18 dic.)"
+]
+]
+},
+{
+"id": "09-01",
+"w": "«El que sabe lo que el wekufü hace siempre, le gana antes de pelear», dice, y te pone algo rojo en la mano.",
+"q": "\"Whoever knows what the wekufü always does has beaten it before the fight,\" he says, and puts something red in your hand.",
+"show": [
+[
+"Zona",
+"Pukem I · el lof"
+],
+[
+"Conversación",
+"El epewtufe"
+],
+[
+"Quién habla",
+"Epewtufe"
+],
+[
+"Archivo",
+"src/kuystage.js (línea 205 el 18 dic.)"
+]
+]
+},
+{
+"id": "10-01",
+"w": "«Y yo suelo mirar», dice la niña, y se ríe.",
+"q": "\"And I usually watch,\" says the girl, and laughs.",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"La familia junto al fogón"
+],
+[
+"Quién habla",
+"Pichi domo / Domo"
+],
+[
+"Archivo",
+"src/kuyarc2.js (línea 140 el 18 dic.)"
+]
+]
+},
+{
+"id": "10-02",
+"w": "«Y desde que se quemó esa ruka, habla menos», dice en voz baja.",
+"q": "\"And since that ruka burned, he talks less,\" she says quietly.",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"La familia junto al fogón"
+],
+[
+"Quién habla",
+"Pichi domo / Domo"
+],
+[
+"Archivo",
+"src/kuyarc2.js (línea 142 el 18 dic.)"
+]
+]
+},
+{
+"id": "11-01",
+"w": "«La que cocina junto al fogón grande la está esperando.»",
+"q": "\"The woman who cooks by the big hearth is waiting for it.\"",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"El peñi que cojea"
+],
+[
+"Quién habla",
+"Peñi"
+],
+[
+"Archivo",
+"src/kuyarc2.js (línea 202 el 18 dic.)"
+]
+]
+},
+{
+"id": "12-01",
+"w": "«Bajo el piso quemado hay una cueva. Lo que apaga nuestros fuegos vive ahí.»",
+"q": "\"Under the burnt floor there is a cave. What puts out our fires lives there.\"",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"El lonko de Wente lof"
+],
+[
+"Quién habla",
+"Lonko"
+],
+[
+"Archivo",
+"src/kuyarc2.js (línea 214 el 18 dic.)"
+]
+]
+},
+{
+"id": "12-02",
+"w": "«Enciendan los fogones, si quieren ayudar. Y traigan un makuñ.»",
+"q": "\"Light the hearths, if you want to help. And bring a makuñ.\"",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"El lonko de Wente lof"
+],
+[
+"Quién habla",
+"Lonko"
+],
+[
+"Archivo",
+"src/kuyarc2.js (línea 221 el 18 dic.)"
+]
+]
+},
+{
+"id": "13-01",
+"w": "«Se me habían ido las palabras de todos los días. Las tuyas me las devolvieron.» Te pone en la mano algo rojo que guardaba en el seno.",
+"q": "\"The everyday words had left me. Yours brought them back.\" She puts in your hand something red she kept at her breast.",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"La papay que recupera sus palabras"
+],
+[
+"Quién habla",
+"Papay"
+],
+[
+"Archivo",
+"src/kuyarc2.js (línea 239 el 18 dic.)"
+]
+]
+},
+{
+"id": "14-01",
+"w": "«Mi hija vive en Santiago. Allá la gente se olvida más rápido, dice.»",
+"q": "\"My daughter lives in Santiago. People forget faster there, she says.\"",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"El hombre del casete"
+],
+[
+"Quién habla",
+"Wentru"
+],
+[
+"Archivo",
+"src/kuymore.js (línea 78 el 18 dic.)"
+]
+]
+},
+{
+"id": "14-02",
+"w": "«Cuando era joven grabé a los viejos del lof: sus nütram, sus ül. A mi ñuke la grabé en un casete, hablando. Ahora que el olvido se lleva hasta lo que se guardó, ese casete es lo único que me queda de su voz.»",
+"q": "\"When I was young I recorded the old people of the lof: their nütram, their ül. I recorded my ñuke on a cassette, talking. Now that the forgetting takes even what was kept, that cassette is all I have left of her voice.\"",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"El hombre del casete"
+],
+[
+"Quién habla",
+"Wentru"
+],
+[
+"Archivo",
+"src/kuymore.js (línea 80 el 18 dic.)"
+]
+]
+},
+{
+"id": "14-03",
+"w": "«Lo llevé al mar, para escucharlo donde a ella le gustaba sentarse, y a la vuelta se me cayó. En el camino del mar, entre los árboles de abajo, al fondo.»",
+"q": "\"I took it to the sea, to listen to it where she liked to sit, and on the way back I dropped it. On the sea road, among the trees at the bottom, at the far end.\"",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"El hombre del casete"
+],
+[
+"Quién habla",
+"Wentru"
+],
+[
+"Archivo",
+"src/kuymore.js (línea 81 el 18 dic.)"
+]
+]
+},
+{
+"id": "14-04",
+"w": "«Tú sabes las terminaciones. Dímelas, y las vuelvo a grabar encima.»",
+"q": "\"You know the endings. Tell them to me, and I will record them back over it.\"",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"El hombre del casete"
+],
+[
+"Quién habla",
+"Wentru"
+],
+[
+"Archivo",
+"src/kuymore.js (línea 100 el 18 dic.)"
+]
+]
+},
+{
+"id": "15-01",
+"w": "«Lo escondí para que los niños no lo rompieran. Entre piedras, detrás de las rukas de arriba. Y ahora no me acuerdo de qué piedras.»",
+"q": "\"I hid it so the children would not break it. Among rocks, behind the rukas at the top. And now I cannot remember which rocks.\"",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"El palín escondido"
+],
+[
+"Quién habla",
+"Chachay"
+],
+[
+"Archivo",
+"src/kuymore.js (línea 208 el 18 dic.)"
+]
+]
+},
+{
+"id": "16-01",
+"w": "«La dejé en la arena y la marea se la llevó, o la enterró. Mi perro anda olfateando por las dunas: síguelo.»",
+"q": "\"I left it on the sand and the tide took it, or buried it. My dog is sniffing around the dunes: follow him.\"",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"La red del pescador"
+],
+[
+"Quién habla",
+"Challwafe"
+],
+[
+"Archivo",
+"src/kuymore.js (línea 212 el 18 dic.)"
+]
+]
+},
+{
+"id": "17-01",
+"w": "«Mi madre teje y yo tiño. Pero en pukem las plantas de teñir se esconden: la raíz de relfün (rojo) en el humedal, la corteza de michay (amarillo) en la llanura del sur, los frutos de külon (morado) en el monte nevado. ¿Las buscamos, tú y yo?»",
+"q": "\"My mother weaves and I dye. But in pukem the dye plants hide: relfün root (red) in the wetland, michay bark (yellow) on the southern plain, külon berries (purple) in the snow forest. Shall we look for them, you and I?\"",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"La tintorera"
+],
+[
+"Quién habla",
+"Pichi domo"
+],
+[
+"Archivo",
+"src/kuymore.js (línea 283 el 18 dic.)"
+]
+]
+},
+{
+"id": "17-02",
+"w": "«Yo busco por el lof. Tú por fuera. Relfün, michay, külon.»",
+"q": "\"I will look around the lof. You outside. Relfün, michay, külon.\"",
+"show": [
+[
+"Zona",
+"Pukem II · Wente lof"
+],
+[
+"Conversación",
+"La tintorera"
+],
+[
+"Quién habla",
+"Pichi domo"
+],
+[
+"Archivo",
+"src/kuymore.js (línea 286 el 18 dic.)"
+]
+]
+},
+{
+"id": "18-01",
+"w": "«La piedra está en la orilla de este lado, arriba, junto al camino.»",
+"q": "\"The stone is on this bank, up by the road.\"",
+"show": [
+[
+"Zona",
+"Pewün · Ketrawe"
+],
+[
+"Conversación",
+"Antünao y la piedra del río"
+],
+[
+"Quién habla",
+"Antünao"
+],
+[
+"Archivo",
+"src/kuypewun.js (línea 111 el 18 dic.)"
+]
+]
+},
+{
+"id": "18-02",
+"w": "«En el lecho del río se abrió una boca. De ahí sale el caballo de barro cuando llueve.»",
+"q": "\"In the riverbed a mouth has opened. The horse of mud comes out of it when it rains.\"",
+"show": [
+[
+"Zona",
+"Pewün · Ketrawe"
+],
+[
+"Conversación",
+"Antünao y la piedra del río"
+],
+[
+"Quién habla",
+"Antünao"
+],
+[
+"Archivo",
+"src/kuypewun.js (línea 112 el 18 dic.)"
+]
+]
+},
+{
+"id": "19-01",
+"w": "«Si el agua bajara, la bolsa estaría en algún banco de arena. Y el buey en el islote.»",
+"q": "\"If the water went down, the bag would be on some sandbank. And the ox on the islet.\"",
+"show": [
+[
+"Zona",
+"Pewün · Ketrawe"
+],
+[
+"Conversación",
+"Rayen y la crecida"
+],
+[
+"Quién habla",
+"Rayen"
+],
+[
+"Archivo",
+"src/kuypewun.js (línea 127 el 18 dic.)"
+]
+]
+},
+{
+"id": "20-01",
+"w": "«Dice que era de su abuelo. Ya no se acuerda dónde.»",
+"q": "\"He says it was his grandfather\\'s. He does not remember where any more.\"",
+"show": [
+[
+"Zona",
+"Pewün · Ketrawe"
+],
+[
+"Conversación",
+"La gente de Ketrawe"
+],
+[
+"Quién habla",
+"Pichi domo / Chachay / Kuse"
+],
+[
+"Archivo",
+"src/kuypewun.js (línea 175 el 18 dic.)"
+]
+]
+},
+{
+"id": "20-02",
+"w": "«En el rincón donde el camino se mete entre los árboles. O eso creo.»",
+"q": "\"In the corner where the road goes into the trees. Or so I think.\"",
+"show": [
+[
+"Zona",
+"Pewün · Ketrawe"
+],
+[
+"Conversación",
+"La gente de Ketrawe"
+],
+[
+"Quién habla",
+"Pichi domo / Chachay / Kuse"
+],
+[
+"Archivo",
+"src/kuypewun.js (línea 178 el 18 dic.)"
+]
+]
+},
+{
+"id": "20-03",
+"w": "«Y a veces el cielo le hace caso», dice, y sigue tejiendo.",
+"q": "\"And sometimes the sky listens to him,\" she says, and keeps weaving.",
+"show": [
+[
+"Zona",
+"Pewün · Ketrawe"
+],
+[
+"Conversación",
+"La gente de Ketrawe"
+],
+[
+"Quién habla",
+"Pichi domo / Chachay / Kuse"
+],
+[
+"Archivo",
+"src/kuypewun.js (línea 180 el 18 dic.)"
+]
+]
+},
+{
+"id": "21-01",
+"w": "«En el prado de las flores, al norte.»",
+"q": "\"In the meadow of flowers, to the north.\"",
+"show": [
+[
+"Zona",
+"Pewün · Ketrawe"
+],
+[
+"Conversación",
+"Wenumañ"
+],
+[
+"Quién habla",
+"Wenumañ"
+],
+[
+"Archivo",
+"src/kuypewun2.js (línea 112 el 18 dic.)"
+]
+]
+},
+{
+"id": "22-01",
+"w": "«Ahora viene el trafkintu: los lof de la costa, de la cordillera y del llano se juntan a cambiar lo que tienen. Este año sobró semilla. ¿Me ayudas?»",
+"q": "\"Now comes the trafkintu: the lof of the coast, the mountains and the plain gather to exchange what they have. This year there is seed to spare. Will you help me?\"",
+"show": [
+[
+"Zona",
+"Pewün II · trafkintu"
+],
+[
+"Conversación",
+"Rayen manda al trafkintu"
+],
+[
+"Quién habla",
+"Rayen"
+],
+[
+"Archivo",
+"src/kuytraf.js (línea 55 el 18 dic.)"
+]
+]
+},
+{
+"id": "22-02",
+"w": "«Lleva las tres bolsas. En la costa piden semilla, y de la cordillera bajan con lana. Cambia bien.»",
+"q": "\"Take the three bags. On the coast they ask for seed, and from the mountains they come down with wool. Trade well.\"",
+"show": [
+[
+"Zona",
+"Pewün II · trafkintu"
+],
+[
+"Conversación",
+"Rayen manda al trafkintu"
+],
+[
+"Quién habla",
+"Rayen"
+],
+[
+"Archivo",
+"src/kuytraf.js (línea 53 el 18 dic.)"
+]
+]
+},
+{
+"id": "22-03",
+"w": "«Al oeste, por el camino. Que te vaya bien.»",
+"q": "\"West, along the road. Go well.\"",
+"show": [
+[
+"Zona",
+"Pewün II · trafkintu"
+],
+[
+"Conversación",
+"Rayen manda al trafkintu"
+],
+[
+"Quién habla",
+"Rayen"
+],
+[
+"Archivo",
+"src/kuytraf.js (línea 57 el 18 dic.)"
+]
+]
+},
+{
+"id": "23-01",
+"w": "«Que tengas buen trafkintu. Y cuidado con el que vende palabras: anda por el lugar del trafkintu.»",
+"q": "\"Have a good trafkintu. And watch out for the one who sells words: he goes about the trafkintu ground.\"",
+"show": [
+[
+"Zona",
+"Pewün II · trafkintu"
+],
+[
+"Conversación",
+"Millakura el salinero"
+],
+[
+"Quién habla",
+"Millakura"
+],
+[
+"Archivo",
+"src/kuytraf.js (línea 69 el 18 dic.)"
+]
+]
+},
+{
+"id": "24-01",
+"w": "«La costa trae sal, la cordillera trae lana, el llano trae semilla. Cuando las tres están en el círculo, el trafkintu empieza. Este año falta todo: alguien anda comprando las palabras de la gente, y ya nadie se entiende al cambiar.»",
+"q": "\"The coast brings salt, the mountains bring wool, the plain brings seed. When the three are in the circle, the trafkintu begins. This year everything is missing: someone goes about buying people\\'s words, and no one understands each other when trading any more.\"",
+"show": [
+[
+"Zona",
+"Pewün II · trafkintu"
+],
+[
+"Conversación",
+"El lonko del trafkintu"
+],
+[
+"Quién habla",
+"Lonko"
+],
+[
+"Archivo",
+"src/kuytraf.js (línea 81 el 18 dic.)"
+]
+]
+},
+{
+"id": "24-02",
+"w": "«Bajo su tienda hay un hueco. Ahí guarda las palabras que compra.»",
+"q": "\"Under his tent there is a hollow. That is where he keeps the words he buys.\"",
+"show": [
+[
+"Zona",
+"Pewün II · trafkintu"
+],
+[
+"Conversación",
+"El lonko del trafkintu"
+],
+[
+"Quién habla",
+"Lonko"
+],
+[
+"Archivo",
+"src/kuytraf.js (línea 78 el 18 dic.)"
+]
+]
+},
+{
+"id": "24-03",
+"w": "«Volvieron las palabras verdaderas. Gracias a ustedes dos.»",
+"q": "\"The true words have come back. Thanks to you two.\"",
+"show": [
+[
+"Zona",
+"Pewün II · trafkintu"
+],
+[
+"Conversación",
+"El lonko del trafkintu"
+],
+[
+"Quién habla",
+"Lonko"
+],
+[
+"Archivo",
+"src/kuytraf.js (línea 77 el 18 dic.)"
+]
+]
+},
+{
+"id": "25-01",
+"w": "«Este invierno habrá pan. Y mi hijo volvió entero, que no es poco.»",
+"q": "\"This winter there will be bread. And my son came back whole, which is no small thing.\"",
+"show": [
+[
+"Zona",
+"Walüng · Kachilla mapu"
+],
+[
+"Conversación",
+"La ñuke de Nawel"
+],
+[
+"Quién habla",
+"Nawel ñi ñuke"
+],
+[
+"Archivo",
+"src/kuyseason.js (línea 123 el 18 dic.)"
+]
+]
+},
+{
+"id": "26-01",
+"w": "«Yo lo vi desde la ruka. Tenía ojos.»",
+"q": "\"I saw it from the ruka. It had eyes.\"",
+"show": [
+[
+"Zona",
+"Walüng · Kachilla mapu"
+],
+[
+"Conversación",
+"La niña que vio el fuego"
+],
+[
+"Quién habla",
+"Pichi domo"
+],
+[
+"Archivo",
+"src/kuyseason.js (línea 139 el 18 dic.)"
+]
+]
+},
+{
+"id": "27-01",
+"w": "«Este verano bajó un humo del cerro que no se va. Se metió entre los animales y tres se perdieron. Igual que aquella vez.» Nawel no dice nada.",
+"q": "\"This summer a smoke came down the hill and will not leave. It got in among the animals and three went missing. Just like that other time.\" Nawel says nothing.",
+"show": [
+[
+"Zona",
+"Walüng · Kachilla mapu"
+],
+[
+"Conversación",
+"Kamañ y el humo"
+],
+[
+"Quién habla",
+"Kamañ"
+],
+[
+"Archivo",
+"src/kuyseason.js (línea 207 el 18 dic.)"
+]
+]
+},
+{
+"id": "27-02",
+"w": "«Y el humo se fue con el viento de la tarde, como debe ser.»",
+"q": "\"And the smoke has gone with the evening wind, as it should.\"",
+"show": [
+[
+"Zona",
+"Walüng · Kachilla mapu"
+],
+[
+"Conversación",
+"Kamañ y el humo"
+],
+[
+"Quién habla",
+"Kamañ"
+],
+[
+"Archivo",
+"src/kuyseason.js (línea 201 el 18 dic.)"
+]
+]
+},
+{
+"id": "28-01",
+"w": "«Y yo cuento los sacos, porque él se pierde.» Se ríe.",
+"q": "\"And I count the sacks, because he loses track.\" She laughs.",
+"show": [
+[
+"Zona",
+"Walüng · Kachilla mapu"
+],
+[
+"Conversación",
+"La gente de la cosecha"
+],
+[
+"Quién habla",
+"Domo / Papay"
+],
+[
+"Archivo",
+"src/kuypeople.js (línea 46 el 18 dic.)"
+]
+]
+},
+{
+"id": "28-02",
+"w": "«Mi nieta anda diciendo que vio el fuego con ojos en el trigo. Yo también lo vi, hace muchos veranos. Siempre vuelve cuando la gente se olvida de cuidar el trigo entre todos.»",
+"q": "\"My granddaughter goes around saying she saw the fire with eyes in the wheat. I saw it too, many summers ago. It always comes back when people forget to look after the wheat together.\"",
+"show": [
+[
+"Zona",
+"Walüng · Kachilla mapu"
+],
+[
+"Conversación",
+"La gente de la cosecha"
+],
+[
+"Quién habla",
+"Domo / Papay"
+],
+[
+"Archivo",
+"src/kuypeople.js (línea 49 el 18 dic.)"
+]
+]
+},
+{
+"id": "29-01",
+"w": "«Nadie sabe su nombre. Vive sola; en verano sube a la veranada con los animales. Cada niño que nace en el lof recibe un cordón de ella, con ese nudo. Nunca dice nada: llega, lo amarra, y se va.»",
+"q": "\"No one knows her name. She lives alone; in summer she goes up to the veranada with the animals. Every child born in the lof gets a cord from her, with that knot. She never says anything: she comes, ties it, and goes.\"",
+"show": [
+[
+"Zona",
+"Walüng · Kachilla mapu"
+],
+[
+"Conversación",
+"La anciana del nudo"
+],
+[
+"Quién habla",
+"Nawel ñi ñuke"
+],
+[
+"Archivo",
+"src/kuywalung2.js (línea 79 el 18 dic.)"
+]
+]
+},
+{
+"id": "30-01",
+"w": "«Al norte de la veranada. El nido está en el medio de la roca.»",
+"q": "\"North of the veranada. The nest is in the middle of the rock.\"",
+"show": [
+[
+"Zona",
+"Walüng · Kachilla mapu"
+],
+[
+"Conversación",
+"Kurümañ y el nido"
+],
+[
+"Quién habla",
+"Kurümañ"
+],
+[
+"Archivo",
+"src/kuywalung2.js (línea 109 el 18 dic.)"
+]
+]
+},
+{
+"id": "31-01",
+"w": "«Mi abuela dice que una araña se los come.»",
+"q": "\"My grandmother says a spider eats them.\"",
+"show": [
+[
+"Zona",
+"Rimü · Rimü lof"
+],
+[
+"Conversación",
+"Los niños y la araña"
+],
+[
+"Quién habla",
+"Pichi wentru"
+],
+[
+"Archivo",
+"src/kuyseason.js (línea 266 el 18 dic.)"
+]
+]
+},
+{
+"id": "32-01",
+"w": "«La levantamos este verano, entre todo el lof. Mi marido arregla el techo: dice que la primera lluvia es la que enseña dónde gotea.»",
+"q": "\"We raised it this summer, the whole lof together. My husband is mending the roof: he says the first rain is the one that shows you where it leaks.\"",
+"show": [
+[
+"Zona",
+"Rimü · Rimü lof"
+],
+[
+"Conversación",
+"La ruka nueva"
+],
+[
+"Quién habla",
+"Domo"
+],
+[
+"Archivo",
+"src/kuypeople.js (línea 91 el 18 dic.)"
+]
+]
+},
+{
+"id": "33-01",
+"w": "«Mi abuela contaba de un invierno así, hace mucho. Se murieron niños y viejos. Entonces una persona mayor habló, y la gente subió al pewen. Desde ese día no pasamos hambre. Pero este año no hay nadie que hable así.»",
+"q": "\"My grandmother told of a winter like this, long ago. Children and old people died. Then an elder spoke, and the people went up to the pewen. Since that day we have not gone hungry. But this year there is no one who speaks like that.\"",
+"show": [
+[
+"Zona",
+"Rimü · Pewen mawida"
+],
+[
+"Conversación",
+"Ñanku y el invierno largo"
+],
+[
+"Quién habla",
+"Ñanku"
+],
+[
+"Archivo",
+"src/kuyrimu2.js (línea 69 el 18 dic.)"
+]
+]
+},
+{
+"id": "33-02",
+"w": "«Y acuérdate: al pewen se le pide permiso. No se grita. Se le dice a qué vienes. Y se le deja algo de comer.»",
+"q": "\"And remember: you ask the pewen\\'s permission. You do not shout. You tell it why you have come. And you leave it something to eat.\"",
+"show": [
+[
+"Zona",
+"Rimü · Pewen mawida"
+],
+[
+"Conversación",
+"Ñanku y el invierno largo"
+],
+[
+"Quién habla",
+"Ñanku"
+],
+[
+"Archivo",
+"src/kuyrimu2.js (línea 73 el 18 dic.)"
+]
+]
+},
+{
+"id": "33-03",
+"w": "«Al oeste, por la quebrada. Pídele permiso antes de recoger.»",
+"q": "\"West, through the ravine. Ask its permission before you gather.\"",
+"show": [
+[
+"Zona",
+"Rimü · Pewen mawida"
+],
+[
+"Conversación",
+"Ñanku y el invierno largo"
+],
+[
+"Quién habla",
+"Ñanku"
+],
+[
+"Archivo",
+"src/kuyrimu2.js (línea 74 el 18 dic.)"
+]
+]
+},
+{
+"id": "34-01",
+"w": "«Las verdes todavía no son para nosotros. Si se las arrancas, el pewen se ofende, y el año que viene no da. Solo lo que cae.»",
+"q": "\"The green ones are not for us yet. If you tear them off, the pewen is offended, and next year it does not give. Only what falls.\"",
+"show": [
+[
+"Zona",
+"Rimü · Pewen mawida"
+],
+[
+"Conversación",
+"Liwen y las piñas verdes"
+],
+[
+"Quién habla",
+"Liwen"
+],
+[
+"Archivo",
+"src/kuyrimu2.js (línea 94 el 18 dic.)"
+]
+]
+},
+{
+"id": "35-01",
+"w": "«Tienen que dormir y correr a la hora que les diste. Si pasas, que sea cuando el perro duerme y las ovejas ya se fueron.»",
+"q": "\"They will sleep and run at the hour you gave them. If you go through, make it when the dog is asleep and the sheep are already gone.\"",
+"show": [
+[
+"Zona",
+"El día robado (remolino)"
+],
+[
+"Conversación",
+"El pastor"
+],
+[
+"Quién habla",
+"Pichi wentru"
+],
+[
+"Archivo",
+"src/kuyeddy.js (línea 214 el 18 dic.)"
+]
+]
+},
+{
+"id": "36-01",
+"w": "«Ya es tarde para llevar a nadie. Si me dices temprano que vas a venir, te espero.»",
+"q": "\"It is too late to take anyone now. If you tell me early that you will come, I will wait for you.\"",
+"show": [
+[
+"Zona",
+"El día robado (remolino)"
+],
+[
+"Conversación",
+"El balsero"
+],
+[
+"Quién habla",
+"Wampofe"
+],
+[
+"Archivo",
+"src/kuyeddy.js (línea 406 el 18 dic.)"
+]
+]
+},
+{
+"id": "36-02",
+"w": "«¿Tú? ¿Cuándo?»",
+"q": "\"You? When?\"",
+"show": [
+[
+"Zona",
+"El día robado (remolino)"
+],
+[
+"Conversación",
+"El balsero"
+],
+[
+"Quién habla",
+"Wampofe"
+],
+[
+"Archivo",
+"src/kuyeddy.js (línea 410 el 18 dic.)"
+]
+]
+},
+{
+"id": "37-01",
+"w": "«Yo vine a esta isla antes de que robaran el día, y aquí me quedé. Por eso me acuerdo de cuando las cosas terminaban. Ellos dicen lo que es; yo todavía sé decir lo que ya fue: -we-. Deumawey: ya está hecho. Puwwey: ya llegó. Afwey: ya se acabó.»",
+"q": "\"I came to this island before the day was stolen, and here I stayed. That is why I remember when things used to end. They say what is; I still know how to say what is already over: -we-. Deumawey: it is already done. Puwwey: it has already arrived. Afwey: it is already over.\"",
+"show": [
+[
+"Zona",
+"El día robado (remolino)"
+],
+[
+"Conversación",
+"La papay que se acuerda"
+],
+[
+"Quién habla",
+"Papay"
+],
+[
+"Archivo",
+"src/kuyeddy.js (línea 428 el 18 dic.)"
+]
+]
+},
+{
+"id": "38-01",
+"w": "«Antes, cada tarde, la gente venía a comer después de la reunión», dice el hombre de la olla. «Ahora la comida está, y nadie viene. Ya nadie sabe que viene.»",
+"q": "\"Long ago, every evening, people came to eat after the gathering,\" says the man at the pot. \"Now the food is here, and no one comes. No one knows any more that they come.\"",
+"show": [
+[
+"Zona",
+"El día robado (remolino)"
+],
+[
+"Conversación",
+"El hombre de la olla"
+],
+[
+"Quién habla",
+"Wentru"
+],
+[
+"Archivo",
+"src/kuyheart.js (línea 127 el 18 dic.)"
+]
+]
+},
+{
+"id": "39-01",
+"w": "«Anoche la isla del olvido se movió», dice el pescador, sin mirarte. «No es una isla. Tiene ojos. Respira bajo el agua, y con cada respiro sube la marea.»",
+"q": "\"Last night the island of forgetting moved,\" says the fisher, without looking at you. \"It is not an island. It has eyes. It breathes under the water, and with every breath the tide comes up.\"",
+"show": [
+[
+"Zona",
+"Lafken rüpü · el mar"
+],
+[
+"Conversación",
+"El pescador y la isla"
+],
+[
+"Quién habla",
+"Challwafe"
+],
+[
+"Archivo",
+"src/kuyisland.js (línea 92 el 18 dic.)"
+]
+]
+},
+{
+"id": "39-02",
+"w": "«Ngoymatulfe la hizo, hace mucho: le puso la tierra en la espalda para esconder lo que robaba. Ahora que despertaste a tantos grandes, ella también despierta.»",
+"q": "\"Ngoymatulfe made it, long ago: it put the land on its back to hide what it stole. Now that you have woken so many great ones, it is waking too.\"",
+"show": [
+[
+"Zona",
+"Lafken rüpü · el mar"
+],
+[
+"Conversación",
+"El pescador y la isla"
+],
+[
+"Quién habla",
+"Challwafe"
+],
+[
+"Archivo",
+"src/kuyisland.js (línea 93 el 18 dic.)"
+]
+]
+},
+{
+"id": "39-03",
+"w": "«Si vas, vas en mi wampo. Será la pelea más dura de tu vida: lleva toda tu fuerza, comida y lawen, y tus palabras.»",
+"q": "\"If you go, you go in my wampo. It will be the hardest fight of your life: take all your strength, food and lawen, and your words.\"",
+"show": [
+[
+"Zona",
+"Lafken rüpü · el mar"
+],
+[
+"Conversación",
+"El pescador y la isla"
+],
+[
+"Quién habla",
+"Challwafe"
+],
+[
+"Archivo",
+"src/kuyisland.js (línea 94 el 18 dic.)"
+]
+]
+},
+{
+"id": "39-04",
+"w": "«Descansa», dice. «La isla no se va a ir.»",
+"q": "\"Rest,\" he says. \"The island is not going anywhere.\"",
+"show": [
+[
+"Zona",
+"Lafken rüpü · el mar"
+],
+[
+"Conversación",
+"El pescador y la isla"
+],
+[
+"Quién habla",
+"Challwafe"
+],
+[
+"Archivo",
+"src/kuyisland.js (línea 100 el 18 dic.)"
+]
+]
+},
+{
+"id": "39-05",
+"w": "«Desde aquella tarde el mar está quieto», dice el pescador. «La isla se volvió a dormir. Gracias.»",
+"q": "\"Since that afternoon the sea has been still,\" says the fisher. \"The island has gone back to sleep. Thank you.\"",
+"show": [
+[
+"Zona",
+"Lafken rüpü · el mar"
+],
+[
+"Conversación",
+"El pescador y la isla"
+],
+[
+"Quién habla",
+"Challwafe"
+],
+[
+"Archivo",
+"src/kuyisland.js (línea 87 el 18 dic.)"
+]
+]
+},
+{
+"id": "40-01",
+"w": "«Ahí enterré algo cuando era chica», dice Liwen, y se pone colorada. «Nunca fui a buscarlo.»",
+"q": "\"I buried something there when I was little,\" says Liwen, and blushes. \"I never went back for it.\"",
+"show": [
+[
+"Zona",
+"Secretos de Pukem"
+],
+[
+"Conversación",
+"Liwen y lo que enterró"
+],
+[
+"Quién habla",
+"Liwen"
+],
+[
+"Archivo",
+"src/kuysecrets.js (línea 37 el 18 dic.)"
+]
+]
+},
+{
+"id": "40-02",
+"w": "«Me lo dio mi chuchu», dice Liwen. «Lo enterré para que el invierno no me lo quitara.» Se lo ata a la muñeca.",
+"q": "\"My chuchu gave it to me,\" says Liwen. \"I buried it so the winter would not take it from me.\" She ties it around her wrist.",
+"show": [
+[
+"Zona",
+"Secretos de Pukem"
+],
+[
+"Conversación",
+"Liwen y lo que enterró"
+],
+[
+"Quién habla",
+"Liwen"
+],
+[
+"Archivo",
+"src/kuysecrets.js (línea 71 el 18 dic.)"
+]
+]
+},
+{
+"id": "41-01",
+"w": "«Se me cayó en el camino de invierno, donde se rompió el saco. Con la nieve no lo vi.»",
+"q": "\"I dropped it on the winter road, where the sack tore. With the snow I did not see it.\"",
+"show": [
+[
+"Zona",
+"Secretos de Pukem"
+],
+[
+"Conversación",
+"El peñi y lo que perdió"
+],
+[
+"Quién habla",
+"Peñi"
+],
+[
+"Archivo",
+"src/kuysecrets.js (línea 89 el 18 dic.)"
+]
+]
+},
+{
+"id": "41-02",
+"w": "«En el camino de invierno, junto al saco roto.»",
+"q": "\"On the winter road, by the torn sack.\"",
+"show": [
+[
+"Zona",
+"Secretos de Pukem"
+],
+[
+"Conversación",
+"El peñi y lo que perdió"
+],
+[
+"Quién habla",
+"Peñi"
+],
+[
+"Archivo",
+"src/kuysecrets.js (línea 90 el 18 dic.)"
+]
+]
+},
+{
+"id": "42-01",
+"w": "«Mi papá no volvió de la veranada. Si yo también me voy, mi ñuke y mi laku se quedan solos con el invierno. Ustedes vayan. Yo canto desde este lado.»",
+"q": "\"My father did not come back from the summer pasture. If I go too, my ñuke and my laku are left alone with the winter. You two go. I will sing from this side.\"",
+"show": [
+[
+"Zona",
+"El final"
+],
+[
+"Conversación",
+"Nawel en la barrera"
+],
+[
+"Quién habla",
+"Nawel"
+],
+[
+"Archivo",
+"src/kuyfinale.js (línea 22 el 18 dic.)"
+]
+]
+},
+{
+"id": "43-01",
+"w": "«Así ha sido siempre. Se te va una palabra, y vuelve. Nadie se queda sin palabras para siempre.» Mira hacia el anillo de piedras, al este, y frunce la frente.",
+"q": "\"That is how it has always been. A word slips away, and comes back. Nobody is left without words forever.\" He looks toward the ring of stones, to the east, and frowns.",
+"show": [
+[
+"Zona",
+"El final"
+],
+[
+"Conversación",
+"La chachay del anillo de piedras"
+],
+[
+"Quién habla",
+"Chachay"
+],
+[
+"Archivo",
+"src/kuyfinale.js (línea 60 el 18 dic.)"
+]
+]
+},
+{
+"id": "44-01",
+"w": "«Cada juramento, en su año. Los oigo como se oye llover lejos.»",
+"q": "\"Each oath, in its year. I hear them the way you hear rain far off.\"",
+"show": [
+[
+"Zona",
+"El final"
+],
+[
+"Conversación",
+"Tu kuku después"
+],
+[
+"Quién habla",
+"Kuku"
+],
+[
+"Archivo",
+"src/kuyfinale.js (línea 419 el 18 dic.)"
+]
+]
+},
+{
+"id": "44-02",
+"w": "«Cada juramento en su año. Cuando quieras ir, pregúntame. Yo te digo dónde.»",
+"q": "\"Each oath in its year. When you want to go, ask me. I will tell you where.\"",
+"show": [
+[
+"Zona",
+"El final"
+],
+[
+"Conversación",
+"Tu kuku después"
+],
+[
+"Quién habla",
+"Kuku"
+],
+[
+"Archivo",
+"src/kuyfinale.js (línea 516 el 18 dic.)"
+]
+]
+}
+]

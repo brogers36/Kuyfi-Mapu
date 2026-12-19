@@ -160,3 +160,6 @@ Brandon: "all party members should have turns which the player can control. Each
 - kyComp: a longer line with no gloss, a question on what it meant, then the line again with its gloss.
 - Three season teachers (Papay in Ketrawe, Kona in Kachilla mapu, Ñuke in the Rimü lof), each: comprehension question, a short lesson (possession tañi/tami/ñi + pu + mew; -fi-; -lu), two builders, a spiral question on earlier grammar (-mu, -pe, -ke-), then a lawen and 30 ngülliw. They appear only during their season and show in the Küdaw log.
 - All new Mapudungun is listed in docs/review.md as drafts.
+
+## Dec 18: Spanish conversations to turn into Mapudungun (Coding hub job «kuyfi-convos»)
+- 76 lines in 44 conversations, across every area (Pukem I and II, Pewün and the trafkintu, Walüng, Rimü and Pewen mawida, the stolen day, the sea, the secrets, the finale), that are still spoken in Spanish/English. They are listed in docs/convo_items_kuyfi.json. Brandon writes the Mapudungun in the hub; a task turns each into a Mapudungun line with the old text as its gloss.
