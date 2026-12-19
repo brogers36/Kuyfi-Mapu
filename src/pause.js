@@ -44,6 +44,7 @@ function openCfg(){const en=S.gloss==='en';
     {m:en?'Gloss: English':'Glosa: Español',g:en?'Switch to Spanish':'Cambiar a inglés',v:'lang'},
     {m:'Re mapudungun: '+(S.nogloss?(en?'yes':'sí'):'no'),g:en?'Hide the translation of Mapudungun lines':'Ocultar la traducción de las líneas en mapudungun',v:'nogloss'},
     {m:'Afeluwuchi choñchoñ: '+(S.kch!==0?(en?'on':'sí'):'no'),g:en?'A choñchoñ chases you when your review is overdue':'Un choñchoñ te persigue si tienes el repaso atrasado',v:'kch'},
+    {m:(en?'Version ':'Versión ')+String(window.KEWUN_BUILD||'').split('-').pop().replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/,'$3/$2 $4:$5'),g:en?'Look for a newer version now (it downloads in the background)':'Buscar una versión nueva ahora (se descarga mientras juegas)',v:'upd'},
     {m:(en?'Fading glosses: ':'Glosas que se desvanecen: ')+(S.glossFade!==0?(en?'yes':'sí'):'no'),g:en?'A line seen three times stops showing its translation («?» shows it)':'Una línea vista tres veces deja de mostrar su traducción («?» la muestra)',v:'gfade'},
     {m:'Grafemario: '+GRAF_NAME[GRAF],g:en?'Unificado → Azümchefe → Ragileo':'Unificado → Azümchefe → Ragileo',v:'graf'},
     {m:AU.muted?(en?'Music: off':'Música: no'):(en?'Music: on':'Música: sí'),g:en?'Turn the music on or off':'Encender o apagar la música',v:'mus'},
@@ -54,6 +55,7 @@ function openCfg(){const en=S.gloss==='en';
     else if(v==='lang'){S.gloss=S.gloss==='en'?'es':'en';LANG=S.gloss;persist();openCfg()}
     else if(v==='nogloss'){S.nogloss=S.nogloss?0:1;persist();openCfg()}
     else if(v==='kch'){S.kch=S.kch===0?1:0;if(!S.kch&&typeof KCH!=='undefined')KCH=null;persist();openCfg()}
+    else if(v==='upd'){if(typeof window.kyChk==='function')window.kyChk();say([N('Buscando una versión nueva. Si hay una, se descarga mientras juegas; un aviso arriba te dejará cambiarte a ella.','Looking for a newer version. If there is one, it downloads while you play; a notice at the top will let you switch to it.')],openCfg)}
     else if(v==='gfade'){S.glossFade=S.glossFade===0?1:0;persist();openCfg()}
     else if(v==='graf'){setGraf({u:'a',a:'r',r:'u'}[GRAF]);openCfg()}
     else if(v==='mus'){toggleMute();openCfg()}
