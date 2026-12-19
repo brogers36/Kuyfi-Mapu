@@ -144,11 +144,21 @@ function kyBow(c,x,y,t){const px=(X,Y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math
   // the bow wave: a short broken curl of white from the bow, back along each side
   for(const side of [-1,1])for(let k=0;k<7;k++){const u=k/6,X=x+side*(2+u*7),Y=y-27+u*14+Math.sin(t*.3+k)*.3;if(hs(t>>2,k+side*9)<.2)continue;px(X,Y,1,1,'rgba(236,248,255,'+(.75-u*.45).toFixed(2)+')')}
 }
-function kyWake(c,x,y,t){const H=KYWK.h;for(const p of H)p.y+=1.1;KYWK.o--;H.unshift({x,y:y+25});if(H.length>80)H.length=80;
+function kyWake(c,x,y,t){const H=KYWK.h;for(const p of H)p.y+=1.1;KYWK.o--;H.unshift({x,y:y+25});if(H.length>120)H.length=120;
   /* Gemini's painted wake (art/kuyfi/wake.png), once it comes: hung from the stern, turned toward where the canoe came from
      (its last half second), and looping; then only the bow wave is drawn in code */
-  const WK=kyA('wake');if(WK){const q=H[Math.min(H.length-1,30)],ang=Math.atan2(-(q.x-x),Math.max(1,q.y-(y+25)))*.8,im=WK[Math.floor(t/7)%WK.length],w=56,h=w*im.naturalHeight/im.naturalWidth;
-    c.save();c.translate(x,y+21);c.rotate(ang);c.drawImage(im,-w/2,0,w,h);c.restore();kyBow(c,x,y,t);return}
+  /* the painted wake (art/kuyfi/wake.png) laid along the canoe's path like water would hold it: cut into thin rows, each row
+     placed where the stern was when that water was churned (the row d pixels behind the stern is the water the canoe left
+     d/1.1 frames ago, carried down by the sea since). Steer and the V bends and snakes behind you instead of swinging stiffly;
+     go straight and it is the painted V as drawn. (Dec 18: Brandon, "it needs to bend and follow correct physics".) */
+  const WK=kyA('wake');if(WK){const im=WK[Math.floor(t/7)%WK.length],w=56,h=w*im.naturalHeight/im.naturalWidth,iw=im.naturalWidth,ih=im.naturalHeight,R=2,ys=y+21;
+    // older water has spread: its path is smoothed over more neighbours, so the trail softens into curves instead of steps
+    const P=[];for(let d=0;d<=h+R;d+=R){const ai=Math.min(H.length-1,Math.round(d/1.1)),q=H[ai];if(!q){P.push([x,ys+d]);continue}
+      const k=Math.min(8,Math.floor(ai/6));let sx=0,nn=0;for(let j=Math.max(0,ai-k);j<=Math.min(H.length-1,ai+k);j++){sx+=H[j].x;nn++}P.push([sx/nn,q.y-4])}
+    for(let k=0;k*R<h;k++){const d=k*R,[cx,cy]=P[k],ny=P[k+1][1],sy=d/h*ih,sh=Math.min(ih-sy,R/h*ih);if(sh<=0)break;
+      const top=Math.min(cy,ny),hh=Math.max(R,Math.abs(ny-cy))+.6;   // the row stretches to meet the next, so the water never tears
+      c.drawImage(im,0,sy,iw,sh,cx-w/2,Math.round(top*2)/2,w,hh)}
+    kyBow(c,x,y,t);return}
   const n=H.length,T=Math.tan(19.5*Math.PI/180)*1.1,px=(X,Y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(X*2)/2,Math.round(Y*2)/2,w,h)};
   // a steady hash, so each bit of foam keeps its shape as it drifts (no flicker)
   const hs=(a,k)=>{const v=Math.sin((a+KYWK.o)*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};
