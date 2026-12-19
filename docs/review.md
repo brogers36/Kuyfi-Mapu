@@ -1020,3 +1020,4 @@ Story text added in Spanish/English only: the bridge at the first form («Todav�
 ### Kuyfi Mongelechi Wapi: the call (Dec 18)
 - New narration only (Spanish/English), no new Mapudungun: the roar, «remolino de tiempo», the arrival at Lafken rüpü. If you want a line in Mapudungun when the island roars, give me the wording.
 - Dec 18: battle menu option «-pe · Mütrümün» (Brandon's name), glossed «llamados» / "the calls".
+- Dec 18: the ending's waking subtitle «Neperkeymi. Pire...» ('Abres los ojos. Nieve...'), Brandon's wording.

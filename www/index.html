@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='2178840-202612182002';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='cb879dd-202612182012';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -15604,7 +15604,9 @@ function kfOverlay(kind,done){
       if(t>=D+30)return end();requestAnimationFrame(loop)})();return}
   /* the last card */
   if(kind==='fin'){const fl=[];for(let i=0;i<90;i++)fl.push([Math.random()*W,Math.random()*H,.3+Math.random()*.7]);
-    (function loop(){if(fin)return;t++;const v=Math.max(0,Math.min(1,(t-200)/70)),w0=Math.max(0,1-Math.max(0,t-110)/80);c.fillStyle='#10121e';c.fillRect(0,0,W,H);if(w0>0){c.fillStyle='rgba(240,246,255,'+w0+')';c.fillRect(0,0,W,H);c.save();c.textAlign='center';c.globalAlpha=Math.min(1,t/30)*Math.min(1,w0*2);c.fillStyle='#26304a';c.font='italic 12px serif';c.fillText(en?'You open your eyes. Snow.':'Abres los ojos. Nieve.',W/2,H/2);c.restore()}c.fillStyle='#fff';for(const f of fl){f[1]=(f[1]+f[2]*.6)%H;f[0]=(f[0]+f[2]*.2)%W;c.globalAlpha=.25+.4*f[2];c.fillRect(Math.round(f[0]),Math.round(f[1]),1,1)}c.globalAlpha=1;
+    (function loop(){if(fin)return;t++;const v=Math.max(0,Math.min(1,(t-200)/70)),w0=Math.max(0,1-Math.max(0,t-110)/80);c.fillStyle='#10121e';c.fillRect(0,0,W,H);if(w0>0){c.fillStyle='rgba(240,246,255,'+w0+')';c.fillRect(0,0,W,H);}c.fillStyle='#fff';for(const f of fl){f[1]=(f[1]+f[2]*.6)%H;f[0]=(f[0]+f[2]*.2)%W;c.globalAlpha=.25+.4*f[2];c.fillRect(Math.round(f[0]),Math.round(f[1]),1,1)}c.globalAlpha=1;
+      /* Dec 18 (Brandon): the waking is a subtitle, in Mapudungun, with its gloss under it */
+      if(t<200){c.save();c.globalAlpha=Math.min(1,t/30)*Math.min(1,(200-t)/30);cap('Neperkeymi. Pire...',en?'You open your eyes. Snow...':'Abres los ojos. Nieve...','#eaf4ff');c.restore()}
       c.save();c.textAlign='center';c.globalAlpha=v;c.fillStyle='#f3ead2';c.font='bold 18px serif';c.fillText('KUYFI MAPU',W/2,H/2-14);c.font='bold 11px sans-serif';c.fillStyle='#ffe890';c.fillText(en?'The end':'Fin',W/2,H/2+6);
       c.font='10px sans-serif';c.fillStyle='#c8c0e0';c.fillText(en?'The story goes on.':'La historia sigue.',W/2,H/2+24);c.restore();
       if(t>=9*60)return end();requestAnimationFrame(loop)})();return}
@@ -18393,6 +18395,7 @@ function kcRootDmg(r,targets,coll,kil,fx,fxe){
 {const _tg=kyEnemyTags;kyEnemyTags=function(e,x,y,left){const r=_tg.apply(this,arguments);if(B&&!e.dead&&e.hp>0&&e.sick>0){const s='kutran '+e.sick;OV.push(()=>txt(s,x,y+10,'#b8e880',10,left?'left':'center'))}return r}}
 /* kutrantu- is new: a save that met Liwen before it existed gets it now, and Liwen says it once */
 function kcTeachKutran(){const F=S.flags;if(!F||F.kc_kutr||!kmPt())return false;
+  if(S.roots.includes('kutrantu')){F.kc_kutr=1;persist();return false}   // Dec 18: it already knows the word: no lesson again
   F.kc_kutr=1;if(!S.roots.includes('kutrantu'))S.roots.push('kutrantu');persist();sfx('lvl');
   say([L(B.pt.name,'Kutrantunge!','¡Enférmate!','Get sick!'),
     N('Una palabra nueva en tu chillka: kutrantu-, «enfermarse». Dicha como orden («kutrantunge»), el wekufü se enferma: le duele un poco ahora, y más cada ronda, y pega más débil.','A new word in your chillka: kutrantu-, "get sick". Said as an order («kutrantunge»), the wekufü gets sick: it hurts a little now, and more each round, and it hits weaker.'),

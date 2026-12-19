@@ -109,6 +109,7 @@ function kcRootDmg(r,targets,coll,kil,fx,fxe){
 {const _tg=kyEnemyTags;kyEnemyTags=function(e,x,y,left){const r=_tg.apply(this,arguments);if(B&&!e.dead&&e.hp>0&&e.sick>0){const s='kutran '+e.sick;OV.push(()=>txt(s,x,y+10,'#b8e880',10,left?'left':'center'))}return r}}
 /* kutrantu- is new: a save that met Liwen before it existed gets it now, and Liwen says it once */
 function kcTeachKutran(){const F=S.flags;if(!F||F.kc_kutr||!kmPt())return false;
+  if(S.roots.includes('kutrantu')){F.kc_kutr=1;persist();return false}   // Dec 18: it already knows the word: no lesson again
   F.kc_kutr=1;if(!S.roots.includes('kutrantu'))S.roots.push('kutrantu');persist();sfx('lvl');
   say([L(B.pt.name,'Kutrantunge!','¡Enférmate!','Get sick!'),
     N('Una palabra nueva en tu chillka: kutrantu-, «enfermarse». Dicha como orden («kutrantunge»), el wekufü se enferma: le duele un poco ahora, y más cada ronda, y pega más débil.','A new word in your chillka: kutrantu-, "get sick". Said as an order («kutrantunge»), the wekufü gets sick: it hurts a little now, and more each round, and it hits weaker.'),

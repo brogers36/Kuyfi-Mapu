@@ -114,6 +114,9 @@ function mBuild(c){
   s.roots=[...new Set(s.roots)];
   for(let l=1;l<c.lvl;l++){s.lvl++;s.baseMax+=HPQ;s.baseAtk+=1;if(s.lvl%2===0)s.baseDef+=1}
   s.gold=60*c.lvl;s.save={map:c.at[0],x:c.at[1],y:c.at[2]};
+  /* Dec 18 (Brandon: "Liwen and kuku keep saying enfermate at the beginning of different boss battles"): kutrantu- is taught once, in
+     the first fight beside Liwen; every checkpoint after Pukem's lof already knows it, so the lesson does not open each boss fight */
+  {const i0=MCHK.findIndex(x=>x.m==='Kuyfi · Pukem · lof'),ic=MCHK.indexOf(c);if(i0>=0&&ic>i0&&/^Kuyfi · /.test(c.m)&&!/^Kuyfi · presente/.test(c.m)){s.flags.kc_kutr=1;if(!s.roots.includes('kutrantu'))s.roots.push('kutrantu')}}
   if(/jefe|secreto|Epunamun|Yewen/.test(c.m))s.items.mate=25;   // boss checkpoints: plenty of mate for testing
   return s}
 function mStart(c){auInit();S=mBuild(c);S.gloss=LANG;S.hp=maxHP();S.sp=SPMAX;$('title').style.display='none';mode='map';AU.name=null;loadMap(c.at[0],c.at[1],c.at[2]);persist();if(c.fight)setTimeout(()=>{const e=ents.find(x=>x.kind==='enemy'&&x.party&&x.party[0]===c.fight[0]);if(e&&typeof engage==='function'){grace=0;engage(e)}else startBattle(c.fight,{boss:1})},400)}   // a boss on the map is engaged as itself, so its own ending plays
