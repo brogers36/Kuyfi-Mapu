@@ -6,11 +6,18 @@ const cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.imageSmoothin
 /* crisp scaling: the back buffer matches the real screen pixels; the low-res frame is blown up by a whole number
    with no smoothing, then fitted once ("sharp bilinear"), so every game pixel comes out the same size */
 let UPK=2;const UP=document.createElement('canvas'),upx=UP.getContext('2d');
-function setBacking(si){const dpr=Math.min(3,window.devicePixelRatio||1),bw=Math.max(W,Math.round(LW*si*dpr)),bh=Math.max(H,Math.round(LH*si*dpr));
-  if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
-  UPK=Math.max(1,Math.ceil(bw/LW-1e-6));if(UP.width!==LW*UPK||UP.height!==LH*UPK){UP.width=LW*UPK;UP.height=LH*UPK}upx.imageSmoothingEnabled=false}
+/* Dec 19 (Brandon: "glitchy at times: going dark, invisible sprites, slower music"): on a phone (3 device pixels per screen
+   pixel) the back buffer was about 2500x1200 and the in-between canvas up to 2800x1600, both repainted every frame: the
+   heaviest work of the whole frame, and a lot of graphics memory (phones drop canvases when it runs short: blank sprites,
+   a dark screen). Now at most 2 device pixels per screen pixel, and the in-between canvas is the frame blown up by a
+   whole number that does not overshoot the screen (rounded down, not up), so the last step only stretches it a little. */
+function setBacking(si){const dpr=Math.min(2,window.devicePixelRatio||1),bw=Math.max(W,Math.round(LW*si*dpr)),bh=Math.max(H,Math.round(LH*si*dpr));
+  if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}upKfit()}
+function upKfit(){UPK=Math.max(1,Math.floor(cv.width/LO.width+1e-6));const uw=LO.width*UPK,uh=LO.height*UPK;if(UP.width!==uw||UP.height!==uh){UP.width=uw;UP.height=uh}upx.imageSmoothingEnabled=false}
 function present(){
-  if(cv.width===LW*UPK&&cv.height===LH*UPK){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(LO,0,0,cv.width,cv.height)}
+  if(UP.width!==LO.width*UPK||UP.height!==LO.height*UPK||UP.width>cv.width)upKfit();
+  if(cv.width===UP.width&&cv.height===UP.height){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(LO,0,0,cv.width,cv.height)}
+  else if(UPK===1){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';ctx.drawImage(LO,0,0,cv.width,cv.height)}
   else{upx.imageSmoothingEnabled=false;upx.drawImage(LO,0,0,UP.width,UP.height);ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';ctx.drawImage(UP,0,0,cv.width,cv.height)}
   ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);ctx.imageSmoothingEnabled=false}
 const LO=document.createElement('canvas');LO.width=LW;LO.height=LH;const lx=LO.getContext('2d');lx.imageSmoothingEnabled=false;

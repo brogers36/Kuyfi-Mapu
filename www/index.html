@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='e577588-202612191154';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='b716945-202612191219';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -241,11 +241,18 @@ const cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.imageSmoothin
 /* crisp scaling: the back buffer matches the real screen pixels; the low-res frame is blown up by a whole number
    with no smoothing, then fitted once ("sharp bilinear"), so every game pixel comes out the same size */
 let UPK=2;const UP=document.createElement('canvas'),upx=UP.getContext('2d');
-function setBacking(si){const dpr=Math.min(3,window.devicePixelRatio||1),bw=Math.max(W,Math.round(LW*si*dpr)),bh=Math.max(H,Math.round(LH*si*dpr));
-  if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
-  UPK=Math.max(1,Math.ceil(bw/LW-1e-6));if(UP.width!==LW*UPK||UP.height!==LH*UPK){UP.width=LW*UPK;UP.height=LH*UPK}upx.imageSmoothingEnabled=false}
+/* Dec 19 (Brandon: "glitchy at times: going dark, invisible sprites, slower music"): on a phone (3 device pixels per screen
+   pixel) the back buffer was about 2500x1200 and the in-between canvas up to 2800x1600, both repainted every frame: the
+   heaviest work of the whole frame, and a lot of graphics memory (phones drop canvases when it runs short: blank sprites,
+   a dark screen). Now at most 2 device pixels per screen pixel, and the in-between canvas is the frame blown up by a
+   whole number that does not overshoot the screen (rounded down, not up), so the last step only stretches it a little. */
+function setBacking(si){const dpr=Math.min(2,window.devicePixelRatio||1),bw=Math.max(W,Math.round(LW*si*dpr)),bh=Math.max(H,Math.round(LH*si*dpr));
+  if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}upKfit()}
+function upKfit(){UPK=Math.max(1,Math.floor(cv.width/LO.width+1e-6));const uw=LO.width*UPK,uh=LO.height*UPK;if(UP.width!==uw||UP.height!==uh){UP.width=uw;UP.height=uh}upx.imageSmoothingEnabled=false}
 function present(){
-  if(cv.width===LW*UPK&&cv.height===LH*UPK){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(LO,0,0,cv.width,cv.height)}
+  if(UP.width!==LO.width*UPK||UP.height!==LO.height*UPK||UP.width>cv.width)upKfit();
+  if(cv.width===UP.width&&cv.height===UP.height){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(LO,0,0,cv.width,cv.height)}
+  else if(UPK===1){ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';ctx.drawImage(LO,0,0,cv.width,cv.height)}
   else{upx.imageSmoothingEnabled=false;upx.drawImage(LO,0,0,UP.width,UP.height);ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';ctx.drawImage(UP,0,0,cv.width,cv.height)}
   ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);ctx.imageSmoothingEnabled=false}
 const LO=document.createElement('canvas');LO.width=LW;LO.height=LH;const lx=LO.getContext('2d');lx.imageSmoothingEnabled=false;
@@ -20644,6 +20651,51 @@ function practice(back){
 function mKchTest(){S.lastRev=Date.now()-4*864e5;S.kch=1;S.miss=S.miss||{};let n=0;
   for(const key of KY_STK){const st=STONES[key];if(!st)continue;for(const q of st.qs){if(n>=4)break;S.miss['kchtest'+n]={q:q.q,o:q.o.slice(),a:q.a,n:2,t:'prueba',last:Date.now()};n++}}
   KCH=null;KCH_TOLD=false;KCH_BYE=false;persist()}
+
+/* ============================================================
+   KUYFI MAPU: COMING BACK TO THE GAME (Dec 19, Brandon: "the game is pretty glitchy at times: going dark, invisible sprites,
+   slower music")
+   Phones throw away the pictures held in hidden canvases when they need the memory (the app goes to the background, the
+   screen locks, another app opens). The game draws most things once into a canvas and keeps reusing it (the map's ground,
+   every sprite, the battle backgrounds, the darkness and vignette masks), so a dropped canvas stays blank: invisible
+   sprites, a black or dark map. And the phone's sound system can come back from a call, a lock or a switch of headphones
+   running at another rate, so the music plays slow and low.
+   Now, when the game comes back after being hidden for a moment, or when the browser reports that a canvas was lost and
+   restored, every kept picture is thrown away and redrawn on the next frame, and the map's layers are rebuilt. After a
+   longer absence, or if the sound system is not running cleanly, the sound engine is rebuilt and the song and the
+   background sounds start again.
+   ============================================================ */
+const KY_CVCACHES=['CCACHE','ECACHE','PCACHE','DCACHE','UCACHE','WALKC','ANIMC','BG2C','ARMC','LANC','BG','FG','PORT','KYHB2C','_TS'];
+let kyHidAt=0,kyRfT=0,kyRfQ=0;
+const kyGlob=n=>{try{return new Function('return typeof '+n+"!=='undefined'?"+n+':null')()}catch(e){return null}};
+function kyGfxRefresh(){
+  if(performance.now()-kyRfT<400)return;kyRfT=performance.now();
+  for(const n of KY_CVCACHES){const o=kyGlob(n);if(o&&typeof o==='object')for(const k in o)delete o[k]}
+  try{if(typeof gemFlush==='function')gemFlush()}catch(e){}
+  try{new Function("if(typeof VIGNC!=='undefined')VIGNC=null;if(typeof DARKC!=='undefined')DARKC=null;if(typeof HDG!=='undefined')HDG=null")()}catch(e){}
+  try{if(typeof mode!=='undefined'&&typeof M!=='undefined'&&M&&typeof buildLayers==='function')buildLayers()}catch(e){}
+}
+function kyGfxSoon(){if(kyRfQ)return;kyRfQ=setTimeout(()=>{kyRfQ=0;kyGfxRefresh()},60)}
+function kyAudioRestart(){
+  if(typeof AU==='undefined'||!AU.c)return;
+  const song=AU.name,amb=typeof AMB!=='undefined'?AMB.cur:null;
+  try{if(typeof stopAmb==='function')stopAmb()}catch(e){}
+  try{clearInterval(AU.timer)}catch(e){}
+  const old=AU.c;AU.c=null;AU.song=null;AU.name=null;try{old.close()}catch(e){}
+  try{auInit()}catch(e){}
+  try{if(song)playSong(song)}catch(e){}
+  try{if(amb&&typeof playAmb==='function')playAmb(amb)}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){kyHidAt=performance.now();return}
+  const away=kyHidAt?performance.now()-kyHidAt:0;kyHidAt=0;
+  if(away>1500)kyGfxSoon();
+  setTimeout(()=>{try{if(typeof AU!=='undefined'&&AU.c&&!AU.muted&&(away>20000||(AU.c.state!=='running'&&AU.c.state!=='suspended')))kyAudioRestart()}catch(e){}},300);
+});
+addEventListener('pageshow',e=>{if(e.persisted)kyGfxSoon()});
+/* a canvas the browser had to drop and has given back is blank: redraw everything kept */
+try{cv.addEventListener('contextrestored',kyGfxSoon);cv.addEventListener('contextlost',e=>{try{e.preventDefault()}catch(x){}})}catch(e){}
+{const _mk=mk;mk=function(w,h){const r=_mk.apply(this,arguments);try{r[0].addEventListener('contextrestored',kyGfxSoon)}catch(e){}return r}}
 
 /* ============================================================
    The master copy's list (Dec 12): everything built has a checkpoint, and Kuyfi's are all together.
