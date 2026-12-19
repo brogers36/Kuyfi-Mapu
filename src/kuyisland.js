@@ -524,7 +524,8 @@ if(typeof DEFEAT!=='undefined')DEFEAT.ngoyisl={T:340};
    the wampo in the water"): the two stand down in the canoe (feet below the gunwale, the near side of the hull drawn over them),
    and the canoe, the hero and Liwen share one motion: the swell lifting and dropping them, and a slow roll around the hull's middle.
    The waves in front (sea_front) keep their own motion. */
-function kyBoatXf(c){if(!B||!B.kyIsl)return;const X=LW-44,Y=152,bob=Math.sin(frame/18)*1.6+Math.sin(frame/7.3)*.4,r=Math.sin(frame/23)*.035;
+/* Dec 19 (Brandon: the party went out of view in battle): the wampo and the two in it ride 26 px higher, above the battle menu */
+function kyBoatXf(c){if(!B||!B.kyIsl)return;c.translate(0,-26);const X=LW-44,Y=152,bob=Math.sin(frame/18)*1.6+Math.sin(frame/7.3)*.4,r=Math.sin(frame/23)*.035;
   c.translate(X,Y+bob);c.rotate(r);c.translate(-X,-Y)}
 /* Dec 18 (Brandon: "after winning the island battle, I didn't get the rew power in my inventory"): the weather words lived only in
    the battle menu (Llamar · -pe · Mütrümün). Now they are listed where the player looks for what they have: under Dungun (words

@@ -124,6 +124,9 @@ body.boot::after{content:'Kuyfi Mapu';position:fixed;inset:0;display:flex;align-
 .opt{font:inherit;color:#f4ecd8;background:linear-gradient(180deg,#2a2672,#1c1a52);border:2px solid #4a4690;border-radius:3px;padding:.35em .5em .35em 1.3em;text-align:left;cursor:pointer;display:flex;flex-direction:column;position:relative;box-shadow:inset 0 1px 0 #ffffff14}
 .opt .om{font-weight:bold;color:#fff}
 .opt .og{font-size:1em;color:#d4f0e2}
+/* Dec 19 (Brandon: Liwen looked offscreen in battle): the battle menu took half the stage and covered the party; it is now capped lower,
+   each option's note on one line (cut with …; «?» still explains every entry), so the two of you stay in view above it */
+#menu.bt{max-height:38%}#menu.bt .list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#menu.bt .list.one{grid-template-columns:minmax(0,1fr)}#menu.bt .opt{min-width:0}#menu.bt .p{margin-bottom:.2em}#menu.bt .opt{padding-top:.22em;padding-bottom:.22em}#menu.bt .opt .og{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92em}
 .opt.sel{border-color:#ffe48a;background:linear-gradient(180deg,#4a40a0,#2e2a78);box-shadow:inset 0 1px 0 #ffffff26,0 0 .45em #f8e07066}
 .opt:disabled{opacity:.4;cursor:default}
 #banner{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:linear-gradient(180deg,#25205cf2,#110e30f4);border:3px solid #e2c27a;box-shadow:inset 0 0 0 2px #3a2c18,inset 0 0 0 4px #8a6a30,0 0 0 2px #000,0 .3em 0 #000a;padding:.4em 1.2em;border-radius:3px;text-align:center;display:none;pointer-events:none}

@@ -187,3 +187,6 @@ Brandon: "all party members should have turns which the player can control. Each
 - The intro film is not saved on the phone: offline it is skipped, and on a weak connection a film that has not started in 7 s is skipped instead of retried.
 - Tested with a local server: first load; launch with a 30 s server delay (opens in ~1.5 s); launch with the server off; update picked up and switched in 2 s; connection cut during an update download (old build still opens offline).
 - Installed copies get this after one more launch with a connection (the old service worker is replaced in the background).
+
+## Dec 19: the party hidden behind the battle menu
+- On phone screens the battle menu (max 50% of the stage, each option's note on two lines) covered Liwen and the hero. In battle the menu is now capped at 38% and each note sits on one line, cut with … («?» still explains every entry); the grid columns no longer overflow. On the island the wampo and the two in it ride 26 px higher (kyBoatXf) so they stay above the menu. Checked at 844×390 and 390×844 in the Pukem, Walüng and island fights.

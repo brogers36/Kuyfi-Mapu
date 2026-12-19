@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='0000e64-202612190947';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='3121104-202612191002';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -124,6 +124,9 @@ body.boot::after{content:'Kuyfi Mapu';position:fixed;inset:0;display:flex;align-
 .opt{font:inherit;color:#f4ecd8;background:linear-gradient(180deg,#2a2672,#1c1a52);border:2px solid #4a4690;border-radius:3px;padding:.35em .5em .35em 1.3em;text-align:left;cursor:pointer;display:flex;flex-direction:column;position:relative;box-shadow:inset 0 1px 0 #ffffff14}
 .opt .om{font-weight:bold;color:#fff}
 .opt .og{font-size:1em;color:#d4f0e2}
+/* Dec 19 (Brandon: Liwen looked offscreen in battle): the battle menu took half the stage and covered the party; it is now capped lower,
+   each option's note on one line (cut with …; «?» still explains every entry), so the two of you stay in view above it */
+#menu.bt{max-height:38%}#menu.bt .list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#menu.bt .list.one{grid-template-columns:minmax(0,1fr)}#menu.bt .opt{min-width:0}#menu.bt .p{margin-bottom:.2em}#menu.bt .opt{padding-top:.22em;padding-bottom:.22em}#menu.bt .opt .og{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92em}
 .opt.sel{border-color:#ffe48a;background:linear-gradient(180deg,#4a40a0,#2e2a78);box-shadow:inset 0 1px 0 #ffffff26,0 0 .45em #f8e07066}
 .opt:disabled{opacity:.4;cursor:default}
 #banner{position:absolute;left:50%;top:22%;transform:translateX(-50%);background:linear-gradient(180deg,#25205cf2,#110e30f4);border:3px solid #e2c27a;box-shadow:inset 0 0 0 2px #3a2c18,inset 0 0 0 4px #8a6a30,0 0 0 2px #000,0 .3em 0 #000a;padding:.4em 1.2em;border-radius:3px;text-align:center;display:none;pointer-events:none}
@@ -1031,6 +1034,7 @@ const optTxt=m=>{const en=(typeof S!=='undefined'&&S&&S.gloss)?S.gloss==='en':(t
 function choose(prompt,opts,cb,cancel,one,onSel){
   const pe=menu.querySelector('.p'),le=menu.querySelector('.list');
   pe.innerHTML='';le.innerHTML='';le.classList.toggle('one',!!one);
+  menu.classList.toggle('bt',typeof mode!=='undefined'&&mode==='battle'&&typeof B!=='undefined'&&!!B);   // Dec 19: compact in battle, so the party stays in view
   if(prompt){if(prompt.mh){const d=document.createElement('div');d.innerHTML=prompt.mh;d.style.lineHeight='1.7';pe.appendChild(d)}
     if(prompt.m){const d=document.createElement('div');d.className='m';d.textContent=GR(prompt.m);pe.appendChild(d)}
     const g=G(prompt);if(g){const d=document.createElement('div');d.className='g';d.textContent=g;pe.appendChild(d)}}
@@ -20288,7 +20292,8 @@ if(typeof DEFEAT!=='undefined')DEFEAT.ngoyisl={T:340};
    the wampo in the water"): the two stand down in the canoe (feet below the gunwale, the near side of the hull drawn over them),
    and the canoe, the hero and Liwen share one motion: the swell lifting and dropping them, and a slow roll around the hull's middle.
    The waves in front (sea_front) keep their own motion. */
-function kyBoatXf(c){if(!B||!B.kyIsl)return;const X=LW-44,Y=152,bob=Math.sin(frame/18)*1.6+Math.sin(frame/7.3)*.4,r=Math.sin(frame/23)*.035;
+/* Dec 19 (Brandon: the party went out of view in battle): the wampo and the two in it ride 26 px higher, above the battle menu */
+function kyBoatXf(c){if(!B||!B.kyIsl)return;c.translate(0,-26);const X=LW-44,Y=152,bob=Math.sin(frame/18)*1.6+Math.sin(frame/7.3)*.4,r=Math.sin(frame/23)*.035;
   c.translate(X,Y+bob);c.rotate(r);c.translate(-X,-Y)}
 /* Dec 18 (Brandon: "after winning the island battle, I didn't get the rew power in my inventory"): the weather words lived only in
    the battle menu (Llamar · -pe · Mütrümün). Now they are listed where the player looks for what they have: under Dungun (words
