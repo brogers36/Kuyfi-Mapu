@@ -256,11 +256,11 @@ function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist()
   for(let i=0;i<70;i++){const x=(i*53+frame*.6)%LW,y=(i*37+frame*3.2)%LH;c.fillStyle='rgba(200,220,240,.22)';c.fillRect(Math.round(x),Math.round(y),1,4)}
   if(frame%240<6){c.fillStyle='rgba(220,230,255,'+(.25*(1-(frame%240)/6))+')';c.fillRect(0,0,LW,LH)}}}
 {const _dp=kyDrawPartner;kyDrawPartner=function(c){if(!(B&&B.kyIsl))return _dp.apply(this,arguments);
-  c.save();if(B.koF!=null)kyKoXf(c,0,0,'p');   // capsizing: Liwen and the wampo go over with the hero
-  c.save();c.translate(LW-34,149);c.scale(.3,.3);c.translate(-(LW-52),-161);   // Dec 18: smaller again beside the island, at the hero's size, a step behind
+  c.save();kyBoatXf(c);if(B.koF!=null)kyKoXf(c,0,0,'p');   // capsizing: Liwen and the wampo go over with the hero
+  c.save();c.translate(LW-34,154);c.scale(.3,.3);c.translate(-(LW-52),-161);   // Dec 18: smaller again beside the island, at the hero's size, a step behind
   if(!kyKoPartner(c))_dp.apply(this,arguments);c.restore();
   // the wampo under the two of you, and the swell over its hull
-  const x0=LW-66,x1=LW-22,y=146+Math.round(Math.sin(frame/18)*1.5);
+  const x0=LW-66,x1=LW-22,y=146;   // the bob and the roll come from kyBoatXf, shared with the two standing in it
   const WB=kyA('wampo_b'),SF=kyA('sea_front');
   const koT=B.koF!=null&&kyKoWampoOk()?frame-B.koF:-1;
   if(koT>=30){const W4=KYKOI.wampo,i=Math.min(3,Math.floor((koT-30)/18)),im=W4[i],w=(x1-x0+22)*1.18,h=w*im.naturalHeight/im.naturalWidth;   // Gemini's capsizing canoe (art/kuyfi/ko_wampo.png)
@@ -480,3 +480,9 @@ if(typeof DEFEAT!=='undefined')DEFEAT.ngoyisl={T:340};
   if(A.t>=A.T){A.done=1;e.dead=true;e.fadeT=0;victory()}}}
 /* while the party is falling before the defeat screen, nothing reopens the battle menu */
 {const _bm=battleMenu;battleMenu=function(){if(!B||B.koF!=null)return;return _bm.apply(this,arguments)}}
+/* Dec 18 (Brandon: "in the wampo, the players appear to be floating. Make them grounded in the wampo and move with the motion of
+   the wampo in the water"): the two stand down in the canoe (feet below the gunwale, the near side of the hull drawn over them),
+   and the canoe, the hero and Liwen share one motion: the swell lifting and dropping them, and a slow roll around the hull's middle.
+   The waves in front (sea_front) keep their own motion. */
+function kyBoatXf(c){if(!B||!B.kyIsl)return;const X=LW-44,Y=152,bob=Math.sin(frame/18)*1.6+Math.sin(frame/7.3)*.4,r=Math.sin(frame/23)*.035;
+  c.translate(X,Y+bob);c.rotate(r);c.translate(-X,-Y)}

@@ -132,3 +132,4 @@ Left for Brandon: eddy before -a- is taught (13), the thin post-game (14), the M
 - The island's defeat now plays its four painted frames (struck, sinking, going under, asleep), each melting into the next, over the coded foam, falling stones and rings; the asleep island fades into the sea.
 - On land each hero and Liwen play their four frames (hit, one knee, falling, fallen), Liwen a beat later and just to the left so they don't land on each other. At sea the two take the first blows in the wampo, then the painted canoe capsizes and sinks (ko_wampo).
 - Any look without frames keeps the coded fall.
+- In the wampo (battle): the hero and Liwen stand down inside the canoe (feet below the gunwale, the hull over them), and canoe and both of them share one motion (kyBoatXf: the swell's rise and fall plus a slow roll about the hull's middle).
