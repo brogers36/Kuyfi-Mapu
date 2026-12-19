@@ -69,9 +69,11 @@ if(typeof KY_WP!=='undefined'&&typeof WP==='function')KY_WP.ngoyisl=WP('Kom ngoy
   const box=k=>tr(i=>i%12===0?DR[beatC(Math.floor(i/6))][k]+' '+rep('-',11):null).split(' ').slice(0,L).join(' ');
   const drum=f=>tr(f);
   SONGS.kyIsl=mkSong({bpm:399,loop:1,ch:[
-    {w:'square',v:.06,dist:2,soft:1,t:lead},{w:'trut',v:.07,t:trut},
-    {w:'sawtooth',v:.085,dist:2,soft:1,det:8,t:gtr1},{w:'sawtooth',v:.06,dist:2,soft:1,det:-7,t:gtr2},
-    {w:'triangle',v:.42,t:bass2},{w:'sawtooth',v:.016,t:box(0)},{w:'sawtooth',v:.014,t:box(2)},
+    /* Dec 18 (Brandon: "less distortion on the shanty music"): the guitars and the lead go through the light overdrive (dist 1)
+       instead of the heavy amp, with no detuned double; the trutruka and the bass come a little forward */
+    {w:'square',v:.055,dist:1,soft:1,t:lead},{w:'trut',v:.08,t:trut},
+    {w:'sawtooth',v:.075,dist:1,soft:1,t:gtr1},{w:'sawtooth',v:.05,dist:1,soft:1,t:gtr2},
+    {w:'triangle',v:.46,t:bass2},{w:'sawtooth',v:.016,t:box(0)},{w:'sawtooth',v:.014,t:box(2)},
     {d:1,v:1.2,kul:1,lite:1,t:drum(i=>i%6===0?'K':i%6===4?'u':null)},{d:1,v:.5,lite:1,t:drum(i=>i%6===0||i%6===3?'j':null)},
     {d:1,v:.5,t:drum(i=>i%24===0||i%24===12?'k':i%24===6||i%24===18?'s':(Math.floor(i/192)===1&&(i%6===1||i%6===2))?'k':null)},
     {d:1,v:.5,t:drum(i=>i%48===0?'c':null)},{d:1,v:.22,t:drum(i=>i%2?'h':null)},{d:1,v:.5,t:drum(i=>(i%192===188||i%192===190)?'p':null)}]});
