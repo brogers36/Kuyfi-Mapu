@@ -1031,3 +1031,6 @@ New lines and forms the three season teachers use. Nothing here is attested in t
 - **Rimü, Ñuke (Rimü lof, kr_lof):** «Fey ta ülkantulu, tañi chuchu. Iñche ngürekalen.» Builders: «ngüreka-lu», «ülkantu-lu». Spiral: «ülkantukey» (vs ülkantuley, ülkantuy). Thanks: «Chaltu may, [name].»
   - Check: -lu as "the one who" here vs -fe (ngürekafe is the weaver by trade); «fey ta ülkantulu» as an identifying sentence; chuchu (mother's mother) is the intended relation.
 - Lesson narration states: tañi = my, tami = your, ñi = his/her; pu = plural; mew = in/at; -fi- = 3rd person object; -lu = "the one who". Please check these summaries are how you want them taught.
+
+## Dec 19: Pukem I, the papay's fire (src/kuystage.js), Brandon's correction
+- ✓ «Kütralnge!» («¡Que haya fuego!») was wrong. Now the papay asks the hero to light it: «Kütraltunge!» («¡Prende el fuego!», also kütraltuaymi, mentioned in the narration); puzzle options kütraltunge / kütraltumu / kütraltumün; when the flame catches she says «Kütraltupe!» («¡Que se prenda el fuego!»). The papay's line after the quest is now narration only.

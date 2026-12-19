@@ -148,17 +148,18 @@ function kpKukuTalk(){const n=nm(),F=S.flags;
     L('Kuku','Amunge Ngoyman mapu mew. Kintunge chem rupay.','Ve a Ngoyman mapu. Busca qué pasó.','Go to Ngoyman mapu. Find out what happened.'),
     N('Ngoyman mapu está al oeste, pasando el camino del mar. Si encuentras hojas de su chillka, recógelas.','Ngoyman mapu lies to the west, past the sea road. If you find pages of her chillka, pick them up.')])}
 function kpCookTalk(){const F=S.flags;
-  if(F.kp_q_fire)return say([L('Papay','Kütralnge!','¡Que haya fuego!','Let there be fire!'),N('La papay sopla las brasas, contenta. El mültrün ya hierve.','The papay blows on the embers, happy. The mültrün is boiling.')]);
+  if(F.kp_q_fire)return say([N('La papay sopla las brasas, contenta. El mültrün ya hierve.','The papay blows on the embers, happy. The mültrün is boiling.')]);
   if(!F.kp_task)return say([L('Papay','Wütreley...','Hace frío...','It is cold...'),N('La papay está sentada junto a una olla fría.','The papay sits beside a cold pot.')]);
   if((F.kp_wood||0)<3){F.kp_q_fire_ask=1;persist();return say([L('Papay','Chumngechi pikey...? Kütral... kütral...','¿Cómo se decía...? Fuego... fuego...','How did one say it...? Fire... fire...'),
     N('«Se me apagó el fuego y no me sale la palabra para pedirlo», dice. «Tráeme tres atados de leña, mamüll, y de paso me acuerdo.» Hay leña junto a las rukas y en el camino del mar.','"My fire went out and the word to ask for it will not come," she says. "Bring me three bundles of firewood, mamüll, and maybe it will come back." There is firewood by the rukas and along the sea road.'),
     N('Llevas '+(F.kp_wood||0)+' de 3.','You have '+(F.kp_wood||0)+' of 3.')])}
-  const opts=kyShuf(['kütralnge','kütralmu','kütralmün']).map(o=>({m:o,v:o}));
-  say([N('Le das los tres atados. Los acomoda, sopla... y te mira: «¿Cómo le digo al fuego que prenda? A uno solo.»','You hand her the three bundles. She arranges them, blows... and looks at you: "How do I tell the fire to light? To just one."')],()=>
-    choose({m:'kütral___',es:'¡Que haya fuego! (a uno):',en:'Let there be fire! (to one):'},opts,v=>{
-      if(v!=='kütralnge'){sfx('bad');return say([N(v==='kütralmu'?'-mu habla a dos. Hay un solo fuego.':'-mün habla a tres o más. Hay un solo fuego.',v==='kütralmu'?'-mu speaks to two. There is one fire.':'-mün speaks to three or more. There is one fire.')],kpCookTalk)}
+  const opts=kyShuf(['kütraltunge','kütraltumu','kütraltumün']).map(o=>({m:o,v:o}));
+  say([N('Le das los tres atados. Los acomoda y te mira: «Ya me acordé: kütraltun es prender el fuego. Pero ¿cómo te pido a ti que lo prendas? Eres uno solo.»','You hand her the three bundles. She arranges them and looks at you: "Now I remember: kütraltun is to light the fire. But how do I ask you to light it? You are just one."')],()=>
+    choose({m:'kütraltu___',es:'¡Prende el fuego! (a uno):',en:'Light the fire! (to one):'},opts,v=>{
+      if(v!=='kütraltunge'){sfx('bad');return say([N(v==='kütraltumu'?'-mu habla a dos. Tú eres uno solo.':'-mün habla a tres o más. Tú eres uno solo.',v==='kütraltumu'?'-mu speaks to two. You are just one.':'-mün speaks to three or more. You are just one.')],kpCookTalk)}
       F.kp_q_fire=1;S.items.kofke=(S.items.kofke||0)+2;persist();sfx('lvl');
-      say([L('Papay','Kütralnge!','¡Que haya fuego!','Let there be fire!'),N('La llama prende. «¡Eso era!», se ríe. Te da dos kofke calientes.','The flame catches. "That was it!" she laughs. She gives you two warm kofke.')])},true))}
+      say([L('Papay','Kütraltunge!','¡Prende el fuego!','Light the fire!'),N('También se puede pedir con -a-: kütraltuaymi, «vas a prender el fuego». Enciendes la leña y la papay sopla las brasas.','You can also ask with -a-: kütraltuaymi, "you will light the fire". You light the wood and the papay blows on the embers.'),
+        L('Papay','Kütraltupe!','¡Que se prenda el fuego!','Let the fire catch!'),N('La llama prende. «¡Eso era!», se ríe. Te da dos kofke calientes.','The flame catches. "That was it!" she laughs. She gives you two warm kofke.')])},true))}
 function kpKidsTalk(){const F=S.flags;
   if(F.kp_q_kids)return say([L('Pichikeche','Awkantuaiñ!','¡Juguemos todos!','Let\'s all play!'),N('Los niños corren alrededor de las rukas.','The children run around the rukas.')]);
   if(!F.kp_task)return say([L('Pichi che','Mari mari!','¡Hola!','Hello!')]);
