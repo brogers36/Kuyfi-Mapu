@@ -96,9 +96,15 @@ for key,cols,rows,h,kk in [('wampo_b',1,1,140,True),('sea_tile',1,1,512,False),(
             EXTRA[key]=out;continue
         if key=='wake':   # Dec 18: the wake behind the wampo (docs/Kuyfi_Mapu_estela_Gemini.docx): 4 looping frames, its far end fading into the sea
             im0=keyed(f);W0,H0=im0.size;cw=W0//4;out=[]
+            top=min((np.array(im0.crop((c*cw,0,(c+1)*cw,H0)))[...,3]>0).any(axis=1).argmax() for c in range(4));H0-=top   # the wake starts where its churn starts (the stern)
             for c in range(4):
-                cell=im0.crop((c*cw,0,(c+1)*cw,H0));k=h/H0;cell=cell.resize((round(cw*k),h),Image.LANCZOS);a=np.array(cell).astype(float)
-                a[...,3]=np.where(a[...,3]>110,255,0);ys=np.arange(h)[:,None]/h;a[...,3]*=np.clip((1-ys)/.45,0,1)*.9
+                cell=im0.crop((c*cw,top,(c+1)*cw,top+H0));k=h/H0;cell=cell.resize((round(cw*k),h),Image.LANCZOS);a=np.array(cell).astype(float)
+                a[...,3]=np.where(a[...,3]>110,255,0)
+                # the magenta left in the foam's edges: any pink-violet pixel (red above green) takes the water's teal instead, and the
+                # palest edge pixels of it go
+                pk=(a[...,0]>a[...,1]+6)|((a[...,2]>a[...,1]+12)&(a[...,0]>a[...,1]-25));a[...,0]=np.where(pk,np.minimum(a[...,0],a[...,1]*.55),a[...,0]);a[...,2]=np.where(pk,np.minimum(a[...,2],a[...,1]*1.12+8),a[...,2])   # violet too
+                lone=pk&(ndimage.binary_dilation(a[...,3]==0,iterations=1));a[...,3]=np.where(lone,0,a[...,3])
+                ys=np.arange(h)[:,None]/h;a[...,3]*=np.clip((1-ys)/.5,0,1)*.8
                 out.append(uri(Image.fromarray(a.astype('uint8'),'RGBA')))
             EXTRA[key]=out;continue
         EXTRA[key]=grid(f,cols,rows,h,kk)

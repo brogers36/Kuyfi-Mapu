@@ -147,7 +147,7 @@ function kyBow(c,x,y,t){const px=(X,Y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math
 function kyWake(c,x,y,t){const H=KYWK.h;for(const p of H)p.y+=1.1;KYWK.o--;H.unshift({x,y:y+25});if(H.length>80)H.length=80;
   /* Gemini's painted wake (art/kuyfi/wake.png), once it comes: hung from the stern, turned toward where the canoe came from
      (its last half second), and looping; then only the bow wave is drawn in code */
-  const WK=kyA('wake');if(WK){const q=H[Math.min(H.length-1,30)],ang=Math.atan2(-(q.x-x),Math.max(1,q.y-(y+25)))*.8,im=WK[Math.floor(t/7)%WK.length],w=46,h=w*im.naturalHeight/im.naturalWidth;
+  const WK=kyA('wake');if(WK){const q=H[Math.min(H.length-1,30)],ang=Math.atan2(-(q.x-x),Math.max(1,q.y-(y+25)))*.8,im=WK[Math.floor(t/7)%WK.length],w=56,h=w*im.naturalHeight/im.naturalWidth;
     c.save();c.translate(x,y+21);c.rotate(ang);c.drawImage(im,-w/2,0,w,h);c.restore();kyBow(c,x,y,t);return}
   const n=H.length,T=Math.tan(19.5*Math.PI/180)*1.1,px=(X,Y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(X*2)/2,Math.round(Y*2)/2,w,h)};
   // a steady hash, so each bit of foam keeps its shape as it drifts (no flicker)
