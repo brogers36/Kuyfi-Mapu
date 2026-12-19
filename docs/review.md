@@ -1021,3 +1021,13 @@ Story text added in Spanish/English only: the bridge at the first form («Todav�
 - New narration only (Spanish/English), no new Mapudungun: the roar, «remolino de tiempo», the arrival at Lafken rüpü. If you want a line in Mapudungun when the island roars, give me the wording.
 - Dec 18: battle menu option «-pe · Mütrümün» (Brandon's name), glossed «llamados» / "the calls".
 - Dec 18: the ending's waking subtitle «Neperkeymi. Pire...» ('Abres los ojos. Nieve...'), Brandon's wording.
+
+## Dec 18: teaching (src/kuyteach.js). ALL DRAFTS, please approve or correct
+New lines and forms the three season teachers use. Nothing here is attested in the game before except where noted.
+- **Pewün, Papay (Ketrawe, kv_kellu):** «Tañi pu ofisa müley lelfün mew. Tami kawellu müley ruka mew.» (Mis ovejas están en la pampa. Tu caballo está en la ruka.) Builder answers: «tañi pu ofisa», «ruka mew». Spiral: «küpamu» to two (vs küpange, küpamün; all already in the game). Thanks: «Chaltu may! Küpay tañi pu ofisa.»
+  - Check: tañi + pu + noun order; müley with a plural subject (or should it be müleyngün?); «ofisa» is the game's spelling (kuyarc2 has «ufisa»: pick one).
+- **Walüng, Kona (Kachilla mapu, kw_kellu):** «Kintulen tañi kawellu. Kimlafiñ chew müley.» Builders: «pe-fi-ñ» (distractors -n, -la), «Pefiñ tami kawellu.» Spiral: «kürüftupe» (vs kürüftuy, kürüftulay). Thanks: «Chaltu may! Amuan lelfün mew.»
+  - Check: kintulen vs kintuleken; kimlafiñ (kim-la-fi-ñ) with an indirect question; pefiñ + full object NP word order.
+- **Rimü, Ñuke (Rimü lof, kr_lof):** «Fey ta ülkantulu, tañi chuchu. Iñche ngürekalen.» Builders: «ngüreka-lu», «ülkantu-lu». Spiral: «ülkantukey» (vs ülkantuley, ülkantuy). Thanks: «Chaltu may, [name].»
+  - Check: -lu as "the one who" here vs -fe (ngürekafe is the weaver by trade); «fey ta ülkantulu» as an identifying sentence; chuchu (mother's mother) is the intended relation.
+- Lesson narration states: tañi = my, tami = your, ñi = his/her; pu = plural; mew = in/at; -fi- = 3rd person object; -lu = "the one who". Please check these summaries are how you want them taught.

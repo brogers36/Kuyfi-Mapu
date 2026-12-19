@@ -43,6 +43,7 @@ function openCfg(){const en=S.gloss==='en';
   choose({es:'Configuración',en:'Settings'},[    {m:en?'Hints: '+(S.hints?'on':'off'):'Pistas: '+(S.hints?'sí':'no'),g:en?'Show how many each ending addresses':'Mostrar a cuántos se dirige cada terminación',v:'hints'},
     {m:en?'Gloss: English':'Glosa: Español',g:en?'Switch to Spanish':'Cambiar a inglés',v:'lang'},
     {m:'Re mapudungun: '+(S.nogloss?(en?'yes':'sí'):'no'),g:en?'Hide the translation of Mapudungun lines':'Ocultar la traducción de las líneas en mapudungun',v:'nogloss'},
+    {m:(en?'Fading glosses: ':'Glosas que se desvanecen: ')+(S.glossFade!==0?(en?'yes':'sí'):'no'),g:en?'A line seen three times stops showing its translation («?» shows it)':'Una línea vista tres veces deja de mostrar su traducción («?» la muestra)',v:'gfade'},
     {m:'Grafemario: '+GRAF_NAME[GRAF],g:en?'Unificado → Azümchefe → Ragileo':'Unificado → Azümchefe → Ragileo',v:'graf'},
     {m:AU.muted?(en?'Music: off':'Música: no'):(en?'Music: on':'Música: sí'),g:en?'Turn the music on or off':'Encender o apagar la música',v:'mus'},
     {m:en?'Auto-advance: '+['off','slow','fast'][S.autoAdv||0]:'Avance automático: '+['no','lento','rápido'][S.autoAdv||0],g:en?'Lines move on by themselves. Hold A (or a finger on the box) to run through them':'Las líneas avanzan solas. Mantén A (o el dedo en el cuadro) para pasarlas rápido',v:'adv'},
@@ -51,6 +52,7 @@ function openCfg(){const en=S.gloss==='en';
     if(v==='hints'){S.hints=!S.hints;S.hintsUser=1;persist();openCfg()}
     else if(v==='lang'){S.gloss=S.gloss==='en'?'es':'en';LANG=S.gloss;persist();openCfg()}
     else if(v==='nogloss'){S.nogloss=S.nogloss?0:1;persist();openCfg()}
+    else if(v==='gfade'){S.glossFade=S.glossFade===0?1:0;persist();openCfg()}
     else if(v==='graf'){setGraf({u:'a',a:'r',r:'u'}[GRAF]);openCfg()}
     else if(v==='mus'){toggleMute();openCfg()}
     else if(v==='adv'){S.autoAdv=((S.autoAdv||0)+1)%3;persist();openCfg()}

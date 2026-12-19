@@ -40,7 +40,9 @@ function say(lines,cb){
     const pt=portraitFor(l);if(pt&&pc){pc.width=pt.width;pc.height=pt.height;pc.getContext('2d').drawImage(pt,0,0);dlg.classList.add('hasp')}else dlg.classList.remove('hasp');
     w.textContent=l.who||'';w.style.display=l.who?'':'none';
     m.textContent=GR(l.m)||'';m.style.display=l.m?'':'none';
-    const full=G(l),hid=!!(S&&S.nogloss&&l.m&&full);g.textContent=hid?'':full;g.style.display=full&&!hid?'':'none';
+    /* Dec 18: glosses fade. A Mapudungun line seen three times shows no translation after that (the «?» still reveals it). */
+    let fadeH=false;if(S&&l.m&&S.glossFade!==0){const k=String(l.m);S.seenL=S.seenL||{};const n=S.seenL[k]||0;S.seenL[k]=n+1;fadeH=n>=3}
+    const full=G(l),hid=!!(S&&l.m&&full&&(S.nogloss||fadeH));g.textContent=hid?'':full;g.style.display=full&&!hid?'':'none';
     let rv=dlg.querySelector('.rv');if(!rv){rv=document.createElement('button');rv.className='rv';rv.textContent='?';dlg.appendChild(rv)}
     rv.style.display=hid?'':'none';rv.onclick=e=>{e.stopPropagation();g.textContent=full;g.style.display='';rv.style.display='none';S.peek=(S.peek||0)+1};
     let ds=dlg.querySelector('.ds');if(!ds){ds=document.createElement('button');ds.className='ds';ds.textContent='÷';dlg.appendChild(ds)}

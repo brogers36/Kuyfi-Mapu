@@ -153,3 +153,10 @@ Brandon: "all party members should have turns which the player can control. Each
 - Repetition: each use of a root counts (two members saying amutu- in one round is two); a round without it, or another root, resets.
 - The first time a partner's turn comes, one narration line explains the turns. The first-fight tutorial (kytut) keeps its own guided flow. «?» explains the lanes.
 - Not re-run: the battle bots (bot3.js) still play the old one-word rounds; balance has not been re-checked for two or three actions a round.
+
+## Dec 18: more Mapudungun teaching (src/kuyteach.js)
+- Glosses fade: a Mapudungun line seen three times shows no translation after that; «?» still shows it (counted in S.peek). New setting «Glosas que se desvanecen» (on by default). ui.js, pause.js.
+- kyBuild: assemble a word from its parts or a sentence from its words, with ↶ to take a piece back.
+- kyComp: a longer line with no gloss, a question on what it meant, then the line again with its gloss.
+- Three season teachers (Papay in Ketrawe, Kona in Kachilla mapu, Ñuke in the Rimü lof), each: comprehension question, a short lesson (possession tañi/tami/ñi + pu + mew; -fi-; -lu), two builders, a spiral question on earlier grammar (-mu, -pe, -ke-), then a lawen and 30 ngülliw. They appear only during their season and show in the Küdaw log.
+- All new Mapudungun is listed in docs/review.md as drafts.
