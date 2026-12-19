@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='424e2ab-202612191041';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='e577588-202612191154';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -19599,18 +19599,18 @@ kyPlaceWalls();
 for(const e of MAPS.k_lafken.ents)if(e.kind==='enemy'&&e.x===12&&e.y===11&&e.party.join()==='trangli,llufken')e.party=['trangli'];
 /* Dec 19 (Brandon: "pire lafken is impassable… the player can't get the chest or get out"; "the enemies… just sit along the edge"):
    the old rocks let you slide in but not back: once past the first slide, no stop led back to the gap in the shore.
-   New rocks (searched by tools, checked): every stop on the ice can reach the way out, the chest by the shore takes 5 slides
-   and the far chest 6. The two bands of wekufü leave the tree-covered shore strip for the open path on the east side of the lake,
+   New rocks (searched by tools, checked): every stop on the ice can reach the way out, and (Dec 19, 2nd: Brandon found the near chest
+   blocked, a rock right in front of it) each chest is opened from the front, the tile below it, 5 slides from the shore. The two bands of wekufü leave the tree-covered shore strip for the open path on the east side of the lake,
    where you can see them and walk up to them; the snow dog moves from behind the fire at the west end (reachable only the
    long way round, under the top panel) to the open shore west of the gap. */
 {const R=[
-  'iiiiii#iiii#iiiiiiiiii#iCi',
-  'iiiiiii#iiiiiiiiiiiiiiiiii',
-  'iiiiiiiiiiiiiiiiCiiiii#iii',
-  'iii#iiiiiiiiiiii#iiiiiiiii',
-  '#iiiiiiiiiiiiiiiiiiiiiiii#',
-  'iiiiii#iiiiiiiiiii#ii#iiii',
-  'iiiiiiiiiiii#iiiiiiiiiiiii'];MAPS.k_lafken.rows=MAPS.k_lafken.rows.map((r,y)=>y>=3&&y<=9?r.slice(0,3)+R[y-3]+r.slice(29):r)}
+  'ii#iiiiiiiii#iiiiii#iiiiCi',
+  'iiiiiiiiiiiiiiii#i#iiiiiii',
+  'iiiiiiiiiiiiii#iCiiiiiiiii',
+  'i#iiiiiiiiiiiiiiiiiiiiiiii',
+  'iiii#iiiiiiiiiiiiiiiiiiiii',
+  'iiiiiiiiiiiiiiiiiiiiiii#ii',
+  'iiiiiiiiiiiiiiiii#iiiiiii#'];MAPS.k_lafken.rows=MAPS.k_lafken.rows.map((r,y)=>y>=3&&y<=9?r.slice(0,3)+R[y-3]+r.slice(29):r)}
 for(const e of MAPS.k_lafken.ents){if(e.kind!=='enemy')continue;if(e.x===12&&e.y===11){e.x=30;e.y=9}else if(e.x===24&&e.y===11){e.x=30;e.y=4}else if(e.id==='ky_ftrewa'){e.x=9;e.y=11}}
 ET.trufken.hp=150;ET.trufken.atk=9;
 /* round-2: an error in the game loop itself (drawing) no longer leaves a frozen screen without a word: after a moment of
