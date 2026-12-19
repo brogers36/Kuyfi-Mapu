@@ -258,11 +258,14 @@ function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist()
 {const _dp=kyDrawPartner;kyDrawPartner=function(c){if(!(B&&B.kyIsl))return _dp.apply(this,arguments);
   c.save();if(B.koF!=null)kyKoXf(c,0,0,'p');   // capsizing: Liwen and the wampo go over with the hero
   c.save();c.translate(LW-34,149);c.scale(.3,.3);c.translate(-(LW-52),-161);   // Dec 18: smaller again beside the island, at the hero's size, a step behind
-  _dp.apply(this,arguments);c.restore();
+  if(!kyKoPartner(c))_dp.apply(this,arguments);c.restore();
   // the wampo under the two of you, and the swell over its hull
   const x0=LW-66,x1=LW-22,y=146+Math.round(Math.sin(frame/18)*1.5);
   const WB=kyA('wampo_b'),SF=kyA('sea_front');
-  if(WB){const im=WB[0],w=x1-x0+22,h=w*im.naturalHeight/im.naturalWidth;c.drawImage(im,Math.round(x0-10),Math.round(y+11-h),w,h)}else{
+  const koT=B.koF!=null&&kyKoWampoOk()?frame-B.koF:-1;
+  if(koT>=30){const W4=KYKOI.wampo,i=Math.min(3,Math.floor((koT-30)/18)),im=W4[i],w=(x1-x0+22)*1.18,h=w*im.naturalHeight/im.naturalWidth;   // Gemini's capsizing canoe (art/kuyfi/ko_wampo.png)
+    c.globalAlpha=koT>120?Math.max(0,1-(koT-120)/40):1;c.drawImage(im,Math.round((x0+x1)/2-w/2),Math.round(y+16-h),Math.round(w),Math.round(h));c.globalAlpha=1}
+  else if(WB){const im=WB[0],w=x1-x0+22,h=w*im.naturalHeight/im.naturalWidth;c.drawImage(im,Math.round(x0-10),Math.round(y+11-h),w,h)}else{
   c.fillStyle='#1a0e08';c.beginPath();c.moveTo(x0-4,y-3);c.quadraticCurveTo((x0+x1)/2,y+12,x1+5,y-4);c.lineTo(x1+2,y-6);c.quadraticCurveTo((x0+x1)/2,y+3,x0-1,y-5);c.fill();
   c.fillStyle='#7a4a24';c.beginPath();c.moveTo(x0-2,y-3);c.quadraticCurveTo((x0+x1)/2,y+9,x1+3,y-4);c.lineTo(x1+1,y-2);c.quadraticCurveTo((x0+x1)/2,y+10,x0,y-1);c.fill();
   c.fillStyle='#a06a34';c.fillRect(x0+4,y-3,x1-x0-8,1);
@@ -415,13 +418,27 @@ function kyIslBar(c){const e=B&&B.en&&B.en.find(x=>x.t==='ngoyisl'&&!x.dead);if(
 /* Dec 18 (Brandon: "a defeat animation ... for the players"): before the defeat screen (src/kuygameover.js) the party falls.
    On land each one collapses forward, toward the enemy, from the feet (backward would carry them off the screen's edge), Liwen a moment after the hero; at sea the giant wave comes over and the
    wampo capsizes, rolling over and sinking under the swell with both of them. */
-function kyKoXf(c,px,py,who){if(!B||B.koF==null)return;let t=frame-B.koF;
-  if(B.kyIsl){const k=Math.min(1,Math.max(0,(t-30)/60)),e=k*k*(3-2*k),X=LW-44,Y=150,sink=Math.max(0,(t-60)/70)*34;
-    c.translate(X,Y+Math.min(34,sink));c.rotate(-e*2.1);c.translate(-X,-Y);if(t>70)c.globalAlpha=Math.max(.15,1-(t-70)/90);return}
-  if(who==='p')t-=10;const k=Math.min(1,Math.max(0,t/34)),e=k*k;
-  c.translate(px,py+e*2);c.rotate(-e*1.45+(k>=1?Math.sin(Math.min(1,(t-34)/12)*Math.PI)*.06:0));c.translate(-px,-py);if(t>60)c.globalAlpha=Math.max(.55,1-(t-60)/60)}
+/* Gemini's frames (art/kuyfi/ko_<look>.png, tools/kuyfi_ko.py): hit, one knee, falling, fallen, eleven game frames each, drawn
+   standing where the figure stood (its right edge, its feet on the ground); the coded fall is kept for any look without them */
+const kyKoOk=l=>typeof KYKOI!=='undefined'&&KYKOI.hero&&KYKOI.hero[l]&&KYKOI.hero[l].every(i=>i.complete&&i.naturalWidth);
+const kyKoWampoOk=()=>typeof KYKOI!=='undefined'&&KYKOI.wampo&&KYKOI.wampo.every(i=>i.complete&&i.naturalWidth);
+function kyKoFrame(c,look,t,rx,py,hh){const F=KYKOI.hero[look],i=Math.max(0,Math.min(3,Math.floor(t/11))),im=F[i],k=hh*.97/128,w=im._w*k,h=im._h*k;
+  c.drawImage(im,Math.round(rx-w),Math.round(py-h),Math.round(w),Math.round(h));return true}
+function kyKoXf(c,px,py,who,rx,hh){if(!B||B.koF==null)return false;let t=frame-B.koF;const look=who==='p'?'liwen':heroLook();
+  if(B.kyIsl){if(kyKoWampoOk()&&kyKoOk(look)){if(who==='p')t-=6;if(t>=30)return true;if(who==='h')return kyKoFrame(c,look,t,rx,py,hh);return false}   // in the wampo: the first blows, then the capsized canoe takes them
+    const k=Math.min(1,Math.max(0,(t-30)/60)),e=k*k*(3-2*k),X=LW-44,Y=150,sink=Math.max(0,(t-60)/70)*34;
+    c.translate(X,Y+Math.min(34,sink));c.rotate(-e*2.1);c.translate(-X,-Y);if(t>70)c.globalAlpha=Math.max(.15,1-(t-70)/90);return false}
+  if(who==='p')t-=10;if(t<0)return false;
+  if(rx!=null&&kyKoOk(look))return kyKoFrame(c,look,t,rx,py,hh);
+  const k=Math.min(1,Math.max(0,t/34)),e=k*k;
+  c.translate(px,py+e*2);c.rotate(-e*1.45+(k>=1?Math.sin(Math.min(1,(t-34)/12)*Math.PI)*.06:0));c.translate(-px,-py);if(t>60)c.globalAlpha=Math.max(.55,1-(t-60)/60);return false}
+/* Liwen: her frames at the place and size the partner is drawn (kuyfi.js kyDrawPartner: her right edge, feet at 136) */
+function kyKoPartner(c){if(!B||B.koF==null||!kyKoOk('liwen'))return false;let t=frame-B.koF-(B.kyIsl?6:10);if(t<0)return false;
+  if(B.kyIsl&&kyKoWampoOk()&&t>=24)return true;
+  let hw=40,hh=64;try{const cv=ctCharSpriteBig(heroLook(),'left',0);hw=cv.width;hh=cv.height}catch(e){}
+  return kyKoFrame(c,'liwen',t,B.kyIsl?LW-88+hw-6:LW-86,136,hh)}   // on land she falls just left of where the hero lies, so the two never land on each other
 {const _dp=kyDrawPartner;kyDrawPartner=function(c){if(!(B&&B.koF!=null)||B.kyIsl)return _dp.apply(this,arguments);
-  c.save();kyKoXf(c,LW-28,138,'p');const r=_dp.apply(this,arguments);c.restore();return r}}
+  if(kyKoPartner(c))return;c.save();kyKoXf(c,LW-28,138,'p');const r=_dp.apply(this,arguments);c.restore();return r}}
 /* Dec 18 (Brandon: "a defeat animation for the island"): when the last blow lands, Kuyfi Mongelechi Wapi roars once (the screen
    shakes, a flash), then sinks back into the sea, leaning as it goes: the stones of its back break off and fall, each throwing up
    a splash; foam boils all along the waterline and spray climbs its sides; last, rings of foam spread where it went down. The
@@ -440,7 +457,15 @@ if(typeof DEFEAT!=='undefined')DEFEAT.ngoyisl={T:340};
     A.P=A.P.filter(p=>!p.dead)}
   const t=A.t,u=Math.max(0,Math.min(1,(t-44)/250)),sk=u*u*(3-2*u),shx=t<60?(Math.random()-.5)*4*(1-t/60):Math.sin(t/3)*.8*(1-u),dy=sk*(H+12),rot=Math.sin(u*Math.PI*.6)*.07;
   if(t<60)B.shake=Math.max(B.shake||0,4);
-  if(dy<H+10){c.save();c.beginPath();c.rect(0,0,LW,wat+3);c.clip();c.translate(cx+shx,wat);c.rotate(-rot);c.scale(-1,1);c.drawImage(cvs,-Math.ceil(W/2),y0-wat+dy);
+  const IF=typeof KYKOI!=='undefined'&&KYKOI.isl&&KYKOI.isl.every(i=>i.complete&&i.naturalWidth)?KYKOI.isl:null;
+  if(IF){/* Gemini's four frames (art/kuyfi/def_ngoyisl.png): struck, sinking, going under, asleep; each melts into the next, and the
+     sleeping island fades into the sea at the end. In register: frame 1 stands where the battle sprite stood, its foot on the waterline */
+    const fw=KYKO.isl.fw/2,k=fw/KYKO.isl.w*2,w=IF[0].naturalWidth*k/2*1,h=IF[0].naturalHeight*k/2,x=Math.round(cx-fw/2-KYKO.isl.fx/2+shx),y=Math.round(y0+H-3-h);
+    const seg=[[0,70],[70,150],[150,230],[230,290]],end=t>300?Math.max(0,1-(t-300)/(A.T-300)):1;
+    let a=0;for(let q=0;q<4;q++)if(t>=seg[q][0])a=q;const fade=a<3?Math.max(0,Math.min(1,(t-seg[a+1][0]+24)/24)):0;
+    c.save();c.globalAlpha=end*(1-fade);c.drawImage(IF[a],x,y,Math.round(w),Math.round(h));if(fade>0){c.globalAlpha=end*fade;c.drawImage(IF[a+1],x,y,Math.round(w),Math.round(h))}
+    if(t<70){c.globalCompositeOperation='lighter';c.globalAlpha=(1-t/70)*.3;c.drawImage(IF[0],x,y,Math.round(w),Math.round(h))}c.restore()}
+  else   if(dy<H+10){c.save();c.beginPath();c.rect(0,0,LW,wat+3);c.clip();c.translate(cx+shx,wat);c.rotate(-rot);c.scale(-1,1);c.drawImage(cvs,-Math.ceil(W/2),y0-wat+dy);
     if(t<70){c.globalCompositeOperation='lighter';c.globalAlpha=(1-t/70)*.35;c.drawImage(cvs,-Math.ceil(W/2),y0-wat+dy)}c.restore()}
   // the foam boiling along the waterline, wider than the creature, fading once it is gone
   const fa=t<44?0:t<300?Math.min(1,(t-44)/30):Math.max(0,(A.T-t)/40);

@@ -126,3 +126,9 @@ Left for Brandon: eddy before -a- is taught (13), the thin post-game (14), the M
 - **Island defeat animation** (src/kuyisland.js, through src/defeat.js): it roars once, then sinks leaning into the sea, cut at the waterline; stones fall off its back with splashes, foam boils along the waterline, spray climbs, rings spread where it went down (about 5.7 s; A/B skips).
 - **Party defeat animation**: before the defeat screen the hero and Liwen collapse forward (Liwen a beat later); at sea the giant wave comes over and the wampo capsizes and sinks.
 - **Defeat screen** brought over from Kewün Newen (src/kuygameover.js, CSS in head.html): «Newe ta newentuwelaymi...», the missed answers, «Ka rupa weichayan» (fight again at full strength) and «Inaltu kütral mew wiñotuan» (back to the fire). As in Kewün, only weichafe mode loses ngülliw (before, every defeat in Kuyfi cost a quarter). Back to the fire: Liwen carries you in Pukem, your kuku elsewhere; at sea the swell throws you on the Lafken rüpü shore (or back to your own time if you came through the whirl). The kuku's song and the loss counter still wrap it.
+
+## Dec 18 (night, later): the defeats, drawn
+- Brandon's Gemini sheets are in (art/kuyfi/def_ngoyisl.png, ko_<millaray|llanka|ayelen|kallfurungi|lienkura|liwen>.png, ko_wampo.png), cut by tools/kuyfi_ko.py into src/kuyko_data.js (keyed, a figure's pieces kept with its own cell, at 2x).
+- The island's defeat now plays its four painted frames (struck, sinking, going under, asleep), each melting into the next, over the coded foam, falling stones and rings; the asleep island fades into the sea.
+- On land each hero and Liwen play their four frames (hit, one knee, falling, fallen), Liwen a beat later and just to the left so they don't land on each other. At sea the two take the first blows in the wampo, then the painted canoe capsizes and sinks (ko_wampo).
+- Any look without frames keeps the coded fall.
