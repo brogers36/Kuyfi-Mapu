@@ -1,0 +1,17 @@
+wake.png · the wake behind the wampo · attach sea_tile.png, wampo_millaray.png, crossing_now.png
+
+16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached sea (sea_tile.png) exactly in style and colours: the same pixel size, the same white foam strokes and blue-green water tones, cel shading, no anti-aliasing, no gradients, no blur, no painterly rendering.
+
+Draw the WAKE of a small dugout canoe (the attached wampo_millaray.png) moving fast across a stormy sea, seen straight from ABOVE, the camera looking down. The canoe is moving UP the picture, toward the top edge. Do NOT draw the canoe: draw only the water it disturbs behind it.
+
+An animation of FOUR frames in ONE ROW of equal cells on a 2048 × 1024 image (each cell 512 wide × 1024 tall), read left to right, a seamless loop.
+In every cell:
+  - The canoe's stern is at the TOP CENTRE of the cell, touching the top edge: the wake starts there, about 90 pixels wide.
+  - Right behind the stern, a churn of white water: broken foam, bubbles and swirls, as wide as the canoe, that widens and thins out downward over the top third of the cell.
+  - From the stern, two diverging arms of foam form a V (a Kelvin wake): each arm a broken line of small breaking crests with white foam and a darker blue-green trough on its outer side, the two arms opening at about 40 degrees in total, so at the bottom of the cell they are about 440 pixels apart, still inside the cell.
+  - Between the arms, a few faint curved ripples crossing the wake, bowed toward the bottom.
+  - The whole wake fades into the plain sea toward the bottom of the cell: strong foam at the top, only a few thin streaks at the bottom.
+Draw only the foam and the disturbed water of the wake; leave the calm sea outside it as magenta (the game draws the sea underneath).
+The loop: from frame to frame the foam patterns and ripples move DOWN by a quarter of their spacing, and the churn behind the stern boils (changes shape), while the V stays in the same place.
+
+BACKGROUND: flat solid #FF00FF magenta everywhere that is not the wake. No text, no numbers, no labels, no cell borders, no grid lines. Nothing crosses into another cell.

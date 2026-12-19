@@ -72,7 +72,7 @@ EXTRA={}
 for look in ['millaray','ayelen','llanka','kallfurungi','lienkura']:
     f=os.path.join(ROOT,'art','kuyfi','wampo_'+look+'.png')
     if os.path.exists(f):EXTRA['wampo_'+look]=grid(f,2,2,200)          # the crossing: from behind, paddling (4 frames)
-for key,cols,rows,h,kk in [('wampo_b',1,1,140,True),('sea_tile',1,1,512,False),('sea_front',1,1,128,True),('sea_hz',4,3,128,True),('sea_wall',1,1,192,True)]:
+for key,cols,rows,h,kk in [('wampo_b',1,1,140,True),('sea_tile',1,1,512,False),('sea_front',1,1,128,True),('sea_hz',4,3,128,True),('sea_wall',1,1,192,True),('wake',4,1,256,True)]:
     f=os.path.join(ROOT,'art','kuyfi',key+'.png')
     if os.path.exists(f):
         if key=='sea_front':   # the flat calm band at the top of the strip melts into the sea behind (a straight edge read as a stripe)
@@ -93,6 +93,13 @@ for key,cols,rows,h,kk in [('wampo_b',1,1,140,True),('sea_tile',1,1,512,False),(
                         al=np.maximum(foam,dark*(lum<95))*edge
                         cell[...,3]=np.minimum(cell[...,3],al*255)
                     f2=Image.fromarray(cell.astype('uint8'),'RGBA');k=h/ch;f2=f2.resize((round(cw*k),h),Image.LANCZOS);out.append(uri(f2))
+            EXTRA[key]=out;continue
+        if key=='wake':   # Dec 18: the wake behind the wampo (docs/Kuyfi_Mapu_estela_Gemini.docx): 4 looping frames, its far end fading into the sea
+            im0=keyed(f);W0,H0=im0.size;cw=W0//4;out=[]
+            for c in range(4):
+                cell=im0.crop((c*cw,0,(c+1)*cw,H0));k=h/H0;cell=cell.resize((round(cw*k),h),Image.LANCZOS);a=np.array(cell).astype(float)
+                a[...,3]=np.where(a[...,3]>110,255,0);ys=np.arange(h)[:,None]/h;a[...,3]*=np.clip((1-ys)/.45,0,1)*.9
+                out.append(uri(Image.fromarray(a.astype('uint8'),'RGBA')))
             EXTRA[key]=out;continue
         EXTRA[key]=grid(f,cols,rows,h,kk)
 if EXTRA:

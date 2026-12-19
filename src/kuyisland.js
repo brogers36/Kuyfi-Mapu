@@ -133,12 +133,42 @@ function kyWall(c,im,h,W,t){const hh=40,ww=hh*im.naturalWidth/im.naturalHeight,y
   h.sp=h.sp||[];if(h.sp.length<40&&t%2===0)for(let k=0;k<3;k++){const x=Math.random()*W;if(x>h.gx-4&&x<h.gx+h.gw+4)continue;h.sp.push({x,y:-hh*.2+Math.random()*6,vy:-.3-Math.random()*.5,l:24})}
   c.save();c.globalCompositeOperation='lighter';for(const p of h.sp){p.l--;p.y+=p.vy;p.vy+=.03;c.fillStyle='rgba(230,248,255,'+(p.l/24*.7).toFixed(2)+')';c.fillRect(Math.round(p.x),Math.round(y+p.y),1,1)}c.restore();h.sp=h.sp.filter(p=>p.l>0)}
 /* the wake: a V of foam behind the canoe that fades as it spreads */
-const KYWAKE=[];
-function kyWake(c,x,y,t){if(t%3===0){KYWAKE.push({x:x-5,y:y+22,vx:-.35,l:50},{x:x+5,y:y+22,vx:.35,l:50})}c.save();c.globalCompositeOperation='lighter';
-  for(const p of KYWAKE){p.l--;p.x+=p.vx;p.y+=1.1;const a=p.l/50*.55;c.fillStyle='rgba(225,245,255,'+a.toFixed(2)+')';c.fillRect(Math.round(p.x),Math.round(p.y),2,1)}c.restore();
-  for(let i=KYWAKE.length-1;i>=0;i--)if(KYWAKE[i].l<=0)KYWAKE.splice(i,1)}
+/* Dec 18 (Brandon: "make the V shaped wake of the wampo look more realistic"): a Kelvin wake, drawn from where the canoe has been.
+   Every frame the stern's place is remembered and then carried down the screen with the water (1.1 px a frame, the sea's own
+   speed), so when you steer the wake bends behind you. From those places: two thin diverging crest lines (the arms, opening at
+   about 19.5 degrees, each a bright crest with a darker trough beside it, wavering a little and fading with age), faint curved
+   transverse crests between them, a churn of foam right behind the stern that spreads and dies out, and a small bow wave
+   curling back from the bow on both sides. */
+const KYWK={h:[],o:0};
+function kyBow(c,x,y,t){const px=(X,Y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(X*2)/2,Math.round(Y*2)/2,w,h)},hs=(a,k)=>{const v=Math.sin(a*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};
+  // the bow wave: a short broken curl of white from the bow, back along each side
+  for(const side of [-1,1])for(let k=0;k<7;k++){const u=k/6,X=x+side*(2+u*7),Y=y-27+u*14+Math.sin(t*.3+k)*.3;if(hs(t>>2,k+side*9)<.2)continue;px(X,Y,1,1,'rgba(236,248,255,'+(.75-u*.45).toFixed(2)+')')}
+}
+function kyWake(c,x,y,t){const H=KYWK.h;for(const p of H)p.y+=1.1;KYWK.o--;H.unshift({x,y:y+25});if(H.length>80)H.length=80;
+  /* Gemini's painted wake (art/kuyfi/wake.png), once it comes: hung from the stern, turned toward where the canoe came from
+     (its last half second), and looping; then only the bow wave is drawn in code */
+  const WK=kyA('wake');if(WK){const q=H[Math.min(H.length-1,30)],ang=Math.atan2(-(q.x-x),Math.max(1,q.y-(y+25)))*.8,im=WK[Math.floor(t/7)%WK.length],w=46,h=w*im.naturalHeight/im.naturalWidth;
+    c.save();c.translate(x,y+21);c.rotate(ang);c.drawImage(im,-w/2,0,w,h);c.restore();kyBow(c,x,y,t);return}
+  const n=H.length,T=Math.tan(19.5*Math.PI/180)*1.1,px=(X,Y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(X*2)/2,Math.round(Y*2)/2,w,h)};
+  // a steady hash, so each bit of foam keeps its shape as it drifts (no flicker)
+  const hs=(a,k)=>{const v=Math.sin((a+KYWK.o)*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};
+  c.save();
+  // the arms: broken crests of foam pixels, a darker trough on their outer side, feathering outward and fading
+  for(const side of [-1,1])for(let a=3;a<n;a++){const q=H[a],sp=a*T+2.5+Math.sin(a*.5+t*.15)*.5,f=1-a/n;if(hs(a,side)<.4)continue;   // gaps: the crest breaks
+    const X=q.x+side*sp,al=.6*f,wd=1+f;px(X+side*(wd+.5)-(side<0?1:0),q.y,1,1.5,'rgba(6,22,34,'+(.4*f).toFixed(3)+')');
+    px(X-(side<0?wd:0),q.y,wd,1.5,'rgba(236,248,252,'+al.toFixed(3)+')');
+    if(hs(a,side+5)>.4)px(X+side*(wd+1+hs(a,9)*3)-(side<0?1.5:0),q.y+.5,1.5,1,'rgba(220,240,248,'+(al*.55).toFixed(3)+')');   // spray thrown outward
+    if(hs(a,side+7)>.5)px(X-side*(1+hs(a,11)*2)-(side<0?0:1),q.y+.5,1,1,'rgba(210,235,245,'+(al*.4).toFixed(3)+')')}   // and foam just inside
+  // the transverse crests: shallow broken arcs between the arms, bowed back
+  for(let a=10;a<n-4;a+=10){const q=H[a],sp=a*T+2.5,f=1-a/n;for(let k=-6;k<=6;k++){if(hs(a,k+20)<.35)continue;const u=k/7,X=q.x+u*sp*.9,Y=q.y+(1-u*u)*sp*.28;
+    px(X,Y,1,.5,'rgba(220,240,248,'+(.3*f).toFixed(3)+')')}}
+  // the churn: white water right behind the stern, bubbles and foam that widen and thin out
+  for(let a=0;a<Math.min(n,46);a++){const q=H[a],f=1-a/46,wd=2.5+a*.25;for(let k=0;k<7;k++){if(hs(a,k+40)<.25)continue;
+    const X=q.x+(hs(a,k+50)-.5)*2*wd,big=hs(a,k+60)>.7;px(X,q.y+k*.3,big?2:1,big?1.5:1,'rgba(230,244,250,'+((big?.7:.5)*f).toFixed(3)+')')}}
+  kyBow(c,x,y,t);
+  c.restore()}
 /* ---------- the crossing: a minute at sea in the wampo ---------- */
-function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundingClientRect(),W=LW,H=LH,en=S.gloss==='en';
+function kySeaRun(done){KYWK.h=[];const cvG=document.getElementById('cv'),rc=cvG.getBoundingClientRect(),W=LW,H=LH,en=S.gloss==='en';
   const ov=document.createElement('canvas');ov.width=W*2;ov.height=H*2;ov.id='kfov';
   ov.style.cssText='position:fixed;left:'+rc.left+'px;top:'+rc.top+'px;width:'+rc.width+'px;height:'+rc.height+'px;image-rendering:pixelated;z-index:9000;touch-action:none';
   document.body.appendChild(ov);const c=ov.getContext('2d');c.scale(2,2);c.imageSmoothingEnabled=false;
@@ -146,7 +176,7 @@ function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundi
   bk.style.cssText='position:fixed;right:14px;bottom:14px;z-index:9001;padding:8px 14px;font:600 14px sans-serif;color:#f3ead2;background:rgba(0,0,0,.55);border:1px solid rgba(243,234,210,.5);border-radius:6px;opacity:.7';document.body.appendChild(bk);
   if(typeof kyHidePanel==='function')kyHidePanel();
   const pm=mode;mode='kfpass';try{playSong('kySea')}catch(e){}
-  const DUR=60*60,isl=typeof GEMI!=='undefined'&&GEMI.en&&GEMI.en.ngoyisl,hz=[],pops=[];let t=0,px=W/2,py=H-62,ptr=null,inv=0,hurtT=0,fin=false,hits=0,next=70,warn=null,spr=0;
+  const DUR=60*60,isl=typeof GEMI!=='undefined'&&GEMI.en&&GEMI.en.ngoyisl,hz=[],pops=[];let t=0,px=W/2,py=H-96,ptr=null,inv=0,hurtT=0,fin=false,hits=0,next=70,warn=null,spr=0;
   window.KYSEA={hz,get t(){return t}};const end=won=>{if(fin)return;fin=true;ov.remove();bk.remove();mode=pm==='kfpass'?'map':pm;for(const k in held)held[k]=0;done&&done({won,hits})};
   bk.onclick=e=>{e.stopPropagation();end(false)};
   ov.addEventListener('pointerdown',e=>{const b=ov.getBoundingClientRect();ptr={x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height};ov.setPointerCapture(e.pointerId)});
@@ -192,7 +222,7 @@ function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundi
     c.fillStyle='rgba(230,245,255,.7)';c.fillRect(Math.round(x-14+((t*2)%28)),y+11,3,1);c.restore()}
   (function loop(){if(fin)return;t++;sea();
     let dx=(held.right?1:0)-(held.left?1:0),dy=(held.down?1:0)-(held.up?1:0);if(ptr){const ax=ptr.x-px,ay=ptr.y-py,d=Math.hypot(ax,ay);if(d>2){dx=ax/d;dy=ay/d}}
-    px=Math.max(24,Math.min(W-24,px+dx*1.6));py=Math.max(70,Math.min(H-40,py+dy*1.3));
+    px=Math.max(24,Math.min(W-24,px+dx*1.6));py=Math.max(70,Math.min(H-56,py+dy*1.3));   // the wake needs the sea behind the canoe
     if(t>=next&&t<DUR-90){spawn();if(t>DUR*.45&&Math.random()<.4)spawn();next=t+Math.max(34,74-Math.floor(t/DUR*40))}
     for(const h of hz){if(h.dead)continue;
       const HZ=kyA('sea_hz');
@@ -217,8 +247,8 @@ function kySeaRun(done){const cvG=document.getElementById('cv'),rc=cvG.getBoundi
     {const bw=70,bx=W-bw-8,by=6,f=Math.max(0,S.hp/maxHP());c.fillStyle='rgba(0,0,0,.55)';c.fillRect(bx-2,by-2,bw+4,9);c.fillStyle='#3a1418';c.fillRect(bx,by,bw,5);c.fillStyle=f>.4?'#60d080':f>.2?'#e0c050':'#e05050';c.fillRect(bx,by,Math.round(bw*f),5);
       c.save();c.font='8px sans-serif';c.textAlign='right';c.fillStyle='#fff4d8';c.fillText(S.hp+'/'+maxHP(),bx-4,by+5);c.restore()}
     c.save();c.font='bold 9px sans-serif';c.fillStyle='#fff4d8';c.fillText((en?'To the island':'Hacia la isla')+' · '+Math.max(0,Math.ceil((DUR-t)/60))+'s',6,12);c.restore();
-    c.save();c.font='bold 11px sans-serif';c.textAlign='center';c.fillStyle='rgba(0,0,0,.55)';c.fillRect(0,H-22,W,22);c.fillStyle='#fff4d8';
-    c.fillText(t<240?(en?'Steer the wampo with the arrows, or drag. Watch the shadows.':'Guía el wampo con las flechas, o arrastrando. Mira las sombras.'):(en?'The island is throwing the sea at you.':'La isla te tira el mar encima.'),W/2,H-8);c.restore();
+    c.save();c.font='bold 10px sans-serif';c.textAlign='center';c.fillStyle='rgba(0,0,0,.4)';c.fillRect(0,H-16,W,16);c.fillStyle='#fff4d8';
+    c.fillText(t<240?(en?'Steer the wampo with the arrows, or drag. Watch the shadows.':'Guía el wampo con las flechas, o arrastrando. Mira las sombras.'):(en?'The island is throwing the sea at you.':'La isla te tira el mar encima.'),W/2,H-5);c.restore();
     if(t>=DUR)return end(S.hp>0);requestAnimationFrame(loop)})()}
 
 /* ---------- the fight ---------- */
