@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='83dfa6e-202612182101';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='d26e6d0-202612182144';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -3241,6 +3241,7 @@ function updateMap(){
   if(P.moving){P.t+=P.spd;if(P.t>=1){P.moving=false;P.fx=P.x;P.fy=P.y;onStep()}else{P.fx=P.ox+(P.x-P.ox)*P.t;P.fy=P.oy+(P.y-P.oy)*P.t}}
   if(!P.moving&&!active&&mode==='map'){const d=heldDir();if(d)tryMove(d)}
   for(const e of ents){const sp=e.kind==='enemy'?.25:.18;e.fx+=(e.x-e.fx)*sp;e.fy+=(e.y-e.fy)*sp;if(Math.abs(e.x-e.fx)<.02)e.fx=e.x;if(Math.abs(e.y-e.fy)<.02)e.fy=e.y}
+  if(typeof kchStep==='function')kchStep();
   if(active||mode!=='map')return;
   for(const e of ents){
     if(e.kind==='npc'){npcStep(e);continue}
@@ -5440,6 +5441,7 @@ function openCfg(){const en=S.gloss==='en';
   choose({es:'Configuración',en:'Settings'},[    {m:en?'Hints: '+(S.hints?'on':'off'):'Pistas: '+(S.hints?'sí':'no'),g:en?'Show how many each ending addresses':'Mostrar a cuántos se dirige cada terminación',v:'hints'},
     {m:en?'Gloss: English':'Glosa: Español',g:en?'Switch to Spanish':'Cambiar a inglés',v:'lang'},
     {m:'Re mapudungun: '+(S.nogloss?(en?'yes':'sí'):'no'),g:en?'Hide the translation of Mapudungun lines':'Ocultar la traducción de las líneas en mapudungun',v:'nogloss'},
+    {m:'Afeluwuchi choñchoñ: '+(S.kch!==0?(en?'on':'sí'):'no'),g:en?'A choñchoñ chases you when your review is overdue':'Un choñchoñ te persigue si tienes el repaso atrasado',v:'kch'},
     {m:(en?'Fading glosses: ':'Glosas que se desvanecen: ')+(S.glossFade!==0?(en?'yes':'sí'):'no'),g:en?'A line seen three times stops showing its translation («?» shows it)':'Una línea vista tres veces deja de mostrar su traducción («?» la muestra)',v:'gfade'},
     {m:'Grafemario: '+GRAF_NAME[GRAF],g:en?'Unificado → Azümchefe → Ragileo':'Unificado → Azümchefe → Ragileo',v:'graf'},
     {m:AU.muted?(en?'Music: off':'Música: no'):(en?'Music: on':'Música: sí'),g:en?'Turn the music on or off':'Encender o apagar la música',v:'mus'},
@@ -5449,6 +5451,7 @@ function openCfg(){const en=S.gloss==='en';
     if(v==='hints'){S.hints=!S.hints;S.hintsUser=1;persist();openCfg()}
     else if(v==='lang'){S.gloss=S.gloss==='en'?'es':'en';LANG=S.gloss;persist();openCfg()}
     else if(v==='nogloss'){S.nogloss=S.nogloss?0:1;persist();openCfg()}
+    else if(v==='kch'){S.kch=S.kch===0?1:0;if(!S.kch&&typeof KCH!=='undefined')KCH=null;persist();openCfg()}
     else if(v==='gfade'){S.glossFade=S.glossFade===0?1:0;persist();openCfg()}
     else if(v==='graf'){setGraf({u:'a',a:'r',r:'u'}[GRAF]);openCfg()}
     else if(v==='mus'){toggleMute();openCfg()}
@@ -8370,7 +8373,7 @@ const CAM={x:0,y:0};
 const DYN=new Set(['Ł','@','^','Ñ','D','F','C','K','S','I','X','v','P','m','g','p','k','L','G','B','O','q','Q','N','J','H','E','A','j']);
 const BOB=new Set(['P','m','g','p','k']);
 let BUBR=[];   // bubbles placed this frame: a bubble that would cover another moves up, and at most three show at once
-function bubble(x,y,text){text=GRm(text);if(BUBR.length>=3||(typeof WXS!=='undefined'&&WXS.toast>0&&mode==='map'))return;
+function bubble(x,y,text){text=GRm(text);if(BUBR.length>=3||(typeof KCH_REV!=='undefined'&&KCH_REV)||(typeof WXS!=='undefined'&&WXS.toast>0&&mode==='map'))return;
   ctx.font='bold 13px ui-monospace,Menlo,Consolas,monospace';const w=ctx.measureText(text).width+12,bx=Math.round(x*2-w/2),by0=Math.round(y*2-26);
   let by=by0;const hit=yy=>BUBR.some(r=>bx<r[0]+r[2]+4&&bx+w+4>r[0]&&yy<r[1]+r[3]+2&&yy+26>r[1]);
   for(let k=0;k<4&&hit(by);k++)by-=26;if(hit(by))return;BUBR.push([bx-2,by-2,w+4,24]);
@@ -8605,6 +8608,7 @@ function renderMap(){
   if(CUR==='rupu'){for(let k=0;k<7;k++){const fx=-cx+Math.round(Math.sin(frame/60+k)*6)+6,fy=k*30+((frame/3+k*17)%30)-cy+VY;for(const [rr,al] of [[26,.18],[16,.22],[9,.25]])ell(c,fx,fy,rr,rr*.7,'rgba(200,200,212,'+al+')')}}
   if(M.bg==='forest'){c.fillStyle=awake(M.region)?'rgba(255,240,160,.06)':'rgba(10,30,20,.3)';c.fillRect(0,VY,LW,VH)}
   if(M.bg==='lagoon'){c.fillStyle=S.flags.ngen?'rgba(120,200,255,.08)':'rgba(60,30,90,.22)';c.fillRect(0,VY,LW,VH)}
+  if(typeof kchDraw==='function')kchDraw(c,cx,cy);   // the afeluwuchi choñchoñ flies: drawn above the trees
   atmos(c);
   if(CT)ctLight(c,glows);
   if(typeof ngOverlay==='function')ngOverlay(c,cx,cy);   // Upewtuwün mapu: the grey goes over the light too
@@ -14047,6 +14051,7 @@ Object.assign(KY_WP,{
 {const _eb=endBattle;endBattle=function(how){const sf=B&&B.o&&B.o.sflag;if(how==='win'&&['ky_sb5','ky_sb6','ky_sb7','ky_sb8'].includes(sf)){S.gold+=80;S.items.lawen=(S.items.lawen||0)+2}return _eb.apply(this,arguments)}}
 /* a question with three forms, a wrong form explained and asked again */
 function kyAsk3(prompt,opts,ok,why,done){const h=!!S.hints;const ask=()=>choose(prompt,kyShuf(opts.map(o=>o[0])).map(m=>({m,v:m,g:h?(opts.find(o=>o[0]===m)[S.gloss==='en'?2:1]):''})),v=>{if(v===null)return;
+  try{track('kuyfi',v===ok,prompt,opts.map(o=>o[0]),ok)}catch(e){}   // Dec 18: misses feed the review (afeluwuchi choñchoñ)
   if(v!==ok){sfx('bad');const w=why[v]||why._;return say([N(w[0],w[1])],ask)}sfx('ok');done(v)},true);ask()}
 
 /* ============================================================ WALÜNG I · the harvest ============================================================ */
@@ -20397,7 +20402,7 @@ function kyBuild(q,parts,ans,done){const en=S.gloss==='en',sep=q.join||'',got=[]
   step()}
 /* ---------- 4. a line without gloss, then a question on what it meant ---------- */
 function kyComp(who,m,es,en,q,opts,okv,done){const E=S.gloss==='en';
-  say([L(who,m,'','')],()=>choose({m:'?',es:q[0],en:q[1]},kyShuf(opts.map(o=>({m:E?o[2]:o[1],v:o[0]}))),v=>{const ok=v===okv;sfx(ok?'ok':'bad');
+  say([L(who,m,'','')],()=>choose({m:'?',es:q[0],en:q[1]},kyShuf(opts.map(o=>({m:E?o[2]:o[1],v:o[0]}))),v=>{const ok=v===okv;sfx(ok?'ok':'bad');try{const oo=opts.map(o=>E?o[2]:o[1]),aa=(opts.find(o=>o[0]===okv)||[])[E?2:1];track('kimeltun',ok,{m:m,es:q[0],en:q[1]},oo,aa)}catch(e){}
     say([N(ok?'Eso es.':'No: decía otra cosa.',ok?'That is it.':'No: it said something else.'),L(who,m,es,en)],()=>done(ok))},false))}
 
 /* ---------- 2/4/5. the three teachers ---------- */
@@ -20437,7 +20442,7 @@ function kyTeach(id){const T=KYT_DEF[id],F=S.flags,en=S.gloss==='en';
       kyBuild(b,b.parts,b.ans,(ok,w)=>{if(ok){sfx('ok');i++;return say([L(S.name,w.charAt(0).toUpperCase()+w.slice(1)+'.','','')],nextB)}
         sfx('bad');say([N('Así no: «'+w+'». Prueba otra vez.','Not like that: «'+w+'». Try again.')],nextB)})};
     const spiral=()=>{const P=T.spiral;choose({m:'___',es:P.es,en:P.en},kyShuf(P.o.slice()).map(o=>({m:o,v:o})),v=>{if(!v)return spiral();
-      if(v!==P.a){sfx('bad');return say([N(P.why[0]+' Otra vez.',P.why[1]+' Again.')],spiral)}
+      try{track('kimeltun',v===P.a,{m:'___',es:P.es,en:P.en},P.o,P.a)}catch(e){}if(v!==P.a){sfx('bad');return say([N(P.why[0]+' Otra vez.',P.why[1]+' Again.')],spiral)}
       F[id+'_done']=1;S.gold+=30;S.items.lawen=(S.items.lawen||0)+1;persist();sfx('lvl');
       const th=T.thanks.m.includes('%N')?L(T.who,T.thanks.m.replace('%N',nm()),T.thanks.es.replace('%N',nm()),T.thanks.en.replace('%N',nm())):T.thanks;
       say([praise(),th,N('Te da un lawen y '+numP(30)+' ngülliw.',(T.fem?'She':'He')+' gives you a lawen and '+numP(30)+' ngülliw.')])},false)};
@@ -20453,6 +20458,126 @@ function kyTeach(id){const T=KYT_DEF[id],F=S.flags,en=S.gloss==='en';
   add('kyt_walung','En Kachilla mapu, un kona busca algo y no sabe dónde está.','In Kachilla mapu, a kona is looking for something and does not know where it is.');
   add('kyt_rimu','En el lof de Rimü, una ñuke teje junto a quien canta.','In the Rimü lof, a ñuke weaves beside someone singing.');
   return ls}}
+
+/* ============================================================
+   KUYFI MAPU: THE AFELUWUCHI CHOÑCHOÑ (Dec 18, Brandon: "as part of the mapudungun learning, they need to review. Put in the afeluwuchi chonchon like in kewun")
+   Ported from Kewün Newen's src/kch.js: the same art (Brandon's face) and the same lines, which Brandon already approved there.
+   When the last finished Wiñochillkatun is more than 3 days old and there is something to review (3 missed questions,
+   or 10 things learned in Kuyfi), it appears on outdoor maps, follows you, and if it reaches you it asks for a review.
+   A wrong answer makes it weep and the same question comes again. Finish the review and it says goodbye and fades.
+   The review (Wiñochillkatun) now asks about Kuyfi Mapu: first what you missed, then the stones you have opened,
+   the season teachers you have finished, and short Mapudungun lines you have heard at least twice ("what does it mean?").
+   No new Mapudungun here: every line comes from Kewün (approved) or from the game's existing text.
+   ============================================================ */
+const KCH_IMG=new Image();KCH_IMG.src='data:image/webp;base64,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';
+const KCH_CRYIMG=new Image();KCH_CRYIMG.src='data:image/webp;base64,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';
+const KCH_DAYS=3,KCH_MIN=3,KCH_SPD=.55;     // speed in pixels a frame: the player walks faster
+let KCH=null,KCH_TOLD=false,KCH_REV=false,KCH_CRY=0;   // KCH_REV: a review is running while it is here; KCH_CRY: frames left crying
+function kchOn(){return S&&S.kch!==0}
+function kchDue(){if(!S||!kchOn())return false;if(!S.lastRev){S.lastRev=Date.now();persist();return false}
+  if(Date.now()-S.lastRev<=KCH_DAYS*864e5)return false;
+  return missList().length>=KCH_MIN||kyRevLearned()>=KCH_LEARN}   // Kuyfi: also due when enough has been learned to review
+function kchOutdoor(){return M&&!M.interior&&!M.indoor&&!M.dungeon&&!M.under&&!M.boss&&!/^cave/.test(M.bg||'')&&!(typeof KYARR!=='undefined'&&KYARR&&KYARR.on)}
+function kchSpawn(){   // enters from the map edge farthest from the player
+  const W=M.w*T,H=M.h*T,px=P.x*T+8,py=P.y*T+8,c=[[8,py],[W-8,py],[px,8],[px,H-8]];
+  c.sort((a,b)=>Math.hypot(b[0]-px,b[1]-py)-Math.hypot(a[0]-px,a[1]-py));KCH={x:c[0][0],y:c[0][1],map:CUR,wait:90,t:0}}
+const KCH_FADE=150;   // frames of the mysterious fade
+let KCH_BYE=false;   // set when a review ends while it was chasing you: it says goodbye on the map
+function kchStep(){
+  if(KCH&&KCH.fade){if(--KCH.fade<=0)KCH=null;return}   // fading out after the goodbye
+  if(KCH_BYE&&mode==='map'&&!active){KCH_BYE=false;sfx('ok');
+    say([L('Afeluwuchi choñchoñ','Tutelu llemay! Kümey tami pin. Pewayu!','¡Bien hecho! Contestaste bien. ¡Hasta la próxima!','Well done! You answered well. See you next time!')],
+      ()=>{if(KCH){KCH.fade=KCH_FADE;sfx('lvl')}});return}
+  if(KCH&&KCH.bye)return;   // waiting to say goodbye
+  if(!kchDue()){   // Dec 9: no longer due (words answered well elsewhere, a review from the book...): it fades away instead of vanishing
+    if(KCH&&KCH.map===CUR&&mode==='map'&&kchOutdoor()){if(!active){KCH.fade=KCH_FADE;KCH.bye=1;sfx('lvl')}}else if(KCH&&(KCH.map!==CUR||!kchOutdoor()))KCH=null;
+    return}
+  if(mode!=='map'||!kchOutdoor())return;
+  if(!KCH||KCH.map!==CUR)kchSpawn();
+  if(active)return;
+  if(!KCH_TOLD){KCH_TOLD=true;sfx('lvl');
+    say([L('Afeluwuchi choñchoñ','Tue… tue… Ngoymalerpufimi tami pu nemül.','«Tue… tue…» Estás olvidando tus palabras.','"Tue… tue…" You are forgetting your words.'),
+      L('Afeluwuchi choñchoñ','Tüfachi awkantun dewmafiñ tami kimafiel ta mapudungun.','Hice este juego para que aprendieras mapudungun.','I made this game so that you would learn Mapudungun.'),
+      N('Un choñchoñ te sigue: viene por las palabras que no has repasado. Si te alcanza, ¡repaso! Puedes repasar antes desde el menú (Kimeltun → Wiñochillkatun).',
+        'A choñchoñ is following you: it has come for the words you have not reviewed. If it catches you, review time! You can review first from the menu (Kimeltun → Wiñochillkatun).')]);return}
+  if(KCH_REV)return;
+  if(KCH.wait>0){KCH.wait--;return}
+  KCH.t++;const px=P.fx*T+8,py=P.fy*T+4,dx=px-KCH.x,dy=py-KCH.y,d=Math.hypot(dx,dy);
+  if(d>1){KCH.x+=dx/d*KCH_SPD;KCH.y+=dy/d*KCH_SPD}
+  if(d<10&&!P.moving&&(typeof grace==='undefined'||grace<=0)){KCH.wait=240;sfx('bad');
+    say([L('Afeluwuchi choñchoñ','Dipapeeyu. Leftripalmi inaltumekeaeyu kom tami mongen mew.','Te alcancé. Si huyes, te seguiré el resto de tu vida.','I caught you. If you run away, I will follow you for the rest of your life.'),
+      N('¡Te alcanzó el afeluwuchi choñchoñ! Repasa tus palabras y se irá volando.','The afeluwuchi choñchoñ caught you! Review your words and it will fly away.')],()=>practice(()=>{}))}}
+/* a wrong answer while it is here: it weeps, and the same question comes again */
+function kchCry(answer,again){KCH_CRY=200;sfx('bad');
+  say([L('Afeluwuchi choñchoñ','Fey no tati. Küme llowdungunolmi, aflayay chumkawnorume tañi ngümangümael. Ka kiñe femayu.','Eso no es. Si no contestas bien, mi llanto no tendrá fin. Hagámoslo otra vez.','That is not it. If you do not answer well, my weeping will never end. Let us do it again.'),
+    (mt=>N(mt[0],mt[1]))(missTell('kch:'+answer,answer,typeof OPT_EN!=='undefined'&&OPT_EN[answer]||answer))],again)}
+function kchDraw(c,cx,cy){
+  if(!KCH||KCH.map!==CUR||!kchOutdoor()||!KCH_IMG.complete)return;
+  const bob=Math.sin(frame/(KCH_CRY>0?4:9))*2,flap=(frame>>3)&1,w=58,h=Math.round(58*47/82)-(flap?2:0);
+  c.save();c.globalAlpha=.35*(KCH.fade?KCH.fade/KCH_FADE:1);c.fillStyle='#000';c.beginPath();c.ellipse(Math.round(KCH.x-cx),Math.round(KCH.y-cy+VY+16),10,3,0,0,7);c.fill();c.restore();
+  const img=KCH_CRY>0&&KCH_CRYIMG.complete?KCH_CRYIMG:KCH_IMG;if(KCH_CRY>0)KCH_CRY--;
+  const up=(KCH_REV||KCH.bye)?Math.min(48,Math.max(0,KCH.y-cy+VY-h/2-VY-6)):0;   // during the review it hovers above you, clear of the text box
+  const X0=Math.round(KCH.x-cx-w/2),Y0=Math.round(KCH.y-cy+VY-h/2+bob-up);
+  if(KCH.fade){   // mysterious fade: it flickers, drifts up and thins into sparkles
+    const k=KCH.fade/KCH_FADE,a=Math.pow(k,1.4)*(.7+.3*Math.sin(frame*.9)),rise=(1-k)*14;
+    c.save();c.globalAlpha=Math.max(0,a);c.drawImage(img,X0+Math.round(Math.sin(frame*.5)*(1-k)*3),Math.round(Y0-rise),w,h);c.restore();
+    c.save();c.fillStyle='#e8f4ff';
+    for(let i=0;i<16;i++){const s=(i*97+frame*3)%60,px=X0+w/2+Math.sin(i*2.3+frame*.07)*(10+(1-k)*26),py=Y0+h/2-rise-s*(1-k)*.9;
+      const g=Math.max(0,Math.min(1,(1-k)*k*3.2))*((i+frame>>2)&1?1:.5),X=Math.round(px),Y=Math.round(py);
+      c.globalAlpha=g;c.fillRect(X-1,Y,3,1);c.fillRect(X,Y-1,1,3);c.globalAlpha=g*.35;c.fillRect(X-2,Y-2,5,5)}
+    c.restore();return}
+  c.drawImage(img,X0,Y0,w,h);
+  if(!KCH_REV&&!KCH.bye&&(frame%200)<70)bubble(KCH.x-cx,KCH.y-cy+VY-h/2-4,'Tue… tue…')}
+
+const KCH_LEARN=10;
+if(typeof missTell!=='function'){var MISSN={};var missStart=s=>String(s).split(/\s+/)[0].slice(0,2)+'…';
+  var missTell=function(key,ans,ansEn){const k=String(key);MISSN[k]=(MISSN[k]||0)+1;const ae=ansEn||ans;
+    if(MISSN[k]<2)return ['Pista: empieza con «'+missStart(ans)+'».','Hint: it starts with "'+missStart(ae)+'".'];
+    return ['La respuesta era: '+ans+'.','The answer was: '+ae+'.']}}
+/* what Kuyfi has taught so far, as review questions */
+const KY_STK=['ke','yu','ke2','pe','in','nge','me','rke','a'];
+function kyRevSh(o){const a=o.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function kyRevPool(){const P=[],F=S.flags||{},en=S.gloss==='en';
+  try{for(const id in MAPS){const st=MAPS[id].stones;if(!st||!(F['pz:'+id]||F['pz:'+id+':st']))continue;
+    for(const key of new Set(Object.values(st))){const s=STONES[key];if(!s||!KY_STK.includes(key))continue;for(const q of s.qs)P.push({q:q.q,o:kyRevSh(q.o),a:q.a,src:'kura'})}}}catch(e){}
+  try{if(typeof KYT_DEF!=='undefined')for(const k in KYT_DEF){if(!F[k+'_done'])continue;const T=KYT_DEF[k],C=T.comp,o=C[4].map(x=>en?x[2]:x[1]),a=(C[4].find(x=>x[0]===C[5])||[])[en?2:1];
+    P.push({q:{m:C[0],es:C[3][0],en:C[3][1]},o:kyRevSh(o),a,src:'kimeltun'});P.push({q:{m:'___',es:T.spiral.es,en:T.spiral.en},o:kyRevSh(T.spiral.o),a:T.spiral.a,src:'kimeltun'})}}catch(e){}
+  try{const G=S.seenG||{},ks=Object.keys(G).filter(k=>(S.seenL&&S.seenL[k]||0)>=2);
+    const gl=k=>{const g=G[k];return (en?g[1]:g[0])||''};
+    for(const k of ks){const right=gl(k);if(!right)continue;const others=kyRevSh(ks.filter(x=>x!==k&&gl(x)&&gl(x)!==right)).slice(0,2).map(gl);if(others.length<2)continue;
+      P.push({q:{m:k,es:'¿Qué quiere decir?',en:'What does it mean?'},o:kyRevSh([right].concat(others)),a:right,src:'dungun'})}}catch(e){}
+  return P}
+function kyRevLearned(){return kyRevPool().length}
+/* the lines you hear: keep each short Mapudungun line's gloss, so the review can ask what it means (ui.js counts S.seenL) */
+{const _say=say;say=function(lines,cb){try{if(S&&Array.isArray(lines)){S.seenG=S.seenG||{};const n=Object.keys(S.seenG).length;
+  for(const l of lines){if(!l||!l.m||!l.who||!l.es||S.seenG[l.m])continue;const w=String(l.m).trim().split(/\s+/).length;
+    if(w<2||w>7||/[_⧉«]|___/.test(l.m)||n>=600)continue;S.seenG[l.m]=[String(l.es).replace(/^[«"]|[»"]$/g,''),String(l.en||'').replace(/^[«"]|[»"]$/g,'')]}}}catch(e){}
+  return _say.apply(this,arguments)}}
+/* Wiñochillkatun for Kuyfi: what you missed first, then what Kuyfi has taught you (Kewün's general pool only if Kuyfi's is still thin) */
+function practice(back){
+  const ms=missList();const qs=[];
+  if(typeof KCH!=='undefined')KCH_REV=!!KCH;
+  for(const m of ms){if(qs.length>=5)break;if(!m.q.m||m.q.m[0]!=='⧉')qs.push({q:m.q,o:m.o,a:m.a,from:'miss'})}
+  const pool=kyRevPool();const kq=_qkey;
+  while(qs.length<9&&pool.length){const p=pool.splice(rnd(pool.length),1)[0];if(!qs.some(x=>kq(x.q)===kq(p.q)))qs.push(p)}
+  if(qs.length<6){const lp=typeof lanPool==='function'?lanPool():[];while(qs.length<8&&lp.length){const p=lp.splice(rnd(lp.length),1)[0];if(!qs.some(x=>kq(x.q)===kq(p.q)))qs.push(p)}}
+  const bl=BUILDERS.filter(b=>/^(küdawimi|amulayan|amukeymi|iyalaiñ)$/.test(b.target));if(!bl.length)bl.push(...BUILDERS);qs.splice(rnd(qs.length+1),0,{b:bl.splice(rnd(bl.length),1)[0]});
+  let ok=0;
+  say([L('','Wiñochillkatun',ms.length?'Repaso: primero lo que te ha costado ('+ms.length+' pendientes), después lo que has aprendido en Kuyfi Mapu.':'Repaso de lo que has aprendido en tu viaje.',ms.length?'Review: first what has been hard for you ('+ms.length+' pending), then what you have learned in Kuyfi Mapu.':'A review of what you have learned on your journey.')],()=>ask(0));
+  function ask(i){
+    if(i>=qs.length){const n=qs.length;S.xp+=ok;S.lastRev=Date.now();if(typeof KCH!=='undefined'){if(KCH&&KCH.map===CUR){KCH_BYE=true;KCH.bye=1}else KCH=null;KCH_REV=false}persist();
+      return say([N(ok+'/'+n+' · +'+ok+' kimün.',ok+'/'+n+' · +'+ok+' kimün.'),L('',ok>=n-1?'Kümey!':'Kimnierpuken!',ok>=n-1?'¡Muy bien!':'¡Voy aprendiendo!',ok>=n-1?'Very good!':'I am learning!')],()=>{if(S.xp>=xpNeed())levelUpCheck();else back&&back()})}
+    const Q=qs[i];
+    if(Q.b)return buildVerb(Q.b,(good,got)=>{if(good){ok++;sfx('ok');say([L('','Kümey!',Q.b.target,Q.b.target)],()=>ask(i+1))}else if(KCH_REV)kchCry(Q.b.target,()=>ask(i));else{sfx('bad');say([N('Armaste «'+got+'». Era: '+Q.b.target+'.','You built "'+got+'". It was: '+Q.b.target+'.')],()=>ask(i+1))}});
+    const opts=kyRevSh(Q.o).map(o=>({m:o,v:o}));
+    choose(Object.assign({},Q.q,{es:'('+(i+1)+'/'+qs.length+') '+(Q.q.es||''),en:'('+(i+1)+'/'+qs.length+') '+(Q.q.en||'')}),opts,v=>{
+      const good=v===Q.a;track('wiñochillkatun',good,Q.q,Q.o,Q.a);
+      if(good){ok++;sfx('ok');ask(i+1)}else if(KCH_REV)kchCry(Q.a,()=>ask(i));else{sfx('bad');say([N('Era: '+Q.a+'.','It was: '+(OPT_EN[Q.a]||Q.a)+'.')],()=>ask(i+1))}},false,true)}
+}
+/* master copy: make the review overdue at once, with a few Kuyfi stone questions as "missed" */
+function mKchTest(){S.lastRev=Date.now()-4*864e5;S.kch=1;S.miss=S.miss||{};let n=0;
+  for(const key of KY_STK){const st=STONES[key];if(!st)continue;for(const q of st.qs){if(n>=4)break;S.miss['kchtest'+n]={q:q.q,o:q.o.slice(),a:q.a,n:2,t:'prueba',last:Date.now()};n++}}
+  KCH=null;KCH_TOLD=false;KCH_BYE=false;persist()}
 
 /* ============================================================
    The master copy's list (Dec 12): everything built has a checkpoint, and Kuyfi's are all together.

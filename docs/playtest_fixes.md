@@ -163,3 +163,10 @@ Brandon: "all party members should have turns which the player can control. Each
 
 ## Dec 18: Spanish conversations to turn into Mapudungun (Coding hub job «kuyfi-convos»)
 - 76 lines in 44 conversations, across every area (Pukem I and II, Pewün and the trafkintu, Walüng, Rimü and Pewen mawida, the stolen day, the sea, the secrets, the finale), that are still spoken in Spanish/English. They are listed in docs/convo_items_kuyfi.json. Brandon writes the Mapudungun in the hub; a task turns each into a Mapudungun line with the old text as its gloss.
+
+## Dec 18: the afeluwuchi choñchoñ (src/kuykch.js), ported from Kewün Newen
+- Same art (Brandon's face) and the same Mapudungun lines as in Kewün (already approved there); nothing new to review.
+- Comes on outdoor maps when the last finished Wiñochillkatun is more than 3 days old and there is something to review (3 missed questions, or 10 things learned in Kuyfi). It follows you; if it reaches you, review. A wrong answer: it weeps, gives a hint, and the same question comes again. Finish and it says goodbye and fades. Settings: «Afeluwuchi choñchoñ: sí/no».
+- Wiñochillkatun now reviews Kuyfi itself: missed questions first, then the stones you have opened, the season teachers you have finished, and short Mapudungun lines you have heard at least twice («¿Qué quiere decir?»), plus one word to build. Kewün's question pool is only used if Kuyfi's is still thin.
+- Misses now also come from Kuyfi's three-option questions (kyAsk3) and the season teachers.
+- Master menu: «Llamar al afeluwuchi choñchoñ (prueba)».

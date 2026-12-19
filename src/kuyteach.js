@@ -22,7 +22,7 @@ function kyBuild(q,parts,ans,done){const en=S.gloss==='en',sep=q.join||'',got=[]
   step()}
 /* ---------- 4. a line without gloss, then a question on what it meant ---------- */
 function kyComp(who,m,es,en,q,opts,okv,done){const E=S.gloss==='en';
-  say([L(who,m,'','')],()=>choose({m:'?',es:q[0],en:q[1]},kyShuf(opts.map(o=>({m:E?o[2]:o[1],v:o[0]}))),v=>{const ok=v===okv;sfx(ok?'ok':'bad');
+  say([L(who,m,'','')],()=>choose({m:'?',es:q[0],en:q[1]},kyShuf(opts.map(o=>({m:E?o[2]:o[1],v:o[0]}))),v=>{const ok=v===okv;sfx(ok?'ok':'bad');try{const oo=opts.map(o=>E?o[2]:o[1]),aa=(opts.find(o=>o[0]===okv)||[])[E?2:1];track('kimeltun',ok,{m:m,es:q[0],en:q[1]},oo,aa)}catch(e){}
     say([N(ok?'Eso es.':'No: decía otra cosa.',ok?'That is it.':'No: it said something else.'),L(who,m,es,en)],()=>done(ok))},false))}
 
 /* ---------- 2/4/5. the three teachers ---------- */
@@ -62,7 +62,7 @@ function kyTeach(id){const T=KYT_DEF[id],F=S.flags,en=S.gloss==='en';
       kyBuild(b,b.parts,b.ans,(ok,w)=>{if(ok){sfx('ok');i++;return say([L(S.name,w.charAt(0).toUpperCase()+w.slice(1)+'.','','')],nextB)}
         sfx('bad');say([N('Así no: «'+w+'». Prueba otra vez.','Not like that: «'+w+'». Try again.')],nextB)})};
     const spiral=()=>{const P=T.spiral;choose({m:'___',es:P.es,en:P.en},kyShuf(P.o.slice()).map(o=>({m:o,v:o})),v=>{if(!v)return spiral();
-      if(v!==P.a){sfx('bad');return say([N(P.why[0]+' Otra vez.',P.why[1]+' Again.')],spiral)}
+      try{track('kimeltun',v===P.a,{m:'___',es:P.es,en:P.en},P.o,P.a)}catch(e){}if(v!==P.a){sfx('bad');return say([N(P.why[0]+' Otra vez.',P.why[1]+' Again.')],spiral)}
       F[id+'_done']=1;S.gold+=30;S.items.lawen=(S.items.lawen||0)+1;persist();sfx('lvl');
       const th=T.thanks.m.includes('%N')?L(T.who,T.thanks.m.replace('%N',nm()),T.thanks.es.replace('%N',nm()),T.thanks.en.replace('%N',nm())):T.thanks;
       say([praise(),th,N('Te da un lawen y '+numP(30)+' ngülliw.',(T.fem?'She':'He')+' gives you a lawen and '+numP(30)+' ngülliw.')])},false)};

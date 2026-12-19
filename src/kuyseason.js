@@ -86,6 +86,7 @@ Object.assign(KY_WP,{
 {const _eb=endBattle;endBattle=function(how){const sf=B&&B.o&&B.o.sflag;if(how==='win'&&['ky_sb5','ky_sb6','ky_sb7','ky_sb8'].includes(sf)){S.gold+=80;S.items.lawen=(S.items.lawen||0)+2}return _eb.apply(this,arguments)}}
 /* a question with three forms, a wrong form explained and asked again */
 function kyAsk3(prompt,opts,ok,why,done){const h=!!S.hints;const ask=()=>choose(prompt,kyShuf(opts.map(o=>o[0])).map(m=>({m,v:m,g:h?(opts.find(o=>o[0]===m)[S.gloss==='en'?2:1]):''})),v=>{if(v===null)return;
+  try{track('kuyfi',v===ok,prompt,opts.map(o=>o[0]),ok)}catch(e){}   // Dec 18: misses feed the review (afeluwuchi choñchoñ)
   if(v!==ok){sfx('bad');const w=why[v]||why._;return say([N(w[0],w[1])],ask)}sfx('ok');done(v)},true);ask()}
 
 /* ============================================================ WALÜNG I · the harvest ============================================================ */

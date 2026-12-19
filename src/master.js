@@ -147,6 +147,7 @@ function mMenu(){
     {m:en?'Start from a region':'Empezar desde una región',v:'chk'},
     {m:en?'Go to a map':'Ir a un mapa',v:'map'},
     {m:en?'Heal fully':'Sanar todo',v:'heal'},
+    {m:en?'Call the afeluwuchi choñchoñ (test)':'Llamar al afeluwuchi choñchoñ (prueba)',v:'kch'},
     {m:'+100 ngülliw',v:'gold'},
     {m:en?'Learn every word':'Aprender todas las palabras',g:en?'All verb roots, for testing any fight':'Todas las raíces verbales, para probar cualquier pelea',v:'roots'},
     {m:'Lawentuwün',g:en?'Learn the self-heal word (resets its uses)':'Aprender la palabra de autocuración (reinicia sus usos)',v:'laww'},
@@ -163,6 +164,7 @@ function mMenu(){
     if(v==='chk')return mCheckpoints(mMenu);
     if(v==='map')return choose({es:'¿A qué mapa?',en:'Which map?'},Object.keys(MAPS).filter(k=>typeof KYA_ERAS==='undefined'||KYA_ERAS.some(e=>e.reg.includes(MAPS[k].region))).map(k=>({m:MAPS[k].name,g:k,v:k})).concat([{m:en?'Back':'Volver',v:'x'}]),k=>{
       if(!k||k==='x')return mMenu();const m=MAPS[k];sfx('cast');loadMap(k,Math.floor(m.w/2),Math.floor(m.h/2))},true);
+    if(v==='kch'){if(typeof mKchTest==='function')mKchTest();return}
     if(v==='heal'){S.hp=maxHP();S.sp=SPMAX;S.curse=0;sfx('heal');persist();return mMenu()}
     if(v==='gold'){S.gold+=100;sfx('pick');persist();return mMenu()}
     if(v==='laww'){S.flags.lawW=1;S.lawuses=0;sfx('lvl');persist();return mMenu()}

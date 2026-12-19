@@ -116,7 +116,7 @@ const CAM={x:0,y:0};
 const DYN=new Set(['Ł','@','^','Ñ','D','F','C','K','S','I','X','v','P','m','g','p','k','L','G','B','O','q','Q','N','J','H','E','A','j']);
 const BOB=new Set(['P','m','g','p','k']);
 let BUBR=[];   // bubbles placed this frame: a bubble that would cover another moves up, and at most three show at once
-function bubble(x,y,text){text=GRm(text);if(BUBR.length>=3||(typeof WXS!=='undefined'&&WXS.toast>0&&mode==='map'))return;
+function bubble(x,y,text){text=GRm(text);if(BUBR.length>=3||(typeof KCH_REV!=='undefined'&&KCH_REV)||(typeof WXS!=='undefined'&&WXS.toast>0&&mode==='map'))return;
   ctx.font='bold 13px ui-monospace,Menlo,Consolas,monospace';const w=ctx.measureText(text).width+12,bx=Math.round(x*2-w/2),by0=Math.round(y*2-26);
   let by=by0;const hit=yy=>BUBR.some(r=>bx<r[0]+r[2]+4&&bx+w+4>r[0]&&yy<r[1]+r[3]+2&&yy+26>r[1]);
   for(let k=0;k<4&&hit(by);k++)by-=26;if(hit(by))return;BUBR.push([bx-2,by-2,w+4,24]);
@@ -351,6 +351,7 @@ function renderMap(){
   if(CUR==='rupu'){for(let k=0;k<7;k++){const fx=-cx+Math.round(Math.sin(frame/60+k)*6)+6,fy=k*30+((frame/3+k*17)%30)-cy+VY;for(const [rr,al] of [[26,.18],[16,.22],[9,.25]])ell(c,fx,fy,rr,rr*.7,'rgba(200,200,212,'+al+')')}}
   if(M.bg==='forest'){c.fillStyle=awake(M.region)?'rgba(255,240,160,.06)':'rgba(10,30,20,.3)';c.fillRect(0,VY,LW,VH)}
   if(M.bg==='lagoon'){c.fillStyle=S.flags.ngen?'rgba(120,200,255,.08)':'rgba(60,30,90,.22)';c.fillRect(0,VY,LW,VH)}
+  if(typeof kchDraw==='function')kchDraw(c,cx,cy);   // the afeluwuchi choñchoñ flies: drawn above the trees
   atmos(c);
   if(CT)ctLight(c,glows);
   if(typeof ngOverlay==='function')ngOverlay(c,cx,cy);   // Upewtuwün mapu: the grey goes over the light too
