@@ -10,7 +10,7 @@
      the ox on the islet and the mouth of the cave; Rayen's seed (she teaches Amulepe when she plants) and her ox ("amupe")
    - secrets: a riddle nook in the wet forest, the chest behind the alders, the weather stone of the fields, a buried plough blade,
      and three mud eyes that wake Fütra kuchifilu in the mud pit of the wet forest
-   - in battle: a new top menu, "-pe · Mawün", where the weather is called down (1 newen, three turns)
+   - in battle: a new top menu, "-pe · Mütrümün", where the weather is called down (1 newen, three turns)
    After Mangiñ the river falls to its bed, and in the bed lies a carved stone with a whirl in it: src/kuyoath.js.
    ============================================================ */
 WXT.pewun=[['mawun',5],['tromu',3],['antu',2]];
@@ -33,7 +33,7 @@ Object.assign(KY_HABIT,{mangin:{r:'tripa',pre:'Mawün mew ',es:'Con la lluvia su
   fkuchifilu:{r:'umawtu',pre:'Fotra mew ',es:'En el barro suele dormir.',en:'It usually sleeps in the mud.'}});
 const KY_FIRE=['ayling','kutral','trufkenw','trufken','lupumfe'],KY_COLD=['pire','trangli','piretrewa','pirepiru','ftrangli'];
 
-/* ---------- the weather words in battle: "-pe · Mawün" ---------- */
+/* ---------- the weather words in battle: "-pe · Mütrümün" ---------- */
 const KY_WX={mawun:{m:'mawün',f:['mawünpe','mawüny','mawünlay'],k:'mawun',es:'que llueva: tu newen sube cada turno; el fuego pega menos',en:'let it rain: your newen rises each turn; fire hits softer'},
   pire:{m:'pire',f:['pirepe','pirey','pirelay'],k:'pire',es:'que nieve: los wekufü a veces no actúan; los del frío pegan más',en:'let it snow: the wekufü sometimes do not act; the cold ones hit harder'},
   kuruftu:{m:'kürüftu',f:['kürüftupe','kürüftuy','kürüftulay'],k:'kuruf',es:'que sople el viento: se ve lo escondido; se acaba la guardia',en:'let the wind blow: the hidden shows; guards drop'},
@@ -42,7 +42,7 @@ const KY_WX={mawun:{m:'mawün',f:['mawünpe','mawüny','mawünlay'],k:'mawun',es
   amule:{m:'amule',f:['amulepe','amuley','amulay'],k:'amule',es:'que siga: el clima de ahora dura tres turnos más',en:'may it go on: the weather now lasts three more turns'}};
 const KY_WXNAME={mawun:['lluvia','rain'],pire:['nieve','snow'],kuruf:['viento','wind'],antu:['sol','sun'],nomawun:['sin lluvia','no rain']};
 {const _mo=kyMenuOpts;kyMenuOpts=function(en){const o=_mo.apply(this,arguments);const F=S.flags||{};
-  if(F.ky_pe&&F.ky_open)o.push({m:'-pe · Mawün',g:(S.sp||0)<1?(en?'needs 1 newen':'necesita 1 newen'):(en?'call the weather · 1 newen':'llama al clima · 1 newen'),v:'kype',dis:(S.sp||0)<1});
+  if(F.ky_pe&&F.ky_open)o.push({m:'-pe · Mütrümün',g:(S.sp||0)<1?(en?'needs 1 newen':'necesita 1 newen'):(en?'the calls: call the weather · 1 newen':'llamados: llama al clima · 1 newen'),v:'kype',dis:(S.sp||0)<1});
   return o}}
 {const _mp=kyMenuPick;kyMenuPick=function(v){if(v==='kype'){kyPickWx();return true}return _mp.apply(this,arguments)}}
 function kyPickWx(){const en=S.gloss==='en',F=S.flags,ks=Object.keys(KY_WX).filter(k=>k!=='amule'||F.ky_amulepe);
@@ -104,7 +104,7 @@ function kvAntunaoTalk(){const F=S.flags;
       F.ky_pe=1;persist();sfx('lvl');
       say([praise(),L('Antünao','Fey ta. Mawünpe, pirepe, kürüftupe, antüpe. Ka mawünkilpe.','Eso es. Que llueva, que nieve, que sople, que salga el sol. Y que no llueva.','That is it. Let it rain, let it snow, let it blow, let the sun shine. And let it not rain.'),
         N('«-pe es pedir que algo pase, a algo que no eres tú ni yo: al cielo, al río, a otro. Para que no pase, -kil- antes de -pe.»','"-pe is asking that something happen, of something that is not you or me: the sky, the river, someone else. For it not to happen, -kil- goes before -pe."'),
-        N('Desde ahora, en las peleas, en «Newen» está «-pe · Mawün»: Liwen llama el clima (y tú también, cuando peleas solo) por un newen, y dura tres turnos.','From now on, in battle, «-pe · Mawün» is in «Newen»: Liwen calls the weather (and so do you, when you fight alone) for one newen, and it lasts three turns.'),
+        N('Desde ahora, en las peleas, en «Newen» está «-pe · Mütrümün», los llamados: con -pe, Liwen llama el clima (y tú también, cuando peleas solo) por un newen; golpea a todos los wekufü y dura tres turnos. No es solo la lluvia: también la nieve, el viento, el sol...','From now on, in battle, «-pe · Mütrümün», the calls, is in «Newen»: with -pe, Liwen calls the weather (and so do you, when you fight alone) for one newen; it strikes all the wekufü and lasts three turns. Not only the rain: the snow, the wind, the sun too...'),
         L('Antünao','Leufü mew müley kiñe kura. Fey mew mawünkilpe pimi: ko ñamayay.','En el río hay una piedra. Ahí di «que no llueva»: el agua bajará.','In the river there is a stone. There say "let it not rain": the water will go down.')])},true);
     return say([L('Antünao','Mari mari. Iñche Antünao. Mawün ñi dungu kimken.','Buenas. Soy Antünao. Sé las palabras de la lluvia.','Hello. I am Antünao. I know the words of the rain.'),
       N('Un viejo con un bastón, los pies en el barro, mirando el cielo gris como quien mira a un pariente. «Al sembrar, los viejos le hablaban al cielo. ¿Cómo se pide «que llueva»?»','An old man with a staff, his feet in the mud, looking at the grey sky the way one looks at a relative. "When sowing, the old ones spoke to the sky. How do you ask "let it rain"?"')],ask)}
@@ -240,7 +240,7 @@ setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
   const i=MCHK.findIndex(c=>c.m==='Kuyfi · Pukem II · Trufken')+1;
   MCHK.splice(i,0,{m:'Kuyfi · Pewün I · campos',es:'Tras la Ceniza: la primavera; los campos al sur de la llanura, Antünao y Rayen',en:'After the Ash: spring; the fields south of the plain, Antünao and Rayen',lvl:12,at:['kv_kellu',16,2],set:['intro','pentu','kyarc2','kywlof','kymakun','kytruf','kypewun']},
     {m:'Kuyfi · Pewün I · río bajo',es:'El río ya bajó: vados, semilla, buey, la boca de la cueva',en:'The river is down: fords, seed, ox, the cave mouth',lvl:13,at:['kv_leufu',2,7],set:['intro','pentu','kyarc2','kywlof','kymakun','kytruf','kypewun','kvlow']},
-    {m:'Kuyfi · Pewün I · Mangiñ',es:'Prueba: la Crecida, con «-pe · Mawün»',en:'Test: the Flood, with "-pe · Mawün"',lvl:14,at:['kv_den',8,9],set:['intro','pentu','kyarc2','kywlof','kymakun','kytruf','kypewun','kvlow'],fight:['mangin']})},0);
+    {m:'Kuyfi · Pewün I · Mangiñ',es:'Prueba: la Crecida, con «-pe · Mütrümün»',en:'Test: the Flood, with "-pe · Mütrümün"',lvl:14,at:['kv_den',8,9],set:['intro','pentu','kyarc2','kywlof','kymakun','kytruf','kypewun','kvlow'],fight:['mangin']})},0);
 /* the trutruka, freed from Mangiñ: once per fight, the song's long call makes every wekufü lose a turn */
 Object.assign(KY_INST.find(I=>I.k==='trutruka'),{es:'la trutruka',en:'the trutruka',fx:['la trutruka llama largo: una vez por pelea, todos los wekufü pierden un turno','the trutruka calls long: once per fight, every wekufü loses a turn']});
 {const _ks=kySong;kySong=function(fx,fxe,al,pt){_ks.apply(this,arguments);if(kyHas('trutruka')&&B&&!B.truUsed){B.truUsed=1;for(const e of al)if(e.hp>0)e.sl=Math.max(e.sl||0,1);

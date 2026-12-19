@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='a3a8eba-202612181857';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='2bf0134-202612181859';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -13251,7 +13251,7 @@ const KYLG={"idle":["data:image/webp;base64,UklGRhwjAABXRUJQVlA4TA8jAAAvXMAdEFUH
      the ox on the islet and the mouth of the cave; Rayen's seed (she teaches Amulepe when she plants) and her ox ("amupe")
    - secrets: a riddle nook in the wet forest, the chest behind the alders, the weather stone of the fields, a buried plough blade,
      and three mud eyes that wake Fütra kuchifilu in the mud pit of the wet forest
-   - in battle: a new top menu, "-pe · Mawün", where the weather is called down (1 newen, three turns)
+   - in battle: a new top menu, "-pe · Mütrümün", where the weather is called down (1 newen, three turns)
    After Mangiñ the river falls to its bed, and in the bed lies a carved stone with a whirl in it: src/kuyoath.js.
    ============================================================ */
 WXT.pewun=[['mawun',5],['tromu',3],['antu',2]];
@@ -13274,7 +13274,7 @@ Object.assign(KY_HABIT,{mangin:{r:'tripa',pre:'Mawün mew ',es:'Con la lluvia su
   fkuchifilu:{r:'umawtu',pre:'Fotra mew ',es:'En el barro suele dormir.',en:'It usually sleeps in the mud.'}});
 const KY_FIRE=['ayling','kutral','trufkenw','trufken','lupumfe'],KY_COLD=['pire','trangli','piretrewa','pirepiru','ftrangli'];
 
-/* ---------- the weather words in battle: "-pe · Mawün" ---------- */
+/* ---------- the weather words in battle: "-pe · Mütrümün" ---------- */
 const KY_WX={mawun:{m:'mawün',f:['mawünpe','mawüny','mawünlay'],k:'mawun',es:'que llueva: tu newen sube cada turno; el fuego pega menos',en:'let it rain: your newen rises each turn; fire hits softer'},
   pire:{m:'pire',f:['pirepe','pirey','pirelay'],k:'pire',es:'que nieve: los wekufü a veces no actúan; los del frío pegan más',en:'let it snow: the wekufü sometimes do not act; the cold ones hit harder'},
   kuruftu:{m:'kürüftu',f:['kürüftupe','kürüftuy','kürüftulay'],k:'kuruf',es:'que sople el viento: se ve lo escondido; se acaba la guardia',en:'let the wind blow: the hidden shows; guards drop'},
@@ -13283,7 +13283,7 @@ const KY_WX={mawun:{m:'mawün',f:['mawünpe','mawüny','mawünlay'],k:'mawun',es
   amule:{m:'amule',f:['amulepe','amuley','amulay'],k:'amule',es:'que siga: el clima de ahora dura tres turnos más',en:'may it go on: the weather now lasts three more turns'}};
 const KY_WXNAME={mawun:['lluvia','rain'],pire:['nieve','snow'],kuruf:['viento','wind'],antu:['sol','sun'],nomawun:['sin lluvia','no rain']};
 {const _mo=kyMenuOpts;kyMenuOpts=function(en){const o=_mo.apply(this,arguments);const F=S.flags||{};
-  if(F.ky_pe&&F.ky_open)o.push({m:'-pe · Mawün',g:(S.sp||0)<1?(en?'needs 1 newen':'necesita 1 newen'):(en?'call the weather · 1 newen':'llama al clima · 1 newen'),v:'kype',dis:(S.sp||0)<1});
+  if(F.ky_pe&&F.ky_open)o.push({m:'-pe · Mütrümün',g:(S.sp||0)<1?(en?'needs 1 newen':'necesita 1 newen'):(en?'the calls: call the weather · 1 newen':'llamados: llama al clima · 1 newen'),v:'kype',dis:(S.sp||0)<1});
   return o}}
 {const _mp=kyMenuPick;kyMenuPick=function(v){if(v==='kype'){kyPickWx();return true}return _mp.apply(this,arguments)}}
 function kyPickWx(){const en=S.gloss==='en',F=S.flags,ks=Object.keys(KY_WX).filter(k=>k!=='amule'||F.ky_amulepe);
@@ -13345,7 +13345,7 @@ function kvAntunaoTalk(){const F=S.flags;
       F.ky_pe=1;persist();sfx('lvl');
       say([praise(),L('Antünao','Fey ta. Mawünpe, pirepe, kürüftupe, antüpe. Ka mawünkilpe.','Eso es. Que llueva, que nieve, que sople, que salga el sol. Y que no llueva.','That is it. Let it rain, let it snow, let it blow, let the sun shine. And let it not rain.'),
         N('«-pe es pedir que algo pase, a algo que no eres tú ni yo: al cielo, al río, a otro. Para que no pase, -kil- antes de -pe.»','"-pe is asking that something happen, of something that is not you or me: the sky, the river, someone else. For it not to happen, -kil- goes before -pe."'),
-        N('Desde ahora, en las peleas, en «Newen» está «-pe · Mawün»: Liwen llama el clima (y tú también, cuando peleas solo) por un newen, y dura tres turnos.','From now on, in battle, «-pe · Mawün» is in «Newen»: Liwen calls the weather (and so do you, when you fight alone) for one newen, and it lasts three turns.'),
+        N('Desde ahora, en las peleas, en «Newen» está «-pe · Mütrümün», los llamados: con -pe, Liwen llama el clima (y tú también, cuando peleas solo) por un newen; golpea a todos los wekufü y dura tres turnos. No es solo la lluvia: también la nieve, el viento, el sol...','From now on, in battle, «-pe · Mütrümün», the calls, is in «Newen»: with -pe, Liwen calls the weather (and so do you, when you fight alone) for one newen; it strikes all the wekufü and lasts three turns. Not only the rain: the snow, the wind, the sun too...'),
         L('Antünao','Leufü mew müley kiñe kura. Fey mew mawünkilpe pimi: ko ñamayay.','En el río hay una piedra. Ahí di «que no llueva»: el agua bajará.','In the river there is a stone. There say "let it not rain": the water will go down.')])},true);
     return say([L('Antünao','Mari mari. Iñche Antünao. Mawün ñi dungu kimken.','Buenas. Soy Antünao. Sé las palabras de la lluvia.','Hello. I am Antünao. I know the words of the rain.'),
       N('Un viejo con un bastón, los pies en el barro, mirando el cielo gris como quien mira a un pariente. «Al sembrar, los viejos le hablaban al cielo. ¿Cómo se pide «que llueva»?»','An old man with a staff, his feet in the mud, looking at the grey sky the way one looks at a relative. "When sowing, the old ones spoke to the sky. How do you ask "let it rain"?"')],ask)}
@@ -13481,7 +13481,7 @@ setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
   const i=MCHK.findIndex(c=>c.m==='Kuyfi · Pukem II · Trufken')+1;
   MCHK.splice(i,0,{m:'Kuyfi · Pewün I · campos',es:'Tras la Ceniza: la primavera; los campos al sur de la llanura, Antünao y Rayen',en:'After the Ash: spring; the fields south of the plain, Antünao and Rayen',lvl:12,at:['kv_kellu',16,2],set:['intro','pentu','kyarc2','kywlof','kymakun','kytruf','kypewun']},
     {m:'Kuyfi · Pewün I · río bajo',es:'El río ya bajó: vados, semilla, buey, la boca de la cueva',en:'The river is down: fords, seed, ox, the cave mouth',lvl:13,at:['kv_leufu',2,7],set:['intro','pentu','kyarc2','kywlof','kymakun','kytruf','kypewun','kvlow']},
-    {m:'Kuyfi · Pewün I · Mangiñ',es:'Prueba: la Crecida, con «-pe · Mawün»',en:'Test: the Flood, with "-pe · Mawün"',lvl:14,at:['kv_den',8,9],set:['intro','pentu','kyarc2','kywlof','kymakun','kytruf','kypewun','kvlow'],fight:['mangin']})},0);
+    {m:'Kuyfi · Pewün I · Mangiñ',es:'Prueba: la Crecida, con «-pe · Mütrümün»',en:'Test: the Flood, with "-pe · Mütrümün"',lvl:14,at:['kv_den',8,9],set:['intro','pentu','kyarc2','kywlof','kymakun','kytruf','kypewun','kvlow'],fight:['mangin']})},0);
 /* the trutruka, freed from Mangiñ: once per fight, the song's long call makes every wekufü lose a turn */
 Object.assign(KY_INST.find(I=>I.k==='trutruka'),{es:'la trutruka',en:'the trutruka',fx:['la trutruka llama largo: una vez por pelea, todos los wekufü pierden un turno','the trutruka calls long: once per fight, every wekufü loses a turn']});
 {const _ks=kySong;kySong=function(fx,fxe,al,pt){_ks.apply(this,arguments);if(kyHas('trutruka')&&B&&!B.truUsed){B.truUsed=1;for(const e of al)if(e.hp>0)e.sl=Math.max(e.sl||0,1);
@@ -13551,7 +13551,7 @@ TILEX['Ω']={draw(c,X,Y){R(c,X+1,Y+4,14,11,'#4a4650');R(c,X+2,Y+5,12,9,'#6a6672'
       N('Te acercas. El remolino te toma de la mano, como el de la cueva del olvido. Liwen grita tu nombre, y la voz se le estira como un hilo.','You come closer. The whirl takes you by the hand, like the one in the cave of forgetting. Liwen calls your name, and her voice stretches out like a thread.')],kzStart)}};
 function kzStart(){const F=S.flags;F.kz_on=1;F.ky_solo_kz_lof=1;F.ky_solo_kz_ruka=1;persist();sfx('enc');
   const go=()=>{loadMap('kz_lof',15,8);setTimeout(()=>say([{...N('Caes de pie, en un verano que no conoces. Hace calor; huele a humo y a pasto seco. Junto al río, unos niños gritan y se ríen en mapudungun, fuerte, como si nadie pudiera oírlos.','You land on your feet, in a summer you do not know. It is warm; it smells of smoke and dry grass. By the river some children shout and laugh in Mapudungun, loudly, as if no one could hear them.'),fx:()=>kzPan('ilu_kz_river')},
-    N('Liwen no está. Aquí estás '+kySolo()+': «Dungun», «-chi · Femchi» y «-pe · Mawün».','Liwen is not here. Here you are alone: «Dungun», «-chi · Femchi» and «-pe · Mawün».'),
+    N('Liwen no está. Aquí estás '+kySolo()+': «Dungun», «-chi · Femchi» y «-pe · Mütrümün».','Liwen is not here. Here you are alone: «Dungun», «-chi · Femchi» and «-pe · Mütrümün».'),
     N('En la piedra del río había una mujer con dos niños. Si es aquí donde empezó todo... quizá todavía se pueda impedir.','On the river stone there was a woman with two children. If this is where it all began... maybe it can still be stopped.')]),400)};
   if(typeof kyTimeTravel==='function')kyTimeTravel(go);else go()}
 /* ---------- the people of the time before ---------- */
@@ -13651,7 +13651,7 @@ setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
    Each member of the party has a turn of their own and a menu of their own.
      The hero:  Amutunge (role word: ×2 on those that walk) · Trawün (-yu the two of you, -iñ the whole lof: uses both turns)
                 · Newen ▸ (Kimün -ke- -le-, Femayu -a-) · Wewpin (bosses: answer what it says) · ? · Chemkün · Lef
-     Liwen:     Ütrüftun (role word: ×2 on those that fly) · Newen ▸ (Ülkantun, her song, 1 newen; -pe · Mawün, the weather)
+     Liwen:     Ütrüftun (role word: ×2 on those that fly) · Newen ▸ (Ülkantun, her song, 1 newen; -pe · Mütrümün, the weather)
                 · Wewpin (bosses) · ?
    The newen is shared. Alone (before Liwen, when she falls, where the party splits) the menu is the same as before.
    ============================================================ */
@@ -13705,7 +13705,7 @@ kyLiwenTurn=function(){const pt=B.pt;
   B.actor='pt';B.turnOf='pt';kyLiwenMenu()};
 function kyLiwenAb(en){const F=S.flags||{},pt=B.pt,o=[],mute=pt.mute>0;
   o.push({m:'Ülkantun · '+(en?'her song':'su canto'),g:mute?(en?pt.name+' cannot speak':pt.name+' no puede hablar'):(S.sp||0)<1?(en?'needs 1 newen':'necesita 1 newen'):(en?'«I sing»: heals one of you · 1 newen':'«canto»: cura a uno de los dos · 1 newen'),v:'kylk',dis:mute||(S.sp||0)<1});
-  if(F.ky_pe&&F.ky_open)o.push({m:'-pe · Mawün',g:mute?(en?pt.name+' cannot speak':pt.name+' no puede hablar'):(S.sp||0)<1?(en?'needs 1 newen':'necesita 1 newen'):(en?'call the weather · 1 newen':'llama al clima · 1 newen'),v:'kype',dis:mute||(S.sp||0)<1});
+  if(F.ky_pe&&F.ky_open)o.push({m:'-pe · Mütrümün',g:mute?(en?pt.name+' cannot speak':pt.name+' no puede hablar'):(S.sp||0)<1?(en?'needs 1 newen':'necesita 1 newen'):(en?'the calls: call the weather · 1 newen':'llamados: llama al clima · 1 newen'),v:'kype',dis:mute||(S.sp||0)<1});
   return o}
 function kyLiwenMenu(){if(!B||!KY_PARTY()){if(B)B.actor=null;return enemyPhase()}
   const en=S.gloss==='en',pt=B.pt,R=KY_ROLE.pt,ab=kyLiwenAb(en);B.turnOf='pt';B.cursor=null;
@@ -17843,7 +17843,7 @@ function kmWrong(r,e){const en=S.gloss==='en',pt=kmPt(),w=kmWord(r,e),nm=pt?B.pt
   say(ls,enemyPhase)}
 function kmCall(en){const F=S.flags||{},o=[],pt=kmPt();
   if(pt&&F.ky_kom)for(const r of ['kewa','ülkantu','trawü']){const w=typeof kyKomWhy==='function'?kyKomWhy(r,en):'';o.push(kmOpt(r+'iñ',(en?'the whole lof: ':'todo el lof: ')+(KY_KOMSHORT[r]?KY_KOMSHORT[r][en?1:0]:''),'kom_'+r,w))}
-  if(F.ky_pe&&F.ky_open)o.push(kmOpt('-pe · Mawün',(pt?(en?B.pt.name+' calls':B.pt.name+' llama'):(en?'you call':'llamas'))+(en?' the weather (antüpe, kürüftupe...) · 1 newen':' al clima (antüpe, kürüftupe...) · 1 newen'),'pe',(pt?kmPtWhy(en,1):'')||kmSp(1,en)));
+  if(F.ky_pe&&F.ky_open)o.push(kmOpt('-pe · Mütrümün',(pt?(en?B.pt.name+' calls':B.pt.name+' llama'):(en?'you call':'llamas'))+(en?' the weather (antüpe, kürüftupe...) · 1 newen':' al clima (antüpe, kürüftupe...) · 1 newen'),'pe',(pt?kmPtWhy(en,1):'')||kmSp(1,en)));
   return o}
 const KM_CAT={atk:kmAtk,heal:kmHeal,st:kmState,call:kmCall};
 const KM_IN={v_kewa:'atk',amutu:'atk'};   // for the tutorials' kyOnly
@@ -18459,7 +18459,7 @@ function kcAll(r){const pt=B.pt,al=aliveE(),c=KY_COMBOS[r],fx=[],fxe=[];B.ptUsed
 /* ---------- Newen: the strikes, and the powers won ---------- */
 function kcNewenOpts(en){const F=S.flags||{},pt=kmPt(),o=[];
   for(const k of ['wino','kuruf','lawen','laww']){const s=SPECIALS[k];if(k==='laww'&&!F.lawW)continue;o.push({m:s.m+' · '+s.cost,g:G(s),v:'sp_'+k,dis:(S.sp||0)<s.cost})}
-  if(F.ky_pe&&F.ky_open)o.push({m:'-pe · Mawün',g:(pt&&kmPtWhy(en,1))||kmSp(1,en)||(en?'call the weather: it strikes all, and stays three rounds · 1 newen':'llama al clima: golpea a todos, y se queda tres rondas · 1 newen'),v:'pe',dis:!!((pt&&kmPtWhy(en,1))||kmSp(1,en))});
+  if(F.ky_pe&&F.ky_open)o.push({m:'-pe · Mütrümün',g:(pt&&kmPtWhy(en,1))||kmSp(1,en)||(en?'calls (llamados): call the weather with -pe; it strikes all, and stays three rounds · 1 newen':'llamados: llama al clima con -pe; golpea a todos, y se queda tres rondas · 1 newen'),v:'pe',dis:!!((pt&&kmPtWhy(en,1))||kmSp(1,en))});
   if(pt&&F.ky_a)o.push({m:'-a- · Femayu',g:B.promise?(en?'a promise is pending':'ya hay una promesa'):kmSp(2,en)||(en?'a promise for next round · 2 newen':'una promesa para la próxima ronda · 2 newen'),v:'kya',dis:!!B.promise||(S.sp||0)<2});
   if(F.kimke)o.push({m:F.ky_le?'-ke- -le- · Kimün':'-ke- · Kimün',g:F.ky_le?(en?'its habit (-ke-) or what it is doing (-le-) · +1 newen':'su costumbre (-ke-) o lo que hace ahora (-le-) · +1 newen'):(en?'its habit (-ke-): its blows at half · +1 newen':'su costumbre (-ke-): sus golpes a la mitad · +1 newen'),v:'kim'});
   if(!pt&&F.ky_open)o.push({m:'-chi · Femchi',g:en?'alone: "let me..."':'solo: «déjame...»',v:'kychi'});
@@ -18501,14 +18501,15 @@ kyTutStep=function(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,e
   if(T.a&&!T.b&&B.turn>=1){T.b=1;B.kyOnly=null;B.kyOnlyVerb=null;B.kyOnlyEnd=null;return say([
     lw('Fentren kümey!','¡Muy bien!','Very good!'),
     N('Las órdenes bien dichas cargan newen; lo que hacen juntos lo gasta. En «Dungun», las órdenes con ★ dañan: amutu-, lef-, trana-, trafo-, wüñotreka- y kutrantu-, «enfermarse», que es nueva.','Orders said right charge newen; what you do together spends it. In «Dungun», the orders marked ★ do damage: amutu-, lef-, trana-, trafo-, wüñotreka- and kutrantu-, "get sick", which is new.'),
-    N('Si me pides algo a mí sola, es una orden a una persona: -nge. «Ütrüftunge»: tiro una piedra. «Ülkantunge»: canto. Eso no cuesta nada. Si te equivocas de terminación, se pierde la ronda. Y «?» lo explica todo.','If you ask me alone, it is an order to one person: -nge. «Ütrüftunge»: I throw a stone. «Ülkantunge»: I sing. That costs nothing. Get the ending wrong and the round is lost. And «?» explains it all.')],kcTop),true}
+    N('Si me pides algo a mí sola, es una orden a una persona: -nge. «Ütrüftunge»: tiro una piedra. «Ülkantunge»: canto. Eso no cuesta nada. Si te equivocas de terminación, se pierde la ronda. Y «?» lo explica todo.','If you ask me alone, it is an order to one person: -nge. «Ütrüftunge»: I throw a stone. «Ülkantunge»: I sing. That costs nothing. Get the ending wrong and the round is lost. And «?» explains it all.'),
+    N('Más adelante, en «Newen», vas a encontrar «-pe · Mütrümün»: los llamados. Con -pe pides que algo pase (mawünpe, «que llueva»), y el clima que llamas golpea a todos los wekufü.','Later on, in «Newen», you will find «-pe · Mütrümün»: the calls. With -pe you ask that something happen (mawünpe, "let it rain"), and the weather you call strikes all the wekufü.')],kcTop),true}
   return false};
 kyHelp=function(){const pt=B.pt?B.pt.name:'Liwen';
   say([N('Cada ronda dices una sola palabra.','Each round you say a single word.'),
     N('«Dungun»: órdenes a los wekufü, como siempre. La terminación dice a cuántos les hablas: -nge a uno, -mu a dos, -mün a tres o más. Bien dicha, ganas 1 newen. Las raíces con ★ dañan, y cada una hace además lo suyo.','«Dungun»: orders to the wekufü, as always. The ending says how many you speak to: -nge to one, -mu to two, -mün to three or more. Said right, you gain 1 newen. The roots marked ★ do damage, and each also does its own thing.'),
     N('«Trawün»: lo que hacen juntos. Eliges el verbo y después quién lo hace: -nge, '+pt+' sola (gratis); -yu, '+pt+' y tú (1 newen; kewa-, 2); -iñ, todos: los tres cuando está Nawel (2 newen; kewa-, 3), o el lof una vez por pelea. -mu y -n no sirven aquí: se pierde la ronda.','«Trawün»: what you do together. You choose the verb, then who does it: -nge, '+pt+' alone (free); -yu, '+pt+' and you (1 newen; kewa-, 2); -iñ, all of you: the three of you when Nawel is there (2 newen; kewa-, 3), or the lof once per fight. -mu and -n do not work here: the round is lost.'),
     N('Los wekufü grandes se acostumbran: la misma raíz tres turnos seguidos les duele menos. Cambia de palabra, o haz otra cosa un turno, y vuelve a doler.','The big wekufü get used to it: the same root three turns in a row hurts them less. Change words, or do something else for a turn, and it hurts again.'),
-    N('«Newen»: los golpes de newen y los poderes que vas ganando: -pe, el clima; -a-, las promesas; -ke- y -le-, Kimün.','«Newen»: the newen strikes and the powers you win along the way: -pe, the weather; -a-, the promises; -ke- and -le-, Kimün.')],kcTop)};
+    N('«Newen»: los golpes de newen y los poderes que vas ganando: «-pe · Mütrümün», los llamados (con -pe pides que algo pase: llamas al clima, y golpea a todos); -a-, las promesas; -ke- y -le-, Kimün.','«Newen»: the newen strikes and the powers you win along the way: «-pe · Mütrümün», the calls (with -pe you ask that something happen: you call the weather, and it strikes all); -a-, the promises; -ke- and -le-, Kimün.')],kcTop)};
 
 /* ---------- the orders' hit animations (Gemini, Dec 17; tools/kuyfi_vfx.py -> RMVFX) ----------
    amutu- wind, lef- a blow and a dust trail, trana- a slash and dizzy stars, trafo- cracks and flying shards,
@@ -20194,15 +20195,15 @@ if(typeof DEFEAT!=='undefined')DEFEAT.ngoyisl={T:340};
 function kyBoatXf(c){if(!B||!B.kyIsl)return;const X=LW-44,Y=152,bob=Math.sin(frame/18)*1.6+Math.sin(frame/7.3)*.4,r=Math.sin(frame/23)*.035;
   c.translate(X,Y+bob);c.rotate(r);c.translate(-X,-Y)}
 /* Dec 18 (Brandon: "after winning the island battle, I didn't get the rew power in my inventory"): the weather words lived only in
-   the battle menu (Llamar · -pe · Mawün). Now they are listed where the player looks for what they have: under Dungun (words
+   the battle menu (Llamar · -pe · Mütrümün). Now they are listed where the player looks for what they have: under Dungun (words
    learned), each weather word with its -pe form and what it does, «fütra rewrewngepe» among them once the island is beaten; and
    in Chemkün (items) the giant waves show as a word of power, with where to use it. */
 {const _vl=vocabLines;vocabLines=function(){const ls=_vl.apply(this,arguments),F=S.flags||{};if(!F.ky_pe||typeof KY_WX==='undefined')return ls;
-  ls.push(N('— Palabras del clima, con -pe (en batalla: Newen · -pe · Mawün) —','— Weather words, with -pe (in battle: Newen · -pe · Mawün) —'));
+  ls.push(N('— Palabras del clima, con -pe (en batalla: Newen · -pe · Mütrümün) —','— Weather words, with -pe (in battle: Newen · -pe · Mütrümün) —'));
   for(const k in KY_WX){if(k==='amule'&&!F.ky_amulepe)continue;if(k==='rew'&&!F.ky_rew)continue;const W=KY_WX[k];ls.push(L('',W.f[0],W.es,W.en))}
   return ls}}
 {const _io=itemOpts;itemOpts=function(){const o=_io.apply(this,arguments);if(B||!(S.flags&&S.flags.ky_rew))return o;const en=S.gloss==='en';
-  o.push({m:'Fütrake rew · fütra rewrewngepe',g:en?'word of power, the giant waves: use it in battle (Newen · -pe · Mawün)':'palabra de poder, las olas gigantes: se usa en batalla (Newen · -pe · Mawün)',v:'kyrew_info',dis:true});return o}}
+  o.push({m:'Fütrake rew · fütra rewrewngepe',g:en?'word of power, the giant waves: use it in battle (Newen · -pe · Mütrümün)':'palabra de poder, las olas gigantes: se usa en batalla (Newen · -pe · Mütrümün)',v:'kyrew_info',dis:true});return o}}
 
 /* ============================================================
    The master copy's list (Dec 12): everything built has a checkpoint, and Kuyfi's are all together.

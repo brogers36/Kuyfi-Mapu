@@ -3,7 +3,7 @@
    Each member of the party has a turn of their own and a menu of their own.
      The hero:  Amutunge (role word: ×2 on those that walk) · Trawün (-yu the two of you, -iñ the whole lof: uses both turns)
                 · Newen ▸ (Kimün -ke- -le-, Femayu -a-) · Wewpin (bosses: answer what it says) · ? · Chemkün · Lef
-     Liwen:     Ütrüftun (role word: ×2 on those that fly) · Newen ▸ (Ülkantun, her song, 1 newen; -pe · Mawün, the weather)
+     Liwen:     Ütrüftun (role word: ×2 on those that fly) · Newen ▸ (Ülkantun, her song, 1 newen; -pe · Mütrümün, the weather)
                 · Wewpin (bosses) · ?
    The newen is shared. Alone (before Liwen, when she falls, where the party splits) the menu is the same as before.
    ============================================================ */
@@ -57,7 +57,7 @@ kyLiwenTurn=function(){const pt=B.pt;
   B.actor='pt';B.turnOf='pt';kyLiwenMenu()};
 function kyLiwenAb(en){const F=S.flags||{},pt=B.pt,o=[],mute=pt.mute>0;
   o.push({m:'Ülkantun · '+(en?'her song':'su canto'),g:mute?(en?pt.name+' cannot speak':pt.name+' no puede hablar'):(S.sp||0)<1?(en?'needs 1 newen':'necesita 1 newen'):(en?'«I sing»: heals one of you · 1 newen':'«canto»: cura a uno de los dos · 1 newen'),v:'kylk',dis:mute||(S.sp||0)<1});
-  if(F.ky_pe&&F.ky_open)o.push({m:'-pe · Mawün',g:mute?(en?pt.name+' cannot speak':pt.name+' no puede hablar'):(S.sp||0)<1?(en?'needs 1 newen':'necesita 1 newen'):(en?'call the weather · 1 newen':'llama al clima · 1 newen'),v:'kype',dis:mute||(S.sp||0)<1});
+  if(F.ky_pe&&F.ky_open)o.push({m:'-pe · Mütrümün',g:mute?(en?pt.name+' cannot speak':pt.name+' no puede hablar'):(S.sp||0)<1?(en?'needs 1 newen':'necesita 1 newen'):(en?'the calls: call the weather · 1 newen':'llamados: llama al clima · 1 newen'),v:'kype',dis:mute||(S.sp||0)<1});
   return o}
 function kyLiwenMenu(){if(!B||!KY_PARTY()){if(B)B.actor=null;return enemyPhase()}
   const en=S.gloss==='en',pt=B.pt,R=KY_ROLE.pt,ab=kyLiwenAb(en);B.turnOf='pt';B.cursor=null;

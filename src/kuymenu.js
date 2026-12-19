@@ -113,7 +113,7 @@ function kmWrong(r,e){const en=S.gloss==='en',pt=kmPt(),w=kmWord(r,e),nm=pt?B.pt
   say(ls,enemyPhase)}
 function kmCall(en){const F=S.flags||{},o=[],pt=kmPt();
   if(pt&&F.ky_kom)for(const r of ['kewa','ülkantu','trawü']){const w=typeof kyKomWhy==='function'?kyKomWhy(r,en):'';o.push(kmOpt(r+'iñ',(en?'the whole lof: ':'todo el lof: ')+(KY_KOMSHORT[r]?KY_KOMSHORT[r][en?1:0]:''),'kom_'+r,w))}
-  if(F.ky_pe&&F.ky_open)o.push(kmOpt('-pe · Mawün',(pt?(en?B.pt.name+' calls':B.pt.name+' llama'):(en?'you call':'llamas'))+(en?' the weather (antüpe, kürüftupe...) · 1 newen':' al clima (antüpe, kürüftupe...) · 1 newen'),'pe',(pt?kmPtWhy(en,1):'')||kmSp(1,en)));
+  if(F.ky_pe&&F.ky_open)o.push(kmOpt('-pe · Mütrümün',(pt?(en?B.pt.name+' calls':B.pt.name+' llama'):(en?'you call':'llamas'))+(en?' the weather (antüpe, kürüftupe...) · 1 newen':' al clima (antüpe, kürüftupe...) · 1 newen'),'pe',(pt?kmPtWhy(en,1):'')||kmSp(1,en)));
   return o}
 const KM_CAT={atk:kmAtk,heal:kmHeal,st:kmState,call:kmCall};
 const KM_IN={v_kewa:'atk',amutu:'atk'};   // for the tutorials' kyOnly

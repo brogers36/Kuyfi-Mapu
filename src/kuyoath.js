@@ -59,7 +59,7 @@ TILEX['Ω']={draw(c,X,Y){R(c,X+1,Y+4,14,11,'#4a4650');R(c,X+2,Y+5,12,9,'#6a6672'
       N('Te acercas. El remolino te toma de la mano, como el de la cueva del olvido. Liwen grita tu nombre, y la voz se le estira como un hilo.','You come closer. The whirl takes you by the hand, like the one in the cave of forgetting. Liwen calls your name, and her voice stretches out like a thread.')],kzStart)}};
 function kzStart(){const F=S.flags;F.kz_on=1;F.ky_solo_kz_lof=1;F.ky_solo_kz_ruka=1;persist();sfx('enc');
   const go=()=>{loadMap('kz_lof',15,8);setTimeout(()=>say([{...N('Caes de pie, en un verano que no conoces. Hace calor; huele a humo y a pasto seco. Junto al río, unos niños gritan y se ríen en mapudungun, fuerte, como si nadie pudiera oírlos.','You land on your feet, in a summer you do not know. It is warm; it smells of smoke and dry grass. By the river some children shout and laugh in Mapudungun, loudly, as if no one could hear them.'),fx:()=>kzPan('ilu_kz_river')},
-    N('Liwen no está. Aquí estás '+kySolo()+': «Dungun», «-chi · Femchi» y «-pe · Mawün».','Liwen is not here. Here you are alone: «Dungun», «-chi · Femchi» and «-pe · Mawün».'),
+    N('Liwen no está. Aquí estás '+kySolo()+': «Dungun», «-chi · Femchi» y «-pe · Mütrümün».','Liwen is not here. Here you are alone: «Dungun», «-chi · Femchi» and «-pe · Mütrümün».'),
     N('En la piedra del río había una mujer con dos niños. Si es aquí donde empezó todo... quizá todavía se pueda impedir.','On the river stone there was a woman with two children. If this is where it all began... maybe it can still be stopped.')]),400)};
   if(typeof kyTimeTravel==='function')kyTimeTravel(go);else go()}
 /* ---------- the people of the time before ---------- */

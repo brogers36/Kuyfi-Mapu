@@ -487,12 +487,12 @@ if(typeof DEFEAT!=='undefined')DEFEAT.ngoyisl={T:340};
 function kyBoatXf(c){if(!B||!B.kyIsl)return;const X=LW-44,Y=152,bob=Math.sin(frame/18)*1.6+Math.sin(frame/7.3)*.4,r=Math.sin(frame/23)*.035;
   c.translate(X,Y+bob);c.rotate(r);c.translate(-X,-Y)}
 /* Dec 18 (Brandon: "after winning the island battle, I didn't get the rew power in my inventory"): the weather words lived only in
-   the battle menu (Llamar · -pe · Mawün). Now they are listed where the player looks for what they have: under Dungun (words
+   the battle menu (Llamar · -pe · Mütrümün). Now they are listed where the player looks for what they have: under Dungun (words
    learned), each weather word with its -pe form and what it does, «fütra rewrewngepe» among them once the island is beaten; and
    in Chemkün (items) the giant waves show as a word of power, with where to use it. */
 {const _vl=vocabLines;vocabLines=function(){const ls=_vl.apply(this,arguments),F=S.flags||{};if(!F.ky_pe||typeof KY_WX==='undefined')return ls;
-  ls.push(N('— Palabras del clima, con -pe (en batalla: Newen · -pe · Mawün) —','— Weather words, with -pe (in battle: Newen · -pe · Mawün) —'));
+  ls.push(N('— Palabras del clima, con -pe (en batalla: Newen · -pe · Mütrümün) —','— Weather words, with -pe (in battle: Newen · -pe · Mütrümün) —'));
   for(const k in KY_WX){if(k==='amule'&&!F.ky_amulepe)continue;if(k==='rew'&&!F.ky_rew)continue;const W=KY_WX[k];ls.push(L('',W.f[0],W.es,W.en))}
   return ls}}
 {const _io=itemOpts;itemOpts=function(){const o=_io.apply(this,arguments);if(B||!(S.flags&&S.flags.ky_rew))return o;const en=S.gloss==='en';
-  o.push({m:'Fütrake rew · fütra rewrewngepe',g:en?'word of power, the giant waves: use it in battle (Newen · -pe · Mawün)':'palabra de poder, las olas gigantes: se usa en batalla (Newen · -pe · Mawün)',v:'kyrew_info',dis:true});return o}}
+  o.push({m:'Fütrake rew · fütra rewrewngepe',g:en?'word of power, the giant waves: use it in battle (Newen · -pe · Mütrümün)':'palabra de poder, las olas gigantes: se usa en batalla (Newen · -pe · Mütrümün)',v:'kyrew_info',dis:true});return o}}
