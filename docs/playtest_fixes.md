@@ -177,3 +177,7 @@ Brandon: "all party members should have turns which the player can control. Each
 ## Dec 19: Liwen's battle size; the lost sheep spread out
 - Liwen in battle is drawn at 85% (feet on the same line): her sheet is as tall as the heroes' but her head and shoulders read larger (src/kuyfi.js kyDrawPartner).
 - Kamañ's three lost sheep (Pukem I) are no longer all in Pire mawida: one stays in the snowy forest (3,1), one is in the frozen wetland k_menoko (22,2), one up the hill k_winkul (26,12). Kamañ's narration and the quest log say where they scattered.
+
+## Dec 19: Pire lafken (the frozen lake) was a trap
+- With the old rocks you could slide in, but after the first slide no stop on the ice led back to the gap in the shore: no way to the chests and no way out. New rocks (tools/kuyfi_lake_gen.py searched layouts; tools/kuyfi_lake_check.py checks): every stop can reach the way out (also once the chests are opened), the chest by the gap takes 5 slides, the far one 6. Played through in the browser with the game's own sliding: both chests, then out.
+- The enemies sat in the shore strip under the trees, and the snow dog behind the fire at the west end (reachable only the long way round, under the top panel). Now: the trangliñ at 30,9 and the pirepiru band at 30,4 on the open east path; the snow dog on the open shore at 9,11. All three engage when you walk up.

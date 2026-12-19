@@ -137,6 +137,21 @@ kyPlaceWalls();
 /* MAJOR 8 (difficulty): the lake shore's only corridor (k_lafken 12,11, fought alone) holds one trangliñ instead of
    trangliñ + llüfkeñ; Trufken a little softer for a learner who reads and heals (170 newen / 10 -> 150 / 9) */
 for(const e of MAPS.k_lafken.ents)if(e.kind==='enemy'&&e.x===12&&e.y===11&&e.party.join()==='trangli,llufken')e.party=['trangli'];
+/* Dec 19 (Brandon: "pire lafken is impassable… the player can't get the chest or get out"; "the enemies… just sit along the edge"):
+   the old rocks let you slide in but not back: once past the first slide, no stop led back to the gap in the shore.
+   New rocks (searched by tools, checked): every stop on the ice can reach the way out, the chest by the shore takes 5 slides
+   and the far chest 6. The two bands of wekufü leave the tree-covered shore strip for the open path on the east side of the lake,
+   where you can see them and walk up to them; the snow dog moves from behind the fire at the west end (reachable only the
+   long way round, under the top panel) to the open shore west of the gap. */
+{const R=[
+  'iiiiii#iiii#iiiiiiiiii#iCi',
+  'iiiiiii#iiiiiiiiiiiiiiiiii',
+  'iiiiiiiiiiiiiiiiCiiiii#iii',
+  'iii#iiiiiiiiiiii#iiiiiiiii',
+  '#iiiiiiiiiiiiiiiiiiiiiiii#',
+  'iiiiii#iiiiiiiiiii#ii#iiii',
+  'iiiiiiiiiiii#iiiiiiiiiiiii'];MAPS.k_lafken.rows=MAPS.k_lafken.rows.map((r,y)=>y>=3&&y<=9?r.slice(0,3)+R[y-3]+r.slice(29):r)}
+for(const e of MAPS.k_lafken.ents){if(e.kind!=='enemy')continue;if(e.x===12&&e.y===11){e.x=30;e.y=9}else if(e.x===24&&e.y===11){e.x=30;e.y=4}else if(e.id==='ky_ftrewa'){e.x=9;e.y=11}}
 ET.trufken.hp=150;ET.trufken.atk=9;
 /* round-2: an error in the game loop itself (drawing) no longer leaves a frozen screen without a word: after a moment of
    failing frames the player is told, and the scene that keeps failing is let go (back to the battle menu, or the map) */
