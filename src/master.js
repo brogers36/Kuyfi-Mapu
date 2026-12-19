@@ -158,7 +158,7 @@ function mMenu(){
     if(v==='perf')return mPerfShow();
     if(v==='tower'){KXLITE=!KXLITE;KX.scr2=null;KX.s2on=false;KX.ghost2=null;KX.k2s2=null;KX.key=[];return mMenu()}   // Dec 16: to compare the two on his phone
     if(v==='chk')return mCheckpoints(mMenu);
-    if(v==='map')return choose({es:'¿A qué mapa?',en:'Which map?'},Object.keys(MAPS).map(k=>({m:MAPS[k].name,g:k,v:k})).concat([{m:en?'Back':'Volver',v:'x'}]),k=>{
+    if(v==='map')return choose({es:'¿A qué mapa?',en:'Which map?'},Object.keys(MAPS).filter(k=>typeof KYA_ERAS==='undefined'||KYA_ERAS.some(e=>e.reg.includes(MAPS[k].region))).map(k=>({m:MAPS[k].name,g:k,v:k})).concat([{m:en?'Back':'Volver',v:'x'}]),k=>{
       if(!k||k==='x')return mMenu();const m=MAPS[k];sfx('cast');loadMap(k,Math.floor(m.w/2),Math.floor(m.h/2))},true);
     if(v==='heal'){S.hp=maxHP();S.sp=SPMAX;S.curse=0;sfx('heal');persist();return mMenu()}
     if(v==='gold'){S.gold+=100;sfx('pick');persist();return mMenu()}

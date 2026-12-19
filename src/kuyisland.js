@@ -232,5 +232,7 @@ setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
   MSET.kysball=s=>{for(const f of KY_ISL_SB)s.flags[f]=1};
   MSET.kyprep=s=>{s.items=Object.assign({},s.items,{kofke:5,mate:2,lawen:3})};   // a player who came prepared
   const c=MCHK.find(x=>x.m==='Kuyfi · Final 5 · el final'),b=c?c.set.filter(k=>k!=='kytw4'):[];
-  MCHK.push({m:'Kuyfi · Secreto · el wampo',es:'Los catorce jefes secretos vencidos: el pescador de Lafken rüpü y la isla',en:'All fourteen secret bosses beaten: the fisher at Lafken rüpü and the island',lvl:28,at:['kp_rupu',5,4],set:b.concat(['kysball'])},
-    {m:'Kuyfi · Secreto · Kuyfi Mongelechi Wapi',es:'Solo la pelea con la isla, desde el wampo',en:'Only the fight with the island, from the wampo',lvl:28,at:['kp_rupu',5,4],set:b.concat(['kysball','kyprep']),run:()=>kyIslFight()})},300);   // after the finale's checkpoints are in (src/kuymaster.js)
+  const at=MCHK.findIndex(x=>x.m==='Kuyfi · Final 5 · el final');MCHK.splice(at<0?MCHK.length:at+1,0,{m:'Kuyfi · Secreto · el wampo',es:'Los catorce jefes secretos vencidos: el pescador de Lafken rüpü y la isla',en:'All fourteen secret bosses beaten: the fisher at Lafken rüpü and the island',lvl:28,at:['kp_rupu',5,4],set:b.concat(['kysball'])},
+    {m:'Kuyfi · Secreto · Kuyfi Mongelechi Wapi',es:'Solo la pelea con la isla, desde el wampo',en:'Only the fight with the island, from the wampo',lvl:28,at:['kp_rupu',5,4],set:b.concat(['kysball','kyprep']),run:()=>kyIslFight()});
+  // Dec 18 (Brandon): this master copy is for Kuyfi Mapu only: Kewün's checkpoints are left out
+  for(let i=MCHK.length-1;i>=0;i--)if(!/^Kuyfi · /.test(MCHK[i].m))MCHK.splice(i,1)},300);   // after the finale's checkpoints are in (src/kuymaster.js)
