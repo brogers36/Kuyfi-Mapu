@@ -181,3 +181,9 @@ Brandon: "all party members should have turns which the player can control. Each
 ## Dec 19: Pire lafken (the frozen lake) was a trap
 - With the old rocks you could slide in, but after the first slide no stop on the ice led back to the gap in the shore: no way to the chests and no way out. New rocks (tools/kuyfi_lake_gen.py searched layouts; tools/kuyfi_lake_check.py checks): every stop can reach the way out (also once the chests are opened), the chest by the gap takes 5 slides, the far one 6. Played through in the browser with the game's own sliding: both chests, then out.
 - The enemies sat in the shore strip under the trees, and the snow dog behind the fire at the west end (reachable only the long way round, under the top panel). Now: the trangliñ at 30,9 and the pirepiru band at 30,4 on the open east path; the snow dog on the open shore at 9,11. All three engage when you walk up.
+
+## Dec 19: opening without (or with a weak) connection
+- The service worker fetched the whole 47 MB page from the network first on every launch and used the saved copy only once the network gave up: with a weak connection, a long wait or nothing. Now (www/sw.js, kuyfi-v7) the saved copy opens at once. When version.txt shows a newer build, the page asks the service worker to download it whole in the background; only when it is saved does the game switch (at the title at once, mid-game with the banner). A cut download leaves the saved copy as it was.
+- The intro film is not saved on the phone: offline it is skipped, and on a weak connection a film that has not started in 7 s is skipped instead of retried.
+- Tested with a local server: first load; launch with a 30 s server delay (opens in ~1.5 s); launch with the server off; update picked up and switched in 2 s; connection cut during an update download (old build still opens offline).
+- Installed copies get this after one more launch with a connection (the old service worker is replaced in the background).

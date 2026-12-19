@@ -258,6 +258,7 @@ const KY_FILM_SUBS={'intro.mp4':[
  [77.0,83.1,'La lengua es poder.','Language is power.']]};
 /* the intro film plays once at the start of a new game (skippable), then the opening */
 function kyPlayFilm(src,done){
+  if(navigator.onLine===false){try{$('title').style.display='none'}catch(e){}mode='map';return done()}   // Dec 19: offline the film is not saved on the phone: straight on to the game
   let fin=false;const end=()=>{if(fin)return;fin=true;try{v.pause()}catch(e){}ov.remove();mode='map';done()};
   const ov=document.createElement('div');ov.id='kyfilm';ov.style.cssText='position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center';
   const v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.style.cssText='width:100%;height:100%;object-fit:contain;background:#000';
@@ -266,7 +267,8 @@ function kyPlayFilm(src,done){
   v.lastElementChild.addEventListener('error',()=>{if(v.currentTime>0.5)fix();else end()});
   /* Dec 16: a dropped or stalled stream on a phone resumes where it stopped instead of ending the film (it used to jump to the lafken rupu) */
   let tries=0,lastT=-1,still=0;
-  const fix=()=>{if(fin)return;if(++tries>4)return end();const t=v.currentTime;
+  /* Dec 19 (slow or no connection): a film that has not started after 7 s is skipped, not retried from the start */
+  const fix=()=>{if(fin)return;if(++tries>4||v.currentTime<0.5)return end();const t=v.currentTime;
     const go=()=>{v.removeEventListener('loadedmetadata',go);try{v.currentTime=t}catch(e){}v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})};
     v.addEventListener('loadedmetadata',go);try{v.load()}catch(e){end()}};
   v.addEventListener('ended',()=>{if(v.duration&&isFinite(v.duration)&&v.currentTime<v.duration-1.5)fix();else end()});

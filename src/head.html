@@ -19,18 +19,26 @@ window.KEWUN_BUILD='KEWUN_BUILD_ID';
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
   const tried=v=>{try{return localStorage.getItem('kv:'+v)||sessionStorage.getItem('kv:'+v)}catch(e){return 0}};
   const go=v=>{try{localStorage.setItem('kv:'+v,'1');sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
+  /* Dec 19: the installed game opens from the saved copy (sw.js); a new build is downloaded whole in the background first, and only then
+     does the game switch to it (at the title screen at once, mid-game with the banner). With no service worker, as before. */
+  let asked='';
+  const ready=v=>{if(typeof mode!=='undefined'&&mode==='title')return go(v);banner(v)};
+  if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.t==='kyupd-ok'&&d.v)ready(d.v);if(d.t==='kyupd-fail')asked=''});
   const chk=()=>{fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{
     v=(v||'').trim();
     if(!v||v.length>40||v===window.KEWUN_BUILD)return;
     if(tried(v))return;
-    if(typeof mode!=='undefined'&&mode==='title')return go(v);
+    const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;
+    if(sw){if(asked!==v){asked=v;sw.postMessage({t:'kyupd',v})}return}
+    ready(v)}).catch(()=>{})};
+  const banner=v=>{
     if(shown)return;shown=1;
     const b=document.createElement('div');
     b.style.cssText='position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:99;background:#18186af2;border:2px solid #e8d49a;color:#f4ecd8;border-radius:6px;padding:6px 12px;font:12px ui-monospace,Menlo,monospace;cursor:pointer;box-shadow:0 2px 10px #000';
     b.textContent='⟳ Nueva versión · toca aquí / New version · tap here';
     b.onclick=()=>go(v);
     document.body.appendChild(b);
-  }).catch(()=>{})};
+  };
   addEventListener('load',()=>setTimeout(chk,1200));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chk,400)});
 })();
