@@ -312,3 +312,11 @@ const KY_BGDY={future:24};
   if(e&&e.t==='fkoypu'&&e.kt%3===0&&!B.kyKoyHint){B.kyKoyHint=1;fx.push('Pista: en el agua se cura. Sácalo del agua: tripa-.');fxe.push('Hint: in the water it heals. Bring it out of the water: tripa-.')}
   return r}}
 KC_FX.tripa=['sale de la niebla; saca del agua lo que nada','comes out of the fog; brings what swims out of the water'];
+/* Dec 19 (Brandon: "I can't get into the ruka that Liwen is staring at in the first Pukem lof"): the empty ruka's door (27,11) could not be
+   reached. Its doorstep was walled in by a boulder (26,12), and the only way into that corner of the lof, past the trafkintufe at 29,9,
+   was the tile he stood on. The boulder is gone, he stands one step to the left, and the way down to the doorstep
+   (25,10 → 25,11 → 25,12 → 26,12 → 27,12) is kept clear of the sheep. */
+{const r=MAPS.k_lof.rows;if(r[12][26]==='#')r[12]=r[12].slice(0,26)+'.'+r[12].slice(27)}
+for(const e of MAPS.k_lof.ents)if(e.id==='ky_trader'&&e.x===29&&e.y===9)e.x=28;
+/* the two sheep kept to 22..24 of their row, so 25,12 (the way down to the doorstep from 25,10) is never blocked */
+for(const e of MAPS.k_lof.ents)if((e.id==='ky_of1'||e.id==='ky_of2')&&e.pen){e.pen=[22,12,24,12];if(e.x>24)e.x=24}

@@ -206,3 +206,6 @@ Brandon: "all party members should have turns which the player can control. Each
 
 ## Dec 19 (5): which version is on the phone
 - Brandon still saw a rock in front of the middle chest: the build here has the chest's front clear (rock above it), so his phone was most likely still on an older copy. Two causes fixed: a phone that reports a slow (2g) connection no longer skips the background download of a new build (only data saver does, unless asked); and Settings now shows «Versión dd/mm hh:mm» (the build time), and choosing it looks for a newer version at once (downloaded while playing, then the banner to switch).
+
+## Dec 19 (6): the empty ruka in Pukem lof could not be entered
+- Its doorstep (27,12) was walled in by a boulder at 26,12, and the only way into that corner past the trafkintufe was the tile he stood on (29,9). Boulder removed, trafkintufe at 28,9, the two sheep kept to 22..24 of their row so 25,12 stays free. Walked in the browser: 25,9 → down to 25,12 → right to 27,12 → up into the ruka (k_ruka2). The ruka in the corner (31,10) is reachable again too.
