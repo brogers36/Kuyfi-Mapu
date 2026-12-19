@@ -12,8 +12,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='3121104-202612191002';
+<script>/* Dec 19: the service worker is registered and checked for an update as soon as these first bytes arrive, not at 'load': on a weak
+   connection the 47 MB page may take minutes to finish arriving, and an old worker that fetches it from the network first stayed in
+   charge all that time. When a new worker takes over while the page is still arriving, the page reloads once, from the saved copy. */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  /* An old worker streaming this page from the network keeps the new one waiting until the stream ends, which on a weak connection can be
+     minutes, on every launch. So when a new worker is waiting while the page is still arriving, the page stops its own download (the old
+     worker's fetch ends, the new one takes over) and reloads once, from the copy saved on the phone. */
+  const had=!!navigator.serviceWorker.controller;let kicked=false;
+  const once=()=>{try{if(sessionStorage.getItem('kyswr'))return false;sessionStorage.setItem('kyswr','1');return true}catch(e){return false}};
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;if(kicked||document.readyState!=='complete'){if(kicked||once())location.reload()}});
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
+    kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
+    reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='424e2ab-202612191041';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -29,6 +42,7 @@ window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='3121104-202612191002';
     if(!v||v.length>40||v===window.KEWUN_BUILD)return;
     if(tried(v))return;
     const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;
+    const cn=navigator.connection;if(cn&&(cn.saveData||/2g/.test(cn.effectiveType||'')))return;   // a weak or data-saving connection: no 47 MB download now; the next launch or return to the app checks again
     if(sw){if(asked!==v){asked=v;sw.postMessage({t:'kyupd',v})}return}
     ready(v)}).catch(()=>{})};
   const banner=v=>{
@@ -192,7 +206,7 @@ body.boot::after{content:'Kuyfi Mapu';position:fixed;inset:0;display:flex;align-
           <button id="bNew" data-es="Llitun · Nuevo juego" data-en="Llitun · New game">Llitun · Nuevo juego</button>
           <button id="bCont" style="display:none" data-es="Continuar" data-en="Continue">Continuar</button>
         </div>
-        <div class="row"><button id="bLang">Glosa: Español</button><button id="bMus">♪ Música: sí</button><button id="bGfx">Gráficos: nuevos</button></div>
+        <div class="row"><button id="bLang">Glosa: Español</button><button id="bMus">♪ Música: sí</button></div>
         <div class="row" id="instRow" style="display:none"><span style="font-size:.85em;color:#e8d49a" data-es="📲 Instalar:" data-en="📲 Install:">📲 Instalar:</span><button id="bAnd">Android</button><button id="bIOS">iPhone / iPad</button></div>
         <div class="help" id="andhint" style="display:none;border:2px solid #e8d49a"><div class="row" style="margin-bottom:.4em"><a id="bAPK" class="ib" href="https://github.com/brogers36/Kuyfi-Mapu/releases/download/android/KuyfiMapu.apk" download>⬇ APK</a><button id="bPWA" data-es="App web" data-en="Web app">App web</button></div><span id="andtxt" data-es="APK: ábrelo y acepta instalar · se actualiza sola." data-en="APK: open it and allow the install · it updates itself.">APK: ábrelo y acepta instalar · se actualiza sola.</span></div>
         <div class="help" id="ioshint" style="display:none;border:2px solid #e8d49a"><span data-es="📲 Instala el juego en tu iPhone: toca &lt;b&gt;Compartir&lt;/b&gt; y luego &lt;b&gt;«Añadir a pantalla de inicio»&lt;/b&gt;. Se abre a pantalla completa y funciona sin internet." data-en="📲 Install on iPhone: tap &lt;b&gt;Share&lt;/b&gt;, then &lt;b&gt;&quot;Add to Home Screen&quot;&lt;/b&gt;. It opens fullscreen and works offline.">📲 Instala el juego en tu iPhone: toca <b>Compartir</b> y luego <b>«Añadir a pantalla de inicio»</b>. Se abre a pantalla completa y funciona sin internet.</span></div>
@@ -10253,7 +10267,10 @@ function npcFace(){for(const e of ents)if(e.amb&&e.wait>0&&Math.abs(e.x-P.x)+Mat
    and can be chosen in Settings (Gráficos: clásicos, beta), so switching is instant. With the new graphics the lof also comes
    alive: villagers stroll around their spots and the palin players run the length of the cancha. */
 const GEM_KEY='kuyfi_gfx';let GEM_ON=true,GEM_READY=false;/* the new graphics are the main version; the classic ones stay selectable in Settings */const GEMI={pc:{},npc:{},seat:{},en:{},mp:{},mm:{},ttl:{},ng:{},cut:{},cc:{},bust:{},stg:{},head:{},pump:{},idl:{},rz:{},ch:{}};
-try{GEM_ON=localStorage.getItem(GEM_KEY)!=='classic'}catch(e){}
+/* Dec 19 (Brandon): the classic-graphics option is taken out for now; everyone plays with the new graphics, also a player who had chosen
+   classic before. The option is kept on the GitHub branch classic-graphics-option; to bring it back, restore this line and the bGfx button in head.html:
+   try{GEM_ON=localStorage.getItem(GEM_KEY)!=='classic'}catch(e){} */
+GEM_ON=true;
 function gemLoad(){if(GEM_READY||gemLoad.busy)return;gemLoad.busy=1;let n=0,done=0;
   const ld=(u,set)=>{n++;const i=new Image();i.onload=()=>{set(i);if(++done===n){GEM_READY=true;gemFlush()}};i.src=u};
   for(const g of ['pc','npc'])for(const k in GEMD[g]){GEMI[g][k]={};for(const d in GEMD[g][k]){const a=GEMD[g][k][d];GEMI[g][k][d]=[];a.forEach((u,j)=>ld(u,i=>GEMI[g][k][d][j]=i))}}
@@ -20700,7 +20717,7 @@ function musLabel(){$('bMus').textContent=AU.muted?(LANG==='es'?'♪ Música: no
 function gfxLabel(){const b=$('bGfx');if(b)b.textContent=LANG==='es'?(GEM_ON?'Gráficos: nuevos':'Gráficos: clásicos (beta)'):(GEM_ON?'Graphics: new':'Graphics: classic (beta)')}
 $('bLang').onclick=()=>{LANG=LANG==='es'?'en':'es';updLang()};
 $('bMus').onclick=()=>toggleMute();
-$('bGfx').onclick=()=>{gemSet(!GEM_ON);gfxLabel();sfx('ok')};gfxLabel();
+if($('bGfx')){$('bGfx').onclick=()=>{gemSet(!GEM_ON);gfxLabel();sfx('ok')};gfxLabel()}   // Dec 19: the button is out for now (branch classic-graphics-option keeps it)
 musLabel();
 const HEROBTN=[['hM','millaray'],['hA','ayelen'],['hL','llanka'],['hK','kallfurungi'],['hN','lienkura']];   /* Dec 11: Lienkura, from Kewün Newen */
 for(const [id,lk] of HEROBTN){const cvs=$(id).querySelector('canvas'),c=cvs.getContext('2d');c.imageSmoothingEnabled=false;

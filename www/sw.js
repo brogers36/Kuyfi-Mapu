@@ -1,13 +1,38 @@
 /* Kuyfi Mapu · service worker: offline play + fresh updates when online. */
-const CACHE = 'kuyfi-v7';
+const CACHE = 'kuyfi-v8';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
+/* Dec 19 (Brandon: "still slow on a low connection… still trying to download the newest file"): installing a new service worker used to
+   download the whole 47 MB game again (CORE holds './'), and until that finished on a weak connection the old network-first worker
+   stayed in charge. Now a new worker fetches only the small files (and lets them fail) and takes over at once. The game already saved
+   by an older worker is kept and served, and copied into the new cache in the background; old caches go only once that copy is done. */
+const SMALL = CORE.filter(u => u !== './' && u !== 'index.html');
+const HTML = { 'Content-Type': 'text/html; charset=utf-8' };
+const within = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
+function savedPage() {   // the saved game in this cache, or else in any older kuyfi- cache (an entry still being written is not waited for long)
+  return within(caches.open(CACHE).then(c => c.match('./')), 1500).then(r => r || caches.keys().then(ks => {
+    const old = ks.filter(k => k.startsWith('kuyfi-') && k !== CACHE).reverse();
+    const tryKey = i => i >= old.length ? Promise.resolve(null) : within(caches.open(old[i]).then(o => o.match('./').then(x => x || o.match('index.html'))), 2500).then(x => x || tryKey(i + 1));
+    return tryKey(0);
+  }));
+}
+let carrying = null;
+function carry() {   // copy the older cache's game into this one, then drop the older caches
+  if (carrying) return carrying;
+  carrying = caches.open(CACHE).then(c => c.match('./').then(have => have ? true : caches.keys().then(ks => {
+    const old = ks.filter(k => k.startsWith('kuyfi-') && k !== CACHE).reverse();
+    const tryKey = i => i >= old.length ? Promise.resolve(null) : caches.open(old[i]).then(o => o.match('./').then(x => x || o.match('index.html'))).then(x => x || tryKey(i + 1));
+    return tryKey(0).then(r => r ? r.blob().then(b => Promise.all([c.put('./', new Response(b, { headers: HTML })), c.put('index.html', new Response(b, { headers: HTML }))])).then(() => true) : false);
+  }))).then(ok => ok ? caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('kuyfi-') && k !== CACHE).map(k => caches.delete(k)))) : null)
+    .catch(() => null).then(() => { carrying = null; });
+  return carrying;
+}
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SMALL)).catch(() => null).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  /* only this game's caches: Kewün and the other Mapudungun apps share the address (brogers36.github.io) and keep their own (Dec 15: v1 deleted theirs) */
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('kuyfi-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(self.clients.claim());
+  carry();
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -21,10 +46,11 @@ self.addEventListener('fetch', e => {
        copy only once the network gave up: on a weak connection that meant a long wait, or nothing. Now the saved copy opens at
        once, with or without a connection. A new build is downloaded in the background only when the page asks for it
        (it reads version.txt), and the page switches to it once the whole file is saved, so a cut download never breaks the game. */
-    e.respondWith(caches.match('./').then(r => r || caches.match('index.html')).then(r => r || fetch(req).then(f => {
+    e.respondWith(savedPage().then(r => r || fetch(req).then(f => {
       if (f && f.ok) { const copy = f.clone(); caches.open(CACHE).then(c => { c.put('./', copy.clone()); c.put('index.html', copy); }); }
       return f;
     })));
+    e.waitUntil(carry());
   } else {
     e.respondWith(caches.match(req).then(r => r || fetch(req).then(f => {
       const copy = f.clone();

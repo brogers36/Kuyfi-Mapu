@@ -57,7 +57,10 @@ function npcFace(){for(const e of ents)if(e.amb&&e.wait>0&&Math.abs(e.x-P.x)+Mat
    and can be chosen in Settings (Gráficos: clásicos, beta), so switching is instant. With the new graphics the lof also comes
    alive: villagers stroll around their spots and the palin players run the length of the cancha. */
 const GEM_KEY='kuyfi_gfx';let GEM_ON=true,GEM_READY=false;/* the new graphics are the main version; the classic ones stay selectable in Settings */const GEMI={pc:{},npc:{},seat:{},en:{},mp:{},mm:{},ttl:{},ng:{},cut:{},cc:{},bust:{},stg:{},head:{},pump:{},idl:{},rz:{},ch:{}};
-try{GEM_ON=localStorage.getItem(GEM_KEY)!=='classic'}catch(e){}
+/* Dec 19 (Brandon): the classic-graphics option is taken out for now; everyone plays with the new graphics, also a player who had chosen
+   classic before. The option is kept on the GitHub branch classic-graphics-option; to bring it back, restore this line and the bGfx button in head.html:
+   try{GEM_ON=localStorage.getItem(GEM_KEY)!=='classic'}catch(e){} */
+GEM_ON=true;
 function gemLoad(){if(GEM_READY||gemLoad.busy)return;gemLoad.busy=1;let n=0,done=0;
   const ld=(u,set)=>{n++;const i=new Image();i.onload=()=>{set(i);if(++done===n){GEM_READY=true;gemFlush()}};i.src=u};
   for(const g of ['pc','npc'])for(const k in GEMD[g]){GEMI[g][k]={};for(const d in GEMD[g][k]){const a=GEMD[g][k][d];GEMI[g][k][d]=[];a.forEach((u,j)=>ld(u,i=>GEMI[g][k][d][j]=i))}}
