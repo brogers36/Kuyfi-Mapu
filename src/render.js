@@ -860,7 +860,7 @@ function renderBattle(){
       const hcv=typeof kyHbPad==='function'?kyHbPad(ctCharSpriteBig(heroLook(),'left',hfr)):ctCharSpriteBig(heroLook(),'left',hfr);hx-=(hcv._padL||0)*hsc/2;   // padded so a wide 2x pose (a punch, a spear) is not cut at the frame's edge
       const hw=hcv.width*hsc/2,hh=hcv.height*hsc/2;
       ell(c,hx+hw/2,HB,hw*.46,3.2,'rgba(0,0,14,.38)');ell(c,hx+hw/2,HB,hw*.3,2,'rgba(0,0,14,.25)');
-      c.save();
+      c.save();if(B.koF!=null&&typeof kyKoXf==='function')kyKoXf(c,hx+hw/2,HB,'h');   // Dec 18: the hero falls before the defeat screen
       c.drawImage(hcv,0,0,hcv.width,hcv.height,hx,Math.round(HB+hb-hh),hw,hh);
       c.restore();
       if(B.heroA>10){c.save();c.globalCompositeOperation='lighter';

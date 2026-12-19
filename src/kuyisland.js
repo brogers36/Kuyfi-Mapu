@@ -40,16 +40,42 @@ if(typeof KY_WP!=='undefined'&&typeof WP==='function')KY_WP.ngoyisl=WP('Kom ngoy
   const lead=j(['D5 - - - F5 - A5 - G5 - F5 - E5 - F5 -','D5 - - - A#4 - D5 - F5 - - - E5 - D5 -','C5 - - - E5 - G5 - C6 - A#5 - A5 - G5 -','A5 - - - - - G#5 - A5 - - - E5 - C#5 -',
     'A#5 - A5 - G5 - A5 - A#5 - - - A5 - G5 -','F5 - E5 - F5 - A5 - D6 - - - C6 - A#5 -','A#5 - - - A5 - G5 - F5 - G5 - A5 - A#5 -','C#6 - - - - - - - E6 - - - C#6 - A5 -']);
   const drA='k . h . s . h k k . h . s . h h',drB='k . k . s . k k k . k . s s s s';
-  /* Dec 18 (Brandon: "make the battle music more metal", like the game's other metal fights, audio.js stgoBoss1-3): two distorted,
-     detuned saw guitars chugging sixteenths on the root and its fifth (palm-muted rests in between), a distorted square lead on the
-     same melody, a triangle bass, and double-kick drums with a crash at each bar */
-  const R2={D:'D2',Bb:'A#1',C:'C2',A:'A1',G:'G1'},F2={D:'A2',Bb:'F2',C:'G2',A:'E2',G:'D2'},CHUG='a a . a a . a a a . a a b b a a';
-  const gt=m=>j(PROG.map(r=>CHUG.replace(/a/g,m[r]).replace(/b/g,m[r].replace(/\d/,d=>String(+d+1))))),
-    bass2=j(PROG.map(r=>rep(R2[r],2)+' . '+R2[r]+' '+rep(R2[r],2)+' . '+R2[r]+' '+rep(R2[r],4)+' '+rep(R2[r],4)));
-  const dA='c k s k k k s k k k s k k k s k',dB='k k s k k k s k k k s k s s s s',dC='c s k s k s k s k s k s k s k s',dD='k s k s k s k s k k s k s s s s';
-  SONGS.kyIsl=mkSong({bpm:172,loop:1,ch:[{w:'sawtooth',v:.11,dist:2,det:9,t:gt(R2)},{w:'sawtooth',v:.07,dist:2,det:-7,t:gt(F2)},
-    {w:'square',v:.06,dist:1,t:lead},{w:'triangle',v:.42,t:bass2},{w:'sine',v:.04,t:pad},
-    {d:1,v:.64,t:j([dA,dB,dA,dB,dC,dD,dC,dD])},{d:1,v:.26,t:rep('h . h . h . h . h . h . h . h .',8)}]});
+  /* Dec 18 (Brandon: "make the music more sea shanty metal with the mapuche rhythms"): rebuilt on the game's kultrun cadence
+     (audio.js kultrunize: each beat is six quick steps, the kultrun striking long-short on 1 and 5), which is also a sea shanty's
+     6/8 jig. D Dorian. A verse (Dm C Dm A | Dm C Bb-A Dm) and a stomping chorus (F C Dm A | F C Bb-A Dm), all original. Layers:
+     the tune on a distorted square lead, doubled by a trutruka in the chorus; two distorted saw guitars galloping da-da-da . da-da on
+     root and fifth; a squeezebox drone holding each chord; a bass on the long-short; the kultrun, kaskawilla on 1 and 4, the shanty's
+     stomp (kick on 1 and 3) and clap (2 and 4), a crash every two bars, the pifilka at the end of each half */
+  {const NT=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],up=(n,k)=>{const m=/^([A-G]#?)(\d)$/.exec(n),v=NT.indexOf(m[1])+12*+m[2]+k;return NT[v%12]+Math.floor(v/12)};
+  const seq=a=>a.map(([n,l])=>(n==='.'?'.':n)+' '+(n==='.'?rep('.',l-1):rep('-',l-1))).join(' ').replace(/\s+/g,' ').trim();
+  const P=(...x)=>{const o=[];for(let k=0;k<x.length;k+=2)o.push([x[k],x[k+1]]);return o};
+  const MEL=[ // sixteen bars of four beats (24 steps): the verse, then the chorus
+    P('D5',4,'D5',2,'D5',4,'A4',2,'D5',4,'F5',2,'A5',6), P('G5',4,'F5',2,'E5',4,'C5',2,'E5',4,'G5',2,'C5',6),
+    P('D5',4,'E5',2,'F5',4,'G5',2,'A5',4,'G5',2,'F5',4,'E5',2), P('E5',4,'C#5',2,'A4',6,'C#5',4,'E5',2,'A5',6),
+    P('D6',4,'C6',2,'A5',4,'F5',2,'G5',4,'A5',2,'D5',6), P('E5',4,'G5',2,'C6',4,'B5',2,'A5',4,'G5',2,'E5',6),
+    P('F5',4,'G5',2,'A#5',4,'A5',2,'G5',4,'F5',2,'E5',4,'C#5',2), P('D5',6,'A4',6,'D5',6,'.',6),
+    P('A5',6,'A5',4,'A5',2,'C6',4,'A5',2,'F5',6), P('G5',6,'G5',4,'E5',2,'G5',4,'C6',2,'E5',6),
+    P('F5',4,'A5',2,'D6',6,'C6',4,'A5',2,'F5',6), P('E5',4,'F5',2,'E5',4,'C#5',2,'A4',6,'E5',6),
+    P('A5',6,'C6',4,'A5',2,'F5',4,'A5',2,'C6',6), P('D6',4,'C6',2,'B5',4,'G5',2,'E5',4,'G5',2,'C6',6),
+    P('D6',4,'C6',2,'A#5',4,'A5',2,'G5',4,'E5',2,'C#5',6), P('D5',6,'A5',4,'F5',2,'D5',6,'.',6)];
+  const lead=j(MEL.map(seq)),trut=j(MEL.map((b,k)=>k<8?rep('.',24):seq(b.map(([n,l])=>[n==='.'?'.':up(n,-12),l]))));
+  // the chords, one per beat (Bb-A in bars 7 and 15)
+  const CH=['Dm','C','Dm','A','Dm','C','BA','Dm','F','C','Dm','A','F','C','BA','Dm'],RO={Dm:'D2',C:'C2',A:'A1',F:'F2',B:'A#1'},FI={Dm:'A2',C:'G2',A:'E2',F:'C3',B:'F2'};
+  const beatC=b=>{const c=CH[Math.floor(b/4)];return c==='BA'?(b%4<2?'B':'A'):c};
+  const L=16*24,G=[0,1,2,4,5],tr=f=>{const o=[];for(let i=0;i<L;i++)o.push(f(i)||'.');return o.join(' ')};
+  const gtr1=tr(i=>G.includes(i%6)?RO[beatC(Math.floor(i/6))]:null),gtr2=tr(i=>G.includes(i%6)?FI[beatC(Math.floor(i/6))]:null);
+  const bass2=tr(i=>i%6===0?up(RO[beatC(Math.floor(i/6))],12)+' - - -':i%6===4?up(RO[beatC(Math.floor(i/6))],12)+' -':null).split(' ').slice(0,L).join(' ');
+  const DR={Dm:['D4','F4','A4'],C:['C4','E4','G4'],A:['C#4','E4','A4'],F:['C4','F4','A4'],B:['D4','F4','A#4']};
+  const box=k=>tr(i=>i%12===0?DR[beatC(Math.floor(i/6))][k]+' '+rep('-',11):null).split(' ').slice(0,L).join(' ');
+  const drum=f=>tr(f);
+  SONGS.kyIsl=mkSong({bpm:399,loop:1,ch:[
+    {w:'square',v:.06,dist:2,soft:1,t:lead},{w:'trut',v:.07,t:trut},
+    {w:'sawtooth',v:.085,dist:2,soft:1,det:8,t:gtr1},{w:'sawtooth',v:.06,dist:2,soft:1,det:-7,t:gtr2},
+    {w:'triangle',v:.42,t:bass2},{w:'sawtooth',v:.016,t:box(0)},{w:'sawtooth',v:.014,t:box(2)},
+    {d:1,v:1.2,kul:1,lite:1,t:drum(i=>i%6===0?'K':i%6===4?'u':null)},{d:1,v:.5,lite:1,t:drum(i=>i%6===0||i%6===3?'j':null)},
+    {d:1,v:.5,t:drum(i=>i%24===0||i%24===12?'k':i%24===6||i%24===18?'s':(Math.floor(i/192)===1&&(i%6===1||i%6===2))?'k':null)},
+    {d:1,v:.5,t:drum(i=>i%48===0?'c':null)},{d:1,v:.22,t:drum(i=>i%2?'h':null)},{d:1,v:.5,t:drum(i=>(i%192===188||i%192===190)?'p':null)}]});
+  }
   }
   for(const n of ['kySea'])for(const c of SONGS[n].ch)c.v=Math.min(.9,c.v*2.3)}
 
@@ -228,9 +254,9 @@ function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist()
   for(let i=0;i<70;i++){const x=(i*53+frame*.6)%LW,y=(i*37+frame*3.2)%LH;c.fillStyle='rgba(200,220,240,.22)';c.fillRect(Math.round(x),Math.round(y),1,4)}
   if(frame%240<6){c.fillStyle='rgba(220,230,255,'+(.25*(1-(frame%240)/6))+')';c.fillRect(0,0,LW,LH)}}}
 {const _dp=kyDrawPartner;kyDrawPartner=function(c){if(!(B&&B.kyIsl))return _dp.apply(this,arguments);
+  c.save();if(B.koF!=null)kyKoXf(c,0,0,'p');   // capsizing: Liwen and the wampo go over with the hero
   c.save();c.translate(LW-34,149);c.scale(.3,.3);c.translate(-(LW-52),-161);   // Dec 18: smaller again beside the island, at the hero's size, a step behind
   _dp.apply(this,arguments);c.restore();
-  kyIslBar(c);
   // the wampo under the two of you, and the swell over its hull
   const x0=LW-66,x1=LW-22,y=146+Math.round(Math.sin(frame/18)*1.5);
   const WB=kyA('wampo_b'),SF=kyA('sea_front');
@@ -239,6 +265,7 @@ function kyIslFight(){const F=S.flags;F.ky_isl_try=(F.ky_isl_try||0)+1;persist()
   c.fillStyle='#7a4a24';c.beginPath();c.moveTo(x0-2,y-3);c.quadraticCurveTo((x0+x1)/2,y+9,x1+3,y-4);c.lineTo(x1+1,y-2);c.quadraticCurveTo((x0+x1)/2,y+10,x0,y-1);c.fill();
   c.fillStyle='#a06a34';c.fillRect(x0+4,y-3,x1-x0-8,1);
   }
+  c.restore();kyIslBar(c);
   if(SF){const im=SF[0],h=34,w=h*im.naturalWidth/im.naturalHeight,ox=(frame*.35)%w,yy=y-5+Math.round(Math.sin(frame/18)*1.5);for(let x=-ox;x<LW;x+=w)c.drawImage(im,Math.round(x),yy,w,h);return}   // the sea in front of everything, across the whole battle
   for(let k=0;k<3;k++){const yy=y+5+k*4;c.fillStyle='rgba(30,80,110,'+(.75-k*.1)+')';c.fillRect(x0-14,yy,x1-x0+30,5);c.fillStyle='rgba(220,240,255,.7)';
     for(let x=x0-14;x<x1+16;x+=4)c.fillRect(x,yy+Math.round(Math.sin(x/6+frame/9+k)*1.2),2,1)}}}
@@ -376,10 +403,53 @@ if(typeof WHOLOOK!=='undefined')WHOLOOK.Liwen='liwen';
 setTimeout(()=>{try{kyOwFrames('liwen')}catch(e){}},2500);
 /* Dec 18 (Brandon: "you can't see the wapi's health bar"): its feet are in the sea, so the usual bar under them was covered by the
    swell. Its name, bar and tags now sit on the right, under the party panel, on a dark band, over everything */
-function kyIslBar(c){const e=B&&B.en&&B.en.find(x=>x.t==='ngoyisl'&&!x.dead);if(!e||window.FILM)return;
+function kyIslBar(c){const e=B&&B.en&&B.en.find(x=>x.t==='ngoyisl'&&!x.dead);if(!e||window.FILM||(B.defA&&B.defA.e===e))return;
   const w=Math.min(150,Math.round(LW*.42)),x=LW-w-8,y=62,f=Math.max(0,e.hp/e.max);
   c.save();c.fillStyle='rgba(8,14,24,.72)';c.fillRect(x-2,y-2,w+4,22);c.strokeStyle='rgba(200,225,240,.45)';c.lineWidth=1;c.strokeRect(x-1.5,y-1.5,w+3,21);
   c.font='bold 9px sans-serif';c.textAlign='left';c.fillStyle='#fff4d8';c.fillText(e.label||ET.ngoyisl.name,x+2,y+8);
   c.fillStyle='#181018';c.fillRect(x+1,y+11,w-2,6);c.fillStyle='#4a1a1f';c.fillRect(x+2,y+12,w-4,4);
   c.fillStyle=e.hp<e.max*.5?'#e0402a':'#f07028';c.fillRect(x+2,y+12,Math.round((w-4)*f),4);c.fillStyle='#ffb070';c.fillRect(x+2,y+12,Math.round((w-4)*f),1);
   c.restore();if(typeof kyEnemyTags==='function')kyEnemyTags(e,x+2,y+28,true)}
+/* Dec 18 (Brandon: "a defeat animation ... for the players"): before the defeat screen (src/kuygameover.js) the party falls.
+   On land each one collapses forward, toward the enemy, from the feet (backward would carry them off the screen's edge), Liwen a moment after the hero; at sea the giant wave comes over and the
+   wampo capsizes, rolling over and sinking under the swell with both of them. */
+function kyKoXf(c,px,py,who){if(!B||B.koF==null)return;let t=frame-B.koF;
+  if(B.kyIsl){const k=Math.min(1,Math.max(0,(t-30)/60)),e=k*k*(3-2*k),X=LW-44,Y=150,sink=Math.max(0,(t-60)/70)*34;
+    c.translate(X,Y+Math.min(34,sink));c.rotate(-e*2.1);c.translate(-X,-Y);if(t>70)c.globalAlpha=Math.max(.15,1-(t-70)/90);return}
+  if(who==='p')t-=10;const k=Math.min(1,Math.max(0,t/34)),e=k*k;
+  c.translate(px,py+e*2);c.rotate(-e*1.45+(k>=1?Math.sin(Math.min(1,(t-34)/12)*Math.PI)*.06:0));c.translate(-px,-py);if(t>60)c.globalAlpha=Math.max(.55,1-(t-60)/60)}
+{const _dp=kyDrawPartner;kyDrawPartner=function(c){if(!(B&&B.koF!=null)||B.kyIsl)return _dp.apply(this,arguments);
+  c.save();kyKoXf(c,LW-28,138,'p');const r=_dp.apply(this,arguments);c.restore();return r}}
+/* Dec 18 (Brandon: "a defeat animation for the island"): when the last blow lands, Kuyfi Mongelechi Wapi roars once (the screen
+   shakes, a flash), then sinks back into the sea, leaning as it goes: the stones of its back break off and fall, each throwing up
+   a splash; foam boils all along the waterline and spray climbs its sides; last, rings of foam spread where it went down. The
+   part under the water is cut off at the waterline, so it truly goes under. Through Game 1's DEFEAT driver (src/defeat.js). */
+if(typeof DEFEAT!=='undefined')DEFEAT.ngoyisl={T:340};
+{const _dd=drawDefeat;drawDefeat=function(c){const A=B&&B.defA;if(!A||A.done||A.k!=='ngoyisl')return _dd.apply(this,arguments);
+  const e=A.e,cvs=enemyCanvas('ngoyisl',ET.ngoyisl.bs,10),W=cvs.width,H=cvs.height,cx=e._cx||W/2,y0=e._y!=null?e._y:0,wat=(e._bse||160)-2;
+  if(!A.P){A.P=[];A.f=frame;B.flash=12;try{dRumble(1.2,.35)}catch(err){}}
+  const n=Math.max(0,Math.min(6,frame-A.f));A.f=frame;
+  for(let i=0;i<n&&A.t<A.T;i++){A.t++;const t=A.t;
+    if(t===44){try{dRumble(3,.4)}catch(err){}}
+    if(t>50&&t<240&&t%3===0){const s=Math.min(1,(t-44)/220);A.P.push({k:'st',x:cx+(Math.random()-.5)*W*.75,y:y0+s*H*.9+Math.random()*30,vx:(Math.random()-.5)*.6,vy:0,r:2+Math.random()*3})}
+    if(t>44&&t<290&&t%2===0)for(let q=0;q<2;q++)A.P.push({k:'sp',x:cx+(Math.random()-.5)*W*.9,y:wat,vx:(Math.random()-.5)*1.2,vy:-1.5-Math.random()*2.6,l:30+Math.random()*20,r:1+Math.random()*1.5});
+    for(const p of A.P){if(p.k==='st'){p.vy+=.12;p.x+=p.vx;p.y+=p.vy;if(p.y>=wat){p.dead=1;for(let q=0;q<5;q++)A.P.push({k:'sp',x:p.x,y:wat,vx:(Math.random()-.5)*1.6,vy:-1-Math.random()*2,l:24,r:1+Math.random()});if(Math.random()<.3)try{dThud(.6)}catch(err){}}}
+      else{p.vy+=.09;p.x+=p.vx;p.y+=p.vy;if(--p.l<=0||p.y>wat+2)p.dead=1}}
+    A.P=A.P.filter(p=>!p.dead)}
+  const t=A.t,u=Math.max(0,Math.min(1,(t-44)/250)),sk=u*u*(3-2*u),shx=t<60?(Math.random()-.5)*4*(1-t/60):Math.sin(t/3)*.8*(1-u),dy=sk*(H+12),rot=Math.sin(u*Math.PI*.6)*.07;
+  if(t<60)B.shake=Math.max(B.shake||0,4);
+  if(dy<H+10){c.save();c.beginPath();c.rect(0,0,LW,wat+3);c.clip();c.translate(cx+shx,wat);c.rotate(-rot);c.scale(-1,1);c.drawImage(cvs,-Math.ceil(W/2),y0-wat+dy);
+    if(t<70){c.globalCompositeOperation='lighter';c.globalAlpha=(1-t/70)*.35;c.drawImage(cvs,-Math.ceil(W/2),y0-wat+dy)}c.restore()}
+  // the foam boiling along the waterline, wider than the creature, fading once it is gone
+  const fa=t<44?0:t<300?Math.min(1,(t-44)/30):Math.max(0,(A.T-t)/40);
+  if(fa>0){c.save();for(let i=0;i<26;i++){const x=cx-W*.55+i*W*1.1/25+Math.sin(t/7+i)*3,r=6+((i*7)%5)+Math.sin(t/5+i*2)*2;
+      c.fillStyle='rgba(225,242,248,'+(.55*fa).toFixed(2)+')';c.beginPath();c.ellipse(x,wat+1,r*1.4,r*.55,0,0,6.283);c.fill()}
+    c.fillStyle='rgba(255,255,255,'+(.35*fa).toFixed(2)+')';c.fillRect(Math.round(cx-W*.5),Math.round(wat-1),Math.round(W),2);c.restore()}
+  // rings where it went down
+  if(t>250){c.save();for(let k=0;k<3;k++){const v=((t-250)/90+k*.33)%1;c.strokeStyle='rgba(225,242,248,'+(.5*(1-v)*Math.min(1,(A.T-t)/30)).toFixed(2)+')';c.lineWidth=1.5;
+      c.beginPath();c.ellipse(cx,wat+2,20+v*W*.6,4+v*10,0,0,6.283);c.stroke()}c.restore()}
+  for(const p of A.P){if(p.k==='st'){c.fillStyle='#5a5448';c.fillRect(Math.round(p.x),Math.round(p.y),Math.round(p.r),Math.round(p.r));c.fillStyle='#7a7262';c.fillRect(Math.round(p.x),Math.round(p.y),Math.round(p.r),1)}
+    else{c.fillStyle='rgba(230,245,255,'+Math.min(1,p.l/20).toFixed(2)+')';c.fillRect(Math.round(p.x),Math.round(p.y),Math.max(1,Math.round(p.r)),Math.max(1,Math.round(p.r)))}}
+  if(A.t>=A.T){A.done=1;e.dead=true;e.fadeT=0;victory()}}}
+/* while the party is falling before the defeat screen, nothing reopens the battle menu */
+{const _bm=battleMenu;battleMenu=function(){if(!B||B.koF!=null)return;return _bm.apply(this,arguments)}}

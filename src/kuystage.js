@@ -255,7 +255,4 @@ function kyFiuraWon(){S.flags.ky_fiura=1;S.gold+=40;persist();sfx('lvl');
   return _oc.apply(this,arguments)}}
 
 /* losing a fight in Kuyfi's places: Liwen (or, in the present, the kuku) carries you back to the fire */
-{const _df=defeat;defeat=function(){if(B&&B.o&&B.o.arena)return _df.apply(this,arguments);const rg=MAPS[CUR]&&MAPS[CUR].region;if(rg!=='pukem'&&rg!=='kpres')return _df.apply(this,arguments);
-  const lost=Math.floor(S.gold/4);S.gold-=lost;playSong('intro');const who=rg==='pukem'?'Liwen':(S.gloss==='en'?'your kuku':'tu kuku');
-  say([N('Te quedas sin fuerzas... '+(rg==='pukem'?'Liwen':'Tu kuku')+' te encuentra y te lleva junto al kütral.'+(lost?' Pierdes '+numP(lost)+' ngülliw.':''),'You collapse... '+(rg==='pukem'?'Liwen':'Your kuku')+' finds you and carries you back to the fire.'+(lost?' You lose '+numP(lost)+' ngülliw.':''))],()=>{
-    S.curse=0;S.hp=maxHP();mode='map';B=null;const sv=S.save;AU.name=null;loadMap(sv.map,sv.x,sv.y)})}}
+/* (Dec 18: the defeat screen in src/kuygameover.js now says who carries you back: Liwen in Pukem, your kuku elsewhere) */
