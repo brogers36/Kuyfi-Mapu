@@ -491,8 +491,8 @@ function kyBoatXf(c){if(!B||!B.kyIsl)return;const X=LW-44,Y=152,bob=Math.sin(fra
    learned), each weather word with its -pe form and what it does, «fütra rewrewngepe» among them once the island is beaten; and
    in Chemkün (items) the giant waves show as a word of power, with where to use it. */
 {const _vl=vocabLines;vocabLines=function(){const ls=_vl.apply(this,arguments),F=S.flags||{};if(!F.ky_pe||typeof KY_WX==='undefined')return ls;
-  ls.push(N('— Palabras del clima, con -pe (en batalla: Llamar · -pe · Mawün) —','— Weather words, with -pe (in battle: Call · -pe · Mawün) —'));
+  ls.push(N('— Palabras del clima, con -pe (en batalla: Newen · -pe · Mawün) —','— Weather words, with -pe (in battle: Newen · -pe · Mawün) —'));
   for(const k in KY_WX){if(k==='amule'&&!F.ky_amulepe)continue;if(k==='rew'&&!F.ky_rew)continue;const W=KY_WX[k];ls.push(L('',W.f[0],W.es,W.en))}
   return ls}}
 {const _io=itemOpts;itemOpts=function(){const o=_io.apply(this,arguments);if(B||!(S.flags&&S.flags.ky_rew))return o;const en=S.gloss==='en';
-  o.push({m:'Fütrake rew · fütra rewrewngepe',g:en?'word of power, the giant waves: use it in battle (Call · -pe · Mawün)':'palabra de poder, las olas gigantes: se usa en batalla (Llamar · -pe · Mawün)',v:'kyrew_info',dis:true});return o}}
+  o.push({m:'Fütrake rew · fütra rewrewngepe',g:en?'word of power, the giant waves: use it in battle (Newen · -pe · Mawün)':'palabra de poder, las olas gigantes: se usa en batalla (Newen · -pe · Mawün)',v:'kyrew_info',dis:true});return o}}
