@@ -194,7 +194,7 @@ function kcOverlay(c,cx,cy){const k=M&&M.kc;if(!k||!S)return;
   if(k.smoke){const open=k.vents.filter(v=>S.flags['kc:'+CUR+':'+v]).length;
     if(open<k.vents.length||!k.vents.length){if(!KC_SMK||KC_SMK.width!==LW){KC_SMK=document.createElement('canvas');KC_SMK.width=LW;KC_SMK.height=LH}
       const s=KC_SMK.getContext('2d'),px=P.fx*T+8-cx,py=P.fy*T+8-cy+VY,r=34+open*16;s.globalCompositeOperation='source-over';s.clearRect(0,0,LW,LH);s.fillStyle='rgba(58,54,50,.94)';s.fillRect(0,0,LW,LH);
-      for(let i=0;i<6;i++){const wx=((i*61+frame*.35)%(LW+80))-40,wy=20+i*34+Math.sin(frame/50+i)*6;s.fillStyle='rgba(96,90,84,.5)';s.beginPath();s.ellipse(wx,wy,44,9,0,0,6.283);s.fill()}
+      if(!(typeof kfSmoke==='function'&&kfSmoke(s,cx,cy)))for(let i=0;i<6;i++){const wx=((i*61+frame*.35)%(LW+80))-40,wy=20+i*34+Math.sin(frame/50+i)*6;s.fillStyle='rgba(96,90,84,.5)';s.beginPath();s.ellipse(wx,wy,44,9,0,0,6.283);s.fill()}
       s.globalCompositeOperation='destination-out';const g=s.createRadialGradient(px,py,r*.35,px,py,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');s.fillStyle=g;s.beginPath();s.arc(px,py,r,0,6.283);s.fill();
       c.drawImage(KC_SMK,0,0,LW,LH)}}
   if(k.jars){const n=S.flags['kcw:'+CUR]||0;OV.push(()=>txt('Ko × '+n,LW-6,34,'#a8e0f8',11,'right'))}}
