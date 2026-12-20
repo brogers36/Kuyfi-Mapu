@@ -339,7 +339,7 @@ function kqLonkoTalk(){const F=S.flags;
   if(F.kq_lonko_ask&&!F.kq_lonko_done)return say([L('Lonko','Pu palife mew amunge.','Ve donde los palife.','Go to the palin players.')]);
   kyLonkoTalk()}
 function kqPalinTalk(){const F=S.flags;
-  if(F.kq_lonko_ask&&!F.kq_lonko_done){const opts=kyShuf(['palitumün','palitumu','palituyu']).map(o=>({m:o,v:o}));
+  if(F.kq_lonko_ask&&!F.kq_lonko_done){const opts=kyShuf(['palitumün','palitumu','palituayu']).map(o=>({m:o,v:o}));
     return say([L('Palife','Lonko chem pi?','¿Qué dice el lonko?','What does the lonko say?'),N('Los palife, cinco o seis, dejan los wiño y te miran. El lonko les manda, a todos: ¡jueguen palín!','The palin players, five or six of them, put down their wiño and look at you. The lonko tells them, all of them: play palin!')],()=>
       choose({m:'palitu___',es:'¡Jueguen palín! (a todos):',en:'Play palin! (to all):'},opts,v=>{
         if(v!=='palitumün'){sfx('bad');return say([N(v==='palitumu'?'-mu es a dos. Son cinco o seis.':'-ayu es «tú y yo». Es una orden del lonko a ellos.',v==='palitumu'?'-mu is to two. There are five or six.':'-ayu is "you and I". It is the lonko\'s order to them.')],kqPalinTalk)}

@@ -247,8 +247,8 @@ const KYK13={q:L('Konew','Rimü mew aliwen mew lüykey; karü ngekelay, chod nge
 STONES.me={intro:[L('Kura','Kiñe wirintungechi kura pi: «Chew püle?»','Una piedra tallada pregunta: «¿Hacia dónde?»','A carved stone asks: "Which way?"'),
     N('-me- es «ir a hacer allá»; -pa-, «venir a hacer acá». Kintumeaiñ: vamos todos a mirar allá. Tripapange: sal para acá. Y -chi es «que yo...»: adkintuchi, «que yo mire con cuidado».','-me- is "go and do it there"; -pa-, "come and do it here". Kintumeaiñ: let\'s all go and look there. Tripapange: come out here. And -chi is "let me...": adkintuchi, "let me look closely".')],
   qs:[{q:N('A la araña escondida: «¡sal para acá!»','To the hidden spider: "come out here!"'),o:['tripapange','tripange','tripamenge'],a:'tripapange'},
-      {q:N('A los tres: «¡vamos todos a cantar allá!»','To the three of you: "let\'s all go and sing there!"'),o:['ülkantumeiñ','ülkantupaiñ','ülkantuaiñ'],a:'ülkantumeiñ'},
-      {q:N('Para ti: «que yo mire con cuidado»','For yourself: "let me look closely"'),o:['adkintuchi','adkintunge','adkintuiñ'],a:'adkintuchi'}]};
+      {q:N('A los tres: «¡vamos todos a cantar allá!»','To the three of you: "let\'s all go and sing there!"'),o:['ülkantumeaiñ','ülkantupayaiñ','ülkantuaiñ'],a:'ülkantumeaiñ'},
+      {q:N('Para ti: «que yo mire con cuidado»','For yourself: "let me look closely"'),o:['adkintuchi','adkintunge','adkintuaiñ'],a:'adkintuchi'}]};
 function krHole(){const F=S.flags;
   if(F.kr_hole)return say([N('El hilo de la araña, roto. Lleva al hoyo del suroeste.','The spider\'s thread, broken. It leads to the hole in the southwest.')]);
   if(!F.kr_ep4)return say([N('Un hilo de tela de araña, largo, que brilla con la luz del fuego. Va desde una ruka hasta el suroeste.','A long thread of spider web, shining in the firelight. It runs from one ruka to the southwest.')]);

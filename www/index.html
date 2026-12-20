@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='369fae5-202612192011';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='b4fd4ef-202612192104';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -8570,11 +8570,11 @@ function renderMap(){
   }
   if(typeof drawExits==='function'){drawExits(c,cx,cy);drawGuide(c,cx,cy);drawMainMarks(c,cx,cy);drawOptGuide(c,cx,cy)}   // Dec 7 (Kewün beta): gold chevrons at every way out, and the guide toward the main task
   // trawün rukas carry a small woven banner over the door so players find the lesson
-  if(M.doors)for(const k in M.doors){if(!/_trawun$/.test(M.doors[k].to))continue;const [qx,qy]=k.split(',').map(Number),X=qx*T-cx+8,Y=(qy-1)*T-cy+VY-6;
+  if(M.doors)for(const k in M.doors){if(!/_(trawun|nemulwe)$/.test(M.doors[k].to))continue;const nemw=/_nemulwe$/.test(M.doors[k].to);const [qx,qy]=k.split(',').map(Number),X=qx*T-cx+8,Y=(qy-1)*T-cy+VY-6;
     if(X<-30||X>LW+30||Y<-20||Y>LH)continue;const sw=Math.sin(frame/30)*.6;
-    R(c,X-13,Y-1,26,9,'#2a1a10');R(c,X-12,Y,24,7,'#c8402a');for(let j=0;j<12;j++)R(c,X-12+j*2,Y+(j%2?1:5),1,1,'#f4e8c8');R(c,X-12,Y+3,24,1,'#2a1a10');
-    R(c,X-12+Math.round(sw),Y+7,1,3,'#c8402a');R(c,X+11+Math.round(sw),Y+7,1,3,'#c8402a');
-    OV.push(()=>txt('trawün',X,Y-3,'#ffe8a0',11,'center'))}
+    R(c,X-13,Y-1,26,9,'#2a1a10');R(c,X-12,Y,24,7,nemw?'#2a6ab0':'#c8402a');for(let j=0;j<12;j++)R(c,X-12+j*2,Y+(j%2?1:5),1,1,'#f4e8c8');R(c,X-12,Y+3,24,1,'#2a1a10');
+    R(c,X-12+Math.round(sw),Y+7,1,3,nemw?'#2a6ab0':'#c8402a');R(c,X+11+Math.round(sw),Y+7,1,3,nemw?'#2a6ab0':'#c8402a');
+    const nlab=nemw&&typeof nemLearned==='function'&&typeof NEMW!=='undefined'&&NEMW[CUR]?'nemülwe '+nemLearned(CUR)+'/10':'nemülwe';OV.push(()=>txt(nemw?nlab:'trawün',X,Y-3,'#ffe8a0',11,'center'))}
   // the Weichawe ruka: a dark board with red letters over the door
   if(M.doors)for(const k in M.doors){if(!/_weichawe$/.test(M.doors[k].to))continue;const [qx,qy]=k.split(',').map(Number),X=qx*T-cx+8,Y=(qy-1)*T-cy+VY-8;
     if(X<-40||X>LW+40||Y<-20||Y>LH)continue;const gl=.55+.25*Math.sin(frame/18);
@@ -11158,7 +11158,7 @@ kyMap('k_lof',Object.assign({},KYOUT,{name:'Pukem lof',g:{es:'El lof del pasado,
    {id:'ky_lonko',kind:'npc',look:'lonko',x:25,y:1,path:[[19,1],[29,1]],pause:160,talk:()=>kyLonkoTalk(),bub:['Mari mari!']},
    {id:'ky_kona',kind:'npc',look:'kona',x:8,y:9,path:[[8,9],[13,9]],pause:120,act:'wood',talk:()=>kyKonaTalk(),bub:['Wütreley!','Mamüll yelen.']},
    {id:'ky_child',kind:'npc',look:'child',x:18,y:12,path:[[18,12],[23,12]],pause:90,talk:()=>kyChildTalk(),bub:['Pire!','Awkantuayu!']},
-   {id:'ky_child2',kind:'npc',look:'childf',fem:1,x:11,y:6,path:[[11,6],[11,2],[14,2]],pause:70,talk:()=>say([L('Pichi domo','Liwen ñi weny eymi?','¿Eres amigo de Liwen?','Are you Liwen\'s friend?'),N('Una niña te sigue a saltitos y se esconde detrás de la ruka cuando la miras.','A little girl hops along behind you and hides behind the ruka when you look at her.')]),bub:['Iney eymi?']},
+   {id:'ky_child2',kind:'npc',look:'childf',fem:1,x:11,y:6,path:[[11,6],[11,5],[7,5]]   /* Dec 19: she used to run where the nemülwe now stands */,pause:70,talk:()=>say([L('Pichi domo','Liwen ñi weny eymi?','¿Eres amigo de Liwen?','Are you Liwen\'s friend?'),N('Una niña te sigue a saltitos y se esconde detrás de la ruka cuando la miras.','A little girl hops along behind you and hides behind the ruka when you look at her.')]),bub:['Iney eymi?']},
    {id:'ky_story',kind:'npc',look:'elder',x:16,y:6,dir:'left',fixed:1,seated:1,talk:()=>kyStoryTalk(),bub:['Kiñe epew...','Kuyfi...']},
    {id:'ky_herb',kind:'npc',look:'gatherer',fem:1,x:23,y:9,path:[[23,9],[27,9]],pause:100,talk:()=>kyHerbTalk(),bub:['Lawen...','Foye!']},
    {id:'ky_shep',kind:'npc',look:'walker',x:24,y:11,dir:'down',fixed:1,talk:()=>kyShepherdTalk(),bub:['Ufisa!','Ñamüy...']},
@@ -12057,7 +12057,7 @@ function kqLonkoTalk(){const F=S.flags;
   if(F.kq_lonko_ask&&!F.kq_lonko_done)return say([L('Lonko','Pu palife mew amunge.','Ve donde los palife.','Go to the palin players.')]);
   kyLonkoTalk()}
 function kqPalinTalk(){const F=S.flags;
-  if(F.kq_lonko_ask&&!F.kq_lonko_done){const opts=kyShuf(['palitumün','palitumu','palituyu']).map(o=>({m:o,v:o}));
+  if(F.kq_lonko_ask&&!F.kq_lonko_done){const opts=kyShuf(['palitumün','palitumu','palituayu']).map(o=>({m:o,v:o}));
     return say([L('Palife','Lonko chem pi?','¿Qué dice el lonko?','What does the lonko say?'),N('Los palife, cinco o seis, dejan los wiño y te miran. El lonko les manda, a todos: ¡jueguen palín!','The palin players, five or six of them, put down their wiño and look at you. The lonko tells them, all of them: play palin!')],()=>
       choose({m:'palitu___',es:'¡Jueguen palín! (a todos):',en:'Play palin! (to all):'},opts,v=>{
         if(v!=='palitumün'){sfx('bad');return say([N(v==='palitumu'?'-mu es a dos. Son cinco o seis.':'-ayu es «tú y yo». Es una orden del lonko a ellos.',v==='palitumu'?'-mu is to two. There are five or six.':'-ayu is "you and I". It is the lonko\'s order to them.')],kqPalinTalk)}
@@ -13476,7 +13476,7 @@ function kvFieldStone(){const F=S.flags;if(F.kv_fstone)return say([N('La piedra 
   if(!F.ky_pe)return say([N('Una piedra con cuatro dibujos: una nube, un copo, un remolino, un sol. Debajo, un hueco para una palabra.','A stone with four pictures: a cloud, a flake, a whirl, a sun. Under them, a hollow for a word.')]);
   ksQuiz([N('La piedra del clima: una nube, un copo, un remolino, un sol. Pide la palabra de cada uno.','The weather stone: a cloud, a flake, a whirl, a sun. It asks for the word of each.')],
     [{q:N('El copo: «¡que nieve!»','The flake: "let it snow!"'),o:['pirepe','pirey','pirelay'],a:'pirepe'},
-     {q:N('El remolino: «¡que sople el viento!»','The whirl: "let the wind blow!"'),o:['kürüftupe','kürüftuy','kürüftuyu'],a:'kürüftupe'},
+     {q:N('El remolino: «¡que sople el viento!»','The whirl: "let the wind blow!"'),o:['kürüftupe','kürüftuy','kürüftuayu'],a:'kürüftupe'},
      {q:N('El sol, tapado por la nube: «¡que no llueva!»','The sun, covered by the cloud: "let it not rain!"'),o:['mawünkilpe','mawünpe','mawünlay'],a:'mawünkilpe'}],
     ()=>{F.kv_fstone=1;persist();gainPiwke([N('La nube tallada se corre a un lado y deja ver el sol. Detrás de la piedra, en un hueco seco, hay un pedazo de piwke.','The carved cloud slides aside and shows the sun. Behind the stone, in a dry hollow, lies a piwke piece.')])})}
 
@@ -14281,8 +14281,8 @@ const KYK13={q:L('Konew','Rimü mew aliwen mew lüykey; karü ngekelay, chod nge
 STONES.me={intro:[L('Kura','Kiñe wirintungechi kura pi: «Chew püle?»','Una piedra tallada pregunta: «¿Hacia dónde?»','A carved stone asks: "Which way?"'),
     N('-me- es «ir a hacer allá»; -pa-, «venir a hacer acá». Kintumeaiñ: vamos todos a mirar allá. Tripapange: sal para acá. Y -chi es «que yo...»: adkintuchi, «que yo mire con cuidado».','-me- is "go and do it there"; -pa-, "come and do it here". Kintumeaiñ: let\'s all go and look there. Tripapange: come out here. And -chi is "let me...": adkintuchi, "let me look closely".')],
   qs:[{q:N('A la araña escondida: «¡sal para acá!»','To the hidden spider: "come out here!"'),o:['tripapange','tripange','tripamenge'],a:'tripapange'},
-      {q:N('A los tres: «¡vamos todos a cantar allá!»','To the three of you: "let\'s all go and sing there!"'),o:['ülkantumeiñ','ülkantupaiñ','ülkantuaiñ'],a:'ülkantumeiñ'},
-      {q:N('Para ti: «que yo mire con cuidado»','For yourself: "let me look closely"'),o:['adkintuchi','adkintunge','adkintuiñ'],a:'adkintuchi'}]};
+      {q:N('A los tres: «¡vamos todos a cantar allá!»','To the three of you: "let\'s all go and sing there!"'),o:['ülkantumeaiñ','ülkantupayaiñ','ülkantuaiñ'],a:'ülkantumeaiñ'},
+      {q:N('Para ti: «que yo mire con cuidado»','For yourself: "let me look closely"'),o:['adkintuchi','adkintunge','adkintuaiñ'],a:'adkintuchi'}]};
 function krHole(){const F=S.flags;
   if(F.kr_hole)return say([N('El hilo de la araña, roto. Lleva al hoyo del suroeste.','The spider\'s thread, broken. It leads to the hole in the southwest.')]);
   if(!F.kr_ep4)return say([N('Un hilo de tela de araña, largo, que brilla con la luz del fuego. Va desde una ruka hasta el suroeste.','A long thread of spider web, shining in the firelight. It runs from one ruka to the southwest.')]);
@@ -20766,8 +20766,9 @@ function kyBossAsk(qb,again){
    Once Liwen has joined you (S.flags.liwen) she walks one step behind you on every map, in the tile you just left, at your pace.
    She is drawn like any villager (look 'liwen') but takes up no room: nothing bumps into her, talks to her or fights her.
    Where the story puts Liwen on the map herself (a scene with her), the follower stays away so there are never two of her. */
+/* Dec 19 (2): where Liwen says she stays behind (M.solo: the ice lake, the dark forest) she does not follow */
 const KYF={id:'ky_fol',kind:'npc',look:'liwen',fem:1,fol:1,fixed:1,x:0,y:0,fx:0,fy:0,ox:0,oy:0,dir:'down',mv:false,map:null};
-function kyFolOn(){return !!(S&&S.flags&&S.flags.liwen&&M&&mode==='map'&&!M.noFollow&&!ents.some(e=>e!==KYF&&e.id!=='ky_liwen'&&e.look==='liwen'))}
+function kyFolOn(){return !!(S&&S.flags&&S.flags.liwen&&M&&mode==='map'&&!M.noFollow&&!M.solo&&!ents.some(e=>e!==KYF&&e.id!=='ky_liwen'&&e.look==='liwen'))}
 KYF.talk=()=>kyLiwenTalk();
 function kyFolPlace(){const back={up:[0,1],down:[0,-1],left:[1,0],right:[-1,0]}[P.dir||'down']||[0,1];
   const cand=[back,[0,1],[0,-1],[1,0],[-1,0]];let x=P.x,y=P.y;
@@ -20776,18 +20777,20 @@ function kyFolPlace(){const back={up:[0,1],down:[0,-1],left:[1,0],right:[-1,0]}[
 /* she takes no room */
 {entAt=function(x,y,skip){const e=ents.find(e=>e!==skip&&!e.fol&&e.x===x&&e.y===y);return e}}
 {const _ns=npcStep;npcStep=function(e){if(e&&e.fol)return;return _ns.apply(this,arguments)}}
-/* each step you take, she takes the step you just left */
-{const _tm=tryMove;tryMove=function(d){const bx=P.x,by=P.y,r=_tm.apply(this,arguments);
-  if(ents.includes(KYF)&&(P.x!==bx||P.y!==by)){KYF.ox=KYF.x;KYF.oy=KYF.y;
-    if(Math.abs(KYF.x-bx)+Math.abs(KYF.y-by)>1){KYF.ox=bx;KYF.oy=by}   // too far behind (a jump, a slide): she catches up at once
-    KYF.x=bx;KYF.y=by;const dx=KYF.x-KYF.ox,dy=KYF.y-KYF.oy;if(dx||dy)KYF.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
-  return r}}
+/* each step you take (walking, sliding on ice, being pushed), she takes the tile you just left. Dec 19 (2): this is read from where the
+   hero is each frame, not from the walk command, so a slide over ice moves her tile by tile too instead of jumping */
+function kyFolTrack(){const lp=KYF.lp;if(!lp){KYF.lp=[P.x,P.y];return}
+  if(lp[0]===P.x&&lp[1]===P.y)return;const d=Math.abs(lp[0]-P.x)+Math.abs(lp[1]-P.y);KYF.lp=[P.x,P.y];
+  if(d>1)return kyFolPlace();
+  KYF.ox=KYF.x;KYF.oy=KYF.y;if(Math.abs(KYF.x-lp[0])+Math.abs(KYF.y-lp[1])>1){KYF.ox=lp[0];KYF.oy=lp[1]}
+  KYF.x=lp[0];KYF.y=lp[1];const dx=KYF.x-KYF.ox,dy=KYF.y-KYF.oy;if(dx||dy)KYF.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
 {const _um=updateMap;updateMap=function(){const r=_um.apply(this,arguments);
   try{const on=kyFolOn(),i=ents.indexOf(KYF);
     if(!on){if(i>=0)ents.splice(i,1);KYF.map=null;return r}
-    if(i<0||KYF.map!==CUR){if(i<0)ents.push(KYF);kyFolPlace()}
+    if(i<0||KYF.map!==CUR){if(i<0)ents.push(KYF);kyFolPlace();KYF.lp=[P.x,P.y]}
+    kyFolTrack();
     {const j=ents.findIndex(e=>e.id==='ky_liwen');if(j>=0)ents.splice(j,1)}   // the Liwen who waited in the lof now walks with you
-    if(Math.abs(KYF.x-P.x)+Math.abs(KYF.y-P.y)>2&&!P.moving)kyFolPlace();   // the hero was moved by a scene, a slide or a warp
+    if(Math.abs(KYF.x-P.x)+Math.abs(KYF.y-P.y)>2&&!P.moving){kyFolPlace();KYF.lp=[P.x,P.y]}   // the hero was moved by a scene or a warp
     if(P.moving&&(KYF.ox!==KYF.x||KYF.oy!==KYF.y)){KYF.fx=KYF.ox+(KYF.x-KYF.ox)*P.t;KYF.fy=KYF.oy+(KYF.y-KYF.oy)*P.t;KYF.mv=true}
     else{KYF.fx=KYF.x;KYF.fy=KYF.y;KYF.ox=KYF.x;KYF.oy=KYF.y;KYF.mv=false}
   }catch(e){}
@@ -20818,6 +20821,230 @@ const KY_BGK_OF={};for(const k in KY_BGK)for(const id of KY_BGK[k])KY_BGK_OF[id]
 {const _sb=startBattle;startBattle=function(party,o){const r=_sb.apply(this,arguments);
   try{const k=KY_BGK_OF[CUR];if(B&&k&&typeof paintedBG==='function'&&paintedBG(k)&&!/^(isl|tw_|ed_|kfn_)/.test(B.area)){const fog=/^fog:/.test(B.area);B.area=(fog?'fog:':'')+k}}catch(e){}
   return r}}
+
+/* Dec 19 (Brandon): "Not all the arrows are appearing when quests are given." The list of who gets an arrow (KQM, src/kuyquest.js)
+   stopped at the trafkintu, and two of its names were wrong (the teacher and the old palife of the present lof). The rest of the game's
+   people with business for you are added here: gold for the main story, purple for the optional tasks (KQS). */
+Object.assign(KQM,{
+ /* the present lof: the right people */
+ kq_teach:F=>F.kp_task&&!F.kq_word_done, kq_oldpal:F=>F.kp_task&&!F.kq_wino_done,
+ /* Pukem lof */
+ ky_child:F=>F.liwen&&!F.ky_q_child,
+ /* Pewün */
+ kv_appr:F=>!F.kv_appr_done, kv_ox:F=>F.kv_ox_ask&&!F.kv_ox_done,
+ kf_wenu:F=>!F.kf_msg_done, kf_aylla:F=>F.kf_msg1&&!F.kf_msg_done,
+ /* Walüng */
+ kw_nawel:F=>!F.ky_nawel, kw_nuke:F=>F.ky_nawel&&!F.ky_walung1_done, kw_shepherd:F=>F.ky_walung1_done&&!F.ky_walung2_done,
+ kw_thresh:F=>!F.kw_count_done, kw_baker:F=>!F.kw_bread_done, kw_birds:F=>!F.kw_birds_done, kw_birds2:F=>!F.kw_birds_done,
+ kw_herder:F=>!F.kw_herder_done, kw_goat:F=>F.kw_kid_ask&&!F.kw_kid_done,
+ /* Rimü */
+ kr_nanku:F=>!F.kr_pewen_done, kr_silent:F=>F.ky_rimu1_done&&!F.kr_follow, kf_nawel:F=>!F.ky_barrier,
+ kr_roof:F=>!F.kr_roof_done, kr_kuku:F=>!F.kr_help_done, kr_small:F=>!F.kr_help_done, kr_lizard:F=>!F.kr_lizard_done,
+ /* the time before, and Wentemapu */
+ kz_kall:F=>!F.kz_plead, kz_ch1:F=>F.kz_kask&&!F.kz_kids, kz_ch2:F=>F.kz_kask&&!F.kz_kids,
+ ed_ox:F=>F.ed_met&&!F.edl_ox, ed_boatman:F=>F.ed_met&&!F.edl_boat, ed_kuse:F=>F.ed_met&&!F.edl_path});
+delete KQM.kp_elder;KQS.delete('kp_elder');delete KQM.kp_palife;KQS.delete('kp_palife');
+for(const k of ['kq_teach','kq_oldpal','ky_child','kv_appr','kv_ox','kf_wenu','kf_aylla','kw_thresh','kw_baker','kw_birds','kw_birds2','kw_herder','kw_goat','kr_roof','kr_kuku','kr_small','kr_lizard'])KQS.add(k);
+/* the season teachers (src/kuyteach.js) until their lesson is done */
+if(typeof KYT_DEF!=='undefined')for(const k in KYT_DEF){KQM[k]=F=>!F[k+'_done'];KQS.add(k)}
+
+/* ============================================================
+   Dec 19 (Brandon): "Let's put a weichawe in each lof as well as a lof where they have trawuns to learn grammar and a
+   nemulwe as well like in kewun."  Every lof of Kuyfi Mapu gets three rukas with a sign over the door:
+     WEICHAWE  the red circle: fight again the great wekufü and the secret wekufü you have already beaten (opens after the Ifünche)
+     TRAWÜN    a kimeltuchefe teaches the grammar of that season (the same grammar and questions as that season's carved stones)
+     NEMÜLWE   a kimche teaches ten words of that lof, and reviews what you have learned (Wiñochillkatun)
+   The words and sentences are the ones the game already uses; the lists are in docs/review.md for Brandon.
+   ============================================================ */
+const KYL_PUT=(id,x,y,ch)=>{const m=MAPS[id];m.rows=m.rows.slice();m.rows[y]=m.rows[y].slice(0,x)+ch+m.rows[y].slice(x+1)};
+/* lof: [weichawe door, trawün door, nemülwe door]; n = a new ruka is drawn there (the others were rukas with no door) */
+const KYL_DOOR={k_lof:[[25,3],[4,11],[13,3,1]],k_wlof:[[10,3,1],[20,3,1],[17,11,1]],kv_kellu:[[20,3,1],[22,6,1],[26,6,1]],
+  kw_kellu:[[20,2,1],[25,6,1],[6,6,1]],kr_lof:[[30,3,1],[10,11,1],[14,11,1]],kp_lof:[[26,12],[3,8],[3,3]]};
+const KYL_ROOM=['%%%%%%%%%%%%%%','%____________%','%____________%','%____________%','%____________%','%____________%','%____________%','%____________%','%%%%%%__%%%%%%'];
+/* ---------- the words (ten a lof) ---------- */
+const NEMW={
+ k_lof:[['pukem','invierno','winter'],['pire','nieve','snow'],['trangliñ','escarcha, hielo','frost, ice'],['wütre','frío','cold'],['kütral','fuego','fire'],['mamüll','leña, madera','firewood, wood'],['makuñ','manta, poncho','poncho'],['tromü','nube','cloud'],['foye','canelo','canelo (winter\'s bark)'],['ufisa','oveja','sheep']],
+ k_wlof:[['rüpü','camino','road'],['chadi','sal','salt'],['trufken','ceniza','ash'],['kura','piedra','stone'],['kal','lana, pelo','wool, hair'],['külon','maqui (el arbusto)','maqui (the bush)'],['wechun','punta, cumbre','tip, summit'],['lolo','cueva, hoyo','cave, hole'],['ruka','casa','house'],['wente','encima, arriba','on top, above']],
+ kv_kellu:[['pewün','primavera','spring'],['mawün','lluvia','rain'],['leufü','río','river'],['ketran','siembra, cultivo','crop'],['mansun','buey','ox'],['rayen','flor','flower'],['fotra','barro','mud'],['menoko','humedal','wetland'],['trafkintu','intercambio','exchange'],['lelfün','campo, llanura','field, plain']],
+ kw_kellu:[['walüng','verano','summer'],['kachilla','trigo','wheat'],['antü','sol; día','sun; day'],['kofke','pan','bread'],['mañke','cóndor','condor'],['kawellu','caballo','horse'],['kapüra','cabra','goat'],['dewü','ratón','mouse'],['üñüm','pájaro','bird'],['ko','agua','water']],
+ kr_lof:[['rimü','otoño','autumn'],['ngülliw','piñón','pine nut'],['pewen','pewen (araucaria)','pewen (araucaria)'],['tapül','hoja','leaf'],['koyam','roble','oak'],['epew','cuento, relato','tale'],['ngürü','zorro','fox'],['kürüf','viento','wind'],['püdü','pudú','pudu'],['mawida','monte, bosque','forest']],
+ kp_lof:[['kuku','abuela paterna','father\'s mother'],['laku','abuelo paterno','father\'s father'],['chuchu','abuela materna','mother\'s mother'],['cheche','abuelo materno','mother\'s father'],['ñuke','madre','mother'],['chaw','padre','father'],['peñi','hermano (de un hombre)','brother (of a man)'],['lamngen','hermana; hermano (de una mujer)','sister; brother (of a woman)'],['püñeñ','hijo, hija (de una mujer)','child (of a woman)'],['wenüy','amigo, amiga','friend']]};
+const NEMTHEME={k_lof:['El invierno','Winter'],k_wlof:['El camino y la casa','The road and the house'],kv_kellu:['La siembra','The sowing'],kw_kellu:['La cosecha','The harvest'],kr_lof:['El bosque en otoño','The forest in autumn'],kp_lof:['La familia','The family']};
+/* ---------- the grammar of each lof's trawün: the carved stones of that season ---------- */
+const KYL_TRW={k_lof:{t:['-ke-: lo que pasa siempre','-ke-: what always happens'],st:['ke','ke2']},k_wlof:{t:['-ayu: tú y yo','-ayu: you and I'],st:['yu']},
+  kv_kellu:{t:['-pe y -a-: pedir, y lo que va a pasar','-pe and -a-: asking, and what will happen'],st:['pe','a']},
+  kw_kellu:{t:['-ayu, -aiñ y -nge-','-ayu, -aiñ and -nge-'],st:['in','nge']},kr_lof:{t:['-me-, -pa-, -rke- y -la-','-me-, -pa-, -rke- and -la-'],st:['me','rke']}};
+(function(){for(const lof in KYL_DOOR){const L0=MAPS[lof];if(!L0)continue;L0.doors=Object.assign({},L0.doors||{});
+  const base=id=>Object.assign({},MAPS.l_trawun,{region:L0.region,era:L0.era,bg:L0.bg,song:'lof',pal:'rukain',wall:'ruka',interior:1,floor:'_',w:14,h:9,chests:{},signs:{},stones:{},konew:{},doors:{},sbt:undefined});
+  KYL_DOOR[lof].forEach(([dx,dy,nw],k)=>{
+    if(nw)for(const yy of [dy-1,dy])for(const xx of [dx-1,dx,dx+1])KYL_PUT(lof,xx,yy,'R');
+    const kind=['weichawe','trawun','nemulwe'][k],id=lof+'_'+kind,back={down:{to:lof,x:dx,y:dy+1}};
+    if(kind==='weichawe'){MAPS[id]=Object.assign(base(id),{name:'Weichawe',g:{es:'La ruka del círculo rojo: aquí se vuelve a pelear con los wekufü ya vencidos',en:'The ruka of the red circle: here you fight again the wekufü you have already defeated'},song:'cave',arena:{x:6,y:3,w:2},rows:KYL_ROOM,edges:back,ents:[]});
+      L0.doors[dx+','+dy]={to:id,x:6,y:7,req:'ky_ifun',reqMsg:[N('La puerta está amarrada con boqui negro. Desde adentro se oye un zumbido sordo, como de algo que espera.','The door is lashed shut with black vine. From inside comes a dull hum, like something waiting.')]}}
+    else if(kind==='trawun'){const kp=lof==='kp_lof';
+      MAPS[id]=Object.assign(base(id),{name:'Trawün ruka',g:{es:'La ruka del trawün: aquí la gente se reúne a aprender',en:'The trawün ruka: people gather here to learn'},rows:MAPS.l_trawun.rows,edges:back,
+        ents:[{id:'kyl_trw_'+lof,kind:'npc',look:'lonko',x:7,y:2,dir:'down',fixed:1,talk:()=>kp?trawunTalk('lof'):kylTrawun(lof),bub:['Trawüleaiñ!','Kimeltuaiñ...']},
+          {kind:'npc',look:'kuku',fem:1,x:5,y:3,dir:'right',seated:1,fixed:1,talk:()=>trawunListener('lof',0)},{kind:'npc',look:'kona',x:9,y:3,dir:'left',seated:1,fixed:1,talk:()=>trawunListener('lof',1)},
+          {kind:'npc',look:'child',x:5,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('lof',2)},{kind:'npc',look:'weaver',fem:1,x:9,y:5,dir:'up',seated:1,fixed:1,talk:()=>trawunListener('lof',3)}]});
+      L0.doors[dx+','+dy]={to:id,x:6,y:7}}
+    else{MAPS[id]=Object.assign(base(id),{name:'Nemülwe',g:{es:'La ruka de las palabras',en:'The ruka of words'},
+        rows:['%%%%%%%%%%%%%%','%____________%','%_U___U____U_%','%______F_____%','%____________%','%____________%','%____________%','%____________%','%%%%%%__%%%%%%'],edges:back,
+        ents:[{id:'kyl_nem_'+lof,kind:'npc',look:'kuku',fem:1,x:7,y:2,dir:'down',fixed:1,talk:()=>nemTalk(lof),bub:['Mari mari!','Chem pingey tüfa?']}]});
+      L0.doors[dx+','+dy]={to:id,x:6,y:7}}})}})();
+/* ---------- Trawün ---------- */
+function kylTrawun(lof){const D=KYL_TRW[lof],F=S.flags,fl='kyl_trw_'+lof,done=!!F[fl],en=S.gloss==='en',who='Kimeltuchefe',fp=S.fem?'a':'o';
+  const strip=x=>{const m=/«([^»]*)»/.exec(x||'');return m?m[1]:(x||'')},stripE=x=>{const m=/"([^"]*)"\s*$/.exec(x||'');return m?m[1]:strip(x)};
+  const qs=[];for(const k of D.st){const s=STONES[k];if(!s)continue;qs.push({say:[L(who,strip(s.intro[0].m),strip(s.intro[0].es),stripE(s.intro[0].en)),N(s.intro[1].es,s.intro[1].en)]});for(const q of s.qs)qs.push({q})}
+  const finish=()=>{const ls=[L(who,'Fey tati. Pewkayal!','Eso es todo por hoy. ¡Hasta luego!','That is all for today. See you later!')];
+    if(!done){F[fl]=1;S.xp+=10;S.gold+=20;sfx('lvl');ls.push(N('+10 kimün · +20 ngülliw.','+10 kimün · +20 ngülliw.'));persist()}
+    say(ls,()=>{if(S.xp>=xpNeed())levelUpCheck()})};
+  const run=i=>{if(i>=qs.length)return finish();const it=qs[i];if(it.say)return say(it.say,()=>run(i+1));
+    const Q=it.q;choose(Q.q,kyShuf(Q.o.slice()).map(o=>({m:o,v:o})),v=>{if(v===null||v===undefined)return;try{track('trawün',v===Q.a,Q.q,Q.o,Q.a)}catch(e){}
+      if(v===Q.a){sfx('ok');return say([L(who,'Kümey!','¡Muy bien!','Very good!')],()=>run(i+1))}
+      sfx('bad');say([L(who,'Kangelu...','Casi...','Almost...'),N('Inténtalo de nuevo.','Try again.')],()=>run(i))},false,true)};
+  say([done?L(who,'Mari mari! Kimeltuaiñ.','¡Volviste! ¿Repasamos?','You came back! Shall we go over it again?')
+      :L(who,'Küme akunkonpayami fachi trawün.','Bienvenid'+fp+' a este trawün. Siéntate junto al kütral: hoy aprendemos juntos.','Welcome to this trawün. Sit by the kütral: today we learn together.')],()=>
+    choose({m:'Trawüleaiñ?',es:D.t[0],en:D.t[1]},[{m:'May',g:en?'Take the lesson'+(done?' again':''):'Tomar la lección'+(done?' otra vez':''),v:1},{m:'Wüla müten',g:en?'Later':'Después',v:0}],v=>{if(v)run(0)},true,true))}
+/* ---------- Nemülwe (from Kewün's src/nemulwe.js) ---------- */
+function nemLearned(lof){const n=(S&&S.nem)||{};return (NEMW[lof]||[]).filter(w=>n[w[0]]>0).length}
+function nemTalk(lof){const en=enL(),T=NEMTHEME[lof],got=nemLearned(lof),tot=Object.keys(NEMW).length*10,all=Object.keys(NEMW).reduce((a,k)=>a+nemLearned(k),0);
+  const first=!(S.flags||{})['nem:'+lof];S.flags['nem:'+lof]=1;
+  const intro=first?[L('Kimche','Mari mari, '+nm()+'!','Esta es la nemülwe, la ruka de las palabras. Aquí puedes aprender palabras de este lof y repasar lo que ya aprendiste.','This is the nemülwe, the ruka of words. Here you can learn words of this lof and go over what you have already learned.')]
+    :[L('Kimche','Mari mari, '+nm()+'!','¿Qué hacemos hoy?','What shall we do today?')];
+  say(intro,function menu(){choose({m:'Nemülwe',es:'Palabras de este lof: '+got+'/10 · en total: '+all+'/'+tot,en:'Words of this lof: '+got+'/10 · in all: '+all+'/'+tot},[
+    {m:en?'New words':'Palabras nuevas',g:(en?T[1]:T[0])+(got>=10?(en?' · all learned':' · todas aprendidas'):''),v:'n'},
+    {m:'Wiñochillkatun',g:en?'Review: what you missed, and what you have learned':'Repaso: lo que fallaste y lo que has aprendido',v:'r'},
+    {m:'Pewkayael!',g:en?'Leave':'Irte',v:'x'}],v=>{
+      if(v==='n')nemLesson(lof,()=>nemTalk(lof));else if(v==='r')nemReview(()=>nemTalk(lof))},true)})}
+function nemLesson(lof,back){const en=enL(),n=S.nem=S.nem||{},cap=x=>x.replace(/^./,c=>c.toUpperCase());
+  let set=NEMW[lof].filter(w=>!(n[w[0]]>0)).slice(0,5);const fresh=set.length>0;
+  if(!fresh)set=shuf(NEMW[lof].filter(w=>(n[w[0]]||0)<3)).slice(0,5);if(!set.length)set=shuf(NEMW[lof]).slice(0,5);
+  const teach=fresh?[L('Kimche','Allkütunge.','Escucha. Te digo cinco palabras; después te pregunto.','Listen. I will say five words; then I will ask you.')].concat(set.map(w=>L('Kimche',cap(w[0])+'.',cap(w[1])+'.',cap(w[2])+'.')))
+    :[L('Kimche','Ka rupa.','Ya conoces las diez. Vamos a repasar algunas.','You already know all ten. Let us go over some again.')];
+  const olds=fresh?shuf(Object.values(NEMW).flat().filter(w=>n[w[0]]>0&&!set.includes(w))).slice(0,2):[],qset=set.concat(olds);
+  say(teach,()=>{let ok=0;const pool=NEMW[lof].concat(...Object.values(NEMW));
+    (function ask(i){
+      if(i>=qset.length){S.xp+=ok;const done=NEMW[lof].every(w=>n[w[0]]>0),gift=done&&!S.flags['nemAll:'+lof];if(gift){S.flags['nemAll:'+lof]=1;S.xp+=5;S.items.lawen=(S.items.lawen||0)+1}persist();
+        return say([L('Kimche',ok>=4?'Kümey!':'Ka rupa, wüla.',ok+' de '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(gift?' ¡Ya sabes las diez palabras de este lof! La kimche te regala un lawen.':''),
+          ok+' of '+qset.length+'. +'+(ok+(gift?5:0))+' kimün.'+(gift?' You know all ten words of this lof! The kimche gives you a lawen.':''))],()=>{if(S.xp>=xpNeed())levelUpCheck();
+          const left=NEMW[lof].filter(w=>!(n[w[0]]>0)).length;
+          if(fresh&&left)return choose({m:'Kimche',es:'¿Otras '+Math.min(5,left)+'? Te quedan '+left+' palabras de este lof.',en:'Another '+Math.min(5,left)+'? You have '+left+' words of this lof left.'},
+            [{m:'May',g:en?'Yes, more words':'Sí, más palabras',v:'y'},{m:'Wüla',g:en?'Later':'Después',v:'n'}],v=>{if(v==='y')nemLesson(lof,back);else back&&back()},true);
+          back&&back()})}
+      const w=qset[i],old=i>=set.length,dir=old?1:i%2,gi=en?2:1,others=shuf((old?pool:NEMW[lof]).filter(x=>x[0]!==w[0]&&x[gi]!==w[gi])).slice(0,2);
+      const q=dir?{m:w[0],es:old?'De antes: ¿qué significa?':'¿Qué significa?',en:old?'From before: what does it mean?':'What does it mean?'}:{m:'___',es:'¿Cómo se dice «'+w[1]+'»?',en:'How do you say "'+w[2]+'"?'};
+      const a=dir?w[gi]:w[0],opts=shuf([w].concat(others)).map(x=>dir?x[gi]:x[0]);
+      choose(q,opts.map(o=>({m:o,v:o})),v=>{const good=v===a;try{track('nemülwe: palabras',good,q,opts,a)}catch(e){}
+        if(good){ok++;sfx('ok');n[w[0]]=(n[w[0]]||0)+1;return ask(i+1)}
+        sfx('bad');say([L('Kimche','Feyngelay.','Era: '+w[0]+', '+w[1]+'.','It was: '+w[0]+', '+w[2]+'.')],()=>ask(i+1))},false,false)})(0)})}
+function nemReview(back){const n=(S&&S.nem)||{},en=enL(),gi=en?2:1,pool=Object.values(NEMW).flat(),learned=shuf(pool.filter(w=>n[w[0]]>0)).slice(0,6);
+  if(!learned.length)return practice(back);   // nothing learned here yet: the game's own review
+  let ok=0;(function ask(i){
+    if(i>=learned.length){S.xp+=ok;persist();return say([L('Kimche',ok>=learned.length-1?'Kümey!':'Ka rupa, wüla.',ok+' de '+learned.length+'. +'+ok+' kimün.',ok+' of '+learned.length+'. +'+ok+' kimün.')],()=>{if(S.xp>=xpNeed())return levelUpCheck();
+      choose({m:'Wiñochillkatun?',es:'¿Repasas también lo demás que has aprendido en el viaje?',en:'Do you also review the rest of what you have learned on the journey?'},[{m:'May',v:1},{m:'Wüla',v:0}],v=>{if(v)practice(back);else back&&back()},true)})}
+    const w=learned[i],others=shuf(pool.filter(x=>x!==w&&x[gi]!==w[gi])).slice(0,2),o=shuf([w[gi]].concat(others.map(x=>x[gi])));
+    choose({m:w[0],es:'¿Qué significa?',en:'What does it mean?'},o.map(x=>({m:x,v:x})),v=>{const good=v===w[gi];try{track('nemülwe: palabras',good)}catch(e){}
+      if(good){ok++;n[w[0]]=(n[w[0]]||0)+1;sfx('ok');return ask(i+1)}sfx('bad');say([N('Era: '+w[gi]+'.','It was: '+w[gi]+'.')],()=>ask(i+1))},false,false)})(0)}
+/* ---------- Weichawe: Kuyfi's own wekufü ---------- */
+ARENA.length=0;
+[['ifunche','ky_ifun','cave'],['trufken','ky_truf','cave'],['mangin','ky_mangin','cave'],['koylatufe','ky_koyla','cave'],['lupumfe','ky_lupum','cave'],['fitrun','ky_fitrun','cave'],['fllallin','ky_llalin','cave'],['awkin','ky_awkin','cave']]
+  .forEach(([t,f,bg])=>ARENA.push({g:0,t,f,bg,av:null}));
+for(const id in MAPS){const sb=MAPS[id].sbt;if(!/^k/.test(id)||!sb||!sb.boss||!/^ky_sb/.test(sb.flag))continue;ARENA.push({g:1,t:sb.boss,f:sb.flag,bg:MAPS[id].bg,av:null,from:id})}
+arenaOpen=function(){return !!(S&&S.flags&&S.flags.ky_ifun)};
+{const _af=arenaFight;arenaFight=function(a){const k=a.from&&typeof KY_BGK_OF!=='undefined'?KY_BGK_OF[a.from]:(a.bg==='cave'?'k_cave':null);
+  return _af.call(this,k&&typeof paintedBG==='function'&&paintedBG(k)?Object.assign({},a,{bg:k}):a)}}
+arenaMenu=function(){const en=S.gloss==='en',have=ARENA.filter(a=>S.flags[a.f]),GRP=[['Los grandes wekufü','The great wekufü'],['Wekufü secretos','Secret wekufü']];
+  const first=!S.flags.arena_seen;S.flags.arena_seen=1;
+  const intro=first?[N('El círculo rojo late bajo tus pies como un piwke enfermo. No lleva a ningún lugar del mapu: lleva al Weichawe, donde los wekufü que ya venciste siguen esperando.','The red circle throbs under your feet like a sick piwke. It leads nowhere in the mapu: it leads to the Weichawe, where the wekufü you already defeated are still waiting.'),
+      N('Aquí puedes volver a pelear con ellos para repasar tus palabras. Si pierdes, despiertas junto al círculo sin perder nada.','Here you can fight them again to review your words. If you lose, you wake by the circle without losing anything.')]
+    :[N('El círculo rojo late bajo tus pies. Desde el Weichawe te llaman los wekufü que ya venciste.','The red circle throbs under your feet. From the Weichawe, the wekufü you already defeated are calling you.')];
+  const pickBoss=g=>{const L2=have.filter(a=>a.g===g);
+    choose({m:'Chem wekufü?',es:'¿Con qué wekufü quieres volver a pelear?',en:'Which wekufü do you want to fight again?'},
+      L2.map(a=>({m:arenaName(a),v:ARENA.indexOf(a)})).concat([{m:en?'Back':'Volver',v:-1}]),k=>{if(k<0||k===undefined||k===null)return pickGrp();arenaFight(ARENA[k])},true)};
+  const pickGrp=()=>{const gs=[0,1].filter(g=>have.some(a=>a.g===g));if(!gs.length)return;if(gs.length===1)return pickBoss(gs[0]);
+    choose({m:'Chem wekufü?',es:'¿Con qué wekufü quieres volver a pelear?',en:'Which wekufü do you want to fight again?'},
+      gs.map(g=>({m:GRP[g][en?1:0],v:g})).concat([{m:en?'Leave':'Salir',v:-1}]),g=>{if(g<0||g===undefined||g===null)return;pickBoss(g)},true)};
+  say(intro,pickGrp)};
+
+/* ============================================================
+   Dec 19 (Brandon):
+   1. "When you get the foye or the külon, it's not obvious that you picked something up."
+      Every pickup on the map (the pick-up sound) now has a burst of light over the hero and a banner naming what you got.
+   2. "The canelo is hidden and isn't visible to the player." It was a chest tile on the bottom row, under the tree line.
+      Now it is a canelo tree, drawn as one, on the bank of the frozen water (west side), and it glints while the lawentuchefe's
+      errand is open.
+   3. "Locations of secret bosses should have some sort of indicator once the bosses become available."
+      A dark mist with slow red motes rises from the place where a secret wekufü sleeps, from the moment it can wake until it is beaten.
+   ============================================================ */
+let KYGOT=null;
+{const _sfx=sfx;sfx=function(n){if(n==='pick'&&typeof mode!=='undefined'&&mode==='map')KYGOT={t:frame,ban:1};return _sfx.apply(this,arguments)}}
+{const _say=say;say=function(lines,cb){try{if(KYGOT&&KYGOT.ban&&frame-KYGOT.t<4&&Array.isArray(lines)&&lines[0]&&lines[0].m&&!lines[0].who){KYGOT.ban=0;
+    showBanner('+ '+lines[0].m,S.gloss==='en'?'You picked it up':'Lo recogiste')}}catch(e){}return _say.apply(this,arguments)}}
+function kyGotFx(c,cx,cy){if(!KYGOT)return;const t=frame-KYGOT.t;if(t>70){KYGOT=null;return}
+  const px=P.fx*T-cx+8,py=P.fy*T-cy+VY-6,u=t/70;c.save();
+  c.globalAlpha=(1-u)*.9;c.strokeStyle='#ffe890';c.lineWidth=2;c.beginPath();c.ellipse(px,py+14,6+u*22,(6+u*22)*.4,0,0,6.283);c.stroke();
+  for(let i=0;i<8;i++){const a=i*.785+u*2,r=6+u*26,sx=Math.round(px+Math.cos(a)*r),sy=Math.round(py+4+Math.sin(a)*r*.6-u*14),L2=1+Math.round((1-u)*2);
+    c.fillStyle=i%2?'#fff8d8':'#ffd34a';c.fillRect(sx-L2,sy,L2*2+1,1);c.fillRect(sx,sy-L2,1,L2*2+1)}
+  c.globalAlpha=Math.min(1,(1-u)*1.6);c.fillStyle='#ffd34a';c.strokeStyle='#3a1a08';c.lineWidth=1;   // a "+" rising over the head
+  const yy=Math.round(py-18-u*16);c.fillRect(px-1,yy-4,3,9);c.fillRect(px-4,yy-1,9,3);c.restore()}
+/* ---- the canelo ---- */
+{const m=MAPS.k_menoko;if(m){m.rows=m.rows.map((r,y)=>y===11?r.slice(0,7)+'.'+r.slice(8):r);m.chests=Object.assign({},m.chests);delete m.chests['7,11'];
+  m.ents.push({id:'ky_foye_tree',kind:'npc',obj:'foye',x:3,y:8,fixed:1,talk:()=>kyFoyeChest()});
+  if(m.signs&&m.signs['20,7'])m.signs['20,7']=[N('Junto al agua helada crece un árbol de hojas verdes y brillantes que no se le caen ni en pukem: un foye, canelo. Está más al oeste, a la orilla del agua.','By the frozen water grows a tree with bright green leaves that do not fall even in pukem: a foye, canelo. It is further west, on the bank of the water.')]}}
+{const _do=drawObj;drawObj=function(c,o,sx,sy,e){if(o!=='foye')return _do.apply(this,arguments);
+  ell(c,sx+8,sy+15,11,3,'rgba(0,0,0,.28)');R(c,sx+6,sy+2,4,13,'#5a4030');R(c,sx+7,sy+2,1,13,'#7a5a44');R(c,sx+5,sy+13,6,2,'#4a3426');
+  for(const [x,y,rx,ry,col] of [[8,-6,13,9,'#1e5a34'],[2,-11,8,7,'#246a3c'],[14,-12,8,7,'#246a3c'],[8,-17,9,7,'#2c7a44'],[5,-9,5,4,'#3a9a58'],[12,-15,4,3,'#48b068'],[9,-20,4,3,'#3a9a58']])ell(c,sx+x,sy+y,rx,ry,col);
+  for(const [x,y] of [[1,-8],[6,-13],[13,-9],[10,-19],[16,-14],[4,-17]]){R(c,sx+x,sy+y,2,1,'#b8f0c8');R(c,sx+x,sy+y+1,1,1,'#e8fff0')}   // the shine on the leaves
+  for(const [x,y] of [[3,-13],[12,-6],[15,-18],[7,-22]]){R(c,sx+x,sy+y,2,2,'#fff8f0');R(c,sx+x,sy+y,1,1,'#f0d880')}             // the white flowers
+  for(const [x,y] of [[0,-4],[9,-10],[14,-3]])R(c,sx+x,sy+y,3,1,'#eef6ff')}}                                              // a little frost
+if(typeof KY_SPARK!=='undefined')KY_SPARK.push({map:'k_menoko',x:3,y:7,on:F=>F.ky_q_foye_ask&&!F.ky_foye_have&&!F.ky_q_foye});
+/* ---- where a secret wekufü sleeps ---- */
+function kySecretMark(c,cx,cy){const sb=M&&M.sbt,F=S&&S.flags;if(!sb||!F||F[sb.flag]||(sb.req&&!F[sb.req])||!sb.t||!sb.t.length)return;
+  let ax=0,ay=0;for(const k of sb.t){const [x,y]=k.split(',').map(Number);ax+=x;ay+=y}ax=ax/sb.t.length;ay=ay/sb.t.length;
+  const px=ax*T+8-cx,py=ay*T+10-cy+VY;if(px<-40||px>LW+40||py<-40||py>LH+40)return;const t=frame/60;c.save();
+  for(const [r,a] of [[26,.10],[18,.14],[10,.2]])ell(c,px,py,r*(1+.08*Math.sin(t*2)),r*.42*(1+.08*Math.sin(t*2)),'rgba(40,10,50,'+a+')');
+  for(let i=0;i<7;i++){const ph=((frame*.5+i*37)%120)/120,x=px+Math.sin(i*2.4+t)*14*(1-ph*.3),y=py-ph*30;c.globalAlpha=(1-ph)*.8;c.fillStyle=i%3?'#7a3a9a':'#e04848';c.fillRect(Math.round(x),Math.round(y),i%3?2:1,i%3?2:1)}
+  c.restore()}
+{const _ks=kySparkles;kySparkles=function(c,cx,cy){const r=_ks.apply(this,arguments);try{kySecretMark(c,cx,cy);kyGotFx(c,cx,cy)}catch(e){}return r}}
+
+/* ============================================================
+   Dec 19 (Brandon): "the battle music is the same as Kewün. Let's make new battle music for this game."
+   Kuyfi Mapu's own battle music:
+     kyBattle   the ordinary fight: 6/8, on the kultrun's long-short step, in D dorian; a square lead over a trutruka drone, pifilka at the turns
+     kyBattle2  the same tune a fourth higher and a little faster, for Walüng, Rimü and Wentemapu
+     kyBoss     the great wekufü: 4/4, heavy, in E phrygian; a sawtooth ostinato, trutruka calls, pifilka answers
+   Kewün's battle and boss songs stay for Kewün's own places; future Santiago and the tower keep their own music.
+   ============================================================ */
+(function(){
+  const rep=(s,n)=>Array(n).fill(s).join(' | '),j=a=>a.join(' | ');
+  const ST=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FL={Db:'C#',Eb:'D#',Gb:'F#',Ab:'G#',Bb:'A#'};
+  const tr=(t,k)=>t.replace(/([A-G][#b]?)(\d)/g,(m,n,o)=>{n=FL[n]||n;const v=ST.indexOf(n)+12*(+o)+k;return ST[((v%12)+12)%12]+Math.floor(v/12)});
+  /* ---- the ordinary fight ---- */
+  const lead=j(['D5 - F5 A5 - G5','A5 - - F5 E5 D5','C5 - E5 G5 - F5','E5 - - D5 C5 A4','D5 - F5 A5 - C6','B5 - A5 G5 - A5','F5 - E5 D5 - C5','D5 - - - - .',
+                'A5 - A5 C6 - A5','G5 - F5 E5 - G5','F5 - F5 A5 - F5','E5 - D5 C5 - E5','D5 - F5 A5 - D6','C6 - B5 A5 - G5','A5 - F5 E5 - C5','D5 - - D5 - .']);
+  const b=(r,f)=>r+'2 . '+r+'2 '+r+'3 . '+f+'2';
+  const bass=j([b('D','A'),b('D','A'),b('C','G'),b('A','E'),b('D','A'),b('G','D'),b('C','G'),b('D','A'),b('F','C'),b('C','G'),b('D','A'),b('A','E'),b('D','A'),b('G','D'),b('A','E'),b('D','A')]);
+  const horn=j(['D3 - - - - -','D3 - - A3 - -','C3 - - - - -','A2 - - - - -','D3 - - - - -','G3 - - - - -','C3 - - G3 - -','D3 - - - - -',
+                'F3 - - - - -','C3 - - - - -','D3 - - - - -','A2 - - E3 - -','D3 - - - - -','G3 - - - - -','A3 - - - - -','D3 - - D4 - -']);
+  const arp=j(['D4 . A4 D4 . A4','D4 . A4 D4 . A4','C4 . G4 C4 . G4','A3 . E4 A3 . E4','D4 . A4 D4 . A4','G3 . D4 G3 . D4','C4 . G4 C4 . G4','D4 . A4 D4 . A4']);
+  const dr=j([rep('k . h k h h',3),'k . h k s s',rep('k . h k h h',3),'k k s k s s']),pif=j([rep('. . . . . .',3),'. . . . p .',rep('. . . . . .',3),'. . . p . p']);
+  const mkB=(k,bpm)=>mkSong({bpm,loop:1,ch:[{w:'square',v:.105,t:tr(lead,k)},{w:'triangle',v:.5,t:tr(bass,k)},{w:'trut',v:.07,t:tr(horn,k)},{w:'square',v:.035,t:tr(arp,k)},{d:1,v:.5,t:dr},{d:1,v:.5,t:pif}]});
+  SONGS.kyBattle=mkB(0,150);SONGS.kyBattle2=mkB(5,158);
+  /* ---- the great wekufü ---- */
+  const bl=j(['E5 - - F5 E5 - D5 -','E5 - G5 - F5 - E5 -','A5 - - G5 F5 - E5 -','F5 - E5 - D5 - - -','E5 - - F5 G5 - A5 -','B5 - A5 - G5 - F5 -','E5 - G5 - B5 - C6 -','B5 - - - E5 - - -',
+              'E6 - - D6 C6 - B5 -','C6 - B5 - A5 - G5 -','A5 - - B5 C6 - A5 -','G5 - F5 - E5 - - -','F5 - - E5 D5 - F5 -','E5 - D5 - C5 - B4 -','C5 - E5 - G5 - B5 -','E5 - - - E5 - . .']);
+  const o=(r,n1,n2)=>r+' '+r+' '+n1+' '+r+' '+r+' '+n2+' '+r+' '+n1;
+  const bb=j([o('E2','F2','G2'),o('E2','F2','G2'),o('A1','B1','C2'),o('D2','E2','F2'),o('E2','F2','G2'),o('G1','A1','B1'),o('C2','D2','E2'),'B1 B1 C2 B1 B1 D2 F#2 B2',
+              o('E2','F2','G2'),o('C2','D2','E2'),o('A1','B1','C2'),o('E2','F2','G2'),o('D2','E2','F2'),o('A1','B1','C2'),o('C2','D2','E2'),'E2 E2 F2 E2 B1 B1 D2 E2']);
+  const sub=j(['E3 - - - E3 - - -','E3 - - - E3 - - -','A2 - - - A2 - - -','D3 - - - D3 - - -','E3 - - - E3 - - -','G2 - - - G2 - - -','C3 - - - C3 - - -','B2 - - - B2 - - -',
+               'E3 - - - E3 - - -','C3 - - - C3 - - -','A2 - - - A2 - - -','E3 - - - E3 - - -','D3 - - - D3 - - -','A2 - - - A2 - - -','C3 - - - C3 - - -','E3 - - - E3 - - -']);
+  const call=j(['E3 - - - - - B3 -','. . . . . . . .','A3 - - - - - E3 -','. . . . . . . .','E3 - - - - - B3 -','G3 - - - - - - -','C4 - - - - - - -','B3 - - - - - - -',
+                'E4 - - - - - - -','. . . . . . . .','A3 - - - - - - -','E3 - - - - - - -','D3 - - - - - A3 -','. . . . . . . .','C4 - - - - - - -','E3 - - - E3 - - -']);
+  const bd=j([rep('k . k s k k s .',3),'k . k s k s s s',rep('k . k s k k s .',3),'k k s s k s s s']),bh=rep('h . h h h . h h',8),bp=j([rep('. . . . . . . .',3),'. . . . . . p .',rep('. . . . . . . .',3),'. . . . p . p .']);
+  SONGS.kyBoss=mkSong({bpm:172,loop:1,ch:[{w:'square',v:.11,t:bl},{w:'sawtooth',v:.065,t:bb},{w:'triangle',v:.42,t:sub},{w:'trut',v:.085,t:call},{d:1,v:.6,t:bd},{d:1,v:.2,t:bh},{d:1,v:.5,t:bp}]});
+  for(const [r,bt] of [['pukem','kyBattle'],['pewun','kyBattle'],['kpres','kyBattle'],['deep','kyBattle'],['kuyfi2','kyBattle'],['walung','kyBattle2'],['rimu','kyBattle2'],['eddy','kyBattle2']])
+    SONGSET[r]=Object.assign({},SONGSET[r]||{},{battle:bt,boss:'kyBoss'});
+})();
 
 /* ============================================================
    The master copy's list (Dec 12): everything built has a checkpoint, and Kuyfi's are all together.

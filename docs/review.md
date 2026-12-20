@@ -1046,3 +1046,15 @@ Applied across Kuyfi (dialogue, quizzes, battle menus, explanations): -yu → -a
 ⚠ to check: the glide forms above; Kimayu ('sepamos los dos'), Wiñoayu, Üyümayu, Dunguayu, kelluaiñ, wirarüaiñ, kintumeaiñ, kintupayaiñ.
 Left as they were: indicative forms (Nentuyu 'we got them out', Kimeyu, Ngillalayu, kudawkeiñ, epewkeiñ), negatives (Llükalaiñ, Ngoymalayu), «Fachantü trawüiñ» in Wentemapu (the stuck day's quote), the kuku's chillka page list in the ruined hall (Kewün's words), and the conjugation tables (iñchiu …yu, iñchiñ …iñ).
 Battle: the old "promise" -ayu for kewa-/ülkantu- (next-round) is gone from the joint ending list, since -ayu is now the ordinary "let's"; the «-a- · Femayu» promise menu still offers kewayayu / ülkantuayu / kelluaeyu / kelluaen as promises.
+
+## Dec 19 (3): the lof rukas (Weichawe, Trawün, Nemülwe)
+- Nemülwe word lists (ten a lof; all words the game already uses), in src/kuylofs.js NEMW. ⚠ please check the glosses:
+  - Pukem lof: pukem, pire, trangliñ (escarcha, hielo), wütre, kütral, mamüll, makuñ, tromü, foye, ufisa
+  - Wente lof: rüpü, chadi, trufken, kura, kal (lana, pelo), külon, wechun (punta, cumbre), lolo (cueva, hoyo), ruka, wente
+  - Ketrawe: pewün, mawün, leufü, ketran, mansun, rayen, fotra, menoko, trafkintu, lelfün
+  - Kachilla mapu: walüng, kachilla, antü, kofke, mañke, kawellu, kapüra, dewü, üñüm, ko
+  - Rimü lof: rimü, ngülliw, pewen, tapül, koyam, epew, ngürü, kürüf, püdü, mawida
+  - Lof (today): kuku, laku, chuchu, cheche, ñuke, chaw, peñi, lamngen, püñeñ, wenüy
+- Nemülwe lines are Kewün's (Allkütunge. / Ka rupa. / Feyngelay. / Kümey! / Ka rupa, wüla. / Pewkayael!).
+- Trawün: each lof's lesson is the grammar and questions of that season's carved stones (no new sentences); the kimeltuchefe's lines are Kewün's (Küme akunkonpayami fachi trawün. / Kümey! / Kangelu... / Fey tati. Pewkayal!). The present lof's trawün is Kewün's first lesson (iñche, eymi, fey).
+- Also changed to the future in the -me- stone: ülkantumeaiñ, ülkantupayaiñ, adkintuaiñ; and palituayu, kürüftuayu (wrong options in two quizzes).

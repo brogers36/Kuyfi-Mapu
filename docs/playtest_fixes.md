@@ -237,3 +237,12 @@ Brandon: "all party members should have turns which the player can control. Each
 
 ## Dec 19 (12): Brandon's 12 backdrops are in
 - art/kuyfi/bg_k_*.png (his Gemini set), wired by place in src/kuybgk.js. Nine are raised 5-15% in tools/kuyfi_bgs.py (K_RAISE) so the fighters' feet are on sand, shore, bank, stubble or cave floor, not on surf, ice, river, standing wheat or the cave wall. Checked in a battle on one map per backdrop.
+
+## Dec 19 (13)
+- Liwen does not follow where she says she stays (maps marked solo: Pire lafken, Kurü mawida). On ice she now slides one tile behind you (her place is read from the hero's position each frame, not from the walk command).
+- Arrows (src/kuymarks.js): the list of who gets a quest arrow stopped at the trafkintu and had two wrong names; Walüng, Rimü, the time before, Wentemapu, the season teachers and the missing Pukem/Pewün people added.
+- Lof rukas (src/kuylofs.js): Weichawe (after the Ifünche; Kuyfi's eight great wekufü and fourteen secret ones), Trawün and Nemülwe in Pukem lof, Wente lof, Ketrawe, Kachilla mapu, Rimü lof and today's lof. New rukas drawn where there was no door-less one; one child's path in Pukem lof moved.
+- Secret wekufü: a dark mist with red motes over the place, from when it can wake until it is beaten (src/kuyfeel.js).
+- Pickups: a burst of light and a "+ name" banner on every pickup. The canelo is now a tree on the bank at 3,8 of Pukem menoko (was a chest tile under the tree line), and glints while the errand is open.
+- Music (src/kuymusic.js): kyBattle, kyBattle2, kyBoss; Kewün's battle songs no longer play in Kuyfi's past, present lof, Wentemapu.
+- dewü, kolokolo: need new Gemini sheets (docs/Kuyfi_dewu_kolokolo_prompts.docx).

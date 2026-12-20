@@ -158,7 +158,7 @@ function kvFieldStone(){const F=S.flags;if(F.kv_fstone)return say([N('La piedra 
   if(!F.ky_pe)return say([N('Una piedra con cuatro dibujos: una nube, un copo, un remolino, un sol. Debajo, un hueco para una palabra.','A stone with four pictures: a cloud, a flake, a whirl, a sun. Under them, a hollow for a word.')]);
   ksQuiz([N('La piedra del clima: una nube, un copo, un remolino, un sol. Pide la palabra de cada uno.','The weather stone: a cloud, a flake, a whirl, a sun. It asks for the word of each.')],
     [{q:N('El copo: «¡que nieve!»','The flake: "let it snow!"'),o:['pirepe','pirey','pirelay'],a:'pirepe'},
-     {q:N('El remolino: «¡que sople el viento!»','The whirl: "let the wind blow!"'),o:['kürüftupe','kürüftuy','kürüftuyu'],a:'kürüftupe'},
+     {q:N('El remolino: «¡que sople el viento!»','The whirl: "let the wind blow!"'),o:['kürüftupe','kürüftuy','kürüftuayu'],a:'kürüftupe'},
      {q:N('El sol, tapado por la nube: «¡que no llueva!»','The sun, covered by the cloud: "let it not rain!"'),o:['mawünkilpe','mawünpe','mawünlay'],a:'mawünkilpe'}],
     ()=>{F.kv_fstone=1;persist();gainPiwke([N('La nube tallada se corre a un lado y deja ver el sol. Detrás de la piedra, en un hueco seco, hay un pedazo de piwke.','The carved cloud slides aside and shows the sun. Behind the stone, in a dry hollow, lies a piwke piece.')])})}
 
