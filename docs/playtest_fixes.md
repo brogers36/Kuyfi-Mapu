@@ -231,3 +231,6 @@ Brandon: "all party members should have turns which the player can control. Each
 - Hortative -ayu / -aiñ throughout (see docs/review.md).
 - Ifünche cave floor 3: the konew that stood in the open now closes the stairs (20,6); the three wekufü stand in front of it (20,5); the braziers' stone door moved to 19,5 so it opens the way to them. Den stairs land at 20,6.
 - Battle backdrops: every Kuyfi battle area has a painting; the ones still using Kewün's older paintings are listed in the art-prompt doc.
+
+## Dec 19 (11): the Trawko as an ordinary encounter
+- Brandon asked whether the trawko encounter was intentional. It was not: Kewün's Trawko (a secret boss there: 200 hp, three seals) stood in four ordinary groups in Kuyfi (Kurü mawida ×2, Mawün mawida, Rayen lelfün, Mañke ñi kura), because the season swap only replaced the first of each group and Kurü mawida had none. Now replaced everywhere (kolokolo, kachu, chakay). No Kewün boss is left in any ordinary group (checked over every Kuyfi map).

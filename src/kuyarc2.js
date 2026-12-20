@@ -5,7 +5,7 @@
    - four new overworld maps east of the frozen wetland: the winter road, the pass, the dark forest, Wente lof
    - the Ash's cave: two floors and the den
    - two new regulars (trufken wekufü, ayliñ wekufü) mixed with Game 1's old wekufü (pire, kura, mewlen, ko, ngürüfilu, kurü trewa,
-     chonchon, trawko, laftrache, kolokolo, kütral, dewü), the boss (Trufken) and the secret wekufü of the arc (Fütra tromü)
+     chonchon, laftrache, kolokolo, kütral, dewü), the boss (Trufken) and the secret wekufü of the arc (Fütra tromü)
    - three chains that cross the maps: the salt (the trader's brother, snowed in at the pass), the makuñ (wool from
      the shepherd, kolü from the dark forest, woven for the lonko of Wente lof, who then opens the burnt ruka), the
      three cold hearths (firewood from the road, the pass and the forest)
@@ -121,7 +121,7 @@ kyMap('k_wechun',Object.assign({},KYOUT,{name:'Wechun',g:{es:'El paso: un derrum
 kyMap('k_kmawida',Object.assign({},KYOUT,{name:'Kurü mawida',g:{es:'El monte oscuro: aquí no llega la escarcha',en:'The dark forest: the frost does not reach here'},song:'pew',
   edges:{down:{to:'k_wechun',x:16,y:1}},chests:{'25,2':'piwke','26,2':'murke2'},konew:{'25,4':KYK6},
   signs:{'12,3':kqFogStone(3,['Kiñe wirintungechi kura pi: «Fütra tromü wechun mew umawtukey. Küla kura dungule, nepekey.»','Una piedra tallada: «La gran niebla suele dormir en el paso. Cuando hablan tres piedras, despierta.»','A carved stone: "The great fog usually sleeps on the pass. When three stones speak, it wakes."'])},
-  ents:[{kind:'enemy',x:5,y:3,party:['kilkil','chonchon','tromu']},{kind:'enemy',x:16,y:3,party:['aliwen','trawko']},{kind:'enemy',x:9,y:9,party:['ayling','ayling','laftrache']},{kind:'enemy',x:22,y:8,party:['chonchon','kilkil','trufkenw']},{kind:'enemy',x:3,y:8,party:['aliwen','trawko']}]}));
+  ents:[{kind:'enemy',x:5,y:3,party:['kilkil','chonchon','tromu']},{kind:'enemy',x:16,y:3,party:['aliwen','kolokolo']},{kind:'enemy',x:9,y:9,party:['ayling','ayling','laftrache']},{kind:'enemy',x:22,y:8,party:['chonchon','kilkil','trufkenw']},{kind:'enemy',x:3,y:8,party:['aliwen','kolokolo']}]}));
 kyMap('k_wlof',Object.assign({},KYOUT,{name:'Wente lof',g:{es:'El lof de arriba: los fogones se apagan solos',en:'The upper lof: the hearths go out by themselves'},song:'pewLof',
   doors:{'5,3':{to:'k_wruka1',x:6,y:7},'15,3':{to:'k_wruka2',x:6,y:7},'25,3':{to:'k_wruka3',x:6,y:7},'5,11':{to:'k_wruka4',x:6,y:7},
     '27,11':{to:'k_bruka',x:6,y:7,req:'kq_makun_done',reqMsg:[N('La ruka quemada. Un kona del lonko está parado en la puerta y niega con la cabeza: aquí no entra nadie sin la palabra del lonko.','The burnt ruka. One of the lonko\'s kona stands in the doorway and shakes his head: no one goes in here without the lonko\'s word.')]}},

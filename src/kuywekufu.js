@@ -114,4 +114,4 @@ const KY_SWAP={kv_kellu:{trawko:'kachu',kowek:'trayenko'},kv_leufu:{kowek:'traye
   kr_rupu:{laftrache:'changle',dewu:'foki'},kr_pewen:{laftrache:'changle',dewu:'foki'}};
 for(const id in KY_SWAP){const m=MAPS[id];if(!m)continue;const sw=KY_SWAP[id];
   for(const e of m.ents||[]){if(e.kind!=='enemy'||!e.party)continue;const done={};
-    e.party=e.party.map(t=>{if(t==='trangli')return sw.trangli||t;if(sw[t]&&!done[t]){done[t]=1;return sw[t]}return t})}}
+    e.party=e.party.map(t=>{if(t==='trangli')return sw.trangli||t;if(t==='trawko')return sw.trawko||t;   /* Dec 19: every trawko, not only the first of a group: Kewün's Trawko is a secret boss (200 hp, seals) and was turning up as an ordinary wekufü */if(sw[t]&&!done[t]){done[t]=1;return sw[t]}return t})}}
