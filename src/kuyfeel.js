@@ -38,3 +38,31 @@ function kySecretMark(c,cx,cy){const sb=M&&M.sbt,F=S&&S.flags;if(!sb||!F||F[sb.f
   for(let i=0;i<7;i++){const ph=((frame*.5+i*37)%120)/120,x=px+Math.sin(i*2.4+t)*14*(1-ph*.3),y=py-ph*30;c.globalAlpha=(1-ph)*.8;c.fillStyle=i%3?'#7a3a9a':'#e04848';c.fillRect(Math.round(x),Math.round(y),i%3?2:1,i%3?2:1)}
   c.restore()}
 {const _ks=kySparkles;kySparkles=function(c,cx,cy){const r=_ks.apply(this,arguments);try{kySecretMark(c,cx,cy);kyGotFx(c,cx,cy)}catch(e){}return r}}
+/* Dec 19 (2) (Brandon: "With the new art, the kolokolo overworld sprite needs an update"): the kolokolo and the dewü walked the map with
+   Kewün's old walk sheets; they now use their new drawings there too (standing and breathing, like Kuyfi's other wekufü) */
+{const _ow=owEnemy;owEnemy=function(e,t,sz){if(t==='kolokolo'||t==='dewu')return enemyCanvas(t,sz,Math.floor(frame/10)%2);return _ow.apply(this,arguments)}}
+/* Dec 19 (2) (Brandon: "the scenes for Langümkewünfe don't disappear and block a lot of the environment out"): a picture shown during a
+   conversation stayed up when the conversation ended on the map (the arrival in the time before, and others). Now any scene picture
+   goes away by itself once you are back on the map with nothing being said for half a second. */
+{let idle=0;const _um=updateMap;updateMap=function(){const r=_um.apply(this,arguments);
+  try{const c=document.getElementById('kypan');if(c&&c.style.display!=='none'&&c.classList.contains('on')&&mode==='map'&&!active){if(++idle>30){idle=0;kyHidePanel()}}else idle=0}catch(e){}
+  return r}}
+/* Dec 19 (2) (Brandon: "the path through the menoko doesn't let you go past the opening"): the stepping path across the water was laid
+   corner to corner, and you cannot walk diagonally. The five corners now have ground, so the path goes all the way to the koypu's lodge. */
+if(MAPS.kv_menoko&&typeof KYL_PUT==='function')for(const [x,y] of [[12,7],[15,6],[17,7],[20,8],[23,7]])KYL_PUT('kv_menoko',x,y,'.');
+/* Dec 19 (2) (Brandon: "If it doesn't stop raining in Ketrawe, then the weather cycle should reflect that. It should be rainy, windy,
+   thunder, lightning etc. except after the boss fight and in Füta leufü"): until Mangiñ falls, the sky over Ketrawe and its wet forest
+   and wetland is a storm that never clears: rain, then rain with thunder and lightning, then wind, round and round. Füta leufü keeps
+   its own sky (the rain stone and the ox need it), and after Mangiñ the ordinary spring sky comes back. */
+function kyStormOn(){const F=S&&S.flags;return !!(M&&F&&!F.ky_mangin&&/^kv_/.test(CUR)&&CUR!=='kv_leufu'&&!M.interior&&!M.dungeon)}
+function kyStormSlot(){return Math.floor(Date.now()/40000)%4}                 // 0 rain · 1 thunder · 2 wind · 3 thunder
+function kyThunder(){return kyStormOn()&&kyStormSlot()%2===1}
+{const _wn=wxNow;wxNow=function(){const k=_wn.apply(this,arguments);if(!k||!kyStormOn())return k;return kyStormSlot()===2?'kuruf':'mawun'}}
+{let last=-1,bolt=null;const _dw=drawWxMap;drawWxMap=function(c,w,ox,oy,W,H){const r=_dw.apply(this,arguments);
+  try{if(kyThunder()&&mode==='map'){const s=kyStormSlot();if(s!==last){last=s;if(!active)showBanner('Tralkan',S.gloss==='en'?'Thunder and lightning':'Truena y relampaguea')}
+      c.fillStyle='rgba(20,26,48,.12)';c.fillRect(0,VY,W,H);
+      const ph=frame%420;if(ph===0){bolt={x:40+Math.random()*(W-80),seed:Math.random()*99};try{sfx('zap')}catch(e){}}
+      if(bolt&&ph<26){const a=ph<4?.5:ph<8?.12:ph<12?.38:Math.max(0,.2-(ph-12)*.015);c.fillStyle='rgba(235,240,255,'+a+')';c.fillRect(0,VY,W,H);
+        if(ph<14){c.save();c.strokeStyle='rgba(255,255,235,.95)';c.lineWidth=2;c.beginPath();let x=bolt.x,y=VY;c.moveTo(x,y);for(let i=0;i<7;i++){x+=Math.sin(bolt.seed+i*2.7)*14;y+=H/9;c.lineTo(Math.round(x),Math.round(y))}c.stroke();c.restore()}}}
+    else if(!kyThunder())last=-1}catch(e){}
+  return r}}

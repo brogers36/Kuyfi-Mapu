@@ -246,3 +246,13 @@ Brandon: "all party members should have turns which the player can control. Each
 - Pickups: a burst of light and a "+ name" banner on every pickup. The canelo is now a tree on the bank at 3,8 of Pukem menoko (was a chest tile under the tree line), and glints while the errand is open.
 - Music (src/kuymusic.js): kyBattle, kyBattle2, kyBoss; Kewün's battle songs no longer play in Kuyfi's past, present lof, Wentemapu.
 - dewü, kolokolo: need new Gemini sheets (docs/Kuyfi_dewu_kolokolo_prompts.docx).
+
+## Dec 19 (14)
+- dewü and kolokolo: Brandon's new sheets in (art/kuyfi/dewu.png, kolokolo.png, mirrored to the sheet convention), battle 1x and 2x, and on the map (they no longer use Kewün's old walk sheets).
+- Ketrawe (src/kuyketrawe.js): nine more people and animals; side quest «Küla fün»; puzzle «Antü ñi rüpü» (three stones, a piwke).
+- Ketrawe's sky (src/kuyfeel.js): until Mangiñ falls it cycles rain, thunder and lightning, wind; not in Füta leufü; normal spring sky afterwards.
+- Menoko: the stepping path across the water was corner to corner; five tiles added, it now reaches the koypu's lodge.
+- Caves (src/kuydungeons.js): eight palettes and cave songs; a miniboss on each of the fourteen floors that had none, in front of the door to the way down.
+- Scene pictures (Langümkewünfe and others) go away once the conversation ends on the map.
+- pirekey; dunguken / ülkantuken.
+- Still open: bigger, differently shaped cave floors with more puzzles; sheep/ox/horse/dog art (docs/Kuyfi_animals_prompts.docx).

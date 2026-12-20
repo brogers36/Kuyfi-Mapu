@@ -14,7 +14,7 @@ const KYK3={q:L('Konew','Epu che amuayu, kiñe che amuchi, küla che amuaiñ. Ch
   opts:[{m:'-ayu',es:'tú y yo',en:'you and I',ok:1},{m:'-chi',es:'yo solo',en:'just me'},{m:'-aiñ',es:'todos nosotros',en:'all of us'},{m:'-mu',es:'ustedes dos',en:'you two'}],reward:'piwke'};
 STONES.ke={intro:[L('Kura','Kiñe wirintungechi kura pi: «Chem dungu rumel femkey?»','Una piedra tallada pregunta: «¿Qué es lo que pasa siempre?»','A carved stone asks: "What is it that always happens?"'),
     N('-ke- dice lo que pasa siempre, la costumbre: küpakey «suele venir».','-ke- says what always happens, the habit: küpakey "it usually comes".')],
-  qs:[{q:N('Pukem mew, pire ___ (suele venir la nieve).','In winter, the snow ___ (usually comes).'),o:['küpay','küpakey','küpaken'],a:'küpakey'},
+  qs:[{q:N('Pukem mew ___ (en invierno suele nevar).','In winter ___ (it usually snows).'),o:['pirey','pirekey','pireken'],a:'pirekey'},
       {q:N('Pun mew iñche umawtu___ (de noche suelo dormir).','At night I ___ sleep (I usually sleep).'),o:['umawtukey','umawtukeymi','umawtuken'],a:'umawtuken'},
       {q:N('Eymi pukem mew wütre___ (en invierno sueles tener frío).','In winter you usually ___ cold.'),o:['wütreken','wütrekey','wütrekeymi'],a:'wütrekeymi'}]};
 STONES.yu={intro:[L('Kura','Kiñe wirintungechi kura pi: «Epu che ñi dungun.»','Una piedra tallada dice: «La palabra de dos personas.»','A carved stone says: "The word of two people."'),
@@ -302,13 +302,13 @@ function kyLiwenTalk(){const n=nm(),F=S.flags;
 function kyKimcheTalk(){
   if(!S.flags.liwen)return say([L('Kimche papay','Mari mari, weche.','Hola, joven.','Hello, young one.'),N('La papay sabia te mira de arriba abajo y apunta con la barbilla hacia Liwen.','The wise papay looks you up and down and points her chin toward Liwen.')]);
   if(!S.flags.kimke){S.flags.kimke=1;persist();sfx('lvl');
-    return say([L('Kimche papay','Pukem mew, pire küpakey.','En invierno suele venir la nieve.','In winter, the snow usually comes.'),
+    return say([L('Kimche papay','Pukem mew pirekey.','En invierno suele nevar.','In winter it usually snows.'),
       N('-ke- es lo que pasa siempre, la costumbre. Küpa-ke-y: «suele venir». Quien sabe lo que el otro hace siempre, sabe lo que va a hacer.','-ke- is what always happens, the habit. Küpa-ke-y: "it usually comes". Whoever knows what the other always does knows what it will do.'),
       Object.assign(L('','Kimün!','En las peleas, en «Newen», aparece «Kimün»: dices lo que un wekufü hace siempre (…key) y le ves venir los golpes.','In battle, in «Newen», «Kimün» appears: you say what a wekufü always does (…key) and you see its blows coming.'),{fx:()=>sfx('lvl')}),
       L('Kimche papay','Ifünche pun mew küpakey.','El Ifünche suele venir de noche.','The Ifünche usually comes at night.'),
       N('«Se mete en esa ruka vacía y les roba el aliento y las palabras a los que duermen. Por eso en este lof se nos olvidan las cosas. Búsquenlo los dos, pero primero ayuden en el lof: así se aprende a hablar.»','"It creeps into that empty ruka and steals the breath and the words of those who sleep. That is why in this lof we forget things. Seek it out, the two of you, but first help in the lof: that is how one learns to speak."')])}
   if(S.flags.ky_ifun)return say([L('Kimche papay','Kümey, weche. Pewün ka küpakey.','Bien, joven. La primavera también suele llegar.','Good, young one. Spring usually comes too.')]);
-  say([L('Kimche papay','Pukem mew, pire küpakey.','En invierno suele venir la nieve.','In winter, the snow usually comes.'),N('«El Ifünche está bajo la ruka vacía. Y si sabes lo que hace siempre, no te podrá sorprender.»','"The Ifünche is under the empty ruka. And if you know what it always does, it cannot surprise you."')])}
+  say([L('Kimche papay','Pukem mew pirekey.','En invierno suele nevar.','In winter it usually snows.'),N('«El Ifünche está bajo la ruka vacía. Y si sabes lo que hace siempre, no te podrá sorprender.»','"The Ifünche is under the empty ruka. And if you know what it always does, it cannot surprise you."')])}
 function kyCookTalk(){say([L('Papay','Iyael!','¡Comida!','Food!'),N('Revuelve una olla de mültrün y poñü. «Come, que afuera hiela.»','She stirs a pot of mültrün and poñü. "Eat, it is freezing outside."'),Object.assign(N('',''),{fx:()=>{if(S.hp<maxHP()){S.hp=Math.min(maxHP(),S.hp+4);sfx('heal')}}})])}
 function kyKonaTalk(){say([L('Weche','Wütreley!','¡Hace frío!','It is cold!'),N('Se frota las manos y sigue cargando leña. «En el lago helado se resbala. Yo no subo.»','He rubs his hands and keeps carrying firewood. "On the frozen lake you slide. I am not going up there."')])}
 function kyChildTalk(){
@@ -341,7 +341,7 @@ function kyIfunWon(){sfx('lvl');S.flags.ky_ifun=1;S.flags.ky_pukem_done=1;persis
     L('Liwen','Chaltu may, '+nm()+'. Kom che ñi dungun wiñotuy.','Gracias, '+nm()+'. Volvieron las palabras de toda la gente.','Thank you, '+nm()+'. Everyone\'s words have come back.')],
     ()=>{loadMap('k_lof',14,6,true);setTimeout(()=>say([
       N('Esa noche, en el lof, nadie se olvida de nada. La papay sabia canta, y todos saben la letra.','That night, in the lof, no one forgets anything. The wise papay sings, and everyone knows the words.'),
-      L('Kimche papay','Pukem mew, pire küpakey. Welu pewün ka küpakey.','En invierno suele venir la nieve. Pero la primavera también suele llegar.','In winter the snow usually comes. But spring usually comes too.'),
+      L('Kimche papay','Pukem mew pirekey. Welu pewün ka küpakey.','En invierno suele nevar. Pero la primavera también suele llegar.','In winter it usually snows. But spring usually comes too.'),
       N('La papay sabia mira hacia el este, donde la nieve empieza a ceder.','The wise papay looks east, where the snow is starting to give way.'),
       N('Pukem terminó. Cuando quieras seguir, la papay sabia te espera en el lof de abajo: ella sabe cuándo llega la primavera.','Pukem is over. When you want to go on, the wise papay is waiting for you in the lower lof: she knows when spring is coming.')]),500)})}
 

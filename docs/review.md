@@ -1058,3 +1058,8 @@ Battle: the old "promise" -ayu for kewa-/ülkantu- (next-round) is gone from the
 - Nemülwe lines are Kewün's (Allkütunge. / Ka rupa. / Feyngelay. / Kümey! / Ka rupa, wüla. / Pewkayael!).
 - Trawün: each lof's lesson is the grammar and questions of that season's carved stones (no new sentences); the kimeltuchefe's lines are Kewün's (Küme akunkonpayami fachi trawün. / Kümey! / Kangelu... / Fey tati. Pewkayal!). The present lof's trawün is Kewün's first lesson (iñche, eymi, fey).
 - Also changed to the future in the -me- stone: ülkantumeaiñ, ülkantupayaiñ, adkintuaiñ; and palituayu, kürüftuayu (wrong options in two quizzes).
+
+## Dec 19 (4)
+- Brandon: «suele nevar» is pirekey, not «pire küpakey». Changed everywhere (the -ke- stone, the storyteller's question, the papay's and Liwen's lines): «Pukem mew pirekey. Welu pewün ka küpakey.»
+- Brandon: the children of the time before: «Inche dunguken! Inche ka ülkantuken!» (with -ke-).
+- ⚠ New drafts in Ketrawe (src/kuyketrawe.js): «Ko müley ruka mew!» (hay agua en la ruka) · «Fotra mew awkantuken!» (suelo jugar en el barro) · «Tañi ketran!» (¡mi siembra!) · «Tañi fün... ko yey.» (mis semillas... se las llevó el agua) · «Küla fün.» (tres saquitos de semilla) · «Pewün mew ketran müleay.» (en primavera habrá siembra) · puzzle name «Antü ñi rüpü» (el camino del día) with the stones puliwen, rangiantü, pun · storm banner «Tralkan» (truena y relampaguea).

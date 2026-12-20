@@ -178,7 +178,7 @@ WARPS.pukem.push({m:'Wente lof',es:'El lof de arriba (río arriba)',en:'The uppe
       L('Kimche papay','Amumu, Liwen engu. Wente lof mew.','Vayan, los dos, tú y Liwen. A Wente lof.','Go, the two of you, you and Liwen. To Wente lof.'),
       L('Liwen','Amuayu!','¡Vamos, tú y yo!','Let\'s go, you and I!')])}
   if(F.kq_arc2&&!F.ky_truf)return say([L('Kimche papay','Wente lof mew kütral chongkey.','En Wente lof el fuego suele apagarse.','In Wente lof the fire usually goes out.'),N('«Lo que apaga el fuego se come primero lo que la gente hace siempre. Lean las piedras, enciendan los fogones, y no entren a esa ruka sin la palabra de su lonko.»','"What puts out the fire eats first what people always do. Read the stones, light the hearths, and do not enter that ruka without its lonko\'s word."')]);
-  if(F.ky_truf)return say([L('Kimche papay','Pukem mew, pire küpakey. Welu pewün ka küpakey.','En invierno suele venir la nieve. Pero la primavera también suele llegar.','In winter the snow usually comes. But spring usually comes too.')]);
+  if(F.ky_truf)return say([L('Kimche papay','Pukem mew pirekey. Welu pewün ka küpakey.','En invierno suele nevar. Pero la primavera también suele llegar.','In winter it usually snows. But spring usually comes too.')]);
   return _kk.apply(this,arguments)}}
 /* the trader of the lof asks after his brother */
 {const _tt=kyTraderTalk;kyTraderTalk=function(){const F=S.flags;
@@ -277,7 +277,7 @@ function kyTrufWon(){sfx('lvl');S.flags.ky_truf=1;S.flags.ky_pukem2_done=1;persi
     L('Liwen','Chaltu may, '+nm()+'. Fewla kütral üyküley, rumel.','Gracias, '+nm()+'. Ahora el fuego está encendido, siempre.','Thank you, '+nm()+'. Now the fire is lit, always.')],
     ()=>{loadMap('k_wlof',20,7,true);setTimeout(()=>say([
       N('Esa noche Wente lof come con sal alrededor de tres fuegos. El lonko lleva el makuñ gris, la papay canta las costumbres de su marido y el niño grita «awkantuken» hasta dormirse.','That night Wente lof eats with salt around three fires. The lonko wears the grey makuñ, the papay sings her husband\'s habits and the child shouts "awkantuken" until he falls asleep.'),
-      L('Liwen','Pukem mew, pire küpakey. Welu pewün ka küpakey.','En invierno suele venir la nieve. Pero la primavera también suele llegar.','In winter the snow usually comes. But spring usually comes too.'),
+      L('Liwen','Pukem mew pirekey. Welu pewün ka küpakey.','En invierno suele nevar. Pero la primavera también suele llegar.','In winter it usually snows. But spring usually comes too.'),
       N('Liwen mira hacia el este, donde la nieve empieza a ceder.','Liwen looks east, where the snow is starting to give way.'),
       N('Pukem terminó. Cuando quieras seguir, la papay sabia te espera en el lof de abajo: ella sabe cuándo llega la primavera.','Pukem is over. When you want to go on, the wise papay is waiting for you in the lower lof: she knows when spring is coming.')]),500)})}
 /* Liwen and the lonko of the lower lof, after the Ifünche */
