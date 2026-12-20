@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='efee8d0-202612191450';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='4e9480b-202612191843';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -18057,10 +18057,13 @@ kyHelp=function(){const en=S.gloss==='en',pt=B.pt?B.pt.name:'Liwen';
 function en2x(t,size,fr,cv){if(typeof GEMI2==='undefined'||!GEMI2.en[t])return null;const im=GEMI.en[t];if(!im)return null;
   const W=cv.width*2,H=cv.height*2,key='E2'+t+'_'+size+'_'+fr;if(ECACHE[key])return ECACHE[key];
   let src;
+  /* Dec 19 (Brandon: some Wentemapu wekufü still faced the wrong way): the twice-size battle art comes from GEMI2, which the mirroring
+     in kuyfixes.js (KY_MIRROR) did not touch; those wekufü are drawn mirrored here too */
+  const flip=typeof KY_MIRROR!=='undefined'&&KY_MIRROR.includes(t),put=(c,s,x,y)=>{if(!flip)return c.drawImage(s,x,y);c.save();c.translate(W,0);c.scale(-1,1);c.drawImage(s,W-x-s.naturalWidth,y);c.restore()};
   if(fr>=10){src=GEMI2.idl[t]&&GEMI2.idl[t][fr-10];if(!src||!src.naturalWidth)return null;const [o,c]=mk(W,H);c.imageSmoothingEnabled=false;
-    c.drawImage(src,Math.round((W-src.naturalWidth)/2),H-src.naturalHeight-6);return ECACHE[key]=o}
+    put(c,src,Math.round((W-src.naturalWidth)/2),H-src.naturalHeight-6);return ECACHE[key]=o}
   src=GEMI2.en[t];if(!src||!src.naturalWidth)return null;const [o,c]=mk(W,H);c.imageSmoothingEnabled=false;
-  c.drawImage(src,Math.round((W-src.naturalWidth)/2),H-src.naturalHeight-(fr?2:0)-6);return ECACHE[key]=o}
+  put(c,src,Math.round((W-src.naturalWidth)/2),H-src.naturalHeight-(fr?2:0)-6);return ECACHE[key]=o}
 {const _ec=enemyCanvas;enemyCanvas=function(t,size,fr){const cv=_ec.apply(this,arguments);
   if(cv&&!cv._hd2&&typeof GEMI2!=='undefined'&&GEMI2.en[t]){
     const bs=(ET[t]&&ET[t].bs)||44,plain=cv===ECACHE['GEMI'+t+'_'+fr]||(size>=bs*.7&&size!==30&&size!==72&&size!==22&&cv===ECACHE['GEM'+t+size+'_'+fr]);
@@ -18739,6 +18742,11 @@ kyMap('ed_kelf',Object.assign({},RM_OUT,{name:'Wentemapu · kalel',g:{es:'El pot
     {kind:'animal',look:'ofisa',x:26,y:9,still:1,fixed:1,when:()=>!rmSheepGone(),talk:()=>rmSheep()},
     {kind:'enemy',x:8,y:4,party:['ed_rewind','ed_morning']},{kind:'enemy',x:12,y:12,party:['ed_dusk','ed_echo']},
     {kind:'enemy',x:21,y:9,party:['ed_late','ed_rumor']},{kind:'enemy',x:29,y:6,party:['ed_stop','ed_circle']},{kind:'enemy',x:28,y:3,party:['ed_aeon']}]}));
+/* Dec 19 (Brandon: "the ofisas are impossible to get because the dog then reblocks you"): the dog sleeps at its hour and the sheep run
+   off at theirs; when the two hours differ, getting to the sheep at their hour meant crossing the dog's gap when it was awake again.
+   Now the shepherd boy keeps a kütral inside the pasture (22,6): cross while the dog sleeps, rest there until the sheep's hour,
+   and walk through. And when the sheep get an hour that is not the dog's, the game says so. */
+{const r=MAPS.ed_kelf.rows;if(r&&r[6]&&r[6][22]!=='F')r[6]=r[6].slice(0,22)+'F'+r[6].slice(23)}
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);
   if(M&&M.region==='eddy'){ents=ents.filter(e=>!e.when||e.when());
     const p=RM_PH[rmPh()];setTimeout(()=>{if(typeof showBanner==='function'&&M&&M.region==='eddy')showBanner(M.name+' · '+p[0],G({es:p[3],en:p[4]}))},60)}
@@ -18801,8 +18809,9 @@ function rmHabitAsk(k){const F=rmF(),dog=k==='dog',V=dog?'umawtu':'lef',who=dog?
     if(/keymi/.test(v)){sfx('bad');return say([N('-keymi le habla a él: «tú sueles...». Pero la costumbre la dices de él, para que el día la oiga: -key.','-keymi speaks to it: "you usually...". But you say the habit about it, so the day can hear it: -key.')],()=>rmHabitAsk(k))}
     if(/^Fewla/.test(v)){sfx('bad');return say([N('-le- dice lo que está pasando ahora, y '+(dog?'el perro está bien despierto':'las ovejas están bien quietas')+'. Una costumbre se dice con -ke-.','-le- says what is happening now, and '+(dog?'the dog is wide awake':'the sheep are standing quite still')+'. A habit is said with -ke-.')],()=>rmHabitAsk(k))}
     const ph=/^Puliwen/.test(v)?1:2;F['ed_'+k]=ph;F['ed_'+k+'_at']=rmLoop();persist();sfx('ok');
+    const apart=!dog&&F.ed_dog&&F.ed_dog!==ph?[N('El perro duerme '+RM_PH[F.ed_dog-1][1]+' y las ovejas se irán '+RM_PH[ph-1][1]+': no a la misma hora. Cruza el cerco mientras el perro duerme y espera junto al kütral del potrero.','The dog sleeps '+RM_PH[F.ed_dog-1][2]+' and the sheep will run off '+RM_PH[ph-1][2]+': not at the same hour. Cross the fence while the dog sleeps and wait by the pasture\'s kütral.')]:[];
     say([L(S.name,v+'.',opts.find(o=>o[0]===v)[1],opts.find(o=>o[0]===v)[2]),
-      N('La palabra se queda en el aire, como un eco que no termina de irse. Hoy no pasa nada. Pero cuando el día vuelva a empezar, '+(dog?'el perro':'las ovejas')+' ya tendr'+(dog?'á':'án')+' su costumbre: '+RM_PH[ph-1][1]+'.','The word hangs in the air, like an echo that will not quite leave. Nothing happens today. But when the day starts over, '+(dog?'the dog':'the sheep')+' will have '+(dog?'its':'their')+' habit: '+RM_PH[ph-1][2]+'.')])},true)}
+      N('La palabra se queda en el aire, como un eco que no termina de irse. Hoy no pasa nada. Pero cuando el día vuelva a empezar, '+(dog?'el perro':'las ovejas')+' ya tendr'+(dog?'á':'án')+' su costumbre: '+RM_PH[ph-1][1]+'.','The word hangs in the air, like an echo that will not quite leave. Nothing happens today. But when the day starts over, '+(dog?'the dog':'the sheep')+' will have '+(dog?'its':'their')+' habit: '+RM_PH[ph-1][2]+'.')].concat(apart))},true)}
 function rmDog(){const F=rmF();
   const l=[N('El perro del pastor está echado justo en el hueco del cerco, despierto, con los ojos abiertos. Te gruñe bajito. No te deja pasar.','The shepherd\'s dog lies right across the gap in the fence, awake, eyes open. It growls low. It will not let you through.')];
   if(F.ed_dog&&F.ed_dog_at>=rmLoop())l.push(N('Todavía no: la costumbre que le diste empieza el próximo día.','Not yet: the habit you gave it starts on the next day.'));
@@ -19571,10 +19580,11 @@ Object.assign(KY_WP,{
 
 /* Dec 18 (Brandon): some Wentemapu wekufü were drawn looking left, away from the heroes. Their art is mirrored once,
    in every table it lives in, so they face the party in battle (and keep one facing on the map) */
-const KY_MIRROR=['ed_circle','ed_stop','ed_morning','ed_counter','ed_late'];
+const KY_MIRROR=['ed_counter','ed_late','ed_aeon'];   // Dec 19 (checked in battle, both art sizes): ed_aeon added; ed_circle, ed_stop and ed_morning taken out, their art already faces the party and the mirror turned them away
 {const _gf=gemFlush;gemFlush=function(){if(typeof GEMI!=='undefined')for(const tb of ['en','mp','mm','idl','rz','ch']){const T=GEMI[tb];if(!T)continue;
-    for(const t of KY_MIRROR){const s=T[t];if(!s)continue;const mir=im=>{if(!im||im._mir||!(im.width||im.naturalWidth))return im;const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,[cv,c]=mk(w,h);
-        c.imageSmoothingEnabled=false;c.translate(w,0);c.scale(-1,1);c.drawImage(im,0,0);cv._mir=1;return cv};T[t]=Array.isArray(s)?s.map(mir):mir(s)}}
+    for(const t of KY_MIRROR){const s=T[t];if(!s)continue;const mir=im=>{if(im&&im._mir&&im._src)im=im._src;   // Dec 19: redrawn from the original each flush (a phone can blank a kept canvas)
+        if(!im||im._mir||!(im.width||im.naturalWidth))return im;const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,[cv,c]=mk(w,h);
+        c.imageSmoothingEnabled=false;c.translate(w,0);c.scale(-1,1);c.drawImage(im,0,0);cv._mir=1;cv._src=im;return cv};T[t]=Array.isArray(s)?s.map(mir):mir(s)}}
   return _gf.apply(this,arguments)}}
 
 /* ---------- round 2 of the playtest (Dec 18) ---------- */

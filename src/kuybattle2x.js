@@ -23,10 +23,13 @@
 function en2x(t,size,fr,cv){if(typeof GEMI2==='undefined'||!GEMI2.en[t])return null;const im=GEMI.en[t];if(!im)return null;
   const W=cv.width*2,H=cv.height*2,key='E2'+t+'_'+size+'_'+fr;if(ECACHE[key])return ECACHE[key];
   let src;
+  /* Dec 19 (Brandon: some Wentemapu wekufü still faced the wrong way): the twice-size battle art comes from GEMI2, which the mirroring
+     in kuyfixes.js (KY_MIRROR) did not touch; those wekufü are drawn mirrored here too */
+  const flip=typeof KY_MIRROR!=='undefined'&&KY_MIRROR.includes(t),put=(c,s,x,y)=>{if(!flip)return c.drawImage(s,x,y);c.save();c.translate(W,0);c.scale(-1,1);c.drawImage(s,W-x-s.naturalWidth,y);c.restore()};
   if(fr>=10){src=GEMI2.idl[t]&&GEMI2.idl[t][fr-10];if(!src||!src.naturalWidth)return null;const [o,c]=mk(W,H);c.imageSmoothingEnabled=false;
-    c.drawImage(src,Math.round((W-src.naturalWidth)/2),H-src.naturalHeight-6);return ECACHE[key]=o}
+    put(c,src,Math.round((W-src.naturalWidth)/2),H-src.naturalHeight-6);return ECACHE[key]=o}
   src=GEMI2.en[t];if(!src||!src.naturalWidth)return null;const [o,c]=mk(W,H);c.imageSmoothingEnabled=false;
-  c.drawImage(src,Math.round((W-src.naturalWidth)/2),H-src.naturalHeight-(fr?2:0)-6);return ECACHE[key]=o}
+  put(c,src,Math.round((W-src.naturalWidth)/2),H-src.naturalHeight-(fr?2:0)-6);return ECACHE[key]=o}
 {const _ec=enemyCanvas;enemyCanvas=function(t,size,fr){const cv=_ec.apply(this,arguments);
   if(cv&&!cv._hd2&&typeof GEMI2!=='undefined'&&GEMI2.en[t]){
     const bs=(ET[t]&&ET[t].bs)||44,plain=cv===ECACHE['GEMI'+t+'_'+fr]||(size>=bs*.7&&size!==30&&size!==72&&size!==22&&cv===ECACHE['GEM'+t+size+'_'+fr]);

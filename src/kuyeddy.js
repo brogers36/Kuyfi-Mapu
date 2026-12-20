@@ -132,6 +132,11 @@ kyMap('ed_kelf',Object.assign({},RM_OUT,{name:'Wentemapu · kalel',g:{es:'El pot
     {kind:'animal',look:'ofisa',x:26,y:9,still:1,fixed:1,when:()=>!rmSheepGone(),talk:()=>rmSheep()},
     {kind:'enemy',x:8,y:4,party:['ed_rewind','ed_morning']},{kind:'enemy',x:12,y:12,party:['ed_dusk','ed_echo']},
     {kind:'enemy',x:21,y:9,party:['ed_late','ed_rumor']},{kind:'enemy',x:29,y:6,party:['ed_stop','ed_circle']},{kind:'enemy',x:28,y:3,party:['ed_aeon']}]}));
+/* Dec 19 (Brandon: "the ofisas are impossible to get because the dog then reblocks you"): the dog sleeps at its hour and the sheep run
+   off at theirs; when the two hours differ, getting to the sheep at their hour meant crossing the dog's gap when it was awake again.
+   Now the shepherd boy keeps a kütral inside the pasture (22,6): cross while the dog sleeps, rest there until the sheep's hour,
+   and walk through. And when the sheep get an hour that is not the dog's, the game says so. */
+{const r=MAPS.ed_kelf.rows;if(r&&r[6]&&r[6][22]!=='F')r[6]=r[6].slice(0,22)+'F'+r[6].slice(23)}
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);
   if(M&&M.region==='eddy'){ents=ents.filter(e=>!e.when||e.when());
     const p=RM_PH[rmPh()];setTimeout(()=>{if(typeof showBanner==='function'&&M&&M.region==='eddy')showBanner(M.name+' · '+p[0],G({es:p[3],en:p[4]}))},60)}
@@ -194,8 +199,9 @@ function rmHabitAsk(k){const F=rmF(),dog=k==='dog',V=dog?'umawtu':'lef',who=dog?
     if(/keymi/.test(v)){sfx('bad');return say([N('-keymi le habla a él: «tú sueles...». Pero la costumbre la dices de él, para que el día la oiga: -key.','-keymi speaks to it: "you usually...". But you say the habit about it, so the day can hear it: -key.')],()=>rmHabitAsk(k))}
     if(/^Fewla/.test(v)){sfx('bad');return say([N('-le- dice lo que está pasando ahora, y '+(dog?'el perro está bien despierto':'las ovejas están bien quietas')+'. Una costumbre se dice con -ke-.','-le- says what is happening now, and '+(dog?'the dog is wide awake':'the sheep are standing quite still')+'. A habit is said with -ke-.')],()=>rmHabitAsk(k))}
     const ph=/^Puliwen/.test(v)?1:2;F['ed_'+k]=ph;F['ed_'+k+'_at']=rmLoop();persist();sfx('ok');
+    const apart=!dog&&F.ed_dog&&F.ed_dog!==ph?[N('El perro duerme '+RM_PH[F.ed_dog-1][1]+' y las ovejas se irán '+RM_PH[ph-1][1]+': no a la misma hora. Cruza el cerco mientras el perro duerme y espera junto al kütral del potrero.','The dog sleeps '+RM_PH[F.ed_dog-1][2]+' and the sheep will run off '+RM_PH[ph-1][2]+': not at the same hour. Cross the fence while the dog sleeps and wait by the pasture\'s kütral.')]:[];
     say([L(S.name,v+'.',opts.find(o=>o[0]===v)[1],opts.find(o=>o[0]===v)[2]),
-      N('La palabra se queda en el aire, como un eco que no termina de irse. Hoy no pasa nada. Pero cuando el día vuelva a empezar, '+(dog?'el perro':'las ovejas')+' ya tendr'+(dog?'á':'án')+' su costumbre: '+RM_PH[ph-1][1]+'.','The word hangs in the air, like an echo that will not quite leave. Nothing happens today. But when the day starts over, '+(dog?'the dog':'the sheep')+' will have '+(dog?'its':'their')+' habit: '+RM_PH[ph-1][2]+'.')])},true)}
+      N('La palabra se queda en el aire, como un eco que no termina de irse. Hoy no pasa nada. Pero cuando el día vuelva a empezar, '+(dog?'el perro':'las ovejas')+' ya tendr'+(dog?'á':'án')+' su costumbre: '+RM_PH[ph-1][1]+'.','The word hangs in the air, like an echo that will not quite leave. Nothing happens today. But when the day starts over, '+(dog?'the dog':'the sheep')+' will have '+(dog?'its':'their')+' habit: '+RM_PH[ph-1][2]+'.')].concat(apart))},true)}
 function rmDog(){const F=rmF();
   const l=[N('El perro del pastor está echado justo en el hueco del cerco, despierto, con los ojos abiertos. Te gruñe bajito. No te deja pasar.','The shepherd\'s dog lies right across the gap in the fence, awake, eyes open. It growls low. It will not let you through.')];
   if(F.ed_dog&&F.ed_dog_at>=rmLoop())l.push(N('Todavía no: la costumbre que le diste empieza el próximo día.','Not yet: the habit you gave it starts on the next day.'));
