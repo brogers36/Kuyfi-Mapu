@@ -278,3 +278,7 @@ Brandon: "all party members should have turns which the player can control. Each
   player's kimün above the level the game expects for it (+6 % newen, +4 % blows per level, up to 12 levels). Not in weichafe mode.
 - Every cave floor now has its cave's own rocks and floor detail (some had none).
 - docs/Kuyfi_Mapu_cuevas_Gemini.docx (tools/build_caves.js, refs in docs/refs_caves/): 10 sheets of cave objects, 9 sheets of floor and wall tiles.
+
+## Dec 20 (3): the caves in Gemini's drawings (NOT in the master copy yet: waiting for Brandon's yes on the preview)
+- art/kuyfi/cave_*.png, cavetile_*.png (19 sheets) -> tools/kuyfi_caveart.py -> src/kuycaveart.js; src/kuycavepaint.js lays the floors and walls
+  (mirrored, so no seam) and draws the things. The game's own drawings stand in until a picture loads.
