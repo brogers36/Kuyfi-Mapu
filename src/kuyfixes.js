@@ -131,7 +131,10 @@ kyPlaceWalls();
 /* Dec 18 (round-3 playtest): victory() is called twice for a boss with a breaking-apart animation (DEFEAT / dseq): the first call
    starts the animation and returns, the second (from the animation's last frame) pays the battle. The guard counts only the call
    that does not leave an animation running, or those bosses froze on their last blow. */
-{const _v=victory;victory=function(){if(B){if(B.kyfWon)return;B.kyfWon=1}const r=_v.apply(this,arguments);if(B&&B.defA&&!B.defA.done)B.kyfWon=0;return r}}
+/* Dec 20: nor does it count a fall that does not end the fight: a boss that rises in a new form (Ñamlu antü's three) or re-forms
+   (Langümkewünfe's fog) is fought on, and its next fall must be heard. Found playing the eddy's heart: it stuck after its second form. */
+{const _v=victory;victory=function(){if(B){if(B.kyfWon)return;B.kyfWon=1}const r=_v.apply(this,arguments);if(B&&B.defA&&!B.defA.done)B.kyfWon=0;
+  if(B&&mode==='battle'&&B.en&&B.en.some(e=>!e.dead&&e.hp>0))B.kyfWon=0;return r}}
 {const _d=defeat;defeat=function(){if(B)B.kyfOver=1;return _d.apply(this,arguments)}}
 /* MINOR 10: once winter is over Liwen walks with you; she no longer also stands in the Pukem lof waiting for spring */
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);const F=S&&S.flags;if(id==='k_lof'&&F&&F.ky_pewun)ents=ents.filter(e=>e.id!=='ky_liwen');return r}}

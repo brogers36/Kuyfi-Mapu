@@ -297,3 +297,13 @@ Brandon: "all party members should have turns which the player can control. Each
   (ifun lafken, truf pewen, mang wil, koyl puel, lupu pewen, fitr ngoy, llal nagche, awki ngoy); other dungeons by region; outside, the plain chest.
   Opened chests stay, open and solid (tile 'ç'), except the two that were a way on once opened (Winkul 11,2; Kuyum 23,5).
 - The koypu's lodge (kv_menoko stairs) needs ky_mangin.
+
+## Dec 20 (6): the eddy
+- The eddy was already complete (all five districts, both minibosses, the gathering, Ñamlu antü, -afu-, the trawün and its rewards; Dec 17).
+  Two things were missing or broken:
+  - BLOCKER: Ñamlu antü could not be beaten. The Dec 17 watchdog in src/kuyfixes.js answered only the first victory() of a fight, and
+    the heart's second form falls by a second victory(). The guard now lets a fall through when the fight goes on (an enemy still
+    standing). The same applies to Langümkewünfe's re-forming fog at the oath. Tested: the heart's three forms, the -afu- question,
+    the win and the return to the map.
+  - The design promised the eddy's fights in the weichawe after it is done: Rangiantü wekufü, Rakikurafe and Ñamlu antü (all three
+    forms and the -afu- question) are now a third group, «Wentemapu», once each is beaten (src/kuylofs.js; group label in src/arena.js).

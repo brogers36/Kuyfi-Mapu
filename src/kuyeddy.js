@@ -1,5 +1,6 @@
 /* ============================================================
    KUYFI MAPU · THE TIME EDDY (Dec 17): the repeating day of Wentemapu, and its first district (-ke-)
+   (Dec 20 note: all five districts, both minibosses and the heart are built: this file and src/kuyheart.js)
    Design: docs/Kuyfi_Mapu_remolino_diseno.docx. Brandon's rulings: the lof is Wentemapu, the girl Antüray, the door is
    in the time stream, -afu- is in (for the heart, later), and the names of the creatures (see ET below).
    - The door: once all seven carved stones are read (kq_walls), after any trip through time a small eddy is offered;
@@ -34,7 +35,7 @@ Object.assign(ET,{
   ed_rumor:{name:'rüngküyawlu',hp:36,atk:9,xp:34,gold:[15,19],bs:44,rumor:1},
   ed_dusk:{name:'konantü wekufü',hp:38,atk:10,xp:34,gold:[15,19],bs:44,fly:true,dusk:1},
   ed_morning:{name:'puliwen wekufü',hp:26,atk:6,xp:28,gold:[12,16],bs:40,morning:1},
-  /* the two minibosses: drawn and named, fought when their districts are built */
+  /* the two minibosses (fought in ed_leuf and ed_pilla, below) */
   ed_aeon:{name:'kuyfi kura wekufü',hp:70,atk:13,xp:44,gold:[18,22],bs:56,aeon:1},   /* Brandon's design and name */
   ed_noon:{name:'rangiantü wekufü',hp:220,atk:14,xp:220,gold:[90,90],bs:104,mini:true},
   ed_counter:{name:'rakikurafe',hp:240,atk:13,xp:240,gold:[100,100],bs:96,mini:true}});

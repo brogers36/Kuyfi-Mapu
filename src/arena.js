@@ -36,7 +36,7 @@ function arenaIntro(){if(S.flags.arena_hint||!LOFIDS.includes(CUR)||!arenaOpen()
   say([N('Junto al camino, sobre la puerta de una ruka, ahora cuelga un letrero: WEICHAWE. Adentro late un círculo rojo. Entra cuando quieras volver a pelear con los wekufü que ya venciste.','By the road, over the door of a ruka, a sign now hangs: WEICHAWE. Inside, a red circle throbs. Go in whenever you want to fight the wekufü you have already defeated again.')])}
 function arenaMenu(){const en=S.gloss==='en';
   const have=ARENA.filter(a=>S.flags[a.f]);
-  const GRP=[['Jefes de los ngen','The ngen bosses'],['Wekufü secretos','Secret wekufü'],['Santiago','Santiago']];
+  const GRP=[['Jefes de los ngen','The ngen bosses'],['Wekufü secretos','Secret wekufü'],(typeof KY_ARENA_G2!=='undefined'?KY_ARENA_G2:['Santiago','Santiago'])];
   const first=!S.flags.arena_seen;S.flags.arena_seen=1;
   const intro=first?[N('El círculo rojo late bajo tus pies como un piwke enfermo. No lleva a ningún lugar del mapu: lleva al Weichawe, donde los wekufü que ya venciste siguen esperando.','The red circle throbs under your feet like a sick piwke. It leads nowhere in the mapu: it leads to the Weichawe, where the wekufü you already defeated are still waiting.'),
       N('Aquí puedes volver a pelear con ellos para repasar tus palabras. Si pierdes, despiertas junto al círculo sin perder nada.','Here you can fight them again to review your words. If you lose, you wake by the circle without losing anything.')]
