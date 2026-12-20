@@ -256,3 +256,6 @@ Brandon: "all party members should have turns which the player can control. Each
 - Scene pictures (Langümkewünfe and others) go away once the conversation ends on the map.
 - pirekey; dunguken / ülkantuken.
 - Still open: bigger, differently shaped cave floors with more puzzles; sheep/ox/horse/dog art (docs/Kuyfi_animals_prompts.docx).
+
+## Dec 19 (15): the lof's animals
+- Brandon's four Gemini sheets (art/kuyfi/an_ofisa, an_waka, an_kawellu, an_dog) cut by tools/kuyfi_animals.py into src/kuyanimdata.js; src/kuyanim.js draws them at 2x: walk in four directions, look round, graze; the dog sits and wags. The ox is now the brown working ox everywhere a 'waka' stood.
