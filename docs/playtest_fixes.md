@@ -283,7 +283,7 @@ Brandon: "all party members should have turns which the player can control. Each
 - art/kuyfi/cave_*.png, cavetile_*.png (19 sheets) -> tools/kuyfi_caveart.py -> src/kuycaveart.js; src/kuycavepaint.js lays the floors and walls
   (mirrored, so no seam) and draws the things. The game's own drawings stand in until a picture loads.
 
-## Dec 20 (4): fog, smoke, haze and the darkness in Gemini's drawings (local: waiting for Brandon's yes on the preview)
+## Dec 20 (4): fog, smoke, haze and the darkness in Gemini's drawings (Brandon said yes; the fog is blue-grey over snow, where white did not show)
 - art/kuyfi/fog_layer, fog_wisps, smoke_layer, smoke_puffs, haze_layer, dark_edge -> tools/kuyfi_fog.py -> src/kuyfogart.js; src/kuyfog.js draws them
   (tromü weather, Fitruñ's smoke, haze in caves and rukas, the pool of light around the hero, smoke from chimneys and open vents). Kuyfi only (ky_open).
   The pictures in Brandon's document were not in the order of their headings: matched by what they show.

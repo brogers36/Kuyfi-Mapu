@@ -18,8 +18,8 @@ function kfTile(k,col){const key=k+col;if(KFT[key])return KFT[key];const im=KFGI
 function kfFill(c,t,sx,sy,k,W,H,y0){const tw=t.width*k,th=t.height*k;sx=((sx%tw)+tw)%tw;sy=((sy%th)+th)%th;const s=c.imageSmoothingEnabled;c.imageSmoothingEnabled=true;
   for(let y=-sy;y<H;y+=th)for(let x=-sx;x<W;x+=tw)c.drawImage(t,x,(y0||0)+y,tw,th);c.imageSmoothingEnabled=s}
 {const _dw=drawWxMap;drawWxMap=function(c,w,ox,oy,W,H){const r=_dw.apply(this,arguments);
-  if(w==='tromu'&&S&&S.flags&&S.flags.ky_open){try{const t=kfTile('fog','#e4e8ee');if(t){c.save();c.beginPath();c.rect(0,VY,W,H);c.clip();
-    c.globalAlpha=.42;kfFill(c,t,ox*.6-frame*.22,oy*.6,.75,W,H,VY);c.globalAlpha=.3;kfFill(c,t,ox*.85-frame*.11+130,oy*.85+60,1.15,W,H,VY);
+  if(w==='tromu'&&S&&S.flags&&S.flags.ky_open){try{const snow=M&&(M.wxk==='pukem'||M.bg==='mount'),t=kfTile('fog',snow?'#8e9aae':'#e4e8ee');if(t){   /* on snow white fog does not show: a blue-grey there */c.save();c.beginPath();c.rect(0,VY,W,H);c.clip();
+    c.globalAlpha=snow?.5:.42;kfFill(c,t,ox*.6-frame*.22,oy*.6,.75,W,H,VY);c.globalAlpha=snow?.36:.3;kfFill(c,t,ox*.85-frame*.11+130,oy*.85+60,1.15,W,H,VY);
     const ws=KFGI.wisps||[];for(let i=0;i<3;i++){const im=ws[(i*2+1)%6];if(!im)continue;const ww=im.naturalWidth*.7,x=((frame*(.3+i*.12)+i*140-ox)%(W+ww*2)+W+ww*2)%(W+ww*2)-ww,y=VY+30+i*62-((oy*.9)%50);c.globalAlpha=.5;c.drawImage(im,x,y,ww,im.naturalHeight*.7)}
     c.restore()}}catch(e){}}
   return r}}
