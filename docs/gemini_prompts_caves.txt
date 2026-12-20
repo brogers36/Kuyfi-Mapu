@@ -1,0 +1,212 @@
+======================================================================
+Ifünche ñi lolo: ice · cave_ifun.png
+Create 16-bit, SNES-era pixel art for a cave in a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached ref_style_rock (objects already in the game, drawn by you).
+
+Draw 4 separate objects side by side in one wide image (16:9), evenly spaced in a single row, each in its own equal share of the width and all drawn at the same scale. Each one stands on one floor tile of the game: about as wide as a person's shoulders, and no taller than a person's waist unless said otherwise.
+1. A cluster of three sharp ice spikes rising from a small base of frozen rock, pale blue with white highlights, the tallest about knee high.
+2. A cluster of two ice spikes leaning apart, with small broken shards at their foot.
+3. One tall ice spike, waist high, with a ring of small shards around it.
+4. A rounded grey boulder half covered in frost, with short icicles on its shaded side.
+The attached ref_cave_ifun shows the cave these stand in and, small and rough, what the game draws now: keep to that cave's colours so they sit in it.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no floor, no shadow on the ground, no text, no numbers, no borders. Nothing may touch the edge of the image or another object.
+
+======================================================================
+Trufken ñi lolo: ash · cave_truf.png
+Create 16-bit, SNES-era pixel art for a cave in a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached ref_style_rock (objects already in the game, drawn by you).
+
+Draw 4 separate objects side by side in one wide image (16:9), evenly spaced in a single row, each in its own equal share of the width and all drawn at the same scale. Each one stands on one floor tile of the game: about as wide as a person's shoulders, and no taller than a person's waist unless said otherwise.
+1. A low heap of grey ash, soft and rounded, with two or three tiny orange embers showing through.
+2. A larger heap of ash with a charred stick poking out of it.
+3. The stump of a burnt house post, black and cracked, with grey ash at its foot.
+4. A clay pot half buried in ash, cracked by fire, blackened on one side.
+The attached ref_cave_truf shows the cave these stand in and, small and rough, what the game draws now: keep to that cave's colours so they sit in it.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no floor, no shadow on the ground, no text, no numbers, no borders. Nothing may touch the edge of the image or another object.
+
+======================================================================
+Mangiñ ñi lolo: the flood · cave_mang.png
+Create 16-bit, SNES-era pixel art for a cave in a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached ref_style_rock (objects already in the game, drawn by you).
+
+Draw 5 separate objects side by side in one wide image (16:9), evenly spaced in a single row, each in its own equal share of the width and all drawn at the same scale. Each one stands on one floor tile of the game: about as wide as a person's shoulders, and no taller than a person's waist unless said otherwise.
+1. A wet, mossy boulder with three reeds growing beside it.
+2. A second mossy boulder, flatter, with a small fern and one reed.
+3. A lever: a short stone block with a wooden handle leaning to the LEFT, the handle ending in a red clay knob.
+4. The same lever with the handle leaning to the RIGHT, the knob blue.
+5. A square section of a raft seen from straight above: three short logs lashed side by side with dark cord, wet, filling its square from the left edge to the right edge so that several placed in a row make one long floating bridge.
+The attached ref_cave_mang shows the cave these stand in and, small and rough, what the game draws now: keep to that cave's colours so they sit in it.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no floor, no shadow on the ground, no text, no numbers, no borders. Nothing may touch the edge of the image or another object.
+
+======================================================================
+Koylatufe ñi lolo: the hoard of a merchant who buys words · cave_koyl.png
+Create 16-bit, SNES-era pixel art for a cave in a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached ref_style_rock (objects already in the game, drawn by you).
+
+Draw 4 separate objects side by side in one wide image (16:9), evenly spaced in a single row, each in its own equal share of the width and all drawn at the same scale. Each one stands on one floor tile of the game: about as wide as a person's shoulders, and no taller than a person's waist unless said otherwise.
+1. A pile of three tied cloth sacks, brown and ochre, one spilling coarse salt.
+2. Two clay jars with lids, one tall and one squat, terracotta.
+3. A wooden crate holding bundles of coloured wool thread and a few small silver pieces.
+4. A stone doorway seen from the front: two squat stone pillars and a heavy lintel, a person and a half tall, the opening between the pillars left EMPTY (the flat background shows through it). Plain weathered stone, no carving, no writing.
+The attached ref_cave_koyl shows the cave these stand in and, small and rough, what the game draws now: keep to that cave's colours so they sit in it.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no floor, no shadow on the ground, no text, no numbers, no borders. Nothing may touch the edge of the image or another object.
+
+======================================================================
+Lüpümfe ñi lolo: the burner · cave_lupu.png
+Create 16-bit, SNES-era pixel art for a cave in a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached ref_style_rock (objects already in the game, drawn by you).
+
+Draw 4 separate objects side by side in one wide image (16:9), evenly spaced in a single row, each in its own equal share of the width and all drawn at the same scale. Each one stands on one floor tile of the game: about as wide as a person's shoulders, and no taller than a person's waist unless said otherwise.
+1. A dark rock split by glowing orange cracks, as if lit from inside.
+2. A second cracked rock, lower and wider, with one bright fissure across the top.
+3. A clay water jar with a narrow neck, wet on the outside, a glint of blue water at its mouth.
+4. A small heap of burnt wheat sheaves, black with a few orange sparks.
+The attached ref_cave_lupu shows the cave these stand in and, small and rough, what the game draws now: keep to that cave's colours so they sit in it.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no floor, no shadow on the ground, no text, no numbers, no borders. Nothing may touch the edge of the image or another object.
+
+======================================================================
+The flame, four frames · cave_flame.png
+Create 16-bit, SNES-era pixel art for a cave in a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached ref_style_rock (objects already in the game, drawn by you).
+
+Draw the same flame four times side by side in one wide image (16:9), evenly spaced in a single row, as four frames of an animation that loops: a flame rising from a crack in the ground, knee to waist high, a red-orange body, a yellow-orange middle and a pale yellow core. Frame 1 leans a little left, frame 2 stands tall, frame 3 leans a little right, frame 4 is shorter and wider. A few sparks above it, different in each frame. At the foot of each, a small dark scorched crack, the same in all four so the flame stays in one place.
+
+Background: flat, solid #00FF00 green everywhere and nothing else. No ground, no floor, no shadow on the ground, no text, no numbers, no borders. Nothing may touch the edge of the image or another object. Use no green in the objects themselves.
+
+======================================================================
+Fitruñ ñi lolo: smoke · cave_fitr.png
+Create 16-bit, SNES-era pixel art for a cave in a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached ref_style_rock (objects already in the game, drawn by you).
+
+Draw 4 separate objects side by side in one wide image (16:9), evenly spaced in a single row, each in its own equal share of the width and all drawn at the same scale. Each one stands on one floor tile of the game: about as wide as a person's shoulders, and no taller than a person's waist unless said otherwise.
+1. A small chimney of stacked sooty stones, knee high, a thin curl of grey smoke rising from it.
+2. A second sooty stone chimney, shorter and wider, with a thicker puff of smoke.
+3. A smoke vent, CLOSED, seen from above: a round hole in rock covered by a flat grey stone slab, soot around its rim.
+4. The same vent OPEN: the slab pushed aside, the round hole showing pale daylight, a faint shaft of light.
+The attached ref_cave_fitr shows the cave these stand in and, small and rough, what the game draws now: keep to that cave's colours so they sit in it.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no floor, no shadow on the ground, no text, no numbers, no borders. Nothing may touch the edge of the image or another object.
+
+======================================================================
+Llalliñ ñi rüpü: threads · cave_llal.png
+Create 16-bit, SNES-era pixel art for a cave in a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached ref_style_rock (objects already in the game, drawn by you).
+
+Draw 4 separate objects side by side in one wide image (16:9), evenly spaced in a single row, each in its own equal share of the width and all drawn at the same scale. Each one stands on one floor tile of the game: about as wide as a person's shoulders, and no taller than a person's waist unless said otherwise.
+1. A silk cocoon standing on end, waist high, pale cream, wound round with threads that fan out to the sides.
+2. A second cocoon, smaller and rounder, with a few loose threads.
+3. The end of a thread: a small flat disc of wound silk on the ground with one thread rising straight up from its centre to above head height. Draw it in white and pale grey only (the game colours each thread).
+4. A rock draped in old cobwebs.
+The attached ref_cave_llal shows the cave these stand in and, small and rough, what the game draws now: keep to that cave's colours so they sit in it.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no floor, no shadow on the ground, no text, no numbers, no borders. Nothing may touch the edge of the image or another object.
+
+======================================================================
+Awkiñ ñi rüpü: the echo · cave_awki.png
+Create 16-bit, SNES-era pixel art for a cave in a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached ref_style_rock (objects already in the game, drawn by you).
+
+Draw 5 separate objects side by side in one wide image (16:9), evenly spaced in a single row, each in its own equal share of the width and all drawn at the same scale. Each one stands on one floor tile of the game: about as wide as a person's shoulders, and no taller than a person's waist unless said otherwise.
+1. A cluster of three violet crystal spires, the tallest waist high, with pale lilac highlights.
+2. A second cluster of two crystals, one broken off short.
+3. An echo stone: a standing stone a little taller than a person's chest, indigo-grey, with two round carved eyes and a round open mouth, as if calling out. No letters.
+4. A word stone, DARK: a squat rectangular standing stone, knee high, with an empty smooth panel on its front.
+5. The same word stone, LIT: its front panel glowing pale gold, with a soft glow around it.
+The attached ref_cave_awki shows the cave these stand in and, small and rough, what the game draws now: keep to that cave's colours so they sit in it.
+
+Background: flat, solid #00FF00 green everywhere and nothing else. No ground, no floor, no shadow on the ground, no text, no numbers, no borders. Nothing may touch the edge of the image or another object. Use no green in the objects themselves.
+
+======================================================================
+The stone slab door · cave_door.png
+Create 16-bit, SNES-era pixel art for a cave in a Chrono Trigger-style RPG, seen from the game's usual top-down three-quarter view (we see the front and a little of the top). Dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour, saturated but natural colours. No anti-aliasing, no gradients, no blur, no painterly rendering. Match the finish and pixel size of the attached ref_style_rock (objects already in the game, drawn by you).
+
+Draw one object, centred, about one third of the image height: a heavy stone slab standing upright in a doorway, seen from the front, as wide as one floor tile and a head taller than a person. Rough grey stone, darker at the edges, two shallow horizontal grooves and one vertical groove cut into it, no handle, no lock, no carving of figures, no letters. It should look as if only something else could move it.
+
+Background: flat, solid #FF00FF magenta everywhere and nothing else. No ground, no floor, no shadow on the ground, no text, no numbers, no borders. Nothing may touch the edge of the image or another object.
+
+======================================================================
+Ifünche: frozen stone · cavetile_ifun.png
+Create 16-bit, SNES-era pixel art textures for a cave in a Chrono Trigger-style RPG. Dark one-pixel lines, two or three tones per colour, no anti-aliasing, no gradients, no blur. Draw three square textures side by side in one wide image (16:9), evenly spaced in a single row with clear gaps between them, all three the same size, in the format of the top row of the attached ref_tiles_format (textures already in the game, drawn by you). Each square is seen flat and must tile seamlessly: its left edge continues into its right edge and its top into its bottom. No objects, no characters, no text, no frame around the squares.
+Square 1, the floor (seen from straight above; it covers four floor tiles, two by two): blue-grey stone slabs with frost in the joints and a few thin white cracks.
+Square 2, the face of the wall (seen from the front; only its left and right edges need to match): dark blue-grey rock with a row of short icicles hanging from its top edge and frost in its cracks.
+Square 3, the top of the wall (seen from straight above): dark rock dusted with snow.
+Keep to the colours of the attached ref_cave_ifun, which shows this cave as the game draws it now, with the same floor and brown wall as every other cave.
+
+Background: flat, solid #FF00FF magenta everywhere outside the three squares.
+
+======================================================================
+Trufken: burnt earth · cavetile_truf.png
+Create 16-bit, SNES-era pixel art textures for a cave in a Chrono Trigger-style RPG. Dark one-pixel lines, two or three tones per colour, no anti-aliasing, no gradients, no blur. Draw three square textures side by side in one wide image (16:9), evenly spaced in a single row with clear gaps between them, all three the same size, in the format of the top row of the attached ref_tiles_format (textures already in the game, drawn by you). Each square is seen flat and must tile seamlessly: its left edge continues into its right edge and its top into its bottom. No objects, no characters, no text, no frame around the squares.
+Square 1, the floor (seen from straight above; it covers four floor tiles, two by two): charred earth and flat stones dusted with grey ash, a few black cinders.
+Square 2, the face of the wall (seen from the front; only its left and right edges need to match): scorched adobe and burnt timber, soot-black with grey ash caught on the ledges.
+Square 3, the top of the wall (seen from straight above): black burnt crust with ash.
+Keep to the colours of the attached ref_cave_truf, which shows this cave as the game draws it now, with the same floor and brown wall as every other cave.
+
+Background: flat, solid #FF00FF magenta everywhere outside the three squares.
+
+======================================================================
+Mangiñ: wet stone · cavetile_mang.png
+Create 16-bit, SNES-era pixel art textures for a cave in a Chrono Trigger-style RPG. Dark one-pixel lines, two or three tones per colour, no anti-aliasing, no gradients, no blur. Draw three square textures side by side in one wide image (16:9), evenly spaced in a single row with clear gaps between them, all three the same size, in the format of the top row of the attached ref_tiles_format (textures already in the game, drawn by you). Each square is seen flat and must tile seamlessly: its left edge continues into its right edge and its top into its bottom. No objects, no characters, no text, no frame around the squares.
+Square 1, the floor (seen from straight above; it covers four floor tiles, two by two): wet dark-green stone slabs with moss in the joints and a thin shine of water.
+Square 2, the face of the wall (seen from the front; only its left and right edges need to match): dripping dark rock with moss, thin roots and wet streaks running down.
+Square 3, the top of the wall (seen from straight above): moss and wet rock.
+Keep to the colours of the attached ref_cave_mang, which shows this cave as the game draws it now, with the same floor and brown wall as every other cave.
+
+Background: flat, solid #FF00FF magenta everywhere outside the three squares.
+
+======================================================================
+Koylatufe: the store · cavetile_koyl.png
+Create 16-bit, SNES-era pixel art textures for a cave in a Chrono Trigger-style RPG. Dark one-pixel lines, two or three tones per colour, no anti-aliasing, no gradients, no blur. Draw three square textures side by side in one wide image (16:9), evenly spaced in a single row with clear gaps between them, all three the same size, in the format of the top row of the attached ref_tiles_format (textures already in the game, drawn by you). Each square is seen flat and must tile seamlessly: its left edge continues into its right edge and its top into its bottom. No objects, no characters, no text, no frame around the squares.
+Square 1, the floor (seen from straight above; it covers four floor tiles, two by two): packed violet-brown earth with worn strips of woven matting pressed into it.
+Square 2, the face of the wall (seen from the front; only its left and right edges need to match): dry violet-brown rock with small shelves cut into it, holding little tied bundles.
+Square 3, the top of the wall (seen from straight above): plain dry violet-brown rock.
+Keep to the colours of the attached ref_cave_koyl, which shows this cave as the game draws it now, with the same floor and brown wall as every other cave.
+
+Background: flat, solid #00FF00 green everywhere outside the three squares. Use no pure green in the squares.
+
+======================================================================
+Lüpümfe: baked clay · cavetile_lupu.png
+Create 16-bit, SNES-era pixel art textures for a cave in a Chrono Trigger-style RPG. Dark one-pixel lines, two or three tones per colour, no anti-aliasing, no gradients, no blur. Draw three square textures side by side in one wide image (16:9), evenly spaced in a single row with clear gaps between them, all three the same size, in the format of the top row of the attached ref_tiles_format (textures already in the game, drawn by you). Each square is seen flat and must tile seamlessly: its left edge continues into its right edge and its top into its bottom. No objects, no characters, no text, no frame around the squares.
+Square 1, the floor (seen from straight above; it covers four floor tiles, two by two): baked orange clay cracked into plates, the cracks dark.
+Square 2, the face of the wall (seen from the front; only its left and right edges need to match): scorched red-brown rock with thin glowing orange fissures.
+Square 3, the top of the wall (seen from straight above): dark burnt crust with a faint orange glow in the cracks.
+Keep to the colours of the attached ref_cave_lupu, which shows this cave as the game draws it now, with the same floor and brown wall as every other cave.
+
+Background: flat, solid #00FF00 green everywhere outside the three squares. Use no pure green in the squares.
+
+======================================================================
+Fitruñ: soot · cavetile_fitr.png
+Create 16-bit, SNES-era pixel art textures for a cave in a Chrono Trigger-style RPG. Dark one-pixel lines, two or three tones per colour, no anti-aliasing, no gradients, no blur. Draw three square textures side by side in one wide image (16:9), evenly spaced in a single row with clear gaps between them, all three the same size, in the format of the top row of the attached ref_tiles_format (textures already in the game, drawn by you). Each square is seen flat and must tile seamlessly: its left edge continues into its right edge and its top into its bottom. No objects, no characters, no text, no frame around the squares.
+Square 1, the floor (seen from straight above; it covers four floor tiles, two by two): grey-olive flagstones dulled with soot, darker in the joints.
+Square 2, the face of the wall (seen from the front; only its left and right edges need to match): smoke-stained rock with black soot streaks rising up it.
+Square 3, the top of the wall (seen from straight above): rock black with soot.
+Keep to the colours of the attached ref_cave_fitr, which shows this cave as the game draws it now, with the same floor and brown wall as every other cave.
+
+Background: flat, solid #FF00FF magenta everywhere outside the three squares.
+
+======================================================================
+Llalliñ: webs · cavetile_llal.png
+Create 16-bit, SNES-era pixel art textures for a cave in a Chrono Trigger-style RPG. Dark one-pixel lines, two or three tones per colour, no anti-aliasing, no gradients, no blur. Draw three square textures side by side in one wide image (16:9), evenly spaced in a single row with clear gaps between them, all three the same size, in the format of the top row of the attached ref_tiles_format (textures already in the game, drawn by you). Each square is seen flat and must tile seamlessly: its left edge continues into its right edge and its top into its bottom. No objects, no characters, no text, no frame around the squares.
+Square 1, the floor (seen from straight above; it covers four floor tiles, two by two): moss-green stone with a few fine pale threads lying across it.
+Square 2, the face of the wall (seen from the front; only its left and right edges need to match): dark green rock draped with grey-white cobwebs.
+Square 3, the top of the wall (seen from straight above): rock with tufts of web.
+Keep to the colours of the attached ref_cave_llal, which shows this cave as the game draws it now, with the same floor and brown wall as every other cave.
+
+Background: flat, solid #FF00FF magenta everywhere outside the three squares.
+
+======================================================================
+Awkiñ: slate · cavetile_awki.png
+Create 16-bit, SNES-era pixel art textures for a cave in a Chrono Trigger-style RPG. Dark one-pixel lines, two or three tones per colour, no anti-aliasing, no gradients, no blur. Draw three square textures side by side in one wide image (16:9), evenly spaced in a single row with clear gaps between them, all three the same size, in the format of the top row of the attached ref_tiles_format (textures already in the game, drawn by you). Each square is seen flat and must tile seamlessly: its left edge continues into its right edge and its top into its bottom. No objects, no characters, no text, no frame around the squares.
+Square 1, the floor (seen from straight above; it covers four floor tiles, two by two): smooth indigo slate with faint concentric rings etched into it, like ripples.
+Square 2, the face of the wall (seen from the front; only its left and right edges need to match): faceted indigo rock with a few small violet crystals growing from it.
+Square 3, the top of the wall (seen from straight above): dark indigo rock.
+Keep to the colours of the attached ref_cave_awki, which shows this cave as the game draws it now, with the same floor and brown wall as every other cave.
+
+Background: flat, solid #00FF00 green everywhere outside the three squares. Use no pure green in the squares.
+
+======================================================================
+The five special floors · cavetile_special.png
+Create 16-bit, SNES-era pixel art textures for caves in a Chrono Trigger-style RPG. Dark one-pixel lines, two or three tones per colour, no anti-aliasing, no gradients, no blur. Draw five square textures side by side in one wide image (16:9), evenly spaced in a single row with clear gaps between them, all five the same size, in the format of the top row of the attached ref_tiles_format. Each square is seen from straight above, covers one floor tile, and must tile seamlessly: its left edge continues into its right edge and its top into its bottom. No objects, no characters, no text, no frame.
+Square 1, ice: pale blue-white ice, smooth, with a few thin scratches and one small white glint.
+Square 2, ash: a soft grey layer of ash, slightly lumpy, with one or two tiny orange specks.
+Square 3, embers: the ash stirred away, showing black coals split by bright glowing orange cracks.
+Square 4, flood water: dark green-blue still water with a few short pale ripples.
+Square 5, the drained bed: dark wet mud with a small shallow puddle and a few pebbles.
+
+Background: flat, solid #FF00FF magenta everywhere outside the five squares.

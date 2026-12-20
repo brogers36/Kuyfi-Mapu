@@ -272,3 +272,9 @@ Brandon: "all party members should have turns which the player can control. Each
   there is rock now comes in at the floor's entrance.
 - No new Mapudungun sentences: the arches and echo stones use words from the lofs' nemülwe lists (NEMW) with their glosses.
 - Tests: work/cvmech.js, cvmech2.js (each mechanic in the real game), cvverify.js (every floor against its plan: entrances, landings, chests, konew, stones).
+
+## Dec 20 (2): bosses, and the caves' art prompts
+- src/kuybosslv.js: the eight cave bosses now climb in order (newen and blows, see the table in the file); every Kuyfi boss grows with the
+  player's kimün above the level the game expects for it (+6 % newen, +4 % blows per level, up to 12 levels). Not in weichafe mode.
+- Every cave floor now has its cave's own rocks and floor detail (some had none).
+- docs/Kuyfi_Mapu_cuevas_Gemini.docx (tools/build_caves.js, refs in docs/refs_caves/): 10 sheets of cave objects, 9 sheets of floor and wall tiles.
