@@ -17,11 +17,11 @@ const ST=`Create 16-bit, SNES-era pixel art for a weather effect in a Chrono Tri
 kids.push(new Paragraph({children:[new TextRun({text:'Kuyfi Mapu · Tromü: fog and smoke',font:F,size:40,bold:true,color:G})],spacing:{after:80}}));
 kids.push(P([I('Prompts for Gemini · 20 December 2026')]));
 kids.push(H1('What is in here'));
-kids.push(UL('Four sheets for everything misty the game draws over the map: the tromü weather, the fog of Tromü mapu and of the pass, and the smoke of Fitruñ\'s cave. Right now each of these is a flat wash of grey or brown with a few ovals drifting across it (the pictures under each prompt).'));
+kids.push(UL('Six sheets for everything misty the game draws over the map: the tromü weather, the fog of Tromü mapu and of the pass, the smoke of Fitruñ\'s cave, and the brown haze and the darkness at the edges that lie over every cave and ruka. Right now each of these is a flat wash of grey or brown with a few ovals drifting across it (the pictures under each prompt).'));
 kids.push(UL('They are white on black, not on magenta: fog is see-through, and black lets the game read how thick it is at each point. The game tints them (grey-white for fog, brown-grey for smoke) and slides them across the screen at two speeds.'));
 kids.push(H1('How to use this document'));
 kids.push(UL('One Gemini chat per prompt. Attach the pictures shown right under each prompt (also in docs/refs_fog/ in the repo).'));
-kids.push(UL('Send them back named fog_layer.png, fog_wisps.png, smoke_layer.png and smoke_puffs.png.'));
+kids.push(UL('Send them back named fog_layer.png, fog_wisps.png, smoke_layer.png, smoke_puffs.png, haze_layer.png and dark_edge.png.'));
 kids.push(UL('If the background comes back grey, blue or with a gradient, reply: "Make the background flat pure black (#000000) everywhere the fog is not."'));
 kids.push(UL('If a layer shows a seam when repeated side by side, reply: "Make it tile seamlessly from left to right: the left edge must continue into the right edge."'));
 kids.push(H1('The prompts'));
@@ -41,6 +41,14 @@ prompt('Puffs of smoke · smoke_puffs.png',ST+`
 
 Draw six separate puffs of smoke in one wide image (16:9), in two rows of three, evenly spaced, none touching another or the edge. Each is a rounded, billowing puff about as wide as it is tall, made of three to five overlapping lobes, brighter in the middle and thinning at the rim. Make the six clearly different in shape and size, from a small tight puff to a large loose one that is coming apart. The game lets these rise and fade from chimneys, vents and fires.`,
 [['ref_fog_smoke.png','the smoke now',380]]);
+prompt('The brown haze of the caves · haze_layer.png',ST+`
+
+Draw one wide image (16:9) of the thin haze that hangs in the still air of a cave or a ruka lit by one fire: not fog and not smoke, but dusty, warm air. Very faint, uneven veils that cover the whole image lightly, a little thicker in three or four soft patches and almost nothing between them, with fine grain like dust in a beam of light and twenty or thirty tiny separate bright specks (motes of dust and ash) scattered unevenly. Nothing in it has a hard edge or a clear shape. Overall it is dim: mostly dark grey on black, never bright white except the specks. The image must tile seamlessly from left to right and from top to bottom, because the game slides it slowly in both directions and colours it warm brown.`,
+[['ref_haze_cave.png','a cave now: the brown haze is the even, dotted tint over the whole picture',380],['ref_haze_den.png','a den now: the same tint, thicker toward the edges',380]]);
+prompt('The darkness at the edges · dark_edge.png',ST.replace('only the fog itself','only the darkness itself')+`
+
+Draw one wide image (16:9) that is the light of a single small fire seen from above in a dark cave, as a mask: a bright, roughly round pool of light in the exact centre of the image, about one third of the image height across, pure white at its heart, falling away unevenly to black toward the edges. The edge of the light is not a clean circle: it is ragged, with soft tongues of light reaching outward and darker notches between them, and it breaks up into a pixel dither as it fades, the way light breaks up on rough rock. The four corners and all four edges of the image are pure black. The game lays this over the cave centred on the player, and uses black as full darkness and white as fully lit.`,
+[['ref_haze_den.png','a den now: the darkness closes in evenly, in a plain circle, from the edges',380]]);
 const doc=new Document({numbering:{config:[{reference:'b',levels:[{level:0,format:LevelFormat.BULLET,text:'•',style:{paragraph:{indent:{left:540,hanging:260}}}}]}]},
   styles:{default:{document:{run:{font:F,size:22,color:G}}}},sections:[{properties:{page:{size:{width:12240,height:15840},margin:{top:1080,bottom:1080,left:1080,right:1080}}},children:kids}]});
 Packer.toBuffer(doc).then(b=>{fs.writeFileSync('/home/claude/Kuyfi-Mapu/docs/Kuyfi_Mapu_tromu_Gemini.docx',b);fs.writeFileSync('/home/claude/Kuyfi-Mapu/docs/gemini_prompts_fog.txt',txt.join('\n'));console.log('ok')});
