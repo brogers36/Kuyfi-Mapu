@@ -11,11 +11,14 @@ BGS=BGS+[k for k in ['bg_ed_'+p+'_'+h for p in ('lof','kelf') for h in ('morning
 BGS=BGS+[k for k in ['bg_metro','bg_metro_ruin'] if os.path.exists(os.path.join(ROOT,'art','kuyfi',k+'.png'))]   # Dec 15: the metro's own, when Gemini's come back
 BGS=BGS+[k for k in ['bg_isl'] if os.path.exists(os.path.join(ROOT,'art','kuyfi',k+'.png'))]   # Dec 18: the open sea for the island creature (src/kuyisland.js)
 BGS=BGS+sorted(f[:-4] for f in os.listdir(os.path.join(ROOT,'art','kuyfi')) if f.startswith('bg_k_') and f.endswith('.png'))   # Dec 19: Kuyfi's own backdrops for the places that still fought in front of Kewün's (src/kuybgk.js)
+K_RAISE={'bg_k_snow_lake':.13,'bg_k_coast':.12,'bg_k_coast_today':.09,'bg_k_ngoyman_ruin':.06,'bg_k_cave':.08,'bg_k_spring_field':.12,'bg_k_wheat_summer':.13,'bg_k_forest_autumn':.05,'bg_k_wetland_spring':.15}
 out={}
 def load(k):
     im=Image.open(os.path.join(ROOT,'art','kuyfi',k+'.png')).convert('RGB')
     if k.startswith('bg_ed_'):   # Dec 17: the eddy's backdrops raised 18% so the rukas and trees stand behind the fighters' heads, with more open ground below
         W,H=im.size;d=int(H*.18);n=Image.new('RGB',(W,H));n.paste(im.crop((0,d,W,H)),(0,0));n.paste(im.crop((0,H-d,W,H)).transpose(Image.FLIP_TOP_BOTTOM),(0,H-d));im=n
+    if k in K_RAISE:   # Dec 19 (Brandon: nobody standing or floating where they should not): raised so the fighters' feet (56-62% down the picture) land on ground, not on surf, river, ice, standing wheat or the cave wall
+        W,H=im.size;d=int(H*K_RAISE[k]);n=Image.new('RGB',(W,H));n.paste(im.crop((0,d,W,H)),(0,0));n.paste(im.crop((0,H-d,W,H)).transpose(Image.FLIP_TOP_BOTTOM),(0,H-d));im=n
     if k.startswith('bg_tw_crown_head'):   # Dec 16: raised 15% so her shoulder is where the heroes stand, above the dialogue box; the slabs continue below
         W,H=im.size;d=int(H*.15);n=Image.new('RGB',(W,H));n.paste(im.crop((0,d,W,H)),(0,0));n.paste(im.crop((0,H-d,W,H)).transpose(Image.FLIP_TOP_BOTTOM),(0,H-d));im=n
     return im

@@ -234,3 +234,6 @@ Brandon: "all party members should have turns which the player can control. Each
 
 ## Dec 19 (11): the Trawko as an ordinary encounter
 - Brandon asked whether the trawko encounter was intentional. It was not: Kewün's Trawko (a secret boss there: 200 hp, three seals) stood in four ordinary groups in Kuyfi (Kurü mawida ×2, Mawün mawida, Rayen lelfün, Mañke ñi kura), because the season swap only replaced the first of each group and Kurü mawida had none. Now replaced everywhere (kolokolo, kachu, chakay). No Kewün boss is left in any ordinary group (checked over every Kuyfi map).
+
+## Dec 19 (12): Brandon's 12 backdrops are in
+- art/kuyfi/bg_k_*.png (his Gemini set), wired by place in src/kuybgk.js. Nine are raised 5-15% in tools/kuyfi_bgs.py (K_RAISE) so the fighters' feet are on sand, shore, bank, stubble or cave floor, not on surf, ice, river, standing wheat or the cave wall. Checked in a battle on one map per backdrop.
