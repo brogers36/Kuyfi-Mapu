@@ -39,7 +39,7 @@
 function kvkGranTalk(){const F=S.flags;
   if(F.kvq_sack_done)return say([L('Kuse','Pewün mew ketran müleay.','En primavera habrá siembra.','In spring there will be a sowing.'),N('La abuela tiene los tres saquitos colgados sobre el kütral, secándose.','The grandmother has the three little bags hung over the kütral, drying.')]);
   if(!F.kvq_sack_ask){F.kvq_sack_ask=1;persist();
-    return say([L('Kuse','Tañi fün... ko yey.','Mis semillas... se las llevó el agua.','My seeds... the water took them.'),
+    return say([L('Kuse','Tañi fün... ko yeñmarkeenew.','Mis semillas... se las llevó el agua.','My seeds... the water took them.'),
       N('«Tres saquitos de lana, amarrados con hilo rojo. Uno se quedó por aquí, en los campos. Otro se fue con el agua hacia el monte mojado, al sur. Y otro, más lejos: al menoko. Sin esa semilla no hay siembra.»','"Three little woollen bags, tied with red thread. One stayed around here, in the fields. Another went with the water toward the wet forest, to the south. And another, further: to the menoko. Without that seed there is no sowing."')])}
   if((F.kvq_sack||0)<3)return say([L('Kuse','Küla fün.','Tres saquitos de semilla.','Three bags of seed.'),N('«Llevas '+(F.kvq_sack||0)+' de 3. Los campos, el monte mojado, el menoko.»','"You have '+(F.kvq_sack||0)+' of 3. The fields, the wet forest, the menoko."')]);
   kyAsk3({m:'___',es:'Le entregas los saquitos: «te las daré».',en:'You hand her the bags: "I will give them to you".'},[['eluaeyu','te daré','I will give you'],['eluaen','me darás','you will give me'],['eluafiñ','le daré','I will give him/her']],'eluaeyu',

@@ -287,3 +287,13 @@ Brandon: "all party members should have turns which the player can control. Each
 - art/kuyfi/fog_layer, fog_wisps, smoke_layer, smoke_puffs, haze_layer, dark_edge -> tools/kuyfi_fog.py -> src/kuyfogart.js; src/kuyfog.js draws them
   (tromü weather, Fitruñ's smoke, haze in caves and rukas, the pool of light around the hero, smoke from chimneys and open vents). Kuyfi only (ky_open).
   The pictures in Brandon's document were not in the order of their headings: matched by what they show.
+
+## Dec 20 (5): Brandon's playtest (src/kuydec20.js unless said)
+- «ko yeñmarkeenew» for "the water took my seeds" (Ketrawe grandmother, src/kuyketrawe.js; Rayen in Pewün, src/kuypewun.js), replacing yey / yeniey.
+- The lofs are safe: no wekufü in k_lof, k_wlof, kv_kellu, kw_kellu, kr_lof, kp_lof, kz_lof, kf_traf (Kilkil's secret-boss mist in Rimü lof stays).
+- Wente lof has its own weather (WXT.wlof: mostly rain) and heavier, darker rain that shows on the snow.
+- The third fog stone (Kurü mawida) moved from 12,3, under the pines' crowns, to 20,3 in the open.
+- Kewün's painted doors (K L E G) and chests (src/kuydgart.js, copied from Kewün's src/dgart.js): each cave uses the nearest Kewün make
+  (ifun lafken, truf pewen, mang wil, koyl puel, lupu pewen, fitr ngoy, llal nagche, awki ngoy); other dungeons by region; outside, the plain chest.
+  Opened chests stay, open and solid (tile 'ç'), except the two that were a way on once opened (Winkul 11,2; Kuyum 23,5).
+- The koypu's lodge (kv_menoko stairs) needs ky_mangin.

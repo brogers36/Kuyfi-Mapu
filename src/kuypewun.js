@@ -122,7 +122,7 @@ function kvRayenTalk(){const F=S.flags;
   if(F.kv_ox&&!F.kv_ox_done){F.kv_ox_done=1;S.gold+=30;persist();sfx('pick');
     return say([L('Rayen','Tañi mansun! Küpay!','¡Mi buey! ¡Volvió!','My ox! It came back!'),N('Te da küla mari (30) ngülliw. «Con el buey y la semilla, el campo va a estar listo antes de la luna nueva.»','She gives you küla mari (30) ngülliw. "With the ox and the seed, the field will be ready before the new moon."')])}
   if(!F.kv_seed_ask){F.kv_seed_ask=1;F.kv_ox_ask=1;persist();
-    return say([L('Rayen','Mari mari. Ko yeniey tañi fün.','Buenas. El agua se llevó mi semilla.','Hello. The water took my seed.'),
+    return say([L('Rayen','Mari mari. Ko yeñmarkeenew tañi fün.','Buenas. El agua se llevó mi semilla.','Hello. The water took my seed.'),
       N('Una mujer con barro hasta las rodillas, mirando el campo inundado. «Tenía la bolsa de semilla junto al río cuando subió el agua. Se fue, y el buey se quedó en el islote, en medio de la corriente. Si el agua bajara...»','A woman with mud to her knees, looking at the flooded field. "I had the seed bag by the river when the water rose. It went, and the ox was left on the islet, in the middle of the current. If the water went down..."')])}
   return say([L('Rayen','Tañi fün... tañi mansun...','Mi semilla... mi buey...','My seed... my ox...'),N('«Si el agua bajara, la bolsa estaría en algún banco de arena. Y el buey en el islote.»','"If the water went down, the bag would be on some sandbank. And the ox on the islet."')])}
 function kvOxTalk(){const F=S.flags;const ask=()=>choose({m:'Amu___ ti mansun.',es:'Que el buey se vaya (a casa):',en:'Let the ox go (home):'},kyShuf(['amupe','amunge','amuayu']).map(o=>({m:o,v:o})),v=>{if(v===null)return;
