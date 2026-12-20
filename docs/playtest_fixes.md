@@ -279,6 +279,6 @@ Brandon: "all party members should have turns which the player can control. Each
 - Every cave floor now has its cave's own rocks and floor detail (some had none).
 - docs/Kuyfi_Mapu_cuevas_Gemini.docx (tools/build_caves.js, refs in docs/refs_caves/): 10 sheets of cave objects, 9 sheets of floor and wall tiles.
 
-## Dec 20 (3): the caves in Gemini's drawings (NOT in the master copy yet: waiting for Brandon's yes on the preview)
+## Dec 20 (3): the caves in Gemini's drawings (Brandon said yes to the preview)
 - art/kuyfi/cave_*.png, cavetile_*.png (19 sheets) -> tools/kuyfi_caveart.py -> src/kuycaveart.js; src/kuycavepaint.js lays the floors and walls
   (mirrored, so no seam) and draws the things. The game's own drawings stand in until a picture loads.
