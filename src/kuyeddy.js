@@ -231,10 +231,10 @@ function rmEnter(){const F=rmF();if(!F.ed_loop){F.ed_loop=1;F.ed_ph=0}persist();
 function rmLeave(){const r=rmF().ed_ret||{map:'k_lof',x:14,y:6};RM_SKIP=1;
   const go=()=>{RM_SKIP=0;loadMap(r.map,r.x,r.y)};if(typeof kyTimeTravel==='function')kyTimeTravel(go);else go()}
 function rmOffer(){if(!(mode==='map'&&!active)){return setTimeout(rmOffer,700)}
-  const F=rmF();if(!((F.kq_walls||0)>=7)||F.ed_done||(M&&M.region==='eddy'))return;   // Dec 18 playtest: all seven stones, as the text says
+  const F=rmF();if(!((F.kq_walls||0)>=7)||F.ed_done||F.ed_seen||(M&&M.region==='eddy'))return;   // Dec 18 playtest: all seven stones, as the text says. Dec 19: asked only the first time (then it is in every kütral's list), and «stay» comes first, so a quick tap after a time travel does not send you there
   choose({m:'Ñamlu antü',es:(F.ed_seen?'Otra vez, al pasar por la corriente del tiempo, viste el remolino pequeño de Wentemapu. ¿Vuelves a él?':'Mientras caías por el tiempo viste algo que no estaba antes: un remolino pequeño que se apartaba de la corriente, girando sobre sí mismo, como el sol tallado dos veces en la séptima piedra. ¿Vas hacia él?'),
     en:(F.ed_seen?'Again, passing through the current of time, you saw the little eddy of Wentemapu. Do you go back to it?':'As you fell through time you saw something that was not there before: a little eddy turning off the current, spinning on itself, like the sun carved twice on the seventh stone. Do you go to it?')},
-    [{m:'Amuan',g:S.gloss==='en'?'I will go':'iré',v:'go'},{m:'Mülekayan faw',g:S.gloss==='en'?'I stay here':'me quedo aquí',v:'no'}],v=>{
+    [{m:'Mülekayan faw',g:S.gloss==='en'?'I stay here (it will be in the kütral\'s list)':'me quedo aquí (quedará en la lista del kütral)',v:'no'},{m:'Amuan',g:S.gloss==='en'?'I will go':'iré',v:'go'}],v=>{
       if(v!=='go')return;F.ed_ret={map:CUR,x:P.x,y:P.y};persist();RM_SKIP=1;kyTimeTravel(()=>{RM_SKIP=0;rmEnter()})},true)}
 {const _tt=kyTimeTravel;kyTimeTravel=function(done){if(RM_SKIP)return _tt.apply(this,arguments);
   return _tt.call(this,()=>{done();const F=S&&S.flags;if(F&&(F.kq_walls||0)>=7&&!F.ed_done)setTimeout(rmOffer,1500)})}}

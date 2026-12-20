@@ -15,7 +15,7 @@ function kyfWarpOpts(){const o=[];for(const r of KYF_WARP)if(WARPS[r]&&awake(r))
   if(!m||m.region==='eddy'||m.era!=='past'||!kyfWarpOpts().length)return r;
   const w=()=>{if(active)return setTimeout(w,150);
     choose(L('','Chew amuaymi?','¿Quieres ir a otro lugar que ya conoces? Desde cualquier kütral se puede.','Do you want to go to another place you already know? You can from any kütral.'),
-      kyfWarpOpts().concat([{m:'Mülekayan faw',g:S.gloss==='en'?'Stay here':'Quedarme aquí',v:'x'}]),v=>{if(!v||v==='x')return;sfx('cast');if(v==='eddy')return loadMap('eddy');if(window.kyfWarpLand)return kyfWarpLand(v);loadMap(v[0],v[1],v[2])},true,true)};
+      [{m:'Mülekayan faw',g:S.gloss==='en'?'Stay here':'Quedarme aquí',v:'x'}].concat(kyfWarpOpts()),v=>{   /* Dec 19: «stay» first, where a quick tap after resting lands */if(!v||v==='x')return;sfx('cast');if(v==='eddy')return loadMap('eddy');if(window.kyfWarpLand)return kyfWarpLand(v);loadMap(v[0],v[1],v[2])},true,true)};
   setTimeout(w,200);return r}}
 
 /* ---------- saves: when the app goes to the background, keep where the player is (outside battles and scenes) ---------- */
@@ -75,7 +75,9 @@ ET.kp_am.atk=4;
 /* ---------- the eddy: no weather inside it; a kütral reaches it once all seven stones are read (so it can never be missed); after a defeat inside, you wake by its own kütral ---------- */
 {const _wk=wxKey;wxKey=function(){if(M&&M.region==='eddy')return null;return _wk.apply(this,arguments)}}
 {const _wo=kyfWarpOpts;kyfWarpOpts=function(){const o=_wo.apply(this,arguments),F=S.flags||{};
-  if((F.kq_walls||0)>=7&&!F.ed_done)o.unshift({m:'Ñamlu antü',g:S.gloss==='en'?'the little eddy off the current of time (Wentemapu)':'el remolino pequeño, fuera de la corriente del tiempo (Wentemapu)',v:'eddy'});
+  /* Dec 19 (Brandon: "I got randomly sent to Wentemapu from a kütral in Pukem"): this entry was put first in the kütral's list, where a
+     quick tap lands; it now goes after the places of the land, before «Volver» if there is one */
+  if((F.kq_walls||0)>=7&&!F.ed_done){const it={m:'Ñamlu antü',g:S.gloss==='en'?'the little eddy off the current of time (Wentemapu)':'el remolino pequeño, fuera de la corriente del tiempo (Wentemapu)',v:'eddy'};const back=o.findIndex(x=>x&&(x.v==='x'||x.v==='back'||/^(Volver|Back|Wiñotun)/.test(x.m||'')));if(back>=0)o.splice(back,0,it);else o.push(it)}
   return o}}
 {const _lm=loadMap;loadMap=function(id,x,y){if(id==='eddy'){const F=S.flags;F.ed_ret={map:CUR,x:P.x,y:P.y};persist();RM_SKIP=1;return kyTimeTravel(()=>{RM_SKIP=0;rmEnter()})}
   const was=MAPS[CUR]&&MAPS[CUR].region==='eddy',r=_lm.apply(this,arguments),now=MAPS[id]&&MAPS[id].region==='eddy',F=S.flags;

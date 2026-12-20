@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='4e9480b-202612191843';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='13fe7c6-202612191848';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -18841,10 +18841,10 @@ function rmEnter(){const F=rmF();if(!F.ed_loop){F.ed_loop=1;F.ed_ph=0}persist();
 function rmLeave(){const r=rmF().ed_ret||{map:'k_lof',x:14,y:6};RM_SKIP=1;
   const go=()=>{RM_SKIP=0;loadMap(r.map,r.x,r.y)};if(typeof kyTimeTravel==='function')kyTimeTravel(go);else go()}
 function rmOffer(){if(!(mode==='map'&&!active)){return setTimeout(rmOffer,700)}
-  const F=rmF();if(!((F.kq_walls||0)>=7)||F.ed_done||(M&&M.region==='eddy'))return;   // Dec 18 playtest: all seven stones, as the text says
+  const F=rmF();if(!((F.kq_walls||0)>=7)||F.ed_done||F.ed_seen||(M&&M.region==='eddy'))return;   // Dec 18 playtest: all seven stones, as the text says. Dec 19: asked only the first time (then it is in every kütral's list), and «stay» comes first, so a quick tap after a time travel does not send you there
   choose({m:'Ñamlu antü',es:(F.ed_seen?'Otra vez, al pasar por la corriente del tiempo, viste el remolino pequeño de Wentemapu. ¿Vuelves a él?':'Mientras caías por el tiempo viste algo que no estaba antes: un remolino pequeño que se apartaba de la corriente, girando sobre sí mismo, como el sol tallado dos veces en la séptima piedra. ¿Vas hacia él?'),
     en:(F.ed_seen?'Again, passing through the current of time, you saw the little eddy of Wentemapu. Do you go back to it?':'As you fell through time you saw something that was not there before: a little eddy turning off the current, spinning on itself, like the sun carved twice on the seventh stone. Do you go to it?')},
-    [{m:'Amuan',g:S.gloss==='en'?'I will go':'iré',v:'go'},{m:'Mülekayan faw',g:S.gloss==='en'?'I stay here':'me quedo aquí',v:'no'}],v=>{
+    [{m:'Mülekayan faw',g:S.gloss==='en'?'I stay here (it will be in the kütral\'s list)':'me quedo aquí (quedará en la lista del kütral)',v:'no'},{m:'Amuan',g:S.gloss==='en'?'I will go':'iré',v:'go'}],v=>{
       if(v!=='go')return;F.ed_ret={map:CUR,x:P.x,y:P.y};persist();RM_SKIP=1;kyTimeTravel(()=>{RM_SKIP=0;rmEnter()})},true)}
 {const _tt=kyTimeTravel;kyTimeTravel=function(done){if(RM_SKIP)return _tt.apply(this,arguments);
   return _tt.call(this,()=>{done();const F=S&&S.flags;if(F&&(F.kq_walls||0)>=7&&!F.ed_done)setTimeout(rmOffer,1500)})}}
@@ -19494,7 +19494,7 @@ function kyfWarpOpts(){const o=[];for(const r of KYF_WARP)if(WARPS[r]&&awake(r))
   if(!m||m.region==='eddy'||m.era!=='past'||!kyfWarpOpts().length)return r;
   const w=()=>{if(active)return setTimeout(w,150);
     choose(L('','Chew amuaymi?','¿Quieres ir a otro lugar que ya conoces? Desde cualquier kütral se puede.','Do you want to go to another place you already know? You can from any kütral.'),
-      kyfWarpOpts().concat([{m:'Mülekayan faw',g:S.gloss==='en'?'Stay here':'Quedarme aquí',v:'x'}]),v=>{if(!v||v==='x')return;sfx('cast');if(v==='eddy')return loadMap('eddy');if(window.kyfWarpLand)return kyfWarpLand(v);loadMap(v[0],v[1],v[2])},true,true)};
+      [{m:'Mülekayan faw',g:S.gloss==='en'?'Stay here':'Quedarme aquí',v:'x'}].concat(kyfWarpOpts()),v=>{   /* Dec 19: «stay» first, where a quick tap after resting lands */if(!v||v==='x')return;sfx('cast');if(v==='eddy')return loadMap('eddy');if(window.kyfWarpLand)return kyfWarpLand(v);loadMap(v[0],v[1],v[2])},true,true)};
   setTimeout(w,200);return r}}
 
 /* ---------- saves: when the app goes to the background, keep where the player is (outside battles and scenes) ---------- */
@@ -19554,7 +19554,9 @@ ET.kp_am.atk=4;
 /* ---------- the eddy: no weather inside it; a kütral reaches it once all seven stones are read (so it can never be missed); after a defeat inside, you wake by its own kütral ---------- */
 {const _wk=wxKey;wxKey=function(){if(M&&M.region==='eddy')return null;return _wk.apply(this,arguments)}}
 {const _wo=kyfWarpOpts;kyfWarpOpts=function(){const o=_wo.apply(this,arguments),F=S.flags||{};
-  if((F.kq_walls||0)>=7&&!F.ed_done)o.unshift({m:'Ñamlu antü',g:S.gloss==='en'?'the little eddy off the current of time (Wentemapu)':'el remolino pequeño, fuera de la corriente del tiempo (Wentemapu)',v:'eddy'});
+  /* Dec 19 (Brandon: "I got randomly sent to Wentemapu from a kütral in Pukem"): this entry was put first in the kütral's list, where a
+     quick tap lands; it now goes after the places of the land, before «Volver» if there is one */
+  if((F.kq_walls||0)>=7&&!F.ed_done){const it={m:'Ñamlu antü',g:S.gloss==='en'?'the little eddy off the current of time (Wentemapu)':'el remolino pequeño, fuera de la corriente del tiempo (Wentemapu)',v:'eddy'};const back=o.findIndex(x=>x&&(x.v==='x'||x.v==='back'||/^(Volver|Back|Wiñotun)/.test(x.m||'')));if(back>=0)o.splice(back,0,it);else o.push(it)}
   return o}}
 {const _lm=loadMap;loadMap=function(id,x,y){if(id==='eddy'){const F=S.flags;F.ed_ret={map:CUR,x:P.x,y:P.y};persist();RM_SKIP=1;return kyTimeTravel(()=>{RM_SKIP=0;rmEnter()})}
   const was=MAPS[CUR]&&MAPS[CUR].region==='eddy',r=_lm.apply(this,arguments),now=MAPS[id]&&MAPS[id].region==='eddy',F=S.flags;
