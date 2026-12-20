@@ -1,23 +1,23 @@
 /* ============================================================
    KUYFI MAPU: one word per round, sorted by what it does (Dec 13)
    Brandon: "the battle system is still cumbersome the way it is set up; people will just spam kewayayu or amutunge."
-   He chose: one word per round (Liwen and Nawel act only when your word includes them), -yu stops refunding newen, and
+   He chose: one word per round (Liwen and Nawel act only when your word includes them), -ayu stops refunding newen, and
    "the categories and functions of all the options need to be more concrete and clear: a category for inflicting damage,
    another for healing, another for state changes such as fear, sleep, retreat, another for summons, and another for items."
    The menu:
-     (second pass, below: the verbs done with others are chosen as verb + ending: ütrüftunge/ütrüftuyu, kewayu/kewayayu,
-      ülkantunge/ülkantuyu/ülkantuayu, trawüyu, kelluaeyu/kelluaen, kintuyu, awkantuyu; alone, -chi)
+     (second pass, below: the verbs done with others are chosen as verb + ending: ütrüftunge/ütrüftuayu, kewayayu/kewayayu,
+      ülkantunge/ülkantuayu/ülkantuayu, trawüayu, kelluaeyu/kelluaen, kintuayu, awkantuayu; alone, -chi)
      Atacar   amutu- (you say it: -nge to one, -mu to two, -mün to three or more; a right ending gives +1 newen)
               ütrüftu- (Liwen's stone, or both) · Pengenge (Nawel: double on those that hide) · kewa- (together, or promised)
               Wiño (2 newen) · Kürüf (3 newen)
-     Curar    Ülkantun (Liwen sings for one of you) · ülkantuyu (both sing: both heal · 1) · trawüyu (share the blows · 1)
+     Curar    Ülkantun (Liwen sings for one of you) · ülkantuayu (both sing: both heal · 1) · trawüayu (share the blows · 1)
               promises: ülkantuayu, kelluaeyu, kelluaen (2) · Lawentun (2)
      Estados  the orders that change what a wekufü does: umawtu- sleep, llüka- fear, lef- run off, nagtu- come down,
               trana- fall, trafo- break, wütre- cold, tripa- come out, ñam- vanish... (-nge/-mu/-mün, -kil- for "don't")
-              Wewpin (bosses) · Kimün (-ke- -le-, +1 newen) · kintuyu (find the hidden · 1) · awkantuyu (distract · 1)
-     Llamar   the lof, -iñ (once per fight) · the weather, -pe (Liwen)
+              Wewpin (bosses) · Kimün (-ke- -le-, +1 newen) · kintuayu (find the hidden · 1) · awkantuayu (distract · 1)
+     Llamar   the lof, -aiñ (once per fight) · the weather, -pe (Liwen)
      Cosas    items, the trutruka
-   Alone (before Liwen, when she falls, where the party splits) the same five, with -chi ("let me...") in place of -yu.
+   Alone (before Liwen, when she falls, where the party splits) the same five, with -chi ("let me...") in place of -ayu.
    The economy: orders said right charge newen; what you do together spends it. So the best word keeps changing.
    ============================================================ */
 const KM_ROOTFX={amutu:['tu golpe','your blow'],umawtu:['se duerme','falls asleep'],'llüka':['golpea más débil','hits weaker'],lef:['se va si está débil','leaves if weak'],
@@ -39,14 +39,14 @@ const kmNw=()=>typeof kyNw==='function'&&kyNw();
 function kmOpt(m,g,v,why){return why?{m,g:why,v,dis:true}:{m,g,v}}
 /* Dec 13, second pass (Brandon: "it is supposed to be a learner game"): the verbs you do with others no longer come as
    finished words. You choose the verb, its line says in plain words who can do what with it, and then you choose the
-   ending. The ending decides who does it (-nge: Liwen alone, an order to one; -yu: the two of you; -a-: a promise),
+   ending. The ending decides who does it (-nge: Liwen alone, an order to one; -ayu: the two of you; -a-: a promise),
    and a wrong ending loses the round, as a wrong order does. Alone, the right ending is -chi ("let me..."). */
-const KM_PER={n:['yo','I'],nge:['a otro, a uno: Liwen','to one other: Liwen'],yu:['tú y yo, ahora','you and I, now'],mu:['a otros dos','to two others'],
+const KM_PER={n:['yo','I'],nge:['a otro, a uno: Liwen','to one other: Liwen'],yu:['tú y yo','you and I'],mu:['a otros dos','to two others'],
   ayu:['los dos, después (promesa)','we two, later (a promise)'],aeyu:['yo a ti, después','I you, later'],aen:['tú a mí, después','you me, later'],an:['yo, después','I, later'],chi:['déjame (solo yo)','let me (just me)']};
 /* in the party: ok = the endings that work and what each costs; no = the wrong ones shown beside them */
 const KM_PV={ütrüftu:{ok:{nge:0,yu:1},no:['mu','n'],es:'tirar piedras · ella sola: a uno, el doble a los que vuelan, y los baja · los dos: más fuerte (1 newen)',en:'throw stones · she alone: at one, double on those that fly, brings them down · the two of you: harder (1 newen)'},
-  kewa:{ok:{yu:1,ayu:2},no:['mu','n'],es:'pelear · los dos: un golpe grande a uno (1 newen) · prometido: un golpe enorme en la próxima ronda (2 newen)',en:'fight · the two of you: a heavy blow on one (1 newen) · promised: an enormous blow next round (2 newen)'},
-  ülkantu:{ok:{nge:0,yu:1,ayu:2},no:['mu'],es:'cantar · ella sola: cura a uno · los dos: curan los dos y los calman (1 newen) · prometido: curan mucho en la próxima ronda (2 newen)',en:'sing · she alone: heals one · the two of you: you both heal and calm them (1 newen) · promised: you both heal a lot next round (2 newen)'},
+  kewa:{ok:{yu:1},no:['mu','n'],es:'pelear · los dos: un golpe grande a uno (1 newen)',en:'fight · the two of you: a heavy blow on one (1 newen)'},
+  ülkantu:{ok:{nge:0,yu:1},no:['mu'],es:'cantar · ella sola: cura a uno · los dos: curan los dos y los calman (1 newen)',en:'sing · she alone: heals one · the two of you: you both heal and calm them (1 newen)'},
   trawü:{ok:{yu:1},no:['n','mu'],es:'juntarse · los dos: dos rondas repartiéndose los golpes (1 newen)',en:'come together · the two of you: two rounds sharing the blows (1 newen)'},
   kellu:{ok:{aeyu:2,aen:2},no:['ayu','an'],es:'ayudar · prometido: tú la cubres a ella, o ella te cubre a ti, dos rondas (2 newen)',en:'help · promised: you cover her, or she covers you, two rounds (2 newen)'},
   kintu:{ok:{yu:1},no:['mu','n'],es:'buscar · los dos: encuentran a los escondidos y sus puntos débiles (1 newen)',en:'look for · the two of you: find the hidden and their weak points (1 newen)'},
@@ -82,7 +82,7 @@ function kmState(en){const F=S.flags||{},o=[],pt=kmPt();
     o.push({m:kon?R.m.replace(/-$/,'')+'kil-':R.m,g:gone?(en?'(swallowed by the Ifünche)':'(tragada por el Ifünche)'):(en?R.en:R.es)+(fx?' → '+fx[en?1:0]:''),v:'r_'+r,dis:gone})}
   return o}
 /* the ending: who does it */
-const kmWord=(r,e)=>/^a/.test(e)?kyAF(r,e):r+e;
+const kmWord=(r,e)=>e==='yu'?kyAF(r,'ayu'):e==='iñ'?kyAF(r,'aiñ'):/^a/.test(e)?kyAF(r,e):r+e;   // Dec 19 (Brandon): first-person commands take the future: ülkantuayu, yeayu, kewayaiñ
 function kmEnd(r){const en=S.gloss==='en',h=!!S.hints,pt=kmPt();
   const ends=pt?Object.keys(KM_PV[r].ok).filter(e=>S.flags.ky_a||!/^a/.test(e)).concat(KM_PV[r].no):['chi','yu','nge'];
   const opts=kyShuf(ends).map(e=>({m:kmWord(r,e),g:h?KM_PER[e][en?1:0]:'',v:e})).concat([{m:en?'Back':'Volver',v:'x'}]);
@@ -102,9 +102,9 @@ function kmEnd(r){const en=S.gloss==='en',h=!!S.hints,pt=kmPt();
 /* a wrong ending: the round is lost, and you are told why (in the first party fight you may try again) */
 function kmWrong(r,e){const en=S.gloss==='en',pt=kmPt(),w=kmWord(r,e),nm=pt?B.pt.name:'';sfx('bad');
   let why;
-  if(!pt)why=e==='yu'?['-yu es «tú y yo». Ahora no hay nadie contigo: «déjame...» es -chi.','-yu is "you and I". There is no one with you now: "let me..." is -chi.']:['-nge es una orden a otro. Lo haces tú: -chi, «déjame...».','-nge is an order to someone else. You are the one doing it: -chi, "let me...".'];
+  if(!pt)why=e==='yu'?['-ayu es «tú y yo». Ahora no hay nadie contigo: «déjame...» es -chi.','-ayu is "you and I". There is no one with you now: "let me..." is -chi.']:['-nge es una orden a otro. Lo haces tú: -chi, «déjame...».','-nge is an order to someone else. You are the one doing it: -chi, "let me...".'];
   else if(e==='mu')why=KY_WHY.mu;
-  else if(e==='n')why=['-n es «yo», tú solo. '+(KM_PV[r].ok.nge!==undefined?'Para que lo haga '+nm+' sola: -nge. ':'')+'Para hacerlo con '+nm+': -yu.','-n is "I", you alone. '+(KM_PV[r].ok.nge!==undefined?'For '+nm+' to do it alone: -nge. ':'')+'To do it with '+nm+': -yu.'];
+  else if(e==='n')why=['-n es «yo», tú solo. '+(KM_PV[r].ok.nge!==undefined?'Para que lo haga '+nm+' sola: -nge. ':'')+'Para hacerlo con '+nm+': -ayu.','-n is "I", you alone. '+(KM_PV[r].ok.nge!==undefined?'For '+nm+' to do it alone: -nge. ':'')+'To do it with '+nm+': -ayu.'];
   else if(e==='an')why=KY_PROMNO.an;
   else if(r==='kellu'&&e==='ayu')why=KY_PROMNO.kellu;
   else why=['Esa terminación no sirve aquí.','That ending does not work here.'];
@@ -112,7 +112,7 @@ function kmWrong(r,e){const en=S.gloss==='en',pt=kmPt(),w=kmWord(r,e),nm=pt?B.pt
   if(B.o.kytut){ls[1]=N(why[0]+' Prueba otra vez.',why[1]+' Try again.');return say(ls,()=>kmEnd(r))}
   say(ls,enemyPhase)}
 function kmCall(en){const F=S.flags||{},o=[],pt=kmPt();
-  if(pt&&F.ky_kom)for(const r of ['kewa','ülkantu','trawü']){const w=typeof kyKomWhy==='function'?kyKomWhy(r,en):'';o.push(kmOpt(r+'iñ',(en?'the whole lof: ':'todo el lof: ')+(KY_KOMSHORT[r]?KY_KOMSHORT[r][en?1:0]:''),'kom_'+r,w))}
+  if(pt&&F.ky_kom)for(const r of ['kewa','ülkantu','trawü']){const w=typeof kyKomWhy==='function'?kyKomWhy(r,en):'';o.push(kmOpt(kmWord(r,'iñ'),(en?'the whole lof: ':'todo el lof: ')+(KY_KOMSHORT[r]?KY_KOMSHORT[r][en?1:0]:''),'kom_'+r,w))}
   if(F.ky_pe&&F.ky_open)o.push(kmOpt('-pe · Mütrümün',(pt?(en?B.pt.name+' calls':B.pt.name+' llama'):(en?'you call':'llamas'))+(en?' the weather (antüpe, kürüftupe...) · 1 newen':' al clima (antüpe, kürüftupe...) · 1 newen'),'pe',(pt?kmPtWhy(en,1):'')||kmSp(1,en)));
   return o}
 const KM_CAT={atk:kmAtk,heal:kmHeal,st:kmState,call:kmCall};
@@ -125,7 +125,7 @@ function kmTop(){const en=S.gloss==='en',pt=kmPt();B.cursor=null;B.kmCat=null;if
   o.push({m:en?'Attack':'Atacar',g:en?'damage: your blow, '+(pt?B.pt.name+'\'s stone, together...':'-chi, newen...'):'daño: tu golpe, '+(pt?'la piedra de '+B.pt.name+', juntos...':'-chi, newen...'),v:'c_atk'});
   o.push({m:en?'Heal':'Curar',g:en?'life and cover: songs, protection, medicine':'vida y protección: cantos, cubrirse, remedio',v:'c_heal',dis:!n('heal')});
   o.push({m:en?'States':'Estados',g:(typeof kyWpBoss==='function'&&kyWpBoss()?'Wewpin · ':'')+(en?'sleep, fear, run off, come down... (orders give newen)':'dormir, miedo, huir, bajar... (las órdenes dan newen)'),v:'c_st'});
-  if(n('call'))o.push({m:en?'Call':'Llamar',g:en?'the lof (-iñ), the weather (-pe)':'el lof (-iñ), el clima (-pe)',v:'c_call'});
+  if(n('call'))o.push({m:en?'Call':'Llamar',g:en?'the lof (-aiñ), the weather (-pe)':'el lof (-aiñ), el clima (-pe)',v:'c_call'});
   o.push({m:en?'Items':'Cosas',g:(en?'what you carry':'lo que llevas')+(S.gear.trutruka?(en?', the trutruka':', la trutruka'):''),v:'i'});
   if(!(B.o.boss||B.o.mini))o.push({m:en?'Run':'Huir',g:'Lef',v:'r'});
   o.push({m:'?',g:en?'what each one does':'qué hace cada una',v:'kyq'});
@@ -180,7 +180,7 @@ function kmDo(v){const back=()=>kmCatMenu(B.kmCat);
 /* Liwen's stone, Nawel's voice, Liwen's song: one word each, said in the round */
 function kmThrow(both){const pt=B.pt;kyPickTarget(tg=>{const fx=[],fxe=[],air=ET[tg.t].fly&&!(tg.gr>0),dbl=kyKind(tg.t)==='fly';let d=both?Math.round((atk()+rnd(4)+2)*1.6):atk()+rnd(4)+1;if(dbl)d*=2;
   if(both)kmCost(1);
-  const head=both?L(S.name+' · '+pt.name,'Ütrüftuyu!','¡Tiremos piedras, tú y yo!','Let\'s throw stones, you and I!'):L(pt.name,'Ütrüftun!','¡Tiro!','I throw!');head.fx=()=>{sfx('cast');pt.hit=0;if(both){B.flash=8;B.heroA=12}};
+  const head=both?L(S.name+' · '+pt.name,'Ütrüftuayu!','¡Tiremos piedras, tú y yo!','Let\'s throw stones, you and I!'):L(pt.name,'Ütrüftun!','¡Tiro!','I throw!');head.fx=()=>{sfx('cast');pt.hit=0;if(both){B.flash=8;B.heroA=12}};
   if(air){tg.gr=both?3:2;fx.push((both?'Las piedras alcanzan':'La piedra alcanza')+' a '+tg.label+' en el aire: baja al suelo.');fxe.push('The '+(both?'stones catch ':'stone catches ')+tg.label+' in the air: it comes down to the ground.')}
   if(dbl){fx.push('¡Le pegan justo! Contra los que vuelan, las piedras valen el doble.');fxe.push('A clean hit! Against those that fly, the stones count double.')}
   kyHit(tg,d,fx,fxe);const eff=N(fx.join('\n'),fxe.join('\n'));eff.fx=kyHitFx;kyAfterHits([head,eff])})}
@@ -209,22 +209,22 @@ function kmPromise(r,e){const en=S.gloss==='en';
 const KM_OLD=new Set(['kyrole','kyyu','kyab','kywp','kyq','kya','kyke','kychi','kype','kykom']);
 /* one word a round: Liwen and Nawel no longer take turns of their own */
 {const _ep=enemyPhase;enemyPhase=function(){if(B&&kmOn()){B.ptActed=1;B.nwActed=1;B.actor=null}return _ep.apply(this,arguments)}}
-/* -yu spends newen (1) instead of giving it back; the lof's -iñ gives nothing back either (patched in kuyfi.js) */
+/* -ayu spends newen (1) instead of giving it back; the lof's -aiñ gives nothing back either (patched in kuyfi.js) */
 {const _cd=kyComboDo;kyComboDo=function(){if(kmOn())kmCost(1);return _cd.apply(this,arguments)}}
 /* help, for the new menu */
 kyHelp=function(){const en=S.gloss==='en',pt=B.pt?B.pt.name:'Liwen';
   say([N('Cada ronda dices una sola palabra. Las palabras están por lo que hacen: Atacar (daño), Curar (vida y protección), Estados (dormir, miedo, huir, bajar…), Llamar (el lof, el clima) y Cosas.','Each round you say a single word. The words are sorted by what they do: Attack (damage), Heal (life and cover), States (sleep, fear, run off, come down…), Call (the lof, the weather) and Items.'),
     N('Las órdenes las dices tú, y la terminación dice a cuántos les hablas: -nge a uno, -mu a dos, -mün a tres o más. Si la terminación está bien, ganas 1 newen.','Orders are yours, and the ending says how many you speak to: -nge to one, -mu to two, -mün to three or more. If the ending is right, you gain 1 newen.'),
-    N('Con los otros verbos (kewa-, ütrüftu-, ülkantu-...) eliges primero el verbo; su línea dice quién puede hacer qué. Después eliges la terminación, que dice quién lo hace: -nge, '+pt+' sola (una orden a una persona, gratis); -yu, '+pt+' y tú (1 newen); -a-, una promesa para la próxima ronda (2 newen). Solo, sin '+pt+': -chi, «déjame...». Una terminación equivocada pierde la ronda.','With the other verbs (kewa-, ütrüftu-, ülkantu-...) you choose the verb first; its line says who can do what. Then you choose the ending, which says who does it: -nge, '+pt+' alone (an order to one person, free); -yu, '+pt+' and you (1 newen); -a-, a promise for the next round (2 newen). Alone, without '+pt+': -chi, "let me...". A wrong ending loses the round.'),
-    N('-iñ, todo el lof, está en «Llamar» (una vez por pelea).','-iñ, the whole lof, is in «Call» (once per fight).'),
+    N('Con los otros verbos (kewa-, ütrüftu-, ülkantu-...) eliges primero el verbo; su línea dice quién puede hacer qué. Después eliges la terminación, que dice quién lo hace: -nge, '+pt+' sola (una orden a una persona, gratis); -ayu, '+pt+' y tú (1 newen); -a-, una promesa para la próxima ronda (2 newen). Solo, sin '+pt+': -chi, «déjame...». Una terminación equivocada pierde la ronda.','With the other verbs (kewa-, ütrüftu-, ülkantu-...) you choose the verb first; its line says who can do what. Then you choose the ending, which says who does it: -nge, '+pt+' alone (an order to one person, free); -ayu, '+pt+' and you (1 newen); -a-, a promise for the next round (2 newen). Alone, without '+pt+': -chi, "let me...". A wrong ending loses the round.'),
+    N('-aiñ, todo el lof, está en «Llamar» (una vez por pelea).','-aiñ, the whole lof, is in «Call» (once per fight).'),
     N('Así el newen va y viene: las órdenes bien dichas lo cargan, lo que hacen juntos lo gasta. Arriba dice qué tienes enfrente y cómo se mueve cada uno.','So the newen comes and goes: orders said right charge it, what you do together spends it. The heading says what you are facing and how each one moves.')],kmTop)};
 /* the first fight with Liwen, told for the five categories */
 {const _ts=kyTutStep;kyTutStep=function(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,es,en);
   if(!T.a){T.a=1;B.kyOnly='v_kewa';B.kyOnlyEnd='yu';S.sp=Math.max(S.sp||0,1);return say([
     lw('Epu wekufü!','¡Dos wekufü!','Two wekufü!'),
     N('Ahora no peleas solo. Cada ronda dices una palabra, y su terminación dice quién lo hace.','You are not fighting alone now. Each round you say one word, and its ending says who does it.'),
-    N('Las palabras están por lo que hacen: Atacar, Curar, Estados, Llamar, Cosas. En «Atacar» está «kewa-», pelear. Después eliges la terminación, y la terminación dice quién lo hace: -yu es «tú y yo». Juntos pegan fuerte, y cuesta 1 newen.','The words are sorted by what they do: Attack, Heal, States, Call, Items. In «Attack» there is «kewa-», fight. Then you choose the ending, and the ending says who does it: -yu is "you and I". Together you hit hard, and it costs 1 newen.'),
-    lw('Kewayu!','¡Peleemos, tú y yo! Atacar, «kewa-», y después -yu.','Let\'s fight, you and I! Attack, «kewa-», then -yu.')],kmTop),true}
+    N('Las palabras están por lo que hacen: Atacar, Curar, Estados, Llamar, Cosas. En «Atacar» está «kewa-», pelear. Después eliges la terminación, y la terminación dice quién lo hace: -ayu es «tú y yo». Juntos pegan fuerte, y cuesta 1 newen.','The words are sorted by what they do: Attack, Heal, States, Call, Items. In «Attack» there is «kewa-», fight. Then you choose the ending, and the ending says who does it: -ayu is "you and I". Together you hit hard, and it costs 1 newen.'),
+    lw('Kewayayu!','¡Peleemos, tú y yo! Atacar, «kewa-», y después -ayu.','Let\'s fight, you and I! Attack, «kewa-», then -ayu.')],kmTop),true}
   if(T.a&&!T.b&&B.turn>=1){T.b=1;B.kyOnly=null;B.kyOnlyEnd=null;return say([
     lw('Fentren kümey!','¡Muy bien!','Very good!'),
     N('El newen se gasta en lo que hacen juntos, y se carga con órdenes bien dichas. Tu orden es «amutu-» (en Atacar): -nge a uno, -mu a dos, -mün a tres o más.','Newen is spent on what you do together, and charged by orders said right. Your order is «amutu-» (in Attack): -nge to one, -mu to two, -mün to three or more.'),

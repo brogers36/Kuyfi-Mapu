@@ -1039,3 +1039,10 @@ New lines and forms the three season teachers use. Nothing here is attested in t
 - After every ordinary fight, «¡Los wekufü se van!» is replaced by: «Wewfimi pu wekufü!» (alone) / «Wewfimu pu wekufü!» (with Liwen) — Brandon's forms. ⚠ With Nawel too (three of you) I used «Wewfimün pu wekufü!»; please confirm.
 - kuyparty.js, Liwen: «…fütra ül ngeay» → «…fütra ül allkütungeay» (Brandon). Spanish gloss now «se escuchará un canto enorme».
 - Boss review: the «Kiñe ramtun.» line before the question is Kewün's, unchanged.
+
+## Dec 19 (2): first-person commands with the future
+Brandon: «1st person commands are more common with a future marker: cantemos los dos = ülkantuayu, llevémoslo los dos = yeayu».
+Applied across Kuyfi (dialogue, quizzes, battle menus, explanations): -yu → -ayu and -iñ → -aiñ for the "let's" forms, with the glide after a stem in -a (kewa-y-a-yu, püra-y-a-iñ, nütramka-y-a-yu, ina-y-a-yu, müleka-y-a-yu, tukulpa-y-a-yu, wüñotreka-y-a-yu) and after i- (iyayu). The teaching labels now say -ayu / -aiñ.
+⚠ to check: the glide forms above; Kimayu ('sepamos los dos'), Wiñoayu, Üyümayu, Dunguayu, kelluaiñ, wirarüaiñ, kintumeaiñ, kintupayaiñ.
+Left as they were: indicative forms (Nentuyu 'we got them out', Kimeyu, Ngillalayu, kudawkeiñ, epewkeiñ), negatives (Llükalaiñ, Ngoymalayu), «Fachantü trawüiñ» in Wentemapu (the stuck day's quote), the kuku's chillka page list in the ruined hall (Kewün's words), and the conjugation tables (iñchiu …yu, iñchiñ …iñ).
+Battle: the old "promise" -ayu for kewa-/ülkantu- (next-round) is gone from the joint ending list, since -ayu is now the ordinary "let's"; the «-a- · Femayu» promise menu still offers kewayayu / ülkantuayu / kelluaeyu / kelluaen as promises.

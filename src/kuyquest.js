@@ -302,7 +302,7 @@ function screenTour(done){const touch=matchMedia('(hover:none),(pointer:coarse)'
   let i=0;const clr=()=>{document.querySelectorAll('.tourhi').forEach(e=>e.classList.remove('tourhi'))};
   const step=()=>{clr();if(i>=st.length){TOUR=null;dlg.classList.remove('tourup');S.flags.tour_done=1;persist();return done&&done()}
     const [id,line]=st[i++];TOUR={q:1,m:1};if(typeof qboxSync==='function')qboxSync();
-    const el=id&&$(id);if(el)el.classList.add('tourhi');dlg.classList.toggle('tourup',id==='mbtn');say([line],step)};
+    const el=id&&$(id);if(el)el.classList.add('tourhi');dlg.classList.toggle('tourup',false);say([line],step)};
   step()}
 /* after Liwen's first fight and the exchange of names, the tour */
 {const _am=kyAfterMeet;kyAfterMeet=function(){const _say=say;let n=0;say=function(lines,cb){n++;if(n===1){const cb2=()=>{say=_say;if(S.flags.tour_done)return cb&&cb();screenTour(cb)};return _say.call(this,lines,cb2)}return _say.apply(this,arguments)};

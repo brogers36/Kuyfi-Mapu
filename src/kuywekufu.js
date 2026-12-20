@@ -100,7 +100,7 @@ if(typeof BEST!=='undefined')Object.assign(BEST,{
   if(T.leaves){if(e.hidden){e.hidden=0;hitP(e,1.2,{es:' se vuelve a juntar de golpe y te azota',en:' gathers itself all at once and lashes you'});return true}
     if(hurt&&!read){e.hidden=1;e.hideT=0;fx.push(e.label+' se deshace en hojas: no se ve dónde está.');fxe.push(e.label+' scatters into leaves: you cannot see where it is.');return true}
     return false}
-  if(T.spores){if(e.kt%3===0){if(pt&&!(pt.mute>0)){pt.mute=2;fx.push(e.label+' suelta una nube de esporas: '+pt.name+' bosteza y se le cierran los ojos. Por dos turnos no hay -yu.');fxe.push(e.label+' lets out a cloud of spores: '+pt.name+' yawns and her eyes close. No -yu for two turns.')}
+  if(T.spores){if(e.kt%3===0){if(pt&&!(pt.mute>0)){pt.mute=2;fx.push(e.label+' suelta una nube de esporas: '+pt.name+' bosteza y se le cierran los ojos. Por dos turnos no hay -ayu.');fxe.push(e.label+' lets out a cloud of spores: '+pt.name+' yawns and her eyes close. No -ayu for two turns.')}
       else if((S.sp||0)>0){S.sp--;fx.push(e.label+' suelta una nube de esporas: te da sueño y se te va un punto de newen (−✦).');fxe.push(e.label+' lets out a cloud of spores: you grow drowsy and lose a newen point (−✦).');hitsFx.push(()=>pop(60,30,'−✦','#c0b8ff'))}
       else return false;hitsFx.push(()=>sfx('bad'));return true}return false}
   if(T.bind){if(e.kt%3===0&&!(B.kyWeak>0)){B.kyWeak=2;hitP(e,.8,{es:' te amarra los brazos: por dos turnos tus golpes pierden fuerza',en:' binds your arms: for two turns your blows lose strength'});return true}return false}

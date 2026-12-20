@@ -1,6 +1,6 @@
 /* ============================================================
    KUYFI MAPU · WALÜNG AND RIMÜ (Dec 12): summer and autumn, the last four instruments
-   Walüng I   the harvest. Nawel, the young cheche, joins: three in the party, and -iñ (all of us) with him. Lüpümfe, the Burner → the trompe.
+   Walüng I   the harvest. Nawel, the young cheche, joins: three in the party, and -aiñ (all of us) with him. Lüpümfe, the Burner → the trompe.
               Secret: Fütra llüfkeñ, the dry lightning, on the burnt plain.
    Walüng II  the veranada under the pewen: three animals lost in smoke; -nge-pe (pengepe, «let it be seen») and -we-la- (ñamwelay,
               «it is lost no more»). Nawel's story comes out. Fitruñ, the Smoke → the küllküll. Secret: Fütra aliwen, the great tree.
@@ -25,7 +25,7 @@ const KYDN=(o)=>Object.assign({},KYD,o);
 /* ============================================================ NAWEL, the third in the party ============================================================ */
 /* He stands in the back row: the wekufü do not reach him. His turn comes after Liwen's.
    Pengenge («let yourself be seen»): his word, ×2 on those that hide in fog, dream or forgetting, and it brings the hidden out.
-   With him there, -iñ (all of us) is not only the lof's call once per fight: the three of you can say it again every four turns. */
+   With him there, -aiñ (all of us) is not only the lof's call once per fight: the three of you can say it again every four turns. */
 const kyNw=()=>!!(B&&B.pt&&S.flags.ky_nawel&&!S.flags.ky_nawel_stay&&MAPS[CUR]&&MAPS[CUR].era==='past');   /* ky_nawel_stay: he stays in his time (the finale) */
 KY_ROLE.nw={m:'Pengenge',kind:'fog',es:'«¡déjate ver!» · el doble a los que se esconden en niebla, sueño u olvido; los saca',en:'"let yourself be seen!" · double on those that hide in fog, dream or forgetting; brings them out'};
 function kyNawelWord(){kyPickTarget(tg=>{const fx=[],fxe=[],dbl=kyKind(tg.t)==='fog';let d=Math.max(1,Math.round(atk()*.45+rnd(3)));if(dbl)d*=2;
@@ -42,7 +42,7 @@ function kyNawelMenu(){if(!B||!kyNw()){if(B)B.actor=null;return enemyPhase()}
   choose({es:'Nawel · '+(fr||'¿Qué hace Nawel?'),en:'Nawel · '+(fr||'What does Nawel do?')},o,v=>{
     if(v==='kyrole')return kyNawelWord();
     if(v==='kywp')return kyWeupin();
-    if(v==='kyq')return say([N('Nawel está atrás: los wekufü no lo alcanzan. «Pengenge» vale el doble contra los que se esconden (niebla, sueño, olvido) y los saca de su escondite. Con él, el «-iñ» de Trawün (todos nosotros) se puede decir otra vez cada cuatro turnos.','Nawel stands at the back: the wekufü cannot reach him. "Pengenge" counts double against those that hide (fog, dream, forgetting) and brings them out. With him there, Trawün\'s "-iñ" (all of us) can be said again every four turns.')],kyNawelMenu);
+    if(v==='kyq')return say([N('Nawel está atrás: los wekufü no lo alcanzan. «Pengenge» vale el doble contra los que se esconden (niebla, sueño, olvido) y los saca de su escondite. Con él, el «-aiñ» de Trawün (todos nosotros) se puede decir otra vez cada cuatro turnos.','Nawel stands at the back: the wekufü cannot reach him. "Pengenge" counts double against those that hide (fog, dream, forgetting) and brings them out. With him there, Trawün\'s "-aiñ" (all of us) can be said again every four turns.')],kyNawelMenu);
     kyNawelMenu()},false)}
 {const _ep=enemyPhase;enemyPhase=function(){
   if(B&&B.actor==='nw')B.actor=null;
@@ -103,23 +103,23 @@ function kyAsk3(prompt,opts,ok,why,done){const h=!!S.hints;const ask=()=>choose(
       N('«En el lof del sur, cuatro rukas cuentan cada noche un epew. Este año los epew se quedan sin final: alguien se los lleva. Vayan a escuchar.»','"In the southern lof, four rukas each tell an epew every night. This year the epew are left without an ending: someone takes them. Go and listen."')],()=>loadMap(CUR,P.x,P.y,true))}
   return _kt.apply(this,arguments)}}
 function kwNawelTalk(){const F=S.flags;
-  if(F.ky_nawel)return say([L('Nawel','Amuiñ!','¡Vamos (todos)!','Let\'s go (all of us)!'),N('Nawel ya tiene la honda en la mano.','Nawel already has his sling in his hand.')]);
+  if(F.ky_nawel)return say([L('Nawel','Amuaiñ!','¡Vamos (todos)!','Let\'s go (all of us)!'),N('Nawel ya tiene la honda en la mano.','Nawel already has his sling in his hand.')]);
   say([L('Nawel','Mari mari! Eymi am Liwen ñi wenüy?','¡Hola! ¿Tú eres el amigo de Liwen?','Hello! Are you Liwen\'s friend?'),
     N('Un muchacho alto, con la hoz al hombro y paja en el pelo. Se ríe fácil. Algo en su risa te resulta conocido, como una canción que oíste de muy niño.','A tall young man, a sickle on his shoulder and straw in his hair. He laughs easily. Something in his laugh feels familiar, like a song you heard as a very small child.'),
     L('Nawel','Pun mew kiñe kütral wekufü lüpümkey kachilla. Iñche ka amuan.','De noche un wekufü de fuego quema el trigo. Yo también voy a ir.','At night a fire wekufü burns the wheat. I will go too.'),
     L('Liwen','Fewla küla ngeiñ.','Ahora somos tres.','Now there are three of us.'),
-    N('Con dos, se dice «-yu»: amuyu, «vamos los dos». Con tres o más, «-iñ»: amuiñ, «vamos todos».','With two, you say "-yu": amuyu, "let\'s go, the two of us". With three or more, "-iñ": amuiñ, "let\'s go, all of us".')],
-    ()=>kyAsk3({m:'___!',es:'Dile a Nawel y a Liwen: «¡vamos todos!»',en:'Tell Nawel and Liwen: "let\'s all go!"'},[['amuiñ','vamos todos','let\'s all go'],['amuyu','vamos los dos','let\'s go, the two of us'],['amun','fui','I went']],'amuiñ',
-      {amuyu:['Amuyu es solo para dos. Ahora son tres: -iñ.','Amuyu is only for two. Now there are three: -iñ.'],amun:['Amun es «fui», yo solo. Para todos: -iñ.','Amun is "I went", you alone. For all of you: -iñ.']},
-      ()=>{F.ky_nawel=1;persist();sfx('lvl');say([L(S.name,'Amuiñ!','¡Vamos todos!','Let\'s all go!'),praise(),N('Nawel se une. Desde ahora pelea con ustedes, desde atrás: su palabra es «Pengenge» (en el menú, «Nawel»), y con él, el «-iñ» de Trawün es de los tres: «todos nosotros».','Nawel joins. From now on he fights with you, from the back: his word is "Pengenge" (in the menu, «Nawel»), and with him, the "-iñ" in Trawün belongs to the three of you: "all of us".')])}))}
+    N('Con dos, se dice «-ayu»: amuayu, «vamos los dos». Con tres o más, «-aiñ»: amuaiñ, «vamos todos».','With two, you say "-ayu": amuayu, "let\'s go, the two of us". With three or more, "-aiñ": amuaiñ, "let\'s go, all of us".')],
+    ()=>kyAsk3({m:'___!',es:'Dile a Nawel y a Liwen: «¡vamos todos!»',en:'Tell Nawel and Liwen: "let\'s all go!"'},[['amuaiñ','vamos todos','let\'s all go'],['amuayu','vamos los dos','let\'s go, the two of us'],['amun','fui','I went']],'amuaiñ',
+      {amuayu:['Amuayu es solo para dos. Ahora son tres: -aiñ.','Amuayu is only for two. Now there are three: -aiñ.'],amun:['Amun es «fui», yo solo. Para todos: -aiñ.','Amun is "I went", you alone. For all of you: -aiñ.']},
+      ()=>{F.ky_nawel=1;persist();sfx('lvl');say([L(S.name,'Amuaiñ!','¡Vamos todos!','Let\'s all go!'),praise(),N('Nawel se une. Desde ahora pelea con ustedes, desde atrás: su palabra es «Pengenge» (en el menú, «Nawel»), y con él, el «-aiñ» de Trawün es de los tres: «todos nosotros».','Nawel joins. From now on he fights with you, from the back: his word is "Pengenge" (in the menu, «Nawel»), and with him, the "-aiñ" in Trawün belongs to the three of you: "all of us".')])}))}
 function kwBurn(n){return()=>{const F=S.flags,k='kw_f'+n;
   if(F[k])return say([N('Pasto quemado, ya frío. Las cenizas apuntan al este, hacia el llano seco.','Burnt grass, cold now. The ashes point east, toward the dry plain.')]);
   if(!F.ky_nawel)return say([N('Un círculo de trigo quemado. Huele a humo todavía. Alguien debería mirar con más ojos.','A circle of burnt wheat. It still smells of smoke. Someone should look with more eyes.')]);
   say([N('Un círculo de trigo quemado, todavía tibio. Entre los tres podrían buscar las huellas.','A circle of burnt wheat, still warm. The three of you could look for the tracks.')],
-    ()=>kyAsk3({m:'___',es:'«¡Busquemos todos!»',en:'"Let\'s all look!"'},[['kintuiñ','busquemos todos','let\'s all look'],['kintuyu','busquemos los dos','let\'s look, the two of us'],['kintuy','buscó','he looked']],'kintuiñ',
-      {kintuyu:['Son tres, no dos: -iñ.','There are three of you, not two: -iñ.'],kintuy:['Kintuy es «buscó» (él, ella). Para «busquemos todos»: -iñ.','Kintuy is "he or she looked". For "let\'s all look": -iñ.']},
+    ()=>kyAsk3({m:'___',es:'«¡Busquemos todos!»',en:'"Let\'s all look!"'},[['kintuaiñ','busquemos todos','let\'s all look'],['kintuayu','busquemos los dos','let\'s look, the two of us'],['kintuy','buscó','he looked']],'kintuaiñ',
+      {kintuayu:['Son tres, no dos: -aiñ.','There are three of you, not two: -aiñ.'],kintuy:['Kintuy es «buscó» (él, ella). Para «busquemos todos»: -aiñ.','Kintuy is "he or she looked". For "let\'s all look": -aiñ.']},
       ()=>{F[k]=1;F.kw_fires=(F.kw_fires||0)+1;if(F.kw_fires>=3)F.kw_burnt3=1;persist();
-        say([L(S.name,'Kintuiñ!','¡Busquemos todos!','Let\'s all look!'),N(['Nawel encuentra huellas que no son de pie: marcas quemadas, cada una más al este.','Liwen encuentra una brasa que no se apaga, aunque la pise.','Entre los tres ven el camino de ceniza: va derecho al llano seco, al este.'][F.kw_fires-1]+' ('+F.kw_fires+'/3)',['Nawel finds tracks that are not feet: burnt marks, each one further east.','Liwen finds an ember that will not go out, even when she steps on it.','The three of you see the road of ash: it runs straight to the dry plain, to the east.'][F.kw_fires-1]+' ('+F.kw_fires+'/3)')])}))}}
+        say([L(S.name,'Kintuaiñ!','¡Busquemos todos!','Let\'s all look!'),N(['Nawel encuentra huellas que no son de pie: marcas quemadas, cada una más al este.','Liwen encuentra una brasa que no se apaga, aunque la pise.','Entre los tres ven el camino de ceniza: va derecho al llano seco, al este.'][F.kw_fires-1]+' ('+F.kw_fires+'/3)',['Nawel finds tracks that are not feet: burnt marks, each one further east.','Liwen finds an ember that will not go out, even when she steps on it.','The three of you see the road of ash: it runs straight to the dry plain, to the east.'][F.kw_fires-1]+' ('+F.kw_fires+'/3)')])}))}}
 function kwNukeTalk(){const F=S.flags;
   if(F.ky_walung1_done)return say([L('Nawel ñi ñuke','Kachilla ñamlay. Chaltu may.','El trigo no se perdió. Gracias.','The wheat was not lost. Thank you.'),N('«Este invierno habrá pan. Y mi hijo volvió entero, que no es poco.»','"This winter there will be bread. And my son came back whole, which is no small thing."')]);
   say([L('Nawel ñi ñuke','Kuyfi walüng mew, kachilla küme tremfuy.','El verano pasado, el trigo creció bien.','Last summer, the wheat grew well.'),
@@ -127,10 +127,10 @@ function kwNukeTalk(){const F=S.flags;
 const KYK11={q:L('Konew','Antü mew umawkey, pun mew trepekey; lig ngey, wenu mew müley. Chem am ta tatey?','Duerme de día, despierta de noche; es blanca, está en el cielo. ¿Qué será?','It sleeps by day, wakes at night; it is white, it is in the sky. What could it be?'),
   opts:[{m:'küyen',es:'luna',en:'moon',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'pire',es:'nieve',en:'snow'},{m:'kürüf',es:'viento',en:'wind'}]};
 STONES.in={intro:[L('Kura','Kiñe wirintungechi kura pi: «Tunten ngeymün?»','Una piedra tallada pregunta: «¿Cuántos son ustedes?»','A carved stone asks: "How many are you?"'),
-    N('-yu es «nosotros dos»; -iñ, «nosotros, tres o más». Ülkantuyu: cantemos los dos. Ülkantuiñ: cantemos todos.','-yu is "we two"; -iñ, "we, three or more". Ülkantuyu: let\'s sing, the two of us. Ülkantuiñ: let\'s all sing.')],
-  qs:[{q:N('Con Nawel y Liwen: «¡cantemos todos!»','With Nawel and Liwen: "let\'s all sing!"'),o:['ülkantuiñ','ülkantuyu','ülkantun'],a:'ülkantuiñ'},
-      {q:N('Solo con Liwen: «juntémonos los dos»','With Liwen alone: "let\'s come together, the two of us"'),o:['trawüyu','trawüiñ','trawüy'],a:'trawüyu'},
-      {q:N('Todo el lof: «¡miremos todos!»','The whole lof: "let\'s all look!"'),o:['kintuiñ','kintuyu','kintumün'],a:'kintuiñ'}]};
+    N('-ayu es «nosotros dos»; -aiñ, «nosotros, tres o más». Ülkantuayu: cantemos los dos. Ülkantuaiñ: cantemos todos.','-ayu is "we two"; -aiñ, "we, three or more". Ülkantuayu: let\'s sing, the two of us. Ülkantuaiñ: let\'s all sing.')],
+  qs:[{q:N('Con Nawel y Liwen: «¡cantemos todos!»','With Nawel and Liwen: "let\'s all sing!"'),o:['ülkantuaiñ','ülkantuayu','ülkantun'],a:'ülkantuaiñ'},
+      {q:N('Solo con Liwen: «juntémonos los dos»','With Liwen alone: "let\'s come together, the two of us"'),o:['trawüayu','trawüaiñ','trawüy'],a:'trawüayu'},
+      {q:N('Todo el lof: «¡miremos todos!»','The whole lof: "let\'s all look!"'),o:['kintuaiñ','kintuayu','kintumün'],a:'kintuaiñ'}]};
 kyMap('kw_kellu',Object.assign({},KYWL,{name:'Kachilla mapu',g:{es:'Los trigales del verano',en:'The summer wheat fields'},
   edges:{up:{to:'k_lelfun',x:16,y:11},right:{to:'kw_pampa',x:1,y:7}},
   doors:{'4,3':{to:'kw_ruka',x:6,y:7}},
@@ -156,7 +156,7 @@ kyMap('kw_den',KYDN({name:'Lüpümfe ñi ruka',g:{es:'Donde duerme el fuego',en:
   ents:[{id:'lupumfe',kind:'enemy',x:8,y:4,party:['lupumfe'],fixed:1,boss:1,flag:'ky_lupum',
     pre:[N('La cueva está roja. En el medio, sentado sobre un montón de espigas negras, hay algo hecho de brasas, con una boca que sopla sin parar.','The cave is red. In the middle, sitting on a heap of black ears of wheat, is something made of embers, with a mouth that blows and blows.'),
       L('Lüpümfe','Kom lüpümafiñ. Pukem mew, ngüñüaymün.','Lo voy a quemar todo. En invierno, ustedes van a pasar hambre.','I will burn it all. In winter, you will go hungry.'),
-      L('Nawel','Kewaiñ!','¡Peleemos todos!','Let\'s all fight!')],post:()=>kyLupumWon()}]}));
+      L('Nawel','Kewayaiñ!','¡Peleemos todos!','Let\'s all fight!')],post:()=>kyLupumWon()}]}));
 function kyLupumWon(){const F=S.flags;F.ky_lupum=1;persist();
   say([N('Lüpümfe se apaga como un fogón al amanecer: primero el rojo, después el gris. Queda un montón de ceniza tibia.','Lüpümfe goes out like a hearth at dawn: first the red, then the grey. A heap of warm ash is left.'),
     L('Nawel','Kachilla lüpümwelay!','¡El trigo ya no se quema!','The wheat no longer burns!')],()=>{F.ky_walung1_done=1;persist();loadMap('kw_kellu',10,7);
@@ -213,7 +213,7 @@ kyMap('kw2_den',KYDN({name:'Fitruñ ñi ruka',g:{es:'Donde nace el humo',en:'Whe
   ents:[{id:'fitrun',kind:'enemy',x:8,y:4,party:['fitrun'],fixed:1,boss:1,flag:'ky_fitrun',
     pre:[N('Abajo no se ve el techo ni el suelo: solo humo, gris y lento, que respira. Desde adentro, una voz que imita otra voz.','Below there is neither roof nor floor: only smoke, grey and slow, breathing. From inside, a voice that imitates another voice.'),
       L('Fitruñ','Nawel... Nawel... Küpange, faw müley tami chaw.','Nawel... Nawel... Ven, aquí está tu padre.','Nawel... Nawel... Come, your father is here.'),
-      L('Nawel','Koylay. Kewaiñ!','Miente. ¡Peleemos todos!','It lies. Let\'s all fight!')],post:()=>kyFitrunWon()}]}));
+      L('Nawel','Koylay. Kewayaiñ!','Miente. ¡Peleemos todos!','It lies. Let\'s all fight!')],post:()=>kyFitrunWon()}]}));
 function kyFitrunWon(){const F=S.flags;F.ky_fitrun=1;persist();
   say([N('El humo se deshace en hilos y sube por la chimenea de tierra, hacia el cielo, como el humo de cualquier fogón.','The smoke unravels into threads and rises up the earth chimney, toward the sky, like the smoke of any hearth.'),
     L('Nawel','Tañi chaw ñamfuy. Iñche ñamlan.','Mi padre se perdió. Yo no me perdí.','My father got lost. I did not get lost.')],()=>{F.ky_walung2_done=1;persist();loadMap('kw_pewen',16,8);
@@ -245,17 +245,17 @@ function krTeller(i){return()=>{const F=S.flags,E=KR_EPEW[i],k='kr_ep'+(i+1);
         ...(E.cut?[L('Liwen','Kiñe llalliñ nentuy ñi dungu. Pengengey ñi ruka: lof ñi ngulu püle, kiñe lolo mew.','Una araña sacó su palabra. Su casa se ve: al suroeste del lof, en un hoyo.','A spider took her word out. Its home can be seen: southwest of the lof, in a hole.')]:[])])}))}}
 const KYK13={q:L('Konew','Rimü mew aliwen mew lüykey; karü ngekelay, chod ngey. Chem am ta tatey?','En otoño cae del árbol; no es verde, es amarilla. ¿Qué será?','In autumn it falls from the tree; it is not green, it is yellow. What could it be?'),opts:[{m:'tapül',es:'hoja',en:'leaf',ok:1},{m:'mamüll',es:'palo',en:'stick'},{m:'kura',es:'piedra',en:'stone'},{m:'pire',es:'nieve',en:'snow'}]};
 STONES.me={intro:[L('Kura','Kiñe wirintungechi kura pi: «Chew püle?»','Una piedra tallada pregunta: «¿Hacia dónde?»','A carved stone asks: "Which way?"'),
-    N('-me- es «ir a hacer allá»; -pa-, «venir a hacer acá». Kintumeiñ: vamos todos a mirar allá. Tripapange: sal para acá. Y -chi es «que yo...»: adkintuchi, «que yo mire con cuidado».','-me- is "go and do it there"; -pa-, "come and do it here". Kintumeiñ: let\'s all go and look there. Tripapange: come out here. And -chi is "let me...": adkintuchi, "let me look closely".')],
+    N('-me- es «ir a hacer allá»; -pa-, «venir a hacer acá». Kintumeaiñ: vamos todos a mirar allá. Tripapange: sal para acá. Y -chi es «que yo...»: adkintuchi, «que yo mire con cuidado».','-me- is "go and do it there"; -pa-, "come and do it here". Kintumeaiñ: let\'s all go and look there. Tripapange: come out here. And -chi is "let me...": adkintuchi, "let me look closely".')],
   qs:[{q:N('A la araña escondida: «¡sal para acá!»','To the hidden spider: "come out here!"'),o:['tripapange','tripange','tripamenge'],a:'tripapange'},
-      {q:N('A los tres: «¡vamos todos a cantar allá!»','To the three of you: "let\'s all go and sing there!"'),o:['ülkantumeiñ','ülkantupaiñ','ülkantuiñ'],a:'ülkantumeiñ'},
+      {q:N('A los tres: «¡vamos todos a cantar allá!»','To the three of you: "let\'s all go and sing there!"'),o:['ülkantumeiñ','ülkantupaiñ','ülkantuaiñ'],a:'ülkantumeiñ'},
       {q:N('Para ti: «que yo mire con cuidado»','For yourself: "let me look closely"'),o:['adkintuchi','adkintunge','adkintuiñ'],a:'adkintuchi'}]};
 function krHole(){const F=S.flags;
   if(F.kr_hole)return say([N('El hilo de la araña, roto. Lleva al hoyo del suroeste.','The spider\'s thread, broken. It leads to the hole in the southwest.')]);
   if(!F.kr_ep4)return say([N('Un hilo de tela de araña, largo, que brilla con la luz del fuego. Va desde una ruka hasta el suroeste.','A long thread of spider web, shining in the firelight. It runs from one ruka to the southwest.')]);
   say([N('El hilo de la araña va a un hoyo, allá al suroeste. Hay que ir allá a mirar, los tres. -me- es «ir a hacer allá».','The spider\'s thread runs to a hole, over there in the southwest. The three of you must go there and look. -me- is "go and do it there".')],
-    ()=>kyAsk3({m:'___!',es:'«¡Vamos todos a mirar allá!»',en:'"Let\'s all go and look there!"'},[['kintumeiñ','vamos todos a mirar allá','let\'s all go and look there'],['kintupaiñ','vengamos todos a mirar acá','let\'s all come and look here'],['kintuiñ','miremos todos','let\'s all look']],'kintumeiñ',
-      {kintupaiñ:['-pa- es venir para acá. El hoyo está allá: -me-.','-pa- is coming here. The hole is over there: -me-.'],kintuiñ:['Bien para «miremos todos», pero hay que ir allá: -me-.','Good for "let\'s all look", but you must go over there: -me-.']},
-      ()=>{F.kr_hole=1;persist();sfx('lvl');say([L(S.name,'Kintumeiñ!','¡Vamos todos a mirar allá!','Let\'s all go and look there!'),N('Siguen el hilo hasta el hoyo y rompen la tela con un palo. Abajo hay un pasillo hecho de hilos.','You follow the thread to the hole and break the web with a stick. Below there is a passage made of threads.')],()=>loadMap('kr1',1,5))}))}
+    ()=>kyAsk3({m:'___!',es:'«¡Vamos todos a mirar allá!»',en:'"Let\'s all go and look there!"'},[['kintumeaiñ','vamos todos a mirar allá','let\'s all go and look there'],['kintupayaiñ','vengamos todos a mirar acá','let\'s all come and look here'],['kintuaiñ','miremos todos','let\'s all look']],'kintumeaiñ',
+      {kintupayaiñ:['-pa- es venir para acá. El hoyo está allá: -me-.','-pa- is coming here. The hole is over there: -me-.'],kintuaiñ:['Bien para «miremos todos», pero hay que ir allá: -me-.','Good for "let\'s all look", but you must go over there: -me-.']},
+      ()=>{F.kr_hole=1;persist();sfx('lvl');say([L(S.name,'Kintumeaiñ!','¡Vamos todos a mirar allá!','Let\'s all go and look there!'),N('Siguen el hilo hasta el hoyo y rompen la tela con un palo. Abajo hay un pasillo hecho de hilos.','You follow the thread to the hole and break the web with a stick. Below there is a passage made of threads.')],()=>loadMap('kr1',1,5))}))}
 kyMap('kr_lof',Object.assign({},KYRM,{name:'Rimü lof',g:{es:'El lof de las tardes largas',en:'The lof of the long evenings'},
   edges:{right:{to:'k_lelfun',x:30,y:6},up:{to:'kr_kuru',x:1,y:7,req:'ky_rimu1_done',reqMsg:[N('Al norte, sobre los cerros, el cielo está negro de tormenta. Todavía no.','To the north, over the hills, the sky is black with storm. Not yet.')]}},
   doors:{'4,3':{to:'kr_ruka1',x:6,y:7},'13,3':{to:'kr_ruka2',x:6,y:7},'22,3':{to:'kr_ruka3',x:6,y:7},'29,11':{to:'kr_ruka4',x:6,y:7}},
@@ -287,7 +287,7 @@ function kyLlalinWon(){const F=S.flags;F.ky_llalin=1;persist();
 /* ============================================================ RIMÜ II · the storm front ============================================================ */
 const KR_ECHO=[{c:'Ngoymaymi tami kuku.',ce:['Olvidaste a tu kuku.','You forgot your kuku.'],ok:'Ngoymalan.',opts:[['Ngoymalan.','no olvidé','I did not forget'],['Ngoymalaymi.','no olvidaste','you did not forget'],['Ngoymalay.','no olvidó','she did not forget']],who:['tú: -n','you: -n']},
   {c:'Liwen ngoymay tami üy.',ce:['Liwen olvidó tu nombre.','Liwen forgot your name.'],ok:'Ngoymalay.',opts:[['Ngoymalay.','no olvidó','she did not forget'],['Ngoymalan.','no olvidé','I did not forget'],['Ngoymalaiñ.','no olvidamos','we did not forget']],who:['ella: -y','her: -y']},
-  {c:'Kom ngoymaiñ.',ce:['Todos olvidamos.','We all forgot.'],ok:'Ngoymalaiñ.',opts:[['Ngoymalaiñ.','no olvidamos (todos)','we (all) did not forget'],['Ngoymalayu.','no olvidamos (los dos)','we two did not forget'],['Ngoymalan.','no olvidé','I did not forget']],who:['todos nosotros: -iñ','all of us: -iñ']}];
+  {c:'Kom ngoymaiñ.',ce:['Todos olvidamos.','We all forgot.'],ok:'Ngoymalaiñ.',opts:[['Ngoymalaiñ.','no olvidamos (todos)','we (all) did not forget'],['Ngoymalayu.','no olvidamos (los dos)','we two did not forget'],['Ngoymalan.','no olvidé','I did not forget']],who:['todos nosotros: -aiñ','all of us: -aiñ']}];
 function krEcho(i){return()=>{const F=S.flags,E=KR_ECHO[i],k='kr_echo'+(i+1);
   if(F[k])return say([N('Una piedra que ya no repite nada. Solo el viento.','A stone that repeats nothing any more. Only the wind.')]);
   say([N('Una piedra alta, partida. Cuando te acercas, el viento se tuerce en ella y vuelve hecho voz.','A tall, split stone. When you come near, the wind twists through it and comes back as a voice.'),
@@ -315,7 +315,7 @@ kyMap('kr2_den',KYDN({name:'Weda Awkiñ ñi ruka',g:{es:'Donde vuelve la voz',en
     pre:[N('La cueva no tiene eco. Hablas, y tu voz no vuelve. Después vuelve, desde el fondo, con otra cara: la tuya, pero gris, como hecha de niebla.','The cave has no echo. You speak, and your voice does not come back. Then it does come back, from the far end, with another face: yours, but grey, as if made of fog.'),
       L('Weda Awkiñ','Wiñotulayaymi.','No vas a volver.','You will not go back.'),
       N('Liwen te toma del brazo. Tiembla. «Ese no es un servidor. Esa es su cara. La cara del olvido.»','Liwen takes your arm. She is trembling. "That is not a servant. That is its face. The face of the forgetting."'),
-      L('Nawel','Kewaiñ!','¡Peleemos todos!','Let\'s all fight!')],post:()=>kyAwkinWon()}]}));
+      L('Nawel','Kewayaiñ!','¡Peleemos todos!','Let\'s all fight!')],post:()=>kyAwkinWon()}]}));
 function kyAwkinWon(){const F=S.flags;F.ky_awkin=1;persist();
   say([N('La cara gris se rompe en mil voces chiquitas que se apagan una por una. Al final queda solo una, la última, que no es tuya:','The grey face breaks into a thousand small voices that go out one by one. At the end there is only one left, the last, and it is not yours:'),
     L('???','Fewla kom ül... Kuyfi kuyfi mew pewayiñ.','Ahora todo el canto... Nos veremos en lo muy antiguo.','Now the whole song... We will meet in the very old time.'),
@@ -334,7 +334,7 @@ WARPS.rimu=[{m:'Rimü lof',es:'El lof de las tardes largas',en:'The lof of the l
   if(!F.ky_walung)Q('Walüng',0,'La papay sabia, junto al kütral, siente que cambia la estación.','The wise papay, by the kütral, feels the season change.');
   else if(!F.ky_walung1_done){
     if(!F.ky_nawel)Q('Walüng',0,'Al sur de la llanura, en los trigales, la familia de Nawel cuida la cosecha.','South of the plain, in the wheat fields, Nawel\'s family watches the harvest.');
-    else if((F.kw_fires||0)<3)Q('Kintuiñ · '+(F.kw_fires||0)+'/3',0,'Tres círculos de trigo quemado: búsquenlos los tres.','Three circles of burnt wheat: look for them, the three of you.');
+    else if((F.kw_fires||0)<3)Q('Kintuaiñ · '+(F.kw_fires||0)+'/3',0,'Tres círculos de trigo quemado: búsquenlos los tres.','Three circles of burnt wheat: look for them, the three of you.');
     else Q('Lüpümfe',0,'El camino de ceniza lleva a un hoyo caliente en el llano seco, al este.','The road of ash leads to a hot hole in the dry plain, to the east.')}
   else if(!F.ky_walung2_done){
     if(!F.kw_shep)Q('Veranada',0,'Al este del llano, cerro arriba: el pastor de la veranada.','East of the plain, uphill: the shepherd of the summer pasture.');
@@ -352,7 +352,7 @@ WARPS.rimu=[{m:'Rimü lof',es:'El lof de las tardes largas',en:'The lof of the l
 {const _gt=guideTarget;guideTarget=function(){const F=S.flags;if(F.ky_pewun2_done){
     if(!F.ky_walung)return{map:'k_lof',q:'Walüng',es:'La papay sabia, junto al kütral.',en:'The wise papay, by the kütral.'};
     if(!F.ky_walung1_done){if(!F.ky_nawel)return{map:'kw_kellu',q:'Walüng',es:'Nawel, en los trigales.',en:'Nawel, in the wheat fields.'};
-      if((F.kw_fires||0)<3)return{map:'kw_kellu',q:'Kintuiñ',es:'Los círculos quemados.',en:'The burnt circles.'};return{map:'kw_den',q:'Lüpümfe',es:'El hoyo caliente del llano seco.',en:'The hot hole in the dry plain.'}}
+      if((F.kw_fires||0)<3)return{map:'kw_kellu',q:'Kintuaiñ',es:'Los círculos quemados.',en:'The burnt circles.'};return{map:'kw_den',q:'Lüpümfe',es:'El hoyo caliente del llano seco.',en:'The hot hole in the dry plain.'}}
     if(!F.ky_walung2_done){if(!F.kw_shep)return{map:'kw_ruka2',q:'Veranada',es:'El pastor, en su ruka.',en:'The shepherd, in his hut.'};
       if((F.kw_lost||0)<3)return{map:'kw_pewen',q:'Pengepe',es:'El humo quieto.',en:'The still smoke.'};return{map:'kw2_den',q:'Fitruñ',es:'El hoyo con humo.',en:'The smoking hole.'}}
     if(!F.ky_rimu)return{map:'k_lof',q:'Rimü',es:'La papay sabia, junto al kütral.',en:'The wise papay, by the kütral.'};
@@ -389,8 +389,8 @@ setTimeout(()=>{if(typeof MCHK==='undefined'||typeof MSET==='undefined')return;
 /* the secret wekufü of the last five arcs: how each one wakes */
 {const _sbw=sbossWake;const KY_SBW={
   fkuruf:[N('El aire sobre el acantilado da vueltas, cada vez más rápido, hasta que se vuelve algo con alas: el viento que estaba amarrado.','The air over the cliff turns, faster and faster, until it becomes something with wings: the wind that was tied up.'),L('Liwen','Fütra kürüf! Kewayayu!','¡El gran viento! ¡Pelearemos los dos!','The great wind! The two of us will fight!')],
-  fllufken:[N('Un rayo cae sin lluvia, tan cerca que te zumban los dientes. No se apaga: se queda parado en el pasto, mirándote.','Lightning falls without rain, so close your teeth buzz. It does not go out: it stays standing in the grass, looking at you.'),L('Nawel','Fütra llüfkeñ! Kewaiñ!','¡El gran relámpago! ¡Peleemos todos!','The great lightning! Let\'s all fight!')],
+  fllufken:[N('Un rayo cae sin lluvia, tan cerca que te zumban los dientes. No se apaga: se queda parado en el pasto, mirándote.','Lightning falls without rain, so close your teeth buzz. It does not go out: it stays standing in the grass, looking at you.'),L('Nawel','Fütra llüfkeñ! Kewayaiñ!','¡El gran relámpago! ¡Peleemos todos!','The great lightning! Let\'s all fight!')],
   faliwen:[N('El pewen más viejo de la veranada cruje, se arranca las raíces de la tierra y da un paso hacia ustedes.','The oldest pewen of the summer pasture creaks, pulls its roots from the earth and takes a step toward you.'),L('Liwen','Fütra aliwen! Llükalaiñ!','¡El gran árbol! ¡No tenemos miedo!','The great tree! We are not afraid!')],
-  fkilkil:[N('Desde los koyam baja volando, sin hacer ruido, un kilkil del tamaño de una ruka. Sus ojos son dos lunas.','Down from the koyam flies, without a sound, a kilkil the size of a ruka. Its eyes are two moons.'),L('Nawel','Fütra kilkil! Kewaiñ!','¡El gran búho! ¡Peleemos todos!','The great owl! Let\'s all fight!')],
-  ktrapial:[N('Entre los relámpagos se ve una sombra que camina sobre el cerro: un trapial negro, enorme, hecho de tormenta.','Between the lightning flashes a shadow walks over the hill: a black puma, enormous, made of storm.'),L('Liwen','Kurü trapial! Kewaiñ!','¡El puma negro! ¡Peleemos todos!','The black puma! Let\'s all fight!')]};
+  fkilkil:[N('Desde los koyam baja volando, sin hacer ruido, un kilkil del tamaño de una ruka. Sus ojos son dos lunas.','Down from the koyam flies, without a sound, a kilkil the size of a ruka. Its eyes are two moons.'),L('Nawel','Fütra kilkil! Kewayaiñ!','¡El gran búho! ¡Peleemos todos!','The great owl! Let\'s all fight!')],
+  ktrapial:[N('Entre los relámpagos se ve una sombra que camina sobre el cerro: un trapial negro, enorme, hecho de tormenta.','Between the lightning flashes a shadow walks over the hill: a black puma, enormous, made of storm.'),L('Liwen','Kurü trapial! Kewayaiñ!','¡El puma negro! ¡Peleemos todos!','The black puma! Let\'s all fight!')]};
   sbossWake=function(sb){const pre=KY_SBW[sb.boss];if(!pre)return _sbw.apply(this,arguments);say(pre,()=>startBattle([sb.boss],{boss:1,sflag:sb.flag}))}}

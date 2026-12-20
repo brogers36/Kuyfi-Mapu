@@ -10,17 +10,17 @@ SONGSET.pukem=SONGSET.pewenche;
 WARPS.pukem=[{m:'Ifünche ñi lolo',es:'Entrada de la cueva (la ruka vacía)',en:'Cave entrance (the empty ruka)',to:['k_ruka2',7,5]},{m:'Pukem lof',es:'El lof de los antiguos',en:'The ancestors\' lof',to:['k_lof',14,6]},{m:'Winkul',es:'El kütral de la loma',en:'The kütral on the hill',to:['k_winkul',15,6]}];
 const KYK1={q:L('Konew','Pukem mew küpakey; lig ngey, wütreley. Chem am ta tatey?','Suele venir en invierno; es blanca, está fría. ¿Qué será?','It usually comes in winter; it is white, it is cold. What could it be?'),
   opts:[{m:'pire',es:'nieve',en:'snow',ok:1},{m:'kütral',es:'fuego',en:'fire'},{m:'antü',es:'sol',en:'sun'},{m:'kura',es:'piedra',en:'stone'}],reward:'piwke'};
-const KYK3={q:L('Konew','Epu che amuyu, kiñe che amuchi, küla che amuiñ. Chem am ta -yu?','Dos personas: amuyu; una: amuchi; tres: amuiñ. ¿Qué dice -yu?','Two people: amuyu; one: amuchi; three: amuiñ. What does -yu say?'),
-  opts:[{m:'-yu',es:'tú y yo',en:'you and I',ok:1},{m:'-chi',es:'yo solo',en:'just me'},{m:'-iñ',es:'todos nosotros',en:'all of us'},{m:'-mu',es:'ustedes dos',en:'you two'}],reward:'piwke'};
+const KYK3={q:L('Konew','Epu che amuayu, kiñe che amuchi, küla che amuaiñ. Chem am ta -ayu?','Dos personas: amuayu; una: amuchi; tres: amuaiñ. ¿Qué dice -ayu?','Two people: amuayu; one: amuchi; three: amuaiñ. What does -ayu say?'),
+  opts:[{m:'-ayu',es:'tú y yo',en:'you and I',ok:1},{m:'-chi',es:'yo solo',en:'just me'},{m:'-aiñ',es:'todos nosotros',en:'all of us'},{m:'-mu',es:'ustedes dos',en:'you two'}],reward:'piwke'};
 STONES.ke={intro:[L('Kura','Kiñe wirintungechi kura pi: «Chem dungu rumel femkey?»','Una piedra tallada pregunta: «¿Qué es lo que pasa siempre?»','A carved stone asks: "What is it that always happens?"'),
     N('-ke- dice lo que pasa siempre, la costumbre: küpakey «suele venir».','-ke- says what always happens, the habit: küpakey "it usually comes".')],
   qs:[{q:N('Pukem mew, pire ___ (suele venir la nieve).','In winter, the snow ___ (usually comes).'),o:['küpay','küpakey','küpaken'],a:'küpakey'},
       {q:N('Pun mew iñche umawtu___ (de noche suelo dormir).','At night I ___ sleep (I usually sleep).'),o:['umawtukey','umawtukeymi','umawtuken'],a:'umawtuken'},
       {q:N('Eymi pukem mew wütre___ (en invierno sueles tener frío).','In winter you usually ___ cold.'),o:['wütreken','wütrekey','wütrekeymi'],a:'wütrekeymi'}]};
 STONES.yu={intro:[L('Kura','Kiñe wirintungechi kura pi: «Epu che ñi dungun.»','Una piedra tallada dice: «La palabra de dos personas.»','A carved stone says: "The word of two people."'),
-    N('-yu es «tú y yo, los dos». amuyu: «vamos, los dos».','-yu is "you and I, the two of us". amuyu: "let\'s go, the two of us".')],
-  qs:[{q:N('Liwen y tú quieren cantar juntos: ¡ülkantu___!','Liwen and you want to sing together: ülkantu___!'),o:['ülkantumu','ülkantunge','ülkantuyu'],a:'ülkantuyu'},
-      {q:N('¿Cuál es «busquemos, los dos»?','Which one is "let\'s look for it, the two of us"?'),o:['kintuiñ','kintuyu','kintumu'],a:'kintuyu'},
+    N('-ayu es «tú y yo, los dos». amuayu: «vamos, los dos».','-ayu is "you and I, the two of us". amuayu: "let\'s go, the two of us".')],
+  qs:[{q:N('Liwen y tú quieren cantar juntos: ¡ülkantu___!','Liwen and you want to sing together: ülkantu___!'),o:['ülkantumu','ülkantunge','ülkantuayu'],a:'ülkantuayu'},
+      {q:N('¿Cuál es «busquemos, los dos»?','Which one is "let\'s look for it, the two of us"?'),o:['kintuaiñ','kintuayu','kintumu'],a:'kintuayu'},
       {q:N('-mu le habla a...','-mu speaks to...'),o:['tú y yo','dos personas (ustedes dos)','todos nosotros'],a:'dos personas (ustedes dos)'}]};
 function kyMap(id,def){def.region=def.region||'pukem';def.rows=KYROWS[id];def.w=def.rows[0].length;def.h=def.rows.length;MAPS[id]=def}
 const KYOUT={floor:'.',bg:'mount',pal:'pewenche',wxk:'pukem',trees:'pewen',era:'past'};
@@ -31,13 +31,13 @@ kyMap('k_lof',Object.assign({},KYOUT,{name:'Pukem lof',g:{es:'El lof del pasado,
   doors:{'3,3':{to:'k_ruka1',x:6,y:7},'9,3':{to:'k_ruka3',x:6,y:7},'27,11':{to:'k_ruka2',x:6,y:7},'21,3':{to:'k_ruka4',x:6,y:7},'15,11':{to:'k_ruka5',x:6,y:7},'3,7':{to:'k_ruka6',x:6,y:7},'19,12':{to:'k_ruka8',x:6,y:7},'31,10':{to:'k_ruka7',x:6,y:7}},scenes:[{type:'palin',x:19,y:5,w:12,h:3}],
   edges:{left:{req:'_never',reqMsg:KY_NOWEST},up:{to:'k_mawida',x:16,y:13,req:'liwen',reqMsg:KY_TALK1},right:{to:'k_menoko',x:1,y:6,req:'liwen',reqMsg:KY_TALK1}},
   ents:[
-   {id:'ky_liwen',kind:'npc',look:'liwen',fem:1,x:4,y:5,dir:'down',fixed:1,req:'ky_arrive',talk:()=>kyLiwenTalk(),bub:['Amuyu!','Mari mari!']},
+   {id:'ky_liwen',kind:'npc',look:'liwen',fem:1,x:4,y:5,dir:'down',fixed:1,req:'ky_arrive',talk:()=>kyLiwenTalk(),bub:['Amuayu!','Mari mari!']},
    {id:'ky_kimche',kind:'npc',look:'kuku',fem:1,x:13,y:5,dir:'right',fixed:1,req:'ky_arrive',talk:()=>kyKimcheTalk(),bub:['Küpange...','Pukem mew...']},
    {id:'ky_weaver',kind:'npc',look:'weaver',fem:1,x:6,y:4,dir:'up',act:'weave',fixed:1,talk:()=>kyWeaverTalk(),bub:['Ngürekalen.']},
    {id:'ky_cook',kind:'npc',look:'cook',fem:1,x:21,y:10,act:'cook',fixed:1,talk:()=>kyCookTalk(),bub:['Iyael!']},
    {id:'ky_lonko',kind:'npc',look:'lonko',x:25,y:1,path:[[19,1],[29,1]],pause:160,talk:()=>kyLonkoTalk(),bub:['Mari mari!']},
    {id:'ky_kona',kind:'npc',look:'kona',x:8,y:9,path:[[8,9],[13,9]],pause:120,act:'wood',talk:()=>kyKonaTalk(),bub:['Wütreley!','Mamüll yelen.']},
-   {id:'ky_child',kind:'npc',look:'child',x:18,y:12,path:[[18,12],[23,12]],pause:90,talk:()=>kyChildTalk(),bub:['Pire!','Awkantuyu!']},
+   {id:'ky_child',kind:'npc',look:'child',x:18,y:12,path:[[18,12],[23,12]],pause:90,talk:()=>kyChildTalk(),bub:['Pire!','Awkantuayu!']},
    {id:'ky_child2',kind:'npc',look:'childf',fem:1,x:11,y:6,path:[[11,6],[11,2],[14,2]],pause:70,talk:()=>say([L('Pichi domo','Liwen ñi weny eymi?','¿Eres amigo de Liwen?','Are you Liwen\'s friend?'),N('Una niña te sigue a saltitos y se esconde detrás de la ruka cuando la miras.','A little girl hops along behind you and hides behind the ruka when you look at her.')]),bub:['Iney eymi?']},
    {id:'ky_story',kind:'npc',look:'elder',x:16,y:6,dir:'left',fixed:1,seated:1,talk:()=>kyStoryTalk(),bub:['Kiñe epew...','Kuyfi...']},
    {id:'ky_herb',kind:'npc',look:'gatherer',fem:1,x:23,y:9,path:[[23,9],[27,9]],pause:100,talk:()=>kyHerbTalk(),bub:['Lawen...','Foye!']},
@@ -70,7 +70,7 @@ MAPS.k_winkul.rows=MAPS.k_winkul.rows.map((r,y)=>y===5?r.slice(0,7)+'I'+r.slice(
 kyMap('k_lafken',Object.assign({},KYOUT,{name:'Pire lafken',g:{es:'El lago helado: en el hielo se resbala',en:'The frozen lake: on the ice you slide'},song:'pew',
   edges:{down:{to:'k_winkul',x:4,y:1}},chests:{'19,5':'piwke','27,3':'murke2'},   // the kullkull is retired (Dec 10): it returns as a spirit's instrument
   ents:[{kind:'enemy',x:12,y:11,party:['trangli','llufken']},{kind:'enemy',x:24,y:11,party:['pirepiru','pirepiru','trangli']},
-    {id:'ky_ftrewa',kind:'enemy',x:3,y:11,party:['ftrewa','piretrewa'],fixed:1,mini:1,flag:'ky_ftrewa',pre:[N('En la orilla del lago, un perro blanco enorme, de ojos helados, se levanta de la nieve. Detrás de él aúlla la jauría.','On the lake shore a huge white dog with frozen eyes rises out of the snow. Behind it the pack howls.'),L('Liwen','Fütra pire trewa! Awkantuyu: rumel lefkey.','¡El gran perro de nieve! Juguemos, tú y yo: siempre corre.','The great snow dog! Let\'s play, you and I: it always runs.')],post:()=>{S.gold+=30;persist();sfx('lvl');say([N('El gran perro de nieve se sacude, gime y se pierde ventisca adentro con su jauría. En la nieve quedan küla mari (30) ngülliw.','The great snow dog shakes itself, whines and vanishes into the blizzard with its pack. Left in the snow: küla mari (30) ngülliw.')])}}]}));
+    {id:'ky_ftrewa',kind:'enemy',x:3,y:11,party:['ftrewa','piretrewa'],fixed:1,mini:1,flag:'ky_ftrewa',pre:[N('En la orilla del lago, un perro blanco enorme, de ojos helados, se levanta de la nieve. Detrás de él aúlla la jauría.','On the lake shore a huge white dog with frozen eyes rises out of the snow. Behind it the pack howls.'),L('Liwen','Fütra pire trewa! Awkantuayu: rumel lefkey.','¡El gran perro de nieve! Juguemos, tú y yo: siempre corre.','The great snow dog! Let\'s play, you and I: it always runs.')],post:()=>{S.gold+=30;persist();sfx('lvl');say([N('El gran perro de nieve se sacude, gime y se pierde ventisca adentro con su jauría. En la nieve quedan küla mari (30) ngülliw.','The great snow dog shakes itself, whines and vanishes into the blizzard with its pack. Left in the snow: küla mari (30) ngülliw.')])}}]}));
 kyMap('k_ruka1',Object.assign({},MAPS.l_ruka1,{region:'pukem',era:'past',name:'Liwen ñi ruka',g:{es:'La ruka de Liwen',en:'Liwen\'s ruka'},chests:{},edges:{down:{to:'k_lof',x:3,y:4}},ents:[]}));
 kyMap('k_ruka3',Object.assign({},MAPS.l_trawun,{region:'pukem',era:'past',name:'Kimche ñi ruka',g:{es:'La ruka de la papay sabia',en:'The wise papay\'s ruka'},chests:{},signs:{},edges:{down:{to:'k_lof',x:9,y:4}},ents:[]}));
 kyMap('k_ruka2',Object.assign({},MAPS.l_ruka2,{region:'pukem',era:'past',name:'Ñamkülechi ruka',g:{es:'La ruka vacía',en:'The empty ruka'},
@@ -103,14 +103,17 @@ kyMap('kd3',Object.assign({},KYD,{name:'Ifünche ñi lolo · 3',g:{es:'La cueva 
   pz:{kind:'N',tiles:{'17,2':{lab:'pukem',i:0},'3,2':{lab:'pewün',i:1},'10,6':{lab:'walüng',i:2}},hint:N('Pista: otra vez el año en orden: pukem, pewün, walüng.','Hint: the year in order again: pukem, pewün, walüng.')},
   edges:{left:{to:'kd2',x:19,y:3}},stairs:{to:'kd_den',x:8,y:9},chests:{'11,1':'lawen1'},konew:{'18,4':KYK3},
   ents:[{kind:'enemy',x:4,y:5,party:['tromu','tromu']},{kind:'enemy',x:11,y:3,party:['trangli','trangli']},
-    {id:'kymini3',kind:'enemy',x:20,y:6,   /* Dec 19: right above the stairs, which now have rock on their other side (below), so the three must be fought */party:['kilkil','kilkil','trangli'],fixed:1,mini:1,flag:'kymini3',
+    {id:'kymini3',kind:'enemy',x:20,y:5,   /* Dec 19: in front of the konew that closes the stairs */party:['kilkil','kilkil','trangli'],fixed:1,mini:1,flag:'kymini3',
      pre:[N('Tres sombras cuidan la bajada a la cueva del Ifünche.','Three shadows guard the way down to the Ifünche\'s den.')]}]}));
-MAPS.kd3.rows=MAPS.kd3.rows.map((r,y)=>y===4?r.slice(0,18)+'K'+r.slice(19):y===7?r.slice(0,19)+'%'+r.slice(20):r);
+/* Dec 19 (Brandon: "a door in the Ifünche's cave, where the kilkil miniboss is, that is just randomly there and blocks nothing"):
+   the konew stood alone in the middle of the room. Now it closes the stairs: the three wekufü stand in front of it, and rock on both sides */
+MAPS.kd3.rows=MAPS.kd3.rows.map((r,y)=>y===4?r.slice(0,18)+'_'+r.slice(19):y===5?r.slice(0,19)+'E'+r.slice(20):y===6?r.slice(0,19)+'%K'+r.slice(21):y===7?r.slice(0,19)+'%'+r.slice(20):r);   // the braziers' stone door moved too: it stood in the open; now it opens the way to the three
+MAPS.kd3.konew={'20,6':MAPS.kd3.konew['18,4']};
 kyMap('kd_den',Object.assign({},KYD,{name:'Ifünche ñi ruka',g:{es:'La cueva del Ifünche',en:'The Ifünche\'s den'},
-  stairs:{to:'kd3',x:19,y:6},
+  stairs:{to:'kd3',x:20,y:6},
   ents:[{id:'ifun',kind:'enemy',x:8,y:4,party:['ifunche'],fixed:1,boss:1,flag:'ky_ifun',
     pre:[N('En el fondo de la cueva, entre huesos y hilos de lana, algo salta en una sola pierna. Tiene la cabeza torcida hacia atrás y la boca cosida con un hilo rojo. Respira por la nariz, con silbidos, y en cada silbido se oyen palabras ajenas.','At the bottom of the cave, among bones and threads of wool, something hops on a single leg. Its head is twisted backward and its mouth is sewn shut with red thread. It breathes through its nose, whistling, and in every whistle there are other people\'s words.'),
-         L('Liwen','Ifünche! Nütramkayu: kimnieaiñ chem femkey.','¡El Ifünche! Conversemos, tú y yo: sabremos lo que hace.','The Ifünche! Let\'s talk it over, you and I: we will know what it does.')],
+         L('Liwen','Ifünche! Nütramkayayu: kimnieaiñ chem femkey.','¡El Ifünche! Conversemos, tú y yo: sabremos lo que hace.','The Ifünche! Let\'s talk it over, you and I: we will know what it does.')],
     post:()=>kyIfunWon()}]}));
 
 /* ---------- the present: Game 1's places, seen in the present day, as the start of the story ---------- */
@@ -149,7 +152,7 @@ MAPS.kp_ngoyman=KPR('ngoyman',{name:'Ngoyman mapu',g:{es:'La tierra del olvido, 
   ents:[{kind:'enemy',x:12,y:3,party:['kp_am']},{kind:'enemy',x:5,y:9,party:['kp_am','kp_am']}]});
 MAPS.kp_glafken=KPR('g_lafken',{name:'Ngoyman lafken',g:{es:'La costa robada, en ruinas',en:'The stolen coast, in ruins'},
   edges:{right:{to:'kp_ngoyman',x:1,y:6},left:{to:'kp_wulngin',x:16,y:7}},
-  signs:{'24,3':[N('En la piedra donde estaba el konew hay una marca de garras y, rayado, un «-yu» al revés.','On the stone where the konew stood there is a claw mark and, scratched backwards, a "-yu".')]},
+  signs:{'24,3':[N('En la piedra donde estaba el konew hay una marca de garras y, rayado, un «-ayu» al revés.','On the stone where the konew stood there is a claw mark and, scratched backwards, a "-ayu".')]},
   ents:[{kind:'enemy',x:16,y:3,party:['kp_am','laftrache']},{kind:'enemy',x:24,y:8,party:['kp_mewlen','kp_am']},{kind:'enemy',x:8,y:8,party:['kp_am','kp_am','chonchon']}]});
 MAPS.kp_glafken.rows=MAPS.kp_glafken.rows.map(r=>r.replace(/K/g,'I'));
 MAPS.kp_wulngin=KPR('g_wulngin',{name:'Ngoyman ñi wülngiñ',g:{es:'La puerta del gran olvido, rota',en:'The gate of the great forgetting, broken'},
@@ -175,7 +178,7 @@ KPD(4,{edges:{left:{to:'kp_fd3',x:20,y:9}},stairs:{to:'kp_fd5',x:1,y:2},chests:{
   ents:[{kind:'enemy',x:3,y:3,party:['kp_am','kp_am','kp_mewlen']},{kind:'enemy',x:19,y:4,party:['kp_toro']},{kind:'enemy',x:11,y:7,party:['kp_mewlen','kp_mewlen']}]});
 kpTile('kp_fd4',14,8,'w');kpTile('kp_fd4',10,5,'I');
 KPD(5,{edges:{left:{to:'kp_fd4',x:20,y:9}},stairs:{to:'kp_heart',x:8,y:10},chests:{'2,8':'lawen1'},
-  signs:{'8,5':[N('Cinco braseros fríos y una piedra en blanco. Desde abajo, el zumbido ya es una voz: repite terminaciones sueltas, sin raíz. «-mu... -chi... -yu...»','Five cold braziers and a blank stone. From below, the hum is already a voice: it repeats loose endings, with no root. "-mu... -chi... -yu..."')]},
+  signs:{'8,5':[N('Cinco braseros fríos y una piedra en blanco. Desde abajo, el zumbido ya es una voz: repite terminaciones sueltas, sin raíz. «-mu... -chi... -ayu...»','Five cold braziers and a blank stone. From below, the hum is already a voice: it repeats loose endings, with no root. "-mu... -chi... -ayu..."')]},
   ents:[{kind:'enemy',x:5,y:3,party:['kp_am','kp_am','kp_am']},{kind:'enemy',x:13,y:3,party:['kp_toro','kp_mewlen']},{kind:'enemy',x:12,y:8,party:['kp_mewlen','kp_am','kp_am']}]});
 kpTile('kp_fd5',15,8,'w');
 MAPS.kp_heart=KPR('g_ngoyman',{name:'Ti Fütra Ngoymatulfe ñi ruka',g:{es:'Donde peleaste con el gran olvido: en ruinas',en:'Where you fought the great forgetting: in ruins'},ruin:1,song:'ngoy',
@@ -198,7 +201,7 @@ function kyKit(){if(!S)return;const F=S.flags;
 function kyKomCheck(){const F=S.flags;if(F.ky_kom||!(F.ky_q_sheep&&F.ky_q_foye&&F.ky_q_epew))return;F.ky_kom=1;persist();sfx('lvl');
   say([N('Al volver al lof, la gente te rodea: el pastor, la lawentuchefe, el viejo de los epew, los jóvenes del palín. La papay sabia habla por todos.','When you come back to the lof the people gather round you: the shepherd, the herbalist, the old man of the epew, the palin players. The wise papay speaks for them all.'),
     L('Kimche papay','Kom iñchiñ. Mütrümmuiñ, küpaiñ.','Todos nosotros. Llámennos, y vendremos.','All of us. Call us, and we will come.'),
-    N('-iñ es «todos nosotros», tres o más: wirarüiñ «gritemos todos», kewaiñ «peleemos todos». En las peleas, en «Trawün», -iñ trae al lof entero, una vez por pelea.','-iñ is "all of us", three or more: wirarüiñ "let\'s all shout", kewaiñ "let\'s all fight". In battle, in «Trawün», -iñ brings the whole lof, once per fight.')])}
+    N('-aiñ es «todos nosotros», tres o más: wirarüaiñ «gritemos todos», kewayaiñ «peleemos todos». En las peleas, en «Trawün», -aiñ trae al lof entero, una vez por pelea.','-aiñ is "all of us", three or more: wirarüaiñ "let\'s all shout", kewayaiñ "let\'s all fight". In battle, in «Trawün», -aiñ brings the whole lof, once per fight.')])}
 {const _lm=loadMap;loadMap=function(id){kyKit();const r=_lm.apply(this,arguments);
   if(id==='k_lof'){const w=()=>{if(active)return setTimeout(w,300);if(CUR==='k_lof')kyKomCheck()};setTimeout(w,600)}
   if(id==='kp_heart'){const w=()=>{if(active)return setTimeout(w,200);if(!S.flags.kp_heart)kpHeartEnter();else kpPagesDone()};setTimeout(w,400)}return r}}
@@ -213,7 +216,7 @@ function kyOpening(){
 /* entering the ruined heart: the voice */
 function kpHeartEnter(){if(S.flags.kp_heart)return;S.flags.kp_heart=1;persist();
   say([N('La sala donde peleaste con el gran olvido está en ruinas: la pared de palabras caída, piedras por el suelo, la niebla gris y quieta. Pero en el centro algo gira.','The hall where you fought the great forgetting lies in ruins: the wall of words fallen, stones across the floor, the fog grey and still. But in the middle something is turning.'),
-    N('Una voz repite tus propias palabras... mal. «Amutu-mu... küpa-chi... -yu... -mu...» Las terminaciones cambiadas, los pedazos sueltos. No es un eco: se las está llevando.','A voice repeats your own words... wrong. "Amutu-mu... küpa-chi... -yu... -mu..." The endings swapped, the pieces loose. It is not an echo: it is carrying them away.')],()=>kpPagesDone())}
+    N('Una voz repite tus propias palabras... mal. «Amutu-mu... küpa-chi... -ayu... -mu...» Las terminaciones cambiadas, los pedazos sueltos. No es un eco: se las está llevando.','A voice repeats your own words... wrong. "Amutu-mu... küpa-chi... -ayu... -mu..." The endings swapped, the pieces loose. It is not an echo: it is carrying them away.')],()=>kpPagesDone())}
 {const _pm=portalMenu;portalMenu=function(){if(CUR!=='kp_heart')return _pm.apply(this,arguments);
   say([N('Te acercas al remolino. Las palabras que pasan volando tienen la voz de tu kuku.','You step up to the whirl. The words flying past have your kuku\'s voice.'),
     N('El remolino te jala hacia adentro.','The whirl pulls you in.')],
@@ -236,9 +239,9 @@ function kyAfterMeet(){const n=nm();S.flags.ky_meet=1;persist();
     N('Recoge su leña y vuelve a tararear. Es la canción de tu kuku, entera, con todas sus palabras.','She picks up her firewood and starts humming again. It is your kuku\'s song, whole, with all its words.'),
     N('Liwen. Nunca habías oído el nombre de tu kuku: para ti siempre fue solo «kuku».','Liwen. You had never heard your kuku\'s name: to you she was always just "kuku".'),
     Object.assign(N('Y mientras la escuchas, algo se destraba en tu pecho: las palabras robadas vuelven, una por una, como si nunca se hubieran ido. Aquí todavía están todas.','And as you listen, something comes loose in your chest: the stolen words come back, one by one, as if they had never left. Here they are all still alive.'),{fx:()=>{kyKit();sfx('lvl')}}),
-    N('Amu-yu: «vamos, los dos». En Kewün Newen aprendiste a darles órdenes a los wekufü (-nge, -mu, -mün). Aquí aprenderás a hablar CON otros: -yu es «tú y yo».','Amu-yu: "let\'s go, the two of us". In Kewün Newen you learned to give orders to the wekufü (-nge, -mu, -mün). Here you will learn to speak WITH others: -yu is "you and I".'),
+    N('Amu-yu: «vamos, los dos». En Kewün Newen aprendiste a darles órdenes a los wekufü (-nge, -mu, -mün). Aquí aprenderás a hablar CON otros: -ayu es «tú y yo».','Amu-yu: "let\'s go, the two of us". In Kewün Newen you learned to give orders to the wekufü (-nge, -mu, -mün). Here you will learn to speak WITH others: -ayu is "you and I".'),
     Object.assign(L('','Liwen kellueyu!','Liwen se une a ti.','Liwen joins you.'),{fx:()=>sfx('lvl')}),
-    L('Liwen','Amuyu, tañi lof mew!','¡Vamos, tú y yo, a mi lof!','Let\'s go, you and I, to my lof!')],
+    L('Liwen','Amuayu, tañi lof mew!','¡Vamos, tú y yo, a mi lof!','Let\'s go, you and I, to my lof!')],
     ()=>{loadMap('k_lof',16,2,true);P.dir='down';setTimeout(kyElders,500)})}
 function kyElders(){
   say([N('En el lof, los mayores se acercan, te escuchan y conversan entre ellos. Hablas raro, les dicen sus ojos.','In the lof the elders come close, listen to you and talk among themselves. You speak strangely, their eyes say.'),
@@ -291,8 +294,8 @@ startCut=function(){kyPlayFilm('intro.mp4',kyOpening)};
 /* ---------- the people of the lof of the past ---------- */
 function kyLiwenTalk(){const n=nm(),F=S.flags;
   if(!F.ky_lw1){F.ky_lw1=1;F.liwen=1;persist();
-    return say([L('Liwen','Kimche papay mew amuyu.','Vamos donde la papay sabia.','Let\'s go to the wise papay.'),N('Liwen señala a la anciana junto al kütral.','Liwen points to the old woman by the kütral.')])}
-  if(!F.kimke)return say([L('Liwen','Kimche papay mew amuyu.','Vamos donde la papay sabia.','Let\'s go to the wise papay.')]);
+    return say([L('Liwen','Kimche papay mew amuayu.','Vamos donde la papay sabia.','Let\'s go to the wise papay.'),N('Liwen señala a la anciana junto al kütral.','Liwen points to the old woman by the kütral.')])}
+  if(!F.kimke)return say([L('Liwen','Kimche papay mew amuayu.','Vamos donde la papay sabia.','Let\'s go to the wise papay.')]);
   if(!F.ky_ifun){const todo=[];if(!F.ky_q_sheep)todo.push(['las ovejas del pastor','the shepherd\'s sheep']);if(!F.ky_q_foye)todo.push(['el niño enfermo','the sick child']);if(!F.ky_q_epew)todo.push(['el epew del viejo','the old man\'s epew']);
     return say([L('Liwen','Ifünche... pun mew küpakey.','El Ifünche... viene de noche.','The Ifünche... it comes at night.'),N('Liwen mira hacia la ruka vacía, abajo a la derecha.'+(todo.length?' «Y en el lof hace falta ayuda: '+todo.map(x=>x[0]).join(', ')+'.»':''),'Liwen glances at the empty ruka, down on the right.'+(todo.length?' "And the lof needs help: '+todo.map(x=>x[1]).join(', ')+'."':''))])}
   say([L('Liwen','Chaltu may, '+n+'!','¡Gracias, '+n+'!','Thank you, '+n+'!'),N('«Cuando llegue pewün, la primavera, iremos más lejos», dice Liwen mirando al este.','"When pewün comes, the spring, we will go further," says Liwen, looking east.')])}
@@ -309,13 +312,13 @@ function kyKimcheTalk(){
 function kyCookTalk(){say([L('Papay','Iyael!','¡Comida!','Food!'),N('Revuelve una olla de mültrün y poñü. «Come, que afuera hiela.»','She stirs a pot of mültrün and poñü. "Eat, it is freezing outside."'),Object.assign(N('',''),{fx:()=>{if(S.hp<maxHP()){S.hp=Math.min(maxHP(),S.hp+4);sfx('heal')}}})])}
 function kyKonaTalk(){say([L('Weche','Wütreley!','¡Hace frío!','It is cold!'),N('Se frota las manos y sigue cargando leña. «En el lago helado se resbala. Yo no subo.»','He rubs his hands and keeps carrying firewood. "On the frozen lake you slide. I am not going up there."')])}
 function kyChildTalk(){
-  if(S.flags.ky_q_child)return say([L('Pichi che','Awkantuyu!','¡Juguemos, tú y yo!','Let\'s play, you and I!'),N('El niño se ríe y te tira otra bola de nieve.','The child laughs and throws another snowball at you.')]);
-  const opts=kyShuf(['awkantuyu','awkantumu','awkantunge']).map(o=>({m:o,v:o}));
+  if(S.flags.ky_q_child)return say([L('Pichi che','Awkantuayu!','¡Juguemos, tú y yo!','Let\'s play, you and I!'),N('El niño se ríe y te tira otra bola de nieve.','The child laughs and throws another snowball at you.')]);
+  const opts=kyShuf(['awkantuayu','awkantumu','awkantunge']).map(o=>({m:o,v:o}));
   say([L('Pichi che','Awkantu...?','¿Jugamos...?','Shall we play...?'),N('El niño te mira con una bola de nieve en la mano. ¿Cómo le dices «juguemos, tú y yo»?','The child looks at you, a snowball in hand. How do you say "let\'s play, you and I"?')],()=>
     choose({m:'awkantu___',es:'Juguemos, tú y yo:',en:'Let\'s play, you and I:'},opts,v=>{
-      if(v!=='awkantuyu'){sfx('bad');return say([N(v==='awkantumu'?'-mu les habla a otros dos. El niño mira a su alrededor buscando a quién le hablas.':'-nge es una orden a otro. El niño se cruza de brazos: «¿Y tú no juegas?»',v==='awkantumu'?'-mu speaks to two others. The child looks around for whoever you are talking to.':'-nge is an order to someone else. The child crosses his arms: "And you don\'t play?"')])}
+      if(v!=='awkantuayu'){sfx('bad');return say([N(v==='awkantumu'?'-mu les habla a otros dos. El niño mira a su alrededor buscando a quién le hablas.':'-nge es una orden a otro. El niño se cruza de brazos: «¿Y tú no juegas?»',v==='awkantumu'?'-mu speaks to two others. The child looks around for whoever you are talking to.':'-nge is an order to someone else. The child crosses his arms: "And you don\'t play?"')])}
       S.flags.ky_q_child=1;S.gold+=20;persist();sfx('lvl');
-      say([L(nm(),'Awkantuyu!','¡Juguemos, tú y yo!','Let\'s play, you and I!'),
+      say([L(nm(),'Awkantuayu!','¡Juguemos, tú y yo!','Let\'s play, you and I!'),
         N('Se tiran nieve hasta quedar sin aliento. Al final el niño te da algo que encontró en la nieve: epu mari (20) ngülliw.','You throw snow at each other until you are out of breath. At the end the child gives you something he found in the snow: epu mari (20) ngülliw.')])},true))}
 function kyWeaverTalk(){
   if(S.flags.ky_kolo&&!S.flags.ky_q_wool){S.flags.ky_q_wool=1;persist();
@@ -351,7 +354,7 @@ function kyIfunWon(){sfx('lvl');S.flags.ky_ifun=1;S.flags.ky_pukem_done=1;persis
 MAPS.k_winkul.sbt={t:['12,2','13,2','12,3'],boss:'ftrangli',flag:'ky_sb1',req:'ky_pukem_done'};
 {const _sbw=sbossWake;sbossWake=function(sb){if(sb.boss!=='ftrangli')return _sbw.apply(this,arguments);
   say([N('En lo alto de la loma la escarcha se levanta sola de las piedras y se junta: brazos de hielo, un pecho de cristal, una cara sin ojos. Un Fütra trangliñ, el frío entero hecho cuerpo.','At the top of the hill the hoarfrost rises from the stones by itself and gathers: arms of ice, a chest of crystal, a face with no eyes. A great trangliñ, the whole cold made into a body.'),
-       L('Liwen','Fütra trangliñ! Trawüyu, wütrekilnge!','¡El gran trangliñ! Juntémonos, ¡no tengas frío!','The great trangliñ! Let\'s stand together, do not be cold!')],()=>startBattle(['ftrangli'],{boss:1,sflag:sb.flag}))}}
+       L('Liwen','Fütra trangliñ! Trawüayu, wütrekilnge!','¡El gran trangliñ! Juntémonos, ¡no tengas frío!','The great trangliñ! Let\'s stand together, do not be cold!')],()=>startBattle(['ftrangli'],{boss:1,sflag:sb.flag}))}}
 /* Dec 19 (Brandon: the lost sheep were all in the same area): one stays in the snowy forest, one in the frozen wetland, one up on the hill */
 MAPS.k_menoko.ents.push({id:'ky_sh2',kind:'animal',look:'ofisa',x:22,y:2,pen:[22,2,23,2],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)});
 MAPS.k_winkul.ents.push({id:'ky_sh3',kind:'animal',look:'ofisa',x:26,y:12,pen:[26,12,27,12],req:'ky_sheep_ask',talk:e=>kySheepTalk(e)});

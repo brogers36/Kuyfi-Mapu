@@ -62,7 +62,7 @@ if(typeof bestTips==='function'){const _bt=bestTips;bestTips=function(t){const r
   if(T.late){es.push('una promesa (-a-) pendiente le quita la mitad al golpe');en.push('a pending promise (-a-) takes half off the blow')}
   if(T.stopped){es.push('di lo que está haciendo (-le-), o rómpele la escarcha con trafo-');en.push('say what it is doing (-le-), or break its frost with trafo-')}
   if(T.circle){es.push('wüñotreka- le corta la vuelta');en.push('wüñotreka- breaks its circle')}
-  if(T.rumor){es.push('búsquenlo juntos (kintuyu) o sácalo con tripa-');en.push('look for it together (kintuyu) or bring it out with tripa-')}
+  if(T.rumor){es.push('búsquenlo juntos (kintuayu) o sácalo con tripa-');en.push('look for it together (kintuayu) or bring it out with tripa-')}
   if(T.dusk){es.push('con una promesa (-a-) pendiente no puede comer newen');en.push('with a pending promise (-a-) it cannot eat newen')}
   if(T.morning){es.push('su costumbre (-ke-) lo deja quieto; lef- lo manda a casa');en.push('its habit (-ke-) keeps it still; lef- sends it home')}
   if(!es.length)return r;if(!r)return{es:es.join(' · '),en:en.join(' · ')};
@@ -254,7 +254,7 @@ setTimeout(()=>rmMaster(0),300);
      ed_aeon   Rusted Aeon, the oldest thing in the stolen day: a stone crust that only trafo- breaks (and it hits harder
                for it); every third round it hurls a stone at the whole party. Guards the piwke beyond the sheep.
      sg_gear   Gear-Stalker, future Santiago: a clock with an empty face. Every second round its pincers seize Liwen
-               (no -yu for two rounds). Top-heavy: trana- topples it, and it lies kicking for two rounds.
+               (no -ayu for two rounds). Top-heavy: trana- topples it, and it lies kicking for two rounds.
      sg_shard  Quantum Shard, future Santiago: crystal. trafo- strikes it double; at half its strength it splits in two.
    ============================================================ */
 Object.assign(ET,{sg_gear:{name:'nüfe wekufü',hp:58,atk:13,xp:46,gold:[18,22],bs:54,gear:1},sg_shard:{name:'lif kura wekufü',hp:54,atk:12,xp:46,gold:[18,22],bs:56,shard:1}});
@@ -281,7 +281,7 @@ if(typeof BEST!=='undefined')Object.assign(BEST,{
     if(pt&&pt.hp>0){const k=Math.max(2,Math.round(T.atk*.8));pt.hp=Math.max(0,pt.hp-k);fx.push(pt.name+' también (−'+k+').');fxe.push(pt.name+' too (−'+k+').');hitsFx.push(()=>{pt.hit=10;pop(LW-70,60,'-'+k,'#ff9070')})}
     hitsFx.push(()=>{B.shake=8});return true}
   if(T.gear){if(e.topple>0){e.topple--;fx.push(e.label+' está de espaldas, pataleando: no se puede parar.');fxe.push(e.label+' lies on its back, legs kicking: it cannot get up.');return true}
-    e.gk=(e.gk||0)+1;if(e.gk%2===0&&pt&&pt.hp>0&&!(pt.mute>0)){pt.mute=2;fx.push(e.label+' agarra a '+pt.name+' con las pinzas: por dos rondas no pueden hacer nada juntos (-yu).');fxe.push(e.label+' seizes '+pt.name+' in its pincers: for two rounds you cannot do anything together (-yu).');hitsFx.push(()=>{pt.hit=10;sfx('bad')});return true}
+    e.gk=(e.gk||0)+1;if(e.gk%2===0&&pt&&pt.hp>0&&!(pt.mute>0)){pt.mute=2;fx.push(e.label+' agarra a '+pt.name+' con las pinzas: por dos rondas no pueden hacer nada juntos (-ayu).');fxe.push(e.label+' seizes '+pt.name+' in its pincers: for two rounds you cannot do anything together (-ayu).');hitsFx.push(()=>{pt.hit=10;sfx('bad')});return true}
     return false}
   if(T.shard&&!e.split&&e.hp>2&&e.hp<=e.max/2&&B.en.length<4){e.split=1;const ne=mkEnemy('sg_shard');ne.hp=ne.max=Math.max(2,Math.round(e.hp));ne.split=1;e.max=e.hp;B.en.push(ne);relabel();
     fx.push(e.label+' se parte en dos con un chasquido de vidrio: ahora son dos.');fxe.push(e.label+' splits in two with a crack of glass: now there are two.');hitsFx.push(()=>sfx('enc'));return true}
@@ -386,7 +386,7 @@ kyMap('ed_lafk',Object.assign({},RM_OUT,{name:'Wentemapu · lafken',g:{es:'La la
   edges:{down:{to:'ed_lof',x:16,y:1},left:{req:'_never',reqMsg:RM_STUCK},right:{req:'_never',reqMsg:RM_STUCK},up:{req:'_never',reqMsg:RM_STUCK}},
   chests:{'19,3':'piwke'},signs:{'13,4':()=>rmLakeStone()},
   ents:[{id:'ed_boatman',kind:'npc',look:'fisher',x:24,y:11,dir:'down',fixed:1,when:()=>!rmBoatHere(),talk:()=>rmBoatman(),bub:['Challwaan...']},
-    {id:'ed_boat',kind:'npc',look:'fisher',x:16,y:10,dir:'up',fixed:1,when:()=>rmBoatHere(),talk:()=>rmCross(true),bub:['Amuyu!']},
+    {id:'ed_boat',kind:'npc',look:'fisher',x:16,y:10,dir:'up',fixed:1,when:()=>rmBoatHere(),talk:()=>rmCross(true),bub:['Amuayu!']},
     {id:'ed_boat2',kind:'npc',look:'fisher',x:16,y:5,dir:'down',fixed:1,talk:()=>rmCross(false)},
     {id:'ed_papay',kind:'npc',look:'elder2',x:15,y:3,dir:'down',fixed:1,talk:()=>rmPapay()},
     {kind:'enemy',x:8,y:11,party:['ed_dusk','ed_late']},{kind:'enemy',x:28,y:12,party:['ed_aeon','ed_echo']}]}));
@@ -420,7 +420,7 @@ function rmBoatman(){const F=rmF(),ph=rmPh();
     F.edl_boat=o[3]+1;persist();sfx('ok');
     say([L(S.name,v+'.',o[1],o[2]),L('Challwafe','Mai.','Sí.','Yes.'),N('El balsero te mira como si fuera la primera vez en mucho tiempo que alguien le dice algo que todavía no pasó. «Entonces te espero en el muelle '+RM_PH[o[3]][1]+'.»','The boatman looks at you as if it were the first time in a long while that someone told him something that has not happened yet. "Then I will wait for you at the jetty '+RM_PH[o[3]][2]+'."')])},true))}
 function rmCross(go){const F=rmF();
-  if(go)return say([L('Challwafe','Amuyu!','¡Vamos, tú y yo!','Let\'s go, you and I!'),N('Suben a la canoa y cruzan la laguna, sin viento, sobre un agua que no se mueve.','You get into the canoe and cross the lake, with no wind, over water that does not move.')],()=>loadMap('ed_lafk',16,5));
+  if(go)return say([L('Challwafe','Amuayu!','¡Vamos, tú y yo!','Let\'s go, you and I!'),N('Suben a la canoa y cruzan la laguna, sin viento, sobre un agua que no se mueve.','You get into the canoe and cross the lake, with no wind, over water that does not move.')],()=>loadMap('ed_lafk',16,5));
   const opts=[{m:S.gloss==='en'?'Back to the shore':'Volver a la orilla',v:'back'}];
   if(F.ed_we&&!F.ed_boat_sealed)opts.unshift({m:'Puwwey ti wampo',g:S.gloss==='en'?'the canoe has already arrived: seal the crossing as done':'la canoa ya llegó: deja el cruce como hecho',v:'seal'});
   choose({m:'Wampo',es:'La canoa espera en la orilla de la isla.',en:'The canoe waits at the island\'s shore.'},opts.concat([{m:S.gloss==='en'?'Stay':'Quedarme',v:'x'}]),v=>{

@@ -118,10 +118,10 @@ function kyTimeTravel(done){
   const heroHurt=(()=>{try{return ctCharSprite(heroLook(),'down',0)}catch(e){return heroCv}})();
   /* the hero's place on the present picture is painted over with the floor beside it, so only the dragged figure is seen */
   const floor=mk(16,20);{const fc=floor[1];const sx=Math.max(0,Math.min(LW-16,hx0-16));fc.drawImage(now,sx,Math.max(0,hy0-2),16,20,0,0,16,20)}
-  const ENDS=['-mu','-chi','-yu','-nge','-mün','-iñ','-ke-','-pe'];
+  const ENDS=['-mu','-chi','-ayu','-nge','-mün','-aiñ','-ke-','-pe'];
   const spir=[];for(let i=0;i<18;i++)spir.push({w:ENDS[i%ENDS.length],a:Math.random()*Math.PI*2,r:0,v:.6+Math.random()*.8,sp:.05+Math.random()*.04,born:Math.floor(Math.random()*P0*.6)});
   const SH=16,shards=[];for(let y=0;y<LH;y+=SH)for(let x=0;x<LW;x+=SH)shards.push({x,y,a:Math.random()*Math.PI*2,d:Math.hypot(x+8-wx,y+8-wy),rot:(Math.random()-.5)*6,del:Math.random()*.35});
-  const WORDS=['pukem','pewün','walüng','rimü','kütral','ruka','chillka','kuku','cheche','lof','mapu','kewün','nemül','dungun','ül','pire','mawün','antü','küyen','wünelfe','ngen','kimün','amuyu','küpange','kellueyu'];
+  const WORDS=['pukem','pewün','walüng','rimü','kütral','ruka','chillka','kuku','cheche','lof','mapu','kewün','nemül','dungun','ül','pire','mawün','antü','küyen','wünelfe','ngen','kimün','amuayu','küpange','kellueyu'];
   const fly=[];for(let i=0;i<26;i++)fly.push({w:WORDS[i%WORDS.length],a:Math.random()*Math.PI*2,z:Math.random(),sp:.004+Math.random()*.004});
   const dust=[];for(let i=0;i<40;i++)dust.push({a:Math.random()*Math.PI*2,r:40+Math.random()*110,v:.5+Math.random()*.9,s:1+(Math.random()<.3?1:0),born:Math.floor(Math.random()*P0*.5)});
   const flakes=[];for(let i=0;i<90;i++)flakes.push({x:Math.random()*LW,y:Math.random()*LH,v:.2+Math.random()*.5,d:Math.random()*6});

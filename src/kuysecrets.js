@@ -6,7 +6,7 @@
      2. The storyteller's lost epew: three pages of a story about the fox and the puma, blown away in the storm
         (snow forest, hill, inside the cliff gate). The old storyteller of the lof reads them whole.
      3. A riddle nook on the hill, with a piwke behind it.
-     4. The echo on the frozen lake: alone on the ice, you shout with -chi and the ice answers with -yu.
+     4. The echo on the frozen lake: alone on the ice, you shout with -chi and the ice answers with -ayu.
    Pukem II (upriver):
      5. The old hearth of the dark forest: a ring of stones older than the lof; once the three hearths of Wente lof
         burn, Liwen brings a coal and it becomes a resting fire.
@@ -95,9 +95,9 @@ MAPS.k_wlof.digs=Object.assign({},MAPS.k_wlof.digs,{'8,1':{what:'ks_dog',req:'ks
 
 /* ---------- 2: the storyteller's lost epew ---------- */
 const KS_PAGES=[
-  [L('Epew · 1','Kiñe antü, ngürü ka pangi pingu: «Kintuyu iyael.»','Un día el zorro y el puma dijeron: «Busquemos comida, tú y yo.»','One day the fox and the puma said: "Let\'s look for food, you and I."')],
-  [L('Epew · 2','Pangi lefkey, ngürü rakiduamkey. Ngürü pi: «Kiñewün amuyu.»','El puma corre, el zorro piensa. El zorro dice: «Vamos juntos, los dos.»','The puma runs, the fox thinks. The fox says: "Let\'s go together, the two of us."')],
-  [L('Epew · 3','Kiñe ufisa ñi longko pefingu. Pangi pi: «Iyu.»','Los dos encontraron la cabeza de una oveja. El puma dijo: «Comamos, los dos.»','The two of them found a sheep\'s head. The puma said: "Let\'s eat, the two of us."')]];
+  [L('Epew · 1','Kiñe antü, ngürü ka pangi pingu: «Kintuayu iyael.»','Un día el zorro y el puma dijeron: «Busquemos comida, tú y yo.»','One day the fox and the puma said: "Let\'s look for food, you and I."')],
+  [L('Epew · 2','Pangi lefkey, ngürü rakiduamkey. Ngürü pi: «Kiñewün amuayu.»','El puma corre, el zorro piensa. El zorro dice: «Vamos juntos, los dos.»','The puma runs, the fox thinks. The fox says: "Let\'s go together, the two of us."')],
+  [L('Epew · 3','Kiñe ufisa ñi longko pefingu. Pangi pi: «Iyayu.»','Los dos encontraron la cabeza de una oveja. El puma dijo: «Comamos, los dos.»','The two of them found a sheep\'s head. The puma said: "Let\'s eat, the two of us."')]];
 const KS_PAGE_AT={'k_mawida:2,12':0,'k_winkul:30,13':1,'k_lil:16,8':2};
 {const _ps=pickSpot;pickSpot=function(x,y){const key=CUR+':'+x+','+y,i=KS_PAGE_AT[key];if(i===undefined||KQ_PICK[key]!=='page')return _ps.apply(this,arguments);
   const F=ksF();setTileFlag(x,y);F['ks_page_'+i]=1;F.ks_pages=[0,1,2].filter(j=>F['ks_page_'+j]).length;persist();sfx('pick');
@@ -107,12 +107,12 @@ const KS_PAGE_AT={'k_mawida:2,12':0,'k_winkul:30,13':1,'k_lil:16,8':2};
   if((F.ks_pages||0)>=3&&!F.ks_2){
     return say([L('Epewtufe','Tañi epew! Pire kürüf yepefi.','¡Mi epew! El viento de nieve se lo llevó.','My epew! The snow wind carried it off.'),
       N('Junta las tres hojas sobre las rodillas y lee en voz alta, despacio:','He lays the three pages on his knees and reads aloud, slowly:')].concat(KS_PAGES[0],KS_PAGES[1],KS_PAGES[2],
-      [N('«Y comieron los dos, y ninguno se quedó con hambre», termina. «¿Por qué el epew dice -yu, y no -iñ?»','"And the two of them ate, and neither went hungry," he finishes. "Why does the epew say -yu, and not -iñ?"')]),()=>{
-      const ask=()=>choose(N('¿Por qué -yu?','Why -yu?'),kyShuf([{m:'epu',g:G(N('porque son dos','because they are two')),v:'ok'},{m:'küla',g:G(N('porque son tres o más','because they are three or more')),v:'iñ'},{m:'kiñe',g:G(N('porque es uno solo','because there is only one')),v:'chi'}]),v=>{
+      [N('«Y comieron los dos, y ninguno se quedó con hambre», termina. «¿Por qué el epew dice -ayu, y no -aiñ?»','"And the two of them ate, and neither went hungry," he finishes. "Why does the epew say -ayu, and not -aiñ?"')]),()=>{
+      const ask=()=>choose(N('¿Por qué -ayu?','Why -ayu?'),kyShuf([{m:'epu',g:G(N('porque son dos','because they are two')),v:'ok'},{m:'küla',g:G(N('porque son tres o más','because they are three or more')),v:'iñ'},{m:'kiñe',g:G(N('porque es uno solo','because there is only one')),v:'chi'}]),v=>{
         if(v===null)return;
-        if(v!=='ok'){sfx('bad');return say([N(v==='iñ'?'Con tres o más es -iñ. Aquí son el zorro y el puma.':'Con uno solo es -chi. Aquí son el zorro y el puma.',v==='iñ'?'Three or more is -iñ. Here it is the fox and the puma.':'Just one is -chi. Here it is the fox and the puma.')],ask)}
+        if(v!=='ok'){sfx('bad');return say([N(v==='iñ'?'Con tres o más es -aiñ. Aquí son el zorro y el puma.':'Con uno solo es -chi. Aquí son el zorro y el puma.',v==='iñ'?'Three or more is -aiñ. Here it is the fox and the puma.':'Just one is -chi. Here it is the fox and the puma.')],ask)}
         F.ks_2=1;S.xp+=6;persist();
-        gainPiwke([praise(),L('Epewtufe','Epu: ngürü ka pangi. Fey mew -yu.','Dos: el zorro y el puma. Por eso -yu.','Two: the fox and the puma. That is why -yu.'),N('+6 kimün. Te da algo que guardaba entre los cueros:','+6 kimün. He gives you something he kept among the hides:')])},true,true);ask()})}
+        gainPiwke([praise(),L('Epewtufe','Epu: ngürü ka pangi. Fey mew -ayu.','Dos: el zorro y el puma. Por eso -ayu.','Two: the fox and the puma. That is why -ayu.'),N('+6 kimün. Te da algo que guardaba entre los cueros:','+6 kimün. He gives you something he kept among the hides:')])},true,true);ask()})}
   return _st.apply(this,arguments)}}
 
 /* ---------- 4: the echo on the frozen lake ---------- */
@@ -120,11 +120,11 @@ function ksEcho(){const F=ksF();
   if(F.ks_4)return say([N('El hielo está callado. Ya no contesta.','The ice is silent. It no longer answers.')]);
   ksQuiz([N('Una piedra en la orilla, con una marca: una boca abierta y dos rayas, como ecos. Aquí el lago contesta.','A stone on the shore, with a mark: an open mouth and two lines, like echoes. Here the lake answers.'),
       N('Estás '+kySolo()+' sobre el hielo: Liwen se quedó atrás. Uno solo dice -chi: amuchi, «que me vaya yo».','You are alone on the ice: Liwen stayed behind. One person alone says -chi: amuchi, "let me go".')],
-    [{q:N('Grita al lago, '+kySolo()+': «¡que me vaya yo!»','Shout at the lake, alone: "let me go!"'),o:['amuchi','amuyu','amuiñ'],a:'amuchi',no:{es:'Estás solo: -chi.',en:'You are alone: -chi.'},
-      after:[L('Lafken','...amuyu... amuyu...','...vamos, tú y yo... vamos, tú y yo...','...let\'s go, you and I... let\'s go, you and I...'),N('El eco no repite lo que dijiste. Contesta con -yu, como si alguien estuviera a tu lado.','The echo does not repeat what you said. It answers with -yu, as if someone stood beside you.')]},
-     {q:N('El hielo dice ahora: «...ülkantuyu...». ¿Qué te pide?','Now the ice says: "...ülkantuyu...". What is it asking you?'),o:[{k:'yu',es:'que cantemos, tú y yo',en:'that we sing, you and I'},{k:'nge',es:'que cantes tú',en:'that you sing'},{k:'in',es:'que cantemos todos',en:'that we all sing'}],a:'yu',no:{es:'-yu es «tú y yo».',en:'-yu is "you and I".'}},
-     {q:N('No hay nadie a tu lado. Contesta, '+kySolo()+': «¡que me vuelva yo!»','There is no one beside you. Answer, alone: "let me go back!"'),o:['wiñotuchi','wiñotuyu','wiñotuiñ'],a:'wiñotuchi',no:{es:'Estás solo: -chi.',en:'You are alone: -chi.'}}],
-    ()=>{F.ks_4=1;persist();gainPiwke([N('El eco se calla de golpe. Bajo el hielo, muy hondo, algo se aleja: una voz que no era la tuya, y que quería ser la segunda de un -yu.','The echo stops at once. Under the ice, very deep, something moves away: a voice that was not yours, and that wanted to be the second of a -yu.'),
+    [{q:N('Grita al lago, '+kySolo()+': «¡que me vaya yo!»','Shout at the lake, alone: "let me go!"'),o:['amuchi','amuayu','amuaiñ'],a:'amuchi',no:{es:'Estás solo: -chi.',en:'You are alone: -chi.'},
+      after:[L('Lafken','...amuayu... amuayu...','...vamos, tú y yo... vamos, tú y yo...','...let\'s go, you and I... let\'s go, you and I...'),N('El eco no repite lo que dijiste. Contesta con -ayu, como si alguien estuviera a tu lado.','The echo does not repeat what you said. It answers with -ayu, as if someone stood beside you.')]},
+     {q:N('El hielo dice ahora: «...ülkantuayu...». ¿Qué te pide?','Now the ice says: "...ülkantuayu...". What is it asking you?'),o:[{k:'yu',es:'que cantemos, tú y yo',en:'that we sing, you and I'},{k:'nge',es:'que cantes tú',en:'that you sing'},{k:'in',es:'que cantemos todos',en:'that we all sing'}],a:'yu',no:{es:'-ayu es «tú y yo».',en:'-ayu is "you and I".'}},
+     {q:N('No hay nadie a tu lado. Contesta, '+kySolo()+': «¡que me vuelva yo!»','There is no one beside you. Answer, alone: "let me go back!"'),o:['wiñotuchi','wiñotuayu','wiñotuaiñ'],a:'wiñotuchi',no:{es:'Estás solo: -chi.',en:'You are alone: -chi.'}}],
+    ()=>{F.ks_4=1;persist();gainPiwke([N('El eco se calla de golpe. Bajo el hielo, muy hondo, algo se aleja: una voz que no era la tuya, y que quería ser la segunda de un -ayu.','The echo stops at once. Under the ice, very deep, something moves away: a voice that was not yours, and that wanted to be the second of a -ayu.'),
       N('En la grieta de la piedra brilla un pedazo de piwke.','In the crack of the stone a piwke piece glints.')])})}
 
 /* ---------- 6: the shapes in the frozen pool ---------- */

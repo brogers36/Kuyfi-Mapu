@@ -1,7 +1,7 @@
 /* ============================================================
    KUYFI MAPU: the party fight, hybrid of Petu Mongeleiñ's turns and Kuyfi's grammar (Dec 11, Brandon: "hybrid works")
    Each member of the party has a turn of their own and a menu of their own.
-     The hero:  Amutunge (role word: ×2 on those that walk) · Trawün (-yu the two of you, -iñ the whole lof: uses both turns)
+     The hero:  Amutunge (role word: ×2 on those that walk) · Trawün (-ayu the two of you, -aiñ the whole lof: uses both turns)
                 · Newen ▸ (Kimün -ke- -le-, Femayu -a-) · Wewpin (bosses: answer what it says) · ? · Chemkün · Lef
      Liwen:     Ütrüftun (role word: ×2 on those that fly) · Newen ▸ (Ülkantun, her song, 1 newen; -pe · Mütrümün, the weather)
                 · Wewpin (bosses) · ?
@@ -26,7 +26,7 @@ const kyPtCan=()=>KY_PARTY()&&!B.ptUsed&&!B.ptActed;
 {const _mo=kyMenuOpts;kyMenuOpts=function(en){if(!KY_PARTY())return _mo.apply(this,arguments);
   const F=S.flags||{},o=[],R=KY_ROLE.hero,yw=typeof kyYuWhy==='function'?kyYuWhy(en):'';
   o.push({m:R.m,g:kyRoleGloss('hero',en),v:'kyrole'});
-  o.push({m:'Trawün',g:yw||(en?'Attack together (-yu, -iñ)':'Atacar juntos (-yu, -iñ)'),v:'kyyu',dis:!!yw});
+  o.push({m:'Trawün',g:yw||(en?'Attack together (-ayu, -aiñ)':'Atacar juntos (-ayu, -aiñ)'),v:'kyyu',dis:!!yw});
   const ab=kyHeroAb(en);o.push({m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:ab.length?(en?'Powers: ':'Poderes: ')+ab.map(a=>a.m.split(' · ')[1]||a.m).join(', '):(en?'Powers: none learned yet':'Poderes: ninguno todavía'),v:'kyab',dis:!ab.length});
   if(kyWpBoss())o.push(kyWpOpt(en));
   o.push({m:'?',g:en?'Help: what each one does':'Ayuda: qué hace cada una',v:'kyq'});
@@ -114,7 +114,7 @@ function kyHelp(){const back=()=>B.actor==='pt'?kyLiwenMenu():battleMenu(),pt=B.
   say([N('En corto: cada uno ataca con su palabra, y la palabra vale el doble contra un tipo de wekufü. Arriba del menú dice qué tienes enfrente; la opción con ★ es la que vale el doble ahora.','In short: each of you attacks with their own word, and the word counts double against one kind of wekufü. The top of the menu says what you are facing; the choice with ★ is the one that counts double right now.'),
     N('Cada uno tiene su turno: primero tú, después '+pt+', después los wekufü.','Each of you has a turn: first you, then '+pt+', then the wekufü.'),
     N('«Amutunge» es tu palabra: a los que caminan los empuja el doble. «Ütrüftun» es la de '+pt+': a los que vuelan les pega el doble y los baja al suelo.','«Amutunge» is your word: those that walk it pushes back twice as hard. «Ütrüftun» is '+pt+'\'s: those that fly it hits twice as hard, and brings them down.'),
-    N('«Trawün»: hablan juntos y usan los dos turnos. Eliges el verbo, y la terminación dice quiénes: -yu, los dos; -iñ, todo el lof (tres o más, una vez por pelea).','«Trawün»: you speak together and use both turns. You choose the verb, and the ending says who: -yu, the two of you; -iñ, the whole lof (three or more, once per fight).'),
+    N('«Trawün»: hablan juntos y usan los dos turnos. Eliges el verbo, y la terminación dice quiénes: -ayu, los dos; -aiñ, todo el lof (tres o más, una vez por pelea).','«Trawün»: you speak together and use both turns. You choose the verb, and the ending says who: -ayu, the two of you; -aiñ, the whole lof (three or more, once per fight).'),
     N('«Newen» es lo que aprendieron, y el newen es de los dos. Tú: Kimün (-ke-, -le-) y Femayu (-a-, una promesa). '+pt+': su canto (Ülkantun) y el clima (-pe).','«Newen» is what you have learned, and the newen belongs to both of you. You: Kimün (-ke-, -le-) and Femayu (-a-, a promise). '+pt+': her song (Ülkantun) and the weather (-pe).'),
     N('«Wewpin», solo con los jefes: el jefe dice algo en mapudungun. Contéstale bien, por ti mismo, y se le cae la guardia.','«Wewpin», only with bosses: the boss says something in Mapudungun. Answer it rightly, for yourself, and its guard drops.')],back)}
 
@@ -123,7 +123,7 @@ function kyHelp(){const back=()=>B.actor==='pt'?kyLiwenMenu():battleMenu(),pt=B.
   if(!T.a){T.a=1;B.kyOnly='kyyu';return say([
     lw('Epu wekufü!','¡Dos wekufü!','Two wekufü!'),
     N('Ahora no peleas solo. Cada uno tiene su turno: primero eliges lo tuyo, después lo de Liwen.','You are not fighting alone now. Each of you has a turn: first you choose yours, then Liwen\'s.'),
-    N('Pero con «Trawün» hablan juntos y hacen algo grande, con los dos turnos: eliges un verbo y le pones -yu, «tú y yo».','But with «Trawün» you speak together and do something big, with both turns: you choose a verb and add -yu, "you and I".'),
+    N('Pero con «Trawün» hablan juntos y hacen algo grande, con los dos turnos: eliges un verbo y le pones -ayu, «tú y yo».','But with «Trawün» you speak together and do something big, with both turns: you choose a verb and add -ayu, "you and I".'),
     lw('Iñchiw!','¡Los dos! Elige «Trawün».','The two of us! Choose «Trawün».')],battleMenu),true}
   if(T.a&&!T.b&&B.turn>=1){T.b=1;B.kyOnly=null;return say([
     lw('Fentren kümey!','¡Muy bien!','Very good!'),

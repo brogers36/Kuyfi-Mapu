@@ -106,11 +106,11 @@ function kxfStone(c){const s=B.kxSt;if(!s)return;s.t++;
   c.restore()}
 function kxfStoneEvent(go){const en=typeof enL==='function'&&enL();const o=KXF_OATH[(B.turn+kxfN()*2)%KXF_OATH.length],root=o[0],oath=root+'layay',ans=root+'pe';
   B.kxSt={t:0,state:'hang',word:oath.toUpperCase()};sfx('charge');B.shake=5;
-  const opts=[[ans,'que '+o[1].replace('no ',''),'let them '+o[2].replace('they will not ','')],[oath,o[1],o[2]],[root+'yu','… los dos','… the two of us'],[o[5],o[3],o[4]]];
+  const opts=[[ans,'que '+o[1].replace('no ',''),'let them '+o[2].replace('they will not ','')],[oath,o[1],o[2]],[kyAF(root,'ayu'),'… los dos','… the two of us'],[o[5],o[3],o[4]]];
   // the Spanish "que + subjunctive" from the oath's future: written out per verb
   const QUE={Ülkantu:['que canten','let them sing'],Nütramka:['que conversen','let them talk together'],Kim:['que sepan','let them know'],Wiño:['que vuelvan','let them come back'],Tukulpa:['que recuerden','let them remember'],Dungu:['que hablen','let them speak']};
   const DUO={Ülkantu:['cantemos los dos','let\'s sing, the two of us'],Nütramka:['conversemos los dos','let\'s talk, the two of us'],Kim:['sepamos los dos','let us two know'],Wiño:['volvamos los dos','let\'s go back, the two of us'],Tukulpa:['recordemos los dos','let us two remember'],Dungu:['hablemos los dos','let\'s talk, the two of us']};
-  opts[0]=[ans,QUE[root][0],QUE[root][1]];opts[2]=[root+'yu',DUO[root][0],DUO[root][1]];
+  opts[0]=[ans,QUE[root][0],QUE[root][1]];opts[2]=[kyAF(root,'ayu'),DUO[root][0],DUO[root][1]];
   say([N('La torre se sacude. Una piedra se suelta de arriba y cae hacia ti. Trae un juramento grabado: «'+oath+'» ('+o[1]+').','The tower shakes. A stone breaks loose above and falls toward you. It carries an oath carved in it: "'+oath+'" ('+o[2]+').'),
     N('Contéstalo, como en los anillos, y se rompe en el aire.','Answer it, as at the rings, and it breaks in the air.')],()=>{
     choose({m:'«'+oath+'» → ___',es:'Contesta el juramento: «'+QUE[root][0]+'».',en:'Answer the oath: "'+QUE[root][1]+'".'},kyShuf(opts.map(q=>({m:q[0],v:q[0],g:S.hints?G({es:q[1],en:q[2]}):''}))),v=>{if(v===null)v='';
@@ -118,7 +118,7 @@ function kxfStoneEvent(go){const en=typeof enL==='function'&&enL();const o=KXF_O
         return say([N('«'+ans+'». La piedra se parte en el aire y cae como arena violeta, lejos de ti.','"'+ans+'". The stone splits in the air and falls as violet sand, far from you.')],go)}
       const d=Math.min(Math.max(0,S.hp-1),Math.max(2,Math.round(maxHP()/6)));S.hp-=d;B.kxSt={t:0,state:'fall',word:oath.toUpperCase(),dmg:d};
       const why=v===oath?['Repetiste el juramento: -la- (no) y -a- (futuro). Hay que contestarlo con -pe.','You repeated the oath: -la- (not) and -a- (future). It has to be answered with -pe.']
-        :v===root+'yu'?['-yu son tú y otra persona. El juramento habla de ellos: se contesta con -pe.','-yu is you and one other. The oath is about them: it is answered with -pe.']
+        :v===kyAF(root,'ayu')?['-ayu son tú y otra persona. El juramento habla de ellos: se contesta con -pe.','-ayu is you and one other. The oath is about them: it is answered with -pe.']
         :['-n cuenta lo que tú hiciste. El juramento se contesta pidiendo por ellos: -pe.','-n tells what you did. The oath is answered by asking on their behalf: -pe.'];
       say([N('La piedra cae sobre ti (−'+d+').','The stone lands on you (−'+d+').'),N(why[0],why[1]),N('Era «'+ans+'».','It was "'+ans+'".')],go)},true)})}
 {const _ep=enemyPhase;enemyPhase=function(){const self=this,a=arguments;
@@ -141,13 +141,13 @@ function kxwQs(){const pick=a=>a[Math.floor(Math.random()*a.length)],sh=a=>a.sli
     return {q:{m:p[0]+' '+v[0]+'___',es:'«'+p[2][0].toUpperCase()+p[2].slice(1)+' '+v[3][i]+'.»',en:'"'+p[3][0].toUpperCase()+p[3].slice(1)+' '+v[4][i]+'."'},
       o:sh([p].concat(wrong)).map(q=>({m:'-'+q[1],v:q[1],g:S.hints?G({es:q[2],en:q[3]}):''})),a:p[1],why:['-'+p[1]+' es «'+p[2]+'».','-'+p[1]+' is "'+p[3]+'".']}};
   const oath=()=>{const o=pick(KXF_OATH),r=o[0],QUE={Ülkantu:['que canten','let them sing'],Nütramka:['que conversen','let them talk together'],Kim:['que sepan','let them know'],Wiño:['que vuelvan','let them come back'],Tukulpa:['que recuerden','let them remember'],Dungu:['que hablen','let them speak']}[r];
-    return {q:{m:'«'+r+'layay» → ___',es:'Contesta el juramento: «'+QUE[0]+'».',en:'Answer the oath: "'+QUE[1]+'".'},o:sh([[r+'pe',QUE[0],QUE[1]],[r+'layay',o[1],o[2]],[r+'yu',...{Ülkantu:['cantemos los dos','let\'s sing, the two of us'],Nütramka:['conversemos los dos','let\'s talk, the two of us'],Kim:['sepamos los dos','let us two know'],Wiño:['volvamos los dos','let\'s go back, the two of us'],Tukulpa:['recordemos los dos','let us two remember'],Dungu:['hablemos los dos','let\'s talk, the two of us']}[r]]]).map(q=>({m:q[0],v:q[0],g:S.hints?G({es:q[1],en:q[2]}):''})),a:r+'pe',
+    return {q:{m:'«'+r+'layay» → ___',es:'Contesta el juramento: «'+QUE[0]+'».',en:'Answer the oath: "'+QUE[1]+'".'},o:sh([[r+'pe',QUE[0],QUE[1]],[r+'layay',o[1],o[2]],[kyAF(r,'ayu'),...{Ülkantu:['cantemos los dos','let\'s sing, the two of us'],Nütramka:['conversemos los dos','let\'s talk, the two of us'],Kim:['sepamos los dos','let us two know'],Wiño:['volvamos los dos','let\'s go back, the two of us'],Tukulpa:['recordemos los dos','let us two remember'],Dungu:['hablemos los dos','let\'s talk, the two of us']}[r]]]).map(q=>({m:q[0],v:q[0],g:S.hints?G({es:q[1],en:q[2]}):''})),a:r+'pe',
       why:['Al juramento se le contesta con -pe: «'+r+'pe».','The oath is answered with -pe: "'+r+'pe".']}};
   const neg=()=>{const v=pick(V);return {q:{m:'Iñche ___',es:'«Yo no '+(v[0]==='amu'?'fui':'vine')+'.»',en:'"I did not '+v[2]+'."'},o:sh([[v[0]+'lan','no '+(v[0]==='amu'?'fui':'vine'),'I did not '+v[2]],[v[0]+'n',v[0]==='amu'?'fui':'vine','I '+(v[0]==='amu'?'went':'came')],[v[0]+'an',v[0]==='amu'?'iré':'vendré','I will '+v[2]]]).map(q=>({m:q[0],v:q[0],g:S.hints?G({es:q[1],en:q[2]}):''})),a:v[0]+'lan',
       why:['-la- es «no»: '+v[0]+'-la-n.','-la- is "not": '+v[0]+'-la-n.']}};
   /* Dec 16 (Brandon: more gusts, to review more): the kuku's lesson at the foot of the tower, and the future -a- */
   const cap=t=>t[0].toUpperCase()+t.slice(1);
-  const impv=()=>{const it=[['pürange','sube (tú)','climb (you)','-nge: tú solo','-nge: you alone'],['pürayu','subamos los dos','let\'s climb, the two of us','-yu: los dos','-yu: the two of you'],['püraiñ','subamos todos','let\'s all climb','-iñ: tres o más','-iñ: three or more']],a=pick(it);
+  const impv=()=>{const it=[['pürange','sube (tú)','climb (you)','-nge: tú solo','-nge: you alone'],['pürayayu','subamos los dos','let\'s climb, the two of us','-ayu: los dos','-ayu: the two of you'],['pürayaiñ','subamos todos','let\'s all climb','-aiñ: tres o más','-aiñ: three or more']],a=pick(it);
     return {q:{m:'___!',es:'«¡'+cap(a[1])+'!»',en:'"'+cap(a[2])+'!"'},o:sh(it).map(q=>({m:q[0],v:q[0],g:S.hints?G({es:q[1],en:q[2]}):''})),a:a[0],why:[a[0]+' · '+a[3]+'.',a[0]+' · '+a[4]+'.']}};
   const fut=()=>{const v=pick(V),f=v[0]==='amu'?['iré','fui','no fui','I will go','I went','I did not go']:['vendré','vine','no vine','I will come','I came','I did not come'];
     return {q:{m:'Iñche ___',es:'«Yo '+f[0]+'.»',en:'"'+f[3]+'."'},o:sh([[v[0]+'an',f[0],f[3]],[v[0]+'n',f[1],f[4]],[v[0]+'lan',f[2],f[5]]]).map(q=>({m:q[0],v:q[0],g:S.hints?G({es:q[1],en:q[2]}):''})),a:v[0]+'an',

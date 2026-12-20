@@ -8,7 +8,7 @@
    Also here (shared by the later arcs): what the last five instruments do in the song.
    ============================================================ */
 
-/* ---------- the instruments still to come: what each adds to ülkantuyu ---------- */
+/* ---------- the instruments still to come: what each adds to ülkantuayu ---------- */
 Object.assign(KY_INST.find(I=>I.k==='kaskawilla'),{es:'la kaskawilla',en:'the kaskawilla',fx:['suenan las kaskawilla: los wekufü que se escondían salen, y ninguno se cubre el turno siguiente','the kaskawilla rings: the hidden wekufü come out, and none can guard the next turn']});
 Object.assign(KY_INST.find(I=>I.k==='trompe'),{es:'el trompe',en:'the trompe',fx:['el trompe zumba bajito: sanan un poco más, y se apaga lo que quema','the trompe hums softly: you heal a little more, and what burns goes out']});
 Object.assign(KY_INST.find(I=>I.k==='küllküll'),{es:'el küllküll',en:'the küllküll',fx:['el küllküll llama: una vez por pelea, si Liwen cae, se levanta sola','the küllküll calls: once per fight, if Liwen falls, she gets up by herself']});

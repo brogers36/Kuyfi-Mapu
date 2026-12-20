@@ -32,7 +32,7 @@ function kyKomWhy(r,en){if(!(S.flags&&S.flags.ky_kom))return en?'the lof has not
 function kyPickEnd(r){const en=S.gloss==='en',h=!!S.hints,kw=kyKomWhy(r,en);
   const who={yu:en?'you and '+B.pt.name:'tú y '+B.pt.name,'iñ':en?'the whole lof':'todo el lof',mu:en?'to two others':'a otros dos'};
   const eff={yu:KY_SHORT[r][en?1:0].split(' · ').slice(1).join(' · '),'iñ':KY_KOMSHORT[r]?KY_KOMSHORT[r][en?1:0].split(' · ').slice(1).join(' · '):'—',mu:''};
-  const opts=['yu','iñ','mu'].map(e=>{const why=e==='iñ'?kw:'';return{m:r+e,g:why||(e==='mu'?(h?who.mu:''):(h?who[e]+' · ':'')+eff[e]),v:e,dis:!!why}}).concat([{m:en?'Back':'Volver',v:'x'}]);
+  const opts=['yu','iñ','mu'].map(e=>{const why=e==='iñ'?kw:'';return{m:kmWord(r,e),g:why||(e==='mu'?(h?who.mu:''):(h?who[e]+' · ':'')+eff[e]),v:e,dis:!!why}}).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:r+'___',es:'¿Quiénes lo hacen? La terminación lo dice.',en:'Who does it? The ending says.'},opts,e=>{
     if(e===null||e==='x')return kyPickCombo();
     if(e==='mu'){sfx('bad');return say([L(S.name,r+'mu!','…','…'),L(B.pt.name,'Iñchiw!','-mu les habla a otros dos («ustedes dos»). Nosotros dos: -yu.','-mu speaks to two others ("you two"). The two of us: -yu.')],()=>kyPickEnd(r))}
@@ -43,10 +43,10 @@ function kyPickEnd(r){const en=S.gloss==='en',h=!!S.hints,kw=kyKomWhy(r,en);
 function kyPickSolo(){const en=S.gloss==='en',opts=['kewa','ütrüftu','ülkantu','kintu','trawü'].map(r=>({m:KY_COMBOS[r].m,g:en?KY_COMBOS[r].en:KY_COMBOS[r].es,v:r})).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:'___',es:'Estás '+kySolo()+'. ¿Qué haces? Elige el verbo.',en:'You are alone. What do you do? Choose the verb.'},opts,r=>{if(!r||r==='x')return battleMenu();kySoloEnd(r)},true)}
 function kySoloEnd(r){const en=S.gloss==='en',h=!!S.hints;
-  const opts=['chi','yu','nge'].map(e=>({m:r+e,g:e==='chi'?((h?(en?'just you · ':'tú solo · '):'')+(KY_CHI[r]?KY_CHI[r][en?1:0]:(en?'not done alone':'no se hace solo'))):(h?(e==='yu'?(en?'you and someone':'tú y alguien'):(en?'an order to one':'una orden a uno')):''),v:e})).concat([{m:en?'Back':'Volver',v:'x'}]);
+  const opts=['chi','yu','nge'].map(e=>({m:kmWord(r,e),g:e==='chi'?((h?(en?'just you · ':'tú solo · '):'')+(KY_CHI[r]?KY_CHI[r][en?1:0]:(en?'not done alone':'no se hace solo'))):(h?(e==='yu'?(en?'you and someone':'tú y alguien'):(en?'an order to one':'una orden a uno')):''),v:e})).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:r+'___',es:'¿Quién lo hace?',en:'Who does it?'},opts,e=>{
     if(e===null||e==='x')return kyPickSolo();
-    if(e==='yu'){sfx('bad');return say([L(S.name,r+'yu!','…','…'),N('-yu es «tú y yo». Ahora no hay nadie contigo: «déjame...» es -chi.','-yu is "you and I". There is no one with you now: "let me..." is -chi.')],enemyPhase)}
+    if(e==='yu'){sfx('bad');return say([L(S.name,kmWord(r,'yu')+'!','…','…'),N('-yu es «tú y yo». Ahora no hay nadie contigo: «déjame...» es -chi.','-yu is "you and I". There is no one with you now: "let me..." is -chi.')],enemyPhase)}
     if(e==='nge'){sfx('bad');return say([L(S.name,r+'nge!','…','…'),N('-nge es una orden a otro. Lo haces tú: -chi, «déjame...».','-nge is an order to someone else. You are the one doing it: -chi, "let me...".')],enemyPhase)}
     if(KY_CHINO[r]){sfx('bad');return say([L(S.name,r+'chi?','…','…'),N(KY_CHINO[r][0],KY_CHINO[r][1])],enemyPhase)}
     kyChi(r)},true)}

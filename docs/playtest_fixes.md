@@ -224,3 +224,10 @@ Brandon: "all party members should have turns which the player can control. Each
 - Bosses (kuybossq.js): when a boss falls it flickers and a review question comes (missed items first, then Kuyfi's taught items, as in the Wiñochillkatun). Right: it falls. Wrong: it gets back 30% of its strength and the fight goes on; asked again each time it falls.
 - Victory line: wewfimi / wewfimu (/ wewfimün) pu wekufü, by party size.
 - Liwen: fütra ül allkütungeay.
+
+## Dec 19 (10)
+- Liwen walks behind the hero on every map once she has joined (src/kuyfollow.js): one step behind, same pace, takes no room, A while facing her talks to her; the Liwen who stood in the lof is the same one now walking with you.
+- ☰ menu button moved from the bottom-left corner to the left side under the HUD (17% from the top).
+- Hortative -ayu / -aiñ throughout (see docs/review.md).
+- Ifünche cave floor 3: the konew that stood in the open now closes the stairs (20,6); the three wekufü stand in front of it (20,5); the braziers' stone door moved to 19,5 so it opens the way to them. Den stairs land at 20,6.
+- Battle backdrops: every Kuyfi battle area has a painting; the ones still using Kewün's older paintings are listed in the art-prompt doc.

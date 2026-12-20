@@ -62,7 +62,7 @@ TILEX['h']={draw(c,X,Y,x,y){R(c,X+2,Y+6,12,8,'#2a2428');R(c,X+4,Y+8,8,4,'#4a4246
     if(!F.kq_hearth_ask)return say([N('Un fogón apagado: piedras negras y ceniza fría. En este lof los fuegos se apagan solos.','A dead hearth: black stones and cold ash. In this lof the fires go out by themselves.')]);
     if((F.kq_wood2||0)-(F.kq_lit||0)<=0)return say([N('Un fogón apagado. Te falta leña para encenderlo: hay atados secos en el camino, en el paso y en el monte oscuro.','A dead hearth. You need firewood to light it: there are dry bundles on the road, on the pass and in the dark forest.')]);
     F['lit:'+CUR+':'+k]=1;F.kq_lit=(F.kq_lit||0)+1;grid[ty][tx]='F';sfx('lvl');persist();
-    const ls=[L('Liwen','Üyümyu kütral!','¡Encendamos el fuego, tú y yo!','Let\'s light the fire, you and I!'),N('Apilan la leña y Liwen sopla hasta que prende. Alrededor del fogón, la nieve empieza a derretirse. Fogones encendidos: '+F.kq_lit+' de 3.','You stack the wood and Liwen blows until it catches. Around the hearth the snow starts to melt. Hearths lit: '+F.kq_lit+' of 3.')];
+    const ls=[L('Liwen','Üyümayu kütral!','¡Encendamos el fuego, tú y yo!','Let\'s light the fire, you and I!'),N('Apilan la leña y Liwen sopla hasta que prende. Alrededor del fogón, la nieve empieza a derretirse. Fogones encendidos: '+F.kq_lit+' de 3.','You stack the wood and Liwen blows until it catches. Around the hearth the snow starts to melt. Hearths lit: '+F.kq_lit+' of 3.')];
     if(F.kq_lit>=3){F.kq_hearth_done=1;persist();return gainPiwke(ls.concat([N('Los tres fogones de Wente lof arden. La gente sale de las rukas a calentarse las manos, y alguien se acuerda de una palabra que había perdido.','The three hearths of Wente lof are burning. People come out of the rukas to warm their hands, and someone remembers a word they had lost.')]))}
     say(ls)}};
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);
@@ -160,13 +160,13 @@ kyMap('kt_den',Object.assign({},KYD,{name:'Trufken ñi ruka',g:{es:'La cueva de 
   stairs:{to:'kt2',x:19,y:6},
   ents:[{id:'truf',kind:'enemy',x:8,y:4,party:['trufken'],fixed:1,boss:1,flag:'ky_truf',
     pre:[N('El fondo de la cueva es un fogón enorme y muerto. La ceniza se mueve sola: se levanta, se junta, toma forma de hombre encorvado con brasas por ojos. En cada brasa hay una palabra que alguien decía todos los días.','The bottom of the cave is one huge dead hearth. The ash moves by itself: it rises, gathers, takes the shape of a stooped man with embers for eyes. In each ember is a word someone used to say every day.'),
-      L('Liwen','Trufken! Kütral mew tripakey: nütramkayu.','¡La Ceniza! Del fuego suele salir: conversemos, tú y yo.','The Ash! It usually comes out of the fire: let\'s talk it over, you and I.')],
+      L('Liwen','Trufken! Kütral mew tripakey: nütramkayayu.','¡La Ceniza! Del fuego suele salir: conversemos, tú y yo.','The Ash! It usually comes out of the fire: let\'s talk it over, you and I.')],
     post:()=>kyTrufWon()}]}));
 WARPS.pukem.push({m:'Wente lof',es:'El lof de arriba (río arriba)',en:'The upper lof (upriver)',to:['k_wlof',2,7]},{m:'Wechun',es:'El kütral del paso',en:'The kütral on the pass',to:['k_wechun',6,9]});
 /* the secret wekufü of the arc wakes on the ledge of the pass */
 {const _sbw=sbossWake;sbossWake=function(sb){if(sb.boss!=='ftromu')return _sbw.apply(this,arguments);
   say([N('En la cornisa del paso la niebla se junta hasta hacerse cuerpo: una cara ancha y gris, sin boca, con dos ojos de agua. Donde pasa, la nieve se borra y las huellas también. Un Fütra tromü, la niebla entera.','On the ledge of the pass the fog gathers until it has a body: a broad grey face with no mouth and two eyes of water. Where it passes, the snow is erased, and the tracks too. A great tromü, the whole fog.'),
-       (typeof kyfTwOpen!=='function'||kyfTwOpen('kintu')?L('Liwen','Fütra tromü! Kintuyu: ñamkey.','¡La gran niebla! Busquémosla, tú y yo: se desaparece.','The great fog! Let\'s look for it, you and I: it vanishes.'):L('Liwen','Fütra tromü! Ñamkey.','¡La gran niebla! Se desaparece.','The great fog! It vanishes.'))],()=>startBattle(['ftromu'],{boss:1,sflag:sb.flag}))}}
+       (typeof kyfTwOpen!=='function'||kyfTwOpen('kintu')?L('Liwen','Fütra tromü! Kintuayu: ñamkey.','¡La gran niebla! Busquémosla, tú y yo: se desaparece.','The great fog! Let\'s look for it, you and I: it vanishes.'):L('Liwen','Fütra tromü! Ñamkey.','¡La gran niebla! Se desaparece.','The great fog! It vanishes.'))],()=>startBattle(['ftromu'],{boss:1,sflag:sb.flag}))}}
 {const _eb=endBattle;endBattle=function(how){if(B&&B.o&&B.o.sflag==='ky_sb2'&&how==='win'){S.gold+=60;S.items.lawen=(S.items.lawen||0)+2}return _eb.apply(this,arguments)}}   // the generic secret-wekufü reward (a piwke) follows; the fog also leaves two lawen and 60 ngülliw
 
 /* ---------- the people and their chains ---------- */
@@ -176,7 +176,7 @@ WARPS.pukem.push({m:'Wente lof',es:'El lof de arriba (río arriba)',en:'The uppe
     return say([L('Kimche papay','Kümey, weche. Welu petu ñamkey dungu.','Bien, joven. Pero todavía se pierden palabras.','Good, young one. But words are still being lost.'),
       N('«Río arriba, al este del humedal, está Wente lof, el lof de arriba. Allá los fogones se apagan solos y la gente se olvida de lo que hace todos los días: witrakey, ikey, ngürekakey. El hermano del trafkintufe fue con sal hace días y no ha vuelto.»','"Upriver, east of the wetland, is Wente lof, the upper lof. There the hearths go out by themselves and people forget what they do every day: witrakey, ikey, ngürekakey. The trader\'s brother went up with salt days ago and has not come back."'),
       L('Kimche papay','Amumu, Liwen engu. Wente lof mew.','Vayan, los dos, tú y Liwen. A Wente lof.','Go, the two of you, you and Liwen. To Wente lof.'),
-      L('Liwen','Amuyu!','¡Vamos, tú y yo!','Let\'s go, you and I!')])}
+      L('Liwen','Amuayu!','¡Vamos, tú y yo!','Let\'s go, you and I!')])}
   if(F.kq_arc2&&!F.ky_truf)return say([L('Kimche papay','Wente lof mew kütral chongkey.','En Wente lof el fuego suele apagarse.','In Wente lof the fire usually goes out.'),N('«Lo que apaga el fuego se come primero lo que la gente hace siempre. Lean las piedras, enciendan los fogones, y no entren a esa ruka sin la palabra de su lonko.»','"What puts out the fire eats first what people always do. Read the stones, light the hearths, and do not enter that ruka without its lonko\'s word."')]);
   if(F.ky_truf)return say([L('Kimche papay','Pukem mew, pire küpakey. Welu pewün ka küpakey.','En invierno suele venir la nieve. Pero la primavera también suele llegar.','In winter the snow usually comes. But spring usually comes too.')]);
   return _kk.apply(this,arguments)}}
@@ -202,12 +202,12 @@ function kqPeniTalk(){const F=S.flags;
   if(F.kq_salt)return say([L('Peñi','Chadi yenge! Wente lof mew.','¡Lleva la sal! A Wente lof.','Carry the salt! To Wente lof.'),N('«La que cocina junto al fogón grande la está esperando.»','"The woman who cooks by the big hearth is waiting for it."')]);
   if(!F['gate:k_wechun'])return say([L('Peñi','Rüpü ngelay. Tañi namun kutrani.','No hay camino. Me duele la pierna.','There is no road. My leg hurts.'),
     N('Un hombre sentado en la nieve, con un saco a medio llenar, señala el derrumbe. «Cayó anoche. Las dos losas de arriba y de abajo levantan las piedras, dicen, si les ponen algo pesado encima. Yo con esta pierna no empujo nada.»','A man sitting in the snow, with a half-filled sack, points at the slide. "It came down last night. The two slabs above and below lift the stones, they say, if something heavy is put on them. With this leg I cannot push anything."')]);
-  const opts=kyShuf(['yeyu','yenge','yemu']).map(o=>({m:'chadi '+o,v:o}));
+  const opts=kyShuf(['yeayu','yenge','yemu']).map(o=>({m:'chadi '+o,v:o}));
   say([L('Peñi','Rüpü wiñotuy! Kümey.','¡Volvió el camino! Bien.','The road is back! Good.'),N('«Yo no puedo cargar. ¿Cómo me dices «llevémosla, tú y yo»? Tú cargas, yo cojeo detrás.»','"I cannot carry. How do you tell me "let\'s carry it, you and I"? You carry, I limp along behind."')],()=>
     choose({m:'chadi ye___',es:'Llevémosla, tú y yo:',en:'Let\'s carry it, you and I:'},opts,v=>{
-      if(v!=='yeyu'){sfx('bad');return say([N(v==='yenge'?'-nge es «llévala tú». Él quería ir contigo.':'-mu les habla a otros dos.',v==='yenge'?'-nge is "you carry it". He wanted to go with you.':'-mu speaks to two others.')],kqPeniTalk)}
+      if(v!=='yeayu'){sfx('bad');return say([N(v==='yenge'?'-nge es «llévala tú». Él quería ir contigo.':'-mu les habla a otros dos.',v==='yenge'?'-nge is "you carry it". He wanted to go with you.':'-mu speaks to two others.')],kqPeniTalk)}
       F.kq_salt=1;persist();sfx('ok');
-      say([L(nm(),'Chadi yeyu!','¡Llevémosla, tú y yo!','Let\'s carry it, you and I!'),N('Te echas el saco al hombro. Pesa como una piedra. «La cocinera del fogón grande, en Wente lof», dice él, y se levanta apoyado en su palo.','You shoulder the sack. It weighs like a stone. "The cook at the big hearth, in Wente lof," he says, and gets up leaning on his stick.')])},true))}
+      say([L(nm(),'Chadi yeayu!','¡Llevémosla, tú y yo!','Let\'s carry it, you and I!'),N('Te echas el saco al hombro. Pesa como una piedra. «La cocinera del fogón grande, en Wente lof», dice él, y se levanta apoyado en su palo.','You shoulder the sack. It weighs like a stone. "The cook at the big hearth, in Wente lof," he says, and gets up leaning on his stick.')])},true))}
 /* Wente lof */
 function kqWlonkoTalk(){const F=S.flags;
   if(F.ky_truf)return say([L('Lonko','Kümey, '+nm()+'. Kütral petu üyküley.','Bien, '+nm()+'. El fuego sigue encendido.','Good, '+nm()+'. The fire is still burning.'),N('El lonko de Wente lof te saluda con la mano en el pecho.','The lonko of Wente lof greets you with his hand on his chest.')]);
@@ -217,7 +217,7 @@ function kqWlonkoTalk(){const F=S.flags;
   if(!F.kq_makun_ask){F.kq_makun_ask=1;F.kq_hearth_ask=1;persist();
     return say([L('Lonko','Mari mari. Iney eymu?','Hola. ¿Quiénes son ustedes dos?','Hello. Who are you two?'),
       N('El lonko de Wente lof te escucha con los brazos cruzados. «Esa ruka se quemó en una noche sin viento. Desde entonces los fogones se apagan solos y la gente se olvida de lo que hace todos los días. Nadie entra ahí sin mi palabra. Y mi palabra no la doy a cualquiera: mi lof tiene frío y no tiene ni un makuñ nuevo que ponerse.»','The lonko of Wente lof listens with his arms crossed. "That ruka burned on a night with no wind. Since then the hearths go out by themselves and people forget what they do every day. No one goes in there without my word. And I do not give my word to just anyone: my lof is cold and has not a single new makuñ to put on."'),
-      L('Liwen','Makuñ... ngürekafe mew amuyu.','Un makuñ... vamos donde la tejedora, tú y yo.','A makuñ... let\'s go to the weaver, you and I.')])}
+      L('Liwen','Makuñ... ngürekafe mew amuayu.','Un makuñ... vamos donde la tejedora, tú y yo.','A makuñ... let\'s go to the weaver, you and I.')])}
   say([L('Lonko','Makuñ ngelay, dungu ngelay.','Sin makuñ no hay palabra.','No makuñ, no word.'),N('«Enciendan los fogones, si quieren ayudar. Y traigan un makuñ.»','"Light the hearths, if you want to help. And bring a makuñ."')])}
 function kqWeaver2Talk(){const F=S.flags;
   if(F.kq_makun)return say([L('Ngürekafe','Ngürekalen.','Estoy tejiendo.','I am weaving.'),N('La tejedora ya empezó otro makuñ, para la niña.','The weaver has already started another makuñ, for the girl.')]);
@@ -282,5 +282,5 @@ function kyTrufWon(){sfx('lvl');S.flags.ky_truf=1;S.flags.ky_pukem2_done=1;persi
       N('Pukem terminó. Cuando quieras seguir, la papay sabia te espera en el lof de abajo: ella sabe cuándo llega la primavera.','Pukem is over. When you want to go on, the wise papay is waiting for you in the lower lof: she knows when spring is coming.')]),500)})}
 /* Liwen and the lonko of the lower lof, after the Ifünche */
 {const _lt=kyLiwenTalk;kyLiwenTalk=function(){const F=S.flags;
-  if(F.ky_ifun&&!F.ky_truf&&F.kq_arc2)return say([L('Liwen','Wente lof mew amuyu. Menoko püle, fey wente leufü.','Vamos a Wente lof, tú y yo. Por el humedal, y después río arriba.','Let\'s go to Wente lof, you and I. Through the wetland, and then upriver.'),N('«Allá los fogones se apagan solos», dice Liwen, y se arrebuja en su makuñ.','"Up there the hearths go out by themselves," says Liwen, and wraps herself tighter in her makuñ.')]);
+  if(F.ky_ifun&&!F.ky_truf&&F.kq_arc2)return say([L('Liwen','Wente lof mew amuayu. Menoko püle, fey wente leufü.','Vamos a Wente lof, tú y yo. Por el humedal, y después río arriba.','Let\'s go to Wente lof, you and I. Through the wetland, and then upriver.'),N('«Allá los fogones se apagan solos», dice Liwen, y se arrebuja en su makuñ.','"Up there the hearths go out by themselves," says Liwen, and wraps herself tighter in her makuñ.')]);
   return _lt.apply(this,arguments)}}

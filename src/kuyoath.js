@@ -67,9 +67,9 @@ function kzKallTalk(){const F=S.flags;
   if(!F.kz_kids){F.kz_kask=1;persist();
     return say([L('Kallfüray','Tañi epu pichikeche... chew müley?','Mis dos niños... ¿dónde están?','My two children... where are they?'),
       N('Una mujer joven, con un telar a medio hacer, mira hacia el río. «Hoy no fueron a la escuela de los padres. Se fueron al río a jugar. Si los ven hablando así, a gritos... Tráemelos, por favor.»','A young woman, with a loom half done, looks toward the river. "Today they did not go to the fathers\' school. They went to the river to play. If they are seen talking like that, shouting... Bring them to me, please."')])}
-  if(!F.kz_plead){const ask=()=>choose({m:'___ tami pu püñeñ.',es:'Dile: «Que tus hijos hablen.»',en:'Tell her: "Let your children speak."'},kyShuf(['Dungupe','Dungulayay','Dunguyu']).map(o=>({m:o,v:o})),v=>{if(v===null)return;
+  if(!F.kz_plead){const ask=()=>choose({m:'___ tami pu püñeñ.',es:'Dile: «Que tus hijos hablen.»',en:'Tell her: "Let your children speak."'},kyShuf(['Dungupe','Dungulayay','Dunguayu']).map(o=>({m:o,v:o})),v=>{if(v===null)return;
       if(v==='Dungulayay'){sfx('bad');return say([N('Se te hiela la boca antes de terminar la palabra. «No hablarán»: eso es justo lo que no quieres que diga.','Your mouth freezes before you finish the word. "They will not speak": that is exactly what you do not want her to say.')],ask)}
-      if(v!=='Dungupe'){sfx('bad');return say([N('Dunguyu es «hablemos, tú y yo». Es de sus hijos de quien hablas: -pe.','Dunguyu is "let\'s talk, you and I". It is her children you mean: -pe.')],ask)}
+      if(v!=='Dungupe'){sfx('bad');return say([N('Dunguayu es «hablemos, tú y yo». Es de sus hijos de quien hablas: -pe.','Dunguayu is "let\'s talk, you and I". It is her children you mean: -pe.')],ask)}
       F.kz_plead=1;persist();sfx('ok');
       say([L(S.name,'Dungupe tami pu püñeñ.','Que tus hijos hablen.','Let your children speak.'),
         N('Kallfüray te mira largo rato. Por un momento parece que sí.','Kallfüray looks at you for a long while. For a moment it seems she will.'),
@@ -82,7 +82,7 @@ function kzKallTalk(){const F=S.flags;
   return say([L('Kallfüray','Pun mew akuy. Konpaymi.','Llegó la noche. Entra.','Night has come. Come in.'),N('El sol se esconde detrás del cerro. Kallfüray te hace pasar a su ruka.','The sun sets behind the hill. Kallfüray lets you into her ruka.')],kzNight)}
 function kzKidsTalk(){const F=S.flags;if(!F.kz_kask)return say([L('Pichiche','Inche dungun! Inche ka ülkantun!','¡Yo hablo! ¡Y yo también canto!','I speak! And I sing too!'),N('Dos niños juegan en la orilla, gritándose en mapudungun, felices.','Two children play on the bank, shouting to each other in Mapudungun, happy.')]);
   const ask=()=>choose({m:'Küpa___!',es:'Llámalos a los dos: «¡vengan!»',en:'Call them both: "come!"'},kyShuf(['küpamu','küpange','küpayu']).map(o=>({m:o,v:o})),v=>{if(v===null)return;
-    if(v!=='küpamu'){sfx('bad');return say([N(v==='küpange'?'-nge le habla a uno solo, y se queda el otro.':'-yu es «tú y yo». Son ellos dos los que vienen: -mu.',v==='küpange'?'-nge speaks to just one, and the other stays.':'-yu is "you and I". It is the two of them who come: -mu.')],ask)}
+    if(v!=='küpamu'){sfx('bad');return say([N(v==='küpange'?'-nge le habla a uno solo, y se queda el otro.':'-ayu es «tú y yo». Son ellos dos los que vienen: -mu.',v==='küpange'?'-nge speaks to just one, and the other stays.':'-ayu is "you and I". It is the two of them who come: -mu.')],ask)}
     F.kz_kids=1;persist();sfx('ok');
     say([L(S.name,'Küpamu! Tami ñuke kintuenew.','¡Vengan los dos! Su mamá los busca.','Come, you two! Your mother is looking for you.'),
       L('Ayün','Ñuke? Feley!','¿Mamá? ¡Bueno!','Mom? All right!'),N('La niña chica se llama Ayün; el mayor, Antü. Corren delante de ti hasta la ruka, mojados hasta las rodillas.','The little girl is called Ayün; the older one, Antü. They run ahead of you to the ruka, wet to the knees.')],()=>loadMap('kz_lof',P.x,P.y,true))},true);

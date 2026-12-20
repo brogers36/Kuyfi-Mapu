@@ -40,7 +40,7 @@ function kyTintArt(im,a){if(!im)return im;const w=Math.max(1,Math.round(im.width
 
 /* what each of them does in the enemy phase (returns true when it acted on its own) */
 function kyEnemyAct(e,fx,fxe,hitsFx,hitP){const T=ET[e.t];
-  if(T.freeze&&B.turn>0&&B.turn%3===1&&!B.kyFrozen){B.kyFrozen=2;fx.push(e.label+' sopla escarcha sobre ustedes: por dos turnos no pueden hablar juntos (-yu).');fxe.push(e.label+' breathes frost over you: for two turns you cannot speak together (-yu).');
+  if(T.freeze&&B.turn>0&&B.turn%3===1&&!B.kyFrozen){B.kyFrozen=2;fx.push(e.label+' sopla escarcha sobre ustedes: por dos turnos no pueden hablar juntos (-ayu).');fxe.push(e.label+' breathes frost over you: for two turns you cannot speak together (-ayu).');
     hitsFx.push(()=>{spark(LW-60,100,'#c8f0ff',14);sfx('bad')});return true}
   if(T.mud&&!e.armor&&Math.random()<.35){e.armor=1;fx.push(e.label+' se revuelca en el barro helado: su costra vuelve a endurecerse.');fxe.push(e.label+' rolls in the frozen mud: its crust hardens again.');return true}
   if(T.bolt&&B.turn%2===1){hitP(e,1.5,{es:' cae como un rayo',en:' strikes like lightning'});hitsFx.push(()=>{B.flash=12;B.shake=6});return true}
@@ -57,7 +57,7 @@ function kyEnemyAct(e,fx,fxe,hitsFx,hitP){const T=ET[e.t];
     if(e.hidden){e.hidden=0;fx.push('El zorro asoma el hocico otra vez.');fxe.push('The fox pokes its snout out again.');return true}return false}
   if(T.howl&&B.turn>0&&B.turn%3===0&&B.en.length<4){const ne=mkEnemy('piretrewa');B.en.push(ne);relabel();fx.push(e.label+' aúlla y otro pire trewa sale de la ventisca.');fxe.push(e.label+' howls and another pire trewa comes out of the blizzard.');hitsFx.push(()=>sfx('enc'));return true}
   if(e.t==='ifunche'){e.kt=(e.kt||0)+1;
-    if(e.kt%3===0&&B.pt&&B.pt.hp>0&&!(e.read>0)){B.pt.mute=2;fx.push('El Ifünche se lleva la mano a la boca cosida y tira del hilo: a '+B.pt.name+' se le cierra la boca. Por dos turnos no hay -yu.');fxe.push('The Ifünche touches its sewn mouth and pulls the thread: '+B.pt.name+'\'s mouth closes. No -yu for two turns.');
+    if(e.kt%3===0&&B.pt&&B.pt.hp>0&&!(e.read>0)){B.pt.mute=2;fx.push('El Ifünche se lleva la mano a la boca cosida y tira del hilo: a '+B.pt.name+' se le cierra la boca. Por dos turnos no hay -ayu.');fxe.push('The Ifünche touches its sewn mouth and pulls the thread: '+B.pt.name+'\'s mouth closes. No -ayu for two turns.');
       hitsFx.push(()=>{sfx('bad');B.pt.hit=10});return true}
     if(e.kt%4===0&&B.last&&ROOTS[B.last.r]){B.kyGone=B.kyGone||{};B.kyGone[B.last.r]=2;fx.push('El Ifünche traga tu última palabra: '+ROOTS[B.last.r].m+' se te olvida por dos turnos.');fxe.push('The Ifünche swallows your last word: '+ROOTS[B.last.r].m+' slips your mind for two turns.');
       hitsFx.push(()=>{pop(60,30,'−'+ROOTS[B.last.r].m,'#c0b8ff');sfx('bad')});return true}
@@ -77,7 +77,7 @@ Object.assign(KY_HABIT,{trangli:{r:'küpa',pre:'Pun mew ',es:'De noche suele ven
   ifunche:{r:'küpa',pre:'Pun mew ',es:'De noche suele venir.',en:'It usually comes at night.'}});
 /* counters: the frost and the Ifünche's thread wear off */
 {const _post=kyEnemyPost;kyEnemyPost=function(){if(B.kyFrozen>0)B.kyFrozen--;if(B.pt&&B.pt.mute>0)B.pt.mute--;if(B.kyGone)for(const r in B.kyGone)if(B.kyGone[r]>0)B.kyGone[r]--;return _post.apply(this,arguments)}}
-/* frozen and mute now disable only -yu in the Iñchiw · Iñchiñ ending menu (kyYuWhy in kuyfi.js); -chi stays */
+/* frozen and mute now disable only -ayu in the Iñchiw · Iñchiñ ending menu (kyYuWhy in kuyfi.js); -chi stays */
 {const _start=kyStart;kyStart=function(){_start.apply(this,arguments);if(B){B.kyFrozen=0;B.kyGone={};B.kull=0}}}
 
 /* the thief fox gives everything back when it loses */
@@ -121,7 +121,7 @@ const KY_PAGES={
   'kp_fd2:5,8':{q:['«Umawtu-nge, pu pichikeche» les dice a tres niños: «¡Duerman!». A tres o más se les dice:','"Umawtu-nge, pu pichikeche" she tells three children: "Sleep!". To three or more you say:'],m:'umawtu___',o:['nge','mün','yu'],a:'mün'},
   'kp_fd3:2,8':{q:['«Amu-mu, epu kona» les dice a dos jóvenes: «¡Vayan, ustedes dos!». ¿Está bien?','"Amu-mu, epu kona" she tells two young men: "Go, you two!". Is it right?'],m:'amu___',o:['mu','mün','nge'],a:'mu'},
   'kp_fd4:14,8':{q:['«Ülkantu-mu» quería decirle a su amiga: «¡cantemos, tú y yo!». Pero -mu habla de otros dos. Debía decir:','"Ülkantu-mu" she wanted to tell her friend: "let\'s sing, you and I!". But -mu speaks of two others. She should have said:'],m:'ülkantu___',o:['yu','mu','iñ']  ,a:'yu'},
-  'kp_fd5:15,8':{q:['«Küpa-iñ» le dice a su cheche, los dos solos: «vengamos». Si son dos, no es -iñ. Es:','"Küpa-iñ" she tells her cheche, just the two of them: "let\'s come". If there are two, it is not -iñ. It is:'],m:'küpa___',o:['iñ','yu','chi'],a:'yu'}};
+  'kp_fd5:15,8':{q:['«Küpa-iñ» le dice a su cheche, los dos solos: «vengamos». Si son dos, no es -aiñ. Es:','"Küpa-iñ" she tells her cheche, just the two of them: "let\'s come". If there are two, it is not -aiñ. It is:'],m:'küpa___',o:['iñ','yu','chi'],a:'yu'}};
 function kyPage(x,y){const pg=KY_PAGES[CUR+':'+x+','+y];if(!pg)return;const en=S.gloss==='en';
   say([N('Una hoja arrancada de una chillka, pisoteada. Es la letra de tu kuku. Una palabra tiene la terminación cambiada.','A page torn from a chillka, trampled. It is your kuku\'s handwriting. One word has its ending swapped.'),N(pg.q[0],pg.q[1])],()=>
     choose({m:pg.m,es:'La terminación que iba aquí:',en:'The ending that belongs here:'},kyShuf(pg.o).map(o=>({m:'-'+o,v:o})),v=>{
@@ -223,15 +223,15 @@ function kyShepherdTalk(){const F=S.flags;
   const n=F.ky_sheep||0;F.ky_sheep_ask=1;persist();
   if(n>=3){F.ky_q_sheep=1;S.gear.makun=1;persist();sfx('lvl');return say([L('Kamañ','Chaltu may! Küla ufisa!','¡Gracias! ¡Las tres ovejas!','Thank you! All three sheep!'),
     N('Las tres ovejas vuelven solas al corral detrás de ti. El pastor habla con la tejedora, y esa noche te entregan un makuñ grueso, tejido con su lana (defensa +2).','The three sheep follow you back into the pen. The shepherd speaks with the weaver, and that night they give you a thick makuñ woven from their wool (defense +2).')])}
-  say([L('Kamañ','Ñamüy küla ufisa. Kintuyu?','Se perdieron tres ovejas. ¿Las buscamos, tú y yo?','Three sheep are lost. Shall we look for them, you and I?'),
+  say([L('Kamañ','Ñamüy küla ufisa. Kintuayu?','Se perdieron tres ovejas. ¿Las buscamos, tú y yo?','Three sheep are lost. Shall we look for them, you and I?'),
     N('«Se asustaron con la escarcha y se desparramaron: una se metió al monte nevado, otra bajó al humedal helado y otra subió a la loma. Si las encuentras, háblales: ellas entienden.» Llevas '+n+' de 3.','"The frost scared them and they scattered: one went into the snowy forest, one down to the frozen wetland and one up the hill. If you find them, speak to them: they understand." You have '+n+' of 3.')])}
 function kySheepTalk(e){const F=S.flags;if(!F.ky_sheep_ask)return say([L('Ufisa','Mee...','Bee...','Baa...')]);
-  const opts=kyShuf(['wüñotrekayu','wüñotrekange','wüñotrekamu']).map(o=>({m:o,v:o}));
+  const opts=kyShuf(['wüñotrekayayu','wüñotrekange','wüñotrekamu']).map(o=>({m:o,v:o}));
   say([N('Una oveja tiembla entre los árboles. Liwen te mira: «Dile que volvamos, los dos: tú y ella.»','A sheep shivers among the trees. Liwen looks at you: "Tell it that we go back, the two of you: you and it."')],()=>
     choose({m:'wüñotreka___',es:'Volvamos, tú y yo:',en:'Let\'s go back, you and I:'},opts,v=>{
-      if(v!=='wüñotrekayu'){sfx('bad');return say([N(v==='wüñotrekange'?'Eso es una orden: la oveja se asusta más.':'-mu les habla a otros dos. La oveja no entiende.',v==='wüñotrekange'?'That is an order: the sheep is more frightened.':'-mu speaks to two others. The sheep does not understand.')])}
+      if(v!=='wüñotrekayayu'){sfx('bad');return say([N(v==='wüñotrekange'?'Eso es una orden: la oveja se asusta más.':'-mu les habla a otros dos. La oveja no entiende.',v==='wüñotrekange'?'That is an order: the sheep is more frightened.':'-mu speaks to two others. The sheep does not understand.')])}
       F.ky_sheep=(F.ky_sheep||0)+1;persist();sfx('ok');ents.splice(ents.indexOf(e),1);
-      say([L(nm(),'Wüñotrekayu!','¡Volvamos, tú y yo!','Let\'s go back, you and I!'),N('La oveja se te pega a las piernas y echa a andar hacia el lof. Llevas '+F.ky_sheep+' de 3.','The sheep presses against your legs and sets off toward the lof. You have '+F.ky_sheep+' of 3.')])},true))}
+      say([L(nm(),'Wüñotrekayayu!','¡Volvamos, tú y yo!','Let\'s go back, you and I!'),N('La oveja se te pega a las piernas y echa a andar hacia el lof. Llevas '+F.ky_sheep+' de 3.','The sheep presses against your legs and sets off toward the lof. You have '+F.ky_sheep+' of 3.')])},true))}
 {const _at=animalTalk;animalTalk=function(e){if(e&&e.talk)return e.talk(e);return _at.apply(this,arguments)}}
 function kyTraderTalk(){if(!S.flags.liwen)return say([L('Trafkintufe','Mari mari.','Hola.','Hello.'),N('Un hombre con un fardo de cosas para cambiar espera junto al camino.','A man with a bundle of things to trade waits by the road.')]);shop('pukem')}
 function kyPalinTalk(){if(S.flags.liwen)return palinTalk();say([L('Palife','Palituaiñ?','¿Jugamos palín?','Shall we play palin?'),N('El palife te mira de arriba abajo. «Cuando seas del lof», dice.','The palife looks you up and down. "When you are one of the lof," he says.')])}
@@ -244,7 +244,7 @@ function kyFoyeChest(){if(S.flags.ky_foye_have||S.flags.ky_q_foye)return say([N(
   S.flags.ky_foye_have=1;persist();sfx('pick');say([L('','Foye','Cortas una rama de foye para la lawentuchefe.','You cut a branch of foye for the herbalist.')])}
 /* the Fiura of the snow forest: she only shows herself once the herbalist has told you about her */
 const KY_FIURA_PRE=[N('Entre los árboles hay una mujer pequeña y chueca, de pelo enredado hasta el suelo, que se peina con un peine de cristal. Se da vuelta y sonríe con dientes verdes: ¡la Fiura!','Among the trees is a small, crooked woman with tangled hair down to the ground, combing it with a crystal comb. She turns and smiles with green teeth: the Fiura!'),
-  L('Liwen','Neyentukilnge! Trawüyu!','¡No respires su aliento! ¡Juntémonos!','Do not breathe her breath! Let\'s stand together!')];
+  L('Liwen','Neyentukilnge! Trawüayu!','¡No respires su aliento! ¡Juntémonos!','Do not breathe her breath! Let\'s stand together!')];
 function kyFiuraWon(){S.flags.ky_fiura=1;S.gold+=40;persist();sfx('lvl');
   say([N('La Fiura chilla, se tapa la boca con las dos manos y se pierde monte adentro, hacia el sur, lejos del lof.','The Fiura shrieks, covers her mouth with both hands and vanishes into the forest, southward, far from the lof.'),
     N('Deja caer su peine de cristal. Al tocarlo se deshace en meli mari (40) ngülliw.','She drops her crystal comb. When you touch it, it falls apart into meli mari (40) ngülliw.')])}

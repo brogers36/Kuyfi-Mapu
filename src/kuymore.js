@@ -81,7 +81,7 @@ function kqWenteTalk(){const F=S.flags,lien=kqIsLien(),W='Papay Wentelao';
       N('«Lo llevé al mar, para escucharlo donde a ella le gustaba sentarse, y a la vuelta se me cayó. En el camino del mar, entre los árboles de abajo, al fondo.»','"I took it to the sea, to listen to it where she liked to sit, and on the way back I dropped it. On the sea road, among the trees at the bottom, at the far end."')]))}
   // the tape is back: it plays with the endings eaten, and you put them back
   const G=[{m:'Kuyfi mew, ruka mew mapudungu___.',es:'«Antes, en la casa, (nosotros) hablábamos mapudungun.»',en:'"Long ago, at home, we used to speak Mapudungun."',o:['kefuiñ','kefun','kefuymi'],a:'kefuiñ',
-      bad:{kefun:['-n es «yo». La voz habla de toda la familia: nosotros, -iñ.','-n is "I". The voice is speaking of the whole family: we, -iñ.'],kefuymi:['-ymi es «tú». La voz habla de toda la familia: nosotros, -iñ.','-ymi is "you". The voice is speaking of the whole family: we, -iñ.']}},
+      bad:{kefun:['-n es «yo». La voz habla de toda la familia: nosotros, -aiñ.','-n is "I". The voice is speaking of the whole family: we, -aiñ.'],kefuymi:['-ymi es «tú». La voz habla de toda la familia: nosotros, -aiñ.','-ymi is "you". The voice is speaking of the whole family: we, -aiñ.']}},
     {m:'Tañi pu püñeñ, mapudungu___!',es:'«¡Hijos míos, hablen mapudungun!» (a todos)',en:'"My children, speak Mapudungun!" (to all of them)',o:['mün','nge','mu'],a:'mün',
       bad:{nge:['-nge es a uno solo. Les habla a todos sus hijos: -mün.','-nge is to one. She is speaking to all her children: -mün.'],mu:['-mu es a dos. Les habla a todos sus hijos: -mün.','-mu is to two. She is speaking to all her children: -mün.']}},
     {m:'Mapudungun ñam___.',es:'«El mapudungun no se va a perder.»',en:'"Mapudungun will not be lost."',o:['layay','ay','küley'],a:'layay',
@@ -124,7 +124,7 @@ MAPS.kp_lof.ents.push({id:'kq_wente',kind:'npc',look:'wentelao',fem:1,x:6,y:11,d
    CARMEN LIENKURA (Dec 16, Brandon): in Pukem's lof, in the old time. She came to kuyfi looking for the one who made this
    game, whom she has never met. Her first words are hers, in Mapudungun only, untranslated (as Brandon wrote them); the
    mini quest after is translated. She sends her chillka to the frozen lake, because everyone says his eyes are like the
-   lafken; the ice answers «Pewayu», and you tell her who will see whom: -yu, the two of them. They meet in the third game.
+   lafken; the ice answers «Pewayu», and you tell her who will see whom: -ayu, the two of them. They meet in the third game.
    ============================================================ */
 function kqCarmenTalk(){const F=S.flags,C='Carmen Lienkura';
   if(F.kq_carm_done)return say([L(C,'Pewayu.','Nos vamos a ver, los dos.','We two will see each other.'),N('Carmen mira hacia el lago, sonriendo, con la chillka de vuelta en la mano: «En el próximo juego. Puedo esperar.»','Carmen looks toward the lake, smiling, her letter back in her hand: "In the next game. I can wait."')]);
@@ -143,8 +143,8 @@ function kqCarmenTalk(){const F=S.flags,C='Carmen Lienkura';
   say([L(C,'Chumley? Chem pi?','¿Y? ¿Qué dijo?','Well? What did it say?'),N('Le cuentas lo que viste escrito en la escarcha: «Pewayu».','You tell her what you saw written in the frost: "Pewayu".'),
     N('«Pewayu... ¿Quiénes se van a ver? Dímelo bien, que el corazón no me deja pensar.»','"Pewayu... Who is going to see whom? Tell me properly, my heart won\'t let me think."')],()=>{
     const ask=()=>choose({m:'pe-w-a-yu',es:'¿Quiénes se van a ver?',en:'Who is going to see whom?'},kyShuf([
-        {m:'-yu: los dos, él y tú',v:'yu'},{m:'-iñ: todos nosotros',v:'in'},{m:'-ymi: solo tú',v:'ymi'}]),v=>{if(v===null)return;
-      if(v!=='yu'){sfx('bad');return say([N(v==='in'?'-iñ es «nosotros», tres o más. Aquí la terminación es -yu: nosotros dos.':'-ymi es «tú». Aquí la terminación es -yu: nosotros dos.',v==='in'?'-iñ is "we", three or more. Here the ending is -yu: the two of us.':'-ymi is "you". Here the ending is -yu: the two of us.')],ask)}
+        {m:'-ayu: los dos, él y tú',v:'yu'},{m:'-aiñ: todos nosotros',v:'in'},{m:'-ymi: solo tú',v:'ymi'}]),v=>{if(v===null)return;
+      if(v!=='yu'){sfx('bad');return say([N(v==='in'?'-aiñ es «nosotros», tres o más. Aquí la terminación es -ayu: nosotros dos.':'-ymi es «tú». Aquí la terminación es -ayu: nosotros dos.',v==='in'?'-aiñ is "we", three or more. Here the ending is -ayu: the two of us.':'-ymi is "you". Here the ending is -ayu: the two of us.')],ask)}
       sfx('lvl');F.kq_carm_done=1;S.gold+=30;S.items.lawen=(S.items.lawen||0)+1;persist();
       say([L(C,'Pewayu! Epu, iñchiu!','¡Nos vamos a ver! ¡Los dos!','We will see each other! The two of us!'),
         N('Carmen se tapa la cara con las manos y se ríe. «Y abajo decía algo más chico, ¿no? "En el próximo juego". Entonces lo voy a esperar.»','Carmen covers her face with her hands and laughs. "And underneath it said something smaller, didn\'t it? \'In the next game.\' Then I will wait for him."'),
@@ -276,13 +276,13 @@ kyMap('k_lil',Object.assign({},KYOUT,{name:'Lil',g:{es:'El acantilado: dos piedr
   ents:[{kind:'enemy',x:4,y:6,party:['trangli','llufken']},{kind:'enemy',x:12,y:2,party:['kuruf','kilkil','kilkil']}]}));
 /* the people of the past */
 function kqHuntTalk(){const F=S.flags;
-  if(F.kq_hunt_done)return say([L('Kona','Inayu!','¡Sigámoslo!','Let\'s follow it!'),N('El cazador afila una lanza corta. «El zorro ya no vuelve. Y si vuelve, lo seguimos los dos.»','The hunter sharpens a short spear. "The fox does not come back. And if it does, we follow it, you and I."')]);
-  if(F.kq_den){const opts=kyShuf(['inayu','inange','inamu']).map(o=>({m:o,v:o}));
+  if(F.kq_hunt_done)return say([L('Kona','Inayayu!','¡Sigámoslo!','Let\'s follow it!'),N('El cazador afila una lanza corta. «El zorro ya no vuelve. Y si vuelve, lo seguimos los dos.»','The hunter sharpens a short spear. "The fox does not come back. And if it does, we follow it, you and I."')]);
+  if(F.kq_den){const opts=kyShuf(['inayayu','inange','inamu']).map(o=>({m:o,v:o}));
     return say([L('Kona','Ngürü ñi lolo! Kümey.','¡La cueva del zorro! Bien.','The fox\'s den! Good.'),N('«Ahora sé dónde vive. Si vuelve por las ovejas, lo seguiremos. ¿Cómo me dices «sigámoslo, tú y yo»?»','"Now I know where it lives. If it comes back for the sheep, we will follow it. How do you tell me "let\'s follow it, you and I"?"')],()=>
       choose({m:'ina___',es:'Sigámoslo, tú y yo:',en:'Let\'s follow it, you and I:'},opts,v=>{
-        if(v!=='inayu'){sfx('bad');return say([N(v==='inange'?'-nge es una orden a otro: «síguelo tú».':'-mu les habla a otros dos.',v==='inange'?'-nge is an order to someone else: "you follow it".':'-mu speaks to two others.')],kqHuntTalk)}
+        if(v!=='inayayu'){sfx('bad');return say([N(v==='inange'?'-nge es una orden a otro: «síguelo tú».':'-mu les habla a otros dos.',v==='inange'?'-nge is an order to someone else: "you follow it".':'-mu speaks to two others.')],kqHuntTalk)}
         F.kq_hunt_done=1;S.gold+=20;persist();sfx('lvl');
-        say([L(nm(),'Inayu!','¡Sigámoslo, tú y yo!','Let\'s follow it, you and I!'),N('El cazador asiente y te da epu mari (20) ngülliw. «Con las huellas que leíste, el lof come este invierno.»','The hunter nods and gives you epu mari (20) ngülliw. "With the tracks you read, the lof eats this winter."')])},true))}
+        say([L(nm(),'Inayayu!','¡Sigámoslo, tú y yo!','Let\'s follow it, you and I!'),N('El cazador asiente y te da epu mari (20) ngülliw. «Con las huellas que leíste, el lof come este invierno.»','The hunter nods and gives you epu mari (20) ngülliw. "With the tracks you read, the lof eats this winter."')])},true))}
   if(!F.liwen)return say([L('Kona','Wütreley.','Hace frío.','It is cold.')]);
   F.kq_track_ask=1;persist();
   say([L('Kona','Kiñe ngürü weñekey ufisa.','Un zorro anda robando ovejas.','A fox is stealing sheep.'),
@@ -290,13 +290,13 @@ function kqHuntTalk(){const F=S.flags;
 function kqWdauTalk(){const F=S.flags;
   if(F.kq_dye_done)return say([L('Pichi domo','Kelü, chod, kolü!','¡Rojo, amarillo, morado!','Red, yellow, purple!'),N('La hija de la tejedora tiñe lana en tres ollas y canta los colores.','The weaver\'s daughter dyes wool in three pots and sings the colours.')]);
   if(!F.liwen)return say([L('Pichi domo','Mari mari.','Hola.','Hello.')]);
-  if(kqDyeCount()<3){const opts=kyShuf(['kintuyu','kintunge','kintumu']).map(o=>({m:o,v:o}));
+  if(kqDyeCount()<3){const opts=kyShuf(['kintuayu','kintunge','kintumu']).map(o=>({m:o,v:o}));
     if(F.kq_dye_ask)return say([L('Pichi domo','Küla kolü duamün.','Necesito tres colores.','I need three colours.'),N('Relfün (rojo) en el humedal; michay (amarillo) en la llanura; külon (morado) en el monte nevado. Llevas '+kqDyeCount()+' de 3.','Relfün (red) in the wetland; michay (yellow) on the plain; külon (purple) in the snow forest. You have '+kqDyeCount()+' of 3.')]);
     return say([L('Pichi domo','Ngürekafe ñi ñawe iñche. Küla kolü duamün.','Soy la hija de la tejedora. Necesito tres colores.','I am the weaver\'s daughter. I need three colours.'),
       N('«Mi madre teje y yo tiño. Pero en pukem las plantas de teñir se esconden: la raíz de relfün (rojo) en el humedal, la corteza de michay (amarillo) en la llanura del sur, los frutos de külon (morado) en el monte nevado. ¿Las buscamos, tú y yo?»','"My mother weaves and I dye. But in pukem the dye plants hide: relfün root (red) in the wetland, michay bark (yellow) on the southern plain, külon berries (purple) in the snow forest. Shall we look for them, you and I?"')],()=>
       choose({m:'kintu___',es:'Busquémoslas, tú y yo:',en:'Let\'s look for them, you and I:'},opts,v=>{
-        if(v!=='kintuyu'){sfx('bad');return say([N(v==='kintunge'?'-nge es una orden: «búscalas tú». Ella quería ir contigo.':'-mu les habla a otros dos.',v==='kintunge'?'-nge is an order: "you look for them". She wanted to go with you.':'-mu speaks to two others.')],kqWdauTalk)}
-        F.kq_dye_ask=1;persist();sfx('ok');say([L(nm(),'Kintuyu!','¡Busquémoslas, tú y yo!','Let\'s look for them, you and I!'),N('«Yo busco por el lof. Tú por fuera. Relfün, michay, külon.»','"I will look around the lof. You outside. Relfün, michay, külon."')])},true))}
+        if(v!=='kintuayu'){sfx('bad');return say([N(v==='kintunge'?'-nge es una orden: «búscalas tú». Ella quería ir contigo.':'-mu les habla a otros dos.',v==='kintunge'?'-nge is an order: "you look for them". She wanted to go with you.':'-mu speaks to two others.')],kqWdauTalk)}
+        F.kq_dye_ask=1;persist();sfx('ok');say([L(nm(),'Kintuayu!','¡Busquémoslas, tú y yo!','Let\'s look for them, you and I!'),N('«Yo busco por el lof. Tú por fuera. Relfün, michay, külon.»','"I will look around the lof. You outside. Relfün, michay, külon."')])},true))}
   F.kq_dye_done=1;S.gold+=20;persist();
   gainPiwke([L('Pichi domo','Kelü, chod, kolü! Chaltu may.','¡Rojo, amarillo, morado! Gracias.','Red, yellow, purple! Thank you.'),N('Pone las tres ollas al fuego. Esa noche te da epu mari (20) ngülliw y una lana roja atada en un nudo: dentro hay algo que brilla.','She sets the three pots on the fire. That night she gives you epu mari (20) ngülliw and a red wool tied in a knot: inside is something that shines.')])}
 function kqKonaTalk(){const F=S.flags;
@@ -304,12 +304,12 @@ function kqKonaTalk(){const F=S.flags;
   if(!F.liwen)return kyKonaTalk();
   if((F.kq_wood||0)<3){F.kq_wood_ask=1;persist();return say([L('Weche','Mamüll yelen. Kelluen?','Llevo leña. ¿Me ayudas?','I am carrying firewood. Will you help me?'),
     N('«En pukem las rukas comen leña como los perros comen carne. Hay atados secos en el monte, en la loma y en la llanura. Tráeme tres.» Llevas '+(F.kq_wood||0)+' de 3.','"In pukem the rukas eat firewood like dogs eat meat. There are dry bundles in the forest, on the hill and on the plain. Bring me three." You have '+(F.kq_wood||0)+' of 3.')])}
-  const opts=kyShuf(['yeyu','yenge','yemu']).map(o=>({m:o,v:o}));
+  const opts=kyShuf(['yeayu','yenge','yemu']).map(o=>({m:o,v:o}));
   say([L('Weche','Küla mamüll! Kümey.','¡Tres atados! Bien.','Three bundles! Good.'),N('«Pesan. ¿Cómo me dices «llevémoslos, tú y yo»?»','"They are heavy. How do you tell me "let\'s carry them, you and I"?"')],()=>
     choose({m:'ye___',es:'Llevémoslos, tú y yo:',en:'Let\'s carry them, you and I:'},opts,v=>{
-      if(v!=='yeyu'){sfx('bad');return say([N(v==='yenge'?'-nge es «llévalos tú». Él se queda mirando.':'-mu les habla a otros dos.',v==='yenge'?'-nge is "you carry them". He just stares.':'-mu speaks to two others.')],kqKonaTalk)}
+      if(v!=='yeayu'){sfx('bad');return say([N(v==='yenge'?'-nge es «llévalos tú». Él se queda mirando.':'-mu les habla a otros dos.',v==='yenge'?'-nge is "you carry them". He just stares.':'-mu speaks to two others.')],kqKonaTalk)}
       F.kq_wood_done=1;S.gold+=30;persist();sfx('lvl');
-      say([L(nm(),'Yeyu!','¡Llevémoslos, tú y yo!','Let\'s carry them, you and I!'),N('Reparten la leña entre las rukas. Al final el kona te da küla mari (30) ngülliw de su parte.','You share the firewood out among the rukas. At the end the kona gives you küla mari (30) ngülliw from his share.')])},true))}
+      say([L(nm(),'Yeayu!','¡Llevémoslos, tú y yo!','Let\'s carry them, you and I!'),N('Reparten la leña entre las rukas. Al final el kona te da küla mari (30) ngülliw de su parte.','You share the firewood out among the rukas. At the end the kona gives you küla mari (30) ngülliw from his share.')])},true))}
 function kqGirlTalk(){const F=S.flags;
   if(F.kq_hid_done)return say([L('Pichi domo','Ellkawaiñ!','¡Escondámonos todos!','Let\'s all hide!'),N('La niña corre detrás de sus dos hermanos alrededor de las rukas.','The girl runs after her two brothers around the rukas.')]);
   if(!F.liwen)return say([L('Pichi domo','Iney eymi?','¿Quién eres?','Who are you?')]);
@@ -325,14 +325,14 @@ function kqHid2Talk(){const F=S.flags;
       say([L(nm(),'Tripamu!','¡Salgan, los dos!','Come out, you two!'),N('Salen rodando y gritando. Te dejan epu mari (20) ngülliw que encontraron escondidos.','They come out tumbling and shouting. They leave you epu mari (20) ngülliw they found while hiding.')],
         ()=>{const e=ents.find(x=>x.id==='ky_hid2');if(e){e.fixed=0;e.path=[[e.x,e.y],[20,1],[12,1]]}})},true))}
 function kqGranTalk(){const F=S.flags;
-  if(F.kq_gran_done)return say([L('Papay','Ülkantuiñ!','¡Cantemos todos!','Let\'s all sing!'),N('La anciana hila y canta, y media ruka canta con ella.','The old woman spins and sings, and half the ruka sings with her.')]);
+  if(F.kq_gran_done)return say([L('Papay','Ülkantuaiñ!','¡Cantemos todos!','Let\'s all sing!'),N('La anciana hila y canta, y media ruka canta con ella.','The old woman spins and sings, and half the ruka sings with her.')]);
   if(!F.ky_kom)return kyGrandmaTalk();
-  const opts=kyShuf(['ülkantuiñ','ülkantuyu','ülkantumün']).map(o=>({m:o,v:o}));
+  const opts=kyShuf(['ülkantuaiñ','ülkantuayu','ülkantumün']).map(o=>({m:o,v:o}));
   say([L('Papay','Füwkülen... ülkantuaiñ?','Estoy hilando... ¿cantamos?','I am spinning... shall we sing?'),N('«Esta canción es de todos. Dilo bien: «cantemos, todos nosotros».»','"This song belongs to everyone. Say it right: "let\'s sing, all of us"."')],()=>
     choose({m:'ülkantu___',es:'Cantemos, todos nosotros:',en:'Let\'s sing, all of us:'},opts,v=>{
-      if(v!=='ülkantuiñ'){sfx('bad');return say([N(v==='ülkantuyu'?'-yu somos dos. Aquí canta todo el lof.':'-mün es una orden a otros. Tú también cantas.',v==='ülkantuyu'?'-yu is two of us. Here the whole lof sings.':'-mün is an order to others. You sing too.')],kqGranTalk)}
+      if(v!=='ülkantuaiñ'){sfx('bad');return say([N(v==='ülkantuayu'?'-ayu somos dos. Aquí canta todo el lof.':'-mün es una orden a otros. Tú también cantas.',v==='ülkantuayu'?'-ayu is two of us. Here the whole lof sings.':'-mün is an order to others. You sing too.')],kqGranTalk)}
       F.kq_gran_done=1;persist();
-      gainPiwke([L(nm(),'Ülkantuiñ!','¡Cantemos todos!','Let\'s all sing!'),N('La anciana canta la canción de tu kuku, entera, y todos la siguen. Al final te pone en la mano algo rojo que guardaba en el huso.','The old woman sings your kuku\'s song, whole, and everyone follows. At the end she puts in your hand something red she kept in the spindle.')])},true))}
+      gainPiwke([L(nm(),'Ülkantuaiñ!','¡Cantemos todos!','Let\'s all sing!'),N('La anciana canta la canción de tu kuku, entera, y todos la siguen. Al final te pone en la mano algo rojo que guardaba en el huso.','The old woman sings your kuku\'s song, whole, and everyone follows. At the end she puts in your hand something red she kept in the spindle.')])},true))}
 function kqLonkoTalk(){const F=S.flags;
   if(F.kimke&&!F.kq_lonko_ask&&!F.kq_lonko_done){F.kq_lonko_ask=1;persist();
     return say([L('Lonko','Weche, pu palife mew amunge.','Joven, ve donde los palife.','Young one, go to the palin players.'),N('«Diles de mi parte, a todos: ¡jueguen palín! El lof está triste y el palín alegra. Palitu... y tú sabrás cómo termina.»','"Tell them from me, all of them: play palin! The lof is sad and palin cheers it. Palitu... and you will know how it ends."')])}
@@ -342,7 +342,7 @@ function kqPalinTalk(){const F=S.flags;
   if(F.kq_lonko_ask&&!F.kq_lonko_done){const opts=kyShuf(['palitumün','palitumu','palituyu']).map(o=>({m:o,v:o}));
     return say([L('Palife','Lonko chem pi?','¿Qué dice el lonko?','What does the lonko say?'),N('Los palife, cinco o seis, dejan los wiño y te miran. El lonko les manda, a todos: ¡jueguen palín!','The palin players, five or six of them, put down their wiño and look at you. The lonko tells them, all of them: play palin!')],()=>
       choose({m:'palitu___',es:'¡Jueguen palín! (a todos):',en:'Play palin! (to all):'},opts,v=>{
-        if(v!=='palitumün'){sfx('bad');return say([N(v==='palitumu'?'-mu es a dos. Son cinco o seis.':'-yu es «tú y yo». Es una orden del lonko a ellos.',v==='palitumu'?'-mu is to two. There are five or six.':'-yu is "you and I". It is the lonko\'s order to them.')],kqPalinTalk)}
+        if(v!=='palitumün'){sfx('bad');return say([N(v==='palitumu'?'-mu es a dos. Son cinco o seis.':'-ayu es «tú y yo». Es una orden del lonko a ellos.',v==='palitumu'?'-mu is to two. There are five or six.':'-ayu is "you and I". It is the lonko\'s order to them.')],kqPalinTalk)}
         F.kq_lonko_done=1;S.gold+=25;persist();sfx('lvl');
         say([L(nm(),'Palitumün!','¡Jueguen palín!','Play palin!'),N('Gritan, agarran los wiño y salen a la cancha. El palife mayor te da epu mari kechu (25) ngülliw «por traer la palabra del lonko».','They shout, grab their wiño and run onto the field. The eldest palife gives you epu mari kechu (25) ngülliw "for bringing the lonko\'s word".')])},true))}
   kyPalinTalk()}

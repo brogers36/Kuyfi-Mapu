@@ -7,8 +7,8 @@
                Six roots now do damage: amutu- (the blow), and with their old effects lef- (runs off when weak),
                trana- (falls, loses its turn), trafo- (breaks a crust, and hits harder for it), wüñotreka- (steps back),
                and the new kutrantu- (gets sick: a little damage that grows each round, and it hits weaker).
-    Trawün    teamwork (Brandon: "I meant teamwork -yu and attacks"): a verb you do with the others, then the ending,
-               which says who does it: -nge asks Liwen alone (free) · -yu the two of you (1 newen) · -iñ all of you:
+    Trawün    teamwork (Brandon: "I meant teamwork -ayu and attacks"): a verb you do with the others, then the ending,
+               which says who does it: -nge asks Liwen alone (free) · -ayu the two of you (1 newen) · -aiñ all of you:
                the three of you when Nawel is there (2 newen), or the lof once per fight. -mu and -n are the traps,
                and a wrong ending loses the round.
      Newen     the strikes (wiño, kürüf, lawentun) and what the player has won: -pe the weather (with Kewün's rain, snow,
@@ -37,7 +37,7 @@ function kcTop(){const en=S.gloss==='en',pt=kmPt(),F=S.flags||{};B.cursor=null;B
   if(B.lanBoon)o.push({m:'Epu wiño!',g:en?'Gift of the lof: a double wiño strike, no newen needed (this round only)':'Regalo del lof: doble golpe de wiño, sin gastar newen (solo esta ronda)',v:'ww'});
   if(typeof kyWpBoss==='function'&&kyWpBoss()){const w=kyWpOpt(en);o.push(Object.assign(w,{m:'Wewpin',g:w.dis?w.g:(en?'answer the boss in words: its guard drops two rounds · +1 newen':'contéstale al jefe con palabras: se le cae la guardia dos rondas · +1 newen')}))}
   o.push({m:'Dungun',g:en?'an order to the wekufü: -nge · -mu · -mün · ★ the ones that hurt':'una orden al wekufü: -nge · -mu · -mün · ★ las que dañan',v:'d'});
-  if(pt)o.push({m:'Trawün',g:kmPtWhy(en)||(en?'together: -nge '+B.pt.name+' alone · -yu you and I · -iñ all of us':'juntos: -nge '+B.pt.name+' sola · -yu tú y yo · -iñ todos nosotros'),v:'tw',dis:!!kmPtWhy(en)});
+  if(pt)o.push({m:'Trawün',g:kmPtWhy(en)||(en?'together: -nge '+B.pt.name+' alone · -ayu you and I · -aiñ all of us':'juntos: -nge '+B.pt.name+' sola · -ayu tú y yo · -aiñ todos nosotros'),v:'tw',dis:!!kmPtWhy(en)});
   if(pt&&kmNw())o.push({m:'Nawel · Pengenge',g:en?'his voice: double on those that hide, and brings them out':'su voz: el doble a los que se esconden, y los saca',v:'nw'});
   const nw=kcNewenOpts(en).filter(x=>!x.dis);
   o.push({m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:(en?'strikes and powers: ':'golpes y poderes: ')+kcNewenOpts(en).map(x=>x.m.split(' ·')[0]).join(', '),v:'s'});
@@ -117,10 +117,10 @@ function kcTeachKutran(){const F=S.flags;if(!F||F.kc_kutr||!kmPt())return false;
   return true}
 
 /* ---------- Trawün: the verb, then who does it ---------- */
-const KC_TW={kewa:{ok:{yu:2,'iñ':3},no:['mu','n'],es:'pelear · -yu: un golpe grande a uno · -iñ: un golpe enorme',en:'fight · -yu: a heavy blow on one · -iñ: an enormous blow'},
-  'ütrüftu':{ok:{nge:0,yu:1,'iñ':2},no:['mu'],es:'tirar piedras · -nge: ella tira (gratis) · -yu: más fuerte · baja a los que vuelan',en:'throw stones · -nge: she throws (free) · -yu: harder · brings flyers down'},
+const KC_TW={kewa:{ok:{yu:2,'iñ':3},no:['mu','n'],es:'pelear · -ayu: un golpe grande a uno · -aiñ: un golpe enorme',en:'fight · -ayu: a heavy blow on one · -aiñ: an enormous blow'},
+  'ütrüftu':{ok:{nge:0,yu:1,'iñ':2},no:['mu'],es:'tirar piedras · -nge: ella tira (gratis) · -ayu: más fuerte · baja a los que vuelan',en:'throw stones · -nge: she throws (free) · -ayu: harder · brings flyers down'},
   'wirarü':{ok:{yu:1,'iñ':2},no:['mu','n'],es:'gritar · a todos: daño y miedo',en:'shout · at all of them: damage and fear'},
-  'ülkantu':{ok:{nge:0,yu:1,'iñ':2},no:['mu'],es:'cantar · -nge: ella canta para uno (gratis) · -yu: sanan los dos',en:'sing · -nge: she sings for one (free) · -yu: you both heal'},
+  'ülkantu':{ok:{nge:0,yu:1,'iñ':2},no:['mu'],es:'cantar · -nge: ella canta para uno (gratis) · -ayu: sanan los dos',en:'sing · -nge: she sings for one (free) · -ayu: you both heal'},
   'trawü':{ok:{yu:1,'iñ':2},no:['mu','n'],es:'juntarse · se reparten los golpes',en:'come together · you share the blows'},
   'kintu':{ok:{yu:1,'iñ':2},no:['mu','n'],es:'buscar · encuentran a los escondidos y sus puntos débiles',en:'look for · you find the hidden and their weak points'},
   'awkantu':{ok:{yu:1,'iñ':2},no:['mu','n'],es:'jugar · hacen ruido: algunos pierden el turno',en:'play · you make noise: some lose their turn'},
@@ -134,7 +134,7 @@ function kcTeam(){const en=S.gloss==='en';
 function kcEnd(r){const en=S.gloss==='en',h=!!S.hints,V=KC_TW[r],pt=B.pt,inn=kcIn(r);
   const ends=Object.keys(V.ok).concat(V.no),opts=kyShuf(ends).map(e=>{let g=h?KC_PER[e][en?1:0].replace('ella',pt.name).replace('she',pt.name):'';
       /* Dec 18 playtest: no cost tag on any ending (only the right ones had one, so it gave the answer away) */
-      return{m:r+e,g,v:e,dis:(e==='iñ'&&!!inn.dis)||!!(B.kyOnlyEnd&&e!==B.kyOnlyEnd)}}).concat([{m:en?'Back':'Volver',v:'x'}]);
+      return{m:kmWord(r,e),g,v:e,dis:(e==='iñ'&&!!inn.dis)||!!(B.kyOnlyEnd&&e!==B.kyOnlyEnd)}}).concat([{m:en?'Back':'Volver',v:'x'}]);
   choose({m:r+'___',es:'¿Quién lo hace? La terminación lo dice. (Hacerlo juntos cuesta newen.)',en:'Who does it? The ending says. (Doing it together costs newen.)'},opts,e=>{
     if(!e||e==='x')return kcTeam();
     const right=(e in V.ok)&&(e!=='iñ'||inn.ok);
@@ -142,23 +142,23 @@ function kcEnd(r){const en=S.gloss==='en',h=!!S.hints,V=KC_TW[r],pt=B.pt,inn=kcI
     if(typeof kyfRepNote==='function')kyfRepNote(r);
     const cost=e==='iñ'?(inn.three?V.ok['iñ']:0):V.ok[e],need=r==='ülkantu'?kmPtWhy(en,1):kmPtWhy(en);
     if(need){sfx('bad');return say([N(need+'.',need+'.')],()=>kcEnd(r))}
-    if((S.sp||0)<cost){sfx('bad');return say([N('Para '+r+e+' necesitas '+cost+' newen.','For '+r+e+' you need '+cost+' newen.')],()=>kcEnd(r))}
+    if((S.sp||0)<cost){sfx('bad');return say([N('Para '+kmWord(r,e)+' necesitas '+cost+' newen.','For '+kmWord(r,e)+' you need '+cost+' newen.')],()=>kcEnd(r))}
     if(e==='nge')return r==='ütrüftu'?kmThrow(0):kmSing();
     if(e==='yu')return r==='ütrüftu'?kmThrow(1):kyCombo(r);
     if(inn.three)return kcAll(r);
     return kyKom(r)},true)}
-function kcWrong(r,e){const pt=B.pt,nm=pt.name,w=r+e;sfx('bad');let why;
-  if(e==='mu')why=['-mu les habla a otros dos («ustedes dos»): es una orden. Para hacerlo con '+nm+': -yu, «tú y yo».','-mu speaks to two others ("you two"): it is an order. To do it with '+nm+': -yu, "you and I".'];
-  else if(e==='n')why=['-n es «yo», tú solo. Para hacerlo con '+nm+': -yu.','-n is "I", you alone. To do it with '+nm+': -yu.'];
-  else if(e==='nge')why=[w+' es una orden: '+nm+' lo haría sola, y tú no. Para hacerlo juntos: -yu.',w+' is an order: '+nm+' would do it alone, without you. To do it together: -yu.'];
-  else if(e==='iñ')why=['-iñ es «todos nosotros», tres o más. Ahora son dos, tú y '+nm+': -yu.','-iñ is "all of us", three or more. Right now you are two, you and '+nm+': -yu.'];
+function kcWrong(r,e){const pt=B.pt,nm=pt.name,w=kmWord(r,e);sfx('bad');let why;
+  if(e==='mu')why=['-mu les habla a otros dos («ustedes dos»): es una orden. Para hacerlo con '+nm+': -ayu, «tú y yo».','-mu speaks to two others ("you two"): it is an order. To do it with '+nm+': -ayu, "you and I".'];
+  else if(e==='n')why=['-n es «yo», tú solo. Para hacerlo con '+nm+': -ayu.','-n is "I", you alone. To do it with '+nm+': -ayu.'];
+  else if(e==='nge')why=[w+' es una orden: '+nm+' lo haría sola, y tú no. Para hacerlo juntos: -ayu.',w+' is an order: '+nm+' would do it alone, without you. To do it together: -ayu.'];
+  else if(e==='iñ')why=['-aiñ es «todos nosotros», tres o más. Ahora son dos, tú y '+nm+': -ayu.','-aiñ is "all of us", three or more. Right now you are two, you and '+nm+': -ayu.'];
   else why=['Esa terminación no sirve aquí.','That ending does not work here.'];
   const ls=[L(S.name,w+'!','…','…'),N(nm+' te mira sin entender. '+why[0]+' Se te va la ronda.',nm+' looks at you, puzzled. '+why[1]+' The round slips by.')];
   if(B.o.kytut){ls[1]=N(why[0]+' Prueba otra vez.',why[1]+' Try again.');return say(ls,()=>kcEnd(r))}
   say(ls,enemyPhase)}
-/* -iñ with Nawel there: the three of you */
+/* -aiñ with Nawel there: the three of you */
 function kcAll(r){const pt=B.pt,al=aliveE(),c=KY_COMBOS[r],fx=[],fxe=[];B.ptUsed=1;B.nwUsed=1;B.turnOf='both';kmCost(2);
-  const head=L(S.name+' · '+pt.name+' · Nawel',r+'iñ!',(c.hes||'').replace(', tú y yo!',', los tres!'),'Let\'s '+c.en+', the three of us!');
+  const head=L(S.name+' · '+pt.name+' · Nawel',kmWord(r,'iñ')+'!',(c.hes||'').replace(', tú y yo!',', los tres!'),'Let\'s '+c.en+', the three of us!');
   head.fx=()=>{sfx('lvl');B.flash=12;B.heroA=16;B.shake=6;spark(LW-50,105,'#ffe890',22)};
   const hitAll=mult=>{for(const e of al){const air=ET[e.t].fly&&e.gr<=0;kyHit(e,Math.max(1,Math.round((atk()+rnd(3))*mult*(air?.7:1))),fx,fxe)}};
   if(r==='kewa')return kyPickTarget(tg=>{fx.push('Los tres caen juntos sobre '+tg.label+'.');fxe.push('The three of you fall on '+tg.label+' together.');kyHit(tg,Math.round((atk()+rnd(4)+2)*2.3),fx,fxe);const eff=N(fx.join('\n'),fxe.join('\n'));eff.fx=kyHitFx;kyAfterHits([head,eff])});
@@ -213,8 +213,8 @@ kyTutStep=function(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,e
   if(!T.a){T.a=1;B.kyOnly='kc_tw';B.kyOnlyVerb='kewa';B.kyOnlyEnd='yu';S.sp=Math.max(S.sp||0,1);S.flags.kc_kutr=1;if(!S.roots.includes('kutrantu'))S.roots.push('kutrantu');return say([
     lw('Epu wekufü!','¡Dos wekufü!','Two wekufü!'),
     N('Peleas como siempre: «Dungun» para darles órdenes. Pero ahora no estás '+kySolo()+': en «Trawün» está lo que hacen juntos.','You fight as always: «Dungun» to give them orders. But you are not alone now: «Trawün» holds what you do together.'),
-    N('En «Trawün» eliges un verbo y después la terminación, que dice quién lo hace: -yu es «tú y yo». Juntos pegan fuerte, y cuesta 1 newen (kewa-, 2).','In «Trawün» you choose a verb, then the ending, which says who does it: -yu is "you and I". Together you hit hard, and it costs 1 newen (kewa-, 2).'),
-    lw('Kewayu!','¡Peleemos, tú y yo! «Trawün», «kewa-», y después -yu.','Let\'s fight, you and I! «Trawün», «kewa-», then -yu.')],kcTop),true}
+    N('En «Trawün» eliges un verbo y después la terminación, que dice quién lo hace: -ayu es «tú y yo». Juntos pegan fuerte, y cuesta 1 newen (kewa-, 2).','In «Trawün» you choose a verb, then the ending, which says who does it: -ayu is "you and I". Together you hit hard, and it costs 1 newen (kewa-, 2).'),
+    lw('Kewayayu!','¡Peleemos, tú y yo! «Trawün», «kewa-», y después -ayu.','Let\'s fight, you and I! «Trawün», «kewa-», then -ayu.')],kcTop),true}
   if(T.a&&!T.b&&B.turn>=1){T.b=1;B.kyOnly=null;B.kyOnlyVerb=null;B.kyOnlyEnd=null;return say([
     lw('Fentren kümey!','¡Muy bien!','Very good!'),
     N('Las órdenes bien dichas cargan newen; lo que hacen juntos lo gasta. En «Dungun», las órdenes con ★ dañan: amutu-, lef-, trana-, trafo-, wüñotreka- y kutrantu-, «enfermarse», que es nueva.','Orders said right charge newen; what you do together spends it. In «Dungun», the orders marked ★ do damage: amutu-, lef-, trana-, trafo-, wüñotreka- and kutrantu-, "get sick", which is new.'),
@@ -224,7 +224,7 @@ kyTutStep=function(){const T=B.kyt||(B.kyt={});const lw=(m,es,en)=>L('Liwen',m,e
 kyHelp=function(){const pt=B.pt?B.pt.name:'Liwen';
   say([N('Cada ronda dices una sola palabra.','Each round you say a single word.'),
     N('«Dungun»: órdenes a los wekufü, como siempre. La terminación dice a cuántos les hablas: -nge a uno, -mu a dos, -mün a tres o más. Bien dicha, ganas 1 newen. Las raíces con ★ dañan, y cada una hace además lo suyo.','«Dungun»: orders to the wekufü, as always. The ending says how many you speak to: -nge to one, -mu to two, -mün to three or more. Said right, you gain 1 newen. The roots marked ★ do damage, and each also does its own thing.'),
-    N('«Trawün»: lo que hacen juntos. Eliges el verbo y después quién lo hace: -nge, '+pt+' sola (gratis); -yu, '+pt+' y tú (1 newen; kewa-, 2); -iñ, todos: los tres cuando está Nawel (2 newen; kewa-, 3), o el lof una vez por pelea. -mu y -n no sirven aquí: se pierde la ronda.','«Trawün»: what you do together. You choose the verb, then who does it: -nge, '+pt+' alone (free); -yu, '+pt+' and you (1 newen; kewa-, 2); -iñ, all of you: the three of you when Nawel is there (2 newen; kewa-, 3), or the lof once per fight. -mu and -n do not work here: the round is lost.'),
+    N('«Trawün»: lo que hacen juntos. Eliges el verbo y después quién lo hace: -nge, '+pt+' sola (gratis); -ayu, '+pt+' y tú (1 newen; kewa-, 2); -aiñ, todos: los tres cuando está Nawel (2 newen; kewa-, 3), o el lof una vez por pelea. -mu y -n no sirven aquí: se pierde la ronda.','«Trawün»: what you do together. You choose the verb, then who does it: -nge, '+pt+' alone (free); -ayu, '+pt+' and you (1 newen; kewa-, 2); -aiñ, all of you: the three of you when Nawel is there (2 newen; kewa-, 3), or the lof once per fight. -mu and -n do not work here: the round is lost.'),
     N('Los wekufü grandes se acostumbran: la misma raíz tres turnos seguidos les duele menos. Cambia de palabra, o haz otra cosa un turno, y vuelve a doler.','The big wekufü get used to it: the same root three turns in a row hurts them less. Change words, or do something else for a turn, and it hurts again.'),
     N('«Newen»: los golpes de newen y los poderes que vas ganando: «-pe · Mütrümün», los llamados (con -pe pides que algo pase: llamas al clima, y golpea a todos); -a-, las promesas; -ke- y -le-, Kimün.','«Newen»: the newen strikes and the powers you win along the way: «-pe · Mütrümün», the calls (with -pe you ask that something happen: you call the weather, and it strikes all); -a-, the promises; -ke- and -le-, Kimün.')],kcTop)};
 

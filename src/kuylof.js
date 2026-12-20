@@ -6,7 +6,7 @@
      - every villager has a line for each season (a short Mapudungun line, with what they are doing now), and their
        bubbles follow the season;
      - a villager whose winter errand is still open keeps the errand (the line of the season comes once it is done),
-       except Liwen's lof's child, whose -yu game no longer needs snow: he plays with a ball of wool.
+       except Liwen's lof's child, whose -ayu game no longer needs snow: he plays with a ball of wool.
    ============================================================ */
 const kySeason=()=>{const F=S&&S.flags;if(!F)return null;return F.ky_rimu?'rimu':F.ky_walung?'walung':F.ky_pewun?'pewun':null};
 /* the look of the Pukem maps in each season (called from the spring hook in src/kuypewun.js) */
@@ -24,10 +24,10 @@ const KYLOF={
   pewun:['Wütrelay!','¡Ya no hace frío!','It is not cold any more!','Corta coligües para un cerco nuevo. «La leña del invierno se junta con tiempo.»','He is cutting colihue canes for a new fence. "Winter firewood is gathered ahead of time."'],
   walung:['Fentren antü!','¡Cuánto sol!','So much sun!','Apila leña seca contra la ruka. «Con el monte seco, ahora es cuando.»','He stacks dry firewood against the ruka. "With the forest dry, now is the time."'],
   rimu:['Pukem küpayay.','Va a venir el invierno.','Winter will come.','La ruka ya tiene leña hasta el techo. «Esta vez el frío no nos pilla.»','The ruka has firewood up to the roof. "This time the cold will not catch us."']},
- ky_child:{who:'Pichi che',bub:{pewun:['Mawüny!','Awkantuyu!'],walung:['Antüy!','Awkantuyu!'],rimu:['Rimü!','Awkantuyu!']},
-  pewun:['Awkantuyu!','¡Juguemos, tú y yo!','Let\'s play, you and I!','Salta en los charcos y te salpica entero.','He jumps in the puddles and splashes you all over.'],
-  walung:['Awkantuyu!','¡Juguemos, tú y yo!','Let\'s play, you and I!','Corre detrás de las gallinas entre el trigo.','He chases the hens through the wheat.'],
-  rimu:['Awkantuyu!','¡Juguemos, tú y yo!','Let\'s play, you and I!','Te tira una hoja seca y se ríe.','He throws a dry leaf at you and laughs.']},
+ ky_child:{who:'Pichi che',bub:{pewun:['Mawüny!','Awkantuayu!'],walung:['Antüy!','Awkantuayu!'],rimu:['Rimü!','Awkantuayu!']},
+  pewun:['Awkantuayu!','¡Juguemos, tú y yo!','Let\'s play, you and I!','Salta en los charcos y te salpica entero.','He jumps in the puddles and splashes you all over.'],
+  walung:['Awkantuayu!','¡Juguemos, tú y yo!','Let\'s play, you and I!','Corre detrás de las gallinas entre el trigo.','He chases the hens through the wheat.'],
+  rimu:['Awkantuayu!','¡Juguemos, tú y yo!','Let\'s play, you and I!','Te tira una hoja seca y se ríe.','He throws a dry leaf at you and laughs.']},
  ky_child2:{who:'Pichi domo',open:F=>!F.kq_hid_done,
   pewun:['Rayen!','¡Una flor!','A flower!','Te muestra una flor amarilla. «La encontré detrás de las rukas de arriba.»','She shows you a yellow flower. "I found it behind the rukas up the hill."'],
   walung:['Fentren kachilla!','¡Cuánto trigo!','So much wheat!','«El trigo es más alto que yo. Ahí sí que no me encuentran.»','"The wheat is taller than me. In there nobody finds me."'],
@@ -153,13 +153,13 @@ const KYLOF={
   walung:['Küme antü.','Buen día.','A good day.','Toma mate afuera, al sol.','He drinks mate outside, in the sun.'],
   rimu:['Rimü küpay.','Llegó el otoño.','Autumn has come.','«Antes, en este lof, el fuego nunca se apagaba. Y ahora tampoco.»','"In the old days the fire never went out in this lof. And now it does not either."']}};
 
-/* Liwen's lof's child: his -yu game no longer needs snow */
-function kyChildSeason(){const opts=kyShuf(['awkantuyu','awkantumu','awkantunge']).map(o=>({m:o,v:o}));
+/* Liwen's lof's child: his -ayu game no longer needs snow */
+function kyChildSeason(){const opts=kyShuf(['awkantuayu','awkantumu','awkantunge']).map(o=>({m:o,v:o}));
   say([L('Pichi che','Awkantu...?','¿Jugamos...?','Shall we play...?'),N('El niño te mira con una pelota de lana en la mano. ¿Cómo le dices «juguemos, tú y yo»?','The child looks at you, a ball of wool in his hand. How do you say "let\'s play, you and I"?')],()=>
     choose({m:'awkantu___',es:'Juguemos, tú y yo:',en:'Let\'s play, you and I:'},opts,v=>{if(v===null)return;
-      if(v!=='awkantuyu'){sfx('bad');return say([N(v==='awkantumu'?'-mu les habla a otros dos. El niño mira a su alrededor buscando a quién le hablas.':'-nge es una orden a otro. El niño se cruza de brazos: «¿Y tú no juegas?»',v==='awkantumu'?'-mu speaks to two others. The child looks around for whoever you are talking to.':'-nge is an order to someone else. The child crosses his arms: "And you don\'t play?"')],kyChildSeason)}
+      if(v!=='awkantuayu'){sfx('bad');return say([N(v==='awkantumu'?'-mu les habla a otros dos. El niño mira a su alrededor buscando a quién le hablas.':'-nge es una orden a otro. El niño se cruza de brazos: «¿Y tú no juegas?»',v==='awkantumu'?'-mu speaks to two others. The child looks around for whoever you are talking to.':'-nge is an order to someone else. The child crosses his arms: "And you don\'t play?"')],kyChildSeason)}
       S.flags.ky_q_child=1;S.gold+=20;persist();sfx('lvl');
-      say([L(S.name,'Awkantuyu!','¡Juguemos, tú y yo!','Let\'s play, you and I!'),praise(),N('El niño te tira la pelota y sale corriendo. Te ganaste 20 de plata por jugar con él.','The child throws you the ball and runs off. You earn 20 silver for playing with him.')])},true))}
+      say([L(S.name,'Awkantuayu!','¡Juguemos, tú y yo!','Let\'s play, you and I!'),praise(),N('El niño te tira la pelota y sale corriendo. Te ganaste 20 de plata por jugar con él.','The child throws you the ball and runs off. You earn 20 silver for playing with him.')])},true))}
 
 /* the hook: on every map load, the villagers of the Pukem lofs speak for the season */
 {const _lm=loadMap;loadMap=function(){const r=_lm.apply(this,arguments);const s=kySeason();

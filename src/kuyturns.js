@@ -3,7 +3,7 @@
    player can control. Each party member should have a different arsenal that somewhat can overlap with the other players'.")
    This reverses the Dec 13 "one word a round". Brandon's choices (Dec 18):
    - A round: the hero, then Liwen (or the kuku), then Nawel when he is there, then the wekufü. A joint word (Trawün: -nge,
-     -yu, -iñ) uses the turn of everyone in it.
+     -ayu, -aiñ) uses the turn of everyone in it.
    - Arsenals (each member has a lane; they overlap in a few roots and in the items):
        Hero:  Dungun (every root, ★ the damaging ones), -kil-, Trawün, Newen (Wiño, Kürüf, Lawentun...), Wewpin, items, Lef
        Liwen: Ütrüftun (her stone, ×2 on fliers), Dungun (amutu-, kutrantu-), Ülkantun (her song, heals), -pe · Mütrümün,
@@ -104,7 +104,7 @@ function ktKukuMenu(){const en=S.gloss==='en';B.actor='pt';B.turnOf='pt';B.curso
 
 /* ---------- ? : the turns and the lanes ---------- */
 {const _h=kyHelp;kyHelp=function(){if(!ktOn())return _h.apply(this,arguments);const pt=B.pt.name,nw=typeof kyNw==='function'&&kyNw(),back=()=>battleMenu();
-  const ls=[N('Cada uno tiene su turno: primero tú, después '+pt+(nw?', después Nawel':'')+', y al final los wekufü. Lo que hacen juntos (Trawün: -nge, -yu, -iñ) usa el turno de todos los que lo dicen.','Each of you has a turn: first you, then '+pt+(nw?', then Nawel':'')+', and the wekufü last. What you do together (Trawün: -nge, -yu, -iñ) uses the turn of everyone who says it.')];
+  const ls=[N('Cada uno tiene su turno: primero tú, después '+pt+(nw?', después Nawel':'')+', y al final los wekufü. Lo que hacen juntos (Trawün: -nge, -ayu, -aiñ) usa el turno de todos los que lo dicen.','Each of you has a turn: first you, then '+pt+(nw?', then Nawel':'')+', and the wekufü last. What you do together (Trawün: -nge, -ayu, -aiñ) uses the turn of everyone who says it.')];
   if(B.kuku)ls.push(N('La kuku canta: te cura, y tú sigues delante de ella. Nada la alcanza.','The kuku sings: she heals you, and you keep standing in front of her. Nothing reaches her.'));
   else{ls.push(N('Tú: «Dungun» con todas las raíces (★ las que dañan) y -kil-, «Trawün», «Newen» (Wiño, Kürüf, Lawentun), «Wewpin», «Chemkün», «Lef».','You: «Dungun» with every root (★ the ones that hurt) and -kil-, «Trawün», «Newen» (Wiño, Kürüf, Lawentun), «Wewpin», «Chemkün», «Lef».'));
     ls.push(N(pt+': «Ütrüftun» (su piedra, el doble a los que vuelan), «Dungun» con amutu- y kutrantu-, «Ülkantun» (su canto, cura), «-pe · Mütrümün» (los llamados: el clima), «Kimün» (-ke-, -le-).',pt+': «Ütrüftun» (her stone, double on those that fly), «Dungun» with amutu- and kutrantu-, «Ülkantun» (her song, heals), «-pe · Mütrümün» (the calls: the weather), «Kimün» (-ke-, -le-).'))}
