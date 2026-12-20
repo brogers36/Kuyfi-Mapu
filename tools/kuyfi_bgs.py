@@ -10,6 +10,7 @@ BGS=BGS+[k for k in ['bg_tw_crown_head','bg_tw_crown_head_attack','bg_tw_crown_h
 BGS=BGS+[k for k in ['bg_ed_'+p+'_'+h for p in ('lof','kelf') for h in ('morning','noon','evening')] if os.path.exists(os.path.join(ROOT,'art','kuyfi',k+'.png'))]   # Dec 17: the time eddy, by place and hour
 BGS=BGS+[k for k in ['bg_metro','bg_metro_ruin'] if os.path.exists(os.path.join(ROOT,'art','kuyfi',k+'.png'))]   # Dec 15: the metro's own, when Gemini's come back
 BGS=BGS+[k for k in ['bg_isl'] if os.path.exists(os.path.join(ROOT,'art','kuyfi',k+'.png'))]   # Dec 18: the open sea for the island creature (src/kuyisland.js)
+BGS=BGS+sorted(f[:-4] for f in os.listdir(os.path.join(ROOT,'art','kuyfi')) if f.startswith('bg_k_') and f.endswith('.png'))   # Dec 19: Kuyfi's own backdrops for the places that still fought in front of Kewün's (src/kuybgk.js)
 out={}
 def load(k):
     im=Image.open(os.path.join(ROOT,'art','kuyfi',k+'.png')).convert('RGB')
