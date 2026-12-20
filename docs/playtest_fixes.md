@@ -259,3 +259,16 @@ Brandon: "all party members should have turns which the player can control. Each
 
 ## Dec 19 (15): the lof's animals
 - Brandon's four Gemini sheets (art/kuyfi/an_ofisa, an_waka, an_kawellu, an_dog) cut by tools/kuyfi_animals.py into src/kuyanimdata.js; src/kuyanim.js draws them at 2x: walk in four directions, look round, graze; the dog sits and wags. The ox is now the brown working ox everywhere a 'waka' stood.
+
+## Dec 20: the caves, redrawn (Brandon: "restructure them so they all look unique… bigger… more puzzles"; "in the order the player visits them")
+- All 17 floors have their own plan now (30-32 wide, 15-20 tall; they were all the same 22 x 11 room): tools/kuyfi_cave_floors.py holds the plans,
+  tools/kuyfi_caves.py plays each one before it is written (no traps, every door closes something, the miniboss cannot be walked around,
+  every chest opens, keys and jars cannot be wasted into a dead end) and writes src/kuycavedata.js; src/kuycaves.js builds the maps.
+- Each cave has its own thing, its own rock and its own floor: Ifünche ice; Trufken ash over embers (step on every tile of a patch once);
+  Mangiñ a lever that drains and floods; Koylatufe arches with a word and a meaning, one of each set lying; Lüpümfe flames and jars of water;
+  Fitruñ smoke and vents; Llalliñ threads; Awkiñ echo stones (touch the meanings in the opposite order).
+- What each floor taught is still there (same braziers, talking stones, konew, signs, chests), in new places. The eight dens have their own shapes.
+- Wandering wekufü keep off the puzzle tiles. Saves from before start each cave's doors closed again (flag kc_v1); a save standing where
+  there is rock now comes in at the floor's entrance.
+- No new Mapudungun sentences: the arches and echo stones use words from the lofs' nemülwe lists (NEMW) with their glosses.
+- Tests: work/cvmech.js, cvmech2.js (each mechanic in the real game), cvverify.js (every floor against its plan: entrances, landings, chests, konew, stones).
