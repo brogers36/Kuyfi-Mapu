@@ -103,7 +103,7 @@ Object.assign(KY_WP,{
 
 /* Dec 18 (Brandon): some Wentemapu wekufü were drawn looking left, away from the heroes. Their art is mirrored once,
    in every table it lives in, so they face the party in battle (and keep one facing on the map) */
-const KY_MIRROR=['ed_counter','ed_late','ed_aeon'];   // Dec 19 (checked in battle, both art sizes): ed_aeon added; ed_circle, ed_stop and ed_morning taken out, their art already faces the party and the mirror turned them away
+const KY_MIRROR=['ed_counter','ed_aeon'];   // Dec 19 (2): ed_late taken out, Brandon saw it still facing away: its art already faces the party   // Dec 19 (checked in battle, both art sizes): ed_aeon added; ed_circle, ed_stop and ed_morning taken out, their art already faces the party and the mirror turned them away
 {const _gf=gemFlush;gemFlush=function(){if(typeof GEMI!=='undefined')for(const tb of ['en','mp','mm','idl','rz','ch']){const T=GEMI[tb];if(!T)continue;
     for(const t of KY_MIRROR){const s=T[t];if(!s)continue;const mir=im=>{if(im&&im._mir&&im._src)im=im._src;   // Dec 19: redrawn from the original each flush (a phone can blank a kept canvas)
         if(!im||im._mir||!(im.width||im.naturalWidth))return im;const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,[cv,c]=mk(w,h);

@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='13fe7c6-202612191848';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='0d7742b-202612191934';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -7090,12 +7090,18 @@ function victory(){
   S.xp+=xp;S.gold+=gold;
   const wn=(B.o.boss||B.o.final||B.o.chain)?'win':'winS';const after=SONGS[wn];after.after=()=>mapSong();playSong(wn);
   const NGN={lafken:'Ngen-lafken',mawida:'Ngen-mawida',pewen:'Ngen-pewen',kuruf:'Ngen-kürüf',lelfun:'Ngen-lelfün'};
-  const ls=[(B.ngenA&&B.ngenA.kind==='final')?N('¡Los cinco ngen del mapu responden a la vez! Mar, monte, pewen, viento y pampa descargan su newen, uno tras otro... y Ti Fütra Ngoymatulfe se quiebra en mil pedazos que la luz deshace.','The five ngen of the land answer as one! Sea, forest, pewen, wind and plain unleash their newen, one after another... and Ti Fütra Ngoymatulfe shatters into a thousand pieces that the light unmakes.'):B.o.chain==='llufu'?N('El ül se cierra como una marea mansa: el Millalobo se aquieta y su furia se apaga en el fondo del mar.','The ül closes like a gentle tide: the Millalobo grows calm and his fury dies away at the bottom of the sea.'):(B.defA&&B.defA.D&&B.defA.D.v)?N('Bajo el newen de '+NGN[B.defA.D.v]+', el wekufü se quiebra y se deshace, y la luz se lleva lo que queda. La tierra respira de nuevo.','Under the newen of '+NGN[B.defA.D.v]+', the wekufü cracks and comes apart, and the light carries away what is left. The land breathes again.'):(B.ngenA&&B.ngenA.v)?N('¡'+NGN[B.ngenA.v]+' despierta y descarga su newen sobre el wekufü: el maligno estalla en mil pedazos que la luz deshace! La tierra respira de nuevo.',NGN[B.ngenA.v]+' awakens and unleashes its newen upon the wekufü: the evil one shatters into a thousand pieces that the light unmakes! The land breathes again.'):(B.en.some(e=>e.t==='epunamun'))?N('El Epunamun baja sus dos lanzas y asiente con las dos caras: la prueba terminó, y la pasaste.','The Epunamun lowers his two spears and nods with both faces: the trial is over, and you have passed it.'):(B.en.some(e=>e.t==='llawfen'))?N('Tu sombra deja de pelear. No huye ni se deshace: se queda quieta, mirándote con tus propios ojos.','Your shadow stops fighting. It does not flee or break apart: it stands still, looking at you with your own eyes.'):N('¡Los wekufü se van!','The wekufü are gone!'),L('','+'+numW(gold)+' ngülliw','Ganas '+numP(gold)+' ngülliw y '+numP(xp)+' de kimün.','You gain '+numP(gold)+' ngülliw and '+numP(xp)+' kimün.')];
+  const ls=[(B.ngenA&&B.ngenA.kind==='final')?N('¡Los cinco ngen del mapu responden a la vez! Mar, monte, pewen, viento y pampa descargan su newen, uno tras otro... y Ti Fütra Ngoymatulfe se quiebra en mil pedazos que la luz deshace.','The five ngen of the land answer as one! Sea, forest, pewen, wind and plain unleash their newen, one after another... and Ti Fütra Ngoymatulfe shatters into a thousand pieces that the light unmakes.'):B.o.chain==='llufu'?N('El ül se cierra como una marea mansa: el Millalobo se aquieta y su furia se apaga en el fondo del mar.','The ül closes like a gentle tide: the Millalobo grows calm and his fury dies away at the bottom of the sea.'):(B.defA&&B.defA.D&&B.defA.D.v)?N('Bajo el newen de '+NGN[B.defA.D.v]+', el wekufü se quiebra y se deshace, y la luz se lleva lo que queda. La tierra respira de nuevo.','Under the newen of '+NGN[B.defA.D.v]+', the wekufü cracks and comes apart, and the light carries away what is left. The land breathes again.'):(B.ngenA&&B.ngenA.v)?N('¡'+NGN[B.ngenA.v]+' despierta y descarga su newen sobre el wekufü: el maligno estalla en mil pedazos que la luz deshace! La tierra respira de nuevo.',NGN[B.ngenA.v]+' awakens and unleashes its newen upon the wekufü: the evil one shatters into a thousand pieces that the light unmakes! The land breathes again.'):(B.en.some(e=>e.t==='epunamun'))?N('El Epunamun baja sus dos lanzas y asiente con las dos caras: la prueba terminó, y la pasaste.','The Epunamun lowers his two spears and nods with both faces: the trial is over, and you have passed it.'):(B.en.some(e=>e.t==='llawfen'))?N('Tu sombra deja de pelear. No huye ni se deshace: se queda quieta, mirándote con tus propios ojos.','Your shadow stops fighting. It does not flee or break apart: it stands still, looking at you with your own eyes.'):kyWewfi(),L('','+'+numW(gold)+' ngülliw','Ganas '+numP(gold)+' ngülliw y '+numP(xp)+' de kimün.','You gain '+numP(gold)+' ngülliw and '+numP(xp)+' kimün.')];
   if(B.ngenA&&B.ngenA.kind==='final'&&S.flags.epu_won)ls.push(N('Y al final, entre los ngen, el Epunamun: sus dos caras arden en rojo y sus lanzas disparan el último fuego contra el olvido.','And last, among the ngen, the Epunamun: both his faces burn red and his spears fire the last blaze against the forgetting.'));
   while(S.xp>=xpNeed()){S.xp-=xpNeed();S.lvl++;S.baseMax+=HPQ;S.hp+=HPQ;S.baseAtk+=1;if(S.lvl%2===0||S.hm)S.baseDef+=1;
     const l=L('','Doy kimün! Akuymi kimün nivel '+S.lvl+'. Llowfimi ka piwke ka doy newentuymi.','¡Más conocimiento! Llegas a kimün '+S.lvl+': ganas un corazón y más fuerza.','More knowledge! You reach kimün '+S.lvl+': you gain a heart and more strength.');l.fx=()=>sfx('lvl');ls.push(l)}
   say(ls,()=>endBattle('win'));
 }
+/* Dec 19 (Brandon): «¡Los wekufü se van!» is now said in Mapudungun, to the whole party: wewfimi (you alone), wewfimu (you two),
+   wewfimün (the three of you, with Nawel: Brandon named only the first two, so this one is in docs/review.md) */
+function kyWewfi(){const n=1+(B&&B.pt?1:0)+(typeof kyNw==='function'&&kyNw()?1:0);
+  return n>=3?L('','Wewfimün pu wekufü!','¡Ustedes tres vencieron a los wekufü!','You three defeated the wekufü!')
+    :n===2?L('','Wewfimu pu wekufü!','¡Ustedes dos vencieron a los wekufü!','You two defeated the wekufü!')
+    :L('','Wewfimi pu wekufü!','¡Venciste a los wekufü!','You defeated the wekufü!')}
 function defeat(){
   if(B&&B.o&&B.o.arena)return arenaLose();
   const lost=Math.floor(S.gold/4);S.gold-=lost;playSong('intro');
@@ -11210,16 +11216,16 @@ kyMap('kd2',Object.assign({},KYD,{name:'Ifünche ñi lolo · 2',g:{es:'La cueva 
   edges:{left:{to:'kd1',x:19,y:9}},stairs:{to:'kd3',x:1,y:6},chests:{'13,2':'lawen1','19,1':'rune','16,9':'piwke'},konew:{'16,8':K2},stones:{'14,5':'yu'},
   signs:{},
   ents:[{kind:'enemy',x:5,y:2,party:['piretrewa','piretrewa','tromu']},{kind:'enemy',x:12,y:8,party:['kuruf','kilkil']},
-    {id:'kymini2',kind:'enemy',x:16,y:3,party:['ngurufe'],fixed:1,mini:1,flag:'kymini2',
-     pre:[N('Entre la paja y la lana robada duerme un zorro negro, flaco y largo, con un collar de hilos de todos los colores. Abre un ojo amarillo: ¡el zorro ladrón!','Among the straw and the stolen wool sleeps a black fox, long and thin, with a collar of threads of every colour. It opens one yellow eye: the thief fox!'),
+    {id:'kymini2',kind:'enemy',x:17,y:5,   /* Dec 19: in front of the stone door, so he cannot be walked around */party:['ngurufe'],fixed:1,mini:1,flag:'kymini2',
+     pre:[N('Delante de la puerta de piedra, entre la paja y la lana robada, duerme un zorro negro, flaco y largo, con un collar de hilos de todos los colores. Abre un ojo amarillo: ¡el zorro ladrón!','In front of the stone door, among the straw and the stolen wool, sleeps a black fox, long and thin, with a collar of threads of every colour. It opens one yellow eye: the thief fox!'),
        L('Liwen','Eymi ta weñefe ürke ngürü!','¡Así que tú eras el zorro ladrón!','So you are the thief fox!')],post:()=>kyKoloWon()}]}));
 kyMap('kd3',Object.assign({},KYD,{name:'Ifünche ñi lolo · 3',g:{es:'La cueva del Ifünche (piso 3)',en:'The Ifünche\'s cave (floor 3)'},
   pz:{kind:'N',tiles:{'17,2':{lab:'pukem',i:0},'3,2':{lab:'pewün',i:1},'10,6':{lab:'walüng',i:2}},hint:N('Pista: otra vez el año en orden: pukem, pewün, walüng.','Hint: the year in order again: pukem, pewün, walüng.')},
   edges:{left:{to:'kd2',x:19,y:3}},stairs:{to:'kd_den',x:8,y:9},chests:{'11,1':'lawen1'},konew:{'18,4':KYK3},
   ents:[{kind:'enemy',x:4,y:5,party:['tromu','tromu']},{kind:'enemy',x:11,y:3,party:['trangli','trangli']},
-    {id:'kymini3',kind:'enemy',x:19,y:6,party:['kilkil','kilkil','trangli'],fixed:1,mini:1,flag:'kymini3',
+    {id:'kymini3',kind:'enemy',x:20,y:6,   /* Dec 19: right above the stairs, which now have rock on their other side (below), so the three must be fought */party:['kilkil','kilkil','trangli'],fixed:1,mini:1,flag:'kymini3',
      pre:[N('Tres sombras cuidan la bajada a la cueva del Ifünche.','Three shadows guard the way down to the Ifünche\'s den.')]}]}));
-MAPS.kd3.rows=MAPS.kd3.rows.map((r,y)=>y===4?r.slice(0,18)+'K'+r.slice(19):r);
+MAPS.kd3.rows=MAPS.kd3.rows.map((r,y)=>y===4?r.slice(0,18)+'K'+r.slice(19):y===7?r.slice(0,19)+'%'+r.slice(20):r);
 kyMap('kd_den',Object.assign({},KYD,{name:'Ifünche ñi ruka',g:{es:'La cueva del Ifünche',en:'The Ifünche\'s den'},
   stairs:{to:'kd3',x:19,y:6},
   ents:[{id:'ifun',kind:'enemy',x:8,y:4,party:['ifunche'],fixed:1,boss:1,flag:'ky_ifun',
@@ -12634,7 +12640,7 @@ kyMap('kt2',Object.assign({},KYD,{name:'Trufken ñi lolo · 2',g:{es:'La cueva d
   edges:{left:{to:'kt1',x:19,y:9}},stairs:{to:'kt_den',x:8,y:9},chests:{'13,2':'lawen1','19,1':'piwke'},stones:{'14,5':'ke2'},
   signs:{'16,8':[N('Rayado en la pared, con un dedo de ceniza: «Lo que la gente hace siempre, la Ceniza se lo come primero».','Scratched on the wall with an ashy finger: "What people always do, the Ash eats first".')]},
   ents:[{kind:'enemy',x:5,y:2,party:['kutral','ayling','dewu']},{kind:'enemy',x:12,y:8,party:['kolokolo','kolokolo','trufkenw']},
-    {id:'ktmini',kind:'enemy',x:16,y:3,party:['ayling','ayling','ayling'],fixed:1,mini:1,flag:'ktmini',pre:[N('Tres brasas grandes cuidan la bajada: ayliñ wekufü, encendidos por dentro.','Three big embers guard the way down: ayliñ wekufü, burning inside.')]}]}));
+    {id:'ktmini',kind:'enemy',x:17,y:5,   /* Dec 19 (Brandon: you could walk around the minibosses): now in front of the stone door, the only way down */party:['ayling','ayling','ayling'],fixed:1,mini:1,flag:'ktmini',pre:[N('Tres brasas grandes cuidan la puerta de la bajada: ayliñ wekufü, encendidos por dentro.','Three big embers guard the door to the way down: ayliñ wekufü, burning inside.')]}]}));
 kyMap('kt_den',Object.assign({},KYD,{name:'Trufken ñi ruka',g:{es:'La cueva de la Ceniza',en:'The Ash\'s den'},
   stairs:{to:'kt2',x:19,y:6},
   ents:[{id:'truf',kind:'enemy',x:8,y:4,party:['trufken'],fixed:1,boss:1,flag:'ky_truf',
@@ -13168,7 +13174,7 @@ function kyGiveInst(k,then,pan){const I=KY_INST.find(x=>x.k===k);if(!I||kyHas(k)
   l3.hold=typeof kyCFrames==='function'&&kyCFrames('rel_'+kk)?5000:4300;   // held until the light has landed and the spirit has formed
   const l4=Object.assign(L('',I.k[0].toUpperCase()+I.k.slice(1),'Desde ahora, cuando cantan juntos (ülkantuyu), '+I.fx[0]+'. Instrumentos: '+S.flags.inst_n+' de '+KY_INST.length+'.','From now on, when you sing together (ülkantuyu), '+I.fx[1]+'. Instruments: '+S.flags.inst_n+' of '+KY_INST.length+'.'),{fx:()=>{sfx('lvl');kyShowPanel(pan.end,sp,pan.boss)}});
   say([l1,L('Liwen','Kiñe '+P+'! Ñamlay: trarüngey.','¡Un '+P+'! No se perdió: estaba amarrado.','A '+P+'! It was not lost: it was tied up.'),l3,l4,
-    ...(S.flags.inst_n===1?[L('Liwen','Kom chi ül ka kom chi '+P+' trawüle... fütra ül ngeay.','Si se juntan todos los sonidos y todos los '+P+'... será un canto enorme.','If all the sounds and all the '+P+' come together... it will be an enormous song.')]:[])],
+    ...(S.flags.inst_n===1?[L('Liwen','Kom chi ül ka kom chi '+P+' trawüle... fütra ül allkütungeay.','Si se juntan todos los sonidos y todos los '+P+'... se escuchará un canto enorme.','If all the sounds and all the '+P+' come together... an enormous song will be heard.')]:[])],
     ()=>{kyShowPanel(pan.end,sp,pan.boss);then&&then()})}
 {const _iw=kyIfunWon;kyIfunWon=function(){const self=this,a=arguments;kyGiveInst('kultrun',()=>_iw.apply(self,a),{out:'ilu_ifunche_out',end:'ilu_ifunche_end',boss:'ifunche'})}}
 {const _tw=kyTrufWon;kyTrufWon=function(){const self=this,a=arguments;kyGiveInst('pifilka',()=>_tw.apply(self,a),{out:'ilu_trufken_out',end:'ilu_trufken_end',boss:'trufken'})}}
@@ -19582,7 +19588,7 @@ Object.assign(KY_WP,{
 
 /* Dec 18 (Brandon): some Wentemapu wekufü were drawn looking left, away from the heroes. Their art is mirrored once,
    in every table it lives in, so they face the party in battle (and keep one facing on the map) */
-const KY_MIRROR=['ed_counter','ed_late','ed_aeon'];   // Dec 19 (checked in battle, both art sizes): ed_aeon added; ed_circle, ed_stop and ed_morning taken out, their art already faces the party and the mirror turned them away
+const KY_MIRROR=['ed_counter','ed_aeon'];   // Dec 19 (2): ed_late taken out, Brandon saw it still facing away: its art already faces the party   // Dec 19 (checked in battle, both art sizes): ed_aeon added; ed_circle, ed_stop and ed_morning taken out, their art already faces the party and the mirror turned them away
 {const _gf=gemFlush;gemFlush=function(){if(typeof GEMI!=='undefined')for(const tb of ['en','mp','mm','idl','rz','ch']){const T=GEMI[tb];if(!T)continue;
     for(const t of KY_MIRROR){const s=T[t];if(!s)continue;const mir=im=>{if(im&&im._mir&&im._src)im=im._src;   // Dec 19: redrawn from the original each flush (a phone can blank a kept canvas)
         if(!im||im._mir||!(im.width||im.naturalWidth))return im;const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,[cv,c]=mk(w,h);
@@ -20719,6 +20725,39 @@ addEventListener('pageshow',e=>{if(e.persisted)kyGfxSoon()});
 /* a canvas the browser had to drop and has given back is blank: redraw everything kept */
 try{cv.addEventListener('contextrestored',kyGfxSoon);cv.addEventListener('contextlost',e=>{try{e.preventDefault()}catch(x){}})}catch(e){}
 {const _mk=mk;mk=function(w,h){const r=_mk.apply(this,arguments);try{r[0].addEventListener('contextrestored',kyGfxSoon)}catch(e){}return r}}
+
+/* Dec 19 (Brandon): "For bosses to be defeated, players need to answer review questions while they are flashing, just like in Kewün,
+   and if they get it wrong, the boss recovers 30% health."
+   When a boss falls in Kuyfi it stays flashing and a review question comes up: first what the player has missed, then what Kuyfi has
+   taught (the same pool as the Wiñochillkatun), then Kewün's general questions if Kuyfi's pool is still thin. Right: the boss falls and
+   the fight ends as before. Wrong: the boss gets back 30% of its strength, and the fight goes on. Every boss question is asked again
+   each time the boss is brought down. */
+function kyBossQ(){const en=S.gloss==='en',P=[],kq=typeof _qkey==='function'?_qkey:(q=>q&&q.m);
+  try{for(const m of missList())if(m&&m.q&&m.q.m&&m.q.m[0]!=='⧉'&&Array.isArray(m.o)&&m.o.length>1)P.push({q:m.q,o:m.o,a:m.a,w:3})}catch(e){}
+  try{for(const p of kyRevPool())if(p.o&&p.o.length>1)P.push({q:p.q,o:p.o,a:p.a,w:2})}catch(e){}
+  if(P.length<4){try{for(const p of lanPool())if(p.o&&p.o.length>1)P.push({q:p.q,o:p.o,a:p.a,w:1})}catch(e){}}
+  if(!P.length)for(const Q of NGENQ){const op=Q.o.map(o=>Array.isArray(o)?(en?o[1]:o[0]):o);P.push({q:{m:'«'+Q.m+'»',es:Q.es,en:Q.en},o:op,a:op[Q.a],w:1})}
+  const last=B&&B.kyQlast,pool=P.filter(p=>kq(p.q)!==last),use=pool.length?pool:P;
+  let t=use.reduce((a,p)=>a+p.w,0)*Math.random();for(const p of use){t-=p.w;if(t<=0)return p}return use[use.length-1]}
+function kyBossAsk(qb,again){
+  const Q=kyBossQ();B.kyQ=Q;B.kyQlast=typeof _qkey==='function'?_qkey(Q.q):Q.q.m;qb.dead=false;qb.fadeT=0;qb.hit=0;qb.hp=0;qb.stag=1;
+  const intro=again?[]:[N(qb.label+' se tambalea y parpadea, a punto de caer... Para vencerlo, responde bien.',qb.label+' staggers and flickers, about to fall... To defeat it, answer well.')];
+  say(intro.concat([L('','Kiñe ramtun.','«Una pregunta. Si respondes bien, tu palabra será el golpe final.»','"One question. Answer well, and your word will be the final blow."')]),()=>{
+    const opts=kyRevSh(Q.o).map(o=>({m:o,v:o}));
+    choose(Object.assign({},Q.q),opts,v=>{
+      const good=v===Q.a;try{track('jefe',good,Q.q,Q.o,Q.a)}catch(e){}
+      if(good){sfx('lvl');B.flash=16;B.shake=10;qb.hp=0;qb.stag=0;B.kyQok=1;B.qok=1;
+        return say([N('Respondes, y la palabra sale de ti como un golpe de luz. '+qb.label+' cae.','You answer, and the word leaves you like a blow of light. '+qb.label+' falls.')],victory)}
+      sfx('bad');qb.stag=0;const rg=Math.max(1,Math.round((qb.max||ET[qb.t].hp)*.3));qb.hp=Math.min(qb.max||ET[qb.t].hp,rg);
+      const dot=x=>/[.!?»]$/.test(String(x))?x:x+'.',ans0=S.gloss==='en'&&typeof OPT_EN!=='undefined'&&OPT_EN[Q.a]?OPT_EN[Q.a]:Q.a,ans=dot(ans0);
+      say([N('La palabra se te escapa... '+qb.label+' se endereza y recupera fuerzas (+'+rg+'). La respuesta era: '+dot(Q.a),'The word slips away... '+qb.label+' straightens and recovers strength (+'+rg+'). The answer was: '+ans)],()=>{if(B)enemyPhase()})
+    },false,true)})}
+{const _v=victory;victory=function(){
+  if(B&&S.flags&&S.flags.ky_open&&!B.kyQok&&!(B.defA)&&!(B.ngenA)&&!(B.o&&(B.o.arena||B.o.kytut))){
+    const qb=B.en.find(e=>ET[e.t]&&ET[e.t].boss&&e.hp<=0);
+    if(qb)return kyBossAsk(qb)}
+  return _v.apply(this,arguments)}}
+/* a boss brought down again after a wrong answer is asked again (B.kyQok is only set by a right answer) */
 
 /* ============================================================
    The master copy's list (Dec 12): everything built has a checkpoint, and Kuyfi's are all together.

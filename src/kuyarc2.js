@@ -155,7 +155,7 @@ kyMap('kt2',Object.assign({},KYD,{name:'Trufken ñi lolo · 2',g:{es:'La cueva d
   edges:{left:{to:'kt1',x:19,y:9}},stairs:{to:'kt_den',x:8,y:9},chests:{'13,2':'lawen1','19,1':'piwke'},stones:{'14,5':'ke2'},
   signs:{'16,8':[N('Rayado en la pared, con un dedo de ceniza: «Lo que la gente hace siempre, la Ceniza se lo come primero».','Scratched on the wall with an ashy finger: "What people always do, the Ash eats first".')]},
   ents:[{kind:'enemy',x:5,y:2,party:['kutral','ayling','dewu']},{kind:'enemy',x:12,y:8,party:['kolokolo','kolokolo','trufkenw']},
-    {id:'ktmini',kind:'enemy',x:16,y:3,party:['ayling','ayling','ayling'],fixed:1,mini:1,flag:'ktmini',pre:[N('Tres brasas grandes cuidan la bajada: ayliñ wekufü, encendidos por dentro.','Three big embers guard the way down: ayliñ wekufü, burning inside.')]}]}));
+    {id:'ktmini',kind:'enemy',x:17,y:5,   /* Dec 19 (Brandon: you could walk around the minibosses): now in front of the stone door, the only way down */party:['ayling','ayling','ayling'],fixed:1,mini:1,flag:'ktmini',pre:[N('Tres brasas grandes cuidan la puerta de la bajada: ayliñ wekufü, encendidos por dentro.','Three big embers guard the door to the way down: ayliñ wekufü, burning inside.')]}]}));
 kyMap('kt_den',Object.assign({},KYD,{name:'Trufken ñi ruka',g:{es:'La cueva de la Ceniza',en:'The Ash\'s den'},
   stairs:{to:'kt2',x:19,y:6},
   ents:[{id:'truf',kind:'enemy',x:8,y:4,party:['trufken'],fixed:1,boss:1,flag:'ky_truf',

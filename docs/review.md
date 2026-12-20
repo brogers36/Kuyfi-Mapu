@@ -1034,3 +1034,8 @@ New lines and forms the three season teachers use. Nothing here is attested in t
 
 ## Dec 19: Pukem I, the papay's fire (src/kuystage.js), Brandon's correction
 - ✓ «Kütralnge!» («¡Que haya fuego!») was wrong. Now the papay asks the hero to light it: «Kütraltunge!» («¡Prende el fuego!», also kütraltuaymi, mentioned in the narration); puzzle options kütraltunge / kütraltumu / kütraltumün; when the flame catches she says «Kütraltupe!» («¡Que se prenda el fuego!»). The papay's line after the quest is now narration only.
+
+## Dec 19 (victory line and Liwen's song)
+- After every ordinary fight, «¡Los wekufü se van!» is replaced by: «Wewfimi pu wekufü!» (alone) / «Wewfimu pu wekufü!» (with Liwen) — Brandon's forms. ⚠ With Nawel too (three of you) I used «Wewfimün pu wekufü!»; please confirm.
+- kuyparty.js, Liwen: «…fütra ül ngeay» → «…fütra ül allkütungeay» (Brandon). Spanish gloss now «se escuchará un canto enorme».
+- Boss review: the «Kiñe ramtun.» line before the question is Kewün's, unchanged.

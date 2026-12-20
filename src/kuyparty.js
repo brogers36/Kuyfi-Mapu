@@ -234,7 +234,7 @@ function kyGiveInst(k,then,pan){const I=KY_INST.find(x=>x.k===k);if(!I||kyHas(k)
   l3.hold=typeof kyCFrames==='function'&&kyCFrames('rel_'+kk)?5000:4300;   // held until the light has landed and the spirit has formed
   const l4=Object.assign(L('',I.k[0].toUpperCase()+I.k.slice(1),'Desde ahora, cuando cantan juntos (ülkantuyu), '+I.fx[0]+'. Instrumentos: '+S.flags.inst_n+' de '+KY_INST.length+'.','From now on, when you sing together (ülkantuyu), '+I.fx[1]+'. Instruments: '+S.flags.inst_n+' of '+KY_INST.length+'.'),{fx:()=>{sfx('lvl');kyShowPanel(pan.end,sp,pan.boss)}});
   say([l1,L('Liwen','Kiñe '+P+'! Ñamlay: trarüngey.','¡Un '+P+'! No se perdió: estaba amarrado.','A '+P+'! It was not lost: it was tied up.'),l3,l4,
-    ...(S.flags.inst_n===1?[L('Liwen','Kom chi ül ka kom chi '+P+' trawüle... fütra ül ngeay.','Si se juntan todos los sonidos y todos los '+P+'... será un canto enorme.','If all the sounds and all the '+P+' come together... it will be an enormous song.')]:[])],
+    ...(S.flags.inst_n===1?[L('Liwen','Kom chi ül ka kom chi '+P+' trawüle... fütra ül allkütungeay.','Si se juntan todos los sonidos y todos los '+P+'... se escuchará un canto enorme.','If all the sounds and all the '+P+' come together... an enormous song will be heard.')]:[])],
     ()=>{kyShowPanel(pan.end,sp,pan.boss);then&&then()})}
 {const _iw=kyIfunWon;kyIfunWon=function(){const self=this,a=arguments;kyGiveInst('kultrun',()=>_iw.apply(self,a),{out:'ilu_ifunche_out',end:'ilu_ifunche_end',boss:'ifunche'})}}
 {const _tw=kyTrufWon;kyTrufWon=function(){const self=this,a=arguments;kyGiveInst('pifilka',()=>_tw.apply(self,a),{out:'ilu_trufken_out',end:'ilu_trufken_end',boss:'trufken'})}}

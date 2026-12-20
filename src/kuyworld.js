@@ -96,16 +96,16 @@ kyMap('kd2',Object.assign({},KYD,{name:'Ifünche ñi lolo · 2',g:{es:'La cueva 
   edges:{left:{to:'kd1',x:19,y:9}},stairs:{to:'kd3',x:1,y:6},chests:{'13,2':'lawen1','19,1':'rune','16,9':'piwke'},konew:{'16,8':K2},stones:{'14,5':'yu'},
   signs:{},
   ents:[{kind:'enemy',x:5,y:2,party:['piretrewa','piretrewa','tromu']},{kind:'enemy',x:12,y:8,party:['kuruf','kilkil']},
-    {id:'kymini2',kind:'enemy',x:16,y:3,party:['ngurufe'],fixed:1,mini:1,flag:'kymini2',
-     pre:[N('Entre la paja y la lana robada duerme un zorro negro, flaco y largo, con un collar de hilos de todos los colores. Abre un ojo amarillo: ¡el zorro ladrón!','Among the straw and the stolen wool sleeps a black fox, long and thin, with a collar of threads of every colour. It opens one yellow eye: the thief fox!'),
+    {id:'kymini2',kind:'enemy',x:17,y:5,   /* Dec 19: in front of the stone door, so he cannot be walked around */party:['ngurufe'],fixed:1,mini:1,flag:'kymini2',
+     pre:[N('Delante de la puerta de piedra, entre la paja y la lana robada, duerme un zorro negro, flaco y largo, con un collar de hilos de todos los colores. Abre un ojo amarillo: ¡el zorro ladrón!','In front of the stone door, among the straw and the stolen wool, sleeps a black fox, long and thin, with a collar of threads of every colour. It opens one yellow eye: the thief fox!'),
        L('Liwen','Eymi ta weñefe ürke ngürü!','¡Así que tú eras el zorro ladrón!','So you are the thief fox!')],post:()=>kyKoloWon()}]}));
 kyMap('kd3',Object.assign({},KYD,{name:'Ifünche ñi lolo · 3',g:{es:'La cueva del Ifünche (piso 3)',en:'The Ifünche\'s cave (floor 3)'},
   pz:{kind:'N',tiles:{'17,2':{lab:'pukem',i:0},'3,2':{lab:'pewün',i:1},'10,6':{lab:'walüng',i:2}},hint:N('Pista: otra vez el año en orden: pukem, pewün, walüng.','Hint: the year in order again: pukem, pewün, walüng.')},
   edges:{left:{to:'kd2',x:19,y:3}},stairs:{to:'kd_den',x:8,y:9},chests:{'11,1':'lawen1'},konew:{'18,4':KYK3},
   ents:[{kind:'enemy',x:4,y:5,party:['tromu','tromu']},{kind:'enemy',x:11,y:3,party:['trangli','trangli']},
-    {id:'kymini3',kind:'enemy',x:19,y:6,party:['kilkil','kilkil','trangli'],fixed:1,mini:1,flag:'kymini3',
+    {id:'kymini3',kind:'enemy',x:20,y:6,   /* Dec 19: right above the stairs, which now have rock on their other side (below), so the three must be fought */party:['kilkil','kilkil','trangli'],fixed:1,mini:1,flag:'kymini3',
      pre:[N('Tres sombras cuidan la bajada a la cueva del Ifünche.','Three shadows guard the way down to the Ifünche\'s den.')]}]}));
-MAPS.kd3.rows=MAPS.kd3.rows.map((r,y)=>y===4?r.slice(0,18)+'K'+r.slice(19):r);
+MAPS.kd3.rows=MAPS.kd3.rows.map((r,y)=>y===4?r.slice(0,18)+'K'+r.slice(19):y===7?r.slice(0,19)+'%'+r.slice(20):r);
 kyMap('kd_den',Object.assign({},KYD,{name:'Ifünche ñi ruka',g:{es:'La cueva del Ifünche',en:'The Ifünche\'s den'},
   stairs:{to:'kd3',x:19,y:6},
   ents:[{id:'ifun',kind:'enemy',x:8,y:4,party:['ifunche'],fixed:1,boss:1,flag:'ky_ifun',

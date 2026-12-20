@@ -216,3 +216,11 @@ Brandon: "all party members should have turns which the player can control. Each
 
 ## Dec 19 (8): sent to Wentemapu from a kütral by accident
 - After resting, every kütral opens its travel list, and «Ñamlu antü» (Wentemapu) was put first in it, where a quick tap lands; and after every time travel a pop-up offered the eddy with «Amuan» first. Now: in the kütral's list «Mülekayan faw» (stay) comes first and Wentemapu after the places of the land; the pop-up only comes the first time, with «stay» first (and says the eddy stays in the kütral's list). Tested by mashing A after resting at a Pukem kütral: you stay put.
+
+## Dec 19 (9)
+- inagkülelu (ed_late) taken out of KY_MIRROR: its art already faces the party; mirrored it looked away. Checked in battle at phone size.
+- Minibosses that could be walked around: the thief fox (kd2) and the three ayliñ (kt2) now stand in front of the stone door to the stairs (17,5); the three in kd3 stand above the stairs (20,6), with rock added at 19,7. Re-checked with a path search: from the entrance the stairs can no longer be reached without the fight.
+- Doors: a path search over every gate, stone door and locked door in Kuyfi found each one closing off something (stairs, chests) and each with a way to open it; waiting on Brandon for the ones he saw.
+- Bosses (kuybossq.js): when a boss falls it flickers and a review question comes (missed items first, then Kuyfi's taught items, as in the Wiñochillkatun). Right: it falls. Wrong: it gets back 30% of its strength and the fight goes on; asked again each time it falls.
+- Victory line: wewfimi / wewfimu (/ wewfimün) pu wekufü, by party size.
+- Liwen: fütra ül allkütungeay.
