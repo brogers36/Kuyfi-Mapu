@@ -61,4 +61,4 @@ function kdgOpened(){if(!M||!M.rows||!S||!S.flags)return;for(let y=0;y<M.h;y++){
 /* ---------- 5. the koypu's lodge waits for Mangiñ ---------- */
 if(MAPS.kv_menoko&&MAPS.kv_menoko.stairs)Object.assign(MAPS.kv_menoko.stairs,{req:'ky_mangin',reqMsg:[
   N('La boca de la madriguera del koypu está bajo el agua de la crecida. Mientras Mangiñ siga en el río, aquí no se entra.','The mouth of the coypu\'s lodge is under the flood water. While Mangiñ is still in the river, there is no way in here.'),
-  L('Liwen','Füta leufü mew amuaiñ.','Vamos primero al río grande.','Let us go to the big river first.')]});
+  L('Liwen','Füta leufü mew amumeaiñ.','Vamos primero al río grande.','Let us go to the big river first.')]});
