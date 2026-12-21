@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='fe40051-202612211443';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='551f7b7-202612211526';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -13361,7 +13361,7 @@ const KY_FIRE=['ayling','kutral','trufkenw','trufken','lupumfe'],KY_COLD=['pire'
 const KY_WX={mawun:{m:'mawün',f:['mawünpe','mawüny','mawünlay'],k:'mawun',es:'que llueva: tu newen sube cada turno; el fuego pega menos',en:'let it rain: your newen rises each turn; fire hits softer'},
   pire:{m:'pire',f:['pirepe','pirey','pirelay'],k:'pire',es:'que nieve: los wekufü a veces no actúan; los del frío pegan más',en:'let it snow: the wekufü sometimes do not act; the cold ones hit harder'},
   kuruftu:{m:'kürüftu',f:['kürüftupe','kürüftuy','kürüftulay'],k:'kuruf',es:'que sople el viento: se ve lo escondido; se acaba la guardia',en:'let the wind blow: the hidden shows; guards drop'},
-  antu:{m:'antü',f:['antüpe','antüy','antülay'],k:'antu',es:'que salga el sol: se va la escarcha y el silencio; el agua se seca',en:'let the sun shine: frost and silence go; water dries'},
+  antu:{m:'antü',f:['antüpe','antüngey','antülay'],k:'antu',es:'que salga el sol: se va la escarcha y el silencio; el agua se seca',en:'let the sun shine: frost and silence go; water dries'},
   mawunkil:{m:'mawünkil',f:['mawünkilpe','mawünlay','mawünpe'],k:'nomawun',es:'que no llueva: se acaba el clima y no sube ninguna crecida',en:'let it not rain: the weather ends and no flood can rise'},
   amule:{m:'amule',f:['amulepe','amuley','amulay'],k:'amule',es:'que siga: el clima de ahora dura tres turnos más',en:'may it go on: the weather now lasts three more turns'}};
 const KY_WXNAME={mawun:['lluvia','rain'],pire:['nieve','snow'],kuruf:['viento','wind'],antu:['sol','sun'],nomawun:['sin lluvia','no rain']};
@@ -13473,7 +13473,7 @@ function kvMudEye(n,line){return()=>{const F=S.flags,k='kv_mud_'+n;if(!F[k]){F[k
   say([L('Fotra',line[0],line[1],line[2]),N(F.kv_mud3?'Es el tercer ojo de barro. En el monte mojado, en el pozo de barro, algo grande se da vuelta.':'Un ojo de barro, '+F.kv_mudn+' de 3. Parpadea y se cierra.',F.kv_mud3?'It is the third mud eye. In the wet forest, in the mud pit, something large turns over.':'A mud eye, '+F.kv_mudn+' of 3. It blinks and closes.')])}}
 STONES.pe={intro:[L('Kura','Kiñe wirintungechi kura pi: «Chem pipe ti mapu?»','Una piedra tallada pregunta: «¿Qué pide la tierra?»','A carved stone asks: "What does the land ask for?"'),
     N('-pe pide que algo pase, a alguien que no eres tú ni yo: mawünpe «que llueva», kürüftupe «que sople el viento».','-pe asks that something happen, of someone who is not you or me: mawünpe "let it rain", kürüftupe "let the wind blow".')],
-  qs:[{q:N('Para la siembra: «¡que salga el sol!»','For the sowing: "let the sun shine!"'),o:['antüpe','antüy','antülay'],a:'antüpe'},
+  qs:[{q:N('Para la siembra: «¡que salga el sol!»','For the sowing: "let the sun shine!"'),o:['antüpe','antüngey','antülay'],a:'antüpe'},
       {q:N('Que Liwen cante: «Liwen ülkantu___»','Let Liwen sing: "Liwen ülkantu___"'),o:['ülkantupe','ülkantuayu','ülkantuy'],a:'ülkantupe'},
       {q:N('Que no venga la crecida: «küpa___»','Let the flood not come: "küpa___"'),o:['küpakilpe','küpalay','küpape'],a:'küpakilpe'}]};
 const KYK9={q:L('Konew','Wenu mew küpakey, mapu mew ñamkey. Pewün mew fentren küpakey. Chem am ta tatey?','Suele venir del cielo y perderse en la tierra. En primavera viene mucha. ¿Qué será?','It usually comes from the sky and is lost in the earth. In spring much of it comes. What could it be?'),
@@ -14499,7 +14499,7 @@ function kvApprTalk(){const F=S.flags;
   if((F.kv_signs||0)<3)return say([L('Ñamku','Petu? Menoko mew.','¿Todavía no? En el menoko.','Not yet? In the menoko.'),N('('+(F.kv_signs||0)+'/3)','('+(F.kv_signs||0)+'/3)')]);
   say([N('Le cuentas las tres: «Pewün mew, llüngki ülkantukey. Pillmaykeñ wiñokey. Rayen tripakey.» Ñamku las repite moviendo la varilla, y después se queda callado.','You tell him the three: "Pewün mew, llüngki ülkantukey. Pillmaykeñ wiñokey. Rayen tripakey." Ñamku repeats them waving his stick, and then goes quiet.'),
     N('«Ahora yo. Si lo que pasa siempre es -ke-... ¿qué digo para pedir que pase?»','"Now me. If what always happens is -ke-... what do I say to ask for it to happen?"')],
-    ()=>kyAsk3({m:'Antü ___!',es:'Ayúdalo a pedir que salga el sol:',en:'Help him ask for the sun to come out:'},[['antüpe','que haya sol','let the sun shine'],['antükey','suele haber sol','the sun usually shines'],['antüy','hubo sol','the sun shone']],'antüpe',
+    ()=>kyAsk3({m:'Antü ___!',es:'Ayúdalo a pedir que salga el sol:',en:'Help him ask for the sun to come out:'},[['antüpe','que haya sol','let the sun shine'],['antükey','suele haber sol','the sun usually shines'],['antüngey','hubo sol','the sun shone']],'antüpe',
       {_:['Para pedir que pase, -pe. -ke- es lo que pasa siempre.','To ask for it to happen, -pe. -ke- is what always happens.']},
       ()=>{F.kv_appr_done=1;S.gold+=50;persist();
         gainPiwke([L('Ñamku','Antüpe!','¡Que haya sol!','Let the sun shine!'),N('Justo entonces se abre un hueco en las nubes. Ñamku no se mueve, con la varilla en alto, como si hubiera sido él. Te da cincuenta ngülliw «por la clase» y un piwke de su abuela.','Just then a gap opens in the clouds. Ñamku does not move, his stick held high, as if it had been him. He gives you fifty ngülliw "for the lesson" and a piwke from his grandmother.')])}))}
@@ -15066,7 +15066,7 @@ const KYLOF={
   pewun:['Wütrelay!','¡Ya no hace frío!','It is not cold any more!','Corta coligües para un cerco nuevo. «La leña del invierno se junta con tiempo.»','He is cutting colihue canes for a new fence. "Winter firewood is gathered ahead of time."'],
   walung:['Fentren antü!','¡Cuánto sol!','So much sun!','Apila leña seca contra la ruka. «Con el monte seco, ahora es cuando.»','He stacks dry firewood against the ruka. "With the forest dry, now is the time."'],
   rimu:['Pukem küpayay.','Va a venir el invierno.','Winter will come.','La ruka ya tiene leña hasta el techo. «Esta vez el frío no nos pilla.»','The ruka has firewood up to the roof. "This time the cold will not catch us."']},
- ky_child:{who:'Pichi che',bub:{pewun:['Mawüny!','Awkantuayu!'],walung:['Antüy!','Awkantuayu!'],rimu:['Rimü!','Awkantuayu!']},
+ ky_child:{who:'Pichi che',bub:{pewun:['Mawüny!','Awkantuayu!'],walung:['Antüngey!','Awkantuayu!'],rimu:['Rimü!','Awkantuayu!']},
   pewun:['Awkantuayu!','¡Juguemos, tú y yo!','Let\'s play, you and I!','Salta en los charcos y te salpica entero.','He jumps in the puddles and splashes you all over.'],
   walung:['Awkantuayu!','¡Juguemos, tú y yo!','Let\'s play, you and I!','Corre detrás de las gallinas entre el trigo.','He chases the hens through the wheat.'],
   rimu:['Awkantuayu!','¡Juguemos, tú y yo!','Let\'s play, you and I!','Te tira una hoja seca y se ríe.','He throws a dry leaf at you and laughs.']},
@@ -15244,13 +15244,13 @@ function kwBakerTalk(){const F=S.flags;
 function kwBirdsTalk(){const F=S.flags;
   if(F.kw_birds_done)return say([L('Pichi che','Üñüm amuy!','¡Los pájaros se fueron!','The birds have gone!'),N('Los niños vigilan el trigo con unas ramas en la mano, muy serios.','The children guard the wheat with branches in their hands, very serious.')]);
   say([L('Pichi che','Üñüm! Fentren üñüm!','¡Pájaros! ¡Muchos pájaros!','Birds! Lots of birds!'),N('Una bandada de tordos se está comiendo las espigas que se secan. Los niños agitan los brazos, pero los pájaros no les hacen caso. «¡Échalos tú! ¡Diles a todos que se vayan!»','A flock of blackbirds is eating the drying ears of wheat. The children wave their arms, but the birds take no notice. "You chase them! Tell them all to go!"')],()=>
-    kyAsk({m:'amu___!',es:'A toda la bandada: «¡váyanse!»',en:'To the whole flock: "go away!"'},[['amumün','váyanse (muchos)','go away (many)'],['amunge','vete (uno)','go away (one)'],['amumu','váyanse (dos)','go away (two)'],['amuaiñ','vámonos todos','let\'s all go']],'amumün',
-      {amunge:['-nge le habla a uno solo. Se va un tordo; los demás siguen comiendo.','-nge speaks to one alone. One blackbird goes; the rest keep eating.'],amumu:['-mu les habla a dos. Son muchos más.','-mu speaks to two. There are many more.'],_:['-aiñ es «nosotros todos»: ¡te irías tú con ellos!','-aiñ is "all of us": you would be going with them!']},
-      ()=>say([L(S.name,'Amumün!','¡Váyanse!','Go away!'),N('La bandada se levanta con un ruido de lluvia. Pero dos tordos tozudos se quedan en el montón de espigas.','The flock rises with a sound like rain. But two stubborn blackbirds stay on the heap of ears.')],()=>
-        kyAsk({m:'amu___!',es:'A los dos que quedan: «¡váyanse!»',en:'To the two that are left: "go away!"'},[['amumu','váyanse (dos)','go away (two)'],['amumün','váyanse (muchos)','go away (many)'],['amunge','vete (uno)','go away (one)']],'amumu',
-          {amumün:['-mün es para tres o más. Quedan dos.','-mün is for three or more. Two are left.'],_:['-nge le habla a uno solo. Quedan dos.','-nge speaks to one alone. Two are left.']},
+    kyAsk({m:'amutu___!',es:'A toda la bandada: «¡váyanse!»',en:'To the whole flock: "go away!"'},[['amutumün','váyanse (muchos)','go away (many)'],['amutunge','vete (uno)','go away (one)'],['amutumu','váyanse (dos)','go away (two)'],['amuaiñ','vámonos todos','let\'s all go']],'amutumün',
+      {amutunge:['-nge le habla a uno solo. Se va un tordo; los demás siguen comiendo.','-nge speaks to one alone. One blackbird goes; the rest keep eating.'],amutumu:['-mu les habla a dos. Son muchos más.','-mu speaks to two. There are many more.'],_:['-aiñ es «nosotros todos»: ¡te irías tú con ellos!','-aiñ is "all of us": you would be going with them!']},
+      ()=>say([L(S.name,'Amutumün!','¡Váyanse!','Go away!'),N('La bandada se levanta con un ruido de lluvia. Pero dos tordos tozudos se quedan en el montón de espigas.','The flock rises with a sound like rain. But two stubborn blackbirds stay on the heap of ears.')],()=>
+        kyAsk({m:'amutu___!',es:'A los dos que quedan: «¡váyanse!»',en:'To the two that are left: "go away!"'},[['amutumu','váyanse (dos)','go away (two)'],['amutumün','váyanse (muchos)','go away (many)'],['amutunge','vete (uno)','go away (one)']],'amutumu',
+          {amutumün:['-mün es para tres o más. Quedan dos.','-mün is for three or more. Two are left.'],_:['-nge le habla a uno solo. Quedan dos.','-nge speaks to one alone. Two are left.']},
           ()=>{F.kw_birds_done=1;S.gold+=25;persist();sfx('lvl');
-            say([L(S.name,'Amumu!','¡Váyanse, ustedes dos!','Go away, you two!'),praise(),N('Los dos tordos se van, ofendidos. Los niños aplauden y te dan 25 de plata que juntaron entre todos.','The two blackbirds leave, offended. The children clap and give you 25 silver they collected between them.')])}))))}
+            say([L(S.name,'Amutumu!','¡Váyanse, ustedes dos!','Go away, you two!'),praise(),N('Los dos tordos se van, ofendidos. Los niños aplauden y te dan 25 de plata que juntaron entre todos.','The two blackbirds leave, offended. The children clap and give you 25 silver they collected between them.')])}))))}
 /* the two children share the errand */
 const KW_PEOPLE=[
   {id:'kw_baker',kind:'npc',look:'cook',fem:1,x:6,y:4,dir:'down',fixed:1,act:'cook',talk:()=>kwBakerTalk(),bub:['We kofke!','Iyael!']},
@@ -15319,7 +15319,7 @@ const KY_FLOOR2={
       opts:[{m:'eluaeyu',es:'te daré',en:'I will give you',ok:1},{m:'eluaen',es:'me darás',en:'you will give me'},{m:'eluafiñ',es:'le daré',en:'I will give him/her'},{m:'eluaeymew',es:'te dará',en:'he will give you'}]}},
   kw1:{b:'kw1b',den:'kw_den',en:[['kachilla','kutral'],['fillkun','fillkun','llufken'],['kachilla','chakay']],
     k:{q:L('Kura','Liwen, Nawel ka eymi.','Una puerta de piedra en un paso angosto y oscuro. Dile a Liwen y a Nawel: «¡vamos todos!»','A stone door in a narrow, dark passage. Tell Liwen and Nawel: "let\'s all go!"'),
-      opts:[{m:'amuaiñ',es:'vamos todos',en:'let\'s all go',ok:1},{m:'amuayu',es:'vamos los dos',en:'let\'s go, the two of us'},{m:'amun',es:'fui',en:'I went'},{m:'amumün',es:'váyanse',en:'go, all of you'}]}},
+      opts:[{m:'amuaiñ',es:'vamos todos',en:'let\'s all go',ok:1},{m:'amuayu',es:'vamos los dos',en:'let\'s go, the two of us'},{m:'amun',es:'fui',en:'I went'},{m:'amumün',es:'vayan (todos)',en:'go, all of you'}]}},
   kw2:{b:'kw2b',den:'kw2_den',en:[['chakay','tromu'],['fillkun','chonchon','kachilla'],['tromu','chakay']],
     k:{q:L('Kura','Pengelay ti rüpü.','El humo tapa la puerta de piedra: no se ve. ¿Cómo pides «que se vea»?','The smoke covers the stone door: it cannot be seen. How do you ask "let it be seen"?'),
       opts:[{m:'pengepe',es:'que se vea',en:'let it be seen',ok:1},{m:'pengelay',es:'no se ve',en:'it is not seen'},{m:'pengewelay',es:'ya no se ve',en:'it is not seen any more'},{m:'pengey',es:'se vio',en:'it was seen'}]}},
@@ -21924,6 +21924,71 @@ if(typeof KQM!=='undefined'){
   for(const k of ['kf_pot','kf_jar1p','kf_jar2p','kf_jar3p','kf_chuchu'])KQS.add(k)}
 /* the hidden grandchildren leave once found */
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);if(id==='kf_traf')ents=ents.filter(e=>!e.when||e.when());return r}}
+/* Dec 21 (Brandon: "some of the overworld enemy sprites in Lüpümngechi lelfün are glitchy when they move"):
+   1) the kachilla's walk sheet has two different drawings in it (frames 1-2 with dark hair, 3-4 with light hair), so it
+      flickered between them at every step: it now walks on its first two frames only, the ones that match its battle look;
+   2) every walk frame is loaded at the start, so the first steps in a new direction no longer flash the standing sprite
+      while the frame loads. */
+{const _kf=kwFrame;kwFrame=function(t,sz,d,i,flip){if(t==='kachilla')i=i%2;return _kf.call(this,t,sz,d,i,flip)}}
+if(typeof KWALK!=='undefined')setTimeout(()=>{for(const t in KWALK)for(const sk in KWALK[t])for(const d in KWALK[t][sk])KWALK[t][sk][d].forEach((u,i)=>{const key=t+sk+d+i;if(!KWI[key]){const im=new Image();im.src=u;KWI[key]=im}})},1500);
+
+/* ============================================================
+   Dec 21 (Brandon: "the fox thing is really confusing and hard to follow and keep track of. Let's fix that.")
+   The hunter's fox (Pire lelfün): read three tracks, find the den, go back to the hunter.
+   Before: three small prints hidden among the snow, a den you had to stand on and dig with no sign of where, and a Küdaw
+   line that never changed. Now:
+   - Once the hunter asks you, a trail of fox prints runs over the snow from him to the next track, so you just follow it.
+     Each track you read lengthens the trail to the next one; after the third it leads to the den.
+   - Each track to read, and then the den, has a purple arrow over it. The den is drawn as a dark hole dug in the snow
+     beside the bush (moved off the bush, where the bush's drawing hid it), and you open it by stepping on it or by
+     pressing A next to it.
+   - The Küdaw line says the step you are on: talk to the hunter; follow the prints (n of 3); find the den; go back to him.
+   ============================================================ */
+const KFOX_PTS=[[20,3],[23,2],[27,3]],KFOX_DEN=[29,3],KFOX_HUNT=[14,7];
+(function(){const m=MAPS.k_lelfun;if(!m)return;m.digs=Object.assign({},m.digs||{});delete m.digs['29,2'];m.digs[KFOX_DEN.join(',')]={what:'kq_den',req:'kq_track3'}})();
+function kfoxRead(i){return !!S.flags['pick:k_lelfun:'+KFOX_PTS[i].join(',')]}
+function kfoxStep(){const F=S.flags;if(!F.liwen)return 0;if(!F.kq_track_ask)return 1;if(F.kq_hunt_done)return 5;if(F.kq_den)return 4;if(F.kq_track3)return 3;return 2}
+function kfoxNext(){for(let i=0;i<3;i++)if(!kfoxRead(i))return KFOX_PTS[i];return KFOX_DEN}
+/* the trail: a walkable path over the snow from the hunter through the tracks read so far to the next goal */
+const KFOX={key:'',path:[]};
+function kfoxPath(a,b){const ok=(x,y)=>x>=0&&y>=0&&x<M.w&&y<M.h&&(WALK.has(grid[y][x])||grid[y][x]==='"'||grid[y][x]==='x'),prev=new Map(),q=[a],k=p=>p[0]+','+p[1];prev.set(k(a),null);
+  while(q.length){const p=q.shift();if(p[0]===b[0]&&p[1]===b[1])break;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=[p[0]+dx,p[1]+dy];if(prev.has(k(n))||!ok(n[0],n[1]))continue;prev.set(k(n),p);q.push(n)}}
+  if(!prev.has(k(b)))return [];const out=[];let p=b;while(p){out.push(p);p=prev.get(k(p))}return out.reverse()}
+function kfoxTrail(){const F=S.flags,key=[F.kq_track_ask,F.kq_track,F.kq_track3,F.kq_den].join('|');if(KFOX.key===key)return KFOX.path;KFOX.key=key;
+  const stops=[KFOX_HUNT];for(let i=0;i<3;i++){stops.push(KFOX_PTS[i]);if(!kfoxRead(i))break}if(F.kq_track3)stops.push(KFOX_DEN);
+  let path=[];for(let i=0;i+1<stops.length;i++){const seg=kfoxPath(stops[i],stops[i+1]);path=path.concat(i?seg.slice(1):seg)}return KFOX.path=path}
+function kfoxDrawTrail(c,cx,cy){try{
+  if(CUR!=='k_lelfun')return;const st=kfoxStep();if(st<2||st>3)return;
+  const path=kfoxTrail();c.save();
+  for(let i=1;i<path.length-1;i++){const [x,y]=path[i],[px,py]=path[i-1],[nx,ny]=path[i+1],dx=Math.sign(nx-px),dy=Math.sign(ny-py),X=x*T-cx+8,Y=y*T-cy+VY+8;
+    const ox=dy?3:0,oy=dx?2:0,s=i%2?1:-1;   // alternate left and right paws along the way
+    for(const [ax,ay] of [[X+ox*s-dx*3,Y+oy*s-dy*3],[X-ox*s+dx*3,Y-oy*s+dy*3]]){const px=Math.round(ax),py=Math.round(ay),col='rgba(52,62,98,.85)';
+      // a paw: a pad and three toes ahead of it, pointing the way the fox went
+      c.fillStyle=col;c.fillRect(px-2,py-1,4,3);
+      if(dx){c.fillRect(px+dx*3-(dx<0?1:0),py-2,1,1);c.fillRect(px+dx*3-(dx<0?1:0),py,1,1);c.fillRect(px+dx*3+(dx>0?1:-2),py-1,1,1)}
+      else{c.fillRect(px-2,py+dy*3-(dy<0?0:0)-(dy<0?1:-1),1,1);c.fillRect(px+1,py+dy*3-(dy<0?1:-1),1,1);c.fillRect(px-1+(0),py+dy*4-(dy<0?1:-1),2,1)}
+      c.fillStyle='rgba(255,255,255,.5)';c.fillRect(px-2,py+2,4,1)}}
+  // the den: a dark hole dug in the snow
+  if(st===3){const X=KFOX_DEN[0]*T-cx,Y=KFOX_DEN[1]*T-cy+VY;ell(c,X+8,Y+11,7,4,'rgba(240,246,255,.9)');ell(c,X+8,Y+11,5,3,'#2a2430');ell(c,X+8,Y+10,3,1.5,'#141018');
+    for(const [sx,sy] of [[2,6],[13,7],[4,14],[12,14]])R(c,X+sx,Y+sy,2,1,'rgba(255,255,255,.85)')}
+  c.restore()}catch(e){}}
+/* purple arrows over the next track and the den */
+{const _dm=drawMainMarks;drawMainMarks=function(c,cx,cy){kfoxDrawTrail(c,cx,cy);_dm.apply(this,arguments);try{
+  if(CUR!=='k_lelfun'||typeof kyArrowAt!=='function')return;const st=kfoxStep();if(st<2||st>3)return;const bob=Math.round(Math.abs(Math.sin(frame/9))*4);
+  for(let i=0;i<3;i++){if(kfoxRead(i))continue;const [x,y]=KFOX_PTS[i];kyArrowAt(c,x*T-cx+8,y*T-cy+VY-18-bob,true)}
+  if(st===3){const [x,y]=KFOX_DEN;kyArrowAt(c,x*T-cx+8,y*T-cy+VY-18-bob,true)}}catch(e){}}}
+/* the den opens by stepping on it, or with A from next to it */
+function kfoxDenHere(x,y){const F=S.flags;return CUR==='k_lelfun'&&F.kq_track3&&!F.kq_den&&x===KFOX_DEN[0]&&y===KFOX_DEN[1]}
+{const _os=onStep;onStep=function(){if(mode==='map'&&!active&&kfoxDenHere(P.x,P.y))return digFind(KFOX_DEN.join(','),{what:'kq_den'});return _os.apply(this,arguments)}}
+{const _it=interact;interact=function(){if(mode==='map'&&!active&&CUR==='k_lelfun'){const [dx,dy]=DV[P.dir];if(kfoxDenHere(P.x+dx,P.y+dy))return digFind(KFOX_DEN.join(','),{what:'kq_den'})}return _it.apply(this,arguments)}}
+/* the Küdaw line follows the step you are on */
+{const _ql=questLines;questLines=function(){const ls=_ql.apply(this,arguments);try{const st=kfoxStep();if(!st||st===5)return ls;const F=S.flags;
+  const txt={1:['El cazador de Pire lelfün sigue a un zorro ladrón: habla con él.','The hunter on Pire lelfün is after a thieving fox: talk to him.'],
+    2:['Sigue las huellas del zorro en la nieve, desde el cazador hacia el este ('+(F.kq_track||0)+' de 3 leídas). Las flechas moradas marcan la siguiente.','Follow the fox\'s prints in the snow, from the hunter eastward ('+(F.kq_track||0)+' of 3 read). The purple arrows mark the next one.'],
+    3:['Las huellas terminan en una madriguera junto al matorral del noreste: písala para abrirla.','The prints end at a den by the bush in the north-east: step on it to open it.'],
+    4:['Encontraste la madriguera. Vuelve con el cazador.','You found the den. Go back to the hunter.']}[st];
+  const q=QL.find(x=>x.t==='Ngürü');if(q){q.es=txt[0];q.en=txt[1]}
+  const l=ls.find(x=>/Ngürü$/.test(x.m||''));if(l){l.es=txt[0];l.en=txt[1]}}catch(e){}return ls}}
 
 /* Dec 20 (Brandon): "When in the Kallfüray scene, when she is changing after the fight, the music is too pleasant. It needs to be
    intense and indicate danger and loss." Her own song, kzLoss, from the moment the fog stops coming apart and turns to stone and

@@ -24,7 +24,7 @@ const KYLOF={
   pewun:['Wütrelay!','¡Ya no hace frío!','It is not cold any more!','Corta coligües para un cerco nuevo. «La leña del invierno se junta con tiempo.»','He is cutting colihue canes for a new fence. "Winter firewood is gathered ahead of time."'],
   walung:['Fentren antü!','¡Cuánto sol!','So much sun!','Apila leña seca contra la ruka. «Con el monte seco, ahora es cuando.»','He stacks dry firewood against the ruka. "With the forest dry, now is the time."'],
   rimu:['Pukem küpayay.','Va a venir el invierno.','Winter will come.','La ruka ya tiene leña hasta el techo. «Esta vez el frío no nos pilla.»','The ruka has firewood up to the roof. "This time the cold will not catch us."']},
- ky_child:{who:'Pichi che',bub:{pewun:['Mawüny!','Awkantuayu!'],walung:['Antüy!','Awkantuayu!'],rimu:['Rimü!','Awkantuayu!']},
+ ky_child:{who:'Pichi che',bub:{pewun:['Mawüny!','Awkantuayu!'],walung:['Antüngey!','Awkantuayu!'],rimu:['Rimü!','Awkantuayu!']},
   pewun:['Awkantuayu!','¡Juguemos, tú y yo!','Let\'s play, you and I!','Salta en los charcos y te salpica entero.','He jumps in the puddles and splashes you all over.'],
   walung:['Awkantuayu!','¡Juguemos, tú y yo!','Let\'s play, you and I!','Corre detrás de las gallinas entre el trigo.','He chases the hens through the wheat.'],
   rimu:['Awkantuayu!','¡Juguemos, tú y yo!','Let\'s play, you and I!','Te tira una hoja seca y se ríe.','He throws a dry leaf at you and laughs.']},

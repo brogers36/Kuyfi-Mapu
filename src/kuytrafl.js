@@ -96,3 +96,10 @@ if(typeof KQM!=='undefined'){
   for(const k of ['kf_pot','kf_jar1p','kf_jar2p','kf_jar3p','kf_chuchu'])KQS.add(k)}
 /* the hidden grandchildren leave once found */
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);if(id==='kf_traf')ents=ents.filter(e=>!e.when||e.when());return r}}
+/* Dec 21 (Brandon: "some of the overworld enemy sprites in Lüpümngechi lelfün are glitchy when they move"):
+   1) the kachilla's walk sheet has two different drawings in it (frames 1-2 with dark hair, 3-4 with light hair), so it
+      flickered between them at every step: it now walks on its first two frames only, the ones that match its battle look;
+   2) every walk frame is loaded at the start, so the first steps in a new direction no longer flash the standing sprite
+      while the frame loads. */
+{const _kf=kwFrame;kwFrame=function(t,sz,d,i,flip){if(t==='kachilla')i=i%2;return _kf.call(this,t,sz,d,i,flip)}}
+if(typeof KWALK!=='undefined')setTimeout(()=>{for(const t in KWALK)for(const sk in KWALK[t])for(const d in KWALK[t][sk])KWALK[t][sk][d].forEach((u,i)=>{const key=t+sk+d+i;if(!KWI[key]){const im=new Image();im.src=u;KWI[key]=im}})},1500);

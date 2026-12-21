@@ -1070,3 +1070,8 @@ Battle: the old "promise" -ayu for kewa-/ülkantu- (next-round) is gone from the
 - ⚠ Ruka names: «Metawefe ñi ruka» · «Lafkenche ñi ruka» · «Pewenche ñi ruka» · «Lonko ñi ruka» · «Chuchu ñi ruka».
 - Mini quest «Küla metawe»: when handing each jar, «Kiñe metawe eluaeyu.» (te daré un cántaro), with eluaen / eluafiñ as distractors, the same set as Ketrawe's seed bags.
 - Mini quest «Tripamün»: the hidden grandchildren, tripange (a uno) · tripamu (a dos) · tripamün (a tres o más), the same forms as the Wente lof hide-and-seek. The bubble «Kiñe, epu...» on the counting girl.
+
+## Dec 21 (2)
+- ✅ Brandon: the root for «váyanse» is amutu-. The Walüng I blackbirds now take **amutumün** (to the flock) and **amutumu** (to the two left), with amutunge as the distractor. The kw1 door's distractor «amumün» keeps amu-, now glossed «vayan (todos)».
+- ✅ Brandon: «it was sunny» is **antüngey** (or antüngeafuy). antüy → antüngey in the Pewün weather choices, Antünao's helper's question and the Walüng child's bubble («Antüngey!»).
+- ⚠ Same pattern, not yet changed: the distractors **antülay** («no hubo sol») and **antükey** («suele haber sol»). Should they be antüngelay and antüngekey?
