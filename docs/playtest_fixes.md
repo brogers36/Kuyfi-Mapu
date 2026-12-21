@@ -356,3 +356,8 @@ Brandon: "all party members should have turns which the player can control. Each
 - Ketrawe: the pun stone moved from 11,13 (hidden under the tree line) to 14,8, by the road.
 - After the third instrument (back from Kuyfi kuyfi), Rayen in Ketrawe starts the trafkintu but had no arrow, so the next step was very hard to find. She now has a gold arrow until the trafkintu begins.
 - Map art: the redone snowy thickets and sown field are in (clean ground under every thicket).
+
+## Dec 21 (fields, Fütra pinda, entry glitch)
+- Sown fields and crops (Ketrawe, Rayen lelfün, Wente lof's grown field): the same ragged borders and rounded corners as the coastlines (hdSoften's noise), inside corners filled, a darker furrow rim.
+- Entering a field map no longer flashes the old classic fields: the 2x ground is finished before the first frame (about a quarter to half a second, covered by the fade).
+- Fütra pinda's defeat: struck in the air (wings stutter and flash), tumbles out of the sky, hits the ground, breaks into feathers that flutter down with green sparks, a small white-gold light rises and fades. Built from its own battle sprite through Game 1's defeat engine (src/kuypinda.js) until a painted sheet exists.

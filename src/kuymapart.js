@@ -28,11 +28,29 @@ function kymaGround(cv,wf){const c=cv.getContext('2d'),K=2,TT=T*K,fd0=KYMA_FIELD
         if(!(deep||(b>r+18&&b>=g-10)))continue;any=1;
         for(let v=0;v<K;v++)for(let u=0;u<K;u++){const X=gx*K+u,Y=gy*K+v,o=(Y*cv.width+X)*4,s=((Y%th)*tw+(X%tw))*4;d[o]=tx[s];d[o+1]=tx[s+1];d[o+2]=tx[s+2]}}}
     if(any)c.putImageData(dst,0,0)}
-  /* 2) the fields */
-  if(fd){const pat=c.createPattern(kymaIm(fd.tex),'repeat');const isF=(x,y)=>x>=0&&y>=0&&x<M.w&&y<M.h&&grid[y][x]===fd.ch;
-    c.fillStyle=pat;for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(isF(x,y))c.fillRect(x*TT,y*TT,TT,TT);
-    c.fillStyle='rgba(40,24,10,.55)';for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){if(!isF(x,y))continue;
-      if(!isF(x,y-1))c.fillRect(x*TT,y*TT,TT,2);if(!isF(x,y+1))c.fillRect(x*TT,y*TT+TT-2,TT,2);if(!isF(x-1,y))c.fillRect(x*TT,y*TT,2,TT);if(!isF(x+1,y))c.fillRect(x*TT+TT-2,y*TT,2,TT)}}
+  /* 2) the fields, with the same ragged borders and rounded corners as the coastlines and grass edges (hdSoften, src/kuyhd.js):
+        a mask of the field tiles is pushed in and out along each border by the same noise, convex corners are rounded off and
+        inside corners filled, then the texture goes into the mask and its rim is darkened as a low furrow edge (Dec 21) */
+  if(fd){const W=cv.width,H=cv.height,mask=new Uint8Array(W*H),isF=(x,y)=>x>=0&&y>=0&&x<M.w&&y<M.h&&grid[y][x]===fd.ch,inT=(x,y)=>x>=0&&y>=0&&x<M.w&&y<M.h;
+    const set=(px,py,v)=>{if(px>=0&&py>=0&&px<W&&py<H)mask[py*W+px]=v};
+    for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(isF(x,y))for(let v=0;v<TT;v++)mask.fill(1,(y*TT+v)*W+x*TT,(y*TT+v)*W+x*TT+TT);
+    for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){if(!isF(x,y))continue;const X=x*TT,Y=y*TT;
+      for(const [sx,sy] of [[1,0],[-1,0],[0,1],[0,-1]]){if(isF(x+sx,y+sy)||!inT(x+sx,y+sy))continue;
+        for(let k=0;k<TT;k++){const ex=sx?(sx>0?X+TT:X):X+k,ey=sy?(sy>0?Y+TT:Y):Y+k,h=.55*h2(ex+(sy?k>>1:0),ey+(sx?k>>1:0),61+sx+3*sy)+.45*vnoise(k,(sx?ey:ex),5,67+sx+3*sy),
+            n=Math.round(Math.max(0,h*3.6-.6)*K),into=vnoise(k,(sx?x:y)*TT+(sx?y:x)*91,9,62+sx+3*sy)<.5;
+          for(let q=0;q<n;q++){if(sx){const px=sx>0?(into?X+TT-1-q:X+TT+q):(into?X+q:X-1-q);set(px,Y+k,into?0:1)}
+            else{const py=sy>0?(into?Y+TT-1-q:Y+TT+q):(into?Y+q:Y-1-q);set(X+k,py,into?0:1)}}}}
+      for(const [sx,sy] of [[1,1],[1,-1],[-1,1],[-1,-1]]){const a=isF(x+sx,y),b=isF(x,y+sy),r=(4+Math.floor(h2(x+sx,y+sy,65)*3))*K;
+        const cx=sx>0?X+TT:X,cy=sy>0?Y+TT:Y;
+        if(!a&&!b)   // an outside corner: cut it round
+          for(let j=0;j<r;j++)for(let i=0;i<r;i++){const px=sx>0?cx-1-i:cx+i,py=sy>0?cy-1-j:cy+j,di=r-i-.5,dj=r-j-.5;if(di*di+dj*dj>r*r+h2(px,py,66)*4*K)set(px,py,0)}
+        else if(a&&b&&!isF(x+sx,y+sy))   // an inside corner: fill it round
+          for(let j=0;j<r;j++)for(let i=0;i<r;i++){const px=sx>0?cx+i:cx-1-i,py=sy>0?cy+j:cy-1-j,di=r-i-.5,dj=r-j-.5;if(di*di+dj*dj>r*r+h2(px,py,66)*4*K)set(px,py,1)}}}
+    const [tc,tg]=mk(W,H);tg.fillStyle=tg.createPattern(kymaIm(fd.tex),'repeat');tg.fillRect(0,0,W,H);const tx=tg.getImageData(0,0,W,H).data;
+    const dst=c.getImageData(0,0,W,H),d=dst.data,edge=(px,py)=>{for(let k=1;k<=2;k++)for(const [ax,ay] of [[k,0],[-k,0],[0,k],[0,-k]]){const qx=px+ax,qy=py+ay;if(qx>=0&&qy>=0&&qx<W&&qy<H&&!mask[qy*W+qx])return k}return 0};
+    for(let py=0;py<H;py++)for(let px=0;px<W;px++){const j=py*W+px;if(!mask[j])continue;const o=j*4,e=edge(px,py),k=e===1?.55:e===2?.3:0;
+      d[o]=Math.round(tx[o]*(1-k)+40*k);d[o+1]=Math.round(tx[o+1]*(1-k)+24*k);d[o+2]=Math.round(tx[o+2]*(1-k)+10*k)}
+    c.putImageData(dst,0,0)}
   /* 3) the thickets, back to front so the nearer ones overlap */
   {const se=kymaSeason();
     if(!KYMA_HOLD.has('bush_'+se))for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){if(grid[y][x]!=='"'||(fd0&&fd0.ch==='"'))continue;
@@ -46,6 +64,11 @@ function kymaGround(cv,wf){const c=cv.getContext('2d'),K=2,TT=T*K,fd0=KYMA_FIELD
       for(let p=0;p<parts;p++){const a=x+Math.round(p*w/parts),b=x+Math.round((p+1)*w/parts),pw=(b-a)*TT,ph=hh*TT;
         c.drawImage(cv,a*TT,(y-hh)*TT,pw,ph,a*TT,y*TT,pw,ph);   // the sand just above, laid over the old water
         const im=kymaIm('puddle_'+(n++%3));c.drawImage(im,a*TT+4,y*TT+6,pw-8,ph-10)}}}}
+/* Dec 21 (Brandon: the sown land "glitches into a previous state briefly when entering an area"): the 2x ground is built a few
+   rows per frame, and until it is done the classic ground showed, with the old fields. On the field maps it is now finished
+   before the first frame is drawn (the fade into the map covers the short wait). */
+{const _hg=hdGround;hdGround=function(wf){if(KYMA_FIELD[CUR]&&hdLandOn()&&LAYERS&&LAYERS[wf]){let g=0;_hg.call(this,wf);while(HDG&&!HDG.c&&HDG.job&&g++<400)_hg.call(this,wf)}
+  return _hg.apply(this,arguments)}}
 {const _hg=hdGround;hdGround=function(wf){const cv=_hg.apply(this,arguments);if(!cv||cv._kyma||!kymaOn()||!kymaReady())return cv;cv._kyma=1;
   try{kymaGround(cv,wf)}catch(e){console.error('kymaGround',e)}return cv}}
 /* the stairs down into a den, and the word stones, on the overworld only (caves and dens keep theirs) */

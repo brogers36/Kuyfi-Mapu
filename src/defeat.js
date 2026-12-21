@@ -122,7 +122,7 @@ const defNote=(c,x,y,col)=>{R(c,x,y,2,2,col);R(c,x+1,y-5,1,5,col);R(c,x+2,y-5,2,
 /* ---------- the driver ---------- */
 function drawDefeat(c){
   const A=B.defA;if(!A||A.done)return;const D=A.D||DEFEAT[A.k],e=A.e;
-  const S2={fillantu:[setFill,stepFill,drawFill],ngoyngoyun:[setNgoy,stepNgoy,drawNgoy],ngamlef:[setNgam,stepNgam,drawNgam],yewen:[setYew,stepYew,drawYew]}[A.k];
+  const S2={fillantu:[setFill,stepFill,drawFill],ngoyngoyun:[setNgoy,stepNgoy,drawNgoy],ngamlef:[setNgam,stepNgam,drawNgam],yewen:[setYew,stepYew,drawYew]}[A.k]||(typeof DEFX!=='undefined'&&DEFX[A.k]);
   if(!A.Q){A.Q=defBase(D);dWorld(A);A.x0=(e._cx||72)-Math.round(A.Q.W/2);A.y0=e._y!=null?e._y:12;A.gy=(e._bse||138)+4;A.ox=0;A.oy=0;A.f=frame;S2[0](A,D)}
   // advance on the game's 60 Hz clock, not on screen refreshes, so a slow phone sees the same timing
   const n=Math.max(0,Math.min(6,frame-A.f));A.f=frame;
