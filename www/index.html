@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='985fdf5-202612201841';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='fc5d2ce-202612202120';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -6759,7 +6759,7 @@ function resolve(r,kil,tg,ei){
   if(burnT){S.hp=Math.max(1,S.hp-burnT);fx.push('¡Te quemas con su fuego! (−'+burnT+')');fxe.push('You get burned by its fire! (−'+burnT+')')}
   const allMiss=targets.length&&targets.every(e=>e.miss&&!e.pend);   // Dec 18 playtest: no «Kümey!» when the word reached no one
   const eff=L('',allMiss?'…':pr.m+(S.sp>=2?'  ✦'+S.sp:''),fx.join('\n'),fxe.join('\n'));
-  eff.fx=()=>{if(r==='trafo')for(const e of targets)trafoFx(e);for(const e of targets){const p=epos(e);spark(p.x,p.y,r==='amutu'?'#fff6a0':r==='umawtu'?'#a0c8ff':r==='nagtu'?'#ffe080':'#ffffff',10);
+  eff.fx=()=>{if(targets.some(e=>e.pend||e.miss))B.heroA=16;if(r==='trafo')for(const e of targets)trafoFx(e);for(const e of targets){const p=epos(e);spark(p.x,p.y,r==='amutu'?'#fff6a0':r==='umawtu'?'#a0c8ff':r==='nagtu'?'#ffe080':'#ffffff',10);
       if(e.pend){e.hit=12;pop(p.x,p.y-10,'-'+e.pend,'#ffffff');sfx('hit');if(e.hp<=0&&!quizPend(e)){e.dead=true;e.fadeT=20}e.pend=0}
       else if(e.miss){pop(p.x,p.y-10,'MISS','#a0c0ff');e.miss=0}
       else if(r==='umawtu'&&e.sl){pop(p.x,p.y-10,'zZ','#c0e0ff');sfx('sleep')}
@@ -7553,7 +7553,7 @@ function kyDrawPartner(c){const pt=B&&B.pt;if(!pt)return;
       const k=pt.hit>0?3:B.ptPoseT>0?(B.ptPose||0):0,key='KYLW2'+base+k;
       if(!CCACHE[key]){const src=GEMI.pc[base].battle[0],p=14,[P,c2]=mk(cvs.width+2*p,cvs.height);c2.drawImage(cvs,p,0);P._padL=p;P._hd2=()=>kyHb2(P,'liwen',k,'left',src);CCACHE[key]=P}
       cvs=CCACHE[key]}}
-  const hw=cvs.width,hh=cvs.height,x=LW-88-(cvs._padL||0)+(B.intro>0?Math.round(B.intro*1.2):0),base=136;   /* Dec 12: six lower, so her head clears the hero's panel */
+  const hw=cvs.width,hh=cvs.height,x=LW-88+(typeof kyPX==='function'?kyPX():0)-(cvs._padL||0)+(B.intro>0?Math.round(B.intro*1.2):0),base=136;   /* Dec 12: six lower, so her head clears the hero's panel */
   if(pt.hit>0)pt.hit--;
   /* Dec 19 (Brandon: "liwen's sprite is notably bigger than the player sprites"): her sheet is as tall as the heroes' but her head and
      shoulders are drawn larger, so she read bigger; drawn at 85%, feet on the same line, centred where she stood */
@@ -9154,7 +9154,7 @@ function renderBattle(){
   rmLabFlush();   /* Dec 17: the names laid out together, so none covers another */
   if(!B.ngenA){
     const hsc=B.crownHead?1.3:B.kyIsl?.6:2,hb=0,HB=B.kyIsl?151:138;   /* Dec 18: small in the wampo against the island (src/kuyisland.js) */   // where the feet stand (the last battle's paintings are raised so her shoulder is here)   // feet stay planted (no idle bob); Dec 16: small on the giant's shoulder in the last battle
-    let hx=LW-52,hfr=0;
+    let hx=LW-52+(typeof kyPX==='function'?kyPX():0),hfr=0;   /* Dec 20 (Brandon): the party stands further in from the right edge */
     if(B.heroA>0){B.heroA--;const ph=Math.sin((16-B.heroA)/16*Math.PI);hx-=Math.round(ph*16);hfr=B.flash>0?1:2}   // Dec 15: the lunge holds the strike pose (the call pose with the flash of a word of power), instead of flickering through all four
     if(B.intro>0)hx+=Math.round(B.intro*1.2);
     const hurt=B.red>0;
@@ -11578,7 +11578,8 @@ function kyTimeTravel(done){
   document.body.appendChild(sk);
   let t=0,fin=false,loaded=false;const FPS=60;
   const P0=3.2*FPS,P1=P0+2.0*FPS,P2=P1+7.0*FPS,P3=P2+2.2*FPS,P4=P3+3.0*FPS;
-  const end=()=>{if(fin)return;fin=true;KY_HIDEHERO=false;ov.remove();sk.remove();if(SND)SND.stop(t>=P4-2?.8:.25);if(!loaded){loaded=true;done()}try{if(typeof AU!=='undefined'&&!AU.name&&prevSong&&typeof playSong==='function')playSong(prevSong)}catch(e){}};
+  window.KY_TT=1;
+  const end=()=>{if(fin)return;fin=true;window.KY_TT=0;KY_HIDEHERO=false;ov.remove();sk.remove();if(SND)SND.stop(t>=P4-2?.8:.25);if(!loaded){loaded=true;done()}try{if(typeof AU!=='undefined'&&!AU.name&&prevSong&&typeof playSong==='function')playSong(prevSong)}catch(e){}};
   sk.onclick=e=>{e.stopPropagation();end()};
   const lerp=(a,b,k)=>a+(b-a)*k,mix=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(lerp(v,b[i],k))).join(',')+')',ease=k=>k*k*(3-2*k);
   const grab=()=>{const [g,gc]=mk(LW,LH);gc.imageSmoothingEnabled=false;try{gc.drawImage(cvG,0,0,LW,LH)}catch(e){}return g};
@@ -11617,7 +11618,10 @@ function kyTimeTravel(done){
   /* master builds show what the sequence found, so a tester can report it */
   const DIAG=window.KEWUN_MASTER?('art '+(FALL?'ok':'none')+(PORTAL?'':' no-portal')+(TUN?'':' no-tunnel')+' · sound '+(SND?'ok':SNDERR?('error: '+SNDERR):(typeof AU==='undefined'||!AU.c)?'no-context':AU.c.state!=='running'?('ctx-'+AU.c.state):AU.muted?'muted':'none')+' · '+(typeof KYART_READY!=='undefined'&&KYART_READY?'art-loaded':'art-loading')+' · '+(window.KEWUN_BUILD||'')):'';
   function drawHeroAt(x,y,rot,sc,img){img=img||heroCv;if(!img)return;c.save();c.translate(x,y);c.rotate(rot);c.scale(sc,sc);c.drawImage(img,-img.width/2,-img.height/2);c.restore()}
-  function frame(){if(fin)return;t++;
+  /* Dec 20 (Brandon: the sound went mute for about 5 seconds): the picture's clock is the real clock now, not a count of screen
+     frames, so on a slower (or faster) screen it stays with the sound, which was scheduled in seconds */
+  let T0=0;
+  function frame(){if(fin)return;{const nw=performance.now();if(!T0)T0=nw;t=Math.max(t,Math.floor((nw-T0)/1000*FPS)+1)}
     c.clearRect(0,0,LW,LH);
     if(t<P0){ /* 0. the pull */
       const k=t/P0,shake=k*k*5,ox=Math.round((Math.sin(t*1.7)*.7+Math.sin(t*4.3)*.3)*shake),oy=Math.round((Math.cos(t*2.1)*.7+Math.sin(t*5.1+1)*.3)*shake);
@@ -13624,7 +13628,7 @@ TILEX['Ω']={draw(c,X,Y){R(c,X+1,Y+4,14,11,'#4a4650');R(c,X+2,Y+5,12,9,'#6a6672'
     const a=(frame/12)%(Math.PI*2);for(let i=0;i<10;i++){const r=1+i*.55,x=X+8+Math.cos(a+i*.7)*r,y=Y+9+Math.sin(a+i*.7)*r*.7;R(c,Math.round(x),Math.round(y),1,1,i%2?'#c8b8ff':'#8a78d8')}},
   act(){const F=S.flags;if(!F.ky_mangin)return;
     say([N('En el lecho del río, donde antes corría el agua, hay una piedra más vieja que cualquier otra que hayas visto. Tiene tallada una mujer con dos niños y, encima, un remolino que no está quieto: gira.','In the riverbed, where the water used to run, lies a stone older than any you have seen. Carved on it is a woman with two children and, above them, a whirl that is not still: it turns.'),
-      L('Liwen','Fey ta kuyfi kura. Ngoymatulfe ñi... wefün?','Es una piedra antigua. ¿Es donde... nació Ngoymatulfe?','It is an old stone. Is it where... Ngoymatulfe was born?'),
+      L('Liwen','Fey ta kuyfi kura. Ngoymatulfe ñi wüne wefün?','Es una piedra antigua. ¿La primera aparición de Ngoymatulfe?','It is an old stone. Ngoymatulfe\'s first appearance?'),
       N('Te acercas. El remolino te toma de la mano, como el de la cueva del olvido. Liwen grita tu nombre, y la voz se le estira como un hilo.','You come closer. The whirl takes you by the hand, like the one in the cave of forgetting. Liwen calls your name, and her voice stretches out like a thread.')],kzStart)}};
 function kzStart(){const F=S.flags;F.kz_on=1;F.ky_solo_kz_lof=1;F.ky_solo_kz_ruka=1;persist();sfx('enc');
   const go=()=>{loadMap('kz_lof',15,8);setTimeout(()=>say([{...N('Caes de pie, en un verano que no conoces. Hace calor; huele a humo y a pasto seco. Junto al río, unos niños gritan y se ríen en mapudungun, fuerte, como si nadie pudiera oírlos.','You land on your feet, in a summer you do not know. It is warm; it smells of smoke and dry grass. By the river some children shout and laugh in Mapudungun, loudly, as if no one could hear them.'),fx:()=>kzPan('ilu_kz_river')},
@@ -15382,7 +15386,7 @@ for(const id of ['kw_kellu','kr_lof'])for(const e of (MAPS[id]&&MAPS[id].ents)||
 
 /* in battle: the back row, drawn before Liwen */
 function kyDrawNawel(c){try{const act=B.nwPose>0;if(act)B.nwPose--;
-    const cv=ctCharSpriteBig('nawel','left',act?2:0),k=kyNwOwn()?.94:.88,w=Math.round(cv.width*k),h=Math.round(cv.height*k),x=LW-130+(B.intro>0?Math.round(B.intro*1.4):0)+(act?-6:0),base=128;
+    const cv=ctCharSpriteBig('nawel','left',act?2:0),k=kyNwOwn()?.94:.88,w=Math.round(cv.width*k),h=Math.round(cv.height*k),x=LW-130+(typeof kyPX==='function'?kyPX():0)+(B.intro>0?Math.round(B.intro*1.4):0)+(act?-6:0),base=128;
     ell(c,x+w/2,base,w*.4,3,'rgba(0,0,14,.3)');c.save();c.imageSmoothingEnabled=false;if(B.actor==='nw'&&frame%40<20)c.globalAlpha=.85;c.drawImage(cv,0,0,cv.width,cv.height,x,Math.round(base-h),w,h);c.restore()}catch(e){}}
 {const _w=kyNawelWord;kyNawelWord=function(){if(B)B.nwPose=36;return _w.apply(this,arguments)}}
 
@@ -16052,7 +16056,7 @@ function kyPartyPanel(c){if(!B||!(S.flags&&S.flags.ky_open))return false;const e
 
 /* the wekufü keep clear of the party */
 function kyFit(cx,w,boss){if(!B||!(S.flags&&S.flags.ky_open)||!B.pt)return cx;
-  const left=(B.nw&&kyNw())?LW-136:LW-94;
+  const left=((B.nw&&kyNw())?LW-136:LW-94)+(typeof kyPX==='function'?kyPX():0);
   if(boss)return Math.max(Math.round(w/2)+2,Math.min(cx,left-6-Math.round(w/2)));
   const k=Math.min(1,(left-30)/(LW-78));return Math.round(8+(cx-8)*k)}
 
@@ -18179,7 +18183,7 @@ const KXF_OATH=[['Ülkantu','no cantarán','they will not sing','canté','I sang
   ['Kim','no sabrán','they will not know','supe','I knew','Kimün'],['Wiño','no volverán','they will not come back','volví','I came back','Wiñon'],
   ['Tukulpa','no recordarán','they will not remember','recordé','I remembered','Tukulpan'],['Dungu','no hablarán','they will not speak','hablé','I spoke','Dungun']];
 function kxfStone(c){const s=B.kxSt;if(!s)return;s.t++;
-  const hx=LW-40,tx=s.state==='hang'?hx:hx;let y;
+  const hx=LW-40+(typeof kyPX==='function'?kyPX():0),tx=s.state==='hang'?hx:hx;let y;   // Dec 20: over the hero, wherever the party stands
   if(s.state==='hang')y=-6+Math.min(62,s.t*1.6)+Math.sin(s.t/3)*1.2;
   else if(s.state==='fall'){y=56+(s.t*s.t)*.08;if(y>=110&&!s.hit){s.hit=1;B.red=10;B.shake=8;sfx('hurt');if(s.dmg)pop(LW-40,96,'-'+s.dmg,'#ff7060');setTimeout(()=>{if(B)B.kxSt=null},350)}}
   else if(s.state==='burst'){if(s.t>36){B.kxSt=null;return}const k=s.t/36;c.save();c.globalCompositeOperation='lighter';
@@ -21606,6 +21610,27 @@ function kyAnOk(t){return !!(typeof KYAN!=='undefined'&&KYAN[t]&&KYANI[t+'L']&&K
   else if(d==='down')cv=kyAnFrame('dog','D',0,false);else if(d==='up')cv=kyAnFrame('dog','U',0,false);
   else cv=kyAnFrame('dog','I',Math.floor(frame/18)%2?3:2,d==='right');   // sitting, wagging
   return cv?{im:cv,flip:false}:_dg.apply(this,arguments)}}
+
+/* Dec 20 (Brandon): "the players should be moved more toward the center/left of the screen in battle as they are right up against the
+   right edge". The hero, Liwen and Nawel all stand kyPX() pixels further left: 26 on the narrowest screen, more on wide ones, where
+   the wekufü keep their places on the left and the gap was widest. The fights with their own staging (the boat by the island, the
+   tower's crown, the kuku's song) keep theirs. Numbers and sparks that start from the party move with it; those that start
+   from a wekufü (always at its own e.px) stay where they are. */
+function kyPX(){if(!B||B.kyIsl||B.crownHead||B.kuku||B.ngenA)return 0;return -(26+Math.round(Math.max(0,LW-256)*.45))}
+function kyPXfx(x){if(!B||mode!=='battle'||typeof x!=='number'||x<LW-150)return x;const d=kyPX();if(!d)return x;
+  if(B.en&&B.en.some(e=>e.px===x))return x;return x+d}
+{const _p=pop;pop=function(x){arguments[0]=kyPXfx(x);return _p.apply(this,arguments)}}
+{const _s=spark;spark=function(x){arguments[0]=kyPXfx(x);return _s.apply(this,arguments)}}
+
+/* Dec 20 playtest (2): Brandon fell through the whirl stone and landed "in the middle of a fight with Liwen present", and the story
+   could not go on. While the journey plays (some 17 seconds) the map underneath kept running, and a wekufü of the dry riverbed could
+   walk into the hidden hero and start a fight; the journey then loaded the time before on top of it. Now no fight starts while a
+   journey through time is playing, and if one is somehow open when the journey lands, it is closed first. */
+{const _en=engage;engage=function(){if(window.KY_TT)return;return _en.apply(this,arguments)}}
+{const _sb=startBattle;startBattle=function(){if(window.KY_TT)return;return _sb.apply(this,arguments)}}
+{const _tt=kyTimeTravel;kyTimeTravel=function(done){return _tt.call(this,function(){
+  try{if(B||mode==='battle'){B=null;mode='map';const m=document.getElementById('menu');if(m)m.style.display='none'}}catch(e){}
+  return done.apply(this,arguments)})}}
 
 /* ============================================================
    The master copy's list (Dec 12): everything built has a checkpoint, and Kuyfi's are all together.

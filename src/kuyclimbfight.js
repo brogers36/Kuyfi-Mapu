@@ -87,7 +87,7 @@ const KXF_OATH=[['Ülkantu','no cantarán','they will not sing','canté','I sang
   ['Kim','no sabrán','they will not know','supe','I knew','Kimün'],['Wiño','no volverán','they will not come back','volví','I came back','Wiñon'],
   ['Tukulpa','no recordarán','they will not remember','recordé','I remembered','Tukulpan'],['Dungu','no hablarán','they will not speak','hablé','I spoke','Dungun']];
 function kxfStone(c){const s=B.kxSt;if(!s)return;s.t++;
-  const hx=LW-40,tx=s.state==='hang'?hx:hx;let y;
+  const hx=LW-40+(typeof kyPX==='function'?kyPX():0),tx=s.state==='hang'?hx:hx;let y;   // Dec 20: over the hero, wherever the party stands
   if(s.state==='hang')y=-6+Math.min(62,s.t*1.6)+Math.sin(s.t/3)*1.2;
   else if(s.state==='fall'){y=56+(s.t*s.t)*.08;if(y>=110&&!s.hit){s.hit=1;B.red=10;B.shake=8;sfx('hurt');if(s.dmg)pop(LW-40,96,'-'+s.dmg,'#ff7060');setTimeout(()=>{if(B)B.kxSt=null},350)}}
   else if(s.state==='burst'){if(s.t>36){B.kxSt=null;return}const k=s.t/36;c.save();c.globalCompositeOperation='lighter';

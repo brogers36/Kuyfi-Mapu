@@ -192,7 +192,7 @@ function kyDrawPartner(c){const pt=B&&B.pt;if(!pt)return;
       const k=pt.hit>0?3:B.ptPoseT>0?(B.ptPose||0):0,key='KYLW2'+base+k;
       if(!CCACHE[key]){const src=GEMI.pc[base].battle[0],p=14,[P,c2]=mk(cvs.width+2*p,cvs.height);c2.drawImage(cvs,p,0);P._padL=p;P._hd2=()=>kyHb2(P,'liwen',k,'left',src);CCACHE[key]=P}
       cvs=CCACHE[key]}}
-  const hw=cvs.width,hh=cvs.height,x=LW-88-(cvs._padL||0)+(B.intro>0?Math.round(B.intro*1.2):0),base=136;   /* Dec 12: six lower, so her head clears the hero's panel */
+  const hw=cvs.width,hh=cvs.height,x=LW-88+(typeof kyPX==='function'?kyPX():0)-(cvs._padL||0)+(B.intro>0?Math.round(B.intro*1.2):0),base=136;   /* Dec 12: six lower, so her head clears the hero's panel */
   if(pt.hit>0)pt.hit--;
   /* Dec 19 (Brandon: "liwen's sprite is notably bigger than the player sprites"): her sheet is as tall as the heroes' but her head and
      shoulders are drawn larger, so she read bigger; drawn at 85%, feet on the same line, centred where she stood */

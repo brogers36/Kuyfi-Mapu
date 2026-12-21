@@ -51,6 +51,6 @@ function kyPartyPanel(c){if(!B||!(S.flags&&S.flags.ky_open))return false;const e
 
 /* the wekufü keep clear of the party */
 function kyFit(cx,w,boss){if(!B||!(S.flags&&S.flags.ky_open)||!B.pt)return cx;
-  const left=(B.nw&&kyNw())?LW-136:LW-94;
+  const left=((B.nw&&kyNw())?LW-136:LW-94)+(typeof kyPX==='function'?kyPX():0);
   if(boss)return Math.max(Math.round(w/2)+2,Math.min(cx,left-6-Math.round(w/2)));
   const k=Math.min(1,(left-30)/(LW-78));return Math.round(8+(cx-8)*k)}

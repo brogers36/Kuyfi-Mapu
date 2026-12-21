@@ -319,3 +319,10 @@ Brandon: "all party members should have turns which the player can control. Each
 - Nawel is the cheche: the epilogue now has the cheche by the kütral telling his epew of the young man with straw in his hair, the girl with the red and black cord, and someone from very far away; he laughs, and you know the laugh. Narration only.
 - The eddy's lof is now Ellkachi Mapu (was Wentemapu) everywhere: map names, warp stone, atlas, arena group, master checkpoint.
 - Carmen's "next game" line stays (Brandon: a deliberate 4th-wall breaker).
+
+## Dec 20 (9): battle staging, the whirl stone, the journey
+- The hero steps forward when a Dungun order lands (or misses), as in Kewün; before, only Newen strikes and joint attacks did.
+- The party stands further in from the right edge: 26 px on the narrowest screen, more on wide ones (src/kuybpos.js). Damage numbers and sparks from the party follow; the wekufü keep clear of the new line. The island boat, the crown, the kuku's fight keep their own staging.
+- The whirl stone: «Fey ta kuyfi kura. Ngoymatulfe ñi wüne wefün?» (¿La primera aparición de Ngoymatulfe? / Ngoymatulfe's first appearance?).
+- The journey through time keeps to the real clock, so the picture and its sound end together on any screen (on a slow phone the picture ran on for seconds after the sound had finished: the "mute" gap).
+- No fight can start while the journey plays; a wekufü of the dry riverbed could walk into the hidden hero, and the time before then loaded on top of the fight (Liwen present, story stuck). Any fight still open on landing is closed (src/kuydec20b.js).

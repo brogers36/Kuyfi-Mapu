@@ -852,7 +852,7 @@ function renderBattle(){
   rmLabFlush();   /* Dec 17: the names laid out together, so none covers another */
   if(!B.ngenA){
     const hsc=B.crownHead?1.3:B.kyIsl?.6:2,hb=0,HB=B.kyIsl?151:138;   /* Dec 18: small in the wampo against the island (src/kuyisland.js) */   // where the feet stand (the last battle's paintings are raised so her shoulder is here)   // feet stay planted (no idle bob); Dec 16: small on the giant's shoulder in the last battle
-    let hx=LW-52,hfr=0;
+    let hx=LW-52+(typeof kyPX==='function'?kyPX():0),hfr=0;   /* Dec 20 (Brandon): the party stands further in from the right edge */
     if(B.heroA>0){B.heroA--;const ph=Math.sin((16-B.heroA)/16*Math.PI);hx-=Math.round(ph*16);hfr=B.flash>0?1:2}   // Dec 15: the lunge holds the strike pose (the call pose with the flash of a word of power), instead of flickering through all four
     if(B.intro>0)hx+=Math.round(B.intro*1.2);
     const hurt=B.red>0;

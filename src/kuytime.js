@@ -97,7 +97,8 @@ function kyTimeTravel(done){
   document.body.appendChild(sk);
   let t=0,fin=false,loaded=false;const FPS=60;
   const P0=3.2*FPS,P1=P0+2.0*FPS,P2=P1+7.0*FPS,P3=P2+2.2*FPS,P4=P3+3.0*FPS;
-  const end=()=>{if(fin)return;fin=true;KY_HIDEHERO=false;ov.remove();sk.remove();if(SND)SND.stop(t>=P4-2?.8:.25);if(!loaded){loaded=true;done()}try{if(typeof AU!=='undefined'&&!AU.name&&prevSong&&typeof playSong==='function')playSong(prevSong)}catch(e){}};
+  window.KY_TT=1;
+  const end=()=>{if(fin)return;fin=true;window.KY_TT=0;KY_HIDEHERO=false;ov.remove();sk.remove();if(SND)SND.stop(t>=P4-2?.8:.25);if(!loaded){loaded=true;done()}try{if(typeof AU!=='undefined'&&!AU.name&&prevSong&&typeof playSong==='function')playSong(prevSong)}catch(e){}};
   sk.onclick=e=>{e.stopPropagation();end()};
   const lerp=(a,b,k)=>a+(b-a)*k,mix=(a,b,k)=>'rgb('+a.map((v,i)=>Math.round(lerp(v,b[i],k))).join(',')+')',ease=k=>k*k*(3-2*k);
   const grab=()=>{const [g,gc]=mk(LW,LH);gc.imageSmoothingEnabled=false;try{gc.drawImage(cvG,0,0,LW,LH)}catch(e){}return g};
@@ -136,7 +137,10 @@ function kyTimeTravel(done){
   /* master builds show what the sequence found, so a tester can report it */
   const DIAG=window.KEWUN_MASTER?('art '+(FALL?'ok':'none')+(PORTAL?'':' no-portal')+(TUN?'':' no-tunnel')+' · sound '+(SND?'ok':SNDERR?('error: '+SNDERR):(typeof AU==='undefined'||!AU.c)?'no-context':AU.c.state!=='running'?('ctx-'+AU.c.state):AU.muted?'muted':'none')+' · '+(typeof KYART_READY!=='undefined'&&KYART_READY?'art-loaded':'art-loading')+' · '+(window.KEWUN_BUILD||'')):'';
   function drawHeroAt(x,y,rot,sc,img){img=img||heroCv;if(!img)return;c.save();c.translate(x,y);c.rotate(rot);c.scale(sc,sc);c.drawImage(img,-img.width/2,-img.height/2);c.restore()}
-  function frame(){if(fin)return;t++;
+  /* Dec 20 (Brandon: the sound went mute for about 5 seconds): the picture's clock is the real clock now, not a count of screen
+     frames, so on a slower (or faster) screen it stays with the sound, which was scheduled in seconds */
+  let T0=0;
+  function frame(){if(fin)return;{const nw=performance.now();if(!T0)T0=nw;t=Math.max(t,Math.floor((nw-T0)/1000*FPS)+1)}
     c.clearRect(0,0,LW,LH);
     if(t<P0){ /* 0. the pull */
       const k=t/P0,shake=k*k*5,ox=Math.round((Math.sin(t*1.7)*.7+Math.sin(t*4.3)*.3)*shake),oy=Math.round((Math.cos(t*2.1)*.7+Math.sin(t*5.1+1)*.3)*shake);
