@@ -20,8 +20,8 @@
     {id:'kvk_sh1',kind:'animal',look:'ofisa',x:5,y:6,pen:[4,6,8,6],talk:()=>say([L('Ufisa','Mee...','Bee...','Baa...')])},
     {id:'kvk_sh2',kind:'animal',look:'ofisa',x:28,y:1,pen:[27,1,30,1],talk:()=>say([L('Ufisa','Mee...','Bee...','Baa...')])});
   /* ---- the puzzle: the day in order ---- */
-  put('kv_kellu',3,8,'N');put('kv_kellu',26,8,'N');put('kv_kellu',11,13,'N');put('kv_kellu',1,4,'I');
-  m.pz={kind:'N',tiles:{'3,8':{lab:'puliwen',i:0},'26,8':{lab:'rangiantü',i:1},'11,13':{lab:'pun',i:2}},done:()=>{S.flags['pz:kv_kellu:st']=1;persist();if(!S.flags['t:kv_kellu:32,1'])grid[1][32]='C';say([L('','Pun!','La última piedra se enciende. Al norte, junto a los árboles, se oye cómo se corre una roca: había algo debajo.','The last stone lights up. To the north, by the trees, you hear a rock sliding away: there was something under it.'),praise()])},
+  put('kv_kellu',3,8,'N');put('kv_kellu',26,8,'N');put('kv_kellu',14,8,'N');put('kv_kellu',1,4,'I');
+  m.pz={kind:'N',tiles:{'3,8':{lab:'puliwen',i:0},'26,8':{lab:'rangiantü',i:1},'14,8':{lab:'pun',i:2}},done:()=>{S.flags['pz:kv_kellu:st']=1;persist();if(!S.flags['t:kv_kellu:32,1'])grid[1][32]='C';say([L('','Pun!','La última piedra se enciende. Al norte, junto a los árboles, se oye cómo se corre una roca: había algo debajo.','The last stone lights up. To the north, by the trees, you hear a rock sliding away: there was something under it.'),praise()])},
     hint:N('Pista: el día en orden: puliwen (la madrugada), rangiantü (el mediodía), pun (la noche).','Hint: the day in order: puliwen (dawn), rangiantü (noon), pun (night).')};
   m.chests=Object.assign({},m.chests,{'32,1':'piwke'});
   m.signs=Object.assign({},m.signs,{'1,4':[N('Un palo con tres marcas talladas, una sobre otra: un sol que sale, un sol alto, una luna. Debajo: «Antü ñi rüpü». El camino del día. Hay tres piedras talladas en los campos.','A post with three carved marks, one above the other: a rising sun, a high sun, a moon. Below: «Antü ñi rüpü». The path of the day. There are three carved stones in the fields.')]});

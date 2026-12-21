@@ -34,3 +34,53 @@ function kcCanFinish(tiles,sx,sy){const key=(x,y)=>x+','+y,left=new Set(tiles.fi
    when the main task moves to another map, the arrows turn toward the new one. (Opening the Küdaw list still does the same.) */
 autoGuide=function(){const F=S&&S.flags;if(!F)return null;const g=guideTarget();return g&&CUR!==g.map?Object.assign({auto:1},g):null};
 {const _gs=guideStep;guideStep=function(){if(GUIDE&&GUIDE.auto){const g=guideTarget();if(!g||g.map!==GUIDE.map){GUIDE=null;GNXk=null}}return _gs.apply(this,arguments)}}
+/* ============================================================
+   Dec 21 (Brandon: "all arrows should stay until the quests are completed. Not all arrows are appearing either."):
+   the arrows (gold: the story; purple: the optional tasks) now cover the whole game, and each stays until its task is done.
+   1) people: the wise papay at every change of season and when the Ifünche falls, Antünao, Rayen for the trafkintu, the old man
+      and young Ayün in the time before, Kallfüray at night, the four tellers of Rimü, the kuku at the end;
+   2) things to touch: the rain stone, the three burnt circles, the three smokes of the veranada, the three echo stones, the
+      pewen to ask and its fallen cones, the cords and the flat stone of the old pewen;
+   3) doors: a ruka or a place whose door hides someone with an arrow gets the arrow over its door;
+   4) the gold path now also leads down stairs (into the dens and caves), not only through edges and doors.
+   ============================================================ */
+{const or=(id,g)=>{const f=KQM[id];KQM[id]=F=>!!((f&&f(F))||g(F))};
+  or('ky_kimche',F=>(F.ky_ifun&&!F.kq_arc2)||(F.ky_truf&&!F.ky_pewun)||(F.ky_pewun2_done&&!F.ky_walung)||(F.ky_walung2_done&&!F.ky_rimu));
+  or('kv_antunao',F=>F.ky_pewun&&!F.ky_pe);
+  KQM.kz_kall=F=>!!(F.kz_on&&(!F.kz_plead||(F.kz_thread&&!F.ky_oath_done)));
+  or('kz_kall2',F=>F.kz_on&&F.kz_thread&&!F.ky_oath_done);
+  or('kz_elder',F=>F.kz_on&&F.kz_kids&&!F.kz_cord);
+  or('kz_ch2r',F=>F.kz_on&&F.kz_cord&&!F.kz_thread);
+  for(let i=0;i<4;i++)or('kr_tell'+i,F=>F.ky_rimu&&!F['kr_ep'+(i+1)])}
+const KQT=[
+  ['kv_leufu','2,2',F=>F.ky_pe&&!F.kv_low],
+  ['kw_kellu','24,3',F=>F.ky_nawel&&!F.kw_f1],['kw_kellu','8,10',F=>F.ky_nawel&&!F.kw_f2],['kw_kellu','28,11',F=>F.ky_nawel&&!F.kw_f3],
+  ['kw_pewen','30,3',F=>F.kw_shep&&!F.kw_an1],['kw_pewen','4,12',F=>F.kw_shep&&!F.kw_an2],['kw_pewen','24,12',F=>F.kw_shep&&!F.kw_an3],
+  ['kr_kuru','8,4',F=>F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.kr_echo1],['kr_kuru','28,12',F=>F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.kr_echo2],['kr_kuru','12,12',F=>F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.kr_echo3],
+  ['kr_pewen','15,11',F=>F.kr_pin0&&!F.kr_asked],
+  ['kr_pewen','7,4',F=>F.kr_asked&&!F.kr_pinon_done&&!F.kr_c1],['kr_pewen','25,5',F=>F.kr_asked&&!F.kr_pinon_done&&!F.kr_c2],['kr_pewen','30,10',F=>F.kr_asked&&!F.kr_pinon_done&&!F.kr_c3],
+  ['kr_kuyfi','15,6',F=>F.kr_follow&&!F.mys5],['kr_kuyfi','8,6',F=>F.mys5&&!F.kr_pewen_done]];
+function kyArrowAt(c,X,Y,side){c.save();c.translate(Math.round(X),Math.round(Y));c.lineWidth=1.5;c.strokeStyle=side?'#2a0e44':'#3a1a08';c.fillStyle=side?'#c896ff':'#ffd34a';
+  c.beginPath();c.moveTo(-5,-7);c.lineTo(5,-7);c.lineTo(5,-2);c.lineTo(8,-2);c.lineTo(0,7);c.lineTo(-8,-2);c.lineTo(-5,-2);c.closePath();c.stroke();c.fill();
+  c.fillStyle=side?'#f0dcff':'#fff2c0';c.fillRect(-1,-6,2,6);c.restore()}
+/* who in a map has an arrow now: 'g' (story), 's' (optional) or '' */
+function kyMapMark(id){const m=MAPS[id];if(!m)return '';const F=S.flags;let r='';
+  for(const e of (m.ents||[])){if(!e.id||(e.req&&!F[e.req])||!kyMainMarked(e.id))continue;if(!KQS.has(e.id))return 'g';r='s'}
+  for(const q of KQT)if(q[0]===id&&q[2](F))return 'g';return r}
+{const _dm=drawMainMarks;drawMainMarks=function(c,cx,cy){_dm.apply(this,arguments);if(!S||!S.flags||!M)return;const F=S.flags,bob=Math.round(Math.abs(Math.sin(frame/9))*4);
+  for(const q of KQT){if(q[0]!==CUR||!q[2](F))continue;const [x,y]=q[1].split(',').map(Number);if(grid[y]&&grid[y][x]===M.floor)continue;
+    kyArrowAt(c,x*T-cx+8,y*T-cy+VY-21-bob,false)}
+  for(const k in (M.doors||{})){const D=M.doors[k];if(!D||!D.to||(D.req&&!F[D.req]))continue;const mk=kyMapMark(D.to);if(!mk)continue;
+    const [x,y]=k.split(',').map(Number);kyArrowAt(c,x*T-cx+8,y*T-cy+VY-23-bob,mk==='s')}}}
+/* the gold path down stairs: the stairs of a map count as one more way to the next map */
+function kyStairsAt(id){const m=MAPS[id];if(!m||!m.stairs||!m.stairs.to)return null;
+  const find=rows=>{for(let y=0;y<(rows||[]).length;y++){const r=rows[y],x=(r&&r.join?r.join(''):String(r)).indexOf('S');if(x>=0)return x+','+y}return null};
+  return (id===CUR&&typeof grid!=='undefined'&&find(grid))||find(m.rows)||(typeof KYROWS!=='undefined'&&(find(KYROWS[id+'_low'])||find(KYROWS[id])))||null}
+function kyRoute(to){if(CUR===to)return null;const F=S.flags,prev={[CUR]:null},q=[CUR];
+  while(q.length){const id=q.shift();if(id===to)break;const m=MAPS[id];if(!m)continue;
+    for(const d in (m.edges||{})){const t=m.edges[d].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,dir:d};q.push(t)}}
+    for(const k in (m.doors||{})){const t=m.doors[k].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,door:k};q.push(t)}}
+    const st=m.stairs&&m.stairs.to;if(st&&MAPS[st]&&!(st in prev)&&!(m.stairs.req&&!F[m.stairs.req])){const s=kyStairsAt(id);if(s){prev[st]={from:id,door:s};q.push(st)}}}
+  if(!(to in prev))return null;let t=to;while(prev[t]&&prev[t].from!==CUR)t=prev[t].from;return prev[t]?Object.assign({to:t},prev[t]):null}
+guideNext=function(){if(!GUIDE)return null;if(CUR===GUIDE.map)return GUIDE.dir?{dir:GUIDE.dir}:null;return kyRoute(GUIDE.map)};
+kyBfsStep=function(to){return kyRoute(to)};

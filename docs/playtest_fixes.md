@@ -347,3 +347,10 @@ Brandon: "all party members should have turns which the player can control. Each
 ## Dec 21: Trufken ñi lolo 1, the brazier of pun behind the slab
 - The slab opens when the ash patch above it is walked whole; played through, it works. But walking into a slab said nothing, its look-at line did not say what moves it, and from the middle of an edge of the 3x3 patch it cannot be done, so a player entering from the corridor below could fail forever. Now walking into (or looking at) a slab says where its ash or speaking stone is; and stepping onto a patch from a tile where it cannot be finished throws you straight back off, with the reason and a hint (src/kuydec21.js).
 - (Dec 21) The gold arrows toward the main task lead the way the whole game (before: only until the Pukem lof gathered, after that only when the Küdaw list was opened), and turn toward the new map whenever the main task moves (src/kuydec21.js). After the whirl stone they lead to Rayen in Pewün's lof.
+
+## Dec 21 (arrows, pun stone)
+- Arrows stay until each task is done: the wise papay at every season change, Antünao until the rain is asked, the old man and young Ayün and Kallfüray in the time before, the four Rimü tellers.
+- New gold arrows over things to touch while their task is open: the rain stone, the three burnt circles, the three smokes, the three echo stones, the pewen to ask and its fallen cones, the old pewen's cords and flat stone.
+- A door gets an arrow (gold or purple) when someone with an arrow is inside.
+- The gold path now leads down stairs into dens and caves too.
+- Ketrawe: the pun stone moved from 11,13 (hidden under the tree line) to 14,8, by the road.
