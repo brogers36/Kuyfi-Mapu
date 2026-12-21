@@ -75,9 +75,9 @@ ET.kp_am.atk=4;
 /* ---------- the eddy: no weather inside it; a kütral reaches it once all seven stones are read (so it can never be missed); after a defeat inside, you wake by its own kütral ---------- */
 {const _wk=wxKey;wxKey=function(){if(M&&M.region==='eddy')return null;return _wk.apply(this,arguments)}}
 {const _wo=kyfWarpOpts;kyfWarpOpts=function(){const o=_wo.apply(this,arguments),F=S.flags||{};
-  /* Dec 19 (Brandon: "I got randomly sent to Wentemapu from a kütral in Pukem"): this entry was put first in the kütral's list, where a
+  /* Dec 19 (Brandon: "I got randomly sent to Ellkachi Mapu from a kütral in Pukem"): this entry was put first in the kütral's list, where a
      quick tap lands; it now goes after the places of the land, before «Volver» if there is one */
-  if((F.kq_walls||0)>=7&&!F.ed_done){const it={m:'Ñamlu antü',g:S.gloss==='en'?'the little eddy off the current of time (Wentemapu)':'el remolino pequeño, fuera de la corriente del tiempo (Wentemapu)',v:'eddy'};const back=o.findIndex(x=>x&&(x.v==='x'||x.v==='back'||/^(Volver|Back|Wiñotun)/.test(x.m||'')));if(back>=0)o.splice(back,0,it);else o.push(it)}
+  if((F.kq_walls||0)>=7&&!F.ed_done){const it={m:'Ñamlu antü',g:S.gloss==='en'?'the little eddy off the current of time (Ellkachi Mapu)':'el remolino pequeño, fuera de la corriente del tiempo (Ellkachi Mapu)',v:'eddy'};const back=o.findIndex(x=>x&&(x.v==='x'||x.v==='back'||/^(Volver|Back|Wiñotun)/.test(x.m||'')));if(back>=0)o.splice(back,0,it);else o.push(it)}
   return o}}
 {const _lm=loadMap;loadMap=function(id,x,y){if(id==='eddy'){const F=S.flags;F.ed_ret={map:CUR,x:P.x,y:P.y};persist();RM_SKIP=1;return kyTimeTravel(()=>{RM_SKIP=0;rmEnter()})}
   const was=MAPS[CUR]&&MAPS[CUR].region==='eddy',r=_lm.apply(this,arguments),now=MAPS[id]&&MAPS[id].region==='eddy',F=S.flags;
@@ -101,7 +101,7 @@ Object.assign(KY_WP,{
   fnguru:WP('Koylatuymi.','Mentiste.','You lied.','Koylatulan.','No mentí.','I did not lie.','Koylatun.','Mentí.','I lied.','Koylatulaymi.','No mentiste.','You did not lie.'),
   fpudu:WP('Kintulaymi.','No buscas.','You do not look.','Kintun.','Busco.','I look.','Kintulan.','No busco.','I do not look.','Kintuy.','Busca.','He/she looks.')});
 
-/* Dec 18 (Brandon): some Wentemapu wekufü were drawn looking left, away from the heroes. Their art is mirrored once,
+/* Dec 18 (Brandon): some Ellkachi Mapu wekufü were drawn looking left, away from the heroes. Their art is mirrored once,
    in every table it lives in, so they face the party in battle (and keep one facing on the map) */
 const KY_MIRROR=['ed_counter','ed_aeon'];   // Dec 19 (2): ed_late taken out, Brandon saw it still facing away: its art already faces the party   // Dec 19 (checked in battle, both art sizes): ed_aeon added; ed_circle, ed_stop and ed_morning taken out, their art already faces the party and the mirror turned them away
 {const _gf=gemFlush;gemFlush=function(){if(typeof GEMI!=='undefined')for(const tb of ['en','mp','mm','idl','rz','ch']){const T=GEMI[tb];if(!T)continue;

@@ -38,7 +38,7 @@ P('Recommendation (option 2 from the last list): a tuning pass that lowers boss 
 H('3. Findings and fixes this round'),
 B('Gendered Spanish: glosses such as "tú solo", "yo, solo", "sigues solo" and "vas solo" now become feminine for a heroine, in both dialogue and menus. Tested with capitalised and lowercase forms. The hero\'s text is unchanged.'),
 B('Liwen singing: her teal dye also colours her open mouth when she sings. Her own battle and overworld sheets (the Gemini prompts already sent) will fix this; nothing more to do in code until the art arrives.'),
-B('Remolino (Wentemapu and the heart) shows no guide arrow. This is on purpose, from the audit fixes.'),
+B('Remolino (Ellkachi Mapu and the heart) shows no guide arrow. This is on purpose, from the audit fixes.'),
 H('4. Path check details'),
 P('62 checkpoint steps are linked by map edges or stairs. The tool flagged three steps as not linked; each one is a scripted move in the story and was confirmed in code:'),
 B('Final 3, kd_deep to kp_lof: the pull (kfPull) moves the player.'),

@@ -1,7 +1,7 @@
 /* ============================================================
    MAPA (Dec 18, Brandon: "the map art needs updating and should also be a temporal map, due to time travel").
    Kewün's map of Wallmapu is replaced in Kuyfi Mapu by a map of TIME: a line of eras along the bottom
-   (Kuyfi kuyfi · Pukem · Pewün · Walüng · Rimü · Wentemapu · Fewla · Ka antü), and above it the land of the era
+   (Kuyfi kuyfi · Pukem · Pewün · Walüng · Rimü · Ellkachi Mapu · Fewla · Ka antü), and above it the land of the era
    chosen, stitched together from the game's own maps by their exits (each map drawn from its own tiles), so it is
    always true to the game. In the four seasons of Kuyfi the land is the same valley: the season chosen is lit and
    the others sleep under its weather. Maps not yet walked stay under fog; the hero, the gold task and the purple
@@ -14,7 +14,7 @@ const KYA_ERAS=[
   {id:'pewun',m:'Pewün',es:'Kuyfi · primavera',en:'Kuyfi · spring',reg:['pewun'],lay:['pukem','pewun','walung','rimu'],root:'k_lof'},
   {id:'walung',m:'Walüng',es:'Kuyfi · verano',en:'Kuyfi · summer',reg:['walung'],lay:['pukem','pewun','walung','rimu'],root:'k_lof'},
   {id:'rimu',m:'Rimü',es:'Kuyfi · otoño',en:'Kuyfi · autumn',reg:['rimu'],lay:['pukem','pewun','walung','rimu'],root:'k_lof'},
-  {id:'eddy',m:'Wentemapu',es:'El día robado, que vuelve a empezar',en:'The stolen day, starting over',reg:['eddy'],lay:['eddy'],root:'ed_lof'},
+  {id:'eddy',m:'Ellkachi Mapu',es:'El día robado, que vuelve a empezar',en:'The stolen day, starting over',reg:['eddy'],lay:['eddy'],root:'ed_lof'},
   {id:'fewla',m:'Fewla',es:'Hoy: el lof de tu kuku',en:'Today: your kuku\'s lof',reg:['kpres'],lay:['kpres'],root:'kp_lof'},
   {id:'future',m:'Ka antü',es:'Santiago, en otro tiempo',en:'Santiago, in another time',reg:['future'],lay:['future'],root:'kf_stgo'}];
 const KYA_PAL={

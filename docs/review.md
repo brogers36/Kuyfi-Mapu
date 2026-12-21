@@ -891,7 +891,7 @@ Points to check:
 - «wüñotrekange» is marked wrong in Trawün (it would send Liwen back alone), while «wüñotrekange» is right in Dungun (an order to a wekufü). The contrast is meant to teach who the ending points at.
 
 ## The time eddy, the loop and the -ke- district (Dec 17)
-Names ruled by Brandon: Wentemapu, Antüray, llampüdken wekufü, füw wekufü, inagkülelu, fütra witrakünulelu, miyawmiyawmekelu, rüngküyawlu, konantü wekufü, puliwen wekufü, rangiantü wekufü, rakikurafe. New lines to check:
+Names ruled by Brandon: Ellkachi Mapu (Dec 20; was Wentemapu), Antüray, llampüdken wekufü, füw wekufü, inagkülelu, fütra witrakünulelu, miyawmiyawmekelu, rüngküyawlu, konantü wekufü, puliwen wekufü, rangiantü wekufü, rakikurafe. New lines to check:
 | Mapudungun | Español | English | where |
 |---|---|---|---|
 | Puliwen mew umawtukey ti trewa / Rangiantü mew umawtukey ti trewa | De mañana / al mediodía suele dormir el perro | The dog usually sleeps in the morning / at noon | the dog's habit (correct answers) |

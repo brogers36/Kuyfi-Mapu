@@ -313,3 +313,9 @@ Brandon: "all party members should have turns which the player can control. Each
 - Every Kuyfi fight (55: bosses, minibosses, secret wekufü) was fought to the end by a test player; all can be won and return to the map with their flag set. ed_counter appears only once the -we- district is done (by design).
 - Door, landing and lof round-trip audits: clean.
 - Fix: a battle command picked after the battle had already ended no longer throws an error (kuymenu.js, kuycore.js, battle.js).
+
+## Dec 20 (8): plot continuity (Brandon: "fix 1-3")
+- Liwen and her chuchu: Liwen now says her chuchu left the lof when she was very small and she does not remember her face (menoko cord; the trarilonko). At Nawel's mother's, Liwen goes quiet looking at Nawel's cord. At the old pewen, after «Chuchu?», a player who never heard it is told once that Liwen's chuchu left one morning without a word. Narration only; no new Mapudungun.
+- Nawel is the cheche: the epilogue now has the cheche by the kütral telling his epew of the young man with straw in his hair, the girl with the red and black cord, and someone from very far away; he laughs, and you know the laugh. Narration only.
+- The eddy's lof is now Ellkachi Mapu (was Wentemapu) everywhere: map names, warp stone, atlas, arena group, master checkpoint.
+- Carmen's "next game" line stays (Brandon: a deliberate 4th-wall breaker).

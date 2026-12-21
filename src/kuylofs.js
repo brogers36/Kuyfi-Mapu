@@ -101,7 +101,7 @@ ARENA.length=0;
   .forEach(([t,f,bg])=>ARENA.push({g:0,t,f,bg,av:null}));
 for(const id in MAPS){const sb=MAPS[id].sbt;if(!/^k/.test(id)||!sb||!sb.boss||!/^ky_sb/.test(sb.flag))continue;ARENA.push({g:1,t:sb.boss,f:sb.flag,bg:MAPS[id].bg,av:null,from:id})}
 /* Dec 20: the time eddy's three (its design: "after the tower it stays reachable from the arena menu") */
-const KY_ARENA_G2=['Wentemapu','Wentemapu'];
+const KY_ARENA_G2=['Ellkachi Mapu','Ellkachi Mapu'];
 for(const [t,f,m] of [['ed_noon','ed_noon_won','ed_leuf'],['ed_counter','ed_counter_won','ed_pilla'],['ed_heart0','ed_heart_won','ed_lof']])if(ET[t])ARENA.push({g:2,t,f,bg:(MAPS[m]&&MAPS[m].bg)||'field',av:null});
 arenaOpen=function(){return !!(S&&S.flags&&S.flags.ky_ifun)};
 {const _af=arenaFight;arenaFight=function(a){const k=a.from&&typeof KY_BGK_OF!=='undefined'?KY_BGK_OF[a.from]:(a.bg==='cave'?'k_cave':null);

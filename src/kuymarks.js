@@ -16,7 +16,7 @@ Object.assign(KQM,{
  /* Rimü */
  kr_nanku:F=>!F.kr_pewen_done, kr_silent:F=>F.ky_rimu1_done&&!F.kr_follow, kf_nawel:F=>!F.ky_barrier,
  kr_roof:F=>!F.kr_roof_done, kr_kuku:F=>!F.kr_help_done, kr_small:F=>!F.kr_help_done, kr_lizard:F=>!F.kr_lizard_done,
- /* the time before, and Wentemapu */
+ /* the time before, and Ellkachi Mapu */
  kz_kall:F=>!F.kz_plead, kz_ch1:F=>F.kz_kask&&!F.kz_kids, kz_ch2:F=>F.kz_kask&&!F.kz_kids,
  ed_ox:F=>F.ed_met&&!F.edl_ox, ed_boatman:F=>F.ed_met&&!F.edl_boat, ed_kuse:F=>F.ed_met&&!F.edl_path});
 delete KQM.kp_elder;KQS.delete('kp_elder');delete KQM.kp_palife;KQS.delete('kp_palife');

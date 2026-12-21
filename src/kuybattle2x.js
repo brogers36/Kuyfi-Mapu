@@ -23,7 +23,7 @@
 function en2x(t,size,fr,cv){if(typeof GEMI2==='undefined'||!GEMI2.en[t])return null;const im=GEMI.en[t];if(!im)return null;
   const W=cv.width*2,H=cv.height*2,key='E2'+t+'_'+size+'_'+fr;if(ECACHE[key])return ECACHE[key];
   let src;
-  /* Dec 19 (Brandon: some Wentemapu wekufü still faced the wrong way): the twice-size battle art comes from GEMI2, which the mirroring
+  /* Dec 19 (Brandon: some Ellkachi Mapu wekufü still faced the wrong way): the twice-size battle art comes from GEMI2, which the mirroring
      in kuyfixes.js (KY_MIRROR) did not touch; those wekufü are drawn mirrored here too */
   const flip=typeof KY_MIRROR!=='undefined'&&KY_MIRROR.includes(t),put=(c,s,x,y)=>{if(!flip)return c.drawImage(s,x,y);c.save();c.translate(W,0);c.scale(-1,1);c.drawImage(s,W-x-s.naturalWidth,y);c.restore()};
   if(fr>=10){src=GEMI2.idl[t]&&GEMI2.idl[t][fr-10];if(!src||!src.naturalWidth)return null;const [o,c]=mk(W,H);c.imageSmoothingEnabled=false;

@@ -27,7 +27,7 @@ const C=[
 ['ed_heart','The heart of the eddy','final boss of the eddy','boss-size, the largest of all, like the largest reference in ref_big','b','The stolen day itself, wound into a great spiral that floats above the ground: a broad coiled vortex of sky, light and cloud, with a calm, sad face in its centre. Its three forms differ only in colour and in what swirls in it. PAST: sepia and dusty rose, the spiral turning backwards, faded shapes of the morning caught in it (a jug, a stone, a thread). PRESENT: pale gold, the spiral stopped, crusted with the frost of frozen light like the Stopped One. FUTURE: deep violet and night blue, the spiral reaching forward in long streaks, with small points of light like the first stars.','3']];
 const kids=[];
 kids.push(new Paragraph({children:[new TextRun({text:'Kuyfi Mapu · Los wekufü del remolino',font:F,size:40,bold:true,color:G})],spacing:{after:80}}));
-kids.push(P([new TextRun({text:'Prompts para Gemini: los once seres del día robado de Wentemapu · 17 de diciembre de 2026',font:F,size:20,color:G,italics:true})]));
+kids.push(P([new TextRun({text:'Prompts para Gemini: los once seres del día robado de Ellkachi Mapu · 17 de diciembre de 2026',font:F,size:20,color:G,italics:true})]));
 kids.push(H1('What these are'));
 kids.push(P('The eight ordinary creatures, the two minibosses and the boss of the time eddy (docs/Kuyfi_Mapu_remolino_diseno.docx). None of them appears in Kewün Newen or elsewhere in Kuyfi Mapu, and none is a being from Mapuche tradition: they are made of the stolen day itself. The names are working names; the Mapudungun names are still Brandon\'s to give, and a name can change without changing the picture.'));
 kids.push(H1('How to use this document'));

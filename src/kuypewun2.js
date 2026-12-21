@@ -73,7 +73,7 @@ function kvOldCord(){const F=S.flags;
   if(!F.mys1){F.mys1=1;persist();sfx('pick')}
   say([N('Un cordón viejo, amarrado a los juncos. Rojo y negro, desteñido. El tejido es el mismo que el del cordón que le diste a Ayün: el mismo dibujo, el mismo nudo.','An old cord tied to the reeds. Red and black, faded. The weave is the same as the cord you gave Ayün: the same pattern, the same knot.'),
     L('Liwen','Fey trarin... tañi chuchu ka feyti trarin ngülamkefi.','Ese nudo... mi chuchu también hace ese nudo.','That knot... my chuchu ties that knot too.'),
-    N('Liwen lo mira un momento más, y sigue caminando sin decir nada.','Liwen looks at it a moment longer, and walks on without saying anything.')])}
+    N('Liwen lo mira un momento más. «Se fue del lof cuando yo era muy chica», dice bajito. «No me acuerdo de su cara. Solo del nudo.» Y sigue caminando.','Liwen looks at it a moment longer. "She left the lof when I was very small," she says softly. "I do not remember her face. Only the knot." And she walks on.')],()=>{S.flags.ky_liwchu=1;persist()})}
 const KVM={floor:'.',bg:'lagoon',pal:'nagforest',wxk:'pewun',trees:'koyam',era:'past',region:'pewun',song:'pew'};
 kyMap('kv_menoko',Object.assign({},KVM,{name:'Menoko',g:{es:'El menoko, el humedal de la vertiente',en:'The menoko, the spring wetland'},
   edges:{left:{to:'kv_mawida',x:30,y:7}},stairs:{to:'kv_koypu',x:1,y:5},chests:{'2,2':'lawen1'},

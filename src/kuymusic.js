@@ -2,7 +2,7 @@
    Dec 19 (Brandon): "the battle music is the same as Kewün. Let's make new battle music for this game."
    Kuyfi Mapu's own battle music:
      kyBattle   the ordinary fight: 6/8, on the kultrun's long-short step, in D dorian; a square lead over a trutruka drone, pifilka at the turns
-     kyBattle2  the same tune a fourth higher and a little faster, for Walüng, Rimü and Wentemapu
+     kyBattle2  the same tune a fourth higher and a little faster, for Walüng, Rimü and Ellkachi Mapu
      kyBoss     the great wekufü: 4/4, heavy, in E phrygian; a sawtooth ostinato, trutruka calls, pifilka answers
    Kewün's battle and boss songs stay for Kewün's own places; future Santiago and the tower keep their own music.
    ============================================================ */

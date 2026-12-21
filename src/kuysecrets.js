@@ -65,10 +65,10 @@ MAPS.k_wlof.digs=Object.assign({},MAPS.k_wlof.digs,{'8,1':{what:'ks_dog',req:'ks
 
 /* ---------- 1 and 8 and 9: buried things ---------- */
 {const _df=digFind;digFind=function(dk,dv){const F=ksF();
-  if(dv&&dv.what==='ks_liwen'){S.flags['dig:'+CUR+':'+dk]=1;F.ks_1=1;persist();
+  if(dv&&dv.what==='ks_liwen'){S.flags['dig:'+CUR+':'+dk]=1;F.ks_1=1;S.flags.ky_liwchu=1;persist();
     return gainPiwke([N('Al pie del bosquecito, del lado del sol que sale, la nieve está blanda. Cavas con las manos: una cajita de corteza, y dentro un trarilonko de cobre, chiquito, hecho para la cabeza de una niña.','At the foot of the copse, on the side of the rising sun, the snow is soft. You dig with your hands: a little box of bark, and inside a copper trarilonko, tiny, made for a little girl\'s head.'),
       L('Liwen','Feyti! Chaltu may, '+nm()+'.','¡Eso era! Gracias, '+nm()+'.','That was it! Thank you, '+nm()+'.'),
-      N('«Me lo dio mi chuchu», dice Liwen. «Lo enterré para que el invierno no me lo quitara.» Se lo ata a la muñeca.','"My chuchu gave it to me," says Liwen. "I buried it so the winter would not take it from me." She ties it around her wrist.')])}
+      N('«Me lo dio mi chuchu, antes de irse del lof», dice Liwen. «Yo era muy chica; no me acuerdo de su cara. Lo enterré para que el invierno no me lo quitara.» Se lo ata a la muñeca.','"My chuchu gave it to me, before she left the lof," says Liwen. "I was very small; I do not remember her face. I buried it so the winter would not take it from me." She ties it around her wrist.')])}
   if(dv&&dv.what==='ks_knife'){S.flags['dig:'+CUR+':'+dk]=1;F.ks_knife=1;persist();sfx('pick');
     return say([N('Junto al saco roto, bajo la nieve: un cuchillo con mango de hueso. El del hermano del trafkintufe.','Beside the torn sack, under the snow: a knife with a bone handle. The trader\'s brother\'s knife.')])}
   if(dv&&dv.what==='ks_dog'){S.flags['dig:'+CUR+':'+dk]=1;F.ks_9=1;persist();

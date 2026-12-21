@@ -78,7 +78,8 @@ MAPS.kw_kellu.ents=(MAPS.kw_kellu.ents||[]).concat([{id:'kw_thresh',kind:'npc',l
       L('Nawel ñi ñuke','Dungunolu papay ñi trarin.','Es el nudo de la anciana que no habla.','It is the knot of the old woman who does not speak.'),
       N('«Nadie sabe su nombre. Vive sola; en verano sube a la veranada con los animales. Cada niño que nace en el lof recibe un cordón de ella, con ese nudo. Nunca dice nada: llega, lo amarra, y se va.»','"No one knows her name. She lives alone; in summer she goes up to the veranada with the animals. Every child born in the lof gets a cord from her, with that knot. She never says anything: she comes, ties it, and goes."'),
       N('Nawel se sube la manga. En la muñeca tiene un cordón igual, gastado de tantos años.','Nawel pushes up his sleeve. On his wrist is the same cord, worn from so many years.'),
-      L('Nawel','Iñche ka.','Yo también.','Me too.')])}
+      L('Nawel','Iñche ka.','Yo también.','Me too.'),
+      N('Liwen no dice nada. Se queda mirando el cordón de Nawel mucho rato.','Liwen says nothing. She looks at Nawel\'s cord for a long time.')])}
   return _nt.apply(this,arguments)}}
 
 /* ============================================================ WALÜNG II · the crag and the old herder ============================================================ */

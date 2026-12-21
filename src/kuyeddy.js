@@ -1,7 +1,7 @@
 /* ============================================================
-   KUYFI MAPU · THE TIME EDDY (Dec 17): the repeating day of Wentemapu, and its first district (-ke-)
+   KUYFI MAPU · THE TIME EDDY (Dec 17): the repeating day of Ellkachi Mapu, and its first district (-ke-)
    (Dec 20 note: all five districts, both minibosses and the heart are built: this file and src/kuyheart.js)
-   Design: docs/Kuyfi_Mapu_remolino_diseno.docx. Brandon's rulings: the lof is Wentemapu, the girl Antüray, the door is
+   Design: docs/Kuyfi_Mapu_remolino_diseno.docx. Brandon's rulings: the lof is Ellkachi Mapu, the girl Antüray, the door is
    in the time stream, -afu- is in (for the heart, later), and the names of the creatures (see ET below).
    - The door: once all seven carved stones are read (kq_walls), after any trip through time a small eddy is offered;
      going in remembers where you were (ed_ret), and the eddy's mouth (the carved stone at the south of the lof) takes
@@ -115,14 +115,14 @@ KY_NOW.witrale=['está parado, quieto','it is standing still'];
 /* ---------- the maps ---------- */
 const RM_HAB=(k)=>{const F=rmF();return F['ed_'+k]&&F['ed_'+k+'_at']<rmLoop()&&rmPh()===F['ed_'+k]-1};
 const rmDogSleeps=()=>RM_HAB('dog'),rmSheepGone=()=>RM_HAB('sheep');
-kyMap('ed_lof',Object.assign({},RM_OUT,{name:'Wentemapu',g:{es:'El día robado',en:'The stolen day'},
+kyMap('ed_lof',Object.assign({},RM_OUT,{name:'Ellkachi Mapu',g:{es:'El día robado',en:'The stolen day'},
   edges:{right:{to:'ed_kelf',x:1,y:7},left:{to:'ed_leuf',x:32,y:7},up:{to:'ed_lafk',x:16,y:13},down:{to:'ed_pilla',x:16,y:1}},
   signs:{'12,6':()=>rmStones(),'16,12':()=>rmMouth()},
   ents:[{kind:'npc',look:'childf',x:11,y:6,dir:'down',fixed:1,talk:()=>rmAnturay(),bub:['Kiñe, epu, küla...']},
     {kind:'npc',look:'lonko',x:23,y:5,dir:'down',fixed:1,talk:()=>rmLonko(),bub:['Fachantü trawüiñ.']},
     {kind:'npc',look:'weaver',x:7,y:8,dir:'right',talk:()=>rmPerson(0)},{kind:'npc',look:'cook',x:25,y:8,dir:'left',talk:()=>rmPerson(1)},
     {kind:'enemy',x:6,y:4,party:['ed_morning','ed_echo']},{kind:'enemy',x:28,y:13,party:['ed_circle']}]}));
-kyMap('ed_kelf',Object.assign({},RM_OUT,{name:'Wentemapu · kalel',g:{es:'El potrero',en:'The pasture'},
+kyMap('ed_kelf',Object.assign({},RM_OUT,{name:'Ellkachi Mapu · kalel',g:{es:'El potrero',en:'The pasture'},
   edges:{left:{to:'ed_lof',x:32,y:7},right:{req:'_never',reqMsg:RM_STUCK},up:{req:'_never',reqMsg:RM_STUCK},down:{req:'_never',reqMsg:RM_STUCK}},
   chests:{'31,3':'piwke'},signs:{'30,11':()=>rmCountStone()},
   ents:[{kind:'npc',look:'child',x:10,y:9,dir:'right',fixed:1,talk:()=>rmShepherd(),bub:['Tañi ofisa...']},
@@ -184,7 +184,7 @@ function rmAnturay(){const F=rmF();
   say(lines)}
 function rmStones(){const n=rmLoop();say([N('El montón de Antüray: piedras chicas, todas iguales, y '+n+' nueva'+(n>1?'s':'')+' encima, una por cada vez que el día volvió a empezar.','Antüray\'s pile: small stones, all alike, and '+n+' new one'+(n>1?'s':'')+' on top, one for each time the day started over.')])}
 function rmLonko(){say([L('Antükura','Fachantü trawüiñ.','Hoy nos reunimos.','Today we gather.'),
-  N('Antükura, el lonko de Wentemapu, mira el campo vacío donde iba a ser la reunión, para darles a los jóvenes las palabras del lof antes del invierno. «Fachantü trawüiñ», repite, como si ya estuviera pasando. Pero la tarde de la reunión nunca llega.','The lonko of Wentemapu looks at the empty field where the gathering was to be, to give the young ones the words of the lof before winter. «Fachantü trawüiñ», he repeats, as if it were already happening. But the evening of the gathering never comes.')])}
+  N('Antükura, el lonko de Ellkachi Mapu, mira el campo vacío donde iba a ser la reunión, para darles a los jóvenes las palabras del lof antes del invierno. «Fachantü trawüiñ», repite, como si ya estuviera pasando. Pero la tarde de la reunión nunca llega.','The lonko of Ellkachi Mapu looks at the empty field where the gathering was to be, to give the young ones the words of the lof before winter. «Fachantü trawüiñ», he repeats, as if it were already happening. But the evening of the gathering never comes.')])}
 function rmPerson(i){say([i===0?N('Una mujer teje en el witral la misma vuelta que ayer, y que mañana. No levanta la vista.','A woman weaves the same row on the loom as yesterday, and as tomorrow. She does not look up.'):
   N('Un hombre revuelve la olla y dice, a nadie: «Iyael müley.» La comida está, siempre está, pero nadie viene a comer.','A man stirs the pot and says, to no one: «Iyael müley.» The food is there, it is always there, but no one comes to eat.')])}
 function rmMouth(){choose({m:'Ñamlu antü',es:(rmF().ed_done?'Una piedra tallada en la boca del remolino: un sol dibujado dos veces, los dos terminados.':'Una piedra tallada en la boca del remolino: un sol dibujado dos veces, el segundo sin terminar.')+' Por aquí se vuelve a la corriente del tiempo. Lo que hiciste aquí se queda.',en:(rmF().ed_done?'A carved stone at the mouth of the eddy: a sun drawn twice, both finished.':'A carved stone at the mouth of the eddy: a sun drawn twice, the second one unfinished.')+' This is the way back to the current of time. What you did here stays.'},
@@ -233,8 +233,8 @@ function rmLeave(){const r=rmF().ed_ret||{map:'k_lof',x:14,y:6};RM_SKIP=1;
   const go=()=>{RM_SKIP=0;loadMap(r.map,r.x,r.y)};if(typeof kyTimeTravel==='function')kyTimeTravel(go);else go()}
 function rmOffer(){if(!(mode==='map'&&!active)){return setTimeout(rmOffer,700)}
   const F=rmF();if(!((F.kq_walls||0)>=7)||F.ed_done||F.ed_seen||(M&&M.region==='eddy'))return;   // Dec 18 playtest: all seven stones, as the text says. Dec 19: asked only the first time (then it is in every kütral's list), and «stay» comes first, so a quick tap after a time travel does not send you there
-  choose({m:'Ñamlu antü',es:(F.ed_seen?'Otra vez, al pasar por la corriente del tiempo, viste el remolino pequeño de Wentemapu. ¿Vuelves a él?':'Mientras caías por el tiempo viste algo que no estaba antes: un remolino pequeño que se apartaba de la corriente, girando sobre sí mismo, como el sol tallado dos veces en la séptima piedra. ¿Vas hacia él?'),
-    en:(F.ed_seen?'Again, passing through the current of time, you saw the little eddy of Wentemapu. Do you go back to it?':'As you fell through time you saw something that was not there before: a little eddy turning off the current, spinning on itself, like the sun carved twice on the seventh stone. Do you go to it?')},
+  choose({m:'Ñamlu antü',es:(F.ed_seen?'Otra vez, al pasar por la corriente del tiempo, viste el remolino pequeño de Ellkachi Mapu. ¿Vuelves a él?':'Mientras caías por el tiempo viste algo que no estaba antes: un remolino pequeño que se apartaba de la corriente, girando sobre sí mismo, como el sol tallado dos veces en la séptima piedra. ¿Vas hacia él?'),
+    en:(F.ed_seen?'Again, passing through the current of time, you saw the little eddy of Ellkachi Mapu. Do you go back to it?':'As you fell through time you saw something that was not there before: a little eddy turning off the current, spinning on itself, like the sun carved twice on the seventh stone. Do you go to it?')},
     [{m:'Mülekayan faw',g:S.gloss==='en'?'I stay here (it will be in the kütral\'s list)':'me quedo aquí (quedará en la lista del kütral)',v:'no'},{m:'Amuan',g:S.gloss==='en'?'I will go':'iré',v:'go'}],v=>{
       if(v!=='go')return;F.ed_ret={map:CUR,x:P.x,y:P.y};persist();RM_SKIP=1;kyTimeTravel(()=>{RM_SKIP=0;rmEnter()})},true)}
 {const _tt=kyTimeTravel;kyTimeTravel=function(done){if(RM_SKIP)return _tt.apply(this,arguments);
@@ -243,10 +243,10 @@ function rmOffer(){if(!(mode==='map'&&!active)){return setTimeout(rmOffer,700)}
 /* ---------- MAESTRO: a checkpoint for the eddy ---------- */
 function rmMaster(n){let ok=false;try{ok=typeof MSET!=='undefined'&&typeof MCHK!=='undefined'&&MCHK.length>0}catch(e){ok=false}
   if(!ok){if(n<40)setTimeout(()=>rmMaster(n+1),250);return}
-  if(MCHK.some(c=>c.m==='Kuyfi · Remolino · Wentemapu'))return;
+  if(MCHK.some(c=>c.m==='Kuyfi · Remolino · Ellkachi Mapu'))return;
   MSET.edwalls=s=>{s.flags.kq_walls=7;for(let i=0;i<7;i++)s.flags['kq_wall_'+i]=1;s.flags.ed_loop=1;s.flags.ed_ph=0;s.flags.ed_ret={map:'k_lof',x:14,y:6}};
   const ks=MCHK.filter(c=>/^Kuyfi · /.test(c.m)&&!/Final/.test(c.m)&&c.at&&MAPS[c.at[0]]&&MAPS[c.at[0]].era==='past');const b=ks[ks.length-1];if(!b)return;
-  MCHK.splice(MCHK.indexOf(b)+1,0,{m:'Kuyfi · Remolino · Wentemapu',es:'El remolino del tiempo: el día robado de Wentemapu, y el potrero (-ke-)',en:'The time eddy: the stolen day of Wentemapu, and the pasture (-ke-)',lvl:Math.max(b.lvl||20,22),at:['ed_lof',14,7],set:(b.set||[]).concat(['edwalls'])})}
+  MCHK.splice(MCHK.indexOf(b)+1,0,{m:'Kuyfi · Remolino · Ellkachi Mapu',es:'El remolino del tiempo: el día robado de Ellkachi Mapu, y el potrero (-ke-)',en:'The time eddy: the stolen day of Ellkachi Mapu, and the pasture (-ke-)',lvl:Math.max(b.lvl||20,22),at:['ed_lof',14,7],set:(b.set||[]).concat(['edwalls'])})}
 setTimeout(()=>rmMaster(0),300);
 
 /* ============================================================
@@ -324,7 +324,7 @@ function rmStoneProps(){const st=M&&RM_STONES[CUR];if(!st||typeof PROPS==='undef
      strikes double). Beaten: the gap opens to a piwke and the carved stone of noon.
    ============================================================ */
 Object.assign(KYROWS,{"ed_leuf": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T.......T......~~~~..............T", "T.......TT.....~~~~..............T", "T.C.....T.T....~~~~...\"..........T", "T.......T......~~~~.......F......T", "T....\"..T......~~~~..............T", "T.......T......~~~~..............T", "T.................................", "T.......T......~~~~..............T", "T..\"....T......~~~~.....\"........T", "T.......T...\"..~~~~..............T", "T...I...TT.....~~~~.........\"....T", "T.......T..T...~~~~..............T", "T.......T......~~~~..............T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"]});
-kyMap('ed_leuf',Object.assign({},RM_OUT,{name:'Wentemapu · leufü',g:{es:'El río',en:'The river'},
+kyMap('ed_leuf',Object.assign({},RM_OUT,{name:'Ellkachi Mapu · leufü',g:{es:'El río',en:'The river'},
   edges:{right:{to:'ed_lof',x:1,y:7},left:{req:'_never',reqMsg:RM_STUCK},up:{req:'_never',reqMsg:RM_STUCK},down:{req:'_never',reqMsg:RM_STUCK}},
   chests:{'2,3':'piwke'},signs:{'4,11':()=>rmNoonStone()},
   ents:[{id:'ed_ox',kind:'animal',look:'waka',x:16,y:7,still:1,fixed:1,talk:()=>rmOx()},
@@ -383,7 +383,7 @@ if(typeof BEST!=='undefined')BEST.ed_noon=['El que sostiene el sol del mediodía
      once per fight; against Rakikurafe, every round, it stops its count and a stone falls from it.
    ============================================================ */
 Object.assign(KYROWS,{"ed_lafk": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T~~~~~~~~~~~.........~~~~~~~~~~~~T", "T~~~~~~~~~~........C..~~~~~~~~~~~T", "T~~~~~~~~~~..I........~~~~~~~~~~~T", "T~~~~~~~~~~~.........~~~~~~~~~~~~T", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T", "T~~~~~~~~~~~~~~...~~~~~~~~~~~~~~~T", "T.T............................T.T", "T..\"......................\"......T", "TT...F..\".......................TT", "T............................\"...T", "TTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTT"], "ed_pilla": ["TTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTT", "T...................TTT..........T", "T...................TTT..........T", "T...................TTT..........T", "T.......RRR.........TTT..\"....I..T", "T.......RRR.........TTT..........T", "T...................TTT..........T", "T...................TTT..........T", "T...................TTT..........T", "T...\"...............TTT....C.....T", "T...................TTT..........T", "T..F.........\"......TTT......\"...T", "T.....\".............TTT..........T", "T...................TTT..........T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"], "ed_pilla_open": ["TTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTT", "T...................TTT..........T", "T...................TTT..........T", "T...................TTT..........T", "T.......RRR.........TTT..\"....I..T", "T.......RRR.........TTT..........T", "T...................TTT..........T", "T................................T", "T...................TTT..........T", "T...\"...............TTT....C.....T", "T...................TTT..........T", "T..F.........\"......TTT......\"...T", "T.....\".............TTT..........T", "T...................TTT..........T", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"]});
-kyMap('ed_lafk',Object.assign({},RM_OUT,{name:'Wentemapu · lafken',g:{es:'La laguna',en:'The lake'},
+kyMap('ed_lafk',Object.assign({},RM_OUT,{name:'Ellkachi Mapu · lafken',g:{es:'La laguna',en:'The lake'},
   edges:{down:{to:'ed_lof',x:16,y:1},left:{req:'_never',reqMsg:RM_STUCK},right:{req:'_never',reqMsg:RM_STUCK},up:{req:'_never',reqMsg:RM_STUCK}},
   chests:{'19,3':'piwke'},signs:{'13,4':()=>rmLakeStone()},
   ents:[{id:'ed_boatman',kind:'npc',look:'fisher',x:24,y:11,dir:'down',fixed:1,when:()=>!rmBoatHere(),talk:()=>rmBoatman(),bub:['Challwaan...']},
@@ -392,7 +392,7 @@ kyMap('ed_lafk',Object.assign({},RM_OUT,{name:'Wentemapu · lafken',g:{es:'La la
     {id:'ed_papay',kind:'npc',look:'elder2',x:15,y:3,dir:'down',fixed:1,talk:()=>rmPapay()},
     {kind:'enemy',x:8,y:11,party:['ed_dusk','ed_late']},{kind:'enemy',x:28,y:12,party:['ed_aeon','ed_echo']}]}));
 const RM_PILLA_ROWS={closed:KYROWS.ed_pilla,open:KYROWS.ed_pilla_open};
-kyMap('ed_pilla',Object.assign({},RM_OUT,{name:'Wentemapu · kuyfi rüpü',g:{es:'El camino viejo',en:'The old road'},
+kyMap('ed_pilla',Object.assign({},RM_OUT,{name:'Ellkachi Mapu · kuyfi rüpü',g:{es:'El camino viejo',en:'The old road'},
   edges:{up:{to:'ed_lof',x:16,y:13},left:{req:'_never',reqMsg:RM_STUCK},right:{req:'_never',reqMsg:RM_STUCK},down:{req:'_never',reqMsg:RM_STUCK}},
   chests:{'27,9':'piwke'},signs:{'30,4':()=>rmLostDayStone()},
   ents:[{id:'ed_kuse',kind:'npc',look:'elder',fem:1,x:9,y:7,dir:'down',fixed:1,talk:()=>rmKuse(),bub:['Kuyfi mew...']},
@@ -430,7 +430,7 @@ function rmCross(go){const F=rmF();
 function rmPapay(){const F=rmF();
   if(F.ed_we)return say([L('Papay','Deuma afi tañi antü.','Mi día ya terminó.','My day is already over.'),N('«Lo que ya está hecho, ya está hecho: -we-. Ciérralo así, y la noche no te lo quita. Y en la pelea, lo que ya te pegaron ya pasó.»','"What is already done is done: -we-. Seal it like that, and the night will not take it from you. And in a fight, what has already struck you is already past."')]);
   F.ed_we=1;persist();sfx('lvl');
-  say([N('En la isla vive una mujer muy vieja, sola, sentada frente al agua. No repite nada. Es la única persona de Wentemapu que no está atrapada en la mañana.','On the island lives a very old woman, alone, sitting facing the water. She repeats nothing. She is the only person in Wentemapu who is not caught in the morning.'),
+  say([N('En la isla vive una mujer muy vieja, sola, sentada frente al agua. No repite nada. Es la única persona de Ellkachi Mapu que no está atrapada en la mañana.','On the island lives a very old woman, alone, sitting facing the water. She repeats nothing. She is the only person in Ellkachi Mapu who is not caught in the morning.'),
     L('Papay','Küpaymi. Kümey.','Viniste. Qué bueno.','You came. Good.'),
     N('«Yo vine a esta isla antes de que robaran el día, y aquí me quedé. Por eso me acuerdo de cuando las cosas terminaban. Ellos dicen lo que es; yo todavía sé decir lo que ya fue: -we-. Deumawey: ya está hecho. Puwwey: ya llegó. Afwey: ya se acabó.»','"I came to this island before the day was stolen, and here I stayed. That is why I remember when things used to end. They say what is; I still know how to say what is already over: -we-. Deumawey: it is already done. Puwwey: it has already arrived. Afwey: it is already over."'),
     N('«Lo que digas con -we- se queda hecho, aunque el día vuelva a empezar. Y en las peleas, «Afwey ti antü», el día ya se acabó: lo que te pegaron ya pasó.»','"Whatever you say with -we- stays done, even when the day starts over. And in fights, «Afwey ti antü», the day is already over: what struck you is already past."'),

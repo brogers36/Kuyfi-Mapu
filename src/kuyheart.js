@@ -171,7 +171,7 @@ function rmGAnturay(){rmAsk('anturay',[N('Antüray deja una piedra en el montón
 
 /* ---------- the trawün: what the lof hands on ---------- */
 function rmTrawun(){const F=rmF();F.ed_heart_won=1;F.ed_done=1;F.ed_keyu=1;F.ed_pifilka=1;F.ed_ph=2;persist();sfx('lvl');
-  say([N('La espiral se suelta y se vuelve cielo: un cielo de tarde cualquiera, naranja, con las primeras estrellas. Por primera vez en Wentemapu, el sol se pone.','The spiral comes loose and turns into sky: an ordinary evening sky, orange, with the first stars. For the first time in Wentemapu, the sun goes down.'),
+  say([N('La espiral se suelta y se vuelve cielo: un cielo de tarde cualquiera, naranja, con las primeras estrellas. Por primera vez en Ellkachi Mapu, el sol se pone.','The spiral comes loose and turns into sky: an ordinary evening sky, orange, with the first stars. For the first time in Ellkachi Mapu, the sun goes down.'),
     L('Antükura','Fachantü trawüaiñ.','Hoy nos vamos a reunir.','Today we will gather.'),
     N('Esta vez es verdad. Alrededor del kütral, el lonko les da a los jóvenes las palabras del lof, las que tenían que pasar de mano antes del invierno: los nombres de los cerros, de los esteros y de las familias, cómo se saluda, cómo se pide. Todos escuchan. Nadie repite nada.','This time it is true. Round the kütral, the lonko gives the young ones the words of the lof, the ones that were to be handed on before winter: the names of the hills, the streams and the families, how to greet, how to ask. Everyone listens. No one repeats anything.'),
     N('Después el lof te da algo a ti también: dos maneras de hacer las cosas juntos que no se acaban en una sola vez.','Then the lof gives you something too: two ways of doing things together that do not end after a single time.'),
@@ -187,7 +187,7 @@ function rmTrawun(){const F=rmF();F.ed_heart_won=1;F.ed_done=1;F.ed_keyu=1;F.ed_
       N('Una mano saca días del río del tiempo, como piedras, y los deja caer más allá, en otros años. Sobre cada piedra, una figura chica dice algo en voz alta, con la mano en alto, como quien jura.','A hand lifts days out of the river of time, like stones, and drops them further on, in other years. On each stone, a small figure says something aloud, hand raised, like someone swearing an oath.')],
     ()=>{KQW.show=-1;say([N('El remolino ya puede cerrarse. Cuando quieras volver a la corriente del tiempo, la piedra de la boca te espera.','The eddy can close now. When you want to go back to the current of time, the stone at the mouth is waiting.')])})})}
 /* the day stays at its evening once it is done */
-{const _n=rmNight;rmNight=function(){if(rmF().ed_done){rmF().ed_ph=2;persist();return say([N('La noche cae, tranquila, y en la mañana Wentemapu sigue adelante, como cualquier lof. Ya no vuelve a ser el mismo día.','Night falls, quietly, and in the morning Wentemapu goes on, like any lof. It is never the same day again.')],()=>loadMap('ed_lof',14,7))}return _n.apply(this,arguments)}}
+{const _n=rmNight;rmNight=function(){if(rmF().ed_done){rmF().ed_ph=2;persist();return say([N('La noche cae, tranquila, y en la mañana Ellkachi Mapu sigue adelante, como cualquier lof. Ya no vuelve a ser el mismo día.','Night falls, quietly, and in the morning Ellkachi Mapu goes on, like any lof. It is never the same day again.')],()=>loadMap('ed_lof',14,7))}return _n.apply(this,arguments)}}
 
 /* ---------- amule- with -yu, in Trawün (the eddy's reward): «Amuleyu tayu ülkantuael / kewael» ---------- */
 function rmAmuleOpt(en){if(!(S.flags&&S.flags.ed_keyu))return[];return[{m:'amule-',g:en?'keep on: you and I, three rounds · 2 newen':'seguir: tú y yo, tres rondas · 2 newen',v:'amule'}]}
@@ -229,12 +229,12 @@ function rmPif(){const fx=[],fxe=[];kmCost(2);B.rmPifUsed=1;
 {const _sb=startBattle;startBattle=function(){const r=_sb.apply(this,arguments);if(B)B.rmPifUsed=0;return r}}
 
 /* MAESTRO: a checkpoint at the gathering */
-function rmHeartMaster(n){let ok=false;try{ok=typeof MSET!=='undefined'&&typeof MCHK!=='undefined'&&MCHK.some(c=>c.m==='Kuyfi · Remolino · Wentemapu')}catch(e){ok=false}
+function rmHeartMaster(n){let ok=false;try{ok=typeof MSET!=='undefined'&&typeof MCHK!=='undefined'&&MCHK.some(c=>c.m==='Kuyfi · Remolino · Ellkachi Mapu')}catch(e){ok=false}
   if(!ok){if(n<60)setTimeout(()=>rmHeartMaster(n+1),250);return}
   if(MCHK.some(c=>c.m==='Kuyfi · Remolino · el corazón'))return;
   MSET.edheart=s=>{const F=s.flags;for(const k of ['ed_met','ed_rule','ed_seen','ed_dog','ed_sheep','ed_le_ox','ed_noon_won','ed_we','ed_boat_sealed','ed_path_sealed','ed_counter_won'])F[k]=F[k]||1;
     F.ed_dog_at=0;F.ed_sheep_at=0;F.ed_loop=4;F.ed_ph=2;F.ky_le=1;F.kimke=1;F.ky_a=1;for(const k of RM_WHO)F['ed_h_'+k]=1};
-  const b=MCHK.find(c=>c.m==='Kuyfi · Remolino · Wentemapu');
+  const b=MCHK.find(c=>c.m==='Kuyfi · Remolino · Ellkachi Mapu');
   MCHK.splice(MCHK.indexOf(b)+1,0,{m:'Kuyfi · Remolino · el corazón',es:'El remolino: todos reunidos al atardecer, y Ñamlu antü en el campo',en:'The eddy: everyone gathered at evening, and Ñamlu antü in the field',lvl:Math.max(b.lvl||22,26),at:['ed_lof',16,9],set:(b.set||[]).concat(['edheart'])})}
 setTimeout(()=>rmHeartMaster(0),400);
 
@@ -244,8 +244,8 @@ const RMIT={show:0};
   const PW=120,PH=108,px=Math.round((LW-PW)/2),py=14;c.save();c.fillStyle='rgba(10,8,16,.85)';c.fillRect(px-3,py-3,PW+6,PH+6);c.fillStyle='#2a2430';c.fillRect(px,py,PW,PH);
   const s=Math.min((PW-12)/im.naturalWidth,(PH-12)/im.naturalHeight),w=Math.round(im.naturalWidth*s),h=Math.round(im.naturalHeight*s);c.imageSmoothingEnabled=false;c.drawImage(im,px+Math.round((PW-w)/2),py+Math.round((PH-h)/2),w,h);c.restore()}}
 
-/* once the day is done, Wentemapu stays on the warp stones (RFLAG.eddy='ed_done'), and the mouth of the eddy takes you back to where you warped from */
-WARPS.eddy=[{m:'Wentemapu',es:'El lof del día que terminó',en:'The lof of the day that ended',to:['ed_lof',14,7]}];
+/* once the day is done, Ellkachi Mapu stays on the warp stones (RFLAG.eddy='ed_done'), and the mouth of the eddy takes you back to where you warped from */
+WARPS.eddy=[{m:'Ellkachi Mapu',es:'El lof del día que terminó',en:'The lof of the day that ended',to:['ed_lof',14,7]}];
 {const _lm=loadMap;loadMap=function(id){const was=CUR,wasEddy=MAPS[was]&&MAPS[was].region==='eddy';
   if(id==='ed_lof'&&!wasEddy&&MAPS[was]&&S&&S.flags&&S.flags.ed_done&&P)S.flags.ed_ret={map:was,x:P.x,y:P.y};
   return _lm.apply(this,arguments)}}
