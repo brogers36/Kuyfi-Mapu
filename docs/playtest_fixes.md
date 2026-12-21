@@ -307,3 +307,9 @@ Brandon: "all party members should have turns which the player can control. Each
     the win and the return to the map.
   - The design promised the eddy's fights in the weichawe after it is done: Rangiantü wekufü, Rakikurafe and Ñamlu antü (all three
     forms and the -afu- question) are now a third group, «Wentemapu», once each is beaten (src/kuylofs.js; group label in src/arena.js).
+
+## Dec 20 (7): full automated run
+- Every Kuyfi checkpoint (69) loads cleanly: hero on a walkable tile, no errors, guide targets real maps, no placeholder quest text.
+- Every Kuyfi fight (55: bosses, minibosses, secret wekufü) was fought to the end by a test player; all can be won and return to the map with their flag set. ed_counter appears only once the -we- district is done (by design).
+- Door, landing and lof round-trip audits: clean.
+- Fix: a battle command picked after the battle had already ended no longer throws an error (kuymenu.js, kuycore.js, battle.js).

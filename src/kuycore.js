@@ -52,7 +52,7 @@ function kcTop(){const en=S.gloss==='en',pt=kmPt(),F=S.flags||{};B.cursor=null;B
   const KO=!!(B.kilOn&&S.runes.includes('kil')),kw=KO?['⚠ -kil- ACTIVADO: tus órdenes dirán «¡no...!» · ','⚠ -kil- ON: your orders will say "don\'t...!" · ']:['',''];
   if(KO)for(const x of o)if(x.v==='d')x.g=(en?'⚠ -kil- is ON (don\'t...!) · ':'⚠ -kil- ACTIVADO (¡no...!) · ')+x.g;
   choose({mh:typeof kmRootHint==='function'?kmRootHint(en):undefined,es:kw[0]+(fr||'¿Qué haces? (Hay '+aliveE().length+')'),en:kw[1]+(fr||'What do you do? ('+aliveE().length+' left)')},o,v=>{
-    if(v!=='ww')B.lanBoon=0;
+    if(!B)return;if(v!=='ww')B.lanBoon=0;
     if(v==='ww'){const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
     if(v&&v.startsWith('ko_')){if(!kyMenuPick(v.slice(3)))kcTop();return}
     if(v==='kywp')return kyWeupin();

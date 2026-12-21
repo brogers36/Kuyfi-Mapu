@@ -85,7 +85,7 @@ function battleMenu(){
     {m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:en?'special (costs 2)':'especial (cuesta 2)',v:'s',dis:(S.sp||0)<2},
     {m:'Chemkün',g:en?'Items'+(S.gear.trutruka?', trutruka':''):'Cosas'+(S.gear.trutruka?', trutruka':''),v:'i'},
     {m:'Lef',g:en?'Run away':'Huir',v:'r'}].filter(o=>typeof kyMenuKeep!=='function'||kyMenuKeep(o.v)).map(o=>B.kyOnly&&o.v!==B.kyOnly?Object.assign(o,{dis:true}):o),v=>{
-    if(v!=='ww')B.lanBoon=0;
+    if(!B)return;if(v!=='ww')B.lanBoon=0;
     if(typeof kyMenuPick==='function'&&kyMenuPick(v))return;
     if(v==='ww'){B.lanBoon=0;const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
     if(v==='d')pickRoot();

@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='058791e-202612201126';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='82e4dc2-202612201747';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -6500,7 +6500,7 @@ function battleMenu(){
     {m:'Newen ('+(S.sp||0)+'/'+SPMAX+')',g:en?'special (costs 2)':'especial (cuesta 2)',v:'s',dis:(S.sp||0)<2},
     {m:'Chemkün',g:en?'Items'+(S.gear.trutruka?', trutruka':''):'Cosas'+(S.gear.trutruka?', trutruka':''),v:'i'},
     {m:'Lef',g:en?'Run away':'Huir',v:'r'}].filter(o=>typeof kyMenuKeep!=='function'||kyMenuKeep(o.v)).map(o=>B.kyOnly&&o.v!==B.kyOnly?Object.assign(o,{dis:true}):o),v=>{
-    if(v!=='ww')B.lanBoon=0;
+    if(!B)return;if(v!=='ww')B.lanBoon=0;
     if(typeof kyMenuPick==='function'&&kyMenuPick(v))return;
     if(v==='ww'){B.lanBoon=0;const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
     if(v==='d')pickRoot();
@@ -8092,7 +8092,7 @@ function arenaIntro(){if(S.flags.arena_hint||!LOFIDS.includes(CUR)||!arenaOpen()
   say([N('Junto al camino, sobre la puerta de una ruka, ahora cuelga un letrero: WEICHAWE. Adentro late un círculo rojo. Entra cuando quieras volver a pelear con los wekufü que ya venciste.','By the road, over the door of a ruka, a sign now hangs: WEICHAWE. Inside, a red circle throbs. Go in whenever you want to fight the wekufü you have already defeated again.')])}
 function arenaMenu(){const en=S.gloss==='en';
   const have=ARENA.filter(a=>S.flags[a.f]);
-  const GRP=[['Jefes de los ngen','The ngen bosses'],['Wekufü secretos','Secret wekufü'],['Santiago','Santiago']];
+  const GRP=[['Jefes de los ngen','The ngen bosses'],['Wekufü secretos','Secret wekufü'],(typeof KY_ARENA_G2!=='undefined'?KY_ARENA_G2:['Santiago','Santiago'])];
   const first=!S.flags.arena_seen;S.flags.arena_seen=1;
   const intro=first?[N('El círculo rojo late bajo tus pies como un piwke enfermo. No lleva a ningún lugar del mapu: lleva al Weichawe, donde los wekufü que ya venciste siguen esperando.','The red circle throbs under your feet like a sick piwke. It leads nowhere in the mapu: it leads to the Weichawe, where the wekufü you already defeated are still waiting.'),
       N('Aquí puedes volver a pelear con ellos para repasar tus palabras. Si pierdes, despiertas junto al círculo sin perder nada.','Here you can fight them again to review your words. If you lose, you wake by the circle without losing anything.')]
@@ -17947,7 +17947,7 @@ function kmTop(){const en=S.gloss==='en',pt=kmPt();B.cursor=null;B.kmCat=null;if
   const KO=kmKilOn(),kw=KO?['⚠ -kil- ACTIVADO: tus órdenes dirán «¡no...!» · ','⚠ -kil- ON: your orders will say "don\'t...!" · ']:['',''];
   if(KO)for(const x of o)if(x.v==='c_st')x.g=(en?'-kil- is ON (don\'t...!) · ':'-kil- ACTIVADO (¡no...!) · ')+x.g;
   choose({mh:B.kmRmh,es:kw[0]+(fr||'¿Qué haces?')+' · una palabra por ronda',en:kw[1]+(fr||'What do you do?')+' · one word a round'},o,v=>{
-    if(v!=='ww')B.lanBoon=0;
+    if(!B)return;if(v!=='ww')B.lanBoon=0;
     if(v==='ww'){const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
     if(v&&v.startsWith('ko_')){if(!kyMenuPick(v.slice(3)))kmTop();return}
     if(v&&v.startsWith('c_'))return kmCatMenu(v.slice(2));
@@ -18419,7 +18419,7 @@ function kcTop(){const en=S.gloss==='en',pt=kmPt(),F=S.flags||{};B.cursor=null;B
   const KO=!!(B.kilOn&&S.runes.includes('kil')),kw=KO?['⚠ -kil- ACTIVADO: tus órdenes dirán «¡no...!» · ','⚠ -kil- ON: your orders will say "don\'t...!" · ']:['',''];
   if(KO)for(const x of o)if(x.v==='d')x.g=(en?'⚠ -kil- is ON (don\'t...!) · ':'⚠ -kil- ACTIVADO (¡no...!) · ')+x.g;
   choose({mh:typeof kmRootHint==='function'?kmRootHint(en):undefined,es:kw[0]+(fr||'¿Qué haces? (Hay '+aliveE().length+')'),en:kw[1]+(fr||'What do you do? ('+aliveE().length+' left)')},o,v=>{
-    if(v!=='ww')B.lanBoon=0;
+    if(!B)return;if(v!=='ww')B.lanBoon=0;
     if(v==='ww'){const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
     if(v&&v.startsWith('ko_')){if(!kyMenuPick(v.slice(3)))kcTop();return}
     if(v==='kywp')return kyWeupin();
@@ -18619,6 +18619,7 @@ const RMSTONE={"pile": "data:image/webp;base64,UklGRr4MAABXRUJQVlA4TLIMAAAvK4AKE
 
 /* ============================================================
    KUYFI MAPU · THE TIME EDDY (Dec 17): the repeating day of Wentemapu, and its first district (-ke-)
+   (Dec 20 note: all five districts, both minibosses and the heart are built: this file and src/kuyheart.js)
    Design: docs/Kuyfi_Mapu_remolino_diseno.docx. Brandon's rulings: the lof is Wentemapu, the girl Antüray, the door is
    in the time stream, -afu- is in (for the heart, later), and the names of the creatures (see ET below).
    - The door: once all seven carved stones are read (kq_walls), after any trip through time a small eddy is offered;
@@ -18653,7 +18654,7 @@ Object.assign(ET,{
   ed_rumor:{name:'rüngküyawlu',hp:36,atk:9,xp:34,gold:[15,19],bs:44,rumor:1},
   ed_dusk:{name:'konantü wekufü',hp:38,atk:10,xp:34,gold:[15,19],bs:44,fly:true,dusk:1},
   ed_morning:{name:'puliwen wekufü',hp:26,atk:6,xp:28,gold:[12,16],bs:40,morning:1},
-  /* the two minibosses: drawn and named, fought when their districts are built */
+  /* the two minibosses (fought in ed_leuf and ed_pilla, below) */
   ed_aeon:{name:'kuyfi kura wekufü',hp:70,atk:13,xp:44,gold:[18,22],bs:56,aeon:1},   /* Brandon's design and name */
   ed_noon:{name:'rangiantü wekufü',hp:220,atk:14,xp:220,gold:[90,90],bs:104,mini:true},
   ed_counter:{name:'rakikurafe',hp:240,atk:13,xp:240,gold:[100,100],bs:96,mini:true}});
@@ -19619,7 +19620,10 @@ kyPlaceWalls();
 /* Dec 18 (round-3 playtest): victory() is called twice for a boss with a breaking-apart animation (DEFEAT / dseq): the first call
    starts the animation and returns, the second (from the animation's last frame) pays the battle. The guard counts only the call
    that does not leave an animation running, or those bosses froze on their last blow. */
-{const _v=victory;victory=function(){if(B){if(B.kyfWon)return;B.kyfWon=1}const r=_v.apply(this,arguments);if(B&&B.defA&&!B.defA.done)B.kyfWon=0;return r}}
+/* Dec 20: nor does it count a fall that does not end the fight: a boss that rises in a new form (Ñamlu antü's three) or re-forms
+   (Langümkewünfe's fog) is fought on, and its next fall must be heard. Found playing the eddy's heart: it stuck after its second form. */
+{const _v=victory;victory=function(){if(B){if(B.kyfWon)return;B.kyfWon=1}const r=_v.apply(this,arguments);if(B&&B.defA&&!B.defA.done)B.kyfWon=0;
+  if(B&&mode==='battle'&&B.en&&B.en.some(e=>!e.dead&&e.hp>0))B.kyfWon=0;return r}}
 {const _d=defeat;defeat=function(){if(B)B.kyfOver=1;return _d.apply(this,arguments)}}
 /* MINOR 10: once winter is over Liwen walks with you; she no longer also stands in the Pukem lof waiting for spring */
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);const F=S&&S.flags;if(id==='k_lof'&&F&&F.ky_pewun)ents=ents.filter(e=>e.id!=='ky_liwen');return r}}
@@ -20950,6 +20954,9 @@ ARENA.length=0;
 [['ifunche','ky_ifun','cave'],['trufken','ky_truf','cave'],['mangin','ky_mangin','cave'],['koylatufe','ky_koyla','cave'],['lupumfe','ky_lupum','cave'],['fitrun','ky_fitrun','cave'],['fllallin','ky_llalin','cave'],['awkin','ky_awkin','cave']]
   .forEach(([t,f,bg])=>ARENA.push({g:0,t,f,bg,av:null}));
 for(const id in MAPS){const sb=MAPS[id].sbt;if(!/^k/.test(id)||!sb||!sb.boss||!/^ky_sb/.test(sb.flag))continue;ARENA.push({g:1,t:sb.boss,f:sb.flag,bg:MAPS[id].bg,av:null,from:id})}
+/* Dec 20: the time eddy's three (its design: "after the tower it stays reachable from the arena menu") */
+const KY_ARENA_G2=['Wentemapu','Wentemapu'];
+for(const [t,f,m] of [['ed_noon','ed_noon_won','ed_leuf'],['ed_counter','ed_counter_won','ed_pilla'],['ed_heart0','ed_heart_won','ed_lof']])if(ET[t])ARENA.push({g:2,t,f,bg:(MAPS[m]&&MAPS[m].bg)||'field',av:null});
 arenaOpen=function(){return !!(S&&S.flags&&S.flags.ky_ifun)};
 {const _af=arenaFight;arenaFight=function(a){const k=a.from&&typeof KY_BGK_OF!=='undefined'?KY_BGK_OF[a.from]:(a.bg==='cave'?'k_cave':null);
   return _af.call(this,k&&typeof paintedBG==='function'&&paintedBG(k)?Object.assign({},a,{bg:k}):a)}}

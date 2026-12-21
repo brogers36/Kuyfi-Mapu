@@ -137,7 +137,7 @@ function kmTop(){const en=S.gloss==='en',pt=kmPt();B.cursor=null;B.kmCat=null;if
   const KO=kmKilOn(),kw=KO?['⚠ -kil- ACTIVADO: tus órdenes dirán «¡no...!» · ','⚠ -kil- ON: your orders will say "don\'t...!" · ']:['',''];
   if(KO)for(const x of o)if(x.v==='c_st')x.g=(en?'-kil- is ON (don\'t...!) · ':'-kil- ACTIVADO (¡no...!) · ')+x.g;
   choose({mh:B.kmRmh,es:kw[0]+(fr||'¿Qué haces?')+' · una palabra por ronda',en:kw[1]+(fr||'What do you do?')+' · one word a round'},o,v=>{
-    if(v!=='ww')B.lanBoon=0;
+    if(!B)return;if(v!=='ww')B.lanBoon=0;
     if(v==='ww'){const tg=aliveE().find(x=>/^ngoyman/.test(x.t))||aliveE()[0];return doSpecial('wino2',tg)}
     if(v&&v.startsWith('ko_')){if(!kyMenuPick(v.slice(3)))kmTop();return}
     if(v&&v.startsWith('c_'))return kmCatMenu(v.slice(2));
