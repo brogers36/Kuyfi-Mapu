@@ -28,3 +28,9 @@ function kcCanFinish(tiles,sx,sy){const key=(x,y)=>x+','+y,left=new Set(tiles.fi
       say([N('La ceniza cruje bajo tus pies. Desde esta baldosa no hay modo de pisarla toda sin volver: sales de un salto antes de quemarte.','The ash crackles under your feet. From this tile there is no way to step on all of it without going back: you jump off before you get burnt.'),
         N('Pista: entra por otra baldosa. En una ceniza cuadrada, las esquinas sirven.','Hint: come in by another tile. On a square patch of ash, the corners work.')])}}
   return r}}
+/* Dec 21 (Brandon: "After the whirlpool stone, there is no obvious indicator of where to go next"; the same after the third
+   instrument). The gold arrows that lead map by map to the main task were automatic only until the Pukem lof gathered (ky_kom);
+   after that they came only when you opened the Küdaw list. Now they lead the way the whole game, and they follow the story:
+   when the main task moves to another map, the arrows turn toward the new one. (Opening the Küdaw list still does the same.) */
+autoGuide=function(){const F=S&&S.flags;if(!F)return null;const g=guideTarget();return g&&CUR!==g.map?Object.assign({auto:1},g):null};
+{const _gs=guideStep;guideStep=function(){if(GUIDE&&GUIDE.auto){const g=guideTarget();if(!g||g.map!==GUIDE.map){GUIDE=null;GNXk=null}}return _gs.apply(this,arguments)}}
