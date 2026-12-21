@@ -364,3 +364,8 @@ Brandon: "all party members should have turns which the player can control. Each
 - Fields: the old field patch and its green rim no longer show past the drawn crops (the field tile is drawn as open ground under them).
 - Doors on the open land (stone doors, iron grates, locked and riddle doors) use Kewün's painted doors, the mossy forest make.
 - Mapudungun: the messenger's line is 3 → 2, -eymew: Wenumañ kiñe challwa eluaeymew / Ayllapan kiñe rayen eluaeymew (and the trade stone's distractor).
+
+## Dec 21 (Trafkintuwe, where next)
+- Trafkintuwe: four new rukas, five rukas to enter (potter, coast family, mountain family, lonko's wife, grandmother), and more people outside (salt seller, cook, fisherwoman, old man, two children, a dog, a horse).
+- Mini quests: Küla metawe (the potter's jars, eluaeyu) and Tripamün (the hidden grandchildren, tripange / tripamu / tripamün). Purple arrows on the people and on their ruka doors.
+- After every story boss, once its scenes are over, Liwen (or the narrator) says where to go next, with the place's name, and the gold arrows turn on. Menu → «¿Y ahora?» says it again any time (holding the Küdaw tab still does too).

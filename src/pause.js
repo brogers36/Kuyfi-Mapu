@@ -8,6 +8,7 @@ function openPause(){
     {m:'Kimün',g:en?'Status':'Estado',v:'stats'},
     {m:'Chillka',g:en?'Conjugation book':'Libro de conjugación',v:'book'},
     {m:'Dungun',g:en?'Words learned':'Palabras aprendidas',v:'words'},
+    {m:en?'What next?':'¿Y ahora?',g:en?'Where to go next':'A dónde ir ahora',v:'next'},
     {m:'Küdaw',g:en?'Quest log':'Misiones y pistas',v:'kudaw'},
     {m:'Mapa',g:en?'The lands of each time':'Las tierras de cada tiempo',v:'mapa'},
     {m:'Kimeltun'+(missList().length?' · '+missList().length:''),g:en?'Practice, wekufü chillka, learning report':'Repaso, wekufü chillka, informe de aprendizaje',v:'kim'},
@@ -17,6 +18,7 @@ function openPause(){
     {m:en?'Title screen':'Volver al inicio',g:en?'Your progress is saved':'Se guarda tu avance',v:'title'},
     {m:en?'Close':'Cerrar',v:'x'}],v=>{
     if(v==='title')return goTitle();
+    if(v==='next'&&typeof kyNextSay==='function')return kyNextSay(false);
     if(v==='fb')return openFeedback(openPause);
     if(v==='items'){choose({es:'Chemkün',en:'Items'},itemOpts().concat([{m:en?'Back':'Volver',v:'x'}]),k=>{if(!k||k==='x')return;if(S.flags.ngw_lock)return say([N('Aquí no: la niebla te tiene agarrado y no te deja recuperarte antes de la pelea.','Not here: the fog has hold of you and will not let you recover before the fight.')]);const l=useItem(k);persist();say([l])},true)}
     else if(v==='stats'){const g=Object.keys(GEAR).filter(k=>S.gear[k]).map(k=>GEAR[k].m).join(', ')||'∅';

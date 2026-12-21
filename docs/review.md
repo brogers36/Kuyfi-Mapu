@@ -1063,3 +1063,10 @@ Battle: the old "promise" -ayu for kewa-/ülkantu- (next-round) is gone from the
 - Brandon: «suele nevar» is pirekey, not «pire küpakey». Changed everywhere (the -ke- stone, the storyteller's question, the papay's and Liwen's lines): «Pukem mew pirekey. Welu pewün ka küpakey.»
 - Brandon: the children of the time before: «Inche dunguken! Inche ka ülkantuken!» (with -ke-).
 - ⚠ New drafts in Ketrawe (src/kuyketrawe.js): «Ko müley ruka mew!» (hay agua en la ruka) · «Fotra mew awkantuken!» (suelo jugar en el barro) · «Tañi ketran!» (¡mi siembra!) · «Tañi fün... ko yeñmarkeenew.» (mis semillas... se las llevó el agua; Brandon's form, Dec 20) · «Küla fün.» (tres saquitos de semilla) · «Pewün mew ketran müleay.» (en primavera habrá siembra) · puzzle name «Antü ñi rüpü» (el camino del día) with the stones puliwen, rangiantü, pun · storm banner «Tralkan» (truena y relampaguea).
+
+## Dec 21 (Trafkintuwe and "where next")
+- ⚠ After each story boss, when Liwen is with you and the next place is elsewhere: «Fewla, amumeaiñ.» (Ahora, vamos para allá.) Reuses amumeaiñ from your earlier ruling.
+- ⚠ New people in Trafkintuwe (src/kuytrafl.js), lines built on "X nien": «Chadi nien.» (tengo sal) · «Kofke nien.» (tengo pan) · «Challwa nien.» (tengo pescado) · the potter: «Küla metawe nien.» (tengo tres cántaros). Greetings: «Mari mari.» / «Mari mari!» · thanks «Chaltu may.» / «Chaltu may!». Speaker labels: Chadife, Domo, Füchakeche, Metawefe, Kuse, Wentru, Pichi wentru, Pichi domo, Trewa.
+- ⚠ Ruka names: «Metawefe ñi ruka» · «Lafkenche ñi ruka» · «Pewenche ñi ruka» · «Lonko ñi ruka» · «Chuchu ñi ruka».
+- Mini quest «Küla metawe»: when handing each jar, «Kiñe metawe eluaeyu.» (te daré un cántaro), with eluaen / eluafiñ as distractors, the same set as Ketrawe's seed bags.
+- Mini quest «Tripamün»: the hidden grandchildren, tripange (a uno) · tripamu (a dos) · tripamün (a tres o más), the same forms as the Wente lof hide-and-seek. The bubble «Kiñe, epu...» on the counting girl.
