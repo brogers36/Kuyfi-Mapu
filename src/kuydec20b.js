@@ -25,3 +25,16 @@
       F.ky_whirl_seen=1;persist();say([N('Donde antes corría el agua quedó al descubierto el fondo del río. Justo a tu lado, entre las piedras mojadas, hay una que no es como las otras: encima tiene un remolino que gira solo, y brilla.','Where the water used to run, the bottom of the river lies bare. Right beside you, among the wet stones, is one unlike the others: a whirl turns on top of it by itself, and it glows.'),
       N('Liwen se queda mirándola. Después te mira a ti, y señala la piedra con la barbilla.','Liwen stares at it. Then she looks at you, and points at the stone with her chin.')])};setTimeout(show,700)}
   return r}}
+/* Dec 20 (Brandon): "in Lüpümfe's cave, one of the torches is behind a door that you can't open and it's a soft block." The flame
+   (and the two jars the floor needs) behind kw1b's iron gate: walking up into a block from below pushes it against the top wall,
+   where nothing can ever bring it down again, so the gate can never open. Every gate with plates now offers to put the stones
+   back where they started when you bump into it (leaving the floor did this too, but nothing said so). */
+function kyBlocksReset(){if(!M||!M.rows)return;for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const o=M.rows[y][x],g=grid[y][x];
+    if(o==='B'||o==='O'){if(!(P.x===x&&P.y===y))grid[y][x]=o}else if(g==='B'||g==='Q')grid[y][x]=M.floor}
+  sfx('drag')}
+{const _tm=tryMove;tryMove=function(d){const D=DV[d];if(D&&grid&&M&&M.rows&&!active){const nx=P.x+D[0],ny=P.y+D[1];
+    if(inB(nx,ny)&&grid[ny][nx]==='G'&&!P.bump&&M.rows.some(r=>r.includes('B'))){P.bump=1;sfx('bad');
+      return say([N('Una reja de hierro cierra el paso. Quizás alguna losa del suelo la abre.','An iron gate blocks the way. Perhaps a stone plate on the floor opens it.')],()=>
+        choose(N('¿Vuelves las piedras a su lugar, para empezar de nuevo?','Put the stones back where they were, to start again?'),[{m:'May',g:G(N('sí: las piedras vuelven a su lugar','yes: the stones go back to their places')),v:1},{m:'Wüla',g:G(N('después','later')),v:0}],v=>{
+          if(v===1){kyBlocksReset();say([N('Empujas, arrastras, y las piedras quedan otra vez donde estaban al principio.','You push and drag, and the stones are back where they were at the start.')])}}))}}
+  return _tm.apply(this,arguments)}}
