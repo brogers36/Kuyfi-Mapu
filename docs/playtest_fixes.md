@@ -326,3 +326,7 @@ Brandon: "all party members should have turns which the player can control. Each
 - The whirl stone: «Fey ta kuyfi kura. Ngoymatulfe ñi wüne wefün?» (¿La primera aparición de Ngoymatulfe? / Ngoymatulfe's first appearance?).
 - The journey through time keeps to the real clock, so the picture and its sound end together on any screen (on a slow phone the picture ran on for seconds after the sound had finished: the "mute" gap).
 - No fight can start while the journey plays; a wekufü of the dry riverbed could walk into the hidden hero, and the time before then loaded on top of the fight (Liwen present, story stuck). Any fight still open on landing is closed (src/kuydec20b.js).
+
+## Dec 20 (10): the oath night
+- Her own music, kzLoss (src/kuyloss.js): from the moment the fog turns to stone and tower, through the truth told by the fire, until the journey home. C minor, 88 bpm: a distorted stumbling ostinato, the trutruka as an alarm, a trembling semitone rub, a lament falling through the D♭ and the diminished seventh, the kultrun like a heartbeat. Before, the fight's end switched to the lof's gentle map song.
+- The hero's choice «Pewmangen!» (pewmangele is "ojalá") is now «Femkilnge!» («¡no lo hagas!» / "don't do it!").

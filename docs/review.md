@@ -623,7 +623,7 @@ Mapudungun nuevo en `src/kuypewun.js` y `src/kuyoath.js`, todo por revisar:
 - ✓ Konew de la lluvia: **Wenu mew küpakey, mapu mew ñamkey. Pewün mew fentren küpakey.** → **mawün**.
 - ⚠ Liwen: **Mangiñ! Mawün mew tripakey. Mawünkilpe!** · **Leufü wiñotuy tañi rüpü mew.** · **Fey ta kuyfi kura. Ngoymatulfe ñi wüne wefün?** (Brandon, Dec 20) · **Wiñotuymi! Chumley?** · **Tañi ülkantun... kiñe dungun ka duamfi. Feyta ñi dungun.** (¿«necesita una voz más»?)
 - ⚠ Kuyfi kuyfi: el nombre **Kallfüray** (y **Antü**, **Ayün** para los niños). Kallfüray: **Tañi epu pichikeche... chew müley?** · **Petu kimlan.** · **Pun mew akuy. Konpaymi.** · el juramento, como en la piedra del lago: **Dungulayay tañi pu püñeñ. Dungulayay, ka ñi pu püñeñ ñi pu püñeñ.**
-- ⚠ El héroe: **Küpamu! Tami ñuke kintuenew.** · **Dungupe tami pu püñeñ.** · **Pewmangen!** (¿«por favor»?) · **Ayükefiñ tami pu püñeñ!**
+- ⚠ El héroe: **Küpamu! Tami ñuke kintuenew.** · **Dungupe tami pu püñeñ.** · **Femkilnge!** (Brandon, Dec 20: «¡no lo hagas!»; pewmangele = ojalá) · **Ayükefiñ tami pu püñeñ!**
 - ⚠ La vecina: **Fey chi ruka mew, pu pichikeche dungulay. Dungule, trawatrawngekey.** (¿verbo para «les pegan»?)
 - ⚠ El viejo: **Kuyfi mew, kom che dungukefuy.** · **Dungun fün reke ngey.** · **Amulepe.**
 - ⚠ Los niños: **Inche dungun! Inche ka ülkantun!** · **Ñuke? Feley!** · **Wüle kimeltuwe mew amuan...** · **Chem am tami pu dungu?**
