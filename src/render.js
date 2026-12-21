@@ -774,8 +774,8 @@ function renderBattle(){
     else if(fi>=0){cx=150+fi*Math.max(30,sz+8);bse=98}
     else{const gm=grd.length,m=Math.max(1,gm-1),sp=Math.min(14,Math.round(14/m));cx=148+gi*20;bse=(gm===1?136:126)+gi*sp}
     if(typeof kyFit==='function')cx=kyFit(cx,cvs.width,!!Tt.boss);
-    const gnd=!Tt.fly&&(!Tt.boss||e.t==='ngoyngoyun');   // walkers (and the walking machine Ngoyngoyün) stay planted on the ground (no bob) with a contact shadow
-    let y=bse-cvs.height+4+(gnd?0:Math.round(Math.sin(frame/16+i)));if(y<4&&e.t!=='ngoyisl')y=4+(gnd?0:Math.round(Math.sin(frame/16+i)));   // the living island alone rises off the top of the screen
+    const gnd=!Tt.fly&&(!Tt.boss||e.t==='ngoyngoyun'||Tt.walk);   // Dec 20: a boss marked walk (Fütra koypu) stands on the ground too   // walkers (and the walking machine Ngoyngoyün) stay planted on the ground (no bob) with a contact shadow
+    let y=bse-cvs.height+4+(Tt.gdy||0)+(gnd?0:Math.round(Math.sin(frame/16+i)));if(y<4&&e.t!=='ngoyisl')y=4+(gnd?0:Math.round(Math.sin(frame/16+i)));   // the living island alone rises off the top of the screen
     
     if(Tt.fly&&e.gr<=0)y-=(Tt.boss?10:26)+Math.round(Math.sin(frame/9+i)*3);
     if(Tt.fly&&!Tt.boss&&y<2)y=2+Math.round(Math.sin(frame/9+i)*2);   // flyers hover high but never leave the top of the screen

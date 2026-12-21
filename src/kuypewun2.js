@@ -19,7 +19,7 @@
 /* ---------- the two secret wekufü ---------- */
 Object.assign(KY_ART,{fkoypu:{src:'nguruvilu',hue:25,sat:.55,br:.85,k:1.5},fpinda:{src:'trawko',hue:110,sat:1.5,br:1.25,k:1.3}});
 Object.assign(ET,{
-  fkoypu:{name:'Fütra koypu',hp:230,atk:12,xp:240,gold:[110,110],boss:true,bs:96,secret:1,spres:1},
+  fkoypu:{name:'Fütra koypu',hp:230,atk:12,xp:240,gold:[110,110],boss:true,bs:96,secret:1,spres:1,walk:1,gdy:11},   // Dec 20: it walks; feet down on the ground, no hovering
   fpinda:{name:'Fütra pinda',hp:200,atk:10,xp:240,gold:[110,110],boss:true,bs:80,secret:1,fly:1,spres:1}});
 Object.assign(KY_HABIT,{fkoypu:{r:'umawtu',pre:'Lolo mew ',es:'En su madriguera suele dormir.',en:'It usually sleeps in its lodge.'},
   fpinda:{r:'nagtu',pre:'Rayen mew ',es:'Suele bajar a las flores.',en:'It usually comes down to the flowers.'}});

@@ -330,3 +330,8 @@ Brandon: "all party members should have turns which the player can control. Each
 ## Dec 20 (10): the oath night
 - Her own music, kzLoss (src/kuyloss.js): from the moment the fog turns to stone and tower, through the truth told by the fire, until the journey home. C minor, 88 bpm: a distorted stumbling ostinato, the trutruka as an alarm, a trembling semitone rub, a lament falling through the D♭ and the diminished seventh, the kultrun like a heartbeat. Before, the fight's end switched to the lof's gentle map song.
 - The hero's choice «Pewmangen!» (pewmangele is "ojalá") is now «Femkilnge!» («¡no lo hagas!» / "don't do it!").
+
+## Dec 20 (11): Fütra koypu, after the third instrument, the map art
+- Fütra koypu no longer floats: bosses marked walk stand on the ground (no hovering, a contact shadow) and its feet are set down to the party's line (ET walk:1, gdy:11; render.js).
+- After Mangiñ (the trutruka): the whirl stone glows, breathes out little lights and carries the gold arrow of the story until the oath is done; the first time you are back in the riverbed, narration shows it to you and Liwen points at it with her chin (src/kuydec20b.js; no new Mapudungun).
+- docs/Kuyfi_Mapu_mapa_arte_Gemini.docx (+ gemini_prompts_mapart.txt, refs in docs/refs_mapart/ and Kuyfi_Mapu_mapa_arte_refs.zip): eleven prompts for the overworld art still drawn in code: thickets (summer, snow, autumn), sown and grown fields, water, ice, the drained riverbed's puddles, the den stairs, the word stones, the whirl stone (whole and split).
