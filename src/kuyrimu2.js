@@ -64,7 +64,7 @@ kyMap('kr_rupu',Object.assign({},KYRM,{name:'Ngürü ñi rüpü',g:{es:'La quebr
 
 /* ============================================================ the pewen forest: the piñoneo ============================================================ */
 function krNankuTalk(){const F=S.flags;
-  if(F.kr_pewen_done)return say([L('Ñanku','Ayün ñi ngülliw mew, pukem mew ngüñülayiñ.','Con los ngülliw de Ayün, en invierno no tendremos hambre.','With Ayün\'s ngülliw, in winter we will not go hungry.'),N('Ñanku muele ngülliw cocidos para hacer harina. Los niños le roban de a uno.','Ñanku is grinding boiled ngülliw into flour. The children steal them one at a time.')]);
+  if(F.kr_pewen_done)return say([L('Ñanku','Ayün ñi ngülliw mew, pukem mew ngüñülayaiñ.','Con los ngülliw de Ayün, en invierno no tendremos hambre.','With Ayün\'s ngülliw, in winter we will not go hungry.'),N('Ñanku muele ngülliw cocidos para hacer harina. Los niños le roban de a uno.','Ñanku is grinding boiled ngülliw into flour. The children steal them one at a time.')]);
   if(F.kr_pinon_done)return say([L('Ñanku','Pichin müten.','Muy poco, nada más.','Only a little.'),
     N('«Mi abuela contaba de un invierno así, hace mucho. Se murieron niños y viejos. Entonces una persona mayor habló, y la gente subió al pewen. Desde ese día no pasamos hambre. Pero este año no hay nadie que hable así.»','"My grandmother told of a winter like this, long ago. Children and old people died. Then an elder spoke, and the people went up to the pewen. Since that day we have not gone hungry. But this year there is no one who speaks like that."')]);
   if(!F.kr_pin0){F.kr_pin0=1;persist();

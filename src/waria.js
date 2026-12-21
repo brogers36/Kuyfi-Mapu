@@ -226,7 +226,7 @@ function tornoTalk(n){
   const B=n===1?{q:{es:'El torniquete pide una palabra para dejarte pasar: «nosotros dos iremos».',en:'The turnstile asks for a word to let you through: "we two will go".'},
       slots:[[{m:'amu-',v:'amu'},{m:'küpa-',v:'küpa'}],[{m:'—',g:'nada',v:''},{m:'-la-',g:'no',v:'la'}],[{m:'—',g:'nada',v:''},{m:'-a-',g:'futuro',v:'a'}],[{m:'-n',v:'n'},{m:'-yu',v:'yu'},{m:'-iñ',v:'iñ'},{m:'-ymi',v:'ymi'}]],target:'amuayu'}
     :{q:{es:'Otro torniquete: «no fui».',en:'Another turnstile: "I did not go".'},
-      slots:[[{m:'amu-',v:'amu'},{m:'iya-',v:'iya'}],[{m:'—',g:'nada',v:''},{m:'-la-',g:'no',v:'la'}],[{m:'—',g:'nada',v:''},{m:'-a-',g:'futuro',v:'a'}],[{m:'-n',v:'n'},{m:'-yu',v:'yu'},{m:'-y',v:'y'}]],target:'amulan'};
+      slots:[[{m:'amu-',v:'amu'},{m:'i-',v:'i'}],[{m:'—',g:'nada',v:''},{m:'-la-',g:'no',v:'la'}],[{m:'—',g:'nada',v:''},{m:'-a-',g:'futuro',v:'a'}],[{m:'-n',v:'n'},{m:'-yu',v:'yu'},{m:'-y',v:'y'}]],target:'amulan'};
   say([N('Un torniquete viejo. En la pantallita, en vez de «pase su tarjeta», dice: «arma la palabra».','An old turnstile. On its little screen, instead of "tap your card", it says: "build the word".')],()=>buildVerb(B,(ok,got)=>{
     if(!ok){sfx('bad');return say([N('Armaste «'+got+'». La luz sigue roja.','You built "'+got+'". The light stays red.')])}
     S.flags['torno'+n]=1;persist();sfx('door');ents=ents.filter(e=>e.id!=='torno'+n);
@@ -245,7 +245,7 @@ const SPEAKERS={
    {q:L('Weche','Trawün mew ülkantuan. Küpayaymi?','Voy a cantar en el trawün. ¿Vas a venir?','I will sing at the gathering. Will you come?'),o:['May, küpayan.','May, küpay.','Küpa pingen.'],a:'May, küpayan.'}],
   end:[N('Se saca los audífonos. «Escribo canciones en mapudungun y las canto acá abajo, donde nadie me escucha. Pensé que a nadie le importaba.»','He takes off his headphones. "I write songs in Mapudungun and sing them down here, where nobody hears me. I thought nobody cared."')]}};
 function speakerTalk(n){const D=SPEAKERS[n];
-  if(S.flags['spk'+n])return say([L(D.who,'Trawün mew pewayiñ!','¡Nos vemos en el trawün!','See you at the gathering!')]);
+  if(S.flags['spk'+n])return say([L(D.who,'Trawün mew pewaiñ!','¡Nos vemos en el trawün!','See you at the gathering!')]);
   convo(D.items,()=>{S.flags['spk'+n]=1;swCheck();persist();sfx('lvl');
     const k=['spk1','spk2','spk3'].filter(f=>S.flags[f]).length;
     say(D.end.concat([L(D.who,'Trawüleaiñ!','¡Juntémonos!','Let us gather!'),N('Encontraste '+k+' de 3 hablantes.'+(k===3?' Algo se mueve en las cocheras, al final de la línea: algo que no quiere que se junten.':''),'You have found '+k+' of 3 speakers.'+(k===3?' Something stirs in the depot, at the end of the line: something that does not want them to meet.':''))]))},'hablantes del metro')}

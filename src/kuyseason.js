@@ -123,7 +123,7 @@ function kwBurn(n){return()=>{const F=S.flags,k='kw_f'+n;
 function kwNukeTalk(){const F=S.flags;
   if(F.ky_walung1_done)return say([L('Nawel ñi ñuke','Kachilla ñamlay. Chaltu may.','El trigo no se perdió. Gracias.','The wheat was not lost. Thank you.'),N('«Este invierno habrá pan. Y mi hijo volvió entero, que no es poco.»','"This winter there will be bread. And my son came back whole, which is no small thing."')]);
   say([L('Nawel ñi ñuke','Kuyfi walüng mew, kachilla küme tremfuy.','El verano pasado, el trigo creció bien.','Last summer, the wheat grew well.'),
-    N('Una mujer de manos fuertes, atando gavillas. «-fu- es lo que fue y ya no es: creció bien, pero este año no sé. Cada noche se quema un poco más.»','A woman with strong hands, binding sheaves. "-fu- is what was and is no longer: it grew well, but this year I do not know. Every night a little more burns."')])}
+    N('Una mujer de manos fuertes, atando gavillas. «-fu- es lo que fue antes: creció bien, pero este año no sé. Cada noche se quema un poco más.»','A woman with strong hands, binding sheaves. "-fu- is what was before: it grew well, but this year I do not know. Every night a little more burns."')])}
 const KYK11={q:L('Konew','Antü mew umawkey, pun mew trepekey; lig ngey, wenu mew müley. Chem am ta tatey?','Duerme de día, despierta de noche; es blanca, está en el cielo. ¿Qué será?','It sleeps by day, wakes at night; it is white, it is in the sky. What could it be?'),
   opts:[{m:'küyen',es:'luna',en:'moon',ok:1},{m:'antü',es:'sol',en:'sun'},{m:'pire',es:'nieve',en:'snow'},{m:'kürüf',es:'viento',en:'wind'}]};
 STONES.in={intro:[L('Kura','Kiñe wirintungechi kura pi: «Tunten ngeymün?»','Una piedra tallada pregunta: «¿Cuántos son ustedes?»','A carved stone asks: "How many are you?"'),
@@ -182,7 +182,7 @@ function kwSmoke(i){return()=>{const F=S.flags,a=KW_AN[i],k='kw_an'+(i+1);
               L('Nawel',a.story[0],a.story[1],a.story[2]),
               ...(F.kw_lost>=3?[N('Los tres animales están en el corral. Donde estaba el humo más espeso, junto al pewen grande, se ve un hoyo en la tierra del que sale humo, como de una chimenea.','The three animals are in the pen. Where the smoke was thickest, by the great pewen, there is a hole in the earth breathing smoke, like a chimney.')]:[])])}))}))}}
 const KYK12={q:L('Konew','Kütral ñi püñeñ, wenu püle amukey; nüngelay, ka pengekey. Chem am ta tatey?','Hijo del fuego, se va hacia arriba; no se puede agarrar, pero se ve. ¿Qué será?','Child of the fire, it goes upward; it cannot be caught, but it can be seen. What could it be?'),
-  opts:[{m:'fitruñ',es:'humo',en:'smoke',ok:1},{m:'kürüf',es:'viento',en:'wind'},{m:'ko',es:'agua',en:'water'},{m:'tromu',es:'nube',en:'cloud'}]};
+  opts:[{m:'fitruñ',es:'humo',en:'smoke',ok:1},{m:'kürüf',es:'viento',en:'wind'},{m:'ko',es:'agua',en:'water'},{m:'tromü',es:'nube',en:'cloud'}]};
 STONES.nge={intro:[L('Kura','Kiñe wirintungechi kura pi: «Chem ngey ta tami dungu?»','Una piedra tallada pregunta: «¿Qué es tu palabra?»','A carved stone asks: "What is your word?"'),
     N('-nge- da vuelta el verbo: pen «vi», pengen «fui visto». Con -pe, «que sea...»: pengepe, «que se vea». Y -we-la-: ya no. Ñamwelay, «ya no está perdido».','-nge- turns the verb round: pen "I saw", pengen "I was seen". With -pe, "let it be ...": pengepe, "let it be seen". And -we-la-: no longer. Ñamwelay, "it is lost no more".')],
   qs:[{q:N('Del canto de Liwen: «¡que se oiga!»','Of Liwen\'s song: "let it be heard!"'),o:['allküngepe','allküpe','allküngey'],a:'allküngepe'},
@@ -318,7 +318,7 @@ kyMap('kr2_den',KYDN({name:'Weda Awkiñ ñi ruka',g:{es:'Donde vuelve la voz',en
       L('Nawel','Kewayaiñ!','¡Peleemos todos!','Let\'s all fight!')],post:()=>kyAwkinWon()}]}));
 function kyAwkinWon(){const F=S.flags;F.ky_awkin=1;persist();
   say([N('La cara gris se rompe en mil voces chiquitas que se apagan una por una. Al final queda solo una, la última, que no es tuya:','The grey face breaks into a thousand small voices that go out one by one. At the end there is only one left, the last, and it is not yours:'),
-    L('???','Fewla kom ül... Kuyfi kuyfi mew pewayiñ.','Ahora todo el canto... Nos veremos en lo muy antiguo.','Now the whole song... We will meet in the very old time.'),
+    L('???','Fewla kom ül... Kuyfi kuyfi mew pewaiñ.','Ahora todo el canto... Nos veremos en lo muy antiguo.','Now the whole song... We will meet in the very old time.'),
     N('Y se calla.','And it falls silent.')],()=>{F.ky_rimu2_done=1;persist();loadMap('kr_kuru',29,4);
     setTimeout(()=>say([N('La tormenta se abre. Por un momento, en el hueco entre las nubes, no se ve cielo: se ve otra cosa, muy lejos, que parece agua quieta, o niebla, o tiempo.','The storm tears open. For a moment, in the gap between the clouds, there is no sky: there is something else, far away, that looks like still water, or fog, or time.'),
       L('Liwen','Pura instrumento... Kom ül ngey.','Ocho instrumentos... Es todo el canto.','Eight instruments... It is the whole song.'),

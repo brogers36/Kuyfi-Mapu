@@ -38,7 +38,7 @@ kyMap('k_lof',Object.assign({},KYOUT,{name:'Pukem lof',g:{es:'El lof del pasado,
    {id:'ky_lonko',kind:'npc',look:'lonko',x:25,y:1,path:[[19,1],[29,1]],pause:160,talk:()=>kyLonkoTalk(),bub:['Mari mari!']},
    {id:'ky_kona',kind:'npc',look:'kona',x:8,y:9,path:[[8,9],[13,9]],pause:120,act:'wood',talk:()=>kyKonaTalk(),bub:['Wütreley!','Mamüll yelen.']},
    {id:'ky_child',kind:'npc',look:'child',x:18,y:12,path:[[18,12],[23,12]],pause:90,talk:()=>kyChildTalk(),bub:['Pire!','Awkantuayu!']},
-   {id:'ky_child2',kind:'npc',look:'childf',fem:1,x:11,y:6,path:[[11,6],[11,5],[7,5]]   /* Dec 19: she used to run where the nemülwe now stands */,pause:70,talk:()=>say([L('Pichi domo','Liwen ñi weny eymi?','¿Eres amigo de Liwen?','Are you Liwen\'s friend?'),N('Una niña te sigue a saltitos y se esconde detrás de la ruka cuando la miras.','A little girl hops along behind you and hides behind the ruka when you look at her.')]),bub:['Iney eymi?']},
+   {id:'ky_child2',kind:'npc',look:'childf',fem:1,x:11,y:6,path:[[11,6],[11,5],[7,5]]   /* Dec 19: she used to run where the nemülwe now stands */,pause:70,talk:()=>say([L('Pichi domo','Liwen ñi wenüy eymi?','¿Eres amigo de Liwen?','Are you Liwen\'s friend?'),N('Una niña te sigue a saltitos y se esconde detrás de la ruka cuando la miras.','A little girl hops along behind you and hides behind the ruka when you look at her.')]),bub:['Iney eymi?']},
    {id:'ky_story',kind:'npc',look:'elder',x:16,y:6,dir:'left',fixed:1,seated:1,talk:()=>kyStoryTalk(),bub:['Kiñe epew...','Kuyfi...']},
    {id:'ky_herb',kind:'npc',look:'gatherer',fem:1,x:23,y:9,path:[[23,9],[27,9]],pause:100,talk:()=>kyHerbTalk(),bub:['Lawen...','Foye!']},
    {id:'ky_shep',kind:'npc',look:'walker',x:24,y:11,dir:'down',fixed:1,talk:()=>kyShepherdTalk(),bub:['Ufisa!','Ñamüy...']},
@@ -113,7 +113,7 @@ kyMap('kd_den',Object.assign({},KYD,{name:'Ifünche ñi ruka',g:{es:'La cueva de
   stairs:{to:'kd3',x:20,y:6},
   ents:[{id:'ifun',kind:'enemy',x:8,y:4,party:['ifunche'],fixed:1,boss:1,flag:'ky_ifun',
     pre:[N('En el fondo de la cueva, entre huesos y hilos de lana, algo salta en una sola pierna. Tiene la cabeza torcida hacia atrás y la boca cosida con un hilo rojo. Respira por la nariz, con silbidos, y en cada silbido se oyen palabras ajenas.','At the bottom of the cave, among bones and threads of wool, something hops on a single leg. Its head is twisted backward and its mouth is sewn shut with red thread. It breathes through its nose, whistling, and in every whistle there are other people\'s words.'),
-         L('Liwen','Ifünche! Nütramkayayu: kimnieaiñ chem femkey.','¡El Ifünche! Conversemos, tú y yo: sabremos lo que hace.','The Ifünche! Let\'s talk it over, you and I: we will know what it does.')],
+         L('Liwen','Ifünche! Nütramkayayu: kimnieayu chem femkey.','¡El Ifünche! Conversemos, tú y yo: sabremos lo que hace.','The Ifünche! Let\'s talk it over, you and I: we will know what it does.')],
     post:()=>kyIfunWon()}]}));
 
 /* ---------- the present: Game 1's places, seen in the present day, as the start of the story ---------- */
@@ -200,7 +200,7 @@ function kyKit(){if(!S)return;const F=S.flags;
   if(!F.ky_kit0){F.ky_kit0=1;for(const r of KY_KIT0)if(!S.roots.includes(r))S.roots.push(r);persist()}}
 function kyKomCheck(){const F=S.flags;if(F.ky_kom||!(F.ky_q_sheep&&F.ky_q_foye&&F.ky_q_epew))return;F.ky_kom=1;persist();sfx('lvl');
   say([N('Al volver al lof, la gente te rodea: el pastor, la lawentuchefe, el viejo de los epew, los jóvenes del palín. La papay sabia habla por todos.','When you come back to the lof the people gather round you: the shepherd, the herbalist, the old man of the epew, the palin players. The wise papay speaks for them all.'),
-    L('Kimche papay','Kom iñchiñ. Mütrümmuiñ, küpaiñ.','Todos nosotros. Llámennos, y vendremos.','All of us. Call us, and we will come.'),
+    L('Kimche papay','Kom iñchiñ. Mütrümmuiñ, küpayaiñ.','Todos nosotros. Llámennos, y vendremos.','All of us. Call us, and we will come.'),
     N('-aiñ es «todos nosotros», tres o más: wirarüaiñ «gritemos todos», kewayaiñ «peleemos todos». En las peleas, en «Trawün», -aiñ trae al lof entero, una vez por pelea.','-aiñ is "all of us", three or more: wirarüaiñ "let\'s all shout", kewayaiñ "let\'s all fight". In battle, in «Trawün», -aiñ brings the whole lof, once per fight.')])}
 {const _lm=loadMap;loadMap=function(id){kyKit();const r=_lm.apply(this,arguments);
   if(id==='k_lof'){const w=()=>{if(active)return setTimeout(w,300);if(CUR==='k_lof')kyKomCheck()};setTimeout(w,600)}

@@ -53,7 +53,7 @@ MAPS.k_lelfun.digs=Object.assign({},MAPS.k_lelfun.digs,{'16,11':{what:'ks_liwen'
 ksPut('k_mawida',2,12,'x');ksPut('k_winkul',30,13,'x');ksPut('k_lil',16,8,'x');
 Object.assign(KQ_PICK,{'k_mawida:2,12':'page','k_winkul:30,13':'page','k_lil:16,8':'page'});
 for(const [x,y,ch] of [[24,1,'#'],[25,1,'#'],[26,1,'#'],[27,1,'#'],[28,1,'#'],[24,2,'#'],[25,2,'.'],[26,2,'C'],[27,2,'.'],[28,2,'#'],[24,3,'#'],[25,3,'#'],[26,3,'K'],[27,3,'#'],[28,3,'#']])ksPut('k_winkul',x,y,ch);
-const KYK8={q:L('Konew','Pun mew pengekey, antü mew pengekelay. Wenu mew frentreke mülekey. Chem am ta tatey?','De noche se suele ver, de día no se suele ver. En el cielo hay muchas. ¿Qué será?','At night it is usually seen, by day it is not. In the sky there are many. What could it be?'),
+const KYK8={q:L('Konew','Pun mew pengekey, antü mew pengekelay. Wenu mew fentreke mülekey. Chem am ta tatey?','De noche se suele ver, de día no se suele ver. En el cielo hay muchas. ¿Qué será?','At night it is usually seen, by day it is not. In the sky there are many. What could it be?'),
   opts:[{m:'wangülen',es:'estrella',en:'star',ok:1},{m:'küyen',es:'luna',en:'moon'},{m:'antü',es:'sol',en:'sun'},{m:'pire',es:'nieve',en:'snow'}]};
 MAPS.k_winkul.konew=Object.assign({},MAPS.k_winkul.konew,{'26,3':KYK8});MAPS.k_winkul.chests=Object.assign({},MAPS.k_winkul.chests,{'26,2':'ks_star'});
 ksPut('k_lafken',30,0,'I');MAPS.k_lafken.signs=Object.assign({},MAPS.k_lafken.signs,{'30,0':()=>ksEcho()});   // Dec 18 playtest: in the tree line, read from 30,1, so the corner path stays open

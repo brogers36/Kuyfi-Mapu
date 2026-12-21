@@ -64,7 +64,7 @@ function nemTalk(lof){const en=enL(),T=NEMTHEME[lof],got=nemLearned(lof),tot=Obj
   say(intro,function menu(){choose({m:'Nemülwe',es:'Palabras de este lof: '+got+'/10 · en total: '+all+'/'+tot,en:'Words of this lof: '+got+'/10 · in all: '+all+'/'+tot},[
     {m:en?'New words':'Palabras nuevas',g:(en?T[1]:T[0])+(got>=10?(en?' · all learned':' · todas aprendidas'):''),v:'n'},
     {m:'Wiñochillkatun',g:en?'Review: what you missed, and what you have learned':'Repaso: lo que fallaste y lo que has aprendido',v:'r'},
-    {m:'Pewkayael!',g:en?'Leave':'Irte',v:'x'}],v=>{
+    {m:'Pewkayal!',g:en?'Leave':'Irte',v:'x'}],v=>{
       if(v==='n')nemLesson(lof,()=>nemTalk(lof));else if(v==='r')nemReview(()=>nemTalk(lof))},true)})}
 function nemLesson(lof,back){const en=enL(),n=S.nem=S.nem||{},cap=x=>x.replace(/^./,c=>c.toUpperCase());
   let set=NEMW[lof].filter(w=>!(n[w[0]]>0)).slice(0,5);const fresh=set.length>0;

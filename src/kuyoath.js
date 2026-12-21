@@ -132,7 +132,7 @@ function kzTruth(){const F=S.flags;mode='map';
     N('Nadie salvó a Kallfüray: ni tú, ni ellos. Pero el hilo no se cortó.','No one saved Kallfüray: not you, not them. But the thread was not cut.')];
   say(l,()=>{kyHidePanel();const back=()=>{loadMap('kv_leufu',20,10);F.ky_oath_done=1;F.ky_pewun1_done=1;delete F.kz_on;persist();
     setTimeout(()=>say([N('Abres los ojos en el lecho del río. Es de tarde. La piedra del remolino está partida en dos, y el remolino ya no gira.','You open your eyes in the riverbed. It is afternoon. The whirl stone is split in two, and the whirl no longer turns.'),
-      L('Liwen','Wiñotuymi! Chumley?','¡Volviste! ¿Cómo estás?','You came back! How are you?'),
+      L('Liwen','Wiñotuymi! Chumleymi?','¡Volviste! ¿Cómo estás?','You came back! How are you?'),
       N('Le cuentas todo: Kallfüray, los niños, el juramento, la torre, la cara del centro. Liwen escucha sin interrumpir. Al final mira la trutruka, y después sus propias manos.','You tell her everything: Kallfüray, the children, the oath, the tower, the face at the center. Liwen listens without interrupting. At the end she looks at the trutruka, and then at her own hands.'),
       L('Liwen','Tañi ülkantun... kiñe dungun ka duamfi. Feyta ñi dungun.','Mi canción... necesita una voz más. La de ella.','My song... needs one more voice. Hers.'),
       N('Ayün. El cordón. Amulepe. Tal vez, piensas, ese hilo llega más cerca de lo que crees.','Ayün. The cord. Amulepe. Perhaps, you think, that thread reaches closer than you believe.'),

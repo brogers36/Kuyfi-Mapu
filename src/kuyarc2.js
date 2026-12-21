@@ -76,7 +76,7 @@ const KY_ARC2=['k_rupu2','k_wechun','k_kmawida','k_wlof'];
   return _os.apply(this,arguments)}}
 /* the külon of the dark forest gives the kolü for the makuñ */
 {const _kb=kulonBush;kulonBush=function(x,y){if(CUR==='k_kmawida'){const F=S.flags;
-    if(F.kq_makun_ask&&!F.kq_dye2){F.kq_dye2=1;persist();sfx('pick');return say([L('','Külon','Juntas frutos de külon, negros de tan maduros: kolü para la tejedora de Wente lof.','You gather külon berries, black with ripeness: kolü for the weaver of Wente lof.')])}
+    if(F.kq_makun_ask&&!F.kq_dye2){F.kq_dye2=1;persist();sfx('pick');return say([L('','Külon','Juntas frutos de külon, negros de tan maduros: kolü para la tejedora de Wente lof.','You gather maki from the külon, black with ripeness: kolü for the weaver of Wente lof.')])}
     return say([N('Un külon viejo, cargado de frutos oscuros. En este monte no llega la escarcha.','An old külon, heavy with dark berries. The frost does not reach into this forest.')])}
   return _kb.apply(this,arguments)}}
 /* chests of these maps */

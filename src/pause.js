@@ -111,7 +111,7 @@ function questLines(){
   else if(F.seba_dog)Q('Seba',0,'El Kiltro volvió al lof nagche: ve a ver a Seba.','Kiltro ran back to the Nagche lof: go and see Seba.');
   else if(F.seba_q)Q('Seba',0,'El perro de Seba anda por los campos de los animales. Llámalo en mapudungun.','Seba\'s dog is out in the animal fields. Call him in Mapudungun.');
   if(F.carmen_d)Q('Carmen Lienkura',1,'El mushay de Carmen está listo para el trawün.','Carmen\'s mushay is ready for the trawün.');
-  else if(F.carmen_q)Q('Carmen Lienkura',0,'Llévale tres külon (maqui) a Carmen, en el lof williche ('+(S.items.kulon||0)+'/3).','Take three külon (maqui) to Carmen, in the Williche lof ('+(S.items.kulon||0)+'/3).');
+  else if(F.carmen_q)Q('Carmen Lienkura',0,'Llévale tres maki (maqui) a Carmen, en el lof williche ('+(S.items.kulon||0)+'/3).','Take three maki (maqui) to Carmen, in the Williche lof ('+(S.items.kulon||0)+'/3).');
   if(F.nacho_d)Q('Nacho',1,'La chuchu de Nacho recibió su audio.','Nacho\'s chuchu got his voice message.');
   if(F.l_diwd)Q('Diweñ',1,'El diweñfe quedó contento.','The diweñ gatherer is happy.');
   else if(F.l_diwq)Q('Diweñ',0,'Junta tres diweñes en Fotra mapu para el diweñfe.','Gather three diweñ in Fotra mapu for the diweñfe.');
@@ -168,7 +168,7 @@ const BOOK={
   pers:{m:'Iñche, eymi, fey...',es:'Personas (presente)',en:'Persons (present)',lines:[
     N('Ejemplo con pe- ("ver"), que termina en vocal:','Example with pe- ("see"), which ends in a vowel:'),
     L('','iñche pen · eymi peymi · fey pey','yo veo · tú ves · él/ella ve','I see · you see · he/she sees'),
-    L('','iñchiu peyu · eymu peymu · feyengu peyngu','nosotros dos vemos · ustedes dos ven · ellos dos ven','we two see · you two see · they two see'),
+    L('','iñchiw peyu · eymu peymu · feyengu peyngu','nosotros dos vemos · ustedes dos ven · ellos dos ven','we two see · you two see · they two see'),
     L('','iñchiñ peiñ · eymün peymün · feyengün peyngün','nosotros vemos · ustedes ven · ellos ven','we see · you all see · they see'),
     N('Si la raíz termina en consonante, se agrega -i- o -ü-. Ejemplo con kon- ("entrar"):','If the root ends in a consonant, -i- or -ü- is added. Example with kon- ("enter"):'),
     L('','iñche konün · eymi konimi · fey koni','yo entro · tú entras · él/ella entra','I enter · you enter · he/she enters'),
@@ -212,7 +212,7 @@ const BOOK={
     L('','pewü · walüng · rimü · pukem','primavera · verano · otoño · invierno','spring · summer · autumn · winter'),
     N('El año empieza a florecer en pewü; en rimü caen los ngülliw de los pewenes, y en pukem llega la nieve.','The year begins to bloom in pewü; in rimü the nuts fall from the pewen trees, and in pukem the snow arrives.')]},
   fu:{m:'Kuyfi · -fu-',es:'Lo que pasaba antes',en:'What used to happen',lines:[
-    N('En los relatos, -fu- marca algo que pasaba o que había antes, y que ya no es así.','In stories, -fu- marks something that happened or existed before, and is no longer so.'),
+    N('En los relatos, -fu- marca algo que pasaba o que había antes.','In stories, -fu- marks something that happened or existed before.'),
     L('','mülefuy · pefun · konfuy','había, estaba · vi, había visto · entró, había entrado','there was · I saw, had seen · he/she went in, had gone in'),
     N('Con -ke- se dice lo que pasaba siempre: pekefun, «yo veía».','With -ke- you say what always happened: pekefun, «I used to see».')]},
   neg:{m:'-la-',es:'Negación',en:'Negation',lines:[

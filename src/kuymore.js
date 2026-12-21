@@ -30,7 +30,7 @@ function kqDyeCount(){const F=S.flags;return (F.kq_dye_michay?1:0)+(F.kq_dye_rel
 /* the bushes of the past: the külon of the snow forest and the michay of the plain give two of the three dyes */
 {const _kb=kulonBush;kulonBush=function(x,y){if(MAPS[CUR]&&MAPS[CUR].region==='pukem'){const F=S.flags,mi=CUR==='k_lelfun';
     if(F.kq_dye_ask&&!F['kq_dye_'+(mi?'michay':'kulon')]){F['kq_dye_'+(mi?'michay':'kulon')]=1;persist();sfx('pick');
-      return say([L('',mi?'Michay':'Külon',mi?'Cortas corteza de michay: amarillo.':'Juntas frutos helados de külon: morado.',mi?'You cut michay bark: yellow.':'You gather frozen külon berries: purple.'),N(kqDyeCount()+' de 3 colores.',kqDyeCount()+' of 3 colours.')])}
+      return say([L('',mi?'Michay':'Külon',mi?'Cortas corteza de michay: amarillo.':'Juntas frutos helados de külon: morado.',mi?'You cut michay bark: yellow.':'You gather frozen maki from the külon: purple.'),N(kqDyeCount()+' de 3 colores.',kqDyeCount()+' of 3 colours.')])}
     return say(mi?[L('','Michay','Un arbusto espinoso de hojas duras: michay. Con su corteza se tiñe de amarillo.','A thorny bush with hard leaves: michay. Its bark dyes yellow.')]:[L('','Külon','Un külon (maqui) con los últimos frutos del invierno, escarchados.','A külon (maqui) with the last berries of the winter, frosted.')])}
   return _kb.apply(this,arguments)}}
 /* how the new spots are drawn: a painted stone, a fox's print, a relfün plant */
@@ -212,7 +212,7 @@ function kqTeachTalk(){const F=S.flags;
   let i=0;const ask=()=>{if(i>=Q.length){F.kq_word_done=1;S.items.lawen=(S.items.lawen||0)+1;S.items.kofke=(S.items.kofke||0)+2;persist();sfx('lvl');
       return say([L('Kimeltuchefe','Kümey! Chaltu may.','¡Bien! Gracias.','Good! Thank you.'),N('Pone las tres piedras en la pizarra y los niños se acercan a leer. Te da un lawen y dos kofke. «Y ya que andas por las dunas: las piedras de los números van kiñe, epu, küla, meli. Alguien las tiene que leer en orden.»','He sets the three stones on the board and the children come to read. He gives you a lawen and two kofke. "And since you walk the dunes: the number stones go kiñe, epu, küla, meli. Someone has to read them in order."')])}
     const q=Q[i];choose({m:'küpa___',es:q.q[0],en:q.q[1]},kyShuf(['nge','mu','mün']).map(o=>({m:'-'+o,v:o})),v=>{if(v===null)return;if(v!==q.a){sfx('bad');return say([N('El maestro niega con la cabeza. «Esa piedra no. Otra vez.»','The teacher shakes his head. "Not that stone. Again."')],ask)}i++;sfx('ok');ask()},true)};
-  say([L('Kimeltuchefe','Küla kura! Feula, pengelen.','¡Las tres piedras! Ahora, muéstrame.','The three stones! Now, show me.'),N('«Pon cada piedra donde va.»','"Put each stone where it belongs."')],ask)}
+  say([L('Kimeltuchefe','Küla kura! Fewla, pengelen.','¡Las tres piedras! Ahora, muéstrame.','The three stones! Now, show me.'),N('«Pon cada piedra donde va.»','"Put each stone where it belongs."')],ask)}
 function kqOldPalTalk(){const F=S.flags;
   if(F.kq_wino_done)return say([L('Chachay','Tañi wiño!','¡Mi wiño!','My wiño!'),N('El viejo tiene el wiño sobre las rodillas y le pasa la mano. «Con este le ganamos al lof del norte», dice. Nadie le cree, y él se ríe.','The old man has the wiño across his knees and runs his hand along it. "With this one we beat the lof of the north," he says. No one believes him, and he laughs.')]);
   if(F.kq_wino){F.kq_wino_done=1;S.gold+=25;persist();sfx('lvl');return say([L('Chachay','Tañi wiño! Chaltu may!','¡Mi wiño! ¡Gracias!','My wiño! Thank you!'),N('Lo agarra con las dos manos y por un momento se le va la edad de la cara. Te da epu mari kechu (25) ngülliw.','He grabs it with both hands and for a moment the age leaves his face. He gives you epu mari kechu (25) ngülliw.')])}
@@ -230,15 +230,15 @@ function kqPescTalk(){const F=S.flags;
       F.kq_pesc_done=1;S.gold+=25;S.items.kofke=(S.items.kofke||0)+2;persist();sfx('lvl');
       say([L('Challwafe','Küpamu!','¡Vengan, los dos!','Come, you two!'),N('Dos muchachos llegan corriendo por la arena. Ella te da epu mari kechu (25) ngülliw y dos kofke de la mañana.','Two boys come running along the sand. She gives you epu mari kechu (25) ngülliw and two kofke from the morning.')])},true))}
 function kqGathTalk(){const F=S.flags;
-  if(F.kq_dau_done)return say([L('Domo','Chaltu may!','¡Gracias!','Thank you!'),N('La mujer junta külon con sus dos hijas.','The woman gathers külon with her two daughters.')]);
+  if(F.kq_dau_done)return say([L('Domo','Chaltu may!','¡Gracias!','Thank you!'),N('La mujer junta maki con sus dos hijas.','The woman gathers maki with her two daughters.')]);
   if(!F.kp_task)return say([L('Domo','Külon...','Külon...','Külon...')]);
   F.kq_dau_ask=1;persist();
   say([L('Domo','Tañi epu ñawe... chew müleyngu?','Mis dos hijas... ¿dónde están?','My two daughters... where are they?'),
-    N('«Se fueron a buscar külon monte adentro y las llamo y las llamo, pero no me sale la palabra para dos. Búscalas, por favor: andan al este.»','"They went into the forest for külon and I call and call, but the word for two will not come. Find them, please: they are off to the east."')])}
+    N('«Se fueron a buscar maki monte adentro y las llamo y las llamo, pero no me sale la palabra para dos. Búscalas, por favor: andan al este.»','"They went into the forest for maki and I call and call, but the word for two will not come. Find them, please: they are off to the east."')])}
 function kqDauTalk(){const F=S.flags;
   if(F.kq_dau_done)return say([L('Pichi domo','Wüñomu!','¡Volvamos!','Let\'s go back!')]);
   const opts=kyShuf(['wüñomu','wüñonge','wüñomün']).map(o=>({m:o,v:o}));
-  say([N('Dos niñas con las manos moradas de külon te miran desde detrás de un árbol. ¿Cómo les dices que vuelvan? A las dos.','Two girls with külon-purple hands look at you from behind a tree. How do you tell them to go back? Both of them.')],()=>
+  say([N('Dos niñas con las manos moradas de maki te miran desde detrás de un árbol. ¿Cómo les dices que vuelvan? A las dos.','Two girls with maki-purple hands look at you from behind a tree. How do you tell them to go back? Both of them.')],()=>
     choose({m:'wüño___',es:'¡Vuelvan! (a dos):',en:'Go back! (to two):'},opts,v=>{
       if(v!=='wüñomu'){sfx('bad');return say([N(v==='wüñonge'?'-nge es a una sola. Son dos.':'-mün es a tres o más. Son dos.',v==='wüñonge'?'-nge is to one. There are two.':'-mün is to three or more. There are two.')],kqDauTalk)}
       F.kq_dau_done=1;persist();
@@ -314,7 +314,7 @@ function kqGirlTalk(){const F=S.flags;
   if(F.kq_hid_done)return say([L('Pichi domo','Ellkawaiñ!','¡Escondámonos todos!','Let\'s all hide!'),N('La niña corre detrás de sus dos hermanos alrededor de las rukas.','The girl runs after her two brothers around the rukas.')]);
   if(!F.liwen)return say([L('Pichi domo','Iney eymi?','¿Quién eres?','Who are you?')]);
   F.kq_hid_ask=1;persist();
-  say([L('Pichi domo','Tañi epu peñi ellkawküleyngu.','Mis dos hermanos están escondidos.','My two brothers are hiding.'),N('«Jugamos a escondernos y ahora no salen. Están juntos, detrás de las rukas de arriba. Diles que salgan... a los dos.»','"We are playing hide-and-seek and now they will not come out. They are together, behind the upper rukas. Tell them to come out... both of them."')])}
+  say([L('Pichi domo','Tañi epu wentru lamngen ellkawküleyngu.','Mis dos hermanos están escondidos.','My two brothers are hiding.'),N('«Jugamos a escondernos y ahora no salen. Están juntos, detrás de las rukas de arriba. Diles que salgan... a los dos.»','"We are playing hide-and-seek and now they will not come out. They are together, behind the upper rukas. Tell them to come out... both of them."')])}
 function kqHid2Talk(){const F=S.flags;
   if(F.kq_hid_done)return say([L('Pichi che','Tripamu!','¡Salgan!','Come out!')]);
   const opts=kyShuf(['tripamu','tripange','tripamün']).map(o=>({m:o,v:o}));
