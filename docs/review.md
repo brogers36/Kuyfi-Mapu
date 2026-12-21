@@ -686,7 +686,7 @@ Mapudungun nuevo en `src/kuypewun2.js`, todo por revisar:
 - ⚠ Ñamku (el aprendiz de Antünao): **Iñche Antünao reke ngenean.** · **Petu? Menoko mew.** · **Antünao mew, pewün ñi dungu kimeltuan.**
 - ⚠ Las tres señales, con -ke-: **Pewün mew, llüngki ülkantukey.** (¿llüngki para «rana»?) · **Pewün mew, pillmaykeñ wiñokey.** · **Pewün mew, rayen tripakey.**
 - ⚠ Las flores del prado, con -pe: mawünpe, antüpe, kürüftupe (ya revisadas antes).
-- ⚠ El mensajero (3 → 2, «te dará»): **Wenumañ kiñe challwa eluaeymi.** · **Ayllapan kiñe rayen eluaeymi.** (distractores eluafiy, eluaeyu). ¿Es eluaeymi la forma correcta para «él te dará»?
+- ✅ El mensajero (3 → 2, «te dará»): **Wenumañ kiñe challwa eluaeymew.** · **Ayllapan kiñe rayen eluaeymew.** (distractores eluafiy, eluaeyu). Brandon (21 dic): la terminación 3 → 2 es -eymew, no -eymi. También el distractor «te dará» de la piedra del trueque (kf1) pasa a eluaeymew.
 - ⚠ Wenumañ: **Ayllapan mew, kiñe challwa eluafiñ.** · **Ayllapan mew amuaymi?** · **Ayllapan ka iñche, kiñe trafkintu dewmaiñ.** (¿dewmayu, porque son dos?)
 - ⚠ Ayllapan: **Iñche ka kiñe rayen eluafiñ. Fey pinge.** · **Wenumañ küpay. Kiñe challwa iyiñ.** (¿iyiñ o iyiyu, si son dos?)
 - ⚠ Liwen ante el cordón del menoko: **Fey trarin... tañi chuchu ka feyti trarin ngülamkefi.** (¿ngülamkefi está bien para «hacer un nudo»? quizá trarikefi)

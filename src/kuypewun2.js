@@ -9,7 +9,7 @@
      - The flowering meadow north of Trafkintuwe (new map): three closed flowers, each wants different weather (-pe).
        When all three are open, Fütra pinda comes to drink (secret wekufü, ky_sb10).
      - The messenger: Wenumañ (coast) and Ayllapan (meadow) will not speak to each other. You carry what each will give:
-       "X eluaeymi" (X will give you).
+       "X eluaeymew" (X will give you).
    The mystery that runs through the seasons (the silent woman), first two clues:
      - Pewün I: an old cord tied to the reeds of the wetland, faded red and black, knotted like Ayün's.
      - Pewün II: on the coast, an old woman who does not speak looks at you for a long time and gives you a knot of cord.
@@ -103,12 +103,12 @@ function kfFlower(i){return()=>{const F=S.flags,f=KF_FLOWER[i];
         {mawünpe:'A short rain falls, only over the flower. It opens, red.',antüpe:'The cloud moves off. The flower warms and opens, yellow.',kürüftupe:'A gust blows. The seeds fly, and behind them another flower opens, white.'}[f.ok]+' ('+F.kf_bloom+'/3)'+(F.kf_bloom>=3?' In the middle of the meadow, something hums very loudly.':''))])}))}}
 /* the messenger: Wenumañ (coast, at Trafkintuwe) and Ayllapan (the meadow) */
 function kfMsgAsk(who,thing,thingEs,thingEn,done){kyAsk3({m:who+' kiñe '+thing+' ___',es:'Dile: «'+who+' te dará '+thingEs+'».',en:'Tell them: "'+who+' will give you '+thingEn+'".'},
-  [['eluaeymi','te dará','will give you'],['eluafiy','le dará (a otro)','will give him/her'],['eluaeyu','te daré','I will give you']],'eluaeymi',
-  {eluafiy:['Eluafiy es «le dará» a un tercero. Aquí da a quien te escucha: eluaeymi, «te dará».','Eluafiy is "will give" a third person. Here it is to the one listening to you: eluaeymi, "will give you".'],eluaeyu:['Eluaeyu es «yo te daré». No das tú: da '+who+'.','Eluaeyu is "I will give you". You are not the one giving: '+who+' is.']},done)}
+  [['eluaeymew','te dará','will give you'],['eluafiy','le dará (a otro)','will give him/her'],['eluaeyu','te daré','I will give you']],'eluaeymew',
+  {eluafiy:['Eluafiy es «le dará» a un tercero. Aquí da a quien te escucha: eluaeymew, «te dará».','Eluafiy is "will give" a third person. Here it is to the one listening to you: eluaeymew, "will give you".'],eluaeyu:['Eluaeyu es «yo te daré». No das tú: da '+who+'.','Eluaeyu is "I will give you". You are not the one giving: '+who+' is.']},done)}
 function kfWenuTalk(){const F=S.flags;
   if(F.kf_msg_done)return say([L('Wenumañ','Ayllapan ka iñche, kiñe trafkintu dewmayu.','Ayllapan y yo hicimos un trafkintu.','Ayllapan and I made a trafkintu.'),N('Se ríe, avergonzado.','He laughs, embarrassed.')]);
   if(F.kf_msg2)return kfMsgAsk('Ayllapan','rayen','una flor','a flower',()=>{F.kf_msg_done=1;S.gold+=60;persist();sfx('lvl');
-    say([L(S.name,'Ayllapan kiñe rayen eluaeymi.','Ayllapan te dará una flor.','Ayllapan will give you a flower.'),N('Wenumañ se queda callado mucho rato. «Doce años sin hablarnos por una red rota», dice al fin. «Iré yo.» Antes de irse te da sesenta ngülliw.','Wenumañ is silent for a long time. "Twelve years without speaking because of a torn net," he says at last. "I will go myself." Before he goes he gives you sixty ngülliw.')])});
+    say([L(S.name,'Ayllapan kiñe rayen eluaeymew.','Ayllapan te dará una flor.','Ayllapan will give you a flower.'),N('Wenumañ se queda callado mucho rato. «Doce años sin hablarnos por una red rota», dice al fin. «Iré yo.» Antes de irse te da sesenta ngülliw.','Wenumañ is silent for a long time. "Twelve years without speaking because of a torn net," he says at last. "I will go myself." Before he goes he gives you sixty ngülliw.')])});
   if(F.kf_msg1)return say([L('Wenumañ','Ayllapan mew amuaymi?','¿Vas a ir donde Ayllapan?','Will you go to Ayllapan?'),N('«En el prado de las flores, al norte.»','"In the meadow of flowers, to the north."')]);
   F.kf_msg1=1;persist();
   say([L('Wenumañ','Mari mari. Ayllapan mew, kiñe challwa eluafiñ.','Buenas. A Ayllapan le daré un pescado.','Hello. To Ayllapan I will give a fish.'),
@@ -118,7 +118,7 @@ function kfAyllaTalk(){const F=S.flags;
   if(F.kf_msg2)return say([L('Ayllapan','Wenumañ mew amuaymi?','¿Vas a ir donde Wenumañ?','Will you go to Wenumañ?')]);
   if(!F.kf_msg1)return say([L('Ayllapan','Mari mari.','Buenas.','Hello.'),N('Un hombre de la cordillera, cuidando sus colmenas entre las flores. No parece querer conversar.','A man from the mountains, tending his hives among the flowers. He does not seem to want to talk.')]);
   say([N('Ayllapan te mira de reojo cuando nombras a Wenumañ.','Ayllapan glances at you sideways when you name Wenumañ.')],()=>kfMsgAsk('Wenumañ','challwa','un pescado','a fish',()=>{F.kf_msg2=1;persist();
-    say([L(S.name,'Wenumañ kiñe challwa eluaeymi.','Wenumañ te dará un pescado.','Wenumañ will give you a fish.'),
+    say([L(S.name,'Wenumañ kiñe challwa eluaeymew.','Wenumañ te dará un pescado.','Wenumañ will give you a fish.'),
       L('Ayllapan','...Iñche ka kiñe rayen eluafiñ. Fey pinge.','...Yo también le daré una flor. Díselo.','...I will give him a flower too. Tell him so.')])}))}
 const KFR={floor:'.',bg:'field',pal:'nagche',wxk:'traf',trees:'koyam',era:'past',region:'pewun',song:'pewLof'};
 kyMap('kf_rayen',Object.assign({},KFR,{name:'Rayen lelfün',g:{es:'El prado de las flores',en:'The meadow of flowers'},

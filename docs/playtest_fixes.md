@@ -361,3 +361,6 @@ Brandon: "all party members should have turns which the player can control. Each
 - Sown fields and crops (Ketrawe, Rayen lelfün, Wente lof's grown field): the same ragged borders and rounded corners as the coastlines (hdSoften's noise), inside corners filled, a darker furrow rim.
 - Entering a field map no longer flashes the old classic fields: the 2x ground is finished before the first frame (about a quarter to half a second, covered by the fade).
 - Fütra pinda's defeat: struck in the air (wings stutter and flash), tumbles out of the sky, hits the ground, breaks into feathers that flutter down with green sparks, a small white-gold light rises and fades. Built from its own battle sprite through Game 1's defeat engine (src/kuypinda.js) until a painted sheet exists.
+- Fields: the old field patch and its green rim no longer show past the drawn crops (the field tile is drawn as open ground under them).
+- Doors on the open land (stone doors, iron grates, locked and riddle doors) use Kewün's painted doors, the mossy forest make.
+- Mapudungun: the messenger's line is 3 → 2, -eymew: Wenumañ kiñe challwa eluaeymew / Ayllapan kiñe rayen eluaeymew (and the trade stone's distractor).

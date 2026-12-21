@@ -94,3 +94,12 @@ TILEX['Ϙ']={draw(c,X,Y){if(!kymaWhirl(c,X,Y,1)){R(c,X+1,Y+6,6,9,'#4a4650');R(c,
    old green clumps (and no green fringe on the tiles around it) is left under the drawn bush */
 function kymaBushMap(){return typeof M!=='undefined'&&M&&!M.kc&&!!M.wxk&&M.region!=='future'&&!(KYMA_FIELD[CUR]&&KYMA_FIELD[CUR].ch==='"')&&!KYMA_HOLD.has('bush_'+kymaSeason())&&HDK>1}
 {const _g=gtype;gtype=function(ch){if(ch==='"'&&kymaBushMap())return '.';return _g.apply(this,arguments)}}
+/* Dec 21 (Brandon: "The crop artwork still has old land artwork coming out from under it"): on the field maps the field tile
+   is drawn as the map's open ground, so the old field patch and its green rim no longer show past the drawn field */
+function kymaFieldCh(){const fd=typeof M!=='undefined'&&M&&KYMA_FIELD[CUR];return fd&&!KYMA_HOLD.has(fd.tex)&&HDK>1&&kymaOn()&&kymaReady()?fd.ch:null}
+{const _g=gtype;gtype=function(ch){if(ch&&ch===kymaFieldCh())return '.';return _g.apply(this,arguments)}}
+/* Dec 21 (Brandon: "doors outside that block off areas are still the old art"): the stone doors, grates, locked and riddle
+   doors on the open land take Kewün's painted doors too (src/kuydec20.js does it in caves and dungeons): the mossy forest make */
+for(const ch of 'KLEG'){const t=TILEX[ch];if(!t||!t.draw)continue;const _d=t.draw;t.draw=function(c,X,Y,x,y){
+  if(!kdgSkin()&&M&&!M.interior){const g=KDGI['nagche_door'+ch];if(g&&kdgDraw(c,g,X,Y,'nagche'))return}
+  return _d.apply(this,arguments)}}

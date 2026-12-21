@@ -98,7 +98,7 @@ const KY_FLOOR2={
       opts:[{m:'mawünpe',es:'que llueva',en:'let it rain',ok:1},{m:'mawüny',es:'llovió',en:'it rained'},{m:'mawünlay',es:'no llovió',en:'it did not rain'},{m:'mawünkilpe',es:'que no llueva',en:'let it not rain'}]}},
   kf1:{b:'kf1b',den:'kf_den',en:[['kollof','kowek'],['trayenko','kollof'],['kuruf','kollof','tromu']],
     k:{q:L('Kura','Trafkintuaiñ.','Una piedra con un saco de sal y un pan tallados: un trueque. Ofreces la sal: «yo te daré». ¿Cómo lo dices?','A stone carved with a sack of salt and a loaf: a trade. You offer the salt: "I will give you". How do you say it?'),
-      opts:[{m:'eluaeyu',es:'te daré',en:'I will give you',ok:1},{m:'eluaen',es:'me darás',en:'you will give me'},{m:'eluafiñ',es:'le daré',en:'I will give him/her'},{m:'eluaeymi',es:'te dará',en:'he will give you'}]}},
+      opts:[{m:'eluaeyu',es:'te daré',en:'I will give you',ok:1},{m:'eluaen',es:'me darás',en:'you will give me'},{m:'eluafiñ',es:'le daré',en:'I will give him/her'},{m:'eluaeymew',es:'te dará',en:'he will give you'}]}},
   kw1:{b:'kw1b',den:'kw_den',en:[['kachilla','kutral'],['fillkun','fillkun','llufken'],['kachilla','chakay']],
     k:{q:L('Kura','Liwen, Nawel ka eymi.','Una puerta de piedra en un paso angosto y oscuro. Dile a Liwen y a Nawel: «¡vamos todos!»','A stone door in a narrow, dark passage. Tell Liwen and Nawel: "let\'s all go!"'),
       opts:[{m:'amuaiñ',es:'vamos todos',en:'let\'s all go',ok:1},{m:'amuayu',es:'vamos los dos',en:'let\'s go, the two of us'},{m:'amun',es:'fui',en:'I went'},{m:'amumün',es:'váyanse',en:'go, all of you'}]}},
