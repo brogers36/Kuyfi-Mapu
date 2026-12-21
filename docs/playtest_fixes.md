@@ -338,3 +338,8 @@ Brandon: "all party members should have turns which the player can control. Each
 
 ## Dec 20 (12): the gate in Lüpümfe's cave
 - kw1b soft lock: walking up into a block from below pushed it against the top wall, where it could never come down, so the iron gate (with the flame and the two jars the floor needs behind it) could never open. Bumping into any gate that has blocks and plates now offers to put the stones back where they started (May / Wüla). Leaving the floor already reset them, but nothing said so (src/kuydec20b.js).
+
+## Dec 20 (13): the map art in; two sheets redone; the kütral
+- Brandon's map art (art/kuyfi/map_*.png -> tools/kuyfi_mapart.py -> src/kuymapartdata.js; laid on the map by src/kuymapart.js): thickets in summer and autumn, the grown field (Walüng lof), the water, the ice of Pire lafken, the drained riverbed's puddles, the den stairs and word stones on the overworld, the whirl stone whole and split (the split stone stays in the riverbed after the oath night).
+- Held until the redo (KYMA_HOLD): the thickets in snow (they read as piles of snowballs) and the sown field (the sprouts vanish at game size). docs/Kuyfi_Mapu_mapa_arte_rehacer_Gemini.docx has the two prompts.
+- The kütral of Ifünche ñi lolo 1 and Trufken ñi lolo 1 moved from the top-left corner (under the menu button and the counters) down to the left room's lower corner, as on the other first floors.

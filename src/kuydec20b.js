@@ -14,7 +14,7 @@
 {const _d=TILEX['Ω'].draw;TILEX['Ω'].draw=function(c,X,Y){const p=(Math.sin(frame/18)+1)/2;
   c.save();c.globalAlpha=.18+.22*p;const g=c.createRadialGradient(X+8,Y+9,1,X+8,Y+9,13+p*3);g.addColorStop(0,'#c8b8ff');g.addColorStop(1,'rgba(138,120,216,0)');
   c.fillStyle=g;c.fillRect(X-8,Y-7,32,32);c.restore();
-  _d.apply(this,arguments);
+  if(!(typeof kymaWhirl==='function'&&kymaOn()&&kymaWhirl(c,X,Y,0)))_d.apply(this,arguments);   // the drawn stone (src/kuymapart.js) when it is in
   for(let i=0;i<3;i++){const t=((frame+i*40)%120)/120,x=X+8+Math.sin(t*6+i*2)*4,y=Y+6-t*16;c.save();c.globalAlpha=(1-t)*.85;R(c,Math.round(x),Math.round(y),1,1,i%2?'#e8e0ff':'#b8a8ff');c.restore()}
   // the gold arrow that marks the next step of the story (as over people in drawMainMarks)
   if(S&&S.flags&&S.flags.ky_mangin&&!S.flags.ky_oath_done){c.save();c.translate(Math.round(X+8),Math.round(Y-13-Math.abs(Math.sin(frame/9))*4));c.lineWidth=1.5;c.strokeStyle='#3a1a08';c.fillStyle='#ffd34a';
