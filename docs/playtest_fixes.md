@@ -354,3 +354,5 @@ Brandon: "all party members should have turns which the player can control. Each
 - A door gets an arrow (gold or purple) when someone with an arrow is inside.
 - The gold path now leads down stairs into dens and caves too.
 - Ketrawe: the pun stone moved from 11,13 (hidden under the tree line) to 14,8, by the road.
+- After the third instrument (back from Kuyfi kuyfi), Rayen in Ketrawe starts the trafkintu but had no arrow, so the next step was very hard to find. She now has a gold arrow until the trafkintu begins.
+- Map art: the redone snowy thickets and sown field are in (clean ground under every thicket).

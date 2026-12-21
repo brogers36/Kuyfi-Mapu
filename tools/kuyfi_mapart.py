@@ -9,7 +9,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from kuyfi_sprites import key_out
 ROOT=os.path.dirname(HERE); SRC=os.path.join(ROOT,'art','kuyfi'); OUT=os.path.join(ROOT,'src','kuymapartdata.js')
 # sheet -> (key, variants, width in 2x pixels)
-SPR={'map_bush':('bush_s',3,36),'map_bush_snow':('bush_w',3,36),'map_bush_autumn':('bush_a',3,36),'map_puddles':('puddle',3,72),
+SPR={'map_bush':('bush_s',3,40),'map_bush_snow':('bush_w',3,52),'map_bush_autumn':('bush_a',3,40),'map_puddles':('puddle',3,72),
      'map_stairs':('stairs',2,36),'map_word_stone':('wstone',3,24),'map_whirl_stone':('whirl',2,48)}
 TEX={'map_field_sprout':('field_sprout',224),'map_field_grown':('field_grown',128),'map_ice':('ice',128)}
 def uri(im):

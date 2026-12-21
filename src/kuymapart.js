@@ -15,7 +15,7 @@ function kymaIm(k){if(typeof KYMA==='undefined'||!KYMA[k])return null;let i=KYMA
 function kymaOn(){return typeof M!=='undefined'&&M&&!M.kc&&!!M.wxk&&M.region!=='future'&&typeof hdLandOn==='function'&&hdLandOn()}
 const kymaSeason=()=>{const w=M&&M.wxk||'';return (w==='pukem'||w==='wlof')?'w':(/^rimu/.test(w)?'a':'s')};
 /* Dec 20 (Brandon): the snowy thickets and the sown field are being redrawn; until then those places keep their old look */
-const KYMA_HOLD=new Set(['field_sprout','bush_w']);
+const KYMA_HOLD=new Set();   // Dec 21: both redone sheets are in
 const KYMA_FIELD={kf_rayen:{ch:'"',tex:'field_sprout'},kv_kellu:{ch:',',tex:'field_sprout'},kw_kellu:{ch:',',tex:'field_grown'}};
 function kymaReady(){for(const k of ['water_0','water_1','water_2','field_sprout','field_grown','bush_s_0','bush_s_1','bush_s_2','bush_w_0','bush_w_1','bush_w_2','bush_a_0','bush_a_1','bush_a_2','puddle_0','puddle_1','puddle_2'])if(!kymaIm(k))return false;return true}
 function kymaGround(cv,wf){const c=cv.getContext('2d'),K=2,TT=T*K,fd0=KYMA_FIELD[CUR],fd=fd0&&!KYMA_HOLD.has(fd0.tex)?fd0:null,low=CUR==='kv_leufu'&&S.flags.kv_low;
@@ -34,7 +34,8 @@ function kymaGround(cv,wf){const c=cv.getContext('2d'),K=2,TT=T*K,fd0=KYMA_FIELD
     c.fillStyle='rgba(40,24,10,.55)';for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){if(!isF(x,y))continue;
       if(!isF(x,y-1))c.fillRect(x*TT,y*TT,TT,2);if(!isF(x,y+1))c.fillRect(x*TT,y*TT+TT-2,TT,2);if(!isF(x-1,y))c.fillRect(x*TT,y*TT,2,TT);if(!isF(x+1,y))c.fillRect(x*TT+TT-2,y*TT,2,TT)}}
   /* 3) the thickets, back to front so the nearer ones overlap */
-  {const se=kymaSeason();if(!KYMA_HOLD.has('bush_'+se))for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){if(grid[y][x]!=='"'||(fd0&&fd0.ch==='"'))continue;
+  {const se=kymaSeason();
+    if(!KYMA_HOLD.has('bush_'+se))for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){if(grid[y][x]!=='"'||(fd0&&fd0.ch==='"'))continue;
     const im=kymaIm('bush_'+se+'_'+Math.floor(h2(x,y,31)*3)),w=im.width,h=im.height,cx=x*TT+16,by=y*TT+TT+1;
     c.save();c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(cx,by-3,15,4,0,0,6.283);c.fill();c.restore();c.drawImage(im,Math.round(cx-w/2),by-h)}}
   /* 4) the drained riverbed: each pool becomes a puddle on the sand (wide pools are two) */
@@ -66,3 +67,7 @@ function kymaWhirl(c,X,Y,v){const im=kymaIm('whirl_'+v);if(!im)return false;cons
 TILEX['Ϙ']={draw(c,X,Y){if(!kymaWhirl(c,X,Y,1)){R(c,X+1,Y+6,6,9,'#4a4650');R(c,X+9,Y+6,6,9,'#4a4650')}},
   act(){say([N('La piedra del remolino, partida en dos. La mujer y los dos niños tallados siguen ahí, uno en cada mitad. El remolino ya no gira.','The whirl stone, split in two. The carved woman and the two children are still there, one half each. The whirl no longer turns.')])}};
 {const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);if(id==='kv_leufu'&&S&&S.flags&&S.flags.ky_oath_done&&grid[10]&&(grid[10][21]==='.'||grid[10][21]===M.floor))grid[10][21]='Ϙ';return r}}
+/* the thickets stand on the plain ground: for the ground's drawing a thicket tile is the map's open ground, so no square of the
+   old green clumps (and no green fringe on the tiles around it) is left under the drawn bush */
+function kymaBushMap(){return typeof M!=='undefined'&&M&&!M.kc&&!!M.wxk&&M.region!=='future'&&!(KYMA_FIELD[CUR]&&KYMA_FIELD[CUR].ch==='"')&&!KYMA_HOLD.has('bush_'+kymaSeason())&&HDK>1}
+{const _g=gtype;gtype=function(ch){if(ch==='"'&&kymaBushMap())return '.';return _g.apply(this,arguments)}}

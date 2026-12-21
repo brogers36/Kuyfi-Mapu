@@ -47,6 +47,7 @@ autoGuide=function(){const F=S&&S.flags;if(!F)return null;const g=guideTarget();
 {const or=(id,g)=>{const f=KQM[id];KQM[id]=F=>!!((f&&f(F))||g(F))};
   or('ky_kimche',F=>(F.ky_ifun&&!F.kq_arc2)||(F.ky_truf&&!F.ky_pewun)||(F.ky_pewun2_done&&!F.ky_walung)||(F.ky_walung2_done&&!F.ky_rimu));
   or('kv_antunao',F=>F.ky_pewun&&!F.ky_pe);
+  or('kv_rayen',F=>F.ky_pewun1_done&&!F.ky_traf);   /* Dec 21: after the oath, Rayen starts the trafkintu, and had no arrow */
   KQM.kz_kall=F=>!!(F.kz_on&&(!F.kz_plead||(F.kz_thread&&!F.ky_oath_done)));
   or('kz_kall2',F=>F.kz_on&&F.kz_thread&&!F.ky_oath_done);
   or('kz_elder',F=>F.kz_on&&F.kz_kids&&!F.kz_cord);
