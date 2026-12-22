@@ -1,0 +1,67 @@
+Kuyfi Mapu · Weñepewmafe · prompts for Gemini (see docs/Kuyfi_Mapu_wenepewmafe_Gemini.docx)
+
+======================================================================
+1 · The back view, with its lantern · wene_back.png
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and smoke are drawn as small clusters of solid pixels, not as glows.
+
+The creature: the Weñepewmafe, a floating thief of dreams, exactly as in the attached sprite. Dark slate-blue ragged hood and cape, two curved bone-coloured horns, a bone face with pale-blue eyes, an open ribcage with blue starlight inside, bandaged forearms, a rope belt, no legs (the body ends in dark blue starry smoke), and one bronze lantern with a pale-blue light. Do not add, remove or redesign anything: no scythe, no weapon, no second lantern, no wings, no new colours.
+
+Draw ONE figure only: the creature seen straight from behind, exactly as in ref_wene_back (same hood, same torn cape, same rope belt, same smoke, same size), with one correction: it must be holding its lantern. It holds the lantern in ITS OWN LEFT HAND in every picture. Seen from behind, its left hand is on the LEFT side of the picture. That forearm reaches out to the left and a little up, and the lantern hangs from the fist by its ring, clear of the cape, the same lantern and the same size as in ref_wene_back34. The other arm hangs down empty on the right side of the picture. We see no face, no eyes and no ribs from behind.
+
+Layout: one 1024 x 1024 image, the single figure centred, on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no frame. Leave magenta all around it. No magenta, pink or purple inside the creature or its light.
+
+======================================================================
+2 · Floating (idle) · wene_idle.png
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and smoke are drawn as small clusters of solid pixels, not as glows.
+
+The creature: the Weñepewmafe, a floating thief of dreams, exactly as in the attached sprite. Dark slate-blue ragged hood and cape, two curved bone-coloured horns, a bone face with pale-blue eyes, an open ribcage with blue starlight inside, bandaged forearms, a rope belt, no legs (the body ends in dark blue starry smoke), and one bronze lantern with a pale-blue light. Do not add, remove or redesign anything: no scythe, no weapon, no second lantern, no wings, no new colours. It faces the LEFT side of the picture at a three-quarter angle, exactly like ref_wene_left34, and holds the lantern in the hand nearest the left edge, as there.
+
+Four frames of it floating in place, a slow loop; the fourth leads back to the first. Only small changes from frame to frame; the head, horns, body and hands stay the same shape:
+1 (top left) Exactly the pose of ref_wene_left34.
+2 (top right) The smoke tail curls a little to the right, the edge of the cape lifts slightly, the lantern swings a little to the left.
+3 (bottom left) The smoke tail stretches down, the cape settles, the lantern hangs straight, the starlight in the ribs is a little brighter.
+4 (bottom right) The smoke tail curls a little to the left, the edge of the cape lifts slightly, the lantern swings a little to the right.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature is the same size in every cell and centred on the same spot, so the four frames line up when played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell. No magenta, pink or purple inside the creature or its light.
+
+======================================================================
+3 · Stealing a word · wene_steal.png
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and smoke are drawn as small clusters of solid pixels, not as glows.
+
+The creature: the Weñepewmafe, a floating thief of dreams, exactly as in the attached sprite. Dark slate-blue ragged hood and cape, two curved bone-coloured horns, a bone face with pale-blue eyes, an open ribcage with blue starlight inside, bandaged forearms, a rope belt, no legs (the body ends in dark blue starry smoke), and one bronze lantern with a pale-blue light. Do not add, remove or redesign anything: no scythe, no weapon, no second lantern, no wings, no new colours. It faces the LEFT side of the picture at a three-quarter angle, exactly like ref_wene_left34, and holds the lantern in the hand nearest the left edge, as there.
+
+Four frames of its attack, in which it steals a word and shuts it inside the lantern. A stolen word is a small pale-gold lozenge of light, with NO letters or signs on it:
+1 (top left) It raises the lantern in front of it and opens its jaw wide.
+2 (top right) It leans to the left with the lantern stretched out; the lantern's little door is open, and three small pale-gold lozenges fly in from the left toward it.
+3 (bottom left) The lozenges are inside; the lantern's light turns from pale blue to pale gold and shines on its bone face.
+4 (bottom right) It pulls the lantern close to its ribs and curls its free hand over it, hunched and guarding it.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature is the same size in every cell and centred on the same spot, so the four frames line up when played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell. No magenta, pink or purple inside the creature or its light.
+
+======================================================================
+4 · The lantern breaks · wene_break.png
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and smoke are drawn as small clusters of solid pixels, not as glows.
+
+The creature: the Weñepewmafe, a floating thief of dreams, exactly as in the attached sprite. Dark slate-blue ragged hood and cape, two curved bone-coloured horns, a bone face with pale-blue eyes, an open ribcage with blue starlight inside, bandaged forearms, a rope belt, no legs (the body ends in dark blue starry smoke), and one bronze lantern with a pale-blue light. Do not add, remove or redesign anything: no scythe, no weapon, no second lantern, no wings, no new colours. It faces the LEFT side of the picture at a three-quarter angle, exactly like ref_wene_left34, and holds the lantern in the hand nearest the left edge, as there.
+
+Four frames in which the player's words crack the lantern and set the stolen words free:
+1 (top left) It recoils; one bright white crack runs across the lantern's glass, and the light inside is pale gold.
+2 (top right) The glass bursts: a few small shards and four pale-gold lozenges (no letters on them) fly out to the left.
+3 (bottom left) The lantern hangs dark and empty with broken panes; the creature throws its head back with its jaw open.
+4 (bottom right) It slumps forward, the starlight in its ribs almost out, the dark broken lantern hanging low.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). The creature is the same size in every cell and centred on the same spot, so the four frames line up when played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell. No magenta, pink or purple inside the creature or its light.
+
+======================================================================
+5 · The defeat · def_wenepewmafe.png
+Create 16-bit, SNES-era pixel art for a Chrono Trigger-style RPG, matching the attached sprite exactly: the same creature, the same chunky pixel size, dark one-pixel outlines, cel shading lit from the top left with two or three tones per colour. No anti-aliasing, no gradients, no blur, no painterly rendering. Light, sparks and smoke are drawn as small clusters of solid pixels, not as glows.
+
+The creature: the Weñepewmafe, a floating thief of dreams, exactly as in the attached sprite. Dark slate-blue ragged hood and cape, two curved bone-coloured horns, a bone face with pale-blue eyes, an open ribcage with blue starlight inside, bandaged forearms, a rope belt, no legs (the body ends in dark blue starry smoke), and one bronze lantern with a pale-blue light. Do not add, remove or redesign anything: no scythe, no weapon, no second lantern, no wings, no new colours. It faces the LEFT side of the picture at a three-quarter angle, exactly like ref_wene_left34, and holds the lantern in the hand nearest the left edge, as there.
+
+Four frames of its defeat. No blood and no gore:
+1 (top left) Struck: it flinches back, shoulders hunched, the starlight in its ribs flickering.
+2 (top right) Cracking: thin pale-gold lines of light open across the bone face, the ribs and the cape; the cape begins to come apart in strips.
+3 (bottom left) Breaking apart: hood, cape and bone dissolve into dark blue smoke, and many small pale-gold lozenges (the stolen dreams, no letters on them) rise up out of it.
+4 (bottom right) What is left: an empty, crumpled dark cape lying low, the bronze lantern standing upright beside it, whole again, with a small warm golden light inside. No horns, no bones, no figure.
+
+Layout: one 1024 x 1024 image on a flat, solid #FF00FF magenta background and nothing else: no ground, no shadow, no text, no numbers, no frame, no lines between the cells. A 2 x 2 grid of four equal cells, read like a book (top left, top right, bottom left, bottom right). In the first three cells the creature is the same size and centred on the same spot; in the fourth, the cape and lantern lie at the height where the smoke tail ended, so the four frames line up when played one after another. Leave magenta all around each figure; nothing may touch the edge of its cell. No magenta, pink or purple inside the creature or its light.

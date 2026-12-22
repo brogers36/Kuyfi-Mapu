@@ -1075,3 +1075,11 @@ Battle: the old "promise" -ayu for kewa-/ülkantu- (next-round) is gone from the
 - ✅ Brandon: the root for «váyanse» is amutu-. The Walüng I blackbirds now take **amutumün** (to the flock) and **amutumu** (to the two left), with amutunge as the distractor. The kw1 door's distractor «amumün» keeps amu-, now glossed «vayan (todos)».
 - ✅ Brandon: «it was sunny» is **antüngey** (or antüngeafuy). antüy → antüngey in the Pewün weather choices, Antünao's helper's question and the Walüng child's bubble («Antüngey!»).
 - ⚠ Same pattern, not yet changed: the distractors **antülay** («no hubo sol») and **antükey** («suele haber sol»). Should they be antüngelay and antüngekey?
+
+## Dec 21 (3) Weñepewmafe (src/kuywene.js)
+- ⚠ Name: Weñepewmafe (weñe- + pewma + -fe), 'the one who steals dreams'.
+- ⚠ The three who no longer dream: «Pewmawelan.» (ya no sueño) · «Chem am pewman?» (¿qué soñé?) · «Pewman!» (¡soñé!).
+- ⚠ The dreams, told second-hand with -rke-: «Kiñe ufisa ülkanturkey.» · «Ñi kuku akurkey.» / said back to her «Tami kuku akurkey.» · «Kom che trawürkey.» Distractors: ülkantuy, ülkantuay · akuy, akukey · trawüy, trawülay.
+- ⚠ Its line: «Kom tami pewma weñeafiñ.» (robaré todos tus sueños). Wewpin: «Pewmawelaymi.» → «Petu pewmaken.» (distractors Pewmawelan., Petu pewmakey.). Kimün: «Pun mew küpakey.»
+- ⚠ At the kütral: «Kütral mew...» · «Umawtuaymi?» · «Ürkütuan» / «Umawtuan» · in the dream «Nepeaymi?» · «Petu mülean» / «Nepean» · on waking «Nepen.»
+- ⚠ Place name: Pewma mapu. Labels: Farol, Pichi domo, Domo, Füchakeche.

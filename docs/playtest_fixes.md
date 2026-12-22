@@ -372,3 +372,9 @@ Brandon: "all party members should have turns which the player can control. Each
 - Walüng I blackbirds: amutumün / amutumu (Brandon: váyanse is amutu-). «Hubo sol» is antüngey.
 - Lüpümngechi lelfün: the kachilla's walk sheet mixed two drawings (dark and light hair) and flickered at every step: it now walks on the two frames that match its battle look; all walk frames load at the start, so no standing-sprite flash on the first steps in a new direction.
 - The fox (Pire lelfün): a trail of fox prints from the hunter to the next track and then to the den; purple arrows on the next track and the den; the den is a visible hole beside the bush (moved off the bush) that opens when you step on it or press A next to it; the Küdaw line says the current step.
+
+## Dec 21 (Weñepewmafe, secret wekufü 15)
+- Quest, dream map (Pewma mapu), fight, defeat and reward in src/kuywene.js; art from Brandon's sheets through tools/kuyfi_wene.py (src/kuywenedata.js).
+- Opens with Rimü II: three people who no longer dream (Rimü lof new ruka, Trafkintuwe's Pewenche ruka, a ruka in Pukem lof); then rest at any kütral of the past.
+- A test player with no healing, items or newen strikes gets it down to a sliver of its newen in about 22 rounds.
+- It is not needed for Kuyfi Mongelechi Wapi (still the first fourteen). Rematch in the weichawe.
