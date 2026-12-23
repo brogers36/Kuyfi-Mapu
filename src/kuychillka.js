@@ -159,7 +159,7 @@ const kcwAt=(x,y)=>KCW.findIndex(w=>w.map===CUR&&w.x===x&&w.y===y);
 TILEX['Ẃ']={draw(c,X,Y,x,y){const i=kcwAt(x,y);if(i<0)return;const W=KCW[i],rd=S.flags['kcw_'+i],a=W.wood?['#3a2414','#7a5230','#9a6e44']:['#35322e','#6e685c','#908a7a'],g=rd?'#ffe6a0':.5+.5*Math.sin(frame/16)>.5?'#e8c878':'#c8a860';
     R(c,X+1,Y,14,15,a[0]);R(c,X+2,Y+1,12,13,a[1]);R(c,X+2,Y+1,12,1,a[2]);for(const [p,q,w,h] of [[4,3,5,1],[11,3,1,1],[4,5,8,1],[4,7,3,1],[9,7,3,1],[4,9,8,1],[4,11,4,1],[10,11,2,1]])R(c,X+p,Y+q,w,h,g)},
   act(x,y){const i=kcwAt(x,y);if(i>=0)kcwRead(i)}};
-function kcwRead(i){const W=KCW[i],F=S.flags,f='kcw_'+i,done=!!F[f],who=W.wood?'Wirin mamüll':'Wirin kura';
+function kcwRead(i){const W=KCW[i],F=S.flags,f='kcw_'+i,done=!!F[f],who=W.wood?'Wirintukungechi mamüll':'Wirin kura';
   say([N(W.wood?'En la tabla de la pared, alguien talló palabras, línea por línea, para que quien entre las aprenda.':'Alguien talló palabras en la roca, línea por línea, a la altura de los ojos: una lección para quien pase por aquí.',W.wood?'On the wall board someone carved words, line by line, for whoever comes in to learn.':'Someone carved words in the rock, line by line, at eye level: a lesson for whoever passes by.')],()=>
     kchLesson(W.k,who,done?2:3,()=>{if(done)return say([N('Lo recuerdas bien.','You remember it well.')]);F[f]=1;const n=KCW.filter((w,j)=>F['kcw_'+j]).length;S.xp+=8;S.gold+=15;persist();sfx('lvl');
       if(typeof showBanner==='function')showBanner('Wirin '+n+'/'+KCW.length,S.gloss==='en'?'carved lesson learned':'lección tallada aprendida');
