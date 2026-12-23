@@ -1,4 +1,4 @@
-"""The nightmare: the end of Kewün Newen seen again in a dream, until Ngoymatulfe points at YOU.
+"""The nightmare: the end of Kewün Newen seen again in a dream, until Ngoymalchefe points at YOU.
 Adapted from tools_sting/sting.py (the post-credits scene generator). 1280x720 @30. Length 15.8 s + 0.2 white.
 Usage: python3 nm.py out.mp4   |   python3 nm.py - 120 300 420  (test frames -> /tmp/nm_N.png)"""
 import numpy as np, math, random, subprocess, sys
@@ -83,7 +83,7 @@ def dreamify(a,t,amt):
 PR_UP=PR.rotate(100,resample=Image.NEAREST,center=(PAD+int(bw*.69),PAD+int(bh*.38)))
 PR_UP=PR_UP.crop(PR_UP.getbbox())
 def lunge_img(img,sc,sh):
-    """Ngoymatulfe's own claw sweeps out of the dream at the viewer: its cloak-arm, scaled up as it comes."""
+    """Ngoymalchefe's own claw sweeps out of the dream at the viewer: its cloak-arm, scaled up as it comes."""
     if sc<=0:return
     base=PR_UP.rotate(-150,resample=Image.NEAREST,expand=True)   # tufts turned to point down-left, at the camera
     for ghost,al in [(max(0,sc-.18),70),(max(0,sc-.09),120),(sc,255)]:

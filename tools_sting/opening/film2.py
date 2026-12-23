@@ -1,5 +1,5 @@
 """The opening film with Gemini's illustrations (Dec 15). Replaces the code-drawn dream, wake, cards and title
-with art/opening/op_*.png, moved in code: push-ins, the floating and casting Ngoymatulfe, the portal and the
+with art/opening/op_*.png, moved in code: push-ins, the floating and casting Ngoymalchefe, the portal and the
 stolen words, rain, embers, snow, the dream tint. Same cuts and length as before, so op_audio.wav still fits.
   python3 film2.py dream|wake|cards|title|test <frames...>
 Writes dream2.mp4 (16 s), wake2.mp4 (7.6 s), cards2.mp4 (20.4 s), title2.mp4 (6.2 s) in the current folder."""
@@ -208,7 +208,7 @@ class Wake:
         return np.clip(a,0,255).astype(np.uint8)
 # ======================= the cards (20.4 s) =======================
 CARDS=[('op_card_words',7.0,(.5,.48,1.0,1.08,-40,0),[('Amurpuley ti ngoyman.','m'),('Tranay ti Fütra Ngoyman,','es'),('welu petu ñamkülerpuy ti kimün ka ti nemül.','es')]),
-       ('op_card_force',8.2,(.55,.42,1.04,1.12,30,-10),[('Iney no rume pekelafi.','es'),('Welu Ngoymatulfe feychi kimniefilu kimtukefi:','es'),('kiñe kimnofalchi weda newen','es'),('weñekefilu kimün ka nemül.','es')]),
+       ('op_card_force',8.2,(.55,.42,1.04,1.12,30,-10),[('Iney no rume pekelafi.','es'),('Welu Ngoymalchefe feychi kimniefilu kimtukefi:','es'),('kiñe kimnofalchi weda newen','es'),('weñekefilu kimün ka nemül.','es')]),
        ('op_card_records',9.2,(.5,.5,1.0,1.1,0,0),[('Femngechi, kuyfi mew müten müleay ti mapudungun.','es'),('Fewla, kiñeke che wirin ka nütram','es'),('kuyfi mew müten kintukefi.','es')]),
        ('op_card_together',5.6,(.5,.62,1.06,1.0,0,-60),[('Tüfachi rupa, pepi femlayaymi kidu.','es2')])]
 FRAG=['am_tu...','k_pa-chi','nag__','ne_ül','kim_n','-m_n','ülkantu_u','_ewen']

@@ -14,8 +14,8 @@ const SZ={};const IMG=(f,w,maxh=280)=>{if(!SZ[f])SZ[f]=cp.execSync(`python3 -c "
 const kids=[],txt=['Kuyfi Mapu · the opening film · Gemini prompts (see docs/Kuyfi_Mapu_opening_film_Gemini.docx)\n'];
 const REF={
  style:['style.png','the finish to match: the game\'s title picture.'],
- kend:['ref_kewun_end.jpg','the last shot of Kewün Newen: Ngoymatulfe over the future city, the ring of stolen words. The dream relives this.'],
- ngoy:['ref_ngoymatulfe.png','Ngoymatulfe\'s battle sprite: hooded, horned, ragged cloak, clawed sleeves, glowing eyes.'],
+ kend:['ref_kewun_end.jpg','the last shot of Kewün Newen: Ngoymalchefe over the future city, the ring of stolen words. The dream relives this.'],
+ ngoy:['ref_ngoymatulfe.png','Ngoymalchefe\'s battle sprite: hooded, horned, ragged cloak, clawed sleeves, glowing eyes.'],
  city:['ref_future_city.jpg','the future Santiago as Kuyfi Mapu paints it.'],
  house:['ref_kuku_house.jpg','the kuku\'s house in the present: wood stove, plank walls, the window, her chair.'],
  cast:['cast.png','the kuku (far right): white hair, dark dress and shawl.'],
@@ -26,7 +26,7 @@ const REF={
  noww:['now_wake.jpg','what this shot looks like now: to be replaced.']};
 const STY=`Create a pixel-art illustration in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, rich but slightly muted colours, visible pixel clusters, no smooth gradients, no photographic detail. Widescreen 16:9, 2048 x 1152.`;
 const SPR=`Create a pixel-art character picture in exactly the style of the attached title picture (style.png): a detailed 16-bit-era pixel painting, visible pixel clusters, no smooth gradients. The figure alone, whole, centred, on a flat pure green background (#00FF00), with nothing else in the picture: no ground, no shadow on the green, no glow spilling onto the green. Square, 1536 x 1536.`;
-const NGOY=`NGOYMATULFE (keep him the same in every picture, as in the attached ref_kewun_end.jpg and ref_ngoymatulfe.png): the great forgetting given a body. A towering hooded figure with two long curved horns rising from the hood; inside the hood only darkness and two burning red-magenta eyes, no face; a long ragged cloak of near-black violet that frays into smoke-like tatters at the hem and floats above the ground; sleeves that end in long, thin, many-jointed clawed hands; violet light in the seams. He is never seen clearly: always half shadow.`;
+const NGOY=`NGOYMALCHEFE (keep him the same in every picture, as in the attached ref_kewun_end.jpg and ref_ngoymatulfe.png): the great forgetting given a body. A towering hooded figure with two long curved horns rising from the hood; inside the hood only darkness and two burning red-magenta eyes, no face; a long ragged cloak of near-black violet that frays into smoke-like tatters at the hem and floats above the ground; sleeves that end in long, thin, many-jointed clawed hands; violet light in the seams. He is never seen clearly: always half shadow.`;
 const HERO=`The hero is chosen by the player, so the hero NEVER shows a face, and must not read as a boy or a girl: seen only from behind, in silhouette, or wrapped in a blanket or poncho.`;
 const NOTXT=`No text, no letters, no numbers, no logos anywhere in the picture.`;
 let n=0;
@@ -52,23 +52,23 @@ for(const r of [['0:00','Kewün Newen II card (text only)'],['0:04','op_dream_ci
 PART('Part A · The nightmare');
 shot('op_dream_city','The dream city','0:04 to 0:16, behind everything in the dream.',
  'A slow push-in with the camera drifting a little; rain and passing lights are added in code; the whole dream is tinted violet and darkened at the edges, like a memory.',
- STY+`\n\nThe place: a rooftop in a cyberpunk Santiago de Chile of the future, at night, in the rain, exactly the city of the attached ref_kewun_end.jpg: neon towers of cyan, magenta and amber, glowing screens that are empty, a tall glass tower at the right, the Andes dark behind under storm clouds, lightning far off. In the foreground the dark edge of a rooftop with a thin magenta light along it. The centre of the sky, above the rooftop, is EMPTY open storm sky (a portal will be drawn there), and the middle of the picture is empty too (Ngoymatulfe will float there): no figure, no person, no creature anywhere. Wet surfaces catch the neon. Heavy, moody, a little unreal, like a place seen in a dream.\n\n`+NOTXT,
+ STY+`\n\nThe place: a rooftop in a cyberpunk Santiago de Chile of the future, at night, in the rain, exactly the city of the attached ref_kewun_end.jpg: neon towers of cyan, magenta and amber, glowing screens that are empty, a tall glass tower at the right, the Andes dark behind under storm clouds, lightning far off. In the foreground the dark edge of a rooftop with a thin magenta light along it. The centre of the sky, above the rooftop, is EMPTY open storm sky (a portal will be drawn there), and the middle of the picture is empty too (Ngoymalchefe will float there): no figure, no person, no creature anywhere. Wet surfaces catch the neon. Heavy, moody, a little unreal, like a place seen in a dream.\n\n`+NOTXT,
  ['style','kend','city','nowd']);
-shot('op_ngoy_low','Ngoymatulfe, arms lowered (cut-out)','0:04 to 0:07, floating over the rooftop.',
+shot('op_ngoy_low','Ngoymalchefe, arms lowered (cut-out)','0:04 to 0:07, floating over the rooftop.',
  'He bobs slowly in the air over op_dream_city; the cloak tatters are made to ripple in code.',
  SPR+`\n\n`+NGOY+`\n\nThe pose: floating upright, seen from the front, arms hanging at his sides with the clawed hands half open, head a little lowered, the eyes glowing dimly. The cloak hangs straight down and frays into tatters, with no feet.\n\n`+NOTXT,
  ['style','kend','ngoy']);
-shot('op_ngoy_high','Ngoymatulfe, arms raised, casting (cut-out)','0:07 to 0:12: the stolen words pour from his hands into the portal.',
+shot('op_ngoy_high','Ngoymalchefe, arms raised, casting (cut-out)','0:07 to 0:12: the stolen words pour from his hands into the portal.',
  'It cross-fades from op_ngoy_low as the arms rise; the flying words and the beams of light are added by the film.',
  SPR+`\n\n`+NGOY+`\n\nThe pose: the SAME figure, same size and position, now with both arms raised high and wide above his head, clawed hands open and spread, cloak flaring outward as if in a strong updraft, eyes blazing bright. Violet light pours upward from both palms in two streams (no letters in the light). He is pulling something out of the world.\n\n`+NOTXT,
  ['style','kend','ngoy']);
 shot('op_dream_eyes','The dream looks back','0:12 to 0:15: the camera closes on him; he turns his eyes to YOU.',
  'A slow, uneasy push-in toward the eyes, with a faint shake; the eyes flare brighter in code.',
- STY+`\n\n`+NGOY+`\n\nThe shot: a close-up of Ngoymatulfe's hooded, horned head and shoulders in the rain, filling most of the picture, the neon city blurred and dark behind him, the violet portal glowing above the horns. Inside the hood, darkness and the two burning eyes, which are looking straight OUT of the picture, at the viewer. Rain runs off the horns. Menacing and quiet: the moment he notices that someone is watching.\n\n`+NOTXT,
+ STY+`\n\n`+NGOY+`\n\nThe shot: a close-up of Ngoymalchefe's hooded, horned head and shoulders in the rain, filling most of the picture, the neon city blurred and dark behind him, the violet portal glowing above the horns. Inside the hood, darkness and the two burning eyes, which are looking straight OUT of the picture, at the viewer. Rain runs off the horns. Menacing and quiet: the moment he notices that someone is watching.\n\n`+NOTXT,
  ['style','kend','ngoy']);
 shot('op_claw','He points at you','0:15 to 0:16: he thrusts a claw at the viewer; the film then smashes to white.',
  'It rushes toward the camera (a fast zoom with motion smear) and then goes white.',
- STY+`\n\n`+NGOY+`\n\nThe shot: Ngoymatulfe thrusts one arm straight at the viewer and points one long clawed finger directly AT the camera, in extreme foreshortening: the hooked claw at the tip is huge and very close, nearly touching the lens, sharp and dark with a thin violet edge; behind it the hand, the long sleeve of tattered cloak, and further back his hooded head with the two burning eyes staring at us over the claw. The neon city is a dark blur behind. Rain streaks. A claw, not a fingernail: the tip is a curved dark talon. Terrifying, but not gory: no blood.\n\n`+NOTXT,
+ STY+`\n\n`+NGOY+`\n\nThe shot: Ngoymalchefe thrusts one arm straight at the viewer and points one long clawed finger directly AT the camera, in extreme foreshortening: the hooked claw at the tip is huge and very close, nearly touching the lens, sharp and dark with a thin violet edge; behind it the hand, the long sleeve of tattered cloak, and further back his hooded head with the two burning eyes staring at us over the claw. The neon city is a dark blur behind. Rain streaks. A claw, not a fingernail: the tip is a curved dark talon. Terrifying, but not gory: no blood.\n\n`+NOTXT,
  ['style','kend','ngoy','nowp']);
 
 PART('Part B · Waking');
@@ -88,9 +88,9 @@ shot('op_card_words','The words keep disappearing','0:27 to 0:32 · «Amurpuley 
  'A slow sideways drift; the threads of light are made to stream upward in code.',
  STY+`\n\nThe scene: a Mapuche lof of today at dusk, near the coast of the south of Chile: houses of wood and zinc, a ruka, a fogón with people around it. An old woman is telling something to two children and a young man; from all of them, as they speak, the words rise out of their mouths as pale threads and little curls of golden light, and the higher they rise the greyer and thinner they become, fraying into mist and vanishing into the evening sky. The people do not see it happening. Seen from a little way off, wide, so no faces are large. Warm fire below, cold grey mist above.\n\n`+CARD_NOTE+`\n\n`+NOTXT,
  ['style','house','cast']);
-shot('op_card_force','The force no one sees','0:32 to 0:38 · «Nadie la ve. Pero quien conoció al Ngoymatulfe la reconoce: una fuerza que roba kimün y nemül.»',
+shot('op_card_force','The force no one sees','0:32 to 0:38 · «Nadie la ve. Pero quien conoció al Ngoymalchefe la reconoce: una fuerza que roba kimün y nemül.»',
  'A very slow push-in; the shape in the fog is faded in and out in code so it is there one moment and gone the next.',
- STY+`\n\nThe scene: the same coast at night, a wide view over the lof and the sea road, thick fog rolling in from the sea. In the fog, enormous and barely visible, the mist itself takes the shape of a hooded figure with two long curved horns (Ngoymatulfe, as in the attached ref_ngoymatulfe.png), faint, transparent, almost lost in the fog: one must look twice to see it. From the windows of the houses below, thin threads of warm light are being drawn up into the fog toward it. On the road, an old woman (from behind) has stopped and turned toward the fog; she recognises it.\n\n`+CARD_NOTE+`\n\n`+NOTXT,
+ STY+`\n\nThe scene: the same coast at night, a wide view over the lof and the sea road, thick fog rolling in from the sea. In the fog, enormous and barely visible, the mist itself takes the shape of a hooded figure with two long curved horns (Ngoymalchefe, as in the attached ref_ngoymatulfe.png), faint, transparent, almost lost in the fog: one must look twice to see it. From the windows of the houses below, thin threads of warm light are being drawn up into the fog toward it. On the road, an old woman (from behind) has stopped and turned toward the fog; she recognises it.\n\n`+CARD_NOTE+`\n\n`+NOTXT,
  ['style','ngoy','kend']);
 shot('op_card_records','Only in the records of before','0:38 to 0:44 · «A este paso, el mapudungun solo existirá en el pasado. Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes.»',
  'A slow push-in toward the cassette recorder; the lamp flickers in code.',

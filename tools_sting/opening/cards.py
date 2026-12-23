@@ -63,8 +63,8 @@ def card0():
 CARDS=[
  (5.2,[('Amurpuley ti ngoyman.','m'),('Ti Fütra Ngoyman cayó. Pero el kimün y las palabras','es'),('siguen desapareciendo.','es'),
        ('Ti Fütra Ngoyman fell. But kimün and words keep disappearing.','en')]),
- (5.6,[('Nadie la ve. Pero quien conoció al Ngoymatulfe la reconoce:','es'),('una fuerza que roba kimün y nemül.','es'),
-       ('No one sees it. But whoever knew the Ngoymatulfe recognizes it:','en'),('a force that steals kimün and nemül.','en')]),
+ (5.6,[('Nadie la ve. Pero quien conoció al Ngoymalchefe la reconoce:','es'),('una fuerza que roba kimün y nemül.','es'),
+       ('No one sees it. But whoever knew the Ngoymalchefe recognizes it:','en'),('a force that steals kimün and nemül.','en')]),
  (5.6,[('A este paso, el mapudungun solo existirá en el pasado.','es'),('Ya hay quienes solo pueden buscarlo en lo escrito','es'),('y lo contado de antes.','es'),
        ('At this rate, Mapudungun will only exist in the past. Some can already','en'),('seek it only in the records of before: the written, the told.','en')]),
  (4.0,[('Esta vez no puedes solo.','es2'),('This time you cannot do it alone.','en')]),
