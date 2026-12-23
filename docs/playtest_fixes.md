@@ -402,3 +402,6 @@ Brandon: "all party members should have turns which the player can control. Each
 - Defeats for every boss that had none (src/kuydefeats.js): Fütra koypu, dewü, mañke, ngürü, püdü; Fiura, Fütra trewa, Ngürüfe; the Keeper of Noon, Rakikurafe, Ñamlu antü.
 - 159 new cards in the Coding hub (kuyfi-review), from tools/review_hub.py.
 - Prompts for the eight things you push: docs/Kuyfi_Mapu_push_stones_Gemini.docx.
+
+## Dec 23 (the things you push)
+- The grey push block is now eight painted things, one per place (Gemini sheets push_stones_1 and _2, tools/kuyfi_push.py, src/kuypush.js): mountain, ice, ash, fired and worn stones, the forest log, the gnawed log, the sack of wheat. A green rim of light shows it is on its plate. The ice stone was made lighter and bluer than drawn. The pull hint names the log or the sack. Approved by Brandon from the preview.
