@@ -387,3 +387,4 @@ Brandon: "all party members should have turns which the player can control. Each
 - Kimeltuwe chillka (src/kuychillka.js): eight leaves, eight lessons from Mapudungukeaiñ, then the Kimeltuchefe joins the party (Kimeltun, Tukulpan). Outside Kuyfi the book takes her turn.
 - Ten carved lessons (one in each cave, two in rukas), four second lessons in the trawün (Trafkintuwe has one now), six people to talk with, twice each.
 - Checkpoints: «todo abierto (antes del final)», «Kimeltuwe chillka · las ocho hojas», «con la Kimeltuchefe · Weda Awkiñ».
+- Dec 22 (2): Brandon's sheets of the Kimeltuchefe and her book are in (tools/kuyfi_kimeltuchefe.py): four battle poses, the book in Santiago, the leaf on the map. She also walks behind Liwen on the map; standing still she holds the book, and talking to her opens the lessons. Her niece holds the trawün.

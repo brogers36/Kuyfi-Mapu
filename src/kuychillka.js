@@ -77,16 +77,15 @@ KLB.forEach((c,i)=>{BOOK['kch_'+c.k]={m:(i+1)+' · '+KCH_T[c.k].mt,es:KCH_T[c.k]
 
 /* the leaf on the ground */
 TILEX['≡']={draw(c,X,Y){const b=Math.sin(frame/18)*1.2;ell(c,X+8,Y+14,6,2,'rgba(0,0,0,.3)');ell(c,X+8,Y+7+b,9,8,'rgba(255,240,170,'+(.16+.08*Math.sin(frame/14)).toFixed(2)+')');
-    R(c,X+3,Y+2+b,10,12,'#5a3a1c');R(c,X+3,Y+1+b,10,12,'#f2e6c4');R(c,X+3,Y+1+b,10,1,'#fffbe6');R(c,X+12,Y+2+b,1,11,'#cdb98a');
-    for(let k=0;k<4;k++)R(c,X+5,Y+4+k*2+b,k===3?3:6,1,k?'#7a5a3a':'#a8322a')},
+    const im=KIMI.book[3];if(im)R(c,X+8-im.width/2-1,Y+b-1,im.width+2,im.height+2,'#6a4220');if(im)c.drawImage(im,Math.round(X+8-im.width/2),Math.round(Y+b))},
   act(x,y){const i=KLB.findIndex(l=>l.map===CUR&&l.at[0]===x&&l.at[1]===y);if(i>=0)kchFind(i)}};
-function kchFind(i){const C=KLB[i],F=S.flags,T0=KCH_T[C.k];sfx('pick');
-  say([N('Una hoja suelta, con letra redonda y tinta café. Es una lección del libro de la Kimeltuchefe: «'+T0.t[0]+'».','A loose leaf, in round handwriting and brown ink. It is a lesson from the Kimeltuchefe\'s book: "'+T0.t[1]+'".')],()=>
+function kchFind(i){const C=KLB[i],F=S.flags,T0=KCH_T[C.k];sfx('pick');KCHP=3;
+  say([N('Una hoja suelta, con letra redonda y tinta café. Es una lección del libro de la Kimeltuchefe: «'+T0.t[0]+'».','A loose leaf, in round handwriting and brown ink. It is a lesson from the Kimeltuchefe\'s book: "'+T0.t[1]+'".')],()=>{KCHP=null;
     kchLesson(C.k,'Chillka',4,()=>{F['kq_ch'+(i+1)]=1;S.xp+=12;S.gold+=20;if(grid[C.at[1]])grid[C.at[1]][C.at[0]]=M.floor;persist();sfx('lvl');const n=kchN();
       if(typeof showBanner==='function')showBanner('Kimeltuwe chillka '+n+'/'+KLB.length,S.gloss==='en'?'leaf recovered':'hoja recuperada');
       say([praise(),N('Guardas la hoja. Puedes releerla en Menú → Chillka. +12 kimün · +20 ngülliw.','You put the leaf away. You can read it again in Menu → Chillka. +12 kimün · +20 ngülliw.'),
         n>=KLB.length?N('Son las ocho. Llévalas a la ruka del trawün de Pukem lof, donde espera la Kimeltuchefe.','That is all eight. Take them to the trawün ruka of Pukem lof, where the Kimeltuchefe is waiting.')
-          :N('Tienes '+n+' de '+KLB.length+' hojas.'+(kchOpen().length?' '+kchOpen()[0].es:' Las otras todavía andan con el viento; vuelve a mirar cuando cambie la estación.'),'You have '+n+' of '+KLB.length+' leaves.'+(kchOpen().length?' '+kchOpen()[0].en:' The others are still in the wind; look again when the season changes.'))],()=>{if(S.xp>=xpNeed())levelUpCheck()})}))}
+          :N('Tienes '+n+' de '+KLB.length+' hojas.'+(kchOpen().length?' '+kchOpen()[0].es:' Las otras todavía andan con el viento; vuelve a mirar cuando cambie la estación.'),'You have '+n+' of '+KLB.length+' leaves.'+(kchOpen().length?' '+kchOpen()[0].en:' The others are still in the wind; look again when the season changes.'))],()=>{if(S.xp>=xpNeed())levelUpCheck()})})})}
 
 /* the Kimeltuchefe of Pukem lof */
 {const e=(MAPS.k_lof_trawun&&MAPS.k_lof_trawun.ents||[]).find(e=>e.id==='kyl_trw_k_lof');if(e){e.look='teacher';e.fem=1}}
@@ -100,19 +99,23 @@ function kchTalk(back){const F=S.flags,K='Kimeltuchefe',en=S.gloss==='en',n=kchN
   if(n<KLB.length){const o=kchOpen();return say([L(K,'Mari mari, '+nm()+'.','Buenas, '+nm()+'.','Hello, '+nm()+'.'),N('Llevas '+n+' de '+KLB.length+' hojas.','You have '+n+' of '+KLB.length+' leaves.'),
     o.length?N(o.map(c=>c.es).join(' '),o.map(c=>c.en).join(' ')):N('«Las que faltan todavía no han bajado a tierra. Cuando cambie la estación, el viento las soltará.»','"The ones that are missing have not come down yet. When the season changes, the wind will let them go."')],back)}
   if(!F.kq_book_done)return kchSew();
-  say([L(K,'Mari mari, '+nm()+'.','Buenas, '+nm()+'.','Hello, '+nm()+'.'),N('El libro está sobre sus rodillas, entero. «¿Qué lección repasamos?»','The book is on her knees, whole. "Which lesson shall we go over?"')],()=>
+  say([N('Saca el libro de debajo del brazo y lo abre. «¿Qué lección repasamos?»','She takes the book from under her arm and opens it. "Which lesson shall we go over?"')],()=>
     choose({m:'Kimeltuwe chillka',es:'Elige una lección',en:'Choose a lesson'},KLB.map((c,i)=>({m:(i+1)+' · '+KCH_T[c.k].mt,g:G({es:KCH_T[c.k].t[0],en:KCH_T[c.k].t[1]}),v:c.k})).concat([{m:en?'Leave':'Salir',v:'x'}]),v=>{if(!v||v==='x')return back&&back();
       kchLesson(v,K,4,()=>{S.xp+=3;persist();say([L(K,'Kümey!','¡Muy bien!','Very good!')],()=>{if(S.xp>=xpNeed())levelUpCheck()})})},true))}
 function kchSew(){const K='Kimeltuchefe',F=S.flags;
   say([N('Pones las ocho hojas junto al fuego. Ella enhebra una aguja con lana roja. «Yo coso», dice. «Pero cada hoja entra cuando tú me digas lo que enseña.»','You lay the eight leaves by the fire. She threads a needle with red wool. "I sew," she says. "But each leaf goes in when you tell me what it teaches."')],function go(i){i=i||0;
     if(i>=KLB.length)return kchDone();const C=KLB[i];
     say([L('',(i+1)+' · '+KCH_T[C.k].mt,KCH_T[C.k].t[0],KCH_T[C.k].t[1])],()=>kchAsk(C.k,1,K,()=>{sfx('pick');go(i+1)}))})}
-function kchDone(){const F=S.flags,K='Kimeltuchefe';F.kq_book_done=1;S.xp+=40;S.items.lawen=(S.items.lawen||0)+2;persist();sfx('lvl');
+function kchDone(){const F=S.flags,K='Kimeltuchefe';F.kq_book_done=1;S.xp+=40;S.items.lawen=(S.items.lawen||0)+2;persist();sfx('lvl');KCHP=0;
   say([N('La última puntada. El libro se cierra solo, pesado, tibio, como un pan recién salido.','The last stitch. The book closes by itself, heavy and warm, like bread just out of the ashes.'),
     L(K,'Kümey!','¡Muy bien!','Very good!'),
     N('«La niebla se lo llevó una vez porque estaba guardado», dice. «Un libro guardado no enseña a nadie. Voy con ustedes.» Le encarga el trawün a su sobrina y toma su manta.','"The fog took it once because it was put away," she says. "A book put away teaches no one. I am coming with you." She leaves the trawün to her niece and takes her blanket.'),
     N('¡La Kimeltuchefe se une al grupo! En las peleas tiene su propio turno, después de ustedes: «Kimeltun» (una pregunta del libro: si aciertas, golpea a todos y da newen) y «Tukulpan» (cura y devuelve palabras tragadas). Se queda atrás, donde los wekufü no la alcanzan.','The Kimeltuchefe joins the party! In battle she has her own turn, after yours: «Kimeltun» (a question from the book: if you get it right, it hits them all and gives newen) and «Tukulpan» (heals, and brings back swallowed words). She stays at the back, where the wekufü do not reach her.'),
-    N('Fuera de Kuyfi ella no puede ir, pero te presta el libro: allá el libro toma su turno. +40 kimün · 2 lawen.','She cannot go outside Kuyfi, but she lends you the book: there, the book takes her turn. +40 kimün · 2 lawen.')],()=>{if(S.xp>=xpNeed())levelUpCheck()})}
+    N('Fuera de Kuyfi ella no puede ir, pero te presta el libro: allá el libro toma su turno. +40 kimün · 2 lawen.','She cannot go outside Kuyfi, but she lends you the book: there, the book takes her turn. +40 kimün · 2 lawen.')],()=>{KCHP=null;kykNiece();if(S.xp>=xpNeed())levelUpCheck()})}
+
+/* once she walks with you, her niece holds the trawün */
+function kykNiece(){if(!S.flags.kq_book_done)return;const e=ents.find(e=>e.id==='kyl_trw_k_lof');if(e)e.look='gatherer'}
+function kykTalk(){kchTalk()}
 
 /* the quest log */
 {const _ql=questLines;questLines=function(){const ls=_ql.apply(this,arguments),F=S.flags||{};if(!F.kq_book)return ls;const n=kchN(),o=kchOpen(),d=!!F.kq_book_done;
@@ -133,12 +136,12 @@ function kyKmMenu(){if(!kyKm()){if(B)B.actor=null;return enemyPhase()}const en=S
     {m:'Chemkün',g:en?'Items':'Cosas',v:'i'},{m:'?',g:en?'what each one does':'qué hace cada una',v:'q'}],v=>{
     if(v==='k')return kyKmTeach();if(v==='t')return kyKmRemember();if(v==='i')return kmItems();if(v==='q')return kyHelp();kyKmMenu()},false)}
 function kyKmTeach(){const C=KLB[rnd(KLB.length)],r=kchRows(C.k)[0],Q=kchQ(C.k,r,rnd(2)),en=S.gloss==='en';
-  choose(Q.q,Q.o.map(x=>({m:x,v:x})),v=>{if(v==null)return kyKmTeach();const ok=v===Q.a;try{track('kimeltun: '+KCH_T[C.k].mt,ok,Q.q,Q.o,Q.a)}catch(e){}sfx(ok?'ok':'bad');B.kmPose=36;
+  choose(Q.q,Q.o.map(x=>({m:x,v:x})),v=>{if(v==null)return kyKmTeach();const ok=v===Q.a;try{track('kimeltun: '+KCH_T[C.k].mt,ok,Q.q,Q.o,Q.a)}catch(e){}sfx(ok?'ok':'bad');kmPose(ok?1:3);
     const fx=[],fxe=[];for(const e of aliveE())if(e.hp>0)kyHit(e,Math.max(1,Math.round((atk()*(ok?.55:.18))+rnd(3))),fx,fxe);
     if(ok&&(S.sp||0)<SPMAX){S.sp=(S.sp||0)+1;fx.push('+1 newen.');fxe.push('+1 newen.')}
     const eff=N(fx.join('\n'),fxe.join('\n'));eff.fx=kyHitFx;
     kyAfterHits([ok?L(kyKmName(),'Kümey!','¡Muy bien! La palabra bien dicha les cae encima.','Very good! The word, well said, falls on them.'):L(kyKmName(),'Feyngelay.','Todavía no. Mira:','Not yet. Look:'),...(ok?[]:[Q.show]),eff])},false,false)}
-function kyKmRemember(){B.kmCd=4;B.kmPose=36;sfx('heal');const k=.22,fx=[],fxe=[],up=(nm,h)=>{if(h>0){fx.push(nm+' +'+h);fxe.push(nm+' +'+h)}};
+function kyKmRemember(){B.kmCd=4;kmPose(2);sfx('heal');const k=.22,fx=[],fxe=[],up=(nm,h)=>{if(h>0){fx.push(nm+' +'+h);fxe.push(nm+' +'+h)}};
   {const h=Math.min(Math.round(maxHP()*k),maxHP()-S.hp);S.hp+=h;up(S.name,h)}
   if(B.pt&&B.pt.hp>0){const h=Math.min(Math.round(B.pt.max*k),B.pt.max-B.pt.hp);B.pt.hp+=h;up(B.pt.name,h)}
   if(B.nw&&B.nw.hp>0){const h=Math.min(Math.round(B.nw.max*k),B.nw.max-B.nw.hp);B.nw.hp+=h;up('Nawel',h)}
@@ -146,12 +149,42 @@ function kyKmRemember(){B.kmCd=4;B.kmPose=36;sfx('heal');const k=.22,fx=[],fxe=[
   say([L(kyKmName(),'Tukulpange!','¡Recuerda!','Remember!'),N(fx.join(' · ')+'.',fxe.join(' · ')+'.')],enemyPhase)}
 {const _bm=battleMenu;battleMenu=function(){if(B&&B.actor==='km'&&kyKm())return kyKmMenu();return _bm.apply(this,arguments)}}
 {const _post=kyEnemyPost;kyEnemyPost=function(){if(B&&B.kmCd>0)B.kmCd--;return _post.apply(this,arguments)}}
-{const _dp=kyDrawPartner;kyDrawPartner=function(c){if(kyKm())try{const act=B.kmPose>0;if(act)B.kmPose--;const off=(B.intro>0?Math.round(B.intro*1.4):0),base=134;
-    if(kyKmHere()){const cc=typeof GEMI!=='undefined'&&GEMI.cc&&GEMI.cc.teacher&&GEMI.cc.teacher.left,cv=cc&&cc.naturalWidth?cc:ctCharSpriteBig('teacher','left',0),k=52/cv.height,w=Math.round(cv.width*k),h=52,x=LW-62+off+(act?-5:0);   /* her painted figure (the one the scenes use) until she has battle frames of her own */
-      ell(c,x+w/2,base,w*.36,3,'rgba(0,0,14,.3)');c.save();c.imageSmoothingEnabled=false;if(B.actor==='km'&&frame%40<20)c.globalAlpha=.85;c.drawImage(cv,0,0,cv.width,cv.height,x,base-h,w,h);c.restore()}
-    const bx=kyKmHere()?LW-72+off:LW-24+off,by=(kyKmHere()?base-34:base-40)+Math.round(Math.sin(frame/20)*2);
-    if(act||!kyKmHere()){ell(c,bx+7,by+5,12,9,'rgba(255,236,150,'+(act?.35:.14)+')');R(c,bx,by+1,15,10,'#7a2a22');R(c,bx+1,by,6,9,'#f4e8c8');R(c,bx+8,by,6,9,'#f4e8c8');for(let i=0;i<3;i++){R(c,bx+2,by+2+i*2,4,1,'#8a6a4a');R(c,bx+9,by+2+i*2,4,1,'#8a6a4a')}}}catch(e){}
+/* her figure and her book: Brandon's sheets (Dec 22, src/kuykimelart.js) */
+const KIMI={battle:[],book:[],stand:{}};
+(function(){if(typeof KYKIM==='undefined')return;const ld=(u,f)=>{const i=new Image();i.onload=()=>f(i);i.src=u};
+  const two=(a,k,[u,u2])=>ld(u,i=>{const [cv,c]=mk(i.naturalWidth,i.naturalHeight);c.drawImage(i,0,0);a[k]=cv;ld(u2,h=>{cv._hd2=()=>h})});
+  KYKIM.battle.forEach((u,k)=>two(KIMI.battle,k,u));KYKIM.book.forEach((u,k)=>{two(KIMI.book,k,u);ld(u[2],i=>{KIMI['big'+k]=i})});for(const d in KYKIM.stand)ld(KYKIM.stand[d],i=>{KIMI.stand[d]=i})})();
+/* B.kmPk: 1 teaching, 2 remembering, 3 "not yet"; 0 between turns */
+function kmPose(k){B.kmPose=64;B.kmPk=k}
+{const _dp=kyDrawPartner;kyDrawPartner=function(c){if(kyKm())try{const act=B.kmPose>0;if(act)B.kmPose--;const off=(B.intro>0?Math.round(B.intro*1.4):0),k=act?B.kmPk|0:0;c.save();c.imageSmoothingEnabled=false;if(B.actor==='km'&&frame%40<20&&!act)c.globalAlpha=.85;
+    if(kyKmHere()){const cv=KIMI.battle[k];if(cv){const X=LW-42+off;ell(c,X,133,13,3,'rgba(0,0,14,.3)');c.drawImage(cv,Math.round(X-KYKIM.fx),134-cv.height)}}
+    else{const cv=KIMI.book[act&&k!==3?2:k===3?0:1];if(cv)c.drawImage(cv,LW-40+off,104-cv.height+Math.round(Math.sin(frame/20)*2))}c.restore()}catch(e){}
   return _dp.apply(this,arguments)}}
+
+/* ---------- on the map she walks behind Liwen, by the same trail (src/kuyfollow.js); standing still she takes the book under her arm ---------- */
+LOOKS.kimel=LOOKS.teacher;for(const g of ['npc','cc','seat','bust'])if(typeof GEMI!=='undefined'&&GEMI[g])Object.defineProperty(GEMI[g],'kimel',{configurable:true,enumerable:false,get(){return this.teacher}});
+const KYK={id:'ky_fol2',kind:'npc',look:'kimel',fem:1,fol:1,fixed:1,x:0,y:0,fx:0,fy:0,ox:0,oy:0,dir:'down',mv:false,map:null,rest:0,talk:()=>kykTalk()};
+{const _hc=hdChar;hdChar=function(look,dir,fr){if(look!=='kimel')return _hc.apply(this,arguments);
+  if(KYK.rest>50&&!KYK.mv){const im=KIMI.stand[dir==='up'?'up':dir==='right'?'right':'left'];if(im)return{im,flip:false}}
+  return _hc.call(this,'teacher',dir,fr)}}
+const kykOn=()=>!!(S&&S.flags.kq_book_done&&kyKmHere()&&ents.includes(KYF));
+function kykPlace(){const c=[[-(DV[KYF.dir]||[0,0])[0],-(DV[KYF.dir]||[0,0])[1]],[0,1],[-1,0],[1,0],[0,-1]];let x=KYF.x,y=KYF.y;
+  for(const [dx,dy] of c){const a=KYF.x+dx,b=KYF.y+dy;if(a>=0&&b>=0&&a<M.w&&b<M.h&&!(a===P.x&&b===P.y)&&walk(a,b)&&!entAt(a,b)){x=a;y=b;break}}
+  Object.assign(KYK,{x,y,ox:x,oy:y,fx:x,fy:y,mv:false,map:CUR,dir:KYF.dir,lp:[KYF.x,KYF.y]})}
+{const _um=updateMap;updateMap=function(){const r=_um.apply(this,arguments);try{const i=ents.indexOf(KYK);
+    if(!kykOn()){if(i>=0)ents.splice(i,1);KYK.map=null;return r}
+    if(i<0||KYK.map!==CUR){if(i<0)ents.push(KYK);kykPlace()}
+    const lp=KYK.lp;if(lp[0]!==KYF.x||lp[1]!==KYF.y){if(Math.abs(lp[0]-KYF.x)+Math.abs(lp[1]-KYF.y)>1||Math.abs(KYK.x-lp[0])+Math.abs(KYK.y-lp[1])>1)kykPlace();
+      else{KYK.ox=KYK.x;KYK.oy=KYK.y;KYK.x=lp[0];KYK.y=lp[1];KYK.lp=[KYF.x,KYF.y];const dx=KYK.x-KYK.ox,dy=KYK.y-KYK.oy;if(dx||dy)KYK.dir=dx>0?'right':dx<0?'left':dy>0?'down':'up'}}
+    if(P.moving&&(KYK.ox!==KYK.x||KYK.oy!==KYK.y)){KYK.fx=KYK.ox+(KYK.x-KYK.ox)*P.t;KYK.fy=KYK.oy+(KYK.y-KYK.oy)*P.t;KYK.mv=true;KYK.rest=0}
+    else{KYK.fx=KYK.x;KYK.fy=KYK.y;KYK.ox=KYK.x;KYK.oy=KYK.y;KYK.mv=false;KYK.rest++}}catch(e){}return r}}
+{const _it=interact;interact=function(){if(ents.includes(KYK)&&!active){const [dx,dy]=DV[P.dir]||[0,0],x=P.x+dx,y=P.y+dy;
+  if(KYK.x===x&&KYK.y===y&&!ents.some(e=>e!==KYK&&e.x===x&&e.y===y)){KYK.dir=OPP[P.dir];sfx('ok');TALKER=KYK;return KYK.talk()}}
+  return _it.apply(this,arguments)}}
+/* the leaf, or the finished book, large over the scene while you read about it */
+let KCHP=null;
+{const _ov=OVW;OVW=function(c){_ov.apply(this,arguments);if(KCHP==null||!active)return;const im=KIMI['big'+KCHP];if(!im)return;const w=im.naturalWidth/(KCHP===3?1:2),h=im.naturalHeight/(KCHP===3?1:2),x=Math.round((LW-w)/2),y=Math.round(66-h/2)+Math.round(Math.sin(frame/24)*2);
+  ell(c,x+w/2,y+h/2,w*.8,h*.75,'rgba(255,240,180,.16)');c.save();c.imageSmoothingEnabled=false;c.drawImage(im,x,y,w,h);c.restore()}}
 
 /* ============================================================ WIRIN: carved lessons ============================================================ */
 const KCW=[['kd1',25,12,'pu'],['kt1',27,10,'compu'],['kv1',24,12,'redup'],['kf1',17,8,'kantu'],['kw1',24,4,'rpu'],['kw2',21,4,'nma'],['kr1',12,7,'fule'],['kr2',15,10,'kilno'],['k_ruka6',5,0,'pl3',1],['kf_ruka3',10,0,'lu',1]].map(([map,x,y,k,wood])=>({map,x,y,k,wood}));
@@ -170,7 +203,7 @@ if(typeof KS_LIST!=='undefined'){const by={kd1:'Pukem I',kt1:'Pukem II',k_ruka6:
 const KCT={k_lof:'dm',kv_kellu:'fu',kw_kellu:'amlu',kf_traf:'verbal'};
 function kctGive(lof,back){const k=KCT[lof],F=S.flags,f='kct_'+lof,K='Kimeltuchefe';kchLesson(k,K,5,()=>{const nw=!F[f];F[f]=1;S.xp+=nw?12:3;if(nw)S.gold+=20;persist();if(nw)sfx('lvl');
   say([L(K,'Fey tati. Pewkayal!','Eso es todo por hoy. ¡Hasta luego!','That is all for today. See you later!'),...(nw?[N('+12 kimün · +20 ngülliw.','+12 kimün · +20 ngülliw.')]:[])],()=>{if(S.xp>=xpNeed())levelUpCheck()})})}
-{const _kt=kylTrawun;kylTrawun=function(lof){const F=S.flags,en=S.gloss==='en',o=[],book=lof==='k_lof'&&F.ky_ifun;if(!KCT[lof]&&!book)return _kt(lof);
+{const _kt=kylTrawun;kylTrawun=function(lof){const F=S.flags,en=S.gloss==='en',o=[],book=lof==='k_lof'&&F.ky_ifun&&!F.kq_book_done;if(!KCT[lof]&&!book)return _kt(lof);
   if(book&&(!F.kq_book||(!F.kq_book_done&&kchN()>=KLB.length)))return kchTalk();
   const D=KYL_TRW[lof],tick=f=>F[f]?' ✓':'';
   o.push({m:en?'First lesson':'Primera lección',g:(en?D.t[1]:D.t[0])+tick('kyl_trw_'+lof),v:'a'},{m:en?'Second lesson':'Segunda lección',g:KCH_T[KCT[lof]].mt+': '+(en?KCH_T[KCT[lof]].t[1]:KCH_T[KCT[lof]].t[0])+tick('kct_'+lof),v:'b'});
@@ -207,7 +240,7 @@ function kcvTalk(i){const D=KCV[i],st=kcvStep(i),en=S.gloss==='en',F=S.flags;if(
 const cap1=s=>s.replace(/^./,c=>c.toUpperCase());
 
 /* putting the leaves and the carvings on the map as it loads, so the ground under them is painted as always */
-{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);try{if(CUR!==id)return r;
+{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);try{if(CUR!==id)return r;if(id==='k_lof_trawun')kykNiece();
   for(const c of kchOpen())if(c.map===id&&grid[c.at[1]])grid[c.at[1]][c.at[0]]='≡';
   for(const w of KCW)if(w.map===id&&grid[w.y])grid[w.y][w.x]='Ẃ'}catch(e){}return r}}
 {const _dm=drawMainMarks;drawMainMarks=function(c,cx,cy){_dm.apply(this,arguments);if(!S||!S.flags||!M)return;const bob=Math.round(Math.abs(Math.sin(frame/9))*4);
