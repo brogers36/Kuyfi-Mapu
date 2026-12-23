@@ -165,7 +165,7 @@ const KQM={
  kp_fisher:F=>F.kq_net_ask&&!F.kq_pesc_done, kq_pesc:F=>F.kq_net_ask&&!F.kq_pesc_done, kq_pdog:F=>F.kq_net_ask&&!F.kq_pesc_done,
  kq_gath:F=>F.kq_dau_ask&&!F.kq_dau_done, kq_dau1:F=>F.kq_dau_ask&&!F.kq_dau_done, kq_dau2:F=>F.kq_dau_ask&&!F.kq_dau_done,
  /* Pukem: the way in, and the lof's tasks */
- ky_liwen_m:F=>!F.liwen,
+ ky_liwen_m:F=>!F.ky_meet,
  ky_kimche:F=>F.liwen&&!F.kimke,
  ky_story:F=>F.kimke&&!F.ky_q_epew,
  ky_herb:F=>F.kimke&&!F.ky_q_foye,
@@ -202,7 +202,7 @@ function kyOptTarget(){const F=S.flags;if(!F||!M||!F.kp_task||M.climb)return nul
   if(typeof kchOpen==='function')for(const l of kchOpen())L.push({map:l.map,id:'kch'});   /* Dec 22: the loose leaves of the grammar book */
   let o=L.find(x=>x.map===CUR)||null;
   if(!o&&L.length){const dist={[CUR]:0},q=[CUR];while(q.length){const id=q.shift(),m=MAPS[id];if(!m)continue;
-      for(const t of [...Object.values(m.edges||{}).filter(e=>!(e&&e.krd&&!F[e.req])),...Object.values(m.doors||{})].map(e=>e&&e.to))if(t&&MAPS[t]&&!(t in dist)){dist[t]=dist[id]+1;q.push(t)}}
+      for(const t of [...Object.values(m.edges||{}).filter(e=>!(e&&e.krd&&!F[e.req])),...Object.values(m.doors||{}),...(id==='k_lelfun'&&typeof kySouth==='function'?kySouth():[])].map(e=>e&&e.to))if(t&&MAPS[t]&&!(t in dist)){dist[t]=dist[id]+1;q.push(t)}}
     o=L.filter(x=>x.map in dist).sort((a,b)=>dist[a.map]-dist[b.map])[0]||null}
   KOPT={cur:CUR,o};return o}
 function kyBfsStep(to){if(CUR===to)return null;const prev={[CUR]:null},q=[CUR];

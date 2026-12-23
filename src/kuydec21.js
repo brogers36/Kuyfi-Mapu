@@ -58,6 +58,7 @@ const KQT=[
   ['kw_kellu','24,3',F=>F.ky_nawel&&!F.kw_f1],['kw_kellu','8,10',F=>F.ky_nawel&&!F.kw_f2],['kw_kellu','28,11',F=>F.ky_nawel&&!F.kw_f3],
   ['kw_pewen','30,3',F=>F.kw_shep&&!F.kw_an1],['kw_pewen','4,12',F=>F.kw_shep&&!F.kw_an2],['kw_pewen','24,12',F=>F.kw_shep&&!F.kw_an3],
   ['kr_kuru','8,4',F=>F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.kr_echo1],['kr_kuru','28,12',F=>F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.kr_echo2],['kr_kuru','12,12',F=>F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.kr_echo3],
+  ['kr_lof','8,11',F=>F.ky_rimu&&F.kr_ep4&&!F.kr_hole],   /* Dec 23: the spider's thread, found without an arrow by playing the story in order */
   ['kr_pewen','15,11',F=>F.kr_pin0&&!F.kr_asked],
   ['kr_pewen','7,4',F=>F.kr_asked&&!F.kr_pinon_done&&!F.kr_c1],['kr_pewen','25,5',F=>F.kr_asked&&!F.kr_pinon_done&&!F.kr_c2],['kr_pewen','30,10',F=>F.kr_asked&&!F.kr_pinon_done&&!F.kr_c3],
   ['kr_kuyfi','15,6',F=>F.kr_follow&&!F.mys5],['kr_kuyfi','8,6',F=>F.mys5&&!F.kr_pewen_done]];
@@ -80,6 +81,7 @@ function kyStairsAt(id){const m=MAPS[id];if(!m||!m.stairs||!m.stairs.to)return n
 function kyRoute(to){if(CUR===to)return null;const F=S.flags,prev={[CUR]:null},q=[CUR];
   while(q.length){const id=q.shift();if(id===to)break;const m=MAPS[id];if(!m)continue;
     for(const d in (m.edges||{})){if(m.edges[d].krd&&!F[m.edges[d].req])continue;const t=m.edges[d].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,dir:d};q.push(t)}}
+    if(id==='k_lelfun'&&typeof kySouth==='function')for(const w of kySouth())if(!(w.to in prev)){prev[w.to]={from:id,dir:'down'};q.push(w.to)}   /* the fork south of Pire lelfün */
     for(const k in (m.doors||{})){const t=m.doors[k].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,door:k};q.push(t)}}
     const st=m.stairs&&m.stairs.to;if(st&&MAPS[st]&&!(st in prev)&&!(m.stairs.req&&!F[m.stairs.req])){const s=kyStairsAt(id);if(s){prev[st]={from:id,door:s};q.push(st)}}}
   if(!(to in prev))return null;let t=to;while(prev[t]&&prev[t].from!==CUR)t=prev[t].from;return prev[t]?Object.assign({to:t},prev[t]):null}

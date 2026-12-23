@@ -356,7 +356,7 @@ WARPS.rimu=[{m:'Rimü lof',es:'El lof de las tardes largas',en:'The lof of the l
     if(!F.ky_walung2_done){if(!F.kw_shep)return{map:'kw_ruka2',q:'Veranada',es:'El pastor, en su ruka.',en:'The shepherd, in his hut.'};
       if((F.kw_lost||0)<3)return{map:'kw_pewen',q:'Pengepe',es:'El humo quieto.',en:'The still smoke.'};return{map:'kw2_den',q:'Fitruñ',es:'El hoyo con humo.',en:'The smoking hole.'}}
     if(!F.ky_rimu)return{map:'k_lof',q:'Rimü',es:'La papay sabia, junto al kütral.',en:'The wise papay, by the kütral.'};
-    if(!F.ky_rimu1_done){if((F.kr_told||0)<4)return{map:'kr_lof',q:'Epew',es:'Las cuatro rukas del lof.',en:'The four rukas of the lof.'};return{map:'kr_den',q:'Fütra llalliñ',es:'El hoyo de la araña.',en:'The spider\'s hole.'}}
+    if(!F.ky_rimu1_done){if((F.kr_told||0)<4)return{map:'kr_lof',q:'Epew',es:'Las cuatro rukas del lof.',en:'The four rukas of the lof.'};if(!F.kr_hole)return{map:'kr_lof',q:'Fütra llalliñ',es:'El hilo de la araña, en el suroeste del lof.',en:'The spider\'s thread, in the southwest of the lof.'};return{map:'kr_den',q:'Fütra llalliñ',es:'El hoyo de la araña.',en:'The spider\'s hole.'}}
     if(!F.ky_rimu2_done){if((F.kr_echo||0)<3)return{map:'kr_kuru',q:'Awkiñ',es:'Las piedras del eco.',en:'The echo stones.'};return{map:'kr2_den',q:'Weda Awkiñ',es:'La grieta en lo alto.',en:'The crack at the top.'}}}
   return _gt.apply(this,arguments)}}
 if(typeof KS_LIST!=='undefined'){

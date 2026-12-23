@@ -612,7 +612,7 @@ Mapudungun nuevo en `src/kuysecrets.js`, todo por revisar:
 
 ## Pewün I y Kuyfi kuyfi (11 dic.)
 Mapudungun nuevo en `src/kuypewun.js` y `src/kuyoath.js`, todo por revisar:
-- ✓ Las palabras del clima con -pe: **mawünpe, pirepe, kürüftupe, antüpe, mawünkilpe**, y sus distractores **mawüny / mawünlay, pirey / pirelay, kürüftuy / kürüftulay, antüy / antülay**. ¿Se dice **antüpe** («que salga el sol») y **kürüftupe** («que sople el viento»)?
+- ✓ Las palabras del clima con -pe: **mawünpe, pirepe, kürüftupe, antüpe, mawünkilpe**, y sus distractores **mawüny / mawünlay, pirey / pirelay, kürüftuy / kürüftulay, antüngey / antüngelay**. ¿Se dice **antüpe** («que salga el sol») y **kürüftupe** («que sople el viento»)?
 - ✓ **Amulepe** («que siga») y **Amulepe taiñ küdaw!** («¡que siga nuestro trabajo!»); distractores **amuley, amulay**.
 - ✓ La piedra de la puerta: **ülkantupe** («que cante»), **küpakilpe** («que no venga»).
 - ✓ Antünao: **Iñche Antünao. Mawün ñi dungu kimken.** · **Leufü mew müley kiñe kura. Fey mew mawünkilpe pimi: ko ñamayay.** · **Ko ñamuy. Welu Mangiñ petu müley.** · **Amulepe taiñ kellu.**
@@ -1074,7 +1074,7 @@ Battle: the old "promise" -ayu for kewa-/ülkantu- (next-round) is gone from the
 ## Dec 21 (2)
 - ✅ Brandon: the root for «váyanse» is amutu-. The Walüng I blackbirds now take **amutumün** (to the flock) and **amutumu** (to the two left), with amutunge as the distractor. The kw1 door's distractor «amumün» keeps amu-, now glossed «vayan (todos)».
 - ✅ Brandon: «it was sunny» is **antüngey** (or antüngeafuy). antüy → antüngey in the Pewün weather choices, Antünao's helper's question and the Walüng child's bubble («Antüngey!»).
-- ⚠ Same pattern, not yet changed: the distractors **antülay** («no hubo sol») and **antükey** («suele haber sol»). Should they be antüngelay and antüngekey?
+- ✅ Same pattern (Brandon, Dec 22: «make them match»): the distractors are now **antüngelay** («no hubo sol») and **antüngekey** («suele haber sol»).
 
 ## Dec 21 (3) Weñepewmafe (src/kuywene.js)
 - ⚠ Name: Weñepewmafe (weñe- + pewma + -fe), 'the one who steals dreams'.

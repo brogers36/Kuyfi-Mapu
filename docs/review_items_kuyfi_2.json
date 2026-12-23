@@ -1,0 +1,2678 @@
+[
+{
+"id": "r825-1",
+"w": "Eymi!",
+"q": "¡Tú!",
+"src": "Dec 15 · The opening film",
+"show": [
+[
+"Línea en docs/review.md",
+"825"
+]
+]
+},
+{
+"id": "r831-2",
+"w": "Femngechi, kuyfi mew müten müleay ti mapudungun.",
+"q": "A este paso, el mapudungun solo existirá en el pasado.",
+"src": "Dec 15 · The opening film",
+"show": [
+[
+"Línea en docs/review.md",
+"831"
+]
+]
+},
+{
+"id": "r832-3",
+"w": "Fewla, kiñeke che wirin ka nütram kuyfi mew müten kintukefi.",
+"q": "Ya hay quienes solo pueden buscarlo en lo escrito y lo contado de antes.",
+"src": "Dec 15 · The opening film",
+"show": [
+[
+"note",
+"wirin 'writing'; word order?"
+],
+[
+"Línea en docs/review.md",
+"832"
+]
+]
+},
+{
+"id": "r841-4",
+"w": "Mari mari. Iñche Wentelao pingen.",
+"q": "Hola. Me llamo Wentelao.",
+"src": "Dec 15 · Papay Wentelao, Lienkura's ñuke",
+"show": [
+[
+"Línea en docs/review.md",
+"841"
+]
+]
+},
+{
+"id": "r842-5",
+"w": "Iñche Lienkura ñi ñuke ngen.",
+"q": "Soy la mamá de Lienkura.",
+"src": "Dec 15 · Papay Wentelao, Lienkura's ñuke",
+"show": [
+[
+"Línea en docs/review.md",
+"842"
+]
+]
+},
+{
+"id": "r843-6",
+"w": "Mari mari, tañi püñeñ!",
+"q": "¡Hola, hija mía!",
+"src": "Dec 15 · Papay Wentelao, Lienkura's ñuke",
+"show": [
+[
+"note",
+"when the player is Lienkura; püñeñ (a woman's child)"
+],
+[
+"Línea en docs/review.md",
+"843"
+]
+]
+},
+{
+"id": "r844-7",
+"w": "Ñamüy tañi kasete.",
+"q": "Se me perdió el casete.",
+"src": "Dec 15 · Papay Wentelao, Lienkura's ñuke",
+"show": [
+[
+"note",
+"kasete (loan)"
+],
+[
+"Línea en docs/review.md",
+"844"
+]
+]
+},
+{
+"id": "r845-8",
+"w": "Tañi kasete! Chaltu may.",
+"q": "¡Mi casete! Gracias.",
+"src": "Dec 15 · Papay Wentelao, Lienkura's ñuke",
+"show": [
+[
+"Línea en docs/review.md",
+"845"
+]
+]
+},
+{
+"id": "r846-9",
+"w": "Kuyfi mew, ruka mew mapudungukefuiñ.",
+"q": "Antes, en la casa, hablábamos mapudungun.",
+"src": "Dec 15 · Papay Wentelao, Lienkura's ñuke",
+"show": [
+[
+"note",
+"the tape, gap 1: -kefuiñ (wrong options shown: -kefun, -kefuymi)"
+],
+[
+"Línea en docs/review.md",
+"846"
+]
+]
+},
+{
+"id": "r847-10",
+"w": "Tañi pu püñeñ, mapudungumün!",
+"q": "¡Hijos míos, hablen mapudungun!",
+"src": "Dec 15 · Papay Wentelao, Lienkura's ñuke",
+"show": [
+[
+"note",
+"gap 2: -mün (wrong: -nge, -mu)"
+],
+[
+"Línea en docs/review.md",
+"847"
+]
+]
+},
+{
+"id": "r848-11",
+"w": "Mapudungun ñamlayay.",
+"q": "El mapudungun no se va a perder.",
+"src": "Dec 15 · Papay Wentelao, Lienkura's ñuke",
+"show": [
+[
+"note",
+"gap 3: -layay (wrong: -ay, -küley)"
+],
+[
+"Línea en docs/review.md",
+"848"
+]
+]
+},
+{
+"id": "r849-12",
+"w": "Allkütunge.",
+"q": "Escucha.",
+"src": "Dec 15 · Papay Wentelao, Lienkura's ñuke",
+"show": [
+[
+"note",
+"after the quest"
+],
+[
+"Línea en docs/review.md",
+"849"
+]
+]
+},
+{
+"id": "r856-13",
+"w": "Chillka!",
+"q": "¡La carta!",
+"src": "Dec 16 · Carmen Lienkura, in Pukem's lof (src/kuymore.js, kqCarmenTalk)",
+"show": [
+[
+"Línea en docs/review.md",
+"856"
+]
+]
+},
+{
+"id": "r857-14",
+"w": "Chumley? Chem pi?",
+"q": "¿Y? ¿Qué dijo?",
+"src": "Dec 16 · Carmen Lienkura, in Pukem's lof (src/kuymore.js, kqCarmenTalk)",
+"show": [
+[
+"Línea en docs/review.md",
+"857"
+]
+]
+},
+{
+"id": "r858-15",
+"w": "Pewayu.",
+"q": "Nos vamos a ver, los dos.",
+"src": "Dec 16 · Carmen Lienkura, in Pukem's lof (src/kuymore.js, kqCarmenTalk)",
+"show": [
+[
+"note",
+"written in the frost; the lesson is -yu (we two), against -iñ and -ymi"
+],
+[
+"Línea en docs/review.md",
+"858"
+]
+]
+},
+{
+"id": "r859-16",
+"w": "Pewayu! Epu, iñchiu!",
+"q": "¡Nos vamos a ver! ¡Los dos!",
+"src": "Dec 16 · Carmen Lienkura, in Pukem's lof (src/kuymore.js, kqCarmenTalk)",
+"show": [
+[
+"Línea en docs/review.md",
+"859"
+]
+]
+},
+{
+"id": "r865-17",
+"w": "Nünge!",
+"q": "¡Agárrate!",
+"src": "Dec 16 · The kuku on the climb",
+"show": [
+[
+"when",
+"a gust hits (or you hold the bronze through it); nü- \"agarrar, tomar\", imperative 2sg: check the form and whether another verb is more natural for \"hold on\""
+],
+[
+"Línea en docs/review.md",
+"865"
+]
+]
+},
+{
+"id": "r866-18",
+"w": "Fey ta tüfa.",
+"q": "Ese es.",
+"src": "Dec 16 · The kuku on the climb",
+"show": [
+[
+"when",
+"the next part of the tower (its boss) comes into sight"
+],
+[
+"Línea en docs/review.md",
+"866"
+]
+]
+},
+{
+"id": "r872-19",
+"w": "pürange / pürayu / püraiñ",
+"q": "sube (tú) / subamos los dos / subamos todos",
+"src": "Tower gusts: two more kinds of question (Dec 16)",
+"show": [
+[
+"English",
+"climb (you) / let's climb, the two of us / let's all climb"
+],
+[
+"note",
+"the kuku's lesson at the foot of the tower (kfRaise), same forms"
+],
+[
+"Línea en docs/review.md",
+"872"
+]
+]
+},
+{
+"id": "r873-20",
+"w": "amuan / amun / amulan",
+"q": "iré / fui / no fui",
+"src": "Tower gusts: two more kinds of question (Dec 16)",
+"show": [
+[
+"English",
+"I will go / I went / I did not go"
+],
+[
+"note",
+"future -a-"
+],
+[
+"Línea en docs/review.md",
+"873"
+]
+]
+},
+{
+"id": "r874-21",
+"w": "küpaan / küpan / küpalan",
+"q": "vendré / vine / no vine",
+"src": "Tower gusts: two more kinds of question (Dec 16)",
+"show": [
+[
+"English",
+"I will come / I came / I did not come"
+],
+[
+"note",
+"future -a-"
+],
+[
+"Línea en docs/review.md",
+"874"
+]
+]
+},
+{
+"id": "r883-22",
+"w": "kutrantu-",
+"q": "enfermarse",
+"src": "Battle core back to Kewün, with damaging roots and teamwork (Dec 17)",
+"show": [
+[
+"English",
+"get sick"
+],
+[
+"note",
+"new root; as an order it damages a little, more each round, and the wekufü hits weaker"
+],
+[
+"Línea en docs/review.md",
+"883"
+]
+]
+},
+{
+"id": "r884-23",
+"w": "Kutrantunge! / kutrantumu / kutrantumün",
+"q": "¡Enférmate! / ¡Enférmense (ustedes dos)! / ¡Enférmense (todos)!",
+"src": "Battle core back to Kewün, with damaging roots and teamwork (Dec 17)",
+"show": [
+[
+"English",
+"Get sick! (one / two / all)"
+],
+[
+"note",
+"Liwen teaches it: «Kutrantunge!»"
+],
+[
+"Línea en docs/review.md",
+"884"
+]
+]
+},
+{
+"id": "r885-24",
+"w": "kutrantukilnge",
+"q": "¡No te enfermes!",
+"src": "Battle core back to Kewün, with damaging roots and teamwork (Dec 17)",
+"show": [
+[
+"English",
+"Don't get sick!"
+],
+[
+"note",
+"with -kil-"
+],
+[
+"Línea en docs/review.md",
+"885"
+]
+]
+},
+{
+"id": "r886-25",
+"w": "kewaiñ, ütrüftuiñ, wirarüiñ, ülkantuiñ, trawüiñ, kintuiñ, awkantuiñ, wüñotrekaiñ",
+"q": "peleemos / tiremos / gritemos / cantemos / juntémonos / busquemos / juguemos / retrocedamos (los tres)",
+"src": "Battle core back to Kewün, with damaging roots and teamwork (Dec 17)",
+"show": [
+[
+"English",
+"let's fight / throw / shout / sing / come together / look / play / step back (the three of us)"
+],
+[
+"note",
+"-iñ when Nawel is in the party"
+],
+[
+"Línea en docs/review.md",
+"886"
+]
+]
+},
+{
+"id": "r889-26",
+"w": "lefyu · kutrantuyu",
+"q": "The damaging roots (lef-, trana-, trafo-, wüñotreka-, kutrantu-) are orders to the wekufü (-nge/-mu/-mün). They are not offered with -yu, since «lefyu» or «kutrantuyu» would mean \"let's run\" / \"let's get sick\". Is that the right call?",
+"src": "Battle core back to Kewün, with damaging roots and teamwork (Dec 17)",
+"show": [
+[
+"Línea en docs/review.md",
+"889"
+]
+]
+},
+{
+"id": "r897-27",
+"w": "Puliwen mew umawtukey ti trewa / Rangiantü mew umawtukey ti trewa",
+"q": "De mañana / al mediodía suele dormir el perro",
+"src": "The time eddy, the loop and the -ke- district (Dec 17)",
+"show": [
+[
+"English",
+"The dog usually sleeps in the morning / at noon"
+],
+[
+"where",
+"the dog's habit (correct answers)"
+],
+[
+"Línea en docs/review.md",
+"897"
+]
+]
+},
+{
+"id": "r898-28",
+"w": "Puliwen mew lefkey ti ofisa / Rangiantü mew lefkey ti ofisa",
+"q": "De mañana / al mediodía suelen salir corriendo las ovejas",
+"src": "The time eddy, the loop and the -ke- district (Dec 17)",
+"show": [
+[
+"English",
+"The sheep usually run off in the morning / at noon"
+],
+[
+"where",
+"the sheep's habit; is singular «ti ofisa ... lefkey» acceptable for a flock, or «ti pu ofisa ... lefkeyngün»?"
+],
+[
+"Línea en docs/review.md",
+"898"
+]
+]
+},
+{
+"id": "r899-29",
+"w": "Puliwen mew umawtukeymi ti trewa · Fewla umawtuley ti trewa",
+"q": "(wrong answers: -ymi «tú»; -le- «ahora»)",
+"src": "The time eddy, the loop and the -ke- district (Dec 17)",
+"show": [
+[
+"English",
+"(wrong: -ymi \"you\"; -le- \"now\")"
+],
+[
+"where",
+"the traps"
+],
+[
+"Línea en docs/review.md",
+"899"
+]
+]
+},
+{
+"id": "r900-30",
+"w": "Amulepe ti antü",
+"q": "que siga el día",
+"src": "The time eddy, the loop and the -ke- district (Dec 17)",
+"show": [
+[
+"English",
+"let the day go on"
+],
+[
+"where",
+"resting at the kütral (built on your «Amulepe ti mawün»)"
+],
+[
+"Línea en docs/review.md",
+"900"
+]
+]
+},
+{
+"id": "r901-31",
+"w": "Amuan · Mülekayan faw · Amutuan",
+"q": "iré · me quedo aquí · me iré",
+"src": "The time eddy, the loop and the -ke- district (Dec 17)",
+"show": [
+[
+"English",
+"I will go · I stay here · I will leave"
+],
+[
+"where",
+"entering and leaving the eddy"
+],
+[
+"Línea en docs/review.md",
+"901"
+]
+]
+},
+{
+"id": "r902-32",
+"w": "Fachantü trawüiñ",
+"q": "hoy nos reunimos",
+"src": "The time eddy, the loop and the -ke- district (Dec 17)",
+"show": [
+[
+"English",
+"today we gather"
+],
+[
+"where",
+"the lonko, stuck in the present"
+],
+[
+"Línea en docs/review.md",
+"902"
+]
+]
+},
+{
+"id": "r903-33",
+"w": "Fachantü trawüaiñ",
+"q": "hoy nos vamos a reunir",
+"src": "The time eddy, the loop and the -ke- district (Dec 17)",
+"show": [
+[
+"English",
+"today we will gather"
+],
+[
+"where",
+"carved on the old count stone (the future, before the day was stolen)"
+],
+[
+"Línea en docs/review.md",
+"903"
+]
+]
+},
+{
+"id": "r904-34",
+"w": "Iyael müley",
+"q": "hay comida",
+"src": "The time eddy, the loop and the -ke- district (Dec 17)",
+"show": [
+[
+"English",
+"there is food"
+],
+[
+"where",
+"the cook"
+],
+[
+"Línea en docs/review.md",
+"904"
+]
+]
+},
+{
+"id": "r906-35",
+"w": "witraley (Kimün -le- on fütra witrakünulelu: «está parado, quieto»)",
+"q": "",
+"src": "The time eddy, the loop and the -ke- district (Dec 17)",
+"show": [
+[
+"where",
+"breaks its frost for good"
+],
+[
+"Línea en docs/review.md",
+"906"
+]
+]
+},
+{
+"id": "r907-36",
+"w": "Kimün habits: Konün antü mew küpakey · Lelfün mew lefkey · Pun mew tripakey · Puliwen mew tripakey / küpakey · Ruka mew tripakey · Aliwen mew nagtukey",
+"q": "",
+"src": "The time eddy, the loop and the -ke- district (Dec 17)",
+"show": [
+[
+"where",
+"one per creature"
+],
+[
+"Línea en docs/review.md",
+"907"
+]
+]
+},
+{
+"id": "r908-37",
+"w": "Ñamlu antü",
+"q": "el día perdido",
+"src": "The time eddy, the loop and the -ke- district (Dec 17)",
+"show": [
+[
+"English",
+"the lost day"
+],
+[
+"where",
+"the carved stone at the eddy's mouth (the heart's name)"
+],
+[
+"Línea en docs/review.md",
+"908"
+]
+]
+},
+{
+"id": "r913-38",
+"w": "Witraley ti waka",
+"q": "Está parado el buey",
+"src": "The time eddy: the -le- district, the river (Dec 17)",
+"show": [
+[
+"English",
+"The ox is standing"
+],
+[
+"where",
+"right while it stands in the ford"
+],
+[
+"Línea en docs/review.md",
+"913"
+]
+]
+},
+{
+"id": "r914-39",
+"w": "Kuduley ti waka",
+"q": "Está echado el buey",
+"src": "The time eddy: the -le- district, the river (Dec 17)",
+"show": [
+[
+"English",
+"The ox is lying down"
+],
+[
+"where",
+"right while it lies on the bank; is kudu- 'lie down' right here, or another root (e.g. for an animal lying)?"
+],
+[
+"Línea en docs/review.md",
+"914"
+]
+]
+},
+{
+"id": "r915-40",
+"w": "Witrakey ti waka · Kuduleymi ti waka",
+"q": "(traps: -ke- habit; -ymi «tú»)",
+"src": "The time eddy: the -le- district, the river (Dec 17)",
+"show": [
+[
+"English",
+"(traps)"
+],
+[
+"Línea en docs/review.md",
+"915"
+]
+]
+},
+{
+"id": "r916-41",
+"w": "Witraley ti antü",
+"q": "El sol está parado",
+"src": "The time eddy: the -le- district, the river (Dec 17)",
+"show": [
+[
+"English",
+"The sun is standing still"
+],
+[
+"where",
+"the carved stone of noon"
+],
+[
+"Línea en docs/review.md",
+"916"
+]
+]
+},
+{
+"id": "r917-42",
+"w": "Rangiantü wekufü!",
+"q": "¡El que sostiene el mediodía!",
+"src": "The time eddy: the -le- district, the river (Dec 17)",
+"show": [
+[
+"where",
+"Antüray, before the Keeper of Noon"
+],
+[
+"Línea en docs/review.md",
+"917"
+]
+]
+},
+{
+"id": "r923-43",
+"w": "Challwaan...",
+"q": "Voy a pescar...",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"I am going fishing..."
+],
+[
+"where",
+"the boatman"
+],
+[
+"Línea en docs/review.md",
+"923"
+]
+]
+},
+{
+"id": "r924-44",
+"w": "Rangiantü mew küpaan / Konün antü mew küpaan",
+"q": "Vendré al mediodía / al atardecer",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"I will come at noon / in the evening"
+],
+[
+"where",
+"the promise to the boatman (right)"
+],
+[
+"Línea en docs/review.md",
+"924"
+]
+]
+},
+{
+"id": "r925-45",
+"w": "Rangiantü mew küpan · Rangiantü mew küpaymi",
+"q": "(traps: -n; -ymi)",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"Línea en docs/review.md",
+"925"
+]
+]
+},
+{
+"id": "r926-46",
+"w": "Amuyu!",
+"q": "¡Vamos, tú y yo!",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"Let's go, you and I!"
+],
+[
+"where",
+"the crossing"
+],
+[
+"Línea en docs/review.md",
+"926"
+]
+]
+},
+{
+"id": "r927-47",
+"w": "Puwwey ti wampo",
+"q": "La canoa ya llegó",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"The canoe has already arrived"
+],
+[
+"where",
+"seals the crossing (-we-); is «puwwey» right?"
+],
+[
+"Línea en docs/review.md",
+"927"
+]
+]
+},
+{
+"id": "r928-48",
+"w": "Küpaymi. Kümey.",
+"q": "Viniste. Qué bueno.",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"You came. Good."
+],
+[
+"where",
+"Papay"
+],
+[
+"Línea en docs/review.md",
+"928"
+]
+]
+},
+{
+"id": "r929-49",
+"w": "Deuma afi tañi antü",
+"q": "Mi día ya terminó",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"My day is already over"
+],
+[
+"where",
+"Papay"
+],
+[
+"Línea en docs/review.md",
+"929"
+]
+]
+},
+{
+"id": "r930-50",
+"w": "Deumawey · Puwwey · Afwey",
+"q": "Ya está hecho · ya llegó · ya se acabó",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"It is already done · has already arrived · is already over"
+],
+[
+"where",
+"Papay teaches -we-"
+],
+[
+"Línea en docs/review.md",
+"930"
+]
+]
+},
+{
+"id": "r931-51",
+"w": "Afwey ti antü",
+"q": "El día ya se acabó",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"The day is already over"
+],
+[
+"where",
+"the -we- battle word"
+],
+[
+"Línea en docs/review.md",
+"931"
+]
+]
+},
+{
+"id": "r932-52",
+"w": "Wüla küpaay",
+"q": "Después vendrá",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"It will come later"
+],
+[
+"where",
+"the carved stone on the island"
+],
+[
+"Línea en docs/review.md",
+"932"
+]
+]
+},
+{
+"id": "r933-53",
+"w": "Kuyfi mew...",
+"q": "Antes...",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"Long ago..."
+],
+[
+"where",
+"Kuse"
+],
+[
+"Línea en docs/review.md",
+"933"
+]
+]
+},
+{
+"id": "r934-54",
+"w": "Mülerkey kiñe rüpü",
+"q": "Dicen que hay un sendero",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"They say there is a path"
+],
+[
+"where",
+"-rke- (right); or «mülerkefuy»?"
+],
+[
+"Línea en docs/review.md",
+"934"
+]
+]
+},
+{
+"id": "r935-55",
+"w": "Müley · Müleay · Mülekey kiñe rüpü",
+"q": "(traps: plain, -a-, -ke-)",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"Línea en docs/review.md",
+"935"
+]
+]
+},
+{
+"id": "r936-56",
+"w": "Deumawey ti rüpü",
+"q": "El sendero ya está hecho",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"The path is already made"
+],
+[
+"where",
+"seals the path (-we-)"
+],
+[
+"Línea en docs/review.md",
+"936"
+]
+]
+},
+{
+"id": "r937-57",
+"w": "Kiñe antü ñamürkey",
+"q": "Dicen que un día se perdió",
+"src": "The time eddy: -a-, -rke-, -we- and Rakikurafe (Dec 17)",
+"show": [
+[
+"English",
+"They say a day was lost"
+],
+[
+"where",
+"the carved stone in the clearing; ñamürkey or ñamrkey?"
+],
+[
+"Línea en docs/review.md",
+"937"
+]
+]
+},
+{
+"id": "r943-58",
+"w": "Fachantü trawüaiñ",
+"q": "Hoy nos vamos a reunir",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"English",
+"Today we will gather"
+],
+[
+"where",
+"the lonko (-a-, right)"
+],
+[
+"Línea en docs/review.md",
+"943"
+]
+]
+},
+{
+"id": "r944-59",
+"w": "Fachantü trawükeiñ · trawüaymi · trawürkeiñ",
+"q": "(traps: -ke-; -aymi; -rke-)",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"Línea en docs/review.md",
+"944"
+]
+]
+},
+{
+"id": "r946-60",
+"w": "Deumaley · Deumakey · Deumaay ti makuñ",
+"q": "(traps: -le-, -ke-, -a-)",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"Línea en docs/review.md",
+"946"
+]
+]
+},
+{
+"id": "r948-61",
+"w": "Konün antü mew küpakey ta che",
+"q": "Al atardecer suele venir la gente",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"English",
+"In the evening people usually come"
+],
+[
+"where",
+"the cook (-ke-, right)"
+],
+[
+"Línea en docs/review.md",
+"948"
+]
+]
+},
+{
+"id": "r949-62",
+"w": "küpay · küparkey ta che · küpaymi",
+"q": "(traps)",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"Línea en docs/review.md",
+"949"
+]
+]
+},
+{
+"id": "r950-63",
+"w": "Kuyfi mew trawürkey ta che",
+"q": "Dicen que antes la gente se reunía",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"English",
+"They say people used to gather"
+],
+[
+"where",
+"Antüray (-rke-, right); trawürkey, or trawürkefuy?"
+],
+[
+"Línea en docs/review.md",
+"950"
+]
+]
+},
+{
+"id": "r951-64",
+"w": "Kuyfi mew trawükey · trawüay · trawüley ta che",
+"q": "(traps)",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"Línea en docs/review.md",
+"951"
+]
+]
+},
+{
+"id": "r952-65",
+"w": "Ñamlu antü",
+"q": "El día perdido",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"English",
+"The lost day"
+],
+[
+"where",
+"the heart's name (from the mouth stone)"
+],
+[
+"Línea en docs/review.md",
+"952"
+]
+]
+},
+{
+"id": "r954-66",
+"w": "Kiñe ramtun",
+"q": "Una pregunta",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"English",
+"One question"
+],
+[
+"where",
+"Antüray"
+],
+[
+"Línea en docs/review.md",
+"954"
+]
+]
+},
+{
+"id": "r955-67",
+"w": "Trawüafuiñ · Amuafun",
+"q": "Nos habríamos reunido · yo habría ido",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"English",
+"We would have gathered · I would have gone"
+],
+[
+"where",
+"Antüray teaches -afu-"
+],
+[
+"Línea en docs/review.md",
+"955"
+]
+]
+},
+{
+"id": "r956-68",
+"w": "Trawüafuiñ",
+"q": "Nos habríamos reunido",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"English",
+"We would have gathered"
+],
+[
+"where",
+"the answer (right); traps: trawüaiñ, trawüiñ, trawürkeiñ"
+],
+[
+"Línea en docs/review.md",
+"956"
+]
+]
+},
+{
+"id": "r959-69",
+"w": "Ülkantukeyu · Amuleiñ taiñ kewael · Amulemu tamu ülkantuael",
+"q": "(traps: -ke- habit; -iñ/taiñ three or more; -mu/tamu an order to two others)",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"where",
+"the amule- choice; are «Amuleiñ taiñ kewael» and «Amulemu tamu ülkantuael» right as forms?"
+],
+[
+"Línea en docs/review.md",
+"959"
+]
+]
+},
+{
+"id": "r960-70",
+"w": "Kura pifilka",
+"q": "Pifilka de piedra",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"English",
+"Stone pifilka"
+],
+[
+"where",
+"the reward that replaces the piwke: the gathering's whistle; in Newen, the blows each wekufü took in the last round land again (2 newen, once per fight). Name it differently if you like: the eight spirits' pifilka already exists"
+],
+[
+"Línea en docs/review.md",
+"960"
+]
+]
+},
+{
+"id": "r961-71",
+"w": "Afwey tañi rakin",
+"q": "Mi cuenta ya terminó",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"English",
+"My counting is already over"
+],
+[
+"where",
+"Antüray's last stone"
+],
+[
+"Línea en docs/review.md",
+"961"
+]
+]
+},
+{
+"id": "r962-72",
+"w": "Kiñe antü yefi ti Ngoymatulfe. Ka pu antü yeafi.",
+"q": "El olvido se llevó un día. Se llevará otros días también.",
+"src": "The time eddy: the heart (Dec 17)",
+"show": [
+[
+"English",
+"The forgetting took a day. It will take other days too."
+],
+[
+"where",
+"the eighth carving; yefi / yeafi?"
+],
+[
+"Línea en docs/review.md",
+"962"
+]
+]
+},
+{
+"id": "r969-73",
+"w": "Amutuaymi (te vas a ir) → Amutulayan",
+"q": "Wewpin de Fütra kürüf",
+"src": "Secret bosses' Weupin, and two fixes (Dec 18)",
+"show": [
+[
+"Dice (it says)",
+"Amutuaymi (te vas a ir)"
+],
+[
+"Respuesta correcta",
+"Amutulayan"
+],
+[
+"Distractores",
+"Amutuan · Amutulayaymi"
+],
+[
+"Línea en docs/review.md",
+"969"
+]
+]
+},
+{
+"id": "r970-74",
+"w": "Pelayaymi (no vas a ver) → Pean",
+"q": "Wewpin de Fütra llüfkeñ",
+"src": "Secret bosses' Weupin, and two fixes (Dec 18)",
+"show": [
+[
+"Dice (it says)",
+"Pelayaymi (no vas a ver)"
+],
+[
+"Respuesta correcta",
+"Pean"
+],
+[
+"Distractores",
+"Pelayan · Peaymi"
+],
+[
+"Línea en docs/review.md",
+"970"
+]
+]
+},
+{
+"id": "r971-75",
+"w": "Kimlaymi (no sabes) → Kimün",
+"q": "Wewpin de Fütra aliwen",
+"src": "Secret bosses' Weupin, and two fixes (Dec 18)",
+"show": [
+[
+"Dice (it says)",
+"Kimlaymi (no sabes)"
+],
+[
+"Respuesta correcta",
+"Kimün"
+],
+[
+"Distractores",
+"Kimlan · Kimi"
+],
+[
+"Línea en docs/review.md",
+"971"
+]
+]
+},
+{
+"id": "r972-76",
+"w": "Umawtuleymi (estás dormido) → Umawtulelan",
+"q": "Wewpin de Fütra kilkil",
+"src": "Secret bosses' Weupin, and two fixes (Dec 18)",
+"show": [
+[
+"Dice (it says)",
+"Umawtuleymi (estás dormido)"
+],
+[
+"Respuesta correcta",
+"Umawtulelan"
+],
+[
+"Distractores",
+"Umawtulen · Umawtulelaymi"
+],
+[
+"Línea en docs/review.md",
+"972"
+]
+]
+},
+{
+"id": "r973-77",
+"w": "Ñamaymi (te vas a perder) → Ñamlayan",
+"q": "Wewpin de Kurü trapial",
+"src": "Secret bosses' Weupin, and two fixes (Dec 18)",
+"show": [
+[
+"Dice (it says)",
+"Ñamaymi (te vas a perder)"
+],
+[
+"Respuesta correcta",
+"Ñamlayan"
+],
+[
+"Distractores",
+"Ñaman · Ñamlayaymi"
+],
+[
+"Línea en docs/review.md",
+"973"
+]
+]
+},
+{
+"id": "r974-78",
+"w": "Kom ifiñ tami dungun (me comí todas tus palabras) → Ilaymi",
+"q": "Wewpin de Fütra koypu",
+"src": "Secret bosses' Weupin, and two fixes (Dec 18)",
+"show": [
+[
+"Dice (it says)",
+"Kom ifiñ tami dungun (me comí todas tus palabras)"
+],
+[
+"Respuesta correcta",
+"Ilaymi"
+],
+[
+"Distractores",
+"Ilan · Imi"
+],
+[
+"Línea en docs/review.md",
+"974"
+]
+]
+},
+{
+"id": "r975-79",
+"w": "Lefkelaymi (no eres rápido) → Lefken",
+"q": "Wewpin de Fütra pinda",
+"src": "Secret bosses' Weupin, and two fixes (Dec 18)",
+"show": [
+[
+"Dice (it says)",
+"Lefkelaymi (no eres rápido)"
+],
+[
+"Respuesta correcta",
+"Lefken"
+],
+[
+"Distractores",
+"Lefkelan · Lefkey"
+],
+[
+"Línea en docs/review.md",
+"975"
+]
+]
+},
+{
+"id": "r976-80",
+"w": "Kom iafiñ tami kachilla (me voy a comer todo tu trigo) → Ilayaymi",
+"q": "Wewpin de Fütra dewü",
+"src": "Secret bosses' Weupin, and two fixes (Dec 18)",
+"show": [
+[
+"Dice (it says)",
+"Kom iafiñ tami kachilla (me voy a comer todo tu trigo)"
+],
+[
+"Respuesta correcta",
+"Ilayaymi"
+],
+[
+"Distractores",
+"Ilayan · Iaymi"
+],
+[
+"Línea en docs/review.md",
+"976"
+]
+]
+},
+{
+"id": "r977-81",
+"w": "Puwlayaymi (no vas a llegar) → Puwan",
+"q": "Wewpin de Fütra mañke",
+"src": "Secret bosses' Weupin, and two fixes (Dec 18)",
+"show": [
+[
+"Dice (it says)",
+"Puwlayaymi (no vas a llegar)"
+],
+[
+"Respuesta correcta",
+"Puwan"
+],
+[
+"Distractores",
+"Puwlayan · Puwaymi"
+],
+[
+"Línea en docs/review.md",
+"977"
+]
+]
+},
+{
+"id": "r978-82",
+"w": "Koylatuymi (mentiste) → Koylatulan",
+"q": "Wewpin de Fütra ngürü",
+"src": "Secret bosses' Weupin, and two fixes (Dec 18)",
+"show": [
+[
+"Dice (it says)",
+"Koylatuymi (mentiste)"
+],
+[
+"Respuesta correcta",
+"Koylatulan"
+],
+[
+"Distractores",
+"Koylatun · Koylatulaymi"
+],
+[
+"Línea en docs/review.md",
+"978"
+]
+]
+},
+{
+"id": "r979-83",
+"w": "Kintulaymi (no buscas) → Kintun",
+"q": "Wewpin de Fütra püdü",
+"src": "Secret bosses' Weupin, and two fixes (Dec 18)",
+"show": [
+[
+"Dice (it says)",
+"Kintulaymi (no buscas)"
+],
+[
+"Respuesta correcta",
+"Kintun"
+],
+[
+"Distractores",
+"Kintulan · Kintuy"
+],
+[
+"Línea en docs/review.md",
+"979"
+]
+]
+},
+{
+"id": "r982-84",
+"w": "Weñefe ngürü! Kintuyu: ellkawi.",
+"q": "The fox: «Weñefe ngürü! Kintuyu: ellkawi.» (was «Kintuyu: se esconde»). ellkawi, or another form for 'it hides'?",
+"src": "Secret bosses' Weupin, and two fixes (Dec 18)",
+"show": [
+[
+"Línea en docs/review.md",
+"982"
+]
+]
+},
+{
+"id": "r992-85",
+"w": "Iñmaaeyu kom tami kachilla",
+"q": "Fütra dewü (the other 'eat' line): «Iñmaaeyu kom tami kachilla» (te voy a comer todo tu trigo) → right Femlayaymi tati · wrong Femlayan tati, Femaymi tati. Is iñmaaeyu the right future of iñmaeyu?",
+"src": "Your corrections to the secret bosses (Dec 18)",
+"show": [
+[
+"Línea en docs/review.md",
+"992"
+]
+]
+},
+{
+"id": "r993-86",
+"w": "ellkawkay · ellkawkey · lew",
+"q": "Fütra püdü: you wrote «ellkawkay»; the habit quiz builds every habit as root + -key (with -keymi as the trap), so it reads «ellkawkey». -kay intended? Also «lew» kept as written (not mew).",
+"src": "Your corrections to the secret bosses (Dec 18)",
+"show": [
+[
+"Línea en docs/review.md",
+"993"
+]
+]
+},
+{
+"id": "r1008-87",
+"w": "Kim mapudungukelan. · Kim mapudungukey.",
+"q": "Wrong options (mine, please check): «Kim mapudungukelan.» (No sé hablar mapudungun) · «Kim mapudungukey.» (Sabe hablar mapudungun)",
+"src": "Dec 18 · Wewpin with Ngoymatulfe in Santiago (ng_ad1-3, ng_wound)",
+"show": [
+[
+"Línea en docs/review.md",
+"1008"
+]
+]
+},
+{
+"id": "r1013-88",
+"w": "Kom ngoymaaymi. · Ngoymalayan. · Ngoymaan. · Ngoymalaymi.",
+"q": "Wewpin (mine, please check): «Kom ngoymaaymi.» (Lo olvidarás todo) → answer «Ngoymalayan.» (No voy a olvidar); wrong: «Ngoymaan.» · «Ngoymalaymi.»",
+"src": "Dec 18 · Kuyfi Mongelechi Wapi, the island creature (secret boss after all 14 secret bosses)",
+"show": [
+[
+"Línea en docs/review.md",
+"1013"
+]
+]
+},
+{
+"id": "r1014-89",
+"w": "Lafken mew umawtukey.",
+"q": "Kimün habit (mine): «Lafken mew umawtukey.» (Suele dormir en el mar), same pattern as the koypu's.",
+"src": "Dec 18 · Kuyfi Mongelechi Wapi, the island creature (secret boss after all 14 secret bosses)",
+"show": [
+[
+"Línea en docs/review.md",
+"1014"
+]
+]
+},
+{
+"id": "r1015-90",
+"w": "Fütrake rew · fütra rewrewngepe · fütra rewrewngey · fütra rewrewngelay",
+"q": "Reward (Brandon): «Fütrake rew» (olas gigantes); in battle «fütra rewrewngepe» (que haya muchas olas grandes). Wrong options (mine): «fütra rewrewngey» · «fütra rewrewngelay».",
+"src": "Dec 18 · Kuyfi Mongelechi Wapi, the island creature (secret boss after all 14 secret bosses)",
+"show": [
+[
+"Línea en docs/review.md",
+"1015"
+]
+]
+},
+{
+"id": "r1028-91",
+"w": "ofisa · ufisa",
+"q": "Check: tañi + pu + noun order; müley with a plural subject (or should it be müleyngün?); «ofisa» is the game's spelling (kuyarc2 has «ufisa»: pick one).",
+"src": "Dec 18: teaching (src/kuyteach.js)",
+"show": [
+[
+"Línea en docs/review.md",
+"1028"
+]
+]
+},
+{
+"id": "r1030-92",
+"w": "Check: kintulen vs kintuleken; kimlafiñ (kim-la-fi-ñ) with an indirect question; pefiñ + f",
+"q": "Check: kintulen vs kintuleken; kimlafiñ (kim-la-fi-ñ) with an indirect question; pefiñ + full object NP word order.",
+"src": "Dec 18: teaching (src/kuyteach.js)",
+"show": [
+[
+"Línea en docs/review.md",
+"1030"
+]
+]
+},
+{
+"id": "r1032-93",
+"w": "fey ta ülkantulu",
+"q": "Check: -lu as \"the one who\" here vs -fe (ngürekafe is the weaver by trade); «fey ta ülkantulu» as an identifying sentence; chuchu (mother's mother) is the intended relation.",
+"src": "Dec 18: teaching (src/kuyteach.js)",
+"show": [
+[
+"Línea en docs/review.md",
+"1032"
+]
+]
+},
+{
+"id": "r1033-94",
+"w": "Lesson narration states: tañi = my, tami = your, ñi = his/her; pu = plural; mew = in/at; -",
+"q": "Lesson narration states: tañi = my, tami = your, ñi = his/her; pu = plural; mew = in/at; -fi- = 3rd person object; -lu = \"the one who\". Please check these summaries are how you want them taught.",
+"src": "Dec 18: teaching (src/kuyteach.js)",
+"show": [
+[
+"Línea en docs/review.md",
+"1033"
+]
+]
+},
+{
+"id": "r1051-99",
+"w": "Nemülwe word lists (ten a lof; all words the game already uses), in src/kuylofs.js NEMW. ⚠",
+"q": "Nemülwe word lists (ten a lof; all words the game already uses), in src/kuylofs.js NEMW. ⚠ please check the glosses:",
+"src": "Dec 19 (3): the lof rukas (Weichawe, Trawün, Nemülwe)",
+"show": [
+[
+"Línea en docs/review.md",
+"1051"
+]
+]
+},
+{
+"id": "r1065-100",
+"w": "Ko müley ruka mew!",
+"q": "hay agua en la ruka",
+"src": "Dec 19 (4)",
+"show": [
+[
+"Contexto",
+"⚠ New drafts in Ketrawe (src/kuyketrawe.js): «Ko müley ruka mew!» (hay agua en la ruka) · «Fotra mew awkantuken!» (suelo jugar en el barro) · «Tañi ketran!» (¡mi siembra!) · «Tañi fün... ko yeñmarkeenew.» (mis semillas... se las llevó el agua; Brandon's form, Dec 20) · «Küla fün.» (tres saquitos de semilla) · «Pewün mew ketran müleay.» (en primavera habrá siembra) · puzzle name «Antü ñi rüpü» (el camino del día) with"
+],
+[
+"Línea en docs/review.md",
+"1065"
+]
+]
+},
+{
+"id": "r1065-101",
+"w": "Fotra mew awkantuken!",
+"q": "suelo jugar en el barro",
+"src": "Dec 19 (4)",
+"show": [
+[
+"Contexto",
+"⚠ New drafts in Ketrawe (src/kuyketrawe.js): «Ko müley ruka mew!» (hay agua en la ruka) · «Fotra mew awkantuken!» (suelo jugar en el barro) · «Tañi ketran!» (¡mi siembra!) · «Tañi fün... ko yeñmarkeenew.» (mis semillas... se las llevó el agua; Brandon's form, Dec 20) · «Küla fün.» (tres saquitos de semilla) · «Pewün mew ketran müleay.» (en primavera habrá siembra) · puzzle name «Antü ñi rüpü» (el camino del día) with"
+],
+[
+"Línea en docs/review.md",
+"1065"
+]
+]
+},
+{
+"id": "r1065-102",
+"w": "Tañi ketran!",
+"q": "¡mi siembra!",
+"src": "Dec 19 (4)",
+"show": [
+[
+"Contexto",
+"⚠ New drafts in Ketrawe (src/kuyketrawe.js): «Ko müley ruka mew!» (hay agua en la ruka) · «Fotra mew awkantuken!» (suelo jugar en el barro) · «Tañi ketran!» (¡mi siembra!) · «Tañi fün... ko yeñmarkeenew.» (mis semillas... se las llevó el agua; Brandon's form, Dec 20) · «Küla fün.» (tres saquitos de semilla) · «Pewün mew ketran müleay.» (en primavera habrá siembra) · puzzle name «Antü ñi rüpü» (el camino del día) with"
+],
+[
+"Línea en docs/review.md",
+"1065"
+]
+]
+},
+{
+"id": "r1065-103",
+"w": "Küla fün.",
+"q": "tres saquitos de semilla",
+"src": "Dec 19 (4)",
+"show": [
+[
+"Contexto",
+"⚠ New drafts in Ketrawe (src/kuyketrawe.js): «Ko müley ruka mew!» (hay agua en la ruka) · «Fotra mew awkantuken!» (suelo jugar en el barro) · «Tañi ketran!» (¡mi siembra!) · «Tañi fün... ko yeñmarkeenew.» (mis semillas... se las llevó el agua; Brandon's form, Dec 20) · «Küla fün.» (tres saquitos de semilla) · «Pewün mew ketran müleay.» (en primavera habrá siembra) · puzzle name «Antü ñi rüpü» (el camino del día) with"
+],
+[
+"Línea en docs/review.md",
+"1065"
+]
+]
+},
+{
+"id": "r1065-104",
+"w": "Pewün mew ketran müleay.",
+"q": "en primavera habrá siembra",
+"src": "Dec 19 (4)",
+"show": [
+[
+"Contexto",
+"⚠ New drafts in Ketrawe (src/kuyketrawe.js): «Ko müley ruka mew!» (hay agua en la ruka) · «Fotra mew awkantuken!» (suelo jugar en el barro) · «Tañi ketran!» (¡mi siembra!) · «Tañi fün... ko yeñmarkeenew.» (mis semillas... se las llevó el agua; Brandon's form, Dec 20) · «Küla fün.» (tres saquitos de semilla) · «Pewün mew ketran müleay.» (en primavera habrá siembra) · puzzle name «Antü ñi rüpü» (el camino del día) with"
+],
+[
+"Línea en docs/review.md",
+"1065"
+]
+]
+},
+{
+"id": "r1065-105",
+"w": "Antü ñi rüpü",
+"q": "el camino del día",
+"src": "Dec 19 (4)",
+"show": [
+[
+"Contexto",
+"⚠ New drafts in Ketrawe (src/kuyketrawe.js): «Ko müley ruka mew!» (hay agua en la ruka) · «Fotra mew awkantuken!» (suelo jugar en el barro) · «Tañi ketran!» (¡mi siembra!) · «Tañi fün... ko yeñmarkeenew.» (mis semillas... se las llevó el agua; Brandon's form, Dec 20) · «Küla fün.» (tres saquitos de semilla) · «Pewün mew ketran müleay.» (en primavera habrá siembra) · puzzle name «Antü ñi rüpü» (el camino del día) with"
+],
+[
+"Línea en docs/review.md",
+"1065"
+]
+]
+},
+{
+"id": "r1065-106",
+"w": "Tralkan",
+"q": "truena y relampaguea",
+"src": "Dec 19 (4)",
+"show": [
+[
+"Contexto",
+"⚠ New drafts in Ketrawe (src/kuyketrawe.js): «Ko müley ruka mew!» (hay agua en la ruka) · «Fotra mew awkantuken!» (suelo jugar en el barro) · «Tañi ketran!» (¡mi siembra!) · «Tañi fün... ko yeñmarkeenew.» (mis semillas... se las llevó el agua; Brandon's form, Dec 20) · «Küla fün.» (tres saquitos de semilla) · «Pewün mew ketran müleay.» (en primavera habrá siembra) · puzzle name «Antü ñi rüpü» (el camino del día) with"
+],
+[
+"Línea en docs/review.md",
+"1065"
+]
+]
+},
+{
+"id": "r1068-107",
+"w": "Fewla, amumeaiñ.",
+"q": "⚠ After each story boss, when Liwen is with you and the next place is elsewhere: «Fewla, amumeaiñ.» (Ahora, vamos para allá.) Reuses amumeaiñ from your earlier ruling.",
+"src": "Dec 21 (Trafkintuwe and \"where next\")",
+"show": [
+[
+"Línea en docs/review.md",
+"1068"
+]
+]
+},
+{
+"id": "r1069-108",
+"w": "Chadi nien.",
+"q": "tengo sal",
+"src": "Dec 21 (Trafkintuwe and \"where next\")",
+"show": [
+[
+"Contexto",
+"⚠ New people in Trafkintuwe (src/kuytrafl.js), lines built on \"X nien\": «Chadi nien.» (tengo sal) · «Kofke nien.» (tengo pan) · «Challwa nien.» (tengo pescado) · the potter: «Küla metawe nien.» (tengo tres cántaros). Greetings: «Mari mari.» / «Mari mari!» · thanks «Chaltu may.» / «Chaltu may!». Speaker labels: Chadife, Domo, Füchakeche, Metawefe, Kuse, Wentru, Pichi wentru, Pichi domo, Trewa."
+],
+[
+"Línea en docs/review.md",
+"1069"
+]
+]
+},
+{
+"id": "r1069-109",
+"w": "Kofke nien.",
+"q": "tengo pan",
+"src": "Dec 21 (Trafkintuwe and \"where next\")",
+"show": [
+[
+"Contexto",
+"⚠ New people in Trafkintuwe (src/kuytrafl.js), lines built on \"X nien\": «Chadi nien.» (tengo sal) · «Kofke nien.» (tengo pan) · «Challwa nien.» (tengo pescado) · the potter: «Küla metawe nien.» (tengo tres cántaros). Greetings: «Mari mari.» / «Mari mari!» · thanks «Chaltu may.» / «Chaltu may!». Speaker labels: Chadife, Domo, Füchakeche, Metawefe, Kuse, Wentru, Pichi wentru, Pichi domo, Trewa."
+],
+[
+"Línea en docs/review.md",
+"1069"
+]
+]
+},
+{
+"id": "r1069-110",
+"w": "Challwa nien.",
+"q": "tengo pescado",
+"src": "Dec 21 (Trafkintuwe and \"where next\")",
+"show": [
+[
+"Contexto",
+"⚠ New people in Trafkintuwe (src/kuytrafl.js), lines built on \"X nien\": «Chadi nien.» (tengo sal) · «Kofke nien.» (tengo pan) · «Challwa nien.» (tengo pescado) · the potter: «Küla metawe nien.» (tengo tres cántaros). Greetings: «Mari mari.» / «Mari mari!» · thanks «Chaltu may.» / «Chaltu may!». Speaker labels: Chadife, Domo, Füchakeche, Metawefe, Kuse, Wentru, Pichi wentru, Pichi domo, Trewa."
+],
+[
+"Línea en docs/review.md",
+"1069"
+]
+]
+},
+{
+"id": "r1069-111",
+"w": "Küla metawe nien.",
+"q": "tengo tres cántaros",
+"src": "Dec 21 (Trafkintuwe and \"where next\")",
+"show": [
+[
+"Contexto",
+"⚠ New people in Trafkintuwe (src/kuytrafl.js), lines built on \"X nien\": «Chadi nien.» (tengo sal) · «Kofke nien.» (tengo pan) · «Challwa nien.» (tengo pescado) · the potter: «Küla metawe nien.» (tengo tres cántaros). Greetings: «Mari mari.» / «Mari mari!» · thanks «Chaltu may.» / «Chaltu may!». Speaker labels: Chadife, Domo, Füchakeche, Metawefe, Kuse, Wentru, Pichi wentru, Pichi domo, Trewa."
+],
+[
+"Línea en docs/review.md",
+"1069"
+]
+]
+},
+{
+"id": "r1070-116",
+"w": "Metawefe ñi ruka",
+"q": "La ruka de la alfarera",
+"src": "Dec 21 (Trafkintuwe and \"where next\")",
+"show": [
+[
+"Contexto",
+"⚠ Ruka names: «Metawefe ñi ruka» · «Lafkenche ñi ruka» · «Pewenche ñi ruka» · «Lonko ñi ruka» · «Chuchu ñi ruka»."
+],
+[
+"Línea en docs/review.md",
+"1070"
+]
+]
+},
+{
+"id": "r1070-117",
+"w": "Lafkenche ñi ruka",
+"q": "La ruka de la familia de la costa",
+"src": "Dec 21 (Trafkintuwe and \"where next\")",
+"show": [
+[
+"Contexto",
+"⚠ Ruka names: «Metawefe ñi ruka» · «Lafkenche ñi ruka» · «Pewenche ñi ruka» · «Lonko ñi ruka» · «Chuchu ñi ruka»."
+],
+[
+"Línea en docs/review.md",
+"1070"
+]
+]
+},
+{
+"id": "r1070-118",
+"w": "Pewenche ñi ruka",
+"q": "La ruka de la familia de la cordillera",
+"src": "Dec 21 (Trafkintuwe and \"where next\")",
+"show": [
+[
+"Contexto",
+"⚠ Ruka names: «Metawefe ñi ruka» · «Lafkenche ñi ruka» · «Pewenche ñi ruka» · «Lonko ñi ruka» · «Chuchu ñi ruka»."
+],
+[
+"Línea en docs/review.md",
+"1070"
+]
+]
+},
+{
+"id": "r1070-119",
+"w": "Lonko ñi ruka",
+"q": "La ruka del lonko",
+"src": "Dec 21 (Trafkintuwe and \"where next\")",
+"show": [
+[
+"Contexto",
+"⚠ Ruka names: «Metawefe ñi ruka» · «Lafkenche ñi ruka» · «Pewenche ñi ruka» · «Lonko ñi ruka» · «Chuchu ñi ruka»."
+],
+[
+"Línea en docs/review.md",
+"1070"
+]
+]
+},
+{
+"id": "r1070-120",
+"w": "Chuchu ñi ruka",
+"q": "La ruka de la abuela",
+"src": "Dec 21 (Trafkintuwe and \"where next\")",
+"show": [
+[
+"Contexto",
+"⚠ Ruka names: «Metawefe ñi ruka» · «Lafkenche ñi ruka» · «Pewenche ñi ruka» · «Lonko ñi ruka» · «Chuchu ñi ruka»."
+],
+[
+"Línea en docs/review.md",
+"1070"
+]
+]
+},
+{
+"id": "r1080-121",
+"w": "⚠ Name: Weñepewmafe (weñe- + pewma + -fe), 'the one who steals dreams'.",
+"q": "⚠ Name: Weñepewmafe (weñe- + pewma + -fe), 'the one who steals dreams'.",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Línea en docs/review.md",
+"1080"
+]
+]
+},
+{
+"id": "r1081-122",
+"w": "Pewmawelan.",
+"q": "ya no sueño",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ The three who no longer dream: «Pewmawelan.» (ya no sueño) · «Chem am pewman?» (¿qué soñé?) · «Pewman!» (¡soñé!)."
+],
+[
+"Línea en docs/review.md",
+"1081"
+]
+]
+},
+{
+"id": "r1081-123",
+"w": "Chem am pewman?",
+"q": "¿qué soñé?",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ The three who no longer dream: «Pewmawelan.» (ya no sueño) · «Chem am pewman?» (¿qué soñé?) · «Pewman!» (¡soñé!)."
+],
+[
+"Línea en docs/review.md",
+"1081"
+]
+]
+},
+{
+"id": "r1081-124",
+"w": "Pewman!",
+"q": "¡soñé!",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ The three who no longer dream: «Pewmawelan.» (ya no sueño) · «Chem am pewman?» (¿qué soñé?) · «Pewman!» (¡soñé!)."
+],
+[
+"Línea en docs/review.md",
+"1081"
+]
+]
+},
+{
+"id": "r1082-125",
+"w": "Kiñe ufisa ülkanturkey.",
+"q": "Dicen que una oveja cantaba.",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ The dreams, told second-hand with -rke-: «Kiñe ufisa ülkanturkey.» · «Ñi kuku akurkey.» / said back to her «Tami kuku akurkey.» · «Kom che trawürkey.» Distractors: ülkantuy, ülkantuay · akuy, akukey · trawüy, trawülay."
+],
+[
+"Línea en docs/review.md",
+"1082"
+]
+]
+},
+{
+"id": "r1082-126",
+"w": "Ñi kuku akurkey.",
+"q": "Dicen que llegó su abuela.",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ The dreams, told second-hand with -rke-: «Kiñe ufisa ülkanturkey.» · «Ñi kuku akurkey.» / said back to her «Tami kuku akurkey.» · «Kom che trawürkey.» Distractors: ülkantuy, ülkantuay · akuy, akukey · trawüy, trawülay."
+],
+[
+"Línea en docs/review.md",
+"1082"
+]
+]
+},
+{
+"id": "r1082-127",
+"w": "Tami kuku akurkey.",
+"q": "",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ The dreams, told second-hand with -rke-: «Kiñe ufisa ülkanturkey.» · «Ñi kuku akurkey.» / said back to her «Tami kuku akurkey.» · «Kom che trawürkey.» Distractors: ülkantuy, ülkantuay · akuy, akukey · trawüy, trawülay."
+],
+[
+"Línea en docs/review.md",
+"1082"
+]
+]
+},
+{
+"id": "r1082-128",
+"w": "Kom che trawürkey.",
+"q": "Dicen que se juntó toda la gente.",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ The dreams, told second-hand with -rke-: «Kiñe ufisa ülkanturkey.» · «Ñi kuku akurkey.» / said back to her «Tami kuku akurkey.» · «Kom che trawürkey.» Distractors: ülkantuy, ülkantuay · akuy, akukey · trawüy, trawülay."
+],
+[
+"Línea en docs/review.md",
+"1082"
+]
+]
+},
+{
+"id": "r1083-129",
+"w": "Kom tami pewma weñeafiñ.",
+"q": "robaré todos tus sueños",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ Its line: «Kom tami pewma weñeafiñ.» (robaré todos tus sueños). Wewpin: «Pewmawelaymi.» → «Petu pewmaken.» (distractors Pewmawelan., Petu pewmakey.). Kimün: «Pun mew küpakey.»"
+],
+[
+"Línea en docs/review.md",
+"1083"
+]
+]
+},
+{
+"id": "r1083-130",
+"w": "Pewmawelaymi.",
+"q": "Ya no sueñas.",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ Its line: «Kom tami pewma weñeafiñ.» (robaré todos tus sueños). Wewpin: «Pewmawelaymi.» → «Petu pewmaken.» (distractors Pewmawelan., Petu pewmakey.). Kimün: «Pun mew küpakey.»"
+],
+[
+"Línea en docs/review.md",
+"1083"
+]
+]
+},
+{
+"id": "r1083-131",
+"w": "Petu pewmaken.",
+"q": "distractors Pewmawelan., Petu pewmakey.",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ Its line: «Kom tami pewma weñeafiñ.» (robaré todos tus sueños). Wewpin: «Pewmawelaymi.» → «Petu pewmaken.» (distractors Pewmawelan., Petu pewmakey.). Kimün: «Pun mew küpakey.»"
+],
+[
+"Línea en docs/review.md",
+"1083"
+]
+]
+},
+{
+"id": "r1083-132",
+"w": "Pun mew küpakey.",
+"q": "",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ Its line: «Kom tami pewma weñeafiñ.» (robaré todos tus sueños). Wewpin: «Pewmawelaymi.» → «Petu pewmaken.» (distractors Pewmawelan., Petu pewmakey.). Kimün: «Pun mew küpakey.»"
+],
+[
+"Línea en docs/review.md",
+"1083"
+]
+]
+},
+{
+"id": "r1084-134",
+"w": "Umawtuaymi?",
+"q": "¿Vas a dormir? Quien roba los sueños todavía te espera.",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ At the kütral: «Kütral mew...» · «Umawtuaymi?» · «Ürkütuan» / «Umawtuan» · in the dream «Nepeaymi?» · «Petu mülean» / «Nepean» · on waking «Nepen.»"
+],
+[
+"Línea en docs/review.md",
+"1084"
+]
+]
+},
+{
+"id": "r1084-135",
+"w": "Ürkütuan",
+"q": "",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ At the kütral: «Kütral mew...» · «Umawtuaymi?» · «Ürkütuan» / «Umawtuan» · in the dream «Nepeaymi?» · «Petu mülean» / «Nepean» · on waking «Nepen.»"
+],
+[
+"Línea en docs/review.md",
+"1084"
+]
+]
+},
+{
+"id": "r1084-136",
+"w": "Umawtuan",
+"q": "",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ At the kütral: «Kütral mew...» · «Umawtuaymi?» · «Ürkütuan» / «Umawtuan» · in the dream «Nepeaymi?» · «Petu mülean» / «Nepean» · on waking «Nepen.»"
+],
+[
+"Línea en docs/review.md",
+"1084"
+]
+]
+},
+{
+"id": "r1084-137",
+"w": "Nepeaymi?",
+"q": "¿Vas a despertar? Lo que devolviste queda devuelto.",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ At the kütral: «Kütral mew...» · «Umawtuaymi?» · «Ürkütuan» / «Umawtuan» · in the dream «Nepeaymi?» · «Petu mülean» / «Nepean» · on waking «Nepen.»"
+],
+[
+"Línea en docs/review.md",
+"1084"
+]
+]
+},
+{
+"id": "r1084-138",
+"w": "Petu mülean",
+"q": "",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ At the kütral: «Kütral mew...» · «Umawtuaymi?» · «Ürkütuan» / «Umawtuan» · in the dream «Nepeaymi?» · «Petu mülean» / «Nepean» · on waking «Nepen.»"
+],
+[
+"Línea en docs/review.md",
+"1084"
+]
+]
+},
+{
+"id": "r1084-139",
+"w": "Nepean",
+"q": "",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ At the kütral: «Kütral mew...» · «Umawtuaymi?» · «Ürkütuan» / «Umawtuan» · in the dream «Nepeaymi?» · «Petu mülean» / «Nepean» · on waking «Nepen.»"
+],
+[
+"Línea en docs/review.md",
+"1084"
+]
+]
+},
+{
+"id": "r1084-140",
+"w": "Nepen.",
+"q": "Desperté.",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Contexto",
+"⚠ At the kütral: «Kütral mew...» · «Umawtuaymi?» · «Ürkütuan» / «Umawtuan» · in the dream «Nepeaymi?» · «Petu mülean» / «Nepean» · on waking «Nepen.»"
+],
+[
+"Línea en docs/review.md",
+"1084"
+]
+]
+},
+{
+"id": "r1085-141",
+"w": "⚠ Place name: Pewma mapu. Labels: Farol, Pichi domo, Domo, Füchakeche.",
+"q": "⚠ Place name: Pewma mapu. Labels: Farol, Pichi domo, Domo, Füchakeche.",
+"src": "Dec 21 (3) Weñepewmafe (src/kuywene.js)",
+"show": [
+[
+"Línea en docs/review.md",
+"1085"
+]
+]
+},
+{
+"id": "r1091-144",
+"w": "Kom ül...",
+"q": "El canto entero...",
+"src": "Dec 22 (the grammar book, carved lessons, conversations: src/kuychillka.js)",
+"show": [
+[
+"Contexto",
+"⚠ Before the end, Nawel: «Kom ül...» · «Ülkantuaiñ?» with the answers «May» / «Petu»."
+],
+[
+"Línea en docs/review.md",
+"1091"
+]
+]
+},
+{
+"id": "r1091-145",
+"w": "Ülkantuaiñ?",
+"q": "",
+"src": "Dec 22 (the grammar book, carved lessons, conversations: src/kuychillka.js)",
+"show": [
+[
+"Contexto",
+"⚠ Before the end, Nawel: «Kom ül...» · «Ülkantuaiñ?» with the answers «May» / «Petu»."
+],
+[
+"Línea en docs/review.md",
+"1091"
+]
+]
+},
+{
+"id": "r1092-148",
+"w": "⚠ Conversations: the app's questions and answers as they are (Chumleymi? Kümelkalen. · Ine",
+"q": "⚠ Conversations: the app's questions and answers as they are (Chumleymi? Kümelkalen. · Iney pingeymi? [name] pingen. · Tunten tripantu nieymi? Mari tripantu nien. · Chem nieymi? Nien kiñe kawellu. · Chew tuwimi? Temuko tuwün. · Tunten trewa nieymi? Epu trewa nien.) and the app's am questions, heard without a gloss.",
+"src": "Dec 22 (the grammar book, carved lessons, conversations: src/kuychillka.js)",
+"show": [
+[
+"Línea en docs/review.md",
+"1092"
+]
+]
+},
+{
+"id": "r1096-149",
+"w": "Decisiones culturales (machi)",
+"q": "the machi asks for a messenger (listen, ask, carry, say); no spirits, trance or ceremony as play; rewe beside her in every lof, also in Trafkintuwe and Ellkachi Mapu; you ask permission before cutting plants; six done = a piwke.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Línea en docs/review.md",
+"1096"
+]
+]
+},
+{
+"id": "r1099-150",
+"w": "Tañi longko / namun / kuwü kutrani.",
+"q": "",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Pukem lof"
+],
+[
+"Línea en docs/review.md",
+"1099"
+]
+]
+},
+{
+"id": "r1099-151",
+"w": "Ñi longko kutrani.",
+"q": "",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Pukem lof"
+],
+[
+"Línea en docs/review.md",
+"1099"
+]
+]
+},
+{
+"id": "r1099-152",
+"w": "Tami longko kutrani.",
+"q": "",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Pukem lof"
+],
+[
+"Nota",
+"tañi is not offered as a wrong answer, since it can also be 'su'"
+],
+[
+"Línea en docs/review.md",
+"1099"
+]
+]
+},
+{
+"id": "r1100-153",
+"w": "Papay: umawtunge. Ngürekafe: küdawkilnge. Kona: trekakilnge.",
+"q": "Papay: duerme. Tejedora: no trabajes. Kona: no camines.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Wente lof"
+],
+[
+"Línea en docs/review.md",
+"1100"
+]
+]
+},
+{
+"id": "r1100-155",
+"w": "Llükakilnge.",
+"q": "No tengas miedo.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Wente lof"
+],
+[
+"Línea en docs/review.md",
+"1100"
+]
+]
+},
+{
+"id": "r1101-156",
+"w": "Küla kallfü rayen, epu chod rayen, kiñe lig rayen.",
+"q": "Tres flores azules, dos flores amarillas, una flor blanca.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Ketrawe"
+],
+[
+"Línea en docs/review.md",
+"1101"
+]
+]
+},
+{
+"id": "r1102-157",
+"w": "Tañi kuwü kutrani. Küdawlan.",
+"q": "Me duele la mano. No trabajo.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Trafkintuwe"
+],
+[
+"Línea en docs/review.md",
+"1102"
+]
+]
+},
+{
+"id": "r1102-158",
+"w": "Tañi pilun kutrani. Umawtulan.",
+"q": "Me duele la oreja. No duermo.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Trafkintuwe"
+],
+[
+"Línea en docs/review.md",
+"1102"
+]
+]
+},
+{
+"id": "r1102-159",
+"w": "Tañi namun kutrani. Trekalan.",
+"q": "Me duele el pie. No camino.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Trafkintuwe"
+],
+[
+"Línea en docs/review.md",
+"1102"
+]
+]
+},
+{
+"id": "r1102-160",
+"w": "Ti domo küdawlay. Ka domo umawtulay. Ti fücha wentru lefkiawi!",
+"q": "Una mujer no trabaja. La otra mujer no duerme. ¡El viejo anda corriendo!",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Trafkintuwe"
+],
+[
+"Línea en docs/review.md",
+"1102"
+]
+]
+},
+{
+"id": "r1103-161",
+"w": "Tañi pütra kutrani.",
+"q": "",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Kachilla mapu"
+],
+[
+"Línea en docs/review.md",
+"1103"
+]
+]
+},
+{
+"id": "r1103-162",
+"w": "Ti chachay pun mew pütuay. Küla antü müten.",
+"q": "El chachay lo tomará de noche. Tres días, nada más.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Kachilla mapu"
+],
+[
+"Línea en docs/review.md",
+"1103"
+]
+]
+},
+{
+"id": "r1103-163",
+"w": "Pun mew pütuaymi / pütuan.",
+"q": "",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Kachilla mapu"
+],
+[
+"Línea en docs/review.md",
+"1103"
+]
+]
+},
+{
+"id": "r1104-164",
+"w": "Tañi laku kutrani.",
+"q": "Mi abuelo está enfermo.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Rimü lof"
+],
+[
+"Línea en docs/review.md",
+"1104"
+]
+]
+},
+{
+"id": "r1104-165",
+"w": "Tañi ñuke umawtulay.",
+"q": "Mi madre no duerme.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Rimü lof"
+],
+[
+"Línea en docs/review.md",
+"1104"
+]
+]
+},
+{
+"id": "r1104-166",
+"w": "Tañi püñeñ trekalay.",
+"q": "Mi hijo no camina.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Rimü lof"
+],
+[
+"Línea en docs/review.md",
+"1104"
+]
+]
+},
+{
+"id": "r1104-167",
+"w": "Kutranürkey.",
+"q": "Está enfermo, me contaron.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Rimü lof"
+],
+[
+"Nota",
+"⚠ -ürke- after n, as in wefürkey"
+],
+[
+"Línea en docs/review.md",
+"1104"
+]
+]
+},
+{
+"id": "r1104-168",
+"w": "Umawtularkey.",
+"q": "No duerme, me contaron.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Rimü lof"
+],
+[
+"Línea en docs/review.md",
+"1104"
+]
+]
+},
+{
+"id": "r1104-169",
+"w": "Trekalarkey.",
+"q": "No camina, me contaron.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Rimü lof"
+],
+[
+"Línea en docs/review.md",
+"1104"
+]
+]
+},
+{
+"id": "r1105-170",
+"w": "Kümelkaleafun.",
+"q": "",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Ellkachi Mapu"
+],
+[
+"Línea en docs/review.md",
+"1105"
+]
+]
+},
+{
+"id": "r1106-171",
+"w": "Kümelkaleymi? Kümelkalen.",
+"q": "¿Estás bien? Estoy bien.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Lof of today"
+],
+[
+"Línea en docs/review.md",
+"1106"
+]
+]
+},
+{
+"id": "r1106-172",
+"w": "Kümelkaley.",
+"q": "Está bien.",
+"src": "Dec 22: machi (src/kuymachi.js)",
+"show": [
+[
+"Lof",
+"Lof of today"
+],
+[
+"Línea en docs/review.md",
+"1106"
+]
+]
+},
+{
+"id": "r1039-x",
+"src": "Dec 19 (victory line)",
+"show": [
+[
+"Contexto",
+"Tus formas: Wewfimi (solo), Wewfimu (con Liwen). La de tres es mía."
+]
+],
+"w": "Wewfimün pu wekufü!",
+"q": "¡Vencimos a los wekufü! (tres: con Liwen y Nawel)"
+}
+]

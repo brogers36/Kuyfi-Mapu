@@ -37,7 +37,7 @@ const KY_FIRE=['ayling','kutral','trufkenw','trufken','lupumfe'],KY_COLD=['pire'
 const KY_WX={mawun:{m:'mawün',f:['mawünpe','mawüny','mawünlay'],k:'mawun',es:'que llueva: tu newen sube cada turno; el fuego pega menos',en:'let it rain: your newen rises each turn; fire hits softer'},
   pire:{m:'pire',f:['pirepe','pirey','pirelay'],k:'pire',es:'que nieve: los wekufü a veces no actúan; los del frío pegan más',en:'let it snow: the wekufü sometimes do not act; the cold ones hit harder'},
   kuruftu:{m:'kürüftu',f:['kürüftupe','kürüftuy','kürüftulay'],k:'kuruf',es:'que sople el viento: se ve lo escondido; se acaba la guardia',en:'let the wind blow: the hidden shows; guards drop'},
-  antu:{m:'antü',f:['antüpe','antüngey','antülay'],k:'antu',es:'que salga el sol: se va la escarcha y el silencio; el agua se seca',en:'let the sun shine: frost and silence go; water dries'},
+  antu:{m:'antü',f:['antüpe','antüngey','antüngelay'],k:'antu',es:'que salga el sol: se va la escarcha y el silencio; el agua se seca',en:'let the sun shine: frost and silence go; water dries'},
   mawunkil:{m:'mawünkil',f:['mawünkilpe','mawünlay','mawünpe'],k:'nomawun',es:'que no llueva: se acaba el clima y no sube ninguna crecida',en:'let it not rain: the weather ends and no flood can rise'},
   amule:{m:'amule',f:['amulepe','amuley','amulay'],k:'amule',es:'que siga: el clima de ahora dura tres turnos más',en:'may it go on: the weather now lasts three more turns'}};
 const KY_WXNAME={mawun:['lluvia','rain'],pire:['nieve','snow'],kuruf:['viento','wind'],antu:['sol','sun'],nomawun:['sin lluvia','no rain']};
@@ -149,7 +149,7 @@ function kvMudEye(n,line){return()=>{const F=S.flags,k='kv_mud_'+n;if(!F[k]){F[k
   say([L('Fotra',line[0],line[1],line[2]),N(F.kv_mud3?'Es el tercer ojo de barro. En el monte mojado, en el pozo de barro, algo grande se da vuelta.':'Un ojo de barro, '+F.kv_mudn+' de 3. Parpadea y se cierra.',F.kv_mud3?'It is the third mud eye. In the wet forest, in the mud pit, something large turns over.':'A mud eye, '+F.kv_mudn+' of 3. It blinks and closes.')])}}
 STONES.pe={intro:[L('Kura','Kiñe wirintungechi kura pi: «Chem pipe ti mapu?»','Una piedra tallada pregunta: «¿Qué pide la tierra?»','A carved stone asks: "What does the land ask for?"'),
     N('-pe pide que algo pase, a alguien que no eres tú ni yo: mawünpe «que llueva», kürüftupe «que sople el viento».','-pe asks that something happen, of someone who is not you or me: mawünpe "let it rain", kürüftupe "let the wind blow".')],
-  qs:[{q:N('Para la siembra: «¡que salga el sol!»','For the sowing: "let the sun shine!"'),o:['antüpe','antüngey','antülay'],a:'antüpe'},
+  qs:[{q:N('Para la siembra: «¡que salga el sol!»','For the sowing: "let the sun shine!"'),o:['antüpe','antüngey','antüngelay'],a:'antüpe'},
       {q:N('Que Liwen cante: «Liwen ülkantu___»','Let Liwen sing: "Liwen ülkantu___"'),o:['ülkantupe','ülkantuayu','ülkantuy'],a:'ülkantupe'},
       {q:N('Que no venga la crecida: «küpa___»','Let the flood not come: "küpa___"'),o:['küpakilpe','küpalay','küpape'],a:'küpakilpe'}]};
 const KYK9={q:L('Konew','Wenu mew küpakey, mapu mew ñamkey. Pewün mew fentren küpakey. Chem am ta tatey?','Suele venir del cielo y perderse en la tierra. En primavera viene mucha. ¿Qué será?','It usually comes from the sky and is lost in the earth. In spring much of it comes. What could it be?'),

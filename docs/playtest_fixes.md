@@ -390,3 +390,14 @@ Brandon: "all party members should have turns which the player can control. Each
 - Dec 22 (2): Brandon's sheets of the Kimeltuchefe and her book are in (tools/kuyfi_kimeltuchefe.py): four battle poses, the book in Santiago, the leaf on the map. She also walks behind Liwen on the map; standing still she holds the book, and talking to her opens the lessons. Her niece holds the trawün.
 - Dec 22 (3): a machi beside her rewe in every lof (six of the past, Ellkachi Mapu, the lof of today), each with a language quest of her own; afterwards she heals (src/kuymachi.js). Not in Kallfüray's lof (kz_lof), which is a memory that plays once.
 - Dec 22 (4): the eight machi look different (cloth, headband and hair dyed from the same sheet: KMQ_DYE); prompts for three with a sheet of their own in docs/Kuyfi_Mapu_machi_Gemini.docx (a file ow_machi_<name>.png takes over by itself after tools/kuyfi_ow.py).
+
+## Dec 23 (the whole story in order, the boss ladder, the last defeats)
+- tools/story.js plays the main story following only the guide and the gold arrows (dialogue read at once, wrong answers remembered, fights won at once, cave puzzles skipped: cvmech.js covers those). Found and fixed:
+  - South of Pire lelfün: from Walüng on, no gold path and the wrong name on the exit (Ketrawe) for the way to Kachilla mapu and Rimü lof. And the 17 maps of Pewün could no longer be walked to. The road now forks: you choose among the lands you have reached, your main task first (src/kuysouth.js).
+  - Rimü I: the spider's thread (kr_lof 8,11), which must be read to open the hole, had no arrow, and the guide already sent you to the hole.
+  - Liwen in the snow: her arrow went out before the scene was over (lost or left fight), with the way out still shut.
+  - Today's lof between the first fog and Santiago: a game closed there came back with the scene gone and no way on. The scene starts again.
+- Bosses (KY_LAD, src/kuybosslv.js), measured with tools/bal.js in the real battle code, player right 85 % of the time. Lowest point of your newen in the fight, on average, before → after: Ifünche 71 → 61 %, Trufken 71 → 59, Mangiñ 72 → 46, Koylatufe 78 → 47, Lüpümfe 70 → 41, Fitruñ 76 → 44, Fütra llalliñ 81 → 22-41, Weda Awkiñ 86 → 25-45. The last three were then eased a little (blows 1.4). Late secret bosses, the eddy's and the first fog's forms go up too; Fütra trangli, Fütra tromu and Fütra kürüf hit less. With the Kimeltuchefe every boss has 20 % more newen and 10 % harder blows.
+- Defeats for every boss that had none (src/kuydefeats.js): Fütra koypu, dewü, mañke, ngürü, püdü; Fiura, Fütra trewa, Ngürüfe; the Keeper of Noon, Rakikurafe, Ñamlu antü.
+- 159 new cards in the Coding hub (kuyfi-review), from tools/review_hub.py.
+- Prompts for the eight things you push: docs/Kuyfi_Mapu_push_stones_Gemini.docx.

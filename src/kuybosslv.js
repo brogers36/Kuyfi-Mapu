@@ -22,3 +22,19 @@ const KY_BLV={fiura:7,ftrewa:7,ngurufe:8,ifunche:9,ftrangli:10,trufken:11,ftromu
 function kyBossUp(t){if(!S||S.hm||KY_BLV[t]==null||!(S.flags&&S.flags.ky_open))return 0;return Math.max(0,Math.min(12,(S.lvl||1)-KY_BLV[t]))}
 {const _mk=mkEnemy;mkEnemy=function(t){const e=_mk.apply(this,arguments),d=kyBossUp(t);
   if(d){e.hp=e.max=Math.max(1,Math.round(e.max*(1+.06*d)));e.am=+((e.am||1)*(1+.04*d)).toFixed(3);e.kyUp=d}return e}}
+/* ============================================================
+   Dec 22 (Brandon: do steps 1 to 4 · 2: rebalance the bosses). The fights were played out in the real battle code, with no cheats, by a player
+   who answers right 85 times in 100 (and by one who gets 60): tools/bal.js. Measured with the ladder above, nobody was ever below two thirds
+   of their newen, the Spider left you at 90 % and the Echo was over in six rounds: on paper the bosses rose, in play they did not, because what
+   you learn (roots, Liwen, Nawel, the songs) grows faster. KY_LAD is a second factor, [newen, blow], set from what was measured, so that each
+   cave boss leaves you a little lower than the one before. The late secret bosses, the eddy's and the first fog's forms were as easy, and go
+   up too; the two first secret ones, which were lost most of the time, hit a little less.
+   With the Kimeltuchefe in the party (kq_book_done) every boss has 20 % more newen and hits 10 % harder: she takes a turn of her own, and the
+   fight should not be shorter for having found her book, only fuller. Losing still softens a story boss (kyLossK).
+   ============================================================ */
+const KY_LAD={ifunche:[1.05,1.3],trufken:[1.1,1.2],mangin:[1.25,1.1],koylatufe:[1.1,1.35],lupumfe:[1.65,1],fitrun:[1.05,1.4],fllallin:[1.75,1.4],awkin:[1.85,1.4],
+  ftrangli:[.9,.85],ftromu:[.8,.9],fkuruf:[.9,.9],fpinda:[1.3,1.6],fdewu:[1.3,1.15],fllufken:[1.25,1.2],faliwen:[1.8,1.6],fnguru:[1.85,1.8],fpudu:[1.75,1.8],ktrapial:[1.9,1.7],
+  ngurufe:[.85,1],ed_noon:[2.2,2.2],ed_counter:[2.1,2],ed_heart0:[1.3,1.7],ed_heart1:[1.3,1.7],ed_heart2:[1.3,1.7],nf_walk:[1.3,1.7],nf_fly:[1.3,1.7],nf_veil:[1.3,1.7]};
+{const _mk=mkEnemy;mkEnemy=function(t){const e=_mk.apply(this,arguments);if(!S||S.hm||!(S.flags&&S.flags.ky_open)||!(KY_LAD[t]||KY_BLV[t]!=null))return e;
+  const L=KY_LAD[t]||[1,1],k=S.flags.kq_book_done?[1.2,1.1]:[1,1];
+  e.hp=e.max=Math.max(1,Math.round(e.max*L[0]*k[0]));e.am=+((e.am||1)*L[1]*k[1]).toFixed(3);return e}}

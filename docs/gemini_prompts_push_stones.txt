@@ -1,0 +1,35 @@
+Kuyfi Mapu · Things you push · prompts for Gemini
+
+======================================================================
+1 · The four stones · push_stones_1.png
+Draw four different heavy stone blocks for a 16-bit role-playing game. Each one is pushed along the floor by the player.
+
+LAYOUT: ONE image, 1024 x 1024 pixels, 2 columns x 2 rows of equal cells. One object centred in each cell, all four at the SAME scale. Each object fills a SQUARE of about 360 x 360 pixels: as wide as it is tall, because in the game it takes up exactly one square of the floor.
+
+Top left, THE MOUNTAIN STONE: a rough squared boulder of light grey-brown granite with rounded corners, a flat top, two or three broad chips on the front, a little yellow-green lichen on one corner. Outdoors, on pale dry earth (IMAGE 2).
+Top right, THE ICE-CAVE STONE: a squared block of cold blue-grey stone, a thin crust of white frost along the top edges and three short icicles hanging from the front edge. For the grey stone floor of IMAGE 3; lighter than that floor so it stands out.
+Bottom left, THE ASH STONE: a squared block of dark charcoal-grey stone, its top covered with a soft layer of pale ash that spills a little over the front edge, one crack across the front. For the brown ashy floor of IMAGE 4.
+Bottom right, THE FIRED STONE: a squared block of dark, almost black burnt stone with a few thin glowing orange cracks on the front, reddish on its edges. For the orange clay floor of IMAGE 5; clearly darker than that floor.
+
+VIEW: the high three-quarter view of 16-bit role-playing games, looking down at the object from the front (IMAGE 2 and IMAGE 3 show the game's view). You see its TOP and, below it, its FRONT face. The sides are straight up and down, never turned at an angle, never isometric. It sits flat on the ground and looks heavy, but a person could push it.
+
+STYLE: match the floors, doors and chests in the attached pictures: detailed 16-bit SNES pixel art, crisp hard pixels, a dark one-pixel outline, three or four tones per colour, lit from the upper left. No blur, no gradients, no photo texture. It must still read clearly when it is reduced to 48 x 48 pixels: big simple shapes, few small details.
+
+RULES: a flat, solid pure magenta (#FF00FF) background edge to edge and nothing else: no ground, no cast shadow, no text, no numbers, no frame, no lines between the cells. At least 40 px of magenta around every object. No magenta, pink or purple in the objects. No faces, letters, symbols or carved figures on them. IMAGE 1 is the old plain block that these replace: copy only its size on the floor, not its look.
+
+======================================================================
+2 · The worn stone, the two logs and the sack · push_stones_2.png
+Draw four different heavy objects for a 16-bit role-playing game. Each one is pushed along the floor by the player.
+
+LAYOUT: ONE image, 1024 x 1024 pixels, 2 columns x 2 rows of equal cells. One object centred in each cell, all four at the SAME scale. Each object fills a SQUARE of about 360 x 360 pixels: as wide as it is tall, because in the game it takes up exactly one square of the floor.
+
+Top left, THE WORN STONE: a squared block of pale grey stone, very old, its corners worn round and its surface rubbed smooth and blank, as if something had been wiped off it; one shallow hollow in the front. For the misty floor of IMAGE 2; the game lays its own mist over it, so draw it in plain light grey, not in blue or violet.
+Top right, THE FOREST LOG: a short, very thick section of tree trunk standing upright, about as wide as it is tall. The top shows the cut wood with its rings in warm light brown; the front shows dark brown bark with a patch of green moss.
+Bottom left, THE GNAWED LOG: a short, very thick section of willow trunk standing upright, about as wide as it is tall, stripped of most of its bark by a coypu: pale yellow wood with many short parallel tooth marks, a gnawed notch in the middle of the front, a strip of wet dark bark left on one side, a little mud at the bottom. For the green floor of IMAGE 3. It must not look like the forest log.
+Bottom right, THE SACK OF WHEAT: one big, full, square-looking sack of coarse undyed wool cloth, in cream and light brown, tied at the top with a brown cord, a few golden grains showing at the mouth. No writing or stamps on it. For the dark brown floor of IMAGE 4.
+
+VIEW: the high three-quarter view of 16-bit role-playing games, looking down at the object from the front (IMAGE 2 and IMAGE 3 show the game's view). You see its TOP and, below it, its FRONT face. The sides are straight up and down, never turned at an angle, never isometric. It sits flat on the ground and looks heavy, but a person could push it.
+
+STYLE: match the floors, doors and chests in the attached pictures: detailed 16-bit SNES pixel art, crisp hard pixels, a dark one-pixel outline, three or four tones per colour, lit from the upper left. No blur, no gradients, no photo texture. It must still read clearly when it is reduced to 48 x 48 pixels: big simple shapes, few small details.
+
+RULES: a flat, solid pure magenta (#FF00FF) background edge to edge and nothing else: no ground, no cast shadow, no text, no numbers, no frame, no lines between the cells. At least 40 px of magenta around every object. No magenta, pink or purple in the objects. No faces, letters, symbols or carved figures on them. IMAGE 1 is the old plain block that these replace: copy only its size on the floor, not its look.
