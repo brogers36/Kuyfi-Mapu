@@ -15,23 +15,24 @@
    - Against repetition: the big wekufü get used to a root counting EVERY member's uses (src/kuyfixes.js kyfRepNote, changed here).
    ============================================================ */
 const KT_ROOTS={pt:['amutu','kutrantu'],nw:['trana','trafo']};
-const ktMembers=()=>{const m=['hero'];if(KY_PARTY())m.push('pt');if(typeof kyNw==='function'&&kyNw())m.push('nw');return m};
+const ktMembers=()=>{const m=['hero'];if(KY_PARTY())m.push('pt');if(typeof kyNw==='function'&&kyNw())m.push('nw');if(typeof kyKm==='function'&&kyKm())m.push('km');return m};
 const ktOn=()=>!!(B&&typeof kcOn==='function'&&kcOn()&&!B.o.kytut&&KY_PARTY());
 function ktState(){if(!B.kt)B.kt={d:{},cur:'hero'};return B.kt}
 
 /* the turn engine: every time a member's action ends (enemyPhase), the next member who has not acted gets the menu */
 {const _ep=enemyPhase;enemyPhase=function(){
   if(!ktOn()||B.koF!=null)return _ep.apply(this,arguments);
-  const T=ktState();T.d[T.cur]=1;if(B.ptUsed)T.d.pt=1;if(B.nwUsed)T.d.nw=1;
+  const T=ktState();T.d[T.cur]=1;if(B.ptUsed)T.d.pt=1;if(B.nwUsed)T.d.nw=1;if(B.actor==='km')T.d.km=1;
   if(!aliveE().some(e=>e.hp>0)||S.hp<=0){B.actor=null;return _ep.apply(this,arguments)}
   const next=ktMembers().find(m=>!T.d[m]);
   if(next==='pt'){if(B.kyFrozen>0){T.d.pt=1;T.cur='pt';const nm=B.pt.name;return say([N(nm+' tirita: la escarcha no la deja moverse.',nm+' shivers: the frost will not let her move.')],enemyPhase)}
     T.cur='pt';B.actor='pt';return kyLiwenMenu()}
   if(next==='nw'){T.cur='nw';B.actor='nw';return kyNawelMenu()}
+  if(next==='km'){T.cur='km';B.actor='km';return kyKmMenu()}   /* Dec 22: the Kimeltuchefe (src/kuychillka.js) */
   B.actor=null;B.ptActed=1;B.nwActed=1;return _ep.apply(this,arguments)}}
 {const _post=kyEnemyPost;kyEnemyPost=function(){if(B){B.kt={d:{},cur:'hero'};B.actor=null}return _post.apply(this,arguments)}}
 /* the hero's menu is the hero's turn; "back" from a shared screen returns to whoever is choosing */
-{const _kt=kcTop;kcTop=function(){if(ktOn()){if(B.actor==='pt')return kyLiwenMenu();if(B.actor==='nw')return kyNawelMenu();ktState().cur='hero'}return _kt.apply(this,arguments)}}
+{const _kt=kcTop;kcTop=function(){if(ktOn()){if(B.actor==='pt')return kyLiwenMenu();if(B.actor==='nw')return kyNawelMenu();if(B.actor==='km')return kyKmMenu();ktState().cur='hero'}return _kt.apply(this,arguments)}}
 /* Liwen doing what the hero asks (-nge: she throws, she sings) is her turn too */
 {const _t=kmThrow;kmThrow=function(){if(B)B.ptUsed=1;return _t.apply(this,arguments)}}
 {const _s=kmSing;kmSing=function(){if(B)B.ptUsed=1;return _s.apply(this,arguments)}}
@@ -109,6 +110,7 @@ function ktKukuMenu(){const en=S.gloss==='en';B.actor='pt';B.turnOf='pt';B.curso
   else{ls.push(N('Tú: «Dungun» con todas las raíces (★ las que dañan) y -kil-, «Trawün», «Newen» (Wiño, Kürüf, Lawentun), «Wewpin», «Chemkün», «Lef».','You: «Dungun» with every root (★ the ones that hurt) and -kil-, «Trawün», «Newen» (Wiño, Kürüf, Lawentun), «Wewpin», «Chemkün», «Lef».'));
     ls.push(N(pt+': «Ütrüftun» (su piedra, el doble a los que vuelan), «Dungun» con amutu- y kutrantu-, «Ülkantun» (su canto, cura), «-pe · Mütrümün» (los llamados: el clima), «Kimün» (-ke-, -le-).',pt+': «Ütrüftun» (her stone, double on those that fly), «Dungun» with amutu- and kutrantu-, «Ülkantun» (her song, heals), «-pe · Mütrümün» (the calls: the weather), «Kimün» (-ke-, -le-).'))}
   if(nw)ls.push(N('Nawel: «Pengenge» (el doble a los que se esconden, y los saca), «Dungun» con trana- y trafo-, «-a- · Femayu» (una promesa).','Nawel: «Pengenge» (double on those that hide, and brings them out), «Dungun» with trana- and trafo-, «-a- · Femayu» (a promise).'));
+  if(typeof kyKm==='function'&&kyKm())ls.push(kyKmHelp());
   ls.push(N('Todos pueden usar «Chemkün». El newen es de todos.','Everyone can use «Chemkün». The newen belongs to all of you.'),
     N('Los wekufü grandes se acostumbran: la misma raíz tres veces seguidas, la diga quien la diga, les duele menos. Cambien de palabra.','The big wekufü get used to it: the same root three times running, whoever says it, hurts them less. Change words.'));
   say(ls,back)}}

@@ -29,7 +29,7 @@ const KYA_PAL={
   future:{'.':'#34344a',',':'#3e3e58','"':'#3a3a52','=':'#5a5a7c','_':'#2c2c3e','%':'#16161f',T:'#1c3e44','~':'#1c3a6a','#':'#4a3a6e',R:'#4a4a5e',W:'#6a5a9a'}};
 const KYA_CH={'.':'.',',':',','"':'"','=':'=','_':'_','%':'%','T':'T','F':'T','Y':'T','I':'T','~':'~','v':'~','#':'#','h':'#','R':'R','W':'W','b':'.','f':'='};
 const KYA_MINI={};
-function kyaOut(id){const m=MAPS[id];return !!(m&&m.rows&&!m.dungeon&&!m.indoor&&!(m.w<=14&&m.h<=9))}
+function kyaOut(id){const m=MAPS[id];return !!(id!=='wn_pewma'&&m&&m.rows&&!m.dungeon&&!m.indoor&&!(m.w<=14&&m.h<=9))}
 function kyaMini(id){if(KYA_MINI[id])return KYA_MINI[id];const m=MAPS[id],P=KYA_PAL[m.region]||KYA_PAL.kpres,[cv,c]=mk(m.w,m.h),im=c.createImageData(m.w,m.h),d=im.data;
   const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
   for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){const ch=m.rows[y][x],k=KYA_CH[ch]||(m.floor===','?',':'.'),col=hex(P[k]||P['.']),i=(y*m.w+x)*4,n=((x*7+y*13)%5)-2;
@@ -40,7 +40,7 @@ const KYA_LAY={};
 function kyaLayout(e){const key=e.lay.join('+');if(KYA_LAY[key])return KYA_LAY[key];
   const ids=Object.keys(MAPS).filter(k=>kyaOut(k)&&e.lay.includes(MAPS[k].region));
   const D={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]},adj={};for(const k of ids)adj[k]=[];
-  for(const k of ids){const ed=MAPS[k].edges||{};for(const d in ed){const to=ed[d]&&ed[d].to;if(!to||!adj[to])continue;
+  for(const k of ids){const ed=MAPS[k].edges||{};for(const d in ed){const to=ed[d]&&ed[d].to;if(!to||!adj[to]||ed[d].krd)continue;   /* the shortcuts (krd) do not move the lands: they are drawn as roads */
     adj[k].push([to,D[d][0],D[d][1]]);adj[to].push([k,-D[d][0],-D[d][1]])}}
   const pos={},used={},place=(k,x,y)=>{let best=null;for(let r=0;r<6&&!best;r++)for(let dy=-r;dy<=r&&!best;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;if(!used[(x+dx)+','+(y+dy)]){best=[x+dx,y+dy];break}}
     pos[k]=best;used[best[0]+','+best[1]]=k};
@@ -65,6 +65,11 @@ function openAtlas(back){const en=S.gloss==='en';
   const here=kyaHome(CUR),hereEra=kyaEraOf(CUR);
   const gold=typeof guideTarget==='function'?(()=>{try{return guideTarget()}catch(e){return null}})():null,purple=typeof kyOptTarget==='function'?(()=>{try{return kyOptTarget()}catch(e){return null}})():null;
   const goldH=gold&&kyaHome(gold.map),purH=purple&&kyaHome(purple.map),goldE=gold?kyaEraOf(gold.map):-1,purE=purple?kyaEraOf(purple.map):-1;
+  /* Dec 22: every open side task (◆) and every road or door still closed, in the places already seen (src/kuyroads.js) */
+  let tasks=[];try{if(typeof kyaTasks==='function')tasks=kyaTasks()}catch(e){}const tk={},lk={};for(const x of tasks)(tk[x.map]=tk[x.map]||[]).push(x);
+  for(const k in MAPS)if(kyaOut(k))try{const l=typeof kyaLocks==='function'?kyaLocks(k):[];if(l.length)lk[k]=l}catch(e){}
+  const taskEra=new Set(tasks.map(x=>kyaEraOf(x.map)));
+  const gate=(x,y)=>{g.fillStyle='#1a1008';g.fillRect(x-3,y-3,6,6);g.fillStyle='#ff9a5a';g.fillRect(x-2,y-2,1,4);g.fillRect(x,y-2,1,4);g.fillRect(x+1,y-2,1,4);g.fillRect(x-2,y-1,4,1)};
   const eraSeen=KYA_ERAS.map(e=>Object.keys(MAPS).some(k=>kyaOut(k)&&e.reg.includes(MAPS[k].region)&&(k===CUR||!!(S.flags||{})['vm:'+k]))||(!(S.flags||{})._vm&&e.id==='fewla'));
   if(hereEra>=1&&hereEra<=4)for(let i=1;i<hereEra;i++)eraSeen[i]=true;   // the seasons already lived through
   if(hereEra>=0)eraSeen[hereEra]=true;
@@ -72,9 +77,11 @@ function openAtlas(back){const en=S.gloss==='en';
   const TL={y:196,x0:12,x1:KYA_W-12},stopX=i=>TL.x0+i*(TL.x1-TL.x0)/(KYA_ERAS.length-1);
   const show=()=>{const e=KYA_ERAS[sel];info.innerHTML='<b></b><i></i><div></div>';
     if(pick&&MAPS[pick]){const m=MAPS[pick];info.querySelector('b').textContent=m.name+(pick===here?(en?'  · you are here':'  · estás aquí'):'');info.querySelector('i').textContent=m.g?(en?m.g.en:m.g.es):'';
-      info.querySelector('div').textContent=pick===goldH&&gold?'★ '+(en?gold.en:gold.es):pick===purH&&purple?'◆ '+(en?purple.en:purple.es):''}
+      info.querySelector('div').textContent=[pick===goldH&&gold?'★ '+(en?gold.en:gold.es):''].concat((tk[pick]||[]).map(x=>'◆ '+(en?x.en:x.es)),(lk[pick]||[]).map(x=>'▦ '+(en?x.en:x.es))).filter(Boolean).join('  ')}
     else{info.querySelector('b').textContent=eraSeen[sel]?e.m:'?';info.querySelector('i').textContent=eraSeen[sel]?(en?e.en:e.es):(en?'A time you have not reached yet.':'Un tiempo al que todavía no llegas.');
-      info.querySelector('div').textContent=goldE===sel&&gold?'★ '+gold.q+' · '+(en?gold.en:gold.es):goldE>=0&&gold?'★ '+(en?'Your task is in ':'Tu tarea está en ')+KYA_ERAS[goldE].m+'.':''}};
+      info.querySelector('div').textContent=goldE===sel&&gold?'★ '+gold.q+' · '+(en?gold.en:gold.es):goldE>=0&&gold?'★ '+(en?'Your task is in ':'Tu tarea está en ')+KYA_ERAS[goldE].m+'.':'';
+      if(tasks.length&&eraSeen[sel]){const cn={};for(const x of tasks)if(kyaEraOf(x.map)===sel)cn[x.map]=(cn[x.map]||0)+1;const ks=Object.keys(cn);
+        info.querySelector('div').textContent+=(ks.length?'  ◆ '+(en?'Side tasks: ':'Tareas opcionales: ')+ks.map(k=>MAPS[k].name+(cn[k]>1?' ('+cn[k]+')':'')).join(', ')+'.':'')+'  '+(en?'▦ closed road or door. Tap a place to read more.':'▦ camino o puerta cerrada. Toca un lugar para leer más.')}}};
   const draw=()=>{if(!on)return;t++;const e=KYA_ERAS[sel];
     // parchment of the era
     const bgc={kz:'#26303e',pukem:'#24303e',pewun:'#1e2e22',walung:'#2e2a1a',rimu:'#2e2216',eddy:'#221a34',fewla:'#1c2a22',future:'#0e0e18'}[e.id];
@@ -88,16 +95,20 @@ function openAtlas(back){const en=S.gloss==='en';
       const cxy=k=>[ox+L.pos[k][0]*cw,oy+L.pos[k][1]*ch];
       // the links between the lands (a gap means a road between them)
       g.strokeStyle='rgba(240,220,170,.55)';g.lineWidth=1;g.setLineDash([2,2]);for(const [a,b] of L.links){const [ax,ay2]=cxy(a),[bx,by]=cxy(b);if(Math.abs(L.pos[a][0]-L.pos[b][0])+Math.abs(L.pos[a][1]-L.pos[b][1])===1)continue;g.beginPath();g.moveTo(ax+cw/2,ay2+ch/2);g.lineTo(bx+cw/2,by+ch/2);g.stroke()}g.setLineDash([]);
+      const roads=()=>{if(typeof KRD==='undefined')return;for(const R of KRD){const a=R.a[0],b=R.b[0];if(!S.flags[R.f]||!L.pos[a]||!L.pos[b]||(!kyaSeen(a)&&!kyaSeen(b)))continue;const [ax,ay2]=cxy(a),[bx,by]=cxy(b);
+        for(const [w,col] of [[3,'rgba(20,12,8,.7)'],[1.4,'#ffb86a']]){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(ax+cw/2,ay2+ch/2);g.lineTo(bx+cw/2,by+ch/2);g.stroke()}}};
+      roads();
       for(const k of L.ids){if(!L.pos[k])continue;const [x,y]=cxy(k),m=MAPS[k],lit=e.reg.includes(m.region),seen=kyaSeen(k);
         const iw=cw-2,ih=Math.min(ch-2,iw*m.h/m.w),ix=x+1,iy=y+1+(ch-2-ih)/2;cells.push([k,ix,iy,iw,ih]);
         if(seen){g.globalAlpha=lit?1:.32;g.drawImage(kyaMini(k),ix,iy,iw,ih);g.globalAlpha=1;
           if(!lit){g.fillStyle={pukem:'rgba(230,240,255,.22)',pewun:'rgba(120,200,110,.12)',walung:'rgba(240,210,120,.12)',rimu:'rgba(220,130,60,.12)'}[m.region]||'rgba(0,0,0,.2)';g.fillRect(ix,iy,iw,ih)}}
         else{g.fillStyle='rgba(210,214,226,'+(.28+.06*Math.sin(t/40+ix))+')';g.fillRect(ix,iy,iw,ih);g.fillStyle='rgba(255,255,255,.5)';g.font='8px sans-serif';g.fillText('?',ix+iw/2,iy+ih/2+3)}
         g.strokeStyle=k===pick?'#ffe8a0':lit?'rgba(20,12,8,.9)':'rgba(20,12,8,.5)';g.lineWidth=k===pick?1.5:1;g.strokeRect(ix+.5,iy+.5,iw-1,ih-1);
-        if(seen&&lit&&iw>34){g.font='6px ui-monospace,Menlo,monospace';g.fillStyle='rgba(0,0,0,.55)';const tw=g.measureText(m.name).width;g.fillRect(ix+iw/2-tw/2-2,iy+ih-8,tw+4,8);g.fillStyle='#fff6dc';g.fillText(m.name,ix+iw/2,iy+ih-2)}
+        if(seen&&(lit||k===pick||k===here)&&iw>34&&(g.font='6px ui-monospace,Menlo,monospace',k===pick||k===here||g.measureText(m.name).width<=iw+4)){g.fillStyle='rgba(0,0,0,.55)';const tw=g.measureText(m.name).width;g.fillRect(ix+iw/2-tw/2-2,iy+ih-8,tw+4,8);g.fillStyle='#fff6dc';g.fillText(m.name,ix+iw/2,iy+ih-2)}
         // marks: the task, the side task, you
         if(k===goldH){const s=1+.2*Math.sin(t/8);g.fillStyle='#ffd040';g.font='bold '+Math.round(10*s)+'px sans-serif';g.fillText('★',ix+iw-6,iy+9)}
-        if(k===purH){g.fillStyle='#c890ff';g.font='bold 9px sans-serif';g.fillText('◆',ix+6,iy+9)}
+        if(seen&&lk[k])for(const z of lk[k])gate(ix+Math.max(4,Math.min(iw-4,z.x/m.w*iw)),iy+Math.max(4,Math.min(ih-4,z.y/m.h*ih)));
+        if(tk[k]){const n=tk[k].length;g.fillStyle='rgba(20,8,34,.75)';g.fillRect(ix+1,iy+1,n>1?17:10,10);g.fillStyle='#d0a0ff';g.font='bold 9px sans-serif';g.fillText('◆',ix+6,iy+9);if(n>1){g.font='bold 8px sans-serif';g.fillText(n,ix+14,iy+9)}}
         if(k===here){const px=ix+(P.x+.5)/m.w*iw,py=iy+(P.y+.5)/m.h*ih,bob=Math.round(Math.sin(t/7)*1.5);
           g.fillStyle='#c8202a';g.beginPath();g.moveTo(px-3,py-6+bob);g.lineTo(px+3,py-6+bob);g.lineTo(px,py-1+bob);g.fill();g.fillStyle='#fff0d0';g.fillRect(px-.5,py-5+bob,1,1)}}}
     else{g.fillStyle='rgba(210,214,226,.25)';for(let k=0;k<9;k++){const a=k*.7+t/200;g.beginPath();g.ellipse(KYA_W/2+Math.cos(a)*90,110+Math.sin(a*1.3)*40,60,22,0,0,6.283);g.fill()}}
@@ -106,7 +117,7 @@ function openAtlas(back){const en=S.gloss==='en';
     KYA_ERAS.forEach((z,i)=>{const x=stopX(i),seen=eraSeen[i];
       g.fillStyle=i===sel?'#ffe8a0':seen?'#c8b890':'#4a4458';g.beginPath();g.arc(x,TL.y,i===sel?5:3.5,0,6.283);g.fill();
       if(i===goldE){g.fillStyle='rgba(255,208,64,'+(.6+.4*Math.sin(t/8))+')';g.font='bold 9px sans-serif';g.fillText('★',x,TL.y-7)}
-      else if(i===purE){g.fillStyle='#c890ff';g.font='bold 8px sans-serif';g.fillText('◆',x,TL.y-7)}
+      else if(taskEra.has(i)&&seen){g.fillStyle='#c890ff';g.font='bold 8px sans-serif';g.fillText('◆',x,TL.y-7)}
       if(i===hereEra){g.fillStyle='#c8202a';g.beginPath();g.moveTo(x-3,TL.y+8);g.lineTo(x+3,TL.y+8);g.lineTo(x,TL.y+4);g.fill()}
       g.font=(i===sel?'bold ':'')+'7px ui-monospace,Menlo,monospace';g.fillStyle=i===sel?'#ffe8a0':seen?'#e8dcc0':'#6a6478';g.fillText(seen?z.m:'?',x,TL.y+17)});
     requestAnimationFrame(draw)};

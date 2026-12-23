@@ -79,7 +79,7 @@ function kyStairsAt(id){const m=MAPS[id];if(!m||!m.stairs||!m.stairs.to)return n
   return (id===CUR&&typeof grid!=='undefined'&&find(grid))||find(m.rows)||(typeof KYROWS!=='undefined'&&(find(KYROWS[id+'_low'])||find(KYROWS[id])))||null}
 function kyRoute(to){if(CUR===to)return null;const F=S.flags,prev={[CUR]:null},q=[CUR];
   while(q.length){const id=q.shift();if(id===to)break;const m=MAPS[id];if(!m)continue;
-    for(const d in (m.edges||{})){const t=m.edges[d].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,dir:d};q.push(t)}}
+    for(const d in (m.edges||{})){if(m.edges[d].krd&&!F[m.edges[d].req])continue;const t=m.edges[d].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,dir:d};q.push(t)}}
     for(const k in (m.doors||{})){const t=m.doors[k].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,door:k};q.push(t)}}
     const st=m.stairs&&m.stairs.to;if(st&&MAPS[st]&&!(st in prev)&&!(m.stairs.req&&!F[m.stairs.req])){const s=kyStairsAt(id);if(s){prev[st]={from:id,door:s};q.push(st)}}}
   if(!(to in prev))return null;let t=to;while(prev[t]&&prev[t].from!==CUR)t=prev[t].from;return prev[t]?Object.assign({to:t},prev[t]):null}

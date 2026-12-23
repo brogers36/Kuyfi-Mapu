@@ -27,7 +27,7 @@ function kyComp(who,m,es,en,q,opts,okv,done){const E=S.gloss==='en';
 
 /* ---------- 2/4/5. the three teachers ---------- */
 const KYT_DEF={
-  kyt_pewun:{map:'kv_kellu',x:24,y:5,look:'elder',fem:1,who:'Papay',season:'ky_pewun',until:'ky_walung',bub:['Tañi pu ofisa...','Mari mari!'],
+  kyt_pewun:{map:'kv_kellu',x:24,y:5,look:'elder',fem:1,who:'Papay',season:'ky_pewun',bub:['Tañi pu ofisa...','Mari mari!'],
     lesson:[N('tañi, tami, ñi: de quién es. «Tañi» es mío, «tami» es tuyo, «ñi» es de él o de ella. «Pu» antes del nombre: son varios. «Mew» después: en, donde.','tañi, tami, ñi: whose it is. «Tañi» is mine, «tami» is yours, «ñi» is his or hers. «Pu» before the noun: there are several. «Mew» after: in, at.')],
     comp:['Tañi pu ofisa müley lelfün mew. Tami kawellu müley ruka mew.','Mis ovejas están en la pampa. Tu caballo está en la ruka.','My sheep are on the plain. Your horse is at the ruka.',
       ['¿Dónde están las ovejas de la papay?','Where are the papay\'s sheep?'],[['a','en la pampa','on the plain'],['b','en la ruka','at the ruka'],['c','en el río','at the river']],'a'],
@@ -36,7 +36,7 @@ const KYT_DEF={
     spiral:{es:'Dos ovejas se alejan. Diles a las dos que vengan:',en:'Two sheep wander off. Tell the two of them to come:',o:['küpange','küpamu','küpamün'],a:'küpamu',
       why:['-mu le habla a dos. -nge es a uno, -mün a tres o más.','-mu speaks to two. -nge is to one, -mün to three or more.']},
     thanks:L('Papay','Chaltu may! Küpay tañi pu ofisa.','¡Gracias! Vinieron mis ovejas.','Thank you! My sheep came.')},
-  kyt_walung:{map:'kw_kellu',x:24,y:5,look:'kona',who:'Kona',season:'ky_walung',until:'ky_rimu',bub:['Kintulen...','Chew müley?'],
+  kyt_walung:{map:'kw_kellu',x:24,y:5,look:'kona',who:'Kona',season:'ky_walung',bub:['Kintulen...','Chew müley?'],
     lesson:[N('-fi- dice que la acción va a algo o alguien: «pen», vi; «pefiñ», lo vi. «Kimlafiñ»: no lo sé.','-fi- says the action goes to something or someone: «pen», I saw; «pefiñ», I saw it. «Kimlafiñ»: I do not know it.')],
     comp:['Kintulen tañi kawellu. Kimlafiñ chew müley.','Estoy buscando mi caballo. No sé dónde está.','I am looking for my horse. I do not know where it is.',
       ['¿Qué le pasa al kona?','What is the kona\'s trouble?'],[['a','busca su caballo','he is looking for his horse'],['b','vendió su caballo','he sold his horse'],['c','su caballo está enfermo','his horse is sick']],'a'],

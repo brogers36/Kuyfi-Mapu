@@ -199,9 +199,10 @@ let KOPT=null,KOPTt=0;
 function kyOptTarget(){const F=S.flags;if(!F||!M||!F.kp_task||M.climb)return null;   // not before the first task: the gold path is all a new player needs
   if(KOPT&&KOPT.cur===CUR&&frame-KOPTt<120)return KOPT.o;KOPTt=frame;
   const L=[];for(const k in MAPS)for(const e of (MAPS[k].ents||[]))if(e.id&&KQS.has(e.id)&&!(e.req&&!F[e.req])&&kyMainMarked(e.id))L.push({map:k,id:e.id});
+  if(typeof kchOpen==='function')for(const l of kchOpen())L.push({map:l.map,id:'kch'});   /* Dec 22: the loose leaves of the grammar book */
   let o=L.find(x=>x.map===CUR)||null;
   if(!o&&L.length){const dist={[CUR]:0},q=[CUR];while(q.length){const id=q.shift(),m=MAPS[id];if(!m)continue;
-      for(const t of [...Object.values(m.edges||{}),...Object.values(m.doors||{})].map(e=>e&&e.to))if(t&&MAPS[t]&&!(t in dist)){dist[t]=dist[id]+1;q.push(t)}}
+      for(const t of [...Object.values(m.edges||{}).filter(e=>!(e&&e.krd&&!F[e.req])),...Object.values(m.doors||{})].map(e=>e&&e.to))if(t&&MAPS[t]&&!(t in dist)){dist[t]=dist[id]+1;q.push(t)}}
     o=L.filter(x=>x.map in dist).sort((a,b)=>dist[a.map]-dist[b.map])[0]||null}
   KOPT={cur:CUR,o};return o}
 function kyBfsStep(to){if(CUR===to)return null;const prev={[CUR]:null},q=[CUR];

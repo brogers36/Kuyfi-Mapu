@@ -24,13 +24,15 @@ function kyPartyPanel(c){if(!B||!(S.flags&&S.flags.ky_open))return false;const e
   const rows=[{k:'hero',name:S.name,hp:Math.max(0,S.hp),max:maxHP()}];
   if(B.pt)rows.push({k:'pt',name:B.pt.name,hp:Math.max(0,B.pt.hp),max:B.pt.max,song:!!B.kuku});
   if(B.nw&&kyNw())rows.push({k:'nw',name:'Nawel',hp:Math.max(0,B.nw.hp),max:B.nw.max});
+  if(typeof kyKm==='function'&&kyKm())rows.push({k:'km',name:kyKmName(),hp:1,max:1,note:kyKmNote(en)});   /* Dec 22: he stands at the back, the wekufü do not reach him: no life bar */
   let tags=[];if(B.pt&&typeof kyDrawPanel==='function'){B._wantTags=1;try{kyDrawPanel(c,0,0,0)}catch(e){}B._wantTags=0;tags=B._tags||[]}
   const BW=l=>Math.max(26,Math.min(64,Math.round(18+l*.3)));   // the bar is as long as the life it holds
   const pw=154,rh=11,ph=5+rows.length*rh+10+(tags.length?tags.length*8+2:0),px=LW-pw-4,py=4;
   R(c,px-1,py-1,pw+2,ph+2,'#000');ctWin(c,px,py,pw,ph);B.ptBox=null;
-  const t=B.turnOf,act=k=>aliveE().some(e=>e.hp>0)&&(B.actor==='nw'?k==='nw':(t==='both'?(k==='hero'||k==='pt'):t===k));
+  const t=B.turnOf,act=k=>aliveE().some(e=>e.hp>0)&&(B.actor==='nw'||B.actor==='km'?k===B.actor:(t==='both'?(k==='hero'||k==='pt'):t===k));
   rows.forEach((r,i)=>{const y=py+4+i*rh,bw=BW(r.max),bx=px+56,k=r.max?Math.max(0,Math.min(1,r.hp/r.max)):0,low=k<=.25,on=act(r.k);
     if(on)R(c,px+2,y-1,pw-4,rh-1,'rgba(255,214,90,'+(.16+.10*Math.sin(frame*.18)).toFixed(2)+')');
+    if(r.note!=null){OV.push(()=>{txt((on?'▶':' ')+r.name,px+4,y+7,on?'#ffe890':'#ffffff',10);txt(r.note,px+pw-4,y+7,'#c8d0ff',8,'right')});return}
     R(c,bx-1,y,bw+2,7,'#0c0a14');R(c,bx,y+1,bw,5,'#3a1a20');
     const fw=Math.round(bw*k),col=r.hp<=0?'#3a1a20':low?(frame%30<15?'#ff5040':'#c83828'):k<.5?'#e8a030':'#48c060';
     if(fw>0){R(c,bx,y+1,fw,5,col);R(c,bx,y+1,fw,1,'rgba(255,255,255,.45)')}
@@ -43,7 +45,7 @@ function kyPartyPanel(c){if(!B||!(S.flags&&S.flags.ky_open))return false;const e
     OV.push(()=>txt(sp+'/'+SPMAX,px+pw-4,y+6,'#a8e8b0',9,'right'))}
   if(tags.length){const y0=py+4+rows.length*rh+10;OV.push(()=>tags.forEach(([s,cl],i)=>txt(s,px+4,y0+6+i*8,cl,8)))}
   /* whose turn it is */
-  if(t&&aliveE().some(e=>e.hp>0)){const pn=B.pt?B.pt.name:'Liwen',who=B.actor==='nw'?'Nawel':t==='hero'?S.name:t==='pt'?pn:null;
+  if(t&&aliveE().some(e=>e.hp>0)){const pn=B.pt?B.pt.name:'Liwen',who=B.actor==='nw'?'Nawel':B.actor==='km'?kyKmName():t==='hero'?S.name:t==='pt'?pn:null;
     const lab=who?(en?'▶ '+who+"'s turn":'▶ Turno de '+who):t==='both'?(en?'▶ '+S.name+' and '+pn+', together':'▶ '+S.name+' y '+pn+', juntos'):(en?'The wekufü':'Turno de los wekufü');
     const col=!who&&t!=='both'?'#ff9a8a':'#ffe890',w=Math.min(px-20,lab.length*6+16),x=Math.max(6,Math.round((px-w)/2));
     R(c,x-1,5,w+2,15,'#000');ctWin(c,x,6,w,13);OV.push(()=>txt(lab,x+w/2,16,col,11,'center'))}

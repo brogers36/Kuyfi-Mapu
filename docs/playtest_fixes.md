@@ -378,3 +378,12 @@ Brandon: "all party members should have turns which the player can control. Each
 - Opens with Rimü II: three people who no longer dream (Rimü lof new ruka, Trafkintuwe's Pewenche ruka, a ruka in Pukem lof); then rest at any kütral of the past.
 - A test player with no healing, items or newen strikes gets it down to a sliver of its newen in about 22 rounds.
 - It is not needed for Kuyfi Mongelechi Wapi (still the first fourteen). Rematch in the weichawe.
+
+## Dec 22 (more open, more Mapudungun)
+- Six shortcuts, each opened by its area's great wekufü (src/kuyroads.js): Pire lafken ↔ Kurü mawida (Trufken) · Füta leufü ↔ Menoko (Mangiñ) · Rayen lelfün ↔ Lafken mapu (Koylatufe) · Lil ↔ Lüpümngechi lelfün (Lüpümfe) · Mañke ñi kura ↔ Pewen mawida (Fütra llalliñ) · Kurü mawida ↔ Pukem lof (Weda Awkiñ).
+- Mapa: every open side task (◆, with a count and what it is), closed roads and doors (▦), and the shortcuts already open.
+- The season teachers of Pewün and Walüng no longer leave when the season ends. Two leaves of the book and the second conversations send you back to older areas.
+- After Weda Awkiñ the whole past is open: announced once, every kütral seen is offered from any kütral, and Nawel asks before the end begins.
+- Kimeltuwe chillka (src/kuychillka.js): eight leaves, eight lessons from Mapudungukeaiñ, then the Kimeltuchefe joins the party (Kimeltun, Tukulpan). Outside Kuyfi the book takes her turn.
+- Ten carved lessons (one in each cave, two in rukas), four second lessons in the trawün (Trafkintuwe has one now), six people to talk with, twice each.
+- Checkpoints: «todo abierto (antes del final)», «Kimeltuwe chillka · las ocho hojas», «con la Kimeltuchefe · Weda Awkiñ».
