@@ -856,7 +856,7 @@ The mini quest's lines (drafted by Claude, not yet checked):
 | Chillka! | ¡La carta! | |
 | Chumley? Chem pi? | ¿Y? ¿Qué dijo? | |
 | Pewayu. | Nos vamos a ver, los dos. | written in the frost; the lesson is -yu (we two), against -iñ and -ymi |
-| Pewayu! Epu, iñchiu! | ¡Nos vamos a ver! ¡Los dos! | |
+| Pewayu! Eymi iñchiu! | ¡Nos vamos a ver! ¡Los dos! | |
 
 ## Dec 16 · The kuku on the climb (src/kuyclimblive.js; drafted by Claude, not yet checked)
 | Mapudungun | Spanish | when |
