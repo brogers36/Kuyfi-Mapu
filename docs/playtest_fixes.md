@@ -405,3 +405,9 @@ Brandon: "all party members should have turns which the player can control. Each
 
 ## Dec 23 (the things you push)
 - The grey push block is now eight painted things, one per place (Gemini sheets push_stones_1 and _2, tools/kuyfi_push.py, src/kuypush.js): mountain, ice, ash, fired and worn stones, the forest log, the gnawed log, the sack of wheat. A green rim of light shows it is on its plate. The ice stone was made lighter and bluer than drawn. The pull hint names the log or the sack. Approved by Brandon from the preview. The ash stone too was made lighter (Brandon, same day).
+
+## Dec 23 (side quests in order; size and speed on a phone)
+- tools/side.js plays the side quests from the purple arrows. Ten tasks started by luck, because the arrow came on only after you had spoken to the person: the weaver's daughter, the kona, the girl with two hidden brothers, the lonko, the trader, the weaver (stolen wool), and in Wente lof the papay and the child; in today's lof the fisherwoman and the woman in the forest. They are marked from the start now, and on the Mapa (src/kuyside.js). The firewood count no longer runs to "4 de 3".
+- Checked: the fox's den opens; no cave traps you once its doors are open; all eight machi are reachable.
+- tools/phone.js (Pixel 5 screen, CPU slowed 4 times, no graphics chip, so harsher than a real phone): script ready in about 7 s; a first download of 52 MB (36 MB compressed); 460 to 560 MB of memory; about 15 to 32 images a second on the maps, battles smooth.
+- Going back to one of the last four maps no longer rebuilds its ground (longest stall 1.5 s -> 0.3 s in that test); the loom is no longer redrawn every frame.

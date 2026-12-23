@@ -166,9 +166,16 @@ function* hdGroundJob(){
     c.putImageData(id,0,0);hdSoften(cvs,2);c.drawImage(st,0,0);out.push(cvs);yield}
   return out}
 function hdBuildGround(){const g=hdGroundJob();let r;do r=g.next();while(!r.done);return r.value}
+/* Dec 23: the finished ground of the last few maps is kept, so going back and forth between two maps does not build it again (on a slow
+   phone that was up to a second and a half each time). The key holds the whole ground and grid, so a changed map is built anew. */
+const HDGK=new Map();
+function hdgKey(){return CUR+'|'+M.region+'|'+(M.bg||'')+'|'+GT.map(r=>r.join('')).join('/')+'|'+grid.map(r=>r.join('')).join('/')}
+function hdgKept(){try{const k=hdgKey(),h=HDGK.get(k);if(h){HDGK.delete(k);HDGK.set(k,h)}hdgKept.key=k;hdgKept.L=LAYERS;return h||null}catch(e){return null}}
+function hdgKeep(){if(!hdgKept.key||hdgKept.L!==HDG.L)return;HDGK.set(hdgKept.key,HDG);while(HDGK.size>4)HDGK.delete(HDGK.keys().next().value)}
 hdGround=function(wf){if(!hdLandOn()||!LAYERS||!LAYERS[wf])return null;
+  if((!HDG||HDG.L!==LAYERS)&&!M.cyber){const h=hdgKept();if(h){HDG=h;h.L=LAYERS}}
   if(!HDG||HDG.L!==LAYERS){HDG={L:LAYERS,c:null,ms:0,job:M.cyber?null:hdGroundJob()};if(M.cyber){const t0=performance.now();HDG.c=LAYERS.map(l=>sc2xCv(l));HDG.ms=Math.round(performance.now()-t0)}}   /* Santiago of the future: its ground is filtered after it is built (kuycyber.js), so it is enlarged as it is */
-  if(!HDG.c&&HDG.job){const t0=performance.now();try{let r;do r=HDG.job.next();while(!r.done&&performance.now()-t0<6);HDG.ms+=performance.now()-t0;if(r.done){HDG.c=r.value;HDG.job=null;HDG.ms=Math.round(HDG.ms)}}catch(e){console.error(e);HDG.job=null;HDG.c=[]}}
+  if(!HDG.c&&HDG.job){const t0=performance.now();try{let r;do r=HDG.job.next();while(!r.done&&performance.now()-t0<6);HDG.ms+=performance.now()-t0;if(r.done){HDG.c=r.value;HDG.job=null;HDG.ms=Math.round(HDG.ms);hdgKeep()}}catch(e){console.error(e);HDG.job=null;HDG.c=[]}}
   return HDG.c&&HDG.c[wf]||null};
 
 /* Dec 16: dialogue portraits from the 2x walk sheet. Carmen Lienkura had Kewün's bust (a different drawing from her new

@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='43356e7-202612231010';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='4903f1d-202612231215';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -1801,7 +1801,9 @@ function reweCanvas(){
   R(c,5,10,1,3,'#4a6a2a');R(c,13,10,1,3,'#4a6a2a');
   R(c,12,3,1,5,'#d8d8e4');R(c,13,3,3,2,'#e8e8f2');R(c,13,5,3,1,'#4a66b0');
   outline(cvs,'#1a1208');return PCACHE[k]=cvs}
-function loomCanvas(prog){
+const LOOMC={};   /* Dec 23: one picture per row woven, kept (it was drawn again, with its outline, every frame) */
+function loomCanvas(prog){prog=Math.max(0,Math.min(14,Math.floor(prog)));return LOOMC[prog]||(LOOMC[prog]=loomDraw(prog))}
+function loomDraw(prog){
   const [cvs,c]=mk(16,22);R(c,1,2,2,20,'#6a4020');R(c,13,2,2,20,'#6a4020');R(c,0,2,16,2,'#8a5a30');R(c,0,18,16,2,'#8a5a30');
   for(let x=3;x<13;x++)R(c,x,4,1,14,'#e8dcc0');
   const rows=Math.floor(prog);for(let y=0;y<rows&&y<14;y++)for(let x=3;x<13;x++){const d=Math.abs(((x-8)%6+6)%6-3)+Math.abs((y%6)-3);R(c,x,17-y,1,1,d<=1?'#c82828':d===2?'#181018':'#f0e8d0')}
@@ -10834,9 +10836,16 @@ function* hdGroundJob(){
     c.putImageData(id,0,0);hdSoften(cvs,2);c.drawImage(st,0,0);out.push(cvs);yield}
   return out}
 function hdBuildGround(){const g=hdGroundJob();let r;do r=g.next();while(!r.done);return r.value}
+/* Dec 23: the finished ground of the last few maps is kept, so going back and forth between two maps does not build it again (on a slow
+   phone that was up to a second and a half each time). The key holds the whole ground and grid, so a changed map is built anew. */
+const HDGK=new Map();
+function hdgKey(){return CUR+'|'+M.region+'|'+(M.bg||'')+'|'+GT.map(r=>r.join('')).join('/')+'|'+grid.map(r=>r.join('')).join('/')}
+function hdgKept(){try{const k=hdgKey(),h=HDGK.get(k);if(h){HDGK.delete(k);HDGK.set(k,h)}hdgKept.key=k;hdgKept.L=LAYERS;return h||null}catch(e){return null}}
+function hdgKeep(){if(!hdgKept.key||hdgKept.L!==HDG.L)return;HDGK.set(hdgKept.key,HDG);while(HDGK.size>4)HDGK.delete(HDGK.keys().next().value)}
 hdGround=function(wf){if(!hdLandOn()||!LAYERS||!LAYERS[wf])return null;
+  if((!HDG||HDG.L!==LAYERS)&&!M.cyber){const h=hdgKept();if(h){HDG=h;h.L=LAYERS}}
   if(!HDG||HDG.L!==LAYERS){HDG={L:LAYERS,c:null,ms:0,job:M.cyber?null:hdGroundJob()};if(M.cyber){const t0=performance.now();HDG.c=LAYERS.map(l=>sc2xCv(l));HDG.ms=Math.round(performance.now()-t0)}}   /* Santiago of the future: its ground is filtered after it is built (kuycyber.js), so it is enlarged as it is */
-  if(!HDG.c&&HDG.job){const t0=performance.now();try{let r;do r=HDG.job.next();while(!r.done&&performance.now()-t0<6);HDG.ms+=performance.now()-t0;if(r.done){HDG.c=r.value;HDG.job=null;HDG.ms=Math.round(HDG.ms)}}catch(e){console.error(e);HDG.job=null;HDG.c=[]}}
+  if(!HDG.c&&HDG.job){const t0=performance.now();try{let r;do r=HDG.job.next();while(!r.done&&performance.now()-t0<6);HDG.ms+=performance.now()-t0;if(r.done){HDG.c=r.value;HDG.job=null;HDG.ms=Math.round(HDG.ms);hdgKeep()}}catch(e){console.error(e);HDG.job=null;HDG.c=[]}}
   return HDG.c&&HDG.c[wf]||null};
 
 /* Dec 16: dialogue portraits from the 2x walk sheet. Carmen Lienkura had Kewün's bust (a different drawing from her new
@@ -22927,6 +22936,24 @@ const KP_WORD={log:['Un tronco grueso.','A thick log.'],gnaw:['Un tronco roído.
 {const _p=pullBlock;pullBlock=function(){const w=KP_WORD[KP_AT[CUR]];if(!w)return _p.apply(this,arguments);const _s=say;
   say=function(l,cb){const q=Array.isArray(l)?l[0]:l;if(q&&/^Un bloque de piedra\./.test(q.es||''))l=[N(q.es.replace('Un bloque de piedra.',w[0]),(q.en||'').replace('A stone block.',w[1]))];return _s.call(this,l,cb)};
   try{return _p.apply(this,arguments)}finally{say=_s}}}
+
+/* ============================================================
+   Dec 23 (the side quests played as a player finds them, tools/side.js): these people had a task to give, but their purple arrow came on
+   only after you had already spoken to them, so the start of the task was found by luck. The arrow now shows from the moment they have
+   something to ask, until it is done; the Mapa lists them too (kyaTasks uses the same marks).
+   ============================================================ */
+const KSD={
+ ky_wdau:F=>F.liwen&&!F.kq_dye_done, ky_kona:F=>F.liwen&&!F.kq_wood_done, ky_child2:F=>F.liwen&&!F.kq_hid_done,
+ ky_lonko:F=>F.kimke&&!F.kq_lonko_ask&&!F.kq_lonko_done,
+ ky_trader:F=>F.kq_arc2&&((!F.kq_peni_ask&&!F.kq_salt_done)||(F.kq_salt_done&&!F.kq_peni_thanks)),
+ kq_pesc:F=>F.kp_task&&!F.kq_pesc_done, kq_gath:F=>F.kp_task&&!F.kq_dau_done,
+ kq_papay2:F=>F.kq_arc2&&!F.kq_papay2_done, kq_wchild:F=>F.kq_arc2&&!F.kq_wchild_done, ky_weaver:F=>F.ky_kolo&&!F.ky_q_wool};
+for(const k in KSD){const o=KQM[k],n=KSD[k];KQM[k]=F=>!!(n(F)||(o&&o(F)))}   // the machi's errands (kuymachi.js) keep their own marks
+for(const k of ['ky_trader','kq_papay2','kq_wchild','ky_weaver'])KQS.add(k);
+Object.assign(KYA_TXT,{kq_papay2:['Una papay quiere recordar las costumbres de su marido.','A papay wants to remember her husband\'s habits.'],kq_wchild:['Un niño quiere decir a qué suele jugar.','A child wants to say what he usually plays.'],ky_weaver:['La tejedora espera la lana que robó el zorro.','The weaver is waiting for the wool the fox stole.']});KYA_TXT.ky_trader=['El trafkintufe pregunta por su hermano.','The trader asks after his brother.'];
+/* one of the two hidden brothers: no arrow, they are hiding. The firewood count no longer runs past three. */
+{const _s=say;say=function(l,cb){if(Array.isArray(l)&&l[0]&&S&&S.flags&&S.flags.kq_wood>3&&/^Un atado de leña seca\. Llevas/.test(l[0].es||''))
+  l=[L('','Mamüll','Un atado de leña seca. Ya llevas los tres que pidió el kona.','A bundle of dry firewood. You already have the three the kona asked for.')].concat(l.slice(1));return _s.call(this,l,cb)}}
 
 /* Dec 20 (Brandon): "When in the Kallfüray scene, when she is changing after the fight, the music is too pleasant. It needs to be
    intense and indicate danger and loss." Her own song, kzLoss, from the moment the fog stops coming apart and turns to stone and

@@ -532,7 +532,9 @@ function reweCanvas(){
   R(c,5,10,1,3,'#4a6a2a');R(c,13,10,1,3,'#4a6a2a');
   R(c,12,3,1,5,'#d8d8e4');R(c,13,3,3,2,'#e8e8f2');R(c,13,5,3,1,'#4a66b0');
   outline(cvs,'#1a1208');return PCACHE[k]=cvs}
-function loomCanvas(prog){
+const LOOMC={};   /* Dec 23: one picture per row woven, kept (it was drawn again, with its outline, every frame) */
+function loomCanvas(prog){prog=Math.max(0,Math.min(14,Math.floor(prog)));return LOOMC[prog]||(LOOMC[prog]=loomDraw(prog))}
+function loomDraw(prog){
   const [cvs,c]=mk(16,22);R(c,1,2,2,20,'#6a4020');R(c,13,2,2,20,'#6a4020');R(c,0,2,16,2,'#8a5a30');R(c,0,18,16,2,'#8a5a30');
   for(let x=3;x<13;x++)R(c,x,4,1,14,'#e8dcc0');
   const rows=Math.floor(prog);for(let y=0;y<rows&&y<14;y++)for(let x=3;x<13;x++){const d=Math.abs(((x-8)%6+6)%6-3)+Math.abs((y%6)-3);R(c,x,17-y,1,1,d<=1?'#c82828':d===2?'#181018':'#f0e8d0')}
