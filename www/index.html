@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='885c30d-202612222143';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='883342b-202612222244';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -22621,7 +22621,7 @@ const KMQ_ASK={
  kr_lof:()=>say([N('«En otoño la gente se enferma callada», dice. «Tres familias tienen a alguien en cama, y nadie lo dice en voz alta. Pregunta al que carga leña, a la que seca ngülliw y a la tejedora. Pero cuéntamelo bien: tú no has visto al enfermo, te lo contaron.»','"In autumn people fall ill in silence," she says. "Three families have someone in bed, and no one says it out loud. Ask the one carrying firewood, the woman drying ngülliw and the weaver. But tell it to me properly: you have not seen the sick person, you were told."'),
     N('Lo que te contaron lleva «-rke-», justo antes del final: kutrani, está enfermo; kutranürkey, dicen que está enfermo.','What you were told takes «-rke-», right before the end: kutrani, is ill; kutranürkey, is ill, they say.')]),
  ed_lof:()=>say([N('Muele la misma rama en la misma piedra. «Esa papay viene cada día», dice, «y cada día es la primera vez.»','She grinds the same branch on the same stone. "That papay comes every day," she says, "and every day is the first time."')],()=>
-    kmqHear('Machi','Fill antü lawentukefiñ. Welu wüle ngelay.','Todos los días le doy lawen. Pero no hay mañana.','Every day I give her lawen. But there is no tomorrow.',['¿Por qué no se mejora la papay?','Why does the papay not get better?'],[['Porque aquí nunca llega el día siguiente','Because here the next day never comes'],['Porque la machi no le da lawen','Because the machi gives her no lawen'],['Porque la papay no quiere tomarlo','Because the papay will not take it']],()=>
+    kmqHear('Machi','Fill antü lawentukefiñ. Welu wüle ngelayay.','Todos los días le doy lawen. Pero mañana no habrá.','Every day I give her lawen. But there will be no tomorrow.',['¿Por qué no se mejora la papay?','Why does the papay not get better?'],[['Porque aquí nunca llega el día siguiente','Because here the next day never comes'],['Porque la machi no le da lawen','Because the machi gives her no lawen'],['Porque la papay no quiere tomarlo','Because the papay will not take it']],()=>
       say([N('«Yo no puedo decírselo: mañana no me acordaré. Tú vienes de afuera. Dile qué pasaría si hubiera un mañana. Para eso está "-afu-".» La papay espera sentada a su lado.','"I cannot tell her: tomorrow I will not remember. You come from outside. Tell her what would happen if there were a tomorrow. That is what \'-afu-\' is for." The papay is waiting beside her.')]))),
  kp_lof:()=>say([N('«Tu kuku me habló de ti. Estás aprendiendo. Entonces ayúdame: hoy no puedo ir de casa en casa. Pregúntales cómo están al viejo del fogón, a la tejedora y a la cocinera, y dime quién necesita lawen.»','"Your kuku told me about you. You are learning. Then help me: today I cannot go from house to house. Ask the old man by the fire, the weaver and the cook how they are, and tell me who needs lawen."'),
     M_('Kümelkaleymi? Kümelkalen.','¿Estás bien? Estoy bien.','Are you well? I am well.')])};
@@ -22647,7 +22647,7 @@ const KMQ_P={
  kr_wood:()=>kmqTold('kr_wood','Weche','Tañi laku kutrani.','Mi abuelo está enfermo.','My grandfather is ill.',[['Su abuelo está enfermo','His grandfather is ill'],['Su abuelo no duerme','His grandfather does not sleep'],['Él está enfermo','He is ill']]),
  kr_dry:()=>kmqTold('kr_dry','Domo','Tañi ñuke umawtulay.','Mi madre no duerme.','My mother does not sleep.',[['Su madre no duerme','Her mother does not sleep'],['Su madre no camina','Her mother does not walk'],['Su madre duerme','Her mother is sleeping']]),
  kr_nanku:()=>kmqTold('kr_nanku','Papay','Tañi püñeñ trekalay.','Mi hijo no camina.','My child does not walk.',[['Su hijo no camina','Her child does not walk'],['Su hijo no duerme','Her child does not sleep'],['Su hijo está lejos','Her child is far away']]),
- km_edp:()=>say([L('Papay','Mari mari. Iñche kutranün.','Buenas. Estoy enferma.','Hello. I am ill.'),N('Te lo dice como si fuera la primera vez. Tal vez lo sea.','She tells you as if it were the first time. Perhaps it is.')],()=>
+ km_edp:()=>say([L('Papay','Mari mari. Iñche kutrankülen.','Buenas. Estoy enferma.','Hello. I am ill.'),N('Te lo dice como si fuera la primera vez. Tal vez lo sea.','She tells you as if it were the first time. Perhaps it is.')],()=>
     kmqBuild('«Si hubiera un mañana, estarías bien»: wüle mülefule, ___','"If there were a tomorrow, you would be well": wüle mülefule, ___',['kümelkale','a','fu','ymi','ke','rke'],['kümelkale','a','fu','ymi'],N('Lo que pasaría lleva -a- y -fu-, en ese orden: -afu-. Al final, «tú»: -ymi. «-ke-» es costumbre, y «-rke-» es lo que te contaron.','What would happen takes -a- and -fu-, in that order: -afu-. At the end, "you": -ymi. «-ke-» is habit, and «-rke-» is what you were told.'),()=>
       say([L(S.name,'Wüle mülefule, kümelkaleafuymi.','Si hubiera un mañana, estarías bien.','If there were a tomorrow, you would be well.'),N('La papay repite la palabra despacio. «Kümelkaleafun», dice, y por un momento mira el sol como quien nota que no se ha movido.','The papay repeats the word slowly. "Kümelkaleafun," she says, and for a moment she looks at the sun like someone who notices it has not moved.')],()=>{kmqSet('ed_lof','km_edp');kmqNext('ed_lof')}))),
  kp_elder:()=>kmqHow('kp_elder','Füchakeche','May, kümelkalen.','Sí, estoy bien.','Yes, I am well.',0),
@@ -22704,10 +22704,28 @@ function kmqTalk(m){const F=S.flags,D=KMQ[m],st=kmqState(m);
   choose(M_('Lawentuaeyu?','¿Te sano?','Shall I heal you?'),[{m:'May, chaltu may.',g:S.gloss==='en'?'Yes, thank you.':'Sí, muchas gracias.',v:1},{m:'Ka antü.',g:S.gloss==='en'?'Another day.':'Otro día.',v:0}],v=>{
     if(!v)return say([M_('Kümelkaleaymi.','Que estés bien.','Be well.')]);S.hp=maxHP();S.kutran=0;persist();sfx('heal');say([N('Canta bajito y te pasa una rama de foye por los hombros. El cansancio y los males se van.','She sings softly and passes a foye branch over your shoulders. Weariness and ills go away.'),M_('Kümelkaleaymi.','Que estés bien.','Be well.')])},true,true)}
 
+/* ---------- eight different women: the same painted sheet with other cloth and hair (Dec 22), until each has a sheet of her own ----------
+   cloth: [hue, saturation, lightness factor] for the blue of the dress; band: the same for the red; grey: how far the hair has gone white */
+const KMQ_DYE={machi_wen:{cloth:[260,.10,.62],band:[212,.62,1],grey:.40},machi_ket:{cloth:[150,.52,.92],band:[46,.80,1.05]},machi_traf:{cloth:[338,.52,1.02],band:[186,.55,.95]},
+  machi_kach:{cloth:[190,.62,1.16],band:[24,.85,1.02],grey:.18},machi_rimu:{cloth:[278,.38,.98],band:[8,.70,.85],grey:.46},machi_ellk:{cloth:[214,.14,1.55],band:[20,.18,1.15],grey:.26},machi_lof:{cloth:[230,.08,.50],band:[322,.62,1.05]}};
+const KMQ_LOOK={k_wlof:'machi_wen',kv_kellu:'machi_ket',kf_traf:'machi_traf',kw_kellu:'machi_kach',kr_lof:'machi_rimu',ed_lof:'machi_ellk',kp_lof:'machi_lof'};
+function kmqDye(src,D){const w=src.naturalWidth||src.width,h0=src.naturalHeight||src.height,[cv,c]=mk(w,h0);c.drawImage(src,0,0);const im=c.getImageData(0,0,w,h0),d=im.data;
+  const put=(i,h,s,l)=>{l=Math.min(.93,l);const C=(1-Math.abs(2*l-1))*s,X=C*(1-Math.abs((h/60)%2-1)),m=l-C/2,a=h<60?[C,X,0]:h<120?[X,C,0]:h<180?[0,C,X]:h<240?[0,X,C]:h<300?[X,0,C]:[C,0,X];for(let k=0;k<3;k++)d[i+k]=Math.round((a[k]+m)*255)};
+  for(let i=0;i<d.length;i+=4){if(d[i+3]<10)continue;const y=Math.floor(i/4/w)/h0,r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,dd=mx-mn,s=dd?dd/(1-Math.abs(2*l-1)):0;
+    let h=0;if(dd){h=(mx===r?((g-b)/dd)%6:mx===g?(b-r)/dd+2:(r-g)/dd+4)*60;if(h<0)h+=360}
+    if(h>=205&&h<=265&&s>.22&&l>.07&&l<.6)put(i,D.cloth[0],D.cloth[1],l*D.cloth[2]);
+    else if((h<=10||h>=345)&&s>.55&&l>.2)put(i,D.band[0],D.band[1],l*D.band[2]);
+    else if(D.grey&&s<.2&&l>.095&&l<.42&&y<.56)put(i,215,.05,l+D.grey)}
+  c.putImageData(im,0,0);return cv}
+for(const k in KMQ_DYE){LOOKS[k]=LOOKS.machi;for(const g of ['npc','cc','seat','bust'])if(typeof GEMI!=='undefined'&&GEMI[g])Object.defineProperty(GEMI[g],k,{configurable:true,enumerable:false,get(){return this.machi}})}
+{const C=new Map();const dy=(im,look)=>{let m=C.get(im);if(!m)C.set(im,m={});return m[look]||(m[look]=kmqDye(im,KMQ_DYE[look]))};
+ const _hc=hdChar;hdChar=function(look,dir,fr){if(!KMQ_DYE[look])return _hc.apply(this,arguments);if(typeof KYOW!=='undefined'&&KYOW[look])return _hc.apply(this,arguments);   // a sheet of her own (art/kuyfi/ow_<look>.png) wins
+   const r=_hc.call(this,'machi',dir,fr);return r&&{im:dy(r.im,look),flip:r.flip}}}
+
 /* ---------- on the maps ---------- */
-MAPS.ed_lof.ents=(MAPS.ed_lof.ents||[]).concat([{id:'km_edp',kind:'npc',look:'elder',fem:1,x:20,y:10,dir:'up',fixed:1,bub:['Kutranün...'],talk:()=>say([L('Papay','Mari mari. Iñche kutranün.','Buenas. Estoy enferma.','Hello. I am ill.')])}]);
+MAPS.ed_lof.ents=(MAPS.ed_lof.ents||[]).concat([{id:'km_edp',kind:'npc',look:'elder',fem:1,x:20,y:10,dir:'up',fixed:1,bub:['Kutrankülen...'],talk:()=>say([L('Papay','Mari mari. Iñche kutrankülen.','Buenas. Estoy enferma.','Hello. I am ill.')])}]);
 for(const m in KMQ){const D=KMQ[m],mp=MAPS[m];if(!mp)continue;const [x,y]=D.at,id='km_m_'+m;
-  mp.ents=(mp.ents||[]).concat([{id,kind:'npc',look:'machi',fem:1,x,y,dir:'down',fixed:1,bub:['Mari mari!','Lawen...'],talk:()=>kmqTalk(m)},{id:'km_r_'+m,kind:'npc',look:'rewe',x:x+1,y,fixed:1,talk:()=>reweTalk()}]);
+  mp.ents=(mp.ents||[]).concat([{id,kind:'npc',look:KMQ_LOOK[m]||'machi',fem:1,x,y,dir:'down',fixed:1,bub:['Mari mari!','Lawen...'],talk:()=>kmqTalk(m)},{id:'km_r_'+m,kind:'npc',look:'rewe',x:x+1,y,fixed:1,talk:()=>reweTalk()}]);
   KQM[id]=()=>{const s=kmqState(m);return s===0||s===2};KQS.add(id);KYA_TXT[id]=['La machi tiene algo que pedirte.','The machi has something to ask of you.'];
   for(const p of D.p){const e=mp.ents.find(e=>e.id===p);if(!e)continue;const q=KQM[p],want=()=>kmqWant(m).includes(p);
     if(!q)KQS.add(p);KQM[p]=F=>want()||!!(q&&q(F));if(!KYA_TXT[p])KYA_TXT[p]=['Un encargo de la machi.','An errand for the machi.']}}

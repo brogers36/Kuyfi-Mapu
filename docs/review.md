@@ -1100,7 +1100,7 @@ Battle: the old "promise" -ayu for kewa-/ülkantu- (next-round) is gone from the
 - **Wente lof:** Papay: umawtunge. Ngürekafe: küdawkilnge. Kona: trekakilnge. · Machi pi: «...» · Llükakilnge.
 - **Ketrawe:** Küla kallfü rayen, epu chod rayen, kiñe lig rayen.
 - **Trafkintuwe:** Tañi kuwü kutrani. Küdawlan. · Tañi pilun kutrani. Umawtulan. · Tañi namun kutrani. Trekalan. · Ti domo küdawlay. Ka domo umawtulay. Ti fücha wentru lefkiawi!
-- **Kachilla mapu:** Wüne ko yemeaymi. Fey wüla lawen yemeaymi. (⚠ wüne / fey wüla as 'first / then') · Tañi pütra kutrani. · Ti chachay pun mew pütuay. Küla antü müten. · Pun mew pütuaymi / pütuan.
+- **Kachilla mapu:** Wüne ko yemeaymi. Fey wüla lawen yemeaymi. ✅ (wüne... fey wüla: Brandon, Dec 22) · Tañi pütra kutrani. · Ti chachay pun mew pütuay. Küla antü müten. · Pun mew pütuaymi / pütuan.
 - **Rimü lof:** Tañi laku kutrani. · Tañi ñuke umawtulay. · Tañi püñeñ trekalay. · Kutranürkey. (⚠ -ürke- after n, as in wefürkey) · Umawtularkey. · Trekalarkey.
-- **Ellkachi Mapu:** Fill antü lawentukefiñ. Welu wüle ngelay. (⚠ 'there is no tomorrow') · Iñche kutranün. (⚠ kutranün or kutranken/kutranküley?) · Wüle mülefule, kümelkaleafuymi. (⚠) · Kümelkaleafun.
+- **Ellkachi Mapu:** Fill antü lawentukefiñ. ✅ Welu wüle ngelayay. · ✅ Iñche kutrankülen. · ✅ Wüle mülefule, kümelkaleafuymi. (Brandon, Dec 22) · Kümelkaleafun.
 - **Lof of today:** Kümelkaleymi? Kümelkalen. · Kümelkaley.
