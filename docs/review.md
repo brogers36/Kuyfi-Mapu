@@ -1091,3 +1091,16 @@ Battle: the old "promise" -ayu for kewa-/ülkantu- (next-round) is gone from the
 - ⚠ Before the end, Nawel: «Kom ül...» · «Ülkantuaiñ?» with the answers «May» / «Petu».
 - ⚠ Conversations: the app's questions and answers as they are (Chumleymi? Kümelkalen. · Iney pingeymi? [name] pingen. · Tunten tripantu nieymi? Mari tripantu nien. · Chem nieymi? Nien kiñe kawellu. · Chew tuwimi? Temuko tuwün. · Tunten trewa nieymi? Epu trewa nien.) and the app's am questions, heard without a gloss.
 - The fragment «-kil-» forms use the app's spelling (amukilnge).
+
+## Dec 22: machi (src/kuymachi.js) ⚠ all to be approved
+- Cultural choices to confirm: the machi asks for a messenger (listen, ask, carry, say); no spirits, trance or ceremony as play; rewe beside her in every lof, also in Trafkintuwe and Ellkachi Mapu; you ask permission before cutting plants; six done = a piwke.
+- **Taken from Kewün:** Iñche machi. · Lawentuaeyu? · May, chaltu may. / Ka antü. · Epu lawen elueyu. · Kümelkaleaymi.
+- **From Mapudungukeaiñ (AVENUE):** Chem kutran am nieymi? · Chem dungu am miawülimi? · Chumal am ngillatukefuy che? · kutranfaluwi · lefkiawi · kümelkalen.
+- **Pukem lof:** Tañi longko / namun / kuwü kutrani. · Ñi longko kutrani. · Tami longko kutrani. (tañi is not offered as a wrong answer, since it can also be 'su')
+- **Wente lof:** Papay: umawtunge. Ngürekafe: küdawkilnge. Kona: trekakilnge. · Machi pi: «...» · Llükakilnge.
+- **Ketrawe:** Küla kallfü rayen, epu chod rayen, kiñe lig rayen.
+- **Trafkintuwe:** Tañi kuwü kutrani. Küdawlan. · Tañi pilun kutrani. Umawtulan. · Tañi namun kutrani. Trekalan. · Ti domo küdawlay. Ka domo umawtulay. Ti fücha wentru lefkiawi!
+- **Kachilla mapu:** Wüne ko yemeaymi. Fey wüla lawen yemeaymi. (⚠ wüne / fey wüla as 'first / then') · Tañi pütra kutrani. · Ti chachay pun mew pütuay. Küla antü müten. · Pun mew pütuaymi / pütuan.
+- **Rimü lof:** Tañi laku kutrani. · Tañi ñuke umawtulay. · Tañi püñeñ trekalay. · Kutranürkey. (⚠ -ürke- after n, as in wefürkey) · Umawtularkey. · Trekalarkey.
+- **Ellkachi Mapu:** Fill antü lawentukefiñ. Welu wüle ngelay. (⚠ 'there is no tomorrow') · Iñche kutranün. (⚠ kutranün or kutranken/kutranküley?) · Wüle mülefule, kümelkaleafuymi. (⚠) · Kümelkaleafun.
+- **Lof of today:** Kümelkaleymi? Kümelkalen. · Kümelkaley.
