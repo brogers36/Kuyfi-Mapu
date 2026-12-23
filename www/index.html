@@ -26,7 +26,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     const kick=()=>{if(kicked||!had||!reg.waiting||document.readyState!=='loading')return;if(!once())return;kicked=true;try{window.stop()}catch(e){}setTimeout(()=>location.reload(),4000)};
     kick();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')kick()})});
     reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{})}
-window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='883342b-202612222244';
+window.KY_FILM_V='f53607382f';window.KEWUN_BUILD='fd2628f-202612230052';
 (function(){
   let shown=0;
   /* Dec 16: one try per new build (kept across launches); if the page still does not match after that try, stay quiet: never a reload or banner loop */
@@ -6469,7 +6469,7 @@ const aliveE=()=>B.en.filter(e=>!e.dead);
 function bossBlock(e){const T=ET[e.t];if(!T.boss)return false;if(e.down||e.sl||e.stag||e.dreaming||e.hidden||e.hp<=0)return false;
   if(e.parry){e.parry=0;return true}
   return Math.random()<(T.blk||.22)+(S.hm?.08:0)}
-const quizPend=e=>!!B&&ET[e.t].boss&&!B.qok&&!/^ngoyman[1-4]$/.test(e.t)&&!(B.o.chain==='llufu'&&e.t!=='llufu5');
+let quizPend=e=>!!B&&ET[e.t].boss&&!B.qok&&!/^ngoyman[1-4]$/.test(e.t)&&!(B.o.chain==='llufu'&&e.t!=='llufu5');
 function battleMenu(){
   if(B&&B.ngenA&&!B.ngenA.done)return;
   if(B&&B.defA&&!B.defA.done)return;
@@ -12174,6 +12174,11 @@ function guideTarget(){const F=S.flags;
   if(!F.ky_kom)return{map:'k_lof',q:'Pukem lof',es:'Las tareas del lof: el viejo de los epew, la lawentuchefe, el pastor.',en:'The lof\'s tasks: the storyteller, the lawentuchefe, the shepherd.'};
   if(!F.ky_ifun)return{map:'kd_den',q:'Ifünche',es:'Por la loma al lago helado, y de ahí a la cueva.',en:'Over the hill to the frozen lake, and from there into the cave.'};
   if(!F.kq_arc2)return{map:'k_lof',q:'Wüño',es:'Vuelve al lof.',en:'Go back to the lof.'};
+  if(F.kq_makun_ask&&!F.kq_makun_done){   /* Dec 23: the makuñ, step by step (the guide only said «Wente lof» while the wool and the dye are elsewhere) */
+    if(!F.kq_wool2)return{map:'k_lof',q:'Kal',es:'La lana la tiene el pastor de Pukem lof, el lof de abajo.',en:'The shepherd of Pukem lof, the lower lof, has the wool.'};
+    if(!F.kq_dye2)return{map:'k_kmawida',q:'Kolü',es:'El külon de Kurü mawida, al norte del paso, tiene el kolü.',en:'The külon of Kurü mawida, north of the pass, has the kolü.'};
+    if(!F.kq_makun)return{map:'k_wlof',q:'Makuñ',es:'La tejedora de Wente lof espera la lana y el kolü.',en:'The weaver of Wente lof is waiting for the wool and the kolü.'};
+    return{map:'k_wlof',q:'Makuñ',es:'El lonko de Wente lof: el makuñ es para él.',en:'The lonko of Wente lof: the makuñ is for him.'}}
   if(!F.kq_makun_done)return{map:'k_wlof',q:'Wente lof',es:'Por el humedal al este, río arriba: el camino, el paso, el lof de arriba.',en:'Through the wetland to the east, upriver: the road, the pass, the upper lof.'};
   if(!F.ky_truf)return{map:'kt_den',q:'Trufken',es:'Bajo la ruka quemada de Wente lof.',en:'Under the burnt ruka of Wente lof.'};
   return{map:'k_wlof',q:'Pewün',es:'Pukem terminó.',en:'Pukem is over.'}}
@@ -12283,7 +12288,7 @@ const KQM={
  kp_fisher:F=>F.kq_net_ask&&!F.kq_pesc_done, kq_pesc:F=>F.kq_net_ask&&!F.kq_pesc_done, kq_pdog:F=>F.kq_net_ask&&!F.kq_pesc_done,
  kq_gath:F=>F.kq_dau_ask&&!F.kq_dau_done, kq_dau1:F=>F.kq_dau_ask&&!F.kq_dau_done, kq_dau2:F=>F.kq_dau_ask&&!F.kq_dau_done,
  /* Pukem: the way in, and the lof's tasks */
- ky_liwen_m:F=>!F.liwen,
+ ky_liwen_m:F=>!F.ky_meet,
  ky_kimche:F=>F.liwen&&!F.kimke,
  ky_story:F=>F.kimke&&!F.ky_q_epew,
  ky_herb:F=>F.kimke&&!F.ky_q_foye,
@@ -12296,8 +12301,8 @@ const KQM={
  ky_palin1:F=>F.kq_lonko_ask&&!F.kq_lonko_done, ky_palin2:F=>F.kq_lonko_ask&&!F.kq_lonko_done,
  ky_gran:F=>F.ky_kom&&!F.kq_gran_done,
  /* Wente lof */
- kq_weaver2:F=>F.kq_makun_ask&&!F.kq_makun_done,
- kq_wlonko:F=>F.kq_makun_ask&&!F.ky_truf,
+ kq_weaver2:F=>F.kq_makun_ask&&F.kq_wool2&&F.kq_dye2&&!F.kq_makun,
+ kq_wlonko:F=>F.kq_arc2&&!F.ky_truf&&(!F.kq_makun_ask||(F.kq_makun&&!F.kq_makun_done)),
  kq_peni:F=>F.kq_peni_ask&&!F.kq_salt_done, kq_cook2:F=>F.kq_peni_ask&&!F.kq_salt_done,
  /* Pewün: the flooded fields */
  kv_rayen:F=>F.kv_seed_ask&&(!F.ky_amulepe||(F.kv_ox&&!F.kv_ox_done)),
@@ -12320,7 +12325,7 @@ function kyOptTarget(){const F=S.flags;if(!F||!M||!F.kp_task||M.climb)return nul
   if(typeof kchOpen==='function')for(const l of kchOpen())L.push({map:l.map,id:'kch'});   /* Dec 22: the loose leaves of the grammar book */
   let o=L.find(x=>x.map===CUR)||null;
   if(!o&&L.length){const dist={[CUR]:0},q=[CUR];while(q.length){const id=q.shift(),m=MAPS[id];if(!m)continue;
-      for(const t of [...Object.values(m.edges||{}).filter(e=>!(e&&e.krd&&!F[e.req])),...Object.values(m.doors||{})].map(e=>e&&e.to))if(t&&MAPS[t]&&!(t in dist)){dist[t]=dist[id]+1;q.push(t)}}
+      for(const t of [...Object.values(m.edges||{}).filter(e=>!(e&&e.krd&&!F[e.req])),...Object.values(m.doors||{}),...(id==='k_lelfun'&&typeof kySouth==='function'?kySouth():[])].map(e=>e&&e.to))if(t&&MAPS[t]&&!(t in dist)){dist[t]=dist[id]+1;q.push(t)}}
     o=L.filter(x=>x.map in dist).sort((a,b)=>dist[a.map]-dist[b.map])[0]||null}
   KOPT={cur:CUR,o};return o}
 function kyBfsStep(to){if(CUR===to)return null;const prev={[CUR]:null},q=[CUR];
@@ -13362,7 +13367,7 @@ const KY_FIRE=['ayling','kutral','trufkenw','trufken','lupumfe'],KY_COLD=['pire'
 const KY_WX={mawun:{m:'mawün',f:['mawünpe','mawüny','mawünlay'],k:'mawun',es:'que llueva: tu newen sube cada turno; el fuego pega menos',en:'let it rain: your newen rises each turn; fire hits softer'},
   pire:{m:'pire',f:['pirepe','pirey','pirelay'],k:'pire',es:'que nieve: los wekufü a veces no actúan; los del frío pegan más',en:'let it snow: the wekufü sometimes do not act; the cold ones hit harder'},
   kuruftu:{m:'kürüftu',f:['kürüftupe','kürüftuy','kürüftulay'],k:'kuruf',es:'que sople el viento: se ve lo escondido; se acaba la guardia',en:'let the wind blow: the hidden shows; guards drop'},
-  antu:{m:'antü',f:['antüpe','antüngey','antülay'],k:'antu',es:'que salga el sol: se va la escarcha y el silencio; el agua se seca',en:'let the sun shine: frost and silence go; water dries'},
+  antu:{m:'antü',f:['antüpe','antüngey','antüngelay'],k:'antu',es:'que salga el sol: se va la escarcha y el silencio; el agua se seca',en:'let the sun shine: frost and silence go; water dries'},
   mawunkil:{m:'mawünkil',f:['mawünkilpe','mawünlay','mawünpe'],k:'nomawun',es:'que no llueva: se acaba el clima y no sube ninguna crecida',en:'let it not rain: the weather ends and no flood can rise'},
   amule:{m:'amule',f:['amulepe','amuley','amulay'],k:'amule',es:'que siga: el clima de ahora dura tres turnos más',en:'may it go on: the weather now lasts three more turns'}};
 const KY_WXNAME={mawun:['lluvia','rain'],pire:['nieve','snow'],kuruf:['viento','wind'],antu:['sol','sun'],nomawun:['sin lluvia','no rain']};
@@ -13474,7 +13479,7 @@ function kvMudEye(n,line){return()=>{const F=S.flags,k='kv_mud_'+n;if(!F[k]){F[k
   say([L('Fotra',line[0],line[1],line[2]),N(F.kv_mud3?'Es el tercer ojo de barro. En el monte mojado, en el pozo de barro, algo grande se da vuelta.':'Un ojo de barro, '+F.kv_mudn+' de 3. Parpadea y se cierra.',F.kv_mud3?'It is the third mud eye. In the wet forest, in the mud pit, something large turns over.':'A mud eye, '+F.kv_mudn+' of 3. It blinks and closes.')])}}
 STONES.pe={intro:[L('Kura','Kiñe wirintungechi kura pi: «Chem pipe ti mapu?»','Una piedra tallada pregunta: «¿Qué pide la tierra?»','A carved stone asks: "What does the land ask for?"'),
     N('-pe pide que algo pase, a alguien que no eres tú ni yo: mawünpe «que llueva», kürüftupe «que sople el viento».','-pe asks that something happen, of someone who is not you or me: mawünpe "let it rain", kürüftupe "let the wind blow".')],
-  qs:[{q:N('Para la siembra: «¡que salga el sol!»','For the sowing: "let the sun shine!"'),o:['antüpe','antüngey','antülay'],a:'antüpe'},
+  qs:[{q:N('Para la siembra: «¡que salga el sol!»','For the sowing: "let the sun shine!"'),o:['antüpe','antüngey','antüngelay'],a:'antüpe'},
       {q:N('Que Liwen cante: «Liwen ülkantu___»','Let Liwen sing: "Liwen ülkantu___"'),o:['ülkantupe','ülkantuayu','ülkantuy'],a:'ülkantupe'},
       {q:N('Que no venga la crecida: «küpa___»','Let the flood not come: "küpa___"'),o:['küpakilpe','küpalay','küpape'],a:'küpakilpe'}]};
 const KYK9={q:L('Konew','Wenu mew küpakey, mapu mew ñamkey. Pewün mew fentren küpakey. Chem am ta tatey?','Suele venir del cielo y perderse en la tierra. En primavera viene mucha. ¿Qué será?','It usually comes from the sky and is lost in the earth. In spring much of it comes. What could it be?'),
@@ -14397,7 +14402,7 @@ WARPS.rimu=[{m:'Rimü lof',es:'El lof de las tardes largas',en:'The lof of the l
     if(!F.ky_walung2_done){if(!F.kw_shep)return{map:'kw_ruka2',q:'Veranada',es:'El pastor, en su ruka.',en:'The shepherd, in his hut.'};
       if((F.kw_lost||0)<3)return{map:'kw_pewen',q:'Pengepe',es:'El humo quieto.',en:'The still smoke.'};return{map:'kw2_den',q:'Fitruñ',es:'El hoyo con humo.',en:'The smoking hole.'}}
     if(!F.ky_rimu)return{map:'k_lof',q:'Rimü',es:'La papay sabia, junto al kütral.',en:'The wise papay, by the kütral.'};
-    if(!F.ky_rimu1_done){if((F.kr_told||0)<4)return{map:'kr_lof',q:'Epew',es:'Las cuatro rukas del lof.',en:'The four rukas of the lof.'};return{map:'kr_den',q:'Fütra llalliñ',es:'El hoyo de la araña.',en:'The spider\'s hole.'}}
+    if(!F.ky_rimu1_done){if((F.kr_told||0)<4)return{map:'kr_lof',q:'Epew',es:'Las cuatro rukas del lof.',en:'The four rukas of the lof.'};if(!F.kr_hole)return{map:'kr_lof',q:'Fütra llalliñ',es:'El hilo de la araña, en el suroeste del lof.',en:'The spider\'s thread, in the southwest of the lof.'};return{map:'kr_den',q:'Fütra llalliñ',es:'El hoyo de la araña.',en:'The spider\'s hole.'}}
     if(!F.ky_rimu2_done){if((F.kr_echo||0)<3)return{map:'kr_kuru',q:'Awkiñ',es:'Las piedras del eco.',en:'The echo stones.'};return{map:'kr2_den',q:'Weda Awkiñ',es:'La grieta en lo alto.',en:'The crack at the top.'}}}
   return _gt.apply(this,arguments)}}
 if(typeof KS_LIST!=='undefined'){
@@ -14500,7 +14505,7 @@ function kvApprTalk(){const F=S.flags;
   if((F.kv_signs||0)<3)return say([L('Ñamku','Petu? Menoko mew.','¿Todavía no? En el menoko.','Not yet? In the menoko.'),N('('+(F.kv_signs||0)+'/3)','('+(F.kv_signs||0)+'/3)')]);
   say([N('Le cuentas las tres: «Pewün mew, llüngki ülkantukey. Pillmaykeñ wiñokey. Rayen tripakey.» Ñamku las repite moviendo la varilla, y después se queda callado.','You tell him the three: "Pewün mew, llüngki ülkantukey. Pillmaykeñ wiñokey. Rayen tripakey." Ñamku repeats them waving his stick, and then goes quiet.'),
     N('«Ahora yo. Si lo que pasa siempre es -ke-... ¿qué digo para pedir que pase?»','"Now me. If what always happens is -ke-... what do I say to ask for it to happen?"')],
-    ()=>kyAsk3({m:'Antü ___!',es:'Ayúdalo a pedir que salga el sol:',en:'Help him ask for the sun to come out:'},[['antüpe','que haya sol','let the sun shine'],['antükey','suele haber sol','the sun usually shines'],['antüngey','hubo sol','the sun shone']],'antüpe',
+    ()=>kyAsk3({m:'Antü ___!',es:'Ayúdalo a pedir que salga el sol:',en:'Help him ask for the sun to come out:'},[['antüpe','que haya sol','let the sun shine'],['antüngekey','suele haber sol','the sun usually shines'],['antüngey','hubo sol','the sun shone']],'antüpe',
       {_:['Para pedir que pase, -pe. -ke- es lo que pasa siempre.','To ask for it to happen, -pe. -ke- is what always happens.']},
       ()=>{F.kv_appr_done=1;S.gold+=50;persist();
         gainPiwke([L('Ñamku','Antüpe!','¡Que haya sol!','Let the sun shine!'),N('Justo entonces se abre un hueco en las nubes. Ñamku no se mueve, con la varilla en alto, como si hubiera sido él. Te da cincuenta ngülliw «por la clase» y un piwke de su abuela.','Just then a gap opens in the clouds. Ñamku does not move, his stick held high, as if it had been him. He gives you fifty ngülliw "for the lesson" and a piwke from his grandmother.')])}))}
@@ -21562,6 +21567,22 @@ const KY_BLV={fiura:7,ftrewa:7,ngurufe:8,ifunche:9,ftrangli:10,trufken:11,ftromu
 function kyBossUp(t){if(!S||S.hm||KY_BLV[t]==null||!(S.flags&&S.flags.ky_open))return 0;return Math.max(0,Math.min(12,(S.lvl||1)-KY_BLV[t]))}
 {const _mk=mkEnemy;mkEnemy=function(t){const e=_mk.apply(this,arguments),d=kyBossUp(t);
   if(d){e.hp=e.max=Math.max(1,Math.round(e.max*(1+.06*d)));e.am=+((e.am||1)*(1+.04*d)).toFixed(3);e.kyUp=d}return e}}
+/* ============================================================
+   Dec 22 (Brandon: do steps 1 to 4 · 2: rebalance the bosses). The fights were played out in the real battle code, with no cheats, by a player
+   who answers right 85 times in 100 (and by one who gets 60): tools/bal.js. Measured with the ladder above, nobody was ever below two thirds
+   of their newen, the Spider left you at 90 % and the Echo was over in six rounds: on paper the bosses rose, in play they did not, because what
+   you learn (roots, Liwen, Nawel, the songs) grows faster. KY_LAD is a second factor, [newen, blow], set from what was measured, so that each
+   cave boss leaves you a little lower than the one before. The late secret bosses, the eddy's and the first fog's forms were as easy, and go
+   up too; the two first secret ones, which were lost most of the time, hit a little less.
+   With the Kimeltuchefe in the party (kq_book_done) every boss has 20 % more newen and hits 10 % harder: she takes a turn of her own, and the
+   fight should not be shorter for having found her book, only fuller. Losing still softens a story boss (kyLossK).
+   ============================================================ */
+const KY_LAD={ifunche:[1.05,1.3],trufken:[1.1,1.2],mangin:[1.25,1.1],koylatufe:[1.1,1.35],lupumfe:[1.65,1],fitrun:[1.05,1.4],fllallin:[1.75,1.4],awkin:[1.85,1.4],
+  ftrangli:[.9,.85],ftromu:[.8,.9],fkuruf:[.9,.9],fpinda:[1.3,1.6],fdewu:[1.3,1.15],fllufken:[1.25,1.2],faliwen:[1.8,1.6],fnguru:[1.85,1.8],fpudu:[1.75,1.8],ktrapial:[1.9,1.7],
+  ngurufe:[.85,1],ed_noon:[2.2,2.2],ed_counter:[2.1,2],ed_heart0:[1.3,1.7],ed_heart1:[1.3,1.7],ed_heart2:[1.3,1.7],nf_walk:[1.3,1.7],nf_fly:[1.3,1.7],nf_veil:[1.3,1.7]};
+{const _mk=mkEnemy;mkEnemy=function(t){const e=_mk.apply(this,arguments);if(!S||S.hm||!(S.flags&&S.flags.ky_open)||!(KY_LAD[t]||KY_BLV[t]!=null))return e;
+  const L=KY_LAD[t]||[1,1],k=S.flags.kq_book_done?[1.2,1.1]:[1,1];
+  e.hp=e.max=Math.max(1,Math.round(e.max*L[0]*k[0]));e.am=+((e.am||1)*L[1]*k[1]).toFixed(3);return e}}
 
 /* ============================================================
    Dec 19 (Brandon): "the battle music is the same as Kewün. Let's make new battle music for this game."
@@ -21738,9 +21759,11 @@ autoGuide=function(){const F=S&&S.flags;if(!F)return null;const g=guideTarget();
   for(let i=0;i<4;i++)or('kr_tell'+i,F=>F.ky_rimu&&!F['kr_ep'+(i+1)])}
 const KQT=[
   ['kv_leufu','2,2',F=>F.ky_pe&&!F.kv_low],
+  ['k_kmawida','5,9',F=>F.kq_makun_ask&&!F.kq_dye2],
   ['kw_kellu','24,3',F=>F.ky_nawel&&!F.kw_f1],['kw_kellu','8,10',F=>F.ky_nawel&&!F.kw_f2],['kw_kellu','28,11',F=>F.ky_nawel&&!F.kw_f3],
   ['kw_pewen','30,3',F=>F.kw_shep&&!F.kw_an1],['kw_pewen','4,12',F=>F.kw_shep&&!F.kw_an2],['kw_pewen','24,12',F=>F.kw_shep&&!F.kw_an3],
   ['kr_kuru','8,4',F=>F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.kr_echo1],['kr_kuru','28,12',F=>F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.kr_echo2],['kr_kuru','12,12',F=>F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.kr_echo3],
+  ['kr_lof','8,11',F=>F.ky_rimu&&F.kr_ep4&&!F.kr_hole],   /* Dec 23: the spider's thread, found without an arrow by playing the story in order */
   ['kr_pewen','15,11',F=>F.kr_pin0&&!F.kr_asked],
   ['kr_pewen','7,4',F=>F.kr_asked&&!F.kr_pinon_done&&!F.kr_c1],['kr_pewen','25,5',F=>F.kr_asked&&!F.kr_pinon_done&&!F.kr_c2],['kr_pewen','30,10',F=>F.kr_asked&&!F.kr_pinon_done&&!F.kr_c3],
   ['kr_kuyfi','15,6',F=>F.kr_follow&&!F.mys5],['kr_kuyfi','8,6',F=>F.mys5&&!F.kr_pewen_done]];
@@ -21763,6 +21786,7 @@ function kyStairsAt(id){const m=MAPS[id];if(!m||!m.stairs||!m.stairs.to)return n
 function kyRoute(to){if(CUR===to)return null;const F=S.flags,prev={[CUR]:null},q=[CUR];
   while(q.length){const id=q.shift();if(id===to)break;const m=MAPS[id];if(!m)continue;
     for(const d in (m.edges||{})){if(m.edges[d].krd&&!F[m.edges[d].req])continue;const t=m.edges[d].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,dir:d};q.push(t)}}
+    if(id==='k_lelfun'&&typeof kySouth==='function')for(const w of kySouth())if(!(w.to in prev)){prev[w.to]={from:id,dir:'down'};q.push(w.to)}   /* the fork south of Pire lelfün */
     for(const k in (m.doors||{})){const t=m.doors[k].to;if(t&&MAPS[t]&&!(t in prev)){prev[t]={from:id,door:k};q.push(t)}}
     const st=m.stairs&&m.stairs.to;if(st&&MAPS[st]&&!(st in prev)&&!(m.stairs.req&&!F[m.stairs.req])){const s=kyStairsAt(id);if(s){prev[st]={from:id,door:s};q.push(st)}}}
   if(!(to in prev))return null;let t=to;while(prev[t]&&prev[t].from!==CUR)t=prev[t].from;return prev[t]?Object.assign({to:t},prev[t]):null}
@@ -22743,6 +22767,143 @@ function kmqTiles(){for(const k in KMQ_FL)if(KMQ_FL[k][0]===CUR){const [x,y]=k.s
     const es=d?'La machi confía en tu palabra, y te sana cuando la visitas. ('+D.t[0]+')':st===2?(m==='kv_kellu'?'Cuando tengas las flores que pidió la machi, llévaselas. Ella puede repetirte el pedido.':'Vuelve donde la machi.'):m==='kv_kellu'?'Junta las flores que pidió la machi. Ella puede repetirte el pedido.':m==='kw_kellu'?(F.km_kw_told?'Lleva el lawen al chachay que trenza sogas y dile cuándo tomarlo.':kmqGot(m,'kw_water')?'Busca la planta junto a la siembra, al oeste.':'Wüne ko: pide agua a la mujer del cántaro.'):'Habla con la gente que te nombró la machi: '+(w===1?'falta una persona.':'faltan '+w+'.');
     const en=d?'The machi trusts your word, and heals you when you visit. ('+D.t[1]+')':st===2?(m==='kv_kellu'?'When you have the flowers the machi asked for, take them to her. She can repeat what she asked for.':'Go back to the machi.'):m==='kv_kellu'?'Gather the flowers the machi asked for. She can repeat what she asked for.':m==='kw_kellu'?(F.km_kw_told?'Take the lawen to the chachay who braids ropes, and tell him when to drink it.':kmqGot(m,'kw_water')?'Find the plant by the sown field, to the west.':'Wüne ko: ask the woman with the jug for water.'):'Talk with the people the machi named: '+(w===1?'one person left.':w+' left.');
     QL.push({t,done:d,es,en});ls.push(L('',(d?'■ ':'▶ ')+t,es,en))}return ls}}
+
+/* ============================================================
+   Dec 22 (Brandon: do steps 1 to 4 · 3: a defeat animation for every boss that had none). These used to blink out. Each now goes the way
+   it lived, drawn with its own battle picture in the defeat engine (src/defeat.js):
+     Fütra koypu    slumps and runs back into water, a puddle with rings        Fütra dewü   swells and bursts into the wheat it ate
+     Fütra mañke    falls out of the sky in dark feathers                       Fütra ngürü  a trick to the end: it was a heap of dry leaves
+     Fütra püdü     goes to leaf from the feet up, with a small light           Fiura        crumbles from the head down, moss and rot
+     Fütra trewa    frays away as smoke                                         Ngürüfe      dives, and the water closes over it
+     the Keeper of Noon   cracks with light and lets the sun go                 Rakikurafe   its counted stones drop one by one
+     Ñamlu antü     (its last form) winds itself up to a point, and opens as one day of light
+   A or B skips. The bosses play it after the right answer; the lesser ones when they are the last standing (quizPend holds them).
+   ============================================================ */
+const KDF={
+  fkoypu:{m:'melt',T:210,c:['#7fb4d8','#cfe8f8','#5a7c94']},ngurufe:{m:'melt',T:190,c:['#7fb4d8','#e2f2ff','#466a88']},
+  fdewu:{m:'grain',T:280,c:['#f0c850','#d89c30','#fff0b0']},fnguru:{m:'leaves',T:280,c:['#c8642c','#e0a03c','#8c3c20','#b88430'],dir:1},
+  fpudu:{m:'leaves',T:300,c:['#a8b850','#d0a038','#7c5424','#c87430'],dir:0,orb:1},fiura:{m:'crumble',T:270,c:['#5c7838','#3c4a28','#8c9c50'],n:80,puff:'#4a5a34'},
+  ftrewa:{m:'smoke',T:230,c:['#e8eef6','#aab6c8','#ffffff']},ed_noon:{m:'light',T:300,c:['#fff2b0','#ffc848','#ffffff'],orb:1},
+  ed_counter:{m:'stones',T:330,c:['#b8b0a4','#e8e0d0','#8c8478'],n:22},ed_heart2:{m:'wind',T:300,c:['#ffe9a0','#a8b8ff','#ffffff'],orb:1}};
+for(const t in KDF)if(ET[t]&&!DEFEAT[t]){DEFEAT[t]={T:KDF[t].T,base:()=>enemyCanvas(t,ET[t].bs,(typeof GEM_ON!=='undefined'&&GEM_ON&&GEMI.idl&&GEMI.idl[t])?10:0)};DEFX[t]=[kdfSet,kdfStep,kdfDraw]}
+/* the condor falls the way the giant hummingbird does, in its own colours */
+DEFEAT.fmanke={T:300,base:()=>enemyCanvas('fmanke',ET.fmanke.bs,(typeof GEM_ON!=='undefined'&&GEM_ON&&GEMI.idl&&GEMI.idl.fmanke)?10:0)};
+DEFX.fmanke=[DEFX.fpinda[0],function(A,D){DEFX.fpinda[1](A,D);for(const p of A.fx){if(p.col==='#8affb4')p.col='#d8dce8';else if(p.col==='#3fd07a')p.col='#4a4c5c'}},DEFX.fpinda[2]];
+
+const kdfC=K=>K.c[Math.floor(Math.random()*K.c.length)];
+function kdfSet(A){const Q=A.Q,K=KDF[A.k];A.K=K;A.cx=A.x0+Q.W/2;A.cy=A.y0+Q.H/2;A.lv=[];A.orb=null;A.sq=0;A.sc=1;A.rot=0;A.al=1;A.br=0;
+  A.lo=Q.H-1;A.hi=0;if(Q.px){let f=0;for(let y=0;y<Q.H;y++)for(let x=0;x<Q.W;x++)if(Q.px[(y*Q.W+x)*4+3]>10){if(!f){A.hi=y;f=1}A.lo=y;break}}
+  A.by=A.y0+A.lo;   // where its feet are on the screen
+  if(K.m==='melt'||K.m==='wind')return;
+  A.wait=1;         // drawn whole until it starts to go
+  if(K.m==='light')A.cr=dCracks(Q.W/2,Q.H*.45,11,70,11)}
+function kdfFrac(A,n){A.wait=0;A.frags=dFrac(A.Q,()=>true,n)}
+function kdfLeaf(A,x,y,vx,vy){const K=A.K;A.lv.push({x,y,vx,vy,a:Math.random()*6.28,va:(Math.random()-.5)*.25,col:kdfC(K),s:2+Math.random()*2.4,p:Math.random()*6.28,rest:0})}
+function kdfOrb(A,y){A.orb={x:A.cx,y:y==null?A.cy:y,t:0}}
+function kdfStep(A){const t=A.t,K=A.K,Q=A.Q,c0=K.c[0];
+  if(t===1){B.flash=6;dSparks(A,A.cx,A.cy,12,c0,2);dCrack(.7)}
+  A.ox=t<36?(t%4<2?2:-2):0;
+  for(const l of A.lv){if(l.rest)continue;l.p+=.09;l.vy=Math.min(1.1,l.vy+.03);l.vx*=.985;l.x+=l.vx+Math.sin(l.p)*.7;l.y+=l.vy;l.a+=l.va;if(l.y>=A.gy-1-Math.random()*3){l.rest=1;l.y=A.gy-Math.random()*4}}
+  if(A.orb){A.orb.t++;A.orb.y-=.4;A.orb.x+=Math.sin(A.orb.t*.08)*.35}
+  if(K.m==='melt'){                                       // sinks into its own puddle
+    if(t===38){dRumble(.8,.08);noiseBurst(.5,.1,700)}
+    if(t>38&&t<130){A.sq=SSd((t-38)/92);if(t%3===0)A.fx.push({k:'s',x:A.cx+(Math.random()-.5)*Q.W*.7,y:A.by-(1-A.sq)*Q.H*.5*Math.random(),vx:(Math.random()-.5)*1.4,vy:-1-Math.random(),g:.12,dr:.98,col:kdfC(K),l:26,fl:12,floor:A.by});
+      if(t%12===0){noiseBurst(.14,.07,900);dTick(420+Math.random()*200,.03)}}
+    if(t===130){noiseBurst(.4,.14,1100);for(let i=0;i<22;i++)A.fx.push({k:'s',x:A.cx+(Math.random()-.5)*30,y:A.by-2,vx:(Math.random()-.5)*3.4,vy:-1.6-Math.random()*2.2,g:.13,dr:.99,col:kdfC(K),l:34,fl:12,floor:A.by})}
+    return}
+  if(K.m==='grain'){
+    if(t>36&&t<78){A.sc=1+.16*SSd((t-36)/42)+(t%4<2?.012:0);if(t%6===0)dTick(500+t*10,.05)}
+    if(t===78){kdfFrac(A,46);A.sc=1;B.shake=12;B.flash=6;dThud(1);noiseBurst(.5,.16,2600);for(const F of A.frags)dBurst(A,F,Q.W/2,Q.H*.6,3,1.6);
+      for(let i=0;i<150;i++)A.fx.push({k:'c',x:A.cx+(Math.random()-.5)*Q.W*.5,y:A.cy+(Math.random()-.5)*Q.H*.4,vx:(Math.random()-.5)*4.4,vy:-1-Math.random()*3.6,g:.14,col:kdfC(K),l:150+Math.random()*50,fl:30,floor:A.gy-Math.random()*3})}
+    if(t>78&&t<150&&t%4===0)noiseBurst(.05,.05,3400);
+    return}
+  if(K.m==='leaves'){
+    if(t===44){kdfFrac(A,64);A.ord=A.frags.slice().sort(K.dir?(a,b)=>b.f.cx-a.f.cx:(a,b)=>b.f.cy-a.f.cy);A.k0=0;sfx('cast')}
+    if(t>44&&t<150&&A.ord){const n=Math.floor((t-44)/92*A.ord.length);while(A.k0<n&&A.k0<A.ord.length){const F=A.ord[A.k0++];F.rel=1;F.rest=1;F.gone=1;const x=A.x0+F.f.cx,y=A.y0+F.f.cy;for(let i=0;i<4;i++)kdfLeaf(A,x+(Math.random()-.5)*F.f.w,y+(Math.random()-.5)*F.f.h,(K.dir?1:0)+(Math.random()-.5)*1.6,-.6-Math.random()*.9)}
+      A.frags=A.frags.filter(F=>!F.gone);if(t%7===0)noiseBurst(.1,.05,4200)}
+    if(t===150&&K.orb){kdfOrb(A,A.gy-14);sfx('heal')}
+    return}
+  if(K.m==='crumble'||K.m==='stones'){
+    if(t===44){kdfFrac(A,K.n);dRumble(.5,.12)}
+    if(t>=44&&A.frags.length){const st=K.m==='stones',ev=st?Math.max(4,10-Math.floor((t-44)/40)*2):2;
+      if((t-44)%ev===0){const up=A.frags.filter(F=>!F.rel).sort((a,b)=>a.f.cy-b.f.cy);for(let k=0;k<(st?1:2)&&k<up.length;k++){const F=up[k];dRel(A,F,(Math.random()-.5)*(st?2.4:1.1),-Math.random()*(st?1.4:.6),(Math.random()-.5)*.2);
+          if(st){tone('triangle',660-Math.min(440,(t-44)*2),440-Math.min(300,(t-44)*1.4),.09,.1);dSparks(A,F.x,F.y,3,K.c[1],1)}else if(Math.random()<.5)A.fx.push({k:'d',x:F.x,y:F.y,vx:(Math.random()-.5)*.5,vy:-.3-Math.random()*.4,dr:.98,r:3,gr:.2,a:.5,col:K.puff,l:60,fl:40})}
+        if(!up.length&&!A.end){A.end=1;dThud(.8);dDust(A,A.cx,A.gy,14,2)}}}
+    return}
+  if(K.m==='smoke'){
+    if(t>=36&&t<150){A.sq=SSd((t-36)/114);if(t%2===0){const y=A.by-A.sq*(A.lo-A.hi);A.fx.push({k:'d',x:A.cx+(Math.random()-.5)*Q.W*.6,y,vx:.5+Math.random()*.8,vy:-.5-Math.random()*.7,dr:.99,r:3+Math.random()*3,gr:.18,a:.5,col:kdfC(K),l:60+Math.random()*30,fl:46})}
+      if(t%18===0)noiseBurst(.3,.05,600)}
+    if(t===40)tone('sine',420,150,1.1,.07);
+    return}
+  if(K.m==='light'){
+    if(t<120){A.br=SSd(t/120);if(t%Math.max(3,14-Math.floor(t/11))===0)dTick(900+t*12,.05)}
+    if(t===120){kdfFrac(A,60);B.flash=14;B.shake=14;dThud(1);sfx('lvl');for(const F of A.frags)dBurst(A,F,Q.W/2,Q.H*.45,4,1);dSparks(A,A.cx,A.cy,50,K.c[0],3.6);kdfOrb(A,A.cy-6)}
+    return}
+  if(K.m==='wind'){                                       // turns ever faster and smaller, then opens
+    if(t>30&&t<140){const k=(t-30)/110;A.rot-=.02+k*k*.5;A.sc=1-.96*SSd(k);if(t%2===0){const a=Math.random()*6.28,r=60*(1-k*.5);A.fx.push({k:'s',x:A.cx+Math.cos(a)*r,y:A.cy+Math.sin(a)*r*.7,vx:-Math.cos(a)*r/16,vy:-Math.sin(a)*r*.7/16,g:0,dr:1,col:kdfC(K),l:16,fl:8})}
+      if(t%Math.max(2,10-Math.floor(k*9))===0)dTick(500+k*1900,.05)}
+    if(t===140){A.al=0;B.flash=16;B.shake=8;sfx('lvl');dSparks(A,A.cx,A.cy,60,K.c[0],3.4);dSparks(A,A.cx,A.cy,20,K.c[1],2.2);kdfOrb(A)}}
+}
+function kdfSprite(c,A,al){const Q=A.Q,K=A.K,x=A.x0+A.ox,H=A.lo+1;c.save();c.imageSmoothingEnabled=false;c.globalAlpha=al*A.al;
+  if(K.m==='melt'){const k=A.sq,h=H*(1-k),w=Q.W*(1+k*.5);if(h>1){c.globalAlpha=al*(1-k*k*.5);for(let i=0;i<h;i+=2){const wob=Math.sin(i*.25+A.t*.2)*k*5;c.drawImage(Q.mir,0,Math.min(H-1,i/h*H),Q.W,Math.max(1,2/h*H),Math.round(A.cx+A.ox-w/2+wob),Math.round(A.by+1-h+i),w,2)}}
+    if(k>0){const pw=Q.W*(.25+.4*k),e=(a,r,s)=>{c.globalAlpha=al*a;c.beginPath();c.ellipse(A.cx,A.by+1,pw*r,pw*r*.17,0,0,6.283);if(s){c.strokeStyle=K.c[1];c.lineWidth=1;c.stroke()}else{c.fillStyle=K.c[2];c.fill()}};e(.6*k,1,0);for(let i=0;i<3;i++){const q=((A.t+i*22)%66)/66;e((1-q)*.7*k,.15+q*.85,1)}}
+    c.restore();return}
+  if(K.m==='smoke'){const h=Math.max(0,Math.round((A.lo-A.hi)*A.sq));const keep=H-h;if(keep>0)for(let y=0;y<keep;y++){const d=keep-y;if(d<10&&((y*7+A.t)%10)>d)continue;c.drawImage(Q.mir,0,y,Q.W,1,x+(d<14?Math.round(Math.sin(y+A.t*.3)*(14-d)*.25):0),A.y0+y,Q.W,1)}c.restore();return}
+  c.translate(Math.round(A.cx+A.ox),K.m==='grain'?A.by:Math.round(A.cy));if(A.rot)c.rotate(A.rot);c.scale(A.sc,A.sc);c.drawImage(Q.mir,-Q.W/2,K.m==='grain'?-A.lo:-Q.H/2);
+  if(A.br>0){c.globalCompositeOperation='lighter';c.globalAlpha=al*A.br*.8;c.drawImage(Q.mir,-Q.W/2,-Q.H/2)}c.restore()}
+function kdfDraw(c,A){const K=A.K,al=dFade(A);
+  if(K.m==='light'&&A.br>0&&A.t<150){const a=A.t<120?A.br:1-(A.t-120)/30;c.save();c.globalCompositeOperation='lighter';c.translate(A.cx,A.cy);c.rotate(A.t*.006);for(let i=0;i<10;i++){c.rotate(.628);c.globalAlpha=a*.16*(i%2?1:.6);c.fillStyle=K.c[i%2];c.beginPath();c.moveTo(0,0);c.lineTo(150,-9);c.lineTo(150,9);c.fill()}c.restore()}
+  if(A.wait||K.m==='melt'||K.m==='smoke'||(K.m==='wind'&&A.al>0))kdfSprite(c,A,al);
+  if(K.m==='light'&&A.wait)drawCracks(c,A.cr,A.t/100,A.x0+A.ox,A.y0,true);
+  if(A.frags.length)drawFrags(c,A,al);
+  c.save();for(const l of A.lv){c.save();c.globalAlpha=al;c.translate(l.x,l.y);c.rotate(l.a);c.fillStyle=l.col;c.beginPath();c.ellipse(0,0,l.s,l.s*(l.rest?.4:.25+.35*Math.abs(Math.sin(l.p))),0,0,6.283);c.fill();c.restore()}c.restore();
+  drawFX(c,A,al);
+  if(A.orb){const o=A.orb,a=al*Math.max(0,Math.min(1,o.t/12))*Math.max(0,1-o.t/160),r=K.m==='leaves'?14:26;if(a>0){c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(o.x,o.y,1,o.x,o.y,r);
+    g.addColorStop(0,'rgba(255,250,220,'+(.95*a).toFixed(2)+')');g.addColorStop(.35,'rgba(255,220,130,'+(.55*a).toFixed(2)+')');g.addColorStop(1,'rgba(255,200,90,0)');c.fillStyle=g;c.fillRect(o.x-r-1,o.y-r-1,r*2+2,r*2+2);c.restore()}}}
+
+/* the lesser bosses: when one is the last standing it staggers instead of blinking out, and then plays its defeat */
+const kdfMini=e=>!!(e&&KDF[e.t]&&ET[e.t]&&!ET[e.t].boss&&B&&!B.defA&&!(B.en||[]).some(x=>x!==e&&!x.dead&&x.hp>0));
+{const _qp=quizPend;quizPend=function(e){return kdfMini(e)||_qp.apply(this,arguments)}}
+{const _v=victory;victory=function(){
+  if(B&&B.en&&!B.defA&&!(B.o&&B.o.final)){
+    const vb=B.en.find(e=>e.hp<=0&&!e.dead&&(kdfMini(e)||(ET[e.t]&&ET[e.t].boss&&DEFX[e.t]&&e.t!=='fpinda')));
+    if(vb){const ask=ET[vb.t].boss&&S.flags&&S.flags.ky_open&&!B.kyQok&&!B.ngenA&&!(B.o&&(B.o.arena||B.o.kytut));
+      if(!ask){vb.stag=0;defStart(vb);return}}}
+  return _v.apply(this,arguments)}}
+
+/* ============================================================
+   Dec 23 (found by playing the whole story in order, tools/story.js): the road south of Pire lelfün leads to another land in each season.
+   Two things were wrong from Walüng on:
+     · the gold path and the name on the exit still pointed to Ketrawe, so from Pukem lof nothing showed the way to Kachilla mapu or Rimü lof;
+     · Ketrawe, Füta leufü, Trafkintuwe and the coast (17 maps, with people still asking for things) could not be walked to any more, only
+       reached from a kütral.
+   Now the road forks: every land you have reached is one of its ways, you choose, and the arrows count all of them.
+   ============================================================ */
+function kySouth(){const F=S&&S.flags||{},o=[];if(F.ky_rimu)o.push({to:'kr_lof',x:32,y:7,s:['Rimü, el otoño','Rimü, autumn']});if(F.ky_walung)o.push({to:'kw_kellu',x:16,y:1,s:['Walüng, el verano','Walüng, summer']});
+  if(F.ky_pewun)o.push({to:'kv_kellu',x:16,y:1,s:['Pewün, la primavera','Pewün, spring']});return o}
+/* which of them is on the way to where the guide points */
+function kySouthFor(to){const F=S.flags;if(!to)return null;const O=kySouth();let best=null,bd=1e9;
+  for(const s of O){const d={[s.to]:0},q=[s.to];while(q.length){const id=q.shift();if(id===to)break;const m=MAPS[id];if(!m)continue;
+      const nx=Object.values(m.edges||{}).filter(e=>e&&!(e.krd&&!F[e.req])).concat(Object.values(m.doors||{}),m.stairs||[]).map(e=>e&&e.to);
+      for(const t of nx)if(t&&MAPS[t]&&t!=='k_lelfun'&&!(t in d)){d[t]=d[id]+1;q.push(t)}}
+    if(to in d&&d[to]<bd){bd=d[to];best=s.to}}
+  return best}
+{const _ed=edge;edge=function(d){if(CUR!=='k_lelfun'||d!=='down')return _ed.apply(this,arguments);const O=kySouth();if(O.length<2)return _ed.apply(this,arguments);
+  if(active||P.bump)return;P.bump=1;const g=typeof guideTarget==='function'?guideTarget():null,w=kySouthFor(g&&g.map),en=S.gloss==='en';if(w)O.sort((a,b)=>(b.to===w)-(a.to===w));
+  choose({es:'El camino del sur se abre. ¿A qué tierra?',en:'The road south forks. To which land?'},O.map(s=>({m:GR(MAPS[s.to].name),g:s.s[en?1:0]+(s.to===w?(en?' · your main task':' · tu tarea principal'):''),v:s.to})).concat([{m:'↶',g:en?'stay here':'quedarme aquí',v:'x'}]),
+    v=>{const s=O.find(q=>q.to===v);if(s)loadMap(s.to,s.x,s.y)},true,true)}}
+{const _en=exitName;exitName=function(E){if(CUR==='k_lelfun'&&M&&M.edges&&E===M.edges.down){const O=kySouth();if(O.length)return O.map(s=>GR(MAPS[s.to].name)).join(' · ')}return _en.apply(this,arguments)}}
+
+/* Dec 23 (same test): between the first fog and the passage to Santiago you stand for a moment in today's lof, inside a scene. A game closed right
+   there came back to the lof with the scene gone: the guide said «Tu kuku» and she sent you to a cave already finished. Now the scene starts
+   again when you come back, or when you talk to her. */
+let kfInScene=0;
+{const _p=kfPresent;kfPresent=function(){kfInScene=1;return _p.apply(this,arguments)}}
+{const _a=kfArrive;kfArrive=function(){kfInScene=0;return _a.apply(this,arguments)}}
+const kfHalf=()=>!!(S&&S.flags&&S.flags.ky_first&&!S.flags.ky_pass&&!S.flags.ky_done);
+{const _lm=loadMap;loadMap=function(id){const r=_lm.apply(this,arguments);
+  if(id==='kp_lof'&&kfHalf()&&!kfInScene){const w=()=>{if(CUR!=='kp_lof'||!kfHalf()||kfInScene)return;if(active||mode!=='map')return setTimeout(w,400);kfPresent()};setTimeout(w,700)}
+  if(id!=='kp_lof')kfInScene=0;return r}}
 
 /* Dec 20 (Brandon): "When in the Kallfüray scene, when she is changing after the fight, the music is too pleasant. It needs to be
    intense and indicate danger and loss." Her own song, kzLoss, from the moment the fog stops coming apart and turns to stone and

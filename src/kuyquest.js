@@ -56,6 +56,11 @@ function guideTarget(){const F=S.flags;
   if(!F.ky_kom)return{map:'k_lof',q:'Pukem lof',es:'Las tareas del lof: el viejo de los epew, la lawentuchefe, el pastor.',en:'The lof\'s tasks: the storyteller, the lawentuchefe, the shepherd.'};
   if(!F.ky_ifun)return{map:'kd_den',q:'Ifünche',es:'Por la loma al lago helado, y de ahí a la cueva.',en:'Over the hill to the frozen lake, and from there into the cave.'};
   if(!F.kq_arc2)return{map:'k_lof',q:'Wüño',es:'Vuelve al lof.',en:'Go back to the lof.'};
+  if(F.kq_makun_ask&&!F.kq_makun_done){   /* Dec 23: the makuñ, step by step (the guide only said «Wente lof» while the wool and the dye are elsewhere) */
+    if(!F.kq_wool2)return{map:'k_lof',q:'Kal',es:'La lana la tiene el pastor de Pukem lof, el lof de abajo.',en:'The shepherd of Pukem lof, the lower lof, has the wool.'};
+    if(!F.kq_dye2)return{map:'k_kmawida',q:'Kolü',es:'El külon de Kurü mawida, al norte del paso, tiene el kolü.',en:'The külon of Kurü mawida, north of the pass, has the kolü.'};
+    if(!F.kq_makun)return{map:'k_wlof',q:'Makuñ',es:'La tejedora de Wente lof espera la lana y el kolü.',en:'The weaver of Wente lof is waiting for the wool and the kolü.'};
+    return{map:'k_wlof',q:'Makuñ',es:'El lonko de Wente lof: el makuñ es para él.',en:'The lonko of Wente lof: the makuñ is for him.'}}
   if(!F.kq_makun_done)return{map:'k_wlof',q:'Wente lof',es:'Por el humedal al este, río arriba: el camino, el paso, el lof de arriba.',en:'Through the wetland to the east, upriver: the road, the pass, the upper lof.'};
   if(!F.ky_truf)return{map:'kt_den',q:'Trufken',es:'Bajo la ruka quemada de Wente lof.',en:'Under the burnt ruka of Wente lof.'};
   return{map:'k_wlof',q:'Pewün',es:'Pukem terminó.',en:'Pukem is over.'}}
@@ -178,8 +183,8 @@ const KQM={
  ky_palin1:F=>F.kq_lonko_ask&&!F.kq_lonko_done, ky_palin2:F=>F.kq_lonko_ask&&!F.kq_lonko_done,
  ky_gran:F=>F.ky_kom&&!F.kq_gran_done,
  /* Wente lof */
- kq_weaver2:F=>F.kq_makun_ask&&!F.kq_makun_done,
- kq_wlonko:F=>F.kq_makun_ask&&!F.ky_truf,
+ kq_weaver2:F=>F.kq_makun_ask&&F.kq_wool2&&F.kq_dye2&&!F.kq_makun,
+ kq_wlonko:F=>F.kq_arc2&&!F.ky_truf&&(!F.kq_makun_ask||(F.kq_makun&&!F.kq_makun_done)),
  kq_peni:F=>F.kq_peni_ask&&!F.kq_salt_done, kq_cook2:F=>F.kq_peni_ask&&!F.kq_salt_done,
  /* Pewün: the flooded fields */
  kv_rayen:F=>F.kv_seed_ask&&(!F.ky_amulepe||(F.kv_ox&&!F.kv_ox_done)),

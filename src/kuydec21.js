@@ -55,6 +55,7 @@ autoGuide=function(){const F=S&&S.flags;if(!F)return null;const g=guideTarget();
   for(let i=0;i<4;i++)or('kr_tell'+i,F=>F.ky_rimu&&!F['kr_ep'+(i+1)])}
 const KQT=[
   ['kv_leufu','2,2',F=>F.ky_pe&&!F.kv_low],
+  ['k_kmawida','5,9',F=>F.kq_makun_ask&&!F.kq_dye2],
   ['kw_kellu','24,3',F=>F.ky_nawel&&!F.kw_f1],['kw_kellu','8,10',F=>F.ky_nawel&&!F.kw_f2],['kw_kellu','28,11',F=>F.ky_nawel&&!F.kw_f3],
   ['kw_pewen','30,3',F=>F.kw_shep&&!F.kw_an1],['kw_pewen','4,12',F=>F.kw_shep&&!F.kw_an2],['kw_pewen','24,12',F=>F.kw_shep&&!F.kw_an3],
   ['kr_kuru','8,4',F=>F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.kr_echo1],['kr_kuru','28,12',F=>F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.kr_echo2],['kr_kuru','12,12',F=>F.ky_rimu1_done&&!F.ky_rimu2_done&&!F.kr_echo3],
