@@ -54,7 +54,7 @@ Engine: a fork of the Kewün Newen engine, kept in step with it (last sync: Kew�
 
 ## Build
 
-    python3 build.py           # player version -> www/index.html
+    python3 build.py           # player version -> www/index.html (code) + www/a/ (art, one file per group of pictures, named by contents)
     python3 build.py --master  # testing copy  -> master/index.html
 
 © 2026 Brandon M. A. Rogers. All rights reserved.

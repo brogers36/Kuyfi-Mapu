@@ -411,3 +411,11 @@ Brandon: "all party members should have turns which the player can control. Each
 - Checked: the fox's den opens; no cave traps you once its doors are open; all eight machi are reachable.
 - tools/phone.js (Pixel 5 screen, CPU slowed 4 times, no graphics chip, so harsher than a real phone): script ready in about 7 s; a first download of 52 MB (36 MB compressed); 460 to 560 MB of memory; about 15 to 32 images a second on the maps, battles smooth.
 - Going back to one of the last four maps no longer rebuilds its ground (longest stall 1.5 s -> 0.3 s in that test); the loom is no longer redrawn every frame.
+
+## Dec 23 (art in separate files)
+- The player version was one 52 MB page, downloaded whole at every update. Now www/index.html holds the code (5 MB, 1.5 MB compressed) and www/a/ the pictures, in 50 files named after their contents. An update downloads the code and only the art files that changed.
+- The code and pictures are the same as in the one-file build (checked by putting the pictures back and comparing).
+- www/sw.js saves a new version art first and page last, so the saved game is always whole; a cut download goes on where it stopped. The loading screen shows the percentage.
+- Installed copies from before today: version.txt is empty on purpose, so that their old worker does not save half a game; the new worker moves them over. The build number is in www/build.txt. Do not put a number in version.txt again.
+- The files of the version now on GitHub are kept for one more build (someone may be downloading it).
+- tools/update.js tests it: old copy to new, cut downloads, no connection, a small later update, a new player on a bad line.

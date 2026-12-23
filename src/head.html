@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kuyfi Mapu">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>/* Dec 19: the service worker is registered and checked for an update as soon as these first bytes arrive, not at 'load': on a weak
-   connection the 47 MB page may take minutes to finish arriving, and an old worker that fetches it from the network first stayed in
+   connection the page may take minutes to finish arriving, and an old worker that fetches it from the network first stayed in
    charge all that time. When a new worker takes over while the page is still arriving, the page reloads once, from the saved copy. */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   /* An old worker streaming this page from the network keeps the new one waiting until the stream ends, which on a weak connection can be
@@ -34,15 +34,15 @@ window.KEWUN_BUILD='KEWUN_BUILD_ID';
   const go=v=>{try{localStorage.setItem('kv:'+v,'1');sessionStorage.setItem('kv:'+v,'1')}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v))};
   /* Dec 19: the installed game opens from the saved copy (sw.js); a new build is downloaded whole in the background first, and only then
      does the game switch to it (at the title screen at once, mid-game with the banner). With no service worker, as before. */
-  let asked='';
+  let asked='';   // 'build.txt?version.txt': an older worker lets anything with version.txt in its address through to the network
   const ready=v=>{if(typeof mode!=='undefined'&&mode==='title')return go(v);banner(v)};
   if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.t==='kyupd-ok'&&d.v)ready(d.v);if(d.t==='kyupd-fail')asked=''});
-  const chk=()=>{fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{
+  const chk=()=>{fetch('build.txt?version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{
     v=(v||'').trim();
     if(!v||v.length>40||v===window.KEWUN_BUILD)return;
     if(tried(v))return;
     const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;
-    const cn=navigator.connection;if(cn&&cn.saveData&&!window.kyChkForce)return;   // data saver on: no 47 MB download unless asked for in Settings (Dec 19: a slow connection still downloads, in the background, or a phone on a weak line never got fixes)
+    const cn=navigator.connection;if(cn&&cn.saveData&&!window.kyChkForce)return;   // data saver on: no download unless asked for in Settings (Dec 19: a slow connection still downloads, in the background, or a phone on a weak line never got fixes)
     if(sw){if(asked!==v){asked=v;sw.postMessage({t:'kyupd',v})}return}
     ready(v)}).catch(()=>{})};
   const banner=v=>{
@@ -55,6 +55,8 @@ window.KEWUN_BUILD='KEWUN_BUILD_ID';
   };
   window.kyChk=()=>{asked='';window.kyChkForce=1;chk()};   // Settings: «Buscar una versión nueva»
   addEventListener('load',()=>setTimeout(chk,1200));
+  /* Dec 23: the art is in separate files; the worker makes sure the page and all of them are saved for playing without a connection */
+  addEventListener('load',()=>setTimeout(()=>{const sw=navigator.serviceWorker;if(sw)sw.ready.then(r=>{if(r.active)r.active.postMessage({t:'kykeep'})}).catch(()=>{})},3000));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chk,400)});
 })();
 addEventListener('load',()=>{const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const inst=navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;const h=document.getElementById('ioshint');if(h&&iOS&&!inst)h.style.display='block'})</script><!--/PWA-->
@@ -66,7 +68,7 @@ html,body{margin:0;height:100%;background:#0d0b10;color:#f4ecd8;font-family:ui-m
 /* while the game is still loading, show only a soft pulsing name; the menu fades in once it is laid out at its real size */
 body>*{transition:opacity .45s ease}
 body.boot>*{opacity:0!important}
-body.boot::after{content:'Kuyfi Mapu';position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#e8b860;font:bold 18px ui-monospace,Menlo,monospace;letter-spacing:3px;animation:bootp 1.1s ease-in-out infinite alternate;pointer-events:none}
+body.boot::after{content:'Kuyfi Mapu' attr(data-p);white-space:pre;text-align:center;line-height:1.8;position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#e8b860;font:bold 18px ui-monospace,Menlo,monospace;letter-spacing:3px;animation:bootp 1.1s ease-in-out infinite alternate;pointer-events:none}
 @keyframes bootp{from{opacity:.2}to{opacity:.85}}
 #screen{position:relative;--s:3;--lw:256;width:calc(var(--lw)*1px*var(--s));height:calc(224px*var(--s));box-shadow:0 0 0 3px #2b2433,0 8px 30px #000;overflow:hidden}
 #cv{width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#000}
