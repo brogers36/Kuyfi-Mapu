@@ -150,10 +150,10 @@ function kyKmRemember(){B.kmCd=4;kmPose(2);sfx('heal');const k=.22,fx=[],fxe=[],
 {const _bm=battleMenu;battleMenu=function(){if(B&&B.actor==='km'&&kyKm())return kyKmMenu();return _bm.apply(this,arguments)}}
 {const _post=kyEnemyPost;kyEnemyPost=function(){if(B&&B.kmCd>0)B.kmCd--;return _post.apply(this,arguments)}}
 /* her figure and her book: Brandon's sheets (Dec 22, src/kuykimelart.js) */
-const KIMI={battle:[],book:[],stand:{}};
+const KIMI={battle:[],book:[],walk:{}};
 (function(){if(typeof KYKIM==='undefined')return;const ld=(u,f)=>{const i=new Image();i.onload=()=>f(i);i.src=u};
   const two=(a,k,[u,u2])=>ld(u,i=>{const [cv,c]=mk(i.naturalWidth,i.naturalHeight);c.drawImage(i,0,0);a[k]=cv;ld(u2,h=>{cv._hd2=()=>h})});
-  KYKIM.battle.forEach((u,k)=>two(KIMI.battle,k,u));KYKIM.book.forEach((u,k)=>{two(KIMI.book,k,u);ld(u[2],i=>{KIMI['big'+k]=i})});for(const d in KYKIM.stand)ld(KYKIM.stand[d],i=>{KIMI.stand[d]=i})})();
+  KYKIM.battle.forEach((u,k)=>two(KIMI.battle,k,u));KYKIM.book.forEach((u,k)=>{two(KIMI.book,k,u);ld(u[2],i=>{KIMI['big'+k]=i})});for(const d in KYKIMW){KIMI.walk[d]=[];KYKIMW[d].forEach((u,k)=>ld(u,i=>{KIMI.walk[d][k]=i}))}})();
 /* B.kmPk: 1 teaching, 2 remembering, 3 "not yet"; 0 between turns */
 function kmPose(k){B.kmPose=64;B.kmPk=k}
 {const _dp=kyDrawPartner;kyDrawPartner=function(c){if(kyKm())try{const act=B.kmPose>0;if(act)B.kmPose--;const off=(B.intro>0?Math.round(B.intro*1.4):0),k=act?B.kmPk|0:0;c.save();c.imageSmoothingEnabled=false;if(B.actor==='km'&&frame%40<20&&!act)c.globalAlpha=.85;
@@ -161,11 +161,11 @@ function kmPose(k){B.kmPose=64;B.kmPk=k}
     else{const cv=KIMI.book[act&&k!==3?2:k===3?0:1];if(cv)c.drawImage(cv,LW-40+off,104-cv.height+Math.round(Math.sin(frame/20)*2))}c.restore()}catch(e){}
   return _dp.apply(this,arguments)}}
 
-/* ---------- on the map she walks behind Liwen, by the same trail (src/kuyfollow.js); standing still she takes the book under her arm ---------- */
+/* ---------- on the map she walks behind Liwen, by the same trail (src/kuyfollow.js), always with the book under her arm ---------- */
 LOOKS.kimel=LOOKS.teacher;for(const g of ['npc','cc','seat','bust'])if(typeof GEMI!=='undefined'&&GEMI[g])Object.defineProperty(GEMI[g],'kimel',{configurable:true,enumerable:false,get(){return this.teacher}});
 const KYK={id:'ky_fol2',kind:'npc',look:'kimel',fem:1,fol:1,fixed:1,x:0,y:0,fx:0,fy:0,ox:0,oy:0,dir:'down',mv:false,map:null,rest:0,talk:()=>kykTalk()};
 {const _hc=hdChar;hdChar=function(look,dir,fr){if(look!=='kimel')return _hc.apply(this,arguments);
-  if(KYK.rest>50&&!KYK.mv){const im=KIMI.stand[dir==='up'?'up':dir==='right'?'right':'left'];if(im)return{im,flip:false}}
+  const d=dir==='right'?'left':dir||'down',mv=DCMV==null?!!fr:DCMV,im=(KIMI.walk[d]||[])[mv?[0,1,0,3][fr%4]:0];if(im)return{im,flip:dir==='right'};
   return _hc.call(this,'teacher',dir,fr)}}
 const kykOn=()=>!!(S&&S.flags.kq_book_done&&kyKmHere()&&ents.includes(KYF));
 function kykPlace(){const c=[[-(DV[KYF.dir]||[0,0])[0],-(DV[KYF.dir]||[0,0])[1]],[0,1],[-1,0],[1,0],[0,-1]];let x=KYF.x,y=KYF.y;
@@ -192,7 +192,7 @@ const kcwAt=(x,y)=>KCW.findIndex(w=>w.map===CUR&&w.x===x&&w.y===y);
 TILEX['Ẃ']={draw(c,X,Y,x,y){const i=kcwAt(x,y);if(i<0)return;const W=KCW[i],rd=S.flags['kcw_'+i],a=W.wood?['#3a2414','#7a5230','#9a6e44']:['#35322e','#6e685c','#908a7a'],g=rd?'#ffe6a0':.5+.5*Math.sin(frame/16)>.5?'#e8c878':'#c8a860';
     R(c,X+1,Y,14,15,a[0]);R(c,X+2,Y+1,12,13,a[1]);R(c,X+2,Y+1,12,1,a[2]);for(const [p,q,w,h] of [[4,3,5,1],[11,3,1,1],[4,5,8,1],[4,7,3,1],[9,7,3,1],[4,9,8,1],[4,11,4,1],[10,11,2,1]])R(c,X+p,Y+q,w,h,g)},
   act(x,y){const i=kcwAt(x,y);if(i>=0)kcwRead(i)}};
-function kcwRead(i){const W=KCW[i],F=S.flags,f='kcw_'+i,done=!!F[f],who=W.wood?'Wirintukungechi mamüll':'Wirin kura';
+function kcwRead(i){const W=KCW[i],F=S.flags,f='kcw_'+i,done=!!F[f],who=W.wood?'Wirintukungechi mamüll':'Wirintukungechi kura';
   say([N(W.wood?'En la tabla de la pared, alguien talló palabras, línea por línea, para que quien entre las aprenda.':'Alguien talló palabras en la roca, línea por línea, a la altura de los ojos: una lección para quien pase por aquí.',W.wood?'On the wall board someone carved words, line by line, for whoever comes in to learn.':'Someone carved words in the rock, line by line, at eye level: a lesson for whoever passes by.')],()=>
     kchLesson(W.k,who,done?2:3,()=>{if(done)return say([N('Lo recuerdas bien.','You remember it well.')]);F[f]=1;const n=KCW.filter((w,j)=>F['kcw_'+j]).length;S.xp+=8;S.gold+=15;persist();sfx('lvl');
       if(typeof showBanner==='function')showBanner('Wirin '+n+'/'+KCW.length,S.gloss==='en'?'carved lesson learned':'lección tallada aprendida');
