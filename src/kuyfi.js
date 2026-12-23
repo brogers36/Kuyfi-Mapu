@@ -105,7 +105,8 @@ function kyHit(e,d,fx,fxe){const T=ET[e.t];
   if(T.thick){d=Math.max(1,Math.round(d/2))}if(e.seals&&e.seals.length){d=Math.min(2,d)}if(e.dreaming){d=Math.min(1,d)}
   if(e.down){d+=4;e.down=0}
   e.pend=(e.pend||0)+d;e.hp-=d;fx.push(e.label+' −'+d+'.');fxe.push(e.label+' −'+d+'.');return d}
-function kyAfterHits(lines){say(lines,()=>{for(const e of B.en)if(e.hp<=0&&!e.dead&&!quizPend(e)){e.dead=true;e.fadeT=20}bossSweep();if(!aliveE().some(x=>x.hp>0))return victory();enemyPhase()})}
+function kyAfterHits(lines){for(const l of lines)if(l&&(l.es||'').length<260)l.auto=1;   /* routine lines go by on their own (ui.js); a long one is story, and waits */
+  say(lines,()=>{for(const e of B.en)if(e.hp<=0&&!e.dead&&!quizPend(e)){e.dead=true;e.fadeT=20}bossSweep();if(!aliveE().some(x=>x.hp>0))return victory();enemyPhase()})}
 const kyHitFx=()=>{for(const e of B.en){const p=epos(e);if(e.pend){spark(p.x,p.y,'#ffe890',12);e.hit=14;pop(p.x,p.y-10,'-'+e.pend,'#ffffff');sfx('hit');if(e.hp<=0&&!quizPend(e)){e.dead=true;e.fadeT=20}e.pend=0}else if(e.miss){pop(p.x,p.y-10,'MISS','#a0c0ff');e.miss=0}}};
 function kyPickTarget(cb){const al=aliveE();if(al.length===1)return cb(al[0]);
   choose({es:'¿A quién?',en:'Whom?'},al.map(e=>({m:e.label,v:B.en.indexOf(e)})),i=>{B.cursor=null;if(i===null)return battleMenu();cb(B.en[i])},true,false,(i,o)=>{B.cursor=o.v})}

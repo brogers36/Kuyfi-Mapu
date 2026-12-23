@@ -41,6 +41,7 @@ function startBattle(party,o){o=o||{};const bwx=(typeof wxNow==='function'&&M)?w
   if(typeof kyStart==='function')kyStart();
   relabel();sfx('enc');if(snap)sfx('swirl');playSong(o.song||(o.final?'ngoyFinal':rsong(o.boss?'boss':'battle')));
   const alive=B.en.length,bt=party.find(t=>ET[t].boss);
+  if(bt&&o._retry){o._retry=0;return battleMenu()}   // from Kewün: «Ka rupa weichayan» goes straight back to the fight
   if(bt){const bn=ET[bt].name;say([L('','Wefürkey '+bn+'!','¡Apareció '+bn+'!',bn+' appeared!')],battleMenu);return}
   const grp=[];for(const t of party){const g=grp.find(x=>x.t===t);if(g)g.n++;else grp.push({t,n:1})}
   const jn=(a,k)=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' '+k+' '+a[a.length-1];
@@ -138,8 +139,8 @@ function pickRoot(){
 }
 function pickTarget(r,k){
   const en=S.gloss==='en',al=aliveE(),base=r+(k?'kil':'');
-  if(al.length===1)return pickEnd(r,k,B.en.indexOf(al[0]));
-  const opts=[{m:'Kom · '+al.length,g:en?'all of them (collective)':'todos (colectivo)',v:'all'}].concat(al.map(e=>({m:e.label,g:en?'just this one (individual)':'solo este (individual)',v:B.en.indexOf(e)})));
+  B.skipT=0;if(al.length===1)return pickEnd(r,k,B.en.indexOf(al[0]));
+  const opts=[{m:'Kom · '+al.length,g:en?'all of them (collective)':'todos (colectivo)',v:'all'}].concat(al.filter(e=>!(e.hp<=0&&quizPend(e))).map(e=>({m:e.label,g:en?'just this one (individual)':'solo este (individual)',v:B.en.indexOf(e)})));   // from Kewün: a staggering boss is not a target of its own
   choose({m:base+'-___',es:'¿A quién le hablas? ¿A todos juntos o a uno solo?',en:'Who are you speaking to? All of them together, or just one?'},opts,v=>{
     if(v===null){B.cursor=null;return pickRoot()}pickEnd(r,k,v)},true,false,(i,o)=>{B.cursor=o.v});
 }
@@ -185,7 +186,7 @@ function doSpecial(k,tgt){
     let burnT=0;for(const e of targets){if(e.hidden&&k!=='wino2'){fx.push(e.label+' está escondido en la niebla: no lo alcanzas.');fxe.push(e.label+' is hidden in the fog: you cannot reach it.');continue}if(k!=='wino2'&&bossBlock(e)){fx.push(e.label+' se cubre: ¡bloquea tu newen!');fxe.push(e.label+' guards: it blocks your newen!');continue}let d=k==='wino2'?(atk()*3+rnd(3))*2:k==='wino'?atk()*3+rnd(3):Math.round(atk()*1.5)+rnd(3);if(k!=='wino2'){if(e.tall)d=Math.max(1,Math.round(d/3));if(e.armor)d=Math.max(1,Math.round(d/2));if(ET[e.t].spres){d=Math.max(1,Math.round(d/2));fx.push(e.label+' resiste tu newen.');fxe.push(e.label+' resists your newen.')}}if(ET[e.t].thick)d=Math.max(1,Math.round(d/2));if(e.seals&&e.seals.length)d=Math.min(2,d);if(e.dreaming){d=Math.min(1,d);fx.push(e.label+' duerme caminando: hay que despertarlo.');fxe.push(e.label+' sleeps as it walks: it must be woken.')}if(e.down){d+=4;e.down=0}if(e.burn)burnT+=2;if(k==='kuruf'&&ET[e.t].fly)e.gr=3;e.pend=d;e.hp-=d;
       fx.push(e.label+' −'+d+(e.hp<=0?(quizPend(e)?' (se tambalea)':(B.o.chain==='llufu'&&ET[e.t].boss?' (cambia de forma)':' (se va)')):'')+'.');fxe.push(e.label+' −'+d+(e.hp<=0?(quizPend(e)?' (staggers)':(B.o.chain==='llufu'&&ET[e.t].boss?' (shifts form)':' (gone)')):'')+'.')}
     if(burnT){S.hp=Math.max(1,S.hp-burnT);fx.push('¡Te quemas! (−'+burnT+')');fxe.push('You get burned! (−'+burnT+')')}}
-  const eff=N(fx.join('\n'),fxe.join('\n'));
+  const eff=N(fx.join('\n'),fxe.join('\n'));eff.auto=1;
   eff.fx=()=>{for(const e of targets){const p=epos(e);spark(p.x,p.y,k==='kuruf'?'#e8f4ff':'#ffd060',16);if(e.pend){e.hit=14;pop(p.x,p.y-10,'-'+e.pend,'#ffffff');sfx('hit');if(e.hp<=0&&!quizPend(e)){e.dead=true;e.fadeT=20}e.pend=0}}};
   say([head,eff],()=>{for(const e of targets)if(e.hp<=0&&!e.dead&&!quizPend(e)){e.dead=true;e.fadeT=20}bossSweep();if(!aliveE().some(x=>x.hp>0))return victory();enemyPhase()});
 }
@@ -235,7 +236,7 @@ function resolve(r,kil,tg,ei){
   B.cursor=null;
   const form=r+(kil?'kil':'')+ENDS[ei];
   const vg=VG[r],gl={es:(kil?vg.nes:vg.es)[ei],en:(kil?vg.nen:vg.en)[ei]};
-  const lines=[L(S.name,form+'!',gl.es,gl.en)];
+  const lines=[L(S.name,form+'!',gl.es,gl.en)];lines[0].auto=1;
   if(!coll||n>1)track('-nge / -mu / -mün',ei===need);
   if(ei!==need){
     sfx('bad');B.hintEnd=1;
@@ -245,7 +246,7 @@ function resolve(r,kil,tg,ei){
     if(B.o.tut){lines.push(L('Kuku','Ka kiñe rupa!','"¡Otra vez! Cuenta a quién le hablas y elige la terminación."','"Once more! Count who you are speaking to and choose the ending."'));return say(lines,battleMenu)}
     return say(lines,enemyPhase);
   }
-  const pr=praise();B.last={r,k:kil};if(!(B.noSp&&!B.noSp.dead&&B.en.includes(B.noSp)))S.sp=Math.min(SPMAX,(S.sp||0)+1);
+  const pr=praise();B.last={r,k:kil,tg,ei,form,n:aliveE().length};   /* the whole order, for ↻ */if(!(B.noSp&&!B.noSp.dead&&B.en.includes(B.noSp)))S.sp=Math.min(SPMAX,(S.sp||0)+1);
   {const e0=targets[0];
   if((!coll||n===1)&&e0.seals&&e0.seals.length&&(r+(kil?'kil':''))===e0.seals[0]){
     e0.seals.shift();lines[0].fx=()=>{sfx('lvl');B.flash=14;B.shake=6};
@@ -342,8 +343,8 @@ function resolve(r,kil,tg,ei){
       if(!T.boss&&Math.random()<(coll?.6:.85)){e.stun=1;fx.push(e.label+' retrocede y pierde su turno.');fxe.push(e.label+' steps back and loses its turn.')}else{fx.push(e.label+' se tambalea, pero sigue ahí.');fxe.push(e.label+' staggers, but stays put.')}}}
   else if(r==='wüñotreka'){fx.push('Les dijiste que no retrocedieran. Se quedan firmes.');fxe.push('You told them not to go back. They hold their ground.')}
   if(burnT){S.hp=Math.max(1,S.hp-burnT);fx.push('¡Te quemas con su fuego! (−'+burnT+')');fxe.push('You get burned by its fire! (−'+burnT+')')}
-  const allMiss=targets.length&&targets.every(e=>e.miss&&!e.pend);   // Dec 18 playtest: no «Kümey!» when the word reached no one
-  const eff=L('',allMiss?'…':pr.m+(S.sp>=2?'  ✦'+S.sp:''),fx.join('\n'),fxe.join('\n'));
+  kyBrief(fx,fxe);const allMiss=targets.length&&targets.every(e=>e.miss&&!e.pend);   // Dec 18 playtest: no «Kümey!» when the word reached no one
+  const eff=L('',allMiss?'…':pr.m+(S.sp>=2?'  ✦'+S.sp:''),fx.join('\n'),fxe.join('\n'));eff.auto=1;
   eff.fx=()=>{if(targets.some(e=>e.pend||e.miss))B.heroA=16;if(r==='trafo')for(const e of targets)trafoFx(e);for(const e of targets){const p=epos(e);spark(p.x,p.y,r==='amutu'?'#fff6a0':r==='umawtu'?'#a0c8ff':r==='nagtu'?'#ffe080':'#ffffff',10);
       if(e.pend){e.hit=12;pop(p.x,p.y-10,'-'+e.pend,'#ffffff');sfx('hit');if(e.hp<=0&&!quizPend(e)){e.dead=true;e.fadeT=20}e.pend=0}
       else if(e.miss){pop(p.x,p.y-10,'MISS','#a0c0ff');e.miss=0}
@@ -352,6 +353,7 @@ function resolve(r,kil,tg,ei){
       else if(r==='küpa'&&kil){pop(p.x,p.y-10,'✋','#ffe080');sfx('block')}}};
   {const f0=eff.fx;eff.fx=()=>{const hit=targets.filter(e=>e.pend||!e.miss);f0();if(!kil&&typeof rmVfxPlay==='function')rmVfxPlay(r,hit)}}   // Kuyfi: the order's own hit animation (src/kuycore.js)
   lines.push(eff);
+  {const sb=aliveE().find(e=>e.hp<=0&&quizPend(e));if(sb){sb.hp=0;if(!B.stagHint&&aliveE().some(e=>e!==sb&&e.hp>0)){B.stagHint=1;lines.push(N(sb.label+' se tambalea, pero no cae mientras los demás sigan aquí: ahuyéntalos primero.',sb.label+' staggers, but it will not fall while the others are still here: drive them off first.'))}}}   // from Kewün
   say(lines,()=>{for(const e of targets)if(e.hp<=0&&!e.dead&&!quizPend(e)){e.dead=true;e.fadeT=20}bossSweep();if(!aliveE().some(x=>x.hp>0))return victory();enemyPhase()});
 }
 function enemyPhase(){
@@ -547,8 +549,9 @@ function enemyPhase(){
   if(S.gear.lafkenkura&&S.hp>0&&S.hp<maxHP()){S.hp=Math.min(maxHP(),S.hp+2)}
   B.blocked=null;B.rush=null;B.turn++;if(typeof kyEnemyPost==='function')kyEnemyPost();
   const lines=[];
-  if(fx.length){const l=N(fx.join('\n'),fxe.join('\n'));l.fx=()=>{hitsFx.forEach(f=>f());if(dmgTotal){B.pendHurt=aliveE().some(e=>e.lunge0===22&&e.lunge>0)?10:1}};lines.push(l)}
+  if(fx.length){kyBrief(fx,fxe);const l=N(fx.join('\n'),fxe.join('\n'));l.auto=1;l.fx=()=>{hitsFx.forEach(f=>f());if(dmgTotal){B.pendHurt=aliveE().some(e=>e.lunge0===22&&e.lunge>0)?10:1}};lines.push(l)}
   const bossE=aliveE().find(x=>ET[x.t].boss),bn=bossE?ET[bossE.t].name:'';
+  if(bossE&&bossE.hp<=0)B.tele=false;   // from Kewün: a staggering boss gathers nothing
   if(B.tele&&bossE)lines.push(L(bn,'Küpaley '+bn+'!','¡'+bn+' viene!',bn+' is coming!'));
   if(bossE&&bossE.hidden&&!B.hideHint&&B.turn>=1&&S.roots.includes('tripa')){B.hideHint=1;lines.push(N('Pista: escondido en la niebla, nada lo alcanza. Quizás si le dices que salga...','Hint: hidden in the fog, nothing reaches it. Maybe if you tell it to come out...'))}
   if(aliveE().some(x=>x.armor)&&!B.armorHint&&B.turn>=1){B.armorHint=1;lines.push(N('Pista: los golpes rebotan en la coraza de piedra. Quizás si le dices que se quiebre...','Hint: blows bounce off the stone crust. Maybe if you tell it to break...'))}

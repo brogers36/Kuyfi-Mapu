@@ -223,12 +223,13 @@ function kyTimeTravel(done){
       const fallT=.25,lieT=.78;
       if(k<fallT){const kk=k/fallT,e=kk*kk;const y=lerp(-30,landY,e),x=landX+Math.sin(kk*9)*4;
         c.save();c.globalAlpha=.35*kk;c.fillStyle='#000';c.beginPath();c.ellipse(landX,landY+9,4+kk*8,2+kk*3,0,0,Math.PI*2);c.fill();c.restore();
-        if(FALL){const im=fallFr(4+Math.floor(kk*4));c.drawImage(im,Math.round(x-im.width/2),Math.round(y-im.height/2))}else drawHeroAt(x,y,kk*7,2-e,heroCv);
+        if(FALL){const im=fallFr(4+Math.floor(kk*4)),q=.72-.24*kk;c.drawImage(im,Math.round(x-im.width*q/2),Math.round(y-im.height*q/2),im.width*q,im.height*q)}else drawHeroAt(x,y,kk*7,2-e,heroCv);
         if(!SND&&t===P3+1&&typeof sfx==='function')sfx('swirl')}
       else{if(k<fallT+.04){c.fillStyle='rgba(255,255,255,'+(1-(k-fallT)/.04)*.6+')';c.fillRect(0,0,LW,LH)}
         if(k<fallT+.02&&!puff.length){for(let i=0;i<36;i++)puff.push({x:landX,y:landY+6,vx:(Math.random()-.5)*3,vy:-Math.random()*2.5,t:0,life:20+Math.random()*20});if(!SND&&typeof sfx==='function')sfx('hurt')}
         const up=k>lieT?ease((k-lieT)/(1-lieT)):0;
-        if(FALL){const im=fallFr(up<=0?8:up<.4?9:up<.8?10:11);c.drawImage(im,Math.round(landX-im.width/2),Math.round(landY+8-im.height))}else drawHeroAt(landX,landY+(1-up)*4,(Math.PI/2)*(1-up),1,heroHurt);
+        /* from Ñampulkafe (Dec 23): every frame of the fall sheet was cut to the same height, so the hero lying down came out as a giant */
+        if(FALL){const j=up<=0?8:up<.4?9:up<.8?10:11,im=fallFr(j),q=j===8?36/im.width:j===9?25/im.height:j===10?30/im.height:33/im.height,w=Math.round(im.width*q),h=Math.round(im.height*q);c.drawImage(im,Math.round(landX-w/2),Math.round(landY+8-h),w,h)}else drawHeroAt(landX,landY+(1-up)*4,(Math.PI/2)*(1-up),1,heroHurt);
         if(SNOWB&&k<fallT+.3){const im=SNOWB[Math.min(SNOWB.length-1,Math.floor((k-fallT)/.3*SNOWB.length))];c.drawImage(im,Math.round(landX-im.width/2),Math.round(landY+10-im.height))}
         for(const p of puff){p.t++;p.x+=p.vx;p.y+=p.vy;p.vy+=.12;const a=Math.max(0,1-p.t/p.life);if(a>0){c.fillStyle='rgba(255,255,255,'+(a*.9)+')';c.fillRect(Math.round(p.x),Math.round(p.y),2,2)}}
         if(!SND&&k<lieT&&t%40===0&&typeof sfx==='function')sfx('move')}

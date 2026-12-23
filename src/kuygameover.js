@@ -61,7 +61,7 @@ function kyGoShow(args,missed,lost,isl){
   const bs=[...el.querySelectorAll('button')];let sel=0;const mark=()=>bs.forEach((b,i)=>b.classList.toggle('sel',i===sel));mark();
   const done=k=>{removeEventListener('keydown',kd,true);el.classList.remove('on');el.style.display='none';active=null;
     S.curse=0;S.hp=maxHP();
-    if(k==='r'&&args){S.sp=SPMAX;window.LK_RESUME=typeof lkResumeForm==='function'?lkResumeForm():0;B=null;mode='map';startBattle(args.p,args.o);return}
+    if(k==='r'&&args){S.sp=SPMAX;window.LK_RESUME=typeof lkResumeForm==='function'?lkResumeForm():0;B=null;mode='map';if(args.o)args.o._retry=1;startBattle(args.p,args.o);return}
     playSong('intro');mode='map';B=null;grace=120;const sv=S.save;AU.name=null;   // a moment's grace before any wekufü can find you again
     /* Kuyfi: in Pukem (the past) Liwen carries you back; elsewhere your kuku. At sea, the swell throws you onto the shore. */
     if(isl){if(S.flags&&S.flags.ky_isl_trip&&typeof kyIslHome==='function'){say([N('El mar te devuelve a la orilla de Lafken rüpü, y el remolino te lleva de vuelta a tu tiempo.','The sea throws you back onto the shore of Lafken rüpü, and the whirl carries you back to your own time.')],()=>kyIslHome());return}

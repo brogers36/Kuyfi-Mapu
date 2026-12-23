@@ -40,30 +40,49 @@ function say(lines,cb){
     const pt=portraitFor(l);if(pt&&pc){pc.width=pt.width;pc.height=pt.height;pc.getContext('2d').drawImage(pt,0,0);dlg.classList.add('hasp')}else dlg.classList.remove('hasp');
     w.textContent=l.who||'';w.style.display=l.who?'':'none';
     m.textContent=GR(l.m)||'';m.style.display=l.m?'':'none';
+    const dw=desgWords(l.m);if(dw.length)desgWrap(m,l.m,dw);   // from Kewün (Dec 23): tap a word in the line for its breakdown
     /* Dec 18: glosses fade. A Mapudungun line seen three times shows no translation after that (the «?» still reveals it). */
     let fadeH=false;if(S&&l.m&&S.glossFade!==0){const k=String(l.m);S.seenL=S.seenL||{};const n=S.seenL[k]||0;S.seenL[k]=n+1;fadeH=n>=3}
     const full=G(l),hid=!!(S&&l.m&&full&&(S.nogloss||fadeH));g.textContent=hid?'':full;g.style.display=full&&!hid?'':'none';
     let rv=dlg.querySelector('.rv');if(!rv){rv=document.createElement('button');rv.className='rv';rv.textContent='?';dlg.appendChild(rv)}
     rv.style.display=hid?'':'none';rv.onclick=e=>{e.stopPropagation();g.textContent=full;g.style.display='';rv.style.display='none';S.peek=(S.peek||0)+1};
     let ds=dlg.querySelector('.ds');if(!ds){ds=document.createElement('button');ds.className='ds';ds.textContent='÷';dlg.appendChild(ds)}
-    const dw=desgWords(l.m);ds.style.display=dw.length?'':'none';ds.title=LANG==='es'?'Desglose de palabras':'Word breakdown';ds.onclick=e=>{e.stopPropagation();const pn=$('desgp');if(pn&&pn.style.display!=='none'&&active&&active.kind==='desg'){active.a();return}desgOpen(dw)};   // ÷ again closes it
+    ds.style.display=dw.length?'':'none';ds.title=LANG==='es'?'Desglose de palabras':'Word breakdown';ds.onclick=e=>{e.stopPropagation();const pn=$('desgp');if(pn&&pn.style.display!=='none'&&active&&active.kind==='desg'){active.a();return}desgOpen(dw)};   // ÷ again closes it
     dlg.classList.toggle('hasds',dw.length>0);dlg.classList.toggle('hasrv',!!hid);   // Dec 7 (Kewün beta): keep the ÷ and ? buttons off the words
     dlg.style.display='block';SAYT=performance.now();if(l.fx)l.fx();
     if(S&&S.autoAdv){const me=act,k=i,txt=(l.m||'')+' '+(full||''),ms=Math.max((S.autoAdv===2?700:1400)+txt.length*(S.autoAdv===2?28:50),(l.hold||0)+200);
-      setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a()},ms)}};
-  const act=active={kind:'say',a(){SAYADV=performance.now();const hl=lines[i];if(hl&&hl.hold&&performance.now()-SAYT<hl.hold)return;   // a line that must stay up while its picture finishes (Kuyfi: the spirit forming)
+      setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a(1)},ms)}
+    /* from Kewün (Dec 23): the routine lines of a battle (your order, what it did, the enemies' blows) go by on their own, at the speed set in
+       Settings (S.bspd); a tap passes one and hurries the rest of that turn's */
+    else if(l.auto){const me=act,k=i,txt=(l.m||'')+' '+(full||''),sp=[1,.6,.35][S&&S.bspd||0],ms=Math.max((typeof B!=='undefined'&&B&&B.skipT)?220:Math.min(7000,1000+txt.length*34)*sp,(l.hold||0)+200);
+      setTimeout(()=>{if(active===me&&i===k&&dlg.style.display!=='none')me.a(1)},ms)}};
+  const act=active={kind:'say',a(byTimer){if(byTimer!==1&&lines[i]&&lines[i].auto&&typeof B!=='undefined'&&B&&typeof mode!=='undefined'&&mode==='battle')B.skipT=1;SAYADV=performance.now();const hl=lines[i];if(hl&&hl.hold&&performance.now()-SAYT<hl.hold)return;   // a line that must stay up while its picture finishes (Kuyfi: the spirit forming)
     i++;if(i>=lines.length){dlg.style.display='none';active=null;cb&&cb()}else{sfx('move');show()}},b(){this.a()}};
   show();
 }
 let SAYT=0,SAYADV=0;   // SAYADV: when the player last moved a dialogue on (tap, A, Z or Enter)
 /* word breakdown: approved rows of docs/Kewun_desglose.xlsx (src/desglose.js); the master build also shows unreviewed ones with ⚠ */
 function desgWords(m){if(!m||typeof DESG==='undefined')return[];const out=[],seen=new Set();
-  for(const t of String(m).split(/\s+/)){const k=t.toLowerCase().replace(/^[^\p{L}']+|[^\p{L}']+$/gu,'');const d=DESG[k];
-    if(!d||seen.has(k)||d.p.length<2||!(d.ok||window.KEWUN_MASTER))continue;seen.add(k);out.push([t.replace(/[¡!¿?.,;:«»"“”()…]/g,''),d])}return out}
+  let prev='';
+  for(const t of String(m).split(/\s+/)){let k=t.toLowerCase().replace(/^[^\p{L}']+|[^\p{L}']+$/gu,'');let d=DESG[k];const pv=prev;prev=k;
+    if(!d||seen.has(k)||(d.p.length<2&&!d.k)||!(d.ok||window.KEWUN_MASTER))continue;
+    const L=d.p.length;   // a verb in -n right after a possessive or a demonstrative is a verbal noun (ñi mülen, taiñ mapuchengen, tüfachi awkantun)
+    if(DESG_VN.has(pv)&&L>=2&&/^(ü?n|en)$/.test(d.p[L-1])){d=Object.assign({},d,{vn:pv,m:d.m.slice(0,-1).concat([['nominalizador (-n)','nominalizer (-n)']])});k+=' '+pv}
+    seen.add(k);out.push([t.replace(/[¡!¿?.,;:«»"“”()…]/g,''),d])}return out}
+function desgWrap(el,raw,dw){const a=String(raw).split(/(\s+)/),b=String(GR(raw)).split(/(\s+)/);if(a.length!==b.length)return;
+  const by=new Map(dw.map(x=>[x[0],x]));el.textContent='';
+  a.forEach((t,i)=>{const k=t.replace(/[¡!¿?.,;:«»"“”()…]/g,''),hit=by.get(k);
+    if(!hit){el.appendChild(document.createTextNode(b[i]));return}
+    const sp=document.createElement('span');sp.className='dwk';sp.textContent=b[i];
+    sp.onclick=e=>{e.stopPropagation();if(active&&active.kind==='desg')active.a();else desgOpen([hit])};el.appendChild(sp)})}
+const DESG_VN=new Set(['ñi','tañi','tami','taiñ','tayiñ','tamün','tamu','tayu','taiyu','iñ','mi','mün','ñingu','ñingün','tüfachi','fachi','feychi'])
 function desgOpen(list){let pn=$('desgp');if(!pn){pn=document.createElement('div');pn.id='desgp';pn.className='box';dlg.parentNode.appendChild(pn)}
   const en=LANG!=='es',h=[];
   for(const [w,d] of list){const gl=[d.r[en?1:0]].concat(d.m.map(x=>x[en?1:0]));
-    h.push('<div class="dw"><b>'+esc(GR(w))+(d.ok?'':' <span class="dwarn">⚠</span>')+'</b><div class="dilg">'+d.p.map((p,i)=>'<span><em>'+(i?'-':'')+esc(GR(p))+'</em><i>'+esc(gl[i]||'')+'</i></span>').join('')+'</div></div>')}
+    const k=d.k,rt=k?(k.t==='r'?(en?'reduplicated root':'raíz reduplicada'):k.t==='d'?(en?'derived stem':'tema derivado'):(en?'compound root':'raíz compuesta')):'';
+    h.push('<div class="dw"><b>'+esc(GR(w))+(d.ok?'':' <span class="dwarn">⚠</span>')+'</b><div class="dilg">'+d.p.map((p,i)=>'<span'+(i||!k?'':' class="dk"')+'><em>'+(i?'-':'')+esc(GR(i||!k?p:k.p.join('+')))+'</em><i>'+esc(gl[i]||'')+'</i></span>').join('')+'</div>'
+      +(k?'<div class="drt">'+(k.t==='r'?'⟲ ':k.t==='d'?'◇ ':'⊕ ')+rt+': '+k.p.map(x=>esc(GR(x))).join(' + ')+'</div>':'')
+      +(d.vn?'<div class="drt">▭ '+(en?'verbal noun':'sustantivo verbal')+': '+esc(GR(d.vn+' '+w))+'</div>':'')+'</div>')}
   if(list.some(x=>!x[1].ok))h.push('<div class="dnote">⚠ '+(en?'not yet reviewed':'sin revisar todavía')+'</div>');
   pn.innerHTML=h.join('');pn.style.display='block';sfx('move');
   const prev=active,close=()=>{if(pn.style.display==='none')return;pn.style.display='none';active=prev};
@@ -103,6 +122,7 @@ function choose(prompt,opts,cb,cancel,one,onSel){
     b(){if(cancel){menu.style.display='none';active=null;sfx('move');cb(null)}},
     mv(d){if(!cur){cur=true;hl();return}let n=idx;for(let t=0;t<opts.length;t++){n=(n+d+opts.length)%opts.length;if(!opts[n].dis)break}idx=n;sfx('move');hl();btns[idx].scrollIntoView({block:'nearest'})}};
   menu.style.display='flex';le.scrollTop=0;pe.scrollTop=0;hl();
+  if(typeof SPOTQ!=='undefined'&&SPOTQ&&typeof SPOTQ.match==='function')spotApply(opts,btns,k=>{idx=k;cur=true;hl();btns[k].scrollIntoView({block:'nearest'})});   // the spotlight (spot.js)
 }
 function showBanner(m,g){if(S&&S.nogloss&&m)g='';banner.querySelector('b').textContent=GR(m);banner.querySelector('span').textContent=g;banner.style.display='block';clearTimeout(showBanner.t);showBanner.t=setTimeout(()=>banner.style.display='none',2200)}
 

@@ -30,7 +30,26 @@ const KC_FX={amutu:['daño','damage'],lef:['daño; si queda débil, huye','damag
   'ñam':['se va si está muy débil','vanishes if very weak'],nepe:['despierta','wakes up'],llako:['se calma','calms down']};
 
 /* ---------- the top menu: Kewün's, with Trawün for the party ---------- */
-function kcTop(){const en=S.gloss==='en',pt=kmPt(),F=S.flags||{};B.cursor=null;B.kmCat=null;B.actor=null;B.turnOf='hero';
+/* from Kewün (Dec 23): ↻ says the whole last order again, ending included, while the wekufü it spoke to are as many as then; when the
+   count changes it asks for the target and the ending again */
+function kyRepeat(){const l=B&&B.last;if(!l||l.tg==null||!l.form)return null;const al=aliveE();if(al.length!==l.n)return null;
+  if(l.tg!=='all'){const e=B.en[l.tg];if(!e||e.dead||e.hp<=0)return null}return l.form}
+/* from Kewün (Dec 23): what a thing does is told in full the first time it happens in a game (S.seenFx), and in a few words after that */
+const KY_BRIEF=[
+  ['down',/^(.+) está en el suelo: el golpe entra con todo \(\+4\)\.$/,'$1 en el suelo (+4).',/^(.+) is on the ground: the blow lands full force \(\+4\)\.$/,'$1 on the ground (+4).'],
+  ['fall',/^(.+) cae al suelo: pierde su turno, y el próximo golpe le dolerá más\.$/,'$1 cae al suelo.',/^(.+) falls to the ground: it loses its turn, and the next blow will hurt it more\.$/,'$1 falls down.'],
+  ['back',/^(.+) retrocede y pierde su turno\.$/,'$1 retrocede.',/^(.+) steps back and loses its turn\.$/,'$1 steps back.'],
+  ['run',/^(.+) sale corriendo y no vuelve\.$/,'$1 huye.',/^(.+) runs off and does not come back\.$/,'$1 runs off.'],
+  ['fly',/^(.+) vuela muy alto: la palabra no lo alcanza\.$/,'$1: muy alto.',/^(.+) flies too high: the word does not reach it\.$/,'$1: too high.'],
+  ['armor',/^(.+): el golpe rebota en su coraza de piedra\.$/,'$1: rebota en la coraza.',/^(.+): the blow bounces off its stone crust\.$/,'$1: bounces off the crust.'],
+  ['sick',/^(.+) se enferma: cada ronda pierde fuerza, y pega más débil\.$/,'$1 se enferma.',/^(.+) gets sick: each round it loses strength, and it hits weaker\.$/,'$1 gets sick.'],
+  ['hide',/^(.+) está escondido en la niebla: tus palabras se pierden\.$/,'$1: escondido.',/^(.+) is hidden in the fog: your words are lost\.$/,'$1: hidden.']];
+function kyBrief(fx,fxe){if(!S)return;const seen=S.seenFx=S.seenFx||{},now={};
+  for(let i=0;i<fx.length;i++)for(const [k,re,sh,ren,shen] of KY_BRIEF){if(!re.test(fx[i]))continue;
+    if(seen[k]){fx[i]=fx[i].replace(re,sh);if(fxe[i])fxe[i]=fxe[i].replace(ren,shen)}else now[k]=1;break}
+  Object.assign(seen,now)}
+
+function kcTop(){B.skipT=0;const en=S.gloss==='en',pt=kmPt(),F=S.flags||{};B.cursor=null;B.kmCat=null;B.actor=null;B.turnOf='hero';
   if(kcTeachKutran())return;
   const o=[];
   if(typeof kyMenuOpts==='function')for(const x of kyMenuOpts(en))if(!KM_OLD.has(x.v))o.push(Object.assign({},x,{v:'ko_'+x.v}));
@@ -45,7 +64,8 @@ function kcTop(){const en=S.gloss==='en',pt=kmPt(),F=S.flags||{};B.cursor=null;B
   if(!(B.o.boss||B.o.mini))o.push({m:'Lef',g:en?'Run away':'Huir',v:'r'});
   o.push({m:'?',g:en?'what each one does':'qué hace cada una',v:'kyq'});
   void nw;
-  if(B.kyOnly==='kc_tw')for(const x of o)if(x.v!=='tw')x.dis=true;
+  if(B.kyOnly==='kc_tw'){for(const x of o)if(x.v!=='tw')x.dis=true;spotNext(x=>x.v==='tw',{es:'Trawün: lo que hacen juntos',en:'Trawün: what you do together'})}
+  else if(B.kyt&&B.kyt.b&&!B.kyt.sd){B.kyt.sd=1;spotNext(x=>x.v==='d',{es:'Dungun: una orden a los wekufü',en:'Dungun: an order to the wekufü'})}
   const fr=typeof kyFront==='function'?kyFront(en):'';
   /* Dec 18 (Brandon: "people can forget they have kil activated"): while -kil- is on, the menu says so before anything else, and
      Dungun says it too, so no order goes out as «¡no...!» by mistake */
@@ -75,11 +95,11 @@ function kcPickRoot(){const en=S.gloss==='en',kil=S.runes.includes('kil'),kon=ki
     return{m:(dmg?'★ ':'')+(kon?ROOTS[r].m.replace(/-$/,'')+'kil-':ROOTS[r].m),g:gone?(en?'(swallowed by the Ifünche)':'(tragada por el Ifünche)'):G(ROOTS[r])+(f&&!kon?' → '+f[en?1:0]:''),v:r,dis:gone}});
   opts.sort((a,b)=>(KC_DMG[b.v]?1:0)-(KC_DMG[a.v]?1:0));
   if(kil)opts.unshift({m:kon?'-kil- ✓':'-kil- ·',g:kon?(en?"on: don't...! (tap to turn off)":'activado: ¡no...! (toca para quitarlo)'):(en?"off: tap to add don't...!":'desactivado: toca para agregar ¡no...!'),v:'__kil'});
-  if(B.last&&ROOTS[B.last.r])opts.unshift({m:'↻ '+ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-',g:en?'Once more, the same verb':'Otra vez el mismo verbo',v:'__again'});
+  const rep=kyRepeat();if(B.last&&ROOTS[B.last.r]&&!(B.kyGone&&B.kyGone[B.last.r]>0))opts.unshift({m:'↻ '+(rep?rep+'!':ROOTS[B.last.r].m.replace('-','')+(B.last.k?'kil':'')+'-'),g:rep?(en?'Once more, the same order':'Otra vez la misma orden'):(en?'Once more, the same verb':'Otra vez el mismo verbo'),v:'__again'});
   opts.push({m:en?'Back':'Volver',v:'x'});
   choose({mh:typeof kmRootHint==='function'?kmRootHint(en):undefined,m:'___',es:(kon?'⚠ -kil- ACTIVADO: dirás «¡no...!». ':'')+'Elige la raíz del verbo. ★ = hace daño.',en:(kon?'⚠ -kil- ON: you will say "don\'t...!". ':'')+'Choose the verb root. ★ = it does damage.'},opts,r=>{
     if(!r||r==='x')return kcTop();
-    if(r==='__again')return pickTarget(B.last.r,B.last.k);
+    if(r==='__again')return rep?resolve(B.last.r,B.last.k,B.last.tg,B.last.ei):pickTarget(B.last.r,B.last.k);
     if(r==='__kil'){B.kilOn=!B.kilOn;sfx('move');return kcPickRoot()}
     pickTarget(r,kon?1:0)},true)}
 {const _pr=pickRoot;pickRoot=function(){if(kcOn())return kcPickRoot();return _pr.apply(this,arguments)}}
@@ -97,7 +117,7 @@ function kcRootDmg(r,targets,coll,kil,fx,fxe){
       if(e.hp>0&&!e.hidden){e.sick=T.boss||T.mini?2:3;e.sickN=0;fx.push(e.label+' se enferma: cada ronda pierde fuerza, y pega más débil.');fxe.push(e.label+' gets sick: each round it loses strength, and it hits weaker.')}continue}
     kyHit(e,d,fx,fxe);
     if(r==='lef'){if(T.boss||T.mini)continue;
-      if(e.hp>0&&e.hp<=e.max*.5&&!quizPend(e)){e.hp=0;e.dead=true;e.fadeT=20;fx.push(e.label+' sale corriendo y no vuelve.');fxe.push(e.label+' runs off and does not come back.')}}}
+      if(e.hp>0&&!quizPend(e)&&(e.hp<=e.max*.33||(e.hp<=e.max*.5&&Math.random()<.4))){   /* from Kewün: sure only at a third of its newen, a chance up to half */e.hp=0;e.dead=true;e.fadeT=20;fx.push(e.label+' sale corriendo y no vuelve.');fxe.push(e.label+' runs off and does not come back.')}}}
   return r==='lef'||r==='kutrantu'?'done':0}
 /* kutrantu-: the sickness, at the start of each enemy phase (it never finishes a wekufü off: that is for a word) */
 {const _pre=kyEnemyPre;kyEnemyPre=function(fx,fxe,hitsFx){const r=_pre.apply(this,arguments);
@@ -130,11 +150,13 @@ function kcIn(r){const F=S.flags||{};if(kmNw())return{ok:true,three:true};
   if(F.ky_kom&&KY_KOM[r]){if(B.komUsed)return{ok:true,dis:true};return{ok:true,lof:true}}return{ok:false}}
 function kcTeam(){const en=S.gloss==='en';
   const opts=Object.keys(KC_TW).filter(r=>typeof kyfTwOpen!=='function'||kyfTwOpen(r)||B.kyOnlyVerb===r).map(r=>({m:r+'-'+(typeof kyfTwNew==='function'&&kyfTwNew(r)?' ✦':''),g:KC_TW[r][en?'en':'es'],v:r,dis:!!(B.kyOnlyVerb&&B.kyOnlyVerb!==r)})).concat(typeof rmAmuleOpt==='function'?rmAmuleOpt(en):[]).concat([{m:en?'Back':'Volver',v:'x'}]);
+  if(B.kyOnlyVerb)spotNext(x=>x.v===B.kyOnlyVerb,{es:'kewa- · pelear',en:'kewa- · fight'});
   choose({m:'___',es:'¿Qué hacen juntos? Elige el verbo.',en:'What do you do together? Choose the verb.'},opts,r=>{if(!r||r==='x')return kcTop();if(r==='amule')return rmAmule();kcEnd(r)},true)}
 function kcEnd(r){const en=S.gloss==='en',h=!!S.hints,V=KC_TW[r],pt=B.pt,inn=kcIn(r);
   const ends=Object.keys(V.ok).concat(V.no),opts=kyShuf(ends).map(e=>{let g=h?KC_PER[e][en?1:0].replace('ella',pt.name).replace('she',pt.name):'';
       /* Dec 18 playtest: no cost tag on any ending (only the right ones had one, so it gave the answer away) */
       return{m:kmWord(r,e),g,v:e,dis:(e==='iñ'&&!!inn.dis)||!!(B.kyOnlyEnd&&e!==B.kyOnlyEnd)}}).concat([{m:en?'Back':'Volver',v:'x'}]);
+  if(B.kyOnlyEnd)spotNext(x=>x.v===B.kyOnlyEnd,{es:'-ayu · tú y yo',en:'-ayu · you and I'});
   choose({m:r+'___',es:'¿Quién lo hace? La terminación lo dice. (Hacerlo juntos cuesta newen.)',en:'Who does it? The ending says. (Doing it together costs newen.)'},opts,e=>{
     if(!e||e==='x')return kcTeam();
     const right=(e in V.ok)&&(e!=='iñ'||inn.ok);
@@ -240,8 +262,10 @@ function rmVfxPlay(r,targets){if(!B||typeof RMVFX==='undefined'||!RMVFX[r])retur
   for(const e of targets){const p=epos(e);B.rmVfx.push({k:r,x:p.x,y:p.y,t:0})}}
 function rmVfxDraw(c){if(!B)return;
   if(B.rmVfx&&B.rmVfx.length){const S0=64,per=5;
-    for(const v of B.rmVfx){const fr=rmVfxFrames(v.k);v.t++;if(!fr)continue;const i=Math.floor(v.t/per);if(i>=fr.length){v.done=1;continue}
-      c.drawImage(fr[i],Math.round(v.x-S0/2),Math.round(v.y-S0/2),S0,S0)}
+    for(const v of B.rmVfx){const fr=rmVfxFrames(v.k);v.t++;if(!fr)continue;const ft=v.t/per,i=Math.floor(ft),u=ft-i;if(i>=fr.length){v.done=1;continue}
+      /* from Kewün (Brandon: «looks chopped»): each frame fades into the next, and the gust of amutu- travels from the party onto the wekufü */
+      const X=Math.round(v.x-S0/2+(v.k==='amutu'?28*Math.max(0,1-v.t/9):0)),Y=Math.round(v.y-S0/2),a0=c.globalAlpha,nx=fr[i+1];
+      c.globalAlpha=a0*(nx?1-u*u:1);c.drawImage(fr[i],X,Y,S0,S0);if(nx&&u>0){c.globalAlpha=a0*u;c.drawImage(nx,X,Y,S0,S0)}c.globalAlpha=a0}
     B.rmVfx=B.rmVfx.filter(v=>!v.done)}
   const bub=rmVfxFrames('sick');if(!bub||!B.en)return;
   for(const e of B.en){if(e.dead||e.hp<=0||!(e.sick>0))continue;const p=epos(e),h=(ET[e.t]&&ET[e.t].bs)||48;

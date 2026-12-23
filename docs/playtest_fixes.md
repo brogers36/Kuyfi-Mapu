@@ -419,3 +419,15 @@ Brandon: "all party members should have turns which the player can control. Each
 - Installed copies from before today: version.txt is empty on purpose, so that their old worker does not save half a game; the new worker moves them over. The build number is in www/build.txt. Do not put a number in version.txt again.
 - The files of the version now on GitHub are kept for one more build (someone may be downloading it).
 - tools/update.js tests it: old copy to new, cut downloads, no connection, a small later update, a new player on a bad line.
+
+## Dec 23 (brought over from Kewün Newen, Petu Mongeleiñ and Ñampulkafe)
+From Kewün Newen:
+- Word breakdown: Kewün's reviewed list (1,002 approved words). Kuyfi still had the first, unreviewed one, so players never saw the ÷ at all. A word with a breakdown is underlined in the dialogue; tap it.
+- Brandon's Dec 21 drawings for the Kewün wekufü that also live here: nguruvilu, kutral, pire, kura, kowek, mewlen, kurü trewa, ngoyman ñi püllü, laftrache, choñchoñ, kuru toro and the fog mewlen in battle (1x and 2x), and six of them walking on the map (tools/kewun_art.py -> src/kuykwart.js). Kolokolo and dewü keep their Kuyfi drawings in battle.
+- Battle: routine lines go by on their own (Settings: "Texto en peleas"; a tap hurries the turn); an effect is explained in full the first time and in a few words after; ↻ repeats the whole last order while the count is the same; lef- drives off surely at a third of the newen (40 % up to half; it was always at half); a staggering boss is no longer a target of its own, and the game says to drive the others off first; the orders' animations fade from frame to frame; "Ka rupa weichayan" goes straight back to the fight.
+- The spotlight in the first fight with Liwen (Trawün, kewa-, -ayu, then Dungun).
+- Game controllers, and the arrow keys on the title screen.
+From Ñampulkafe: the hero lying on the ground after the time journey is no longer a giant.
+From Petu Mongeleiñ: nothing to bring. Its walk-in fix is for its world map, its quieter bells are for a sound Kuyfi does not use, and its soft edges came from here.
+Not brought: Kewün's "Kiñe dungun" and "Epu dungun" (here every member of the party has a turn) and the random states of ordinary groups (Kuyfi has its own).
+Checked: tools/bal.js (every boss still beatable, same difficulty), all checkpoints, the defeats, the story from the start to Pukem.

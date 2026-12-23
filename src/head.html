@@ -116,7 +116,7 @@ body.boot::after{content:'Kuyfi Mapu' attr(data-p);white-space:pre;text-align:ce
 @media (max-width:520px){#qbox{max-width:none;font-size:1em;padding-right:1.3em!important}#qbox .qt{display:none}}
 .tourhi{z-index:40!important;visibility:visible!important;outline:3px solid #ffcf6a!important;outline-offset:3px;animation:lglow .9s ease-in-out infinite!important}
 .ds{position:absolute;right:calc(10px + 1.9em);top:4px;z-index:4;width:1.9em;height:1.9em;border-radius:50%;border:2px solid #a0e0b8;background:#1a2a3a;color:#c8f0d8;font:bold 1em ui-monospace,monospace;cursor:pointer;padding:0}
-#desgp{display:none;bottom:31%;z-index:21;max-height:56%;overflow-y:auto;cursor:pointer;padding:.9em 1em .7em}#desgp .dw{margin:.15em 0 .7em}#desgp .dw b{color:#ffe48a;font-size:1.1em}#desgp .dilg{display:flex;flex-wrap:wrap;gap:.2em .1em;margin-top:.25em}#desgp .dilg span{display:flex;flex-direction:column;align-items:flex-start;padding-right:.25em}#desgp em{font-style:normal;font-weight:bold;color:#fff}#desgp i{color:#cfd8ff;font-size:.78em;max-width:9em;line-height:1.2}#desgp .dwarn{color:#ffb060}#desgp .dnote{color:#ffb060;font-size:.8em}
+#desgp{display:none;bottom:31%;z-index:21;max-height:56%;overflow-y:auto;cursor:pointer;padding:.9em 1em .7em}#desgp .dw{margin:.15em 0 .7em}#desgp .dw b{color:#ffe48a;font-size:1.1em}#desgp .dilg{display:flex;flex-wrap:wrap;gap:.2em .1em;margin-top:.25em}#desgp .dilg span{display:flex;flex-direction:column;align-items:flex-start;padding-right:.25em}#desgp .dk em{color:#9fe0ff}#desgp .drt{font-size:.82em;color:#9fe0ff;margin:.25em 0 0}#desgp em{font-style:normal;font-weight:bold;color:#fff}#desgp i{color:#cfd8ff;font-size:.78em;max-width:9em;line-height:1.2}#desgp .dwarn{color:#ffb060}#desgp .dnote{color:#ffb060;font-size:.8em}
 .rv{position:absolute;right:6px;top:4px;z-index:4;width:1.9em;height:1.9em;border-radius:50%;border:2px solid #ffe8a0;background:#2a1a3a;color:#ffe8a0;font:bold 1em ui-monospace,monospace;cursor:pointer;padding:0}
 #menu .p .rv{top:0;right:0}
 #atlas{display:none;position:fixed;inset:0;z-index:40;background:rgba(8,6,20,.86);align-items:center;justify-content:center}
@@ -181,6 +181,16 @@ body.boot::after{content:'Kuyfi Mapu' attr(data-p);white-space:pre;text-align:ce
 @media (hover:none),(pointer:coarse){#pad{display:none}.help .kb{display:none}}
 #menu{touch-action:pan-y}
 #ui.cutm #dlg{background:transparent!important;border:0!important;box-shadow:none!important;left:6%;right:6%;bottom:1.2%;min-height:0;padding:.2em .4em}#ui.cutm #dlg::before,#ui.cutm #dlg::after{display:none}#ui.cutm #dlg .g{color:#e8e4f4;text-shadow:0 1px 0 #000}#ui.cutm #dlg .who{top:-1.4em}
+#dlg .m .dwk{text-decoration:underline dotted #ffe48a99;text-underline-offset:.2em;cursor:pointer}
+/* Dec 17: the spotlight (spot.js) */
+#spot{position:fixed;inset:0;pointer-events:none;z-index:30}
+#spot .sdim{position:fixed;background:rgba(8,6,20,.55)}
+#spot .sbox{position:fixed;border:3px solid #ffd86a;border-radius:9px;box-shadow:0 0 16px 3px rgba(255,216,106,.9);animation:spotp .8s ease-in-out infinite alternate}
+#spot .slab{position:fixed;background:#2b1a0f;color:#ffeab8;border:2px solid #ffd86a;border-radius:7px;padding:.35em .65em;font:600 13px/1.35 system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+#spot .shand{position:fixed;font-size:26px;animation:spoth .7s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+@keyframes spotp{from{box-shadow:0 0 6px 1px rgba(255,216,106,.55)}to{box-shadow:0 0 20px 5px rgba(255,216,106,1)}}
+@keyframes spoth{from{transform:translate(0,6px)}to{transform:translate(0,-2px)}}
+body.spoton #dlg{z-index:35}
 </style>
 </head>
 <body class="boot">
