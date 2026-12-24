@@ -177,12 +177,12 @@
 "note": ""
 },
 {
-"w": "amulayaymu",
+"w": "amulayaimu",
 "p": [
 "amu",
 "la",
 "ya",
-"y",
+"i",
 "mu"
 ],
 "r": [
@@ -1104,12 +1104,12 @@
 "note": ""
 },
 {
-"w": "ellkawküleyngu",
+"w": "ellkawküleingu",
 "p": [
 "ellka",
 "w",
 "küle",
-"y",
+"i",
 "ngu"
 ],
 "r": [
@@ -1186,11 +1186,11 @@
 "note": ""
 },
 {
-"w": "eluaymi",
+"w": "eluaimi",
 "p": [
 "elu",
 "a",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -1335,11 +1335,11 @@
 "note": ""
 },
 {
-"w": "femkeymi",
+"w": "femkeimi",
 "p": [
 "fem",
 "ke",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -1979,11 +1979,11 @@
 "note": ""
 },
 {
-"w": "kimnieymi",
+"w": "kimnieimi",
 "p": [
 "kim",
 "nie",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -2262,12 +2262,12 @@
 "note": ""
 },
 {
-"w": "konlayaymi",
+"w": "konlayaimi",
 "p": [
 "kon",
 "la",
 "ya",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -2339,13 +2339,13 @@
 "note": ""
 },
 {
-"w": "konpayafuymi",
+"w": "konpayafuimi",
 "p": [
 "kon",
 "pa",
 "ya",
 "fu",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -2378,11 +2378,11 @@
 "note": ""
 },
 {
-"w": "konpaymi",
+"w": "konpaimi",
 "p": [
 "kon",
 "pa",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -2671,7 +2671,7 @@
 "note": ""
 },
 {
-"w": "kümelkaleafuymi",
+"w": "kümelkaleafuimi",
 "p": [
 "küme",
 "l",
@@ -2679,7 +2679,7 @@
 "le",
 "a",
 "fu",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -2778,11 +2778,11 @@
 "note": ""
 },
 {
-"w": "küpalaymi",
+"w": "küpalaimi",
 "p": [
 "küpa",
 "la",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -3595,10 +3595,10 @@
 "note": ""
 },
 {
-"w": "müleyngu",
+"w": "müleingu",
 "p": [
 "müle",
-"y",
+"i",
 "ngu"
 ],
 "r": [
@@ -3619,10 +3619,10 @@
 "note": ""
 },
 {
-"w": "müleyngün",
+"w": "müleingün",
 "p": [
 "müle",
-"y",
+"i",
 "ngün"
 ],
 "r": [
@@ -3748,11 +3748,11 @@
 "note": ""
 },
 {
-"w": "nepeaymi",
+"w": "nepeaimi",
 "p": [
 "nepe",
 "a",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -3883,10 +3883,10 @@
 "note": "No sé qué es -ne-: ¿debe ser «ngean»?"
 },
 {
-"w": "ngeymün",
+"w": "ngeimün",
 "p": [
 "nge",
-"y",
+"i",
 "mün"
 ],
 "r": [
@@ -3931,10 +3931,10 @@
 "note": ""
 },
 {
-"w": "ngillaymi",
+"w": "ngillaimi",
 "p": [
 "ngilla",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -3979,11 +3979,11 @@
 "note": ""
 },
 {
-"w": "ngillatulaymi",
+"w": "ngillatulaimi",
 "p": [
 "ngillatu",
 "la",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -4008,11 +4008,11 @@
 "note": ""
 },
 {
-"w": "ngoyaymi",
+"w": "ngoyaimi",
 "p": [
 "ngoy",
 "a",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -4128,11 +4128,11 @@
 "note": ""
 },
 {
-"w": "ngoymayaymi",
+"w": "ngoymayaimi",
 "p": [
 "ngoyma",
 "ya",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -4229,11 +4229,11 @@
 "note": ""
 },
 {
-"w": "ngüñüaymün",
+"w": "ngüñüaimün",
 "p": [
 "ngüñü",
 "a",
-"y",
+"i",
 "mün"
 ],
 "r": [
@@ -5172,11 +5172,11 @@
 "note": ""
 },
 {
-"w": "pütuaymi",
+"w": "pütuaimi",
 "p": [
 "pütu",
 "a",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -5935,12 +5935,12 @@
 "note": ""
 },
 {
-"w": "umawtuaymi",
+"w": "umawtuaimi",
 "p": [
 "umaw",
 "tu",
 "a",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -6545,13 +6545,13 @@
 "note": ""
 },
 {
-"w": "wiñotulayaymi",
+"w": "wiñotulayaimi",
 "p": [
 "wiño",
 "tu",
 "la",
 "ya",
-"y",
+"i",
 "mi"
 ],
 "r": [
@@ -6608,11 +6608,11 @@
 "note": ""
 },
 {
-"w": "wiñotuymi",
+"w": "wiñotuimi",
 "p": [
 "wiño",
 "tu",
-"y",
+"i",
 "mi"
 ],
 "r": [

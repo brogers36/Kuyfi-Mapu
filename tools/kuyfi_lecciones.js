@@ -1,5 +1,6 @@
 /* Kuyfi Mapu: the lessons of Mapudungukeaiñ (Brandon's learning app) used in the game's grammar book, trawün lessons and carved walls.
    Reads the app's own data (the words, their glosses and the wrong answers that go with each), so nothing is retyped.
+   The app still writes amuymi, amuyngu; after running this, run python3 tools/endings_i.py --write src/kuylecdata.js.
    Usage: node tools/kuyfi_lecciones.js <path to mapudungukeain/index.html>   ->  src/kuylecdata.js  (const KYLEC={set:{G:{form:[es,en]},L:[[form,[wrong...]]]}}) */
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const s=fs.readFileSync(process.argv[2],'utf8');

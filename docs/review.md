@@ -1104,3 +1104,5 @@ Battle: the old "promise" -ayu for kewa-/ülkantu- (next-round) is gone from the
 - **Rimü lof:** Tañi laku kutrani. · Tañi ñuke umawtulay. · Tañi püñeñ trekalay. · Kutranürkey. (⚠ -ürke- after n, as in wefürkey) · Umawtularkey. · Trekalarkey.
 - **Ellkachi Mapu:** Fill antü lawentukefiñ. ✅ Welu wüle ngelayay. · ✅ Iñche kutrankülen. · ✅ Wüle mülefule, kümelkaleafuymi. (Brandon, Dec 22) · Kümelkaleafun.
 - **Lof of today:** Kümelkaleymi? Kümelkalen. · Kümelkaley.
+
+- (Dec 23, Brandon) Second and third person endings with i instead of y (-imi, -imu, -imün, -ingu, -ingün), as in Kewün. Lines above in this file keep the old spelling. To check: the short verbs, i- «comer» (Iaimi, ikeimi) and pi- «decir».

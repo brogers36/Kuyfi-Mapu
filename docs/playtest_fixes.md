@@ -441,5 +441,11 @@ Checked: tools/bal.js (every boss still beatable, same difficulty), all checkpoi
 - Not covered: cave puzzles in this pass (cvmech.js covers them), and the feel of it in a person's hands.
 
 ## Dec 23 (word breakdowns)
-- Words Brandon approved for Kewün did not show in Kuyfi when they end in -ymi, -ymu, -ymün, -yngu, -yngün, because Kewün writes those endings with i since the translator's review (its commit a57dd34). Both spellings are found now. Whether Kuyfi's own text changes to i is Brandon's decision; nothing in the text was changed.
+- Words Brandon approved for Kewün did not show in Kuyfi when they end in -ymi, -yngu and so on, because Kewün writes those endings with i. Solved by the change below.
 - 291 drafts for words only Kuyfi uses: tools/desglose_kuyfi.py -> docs/desglose_kuyfi.json -> src/kuydesg.js. Not approved: players do not see them (the master shows them with a warning sign). Coding hub job kuyfi-desglose.
+
+## Dec 23 (the endings with i, as in Kewün; Brandon)
+- -ymi, -ymu, -ymün, -yngu, -yngün are now -imi, -imu, -imün, -ingu, -ingün in all the game's text, lessons, answers and hints (tools/endings_i.py; 563 places, 185 forms). Unchanged on purpose: the pronouns eymi, eymu, eymün, feymu (fey mew), and the third person -y.
+- Two explanations reworded, because -imi no longer changes after a consonant (first trawün lesson; one hint in the verb practice).
+- Questions saved for review in old games are brought over when the game is opened (kyMissI in src/learn.js).
+- The cards of the Coding hub (kuyfi-review, kuyfi-desglose) were brought over too; Brandon's answers were not touched.
