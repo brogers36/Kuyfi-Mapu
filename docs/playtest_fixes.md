@@ -439,3 +439,7 @@ Checked: tools/bal.js (every boss still beatable, same difficulty), all checkpoi
 - **The tower and the ending.** All five parts, their rings, six bosses and both endings' scenes play in order with no errors (tools/tower.js).
 - **Bosses (tools/bal.js, 40 fights each, right 85 times in 100).** The villain's three borrowed forms and the wounded one in the metro left you at 85 % or more of your newen; now the lowest point is about 74, 58, 53 and 45 % in turn. Fitruñ has about 20 % more newen. The tower was left as it was: falls there do not end the fight, the kuku lifts you.
 - Not covered: cave puzzles in this pass (cvmech.js covers them), and the feel of it in a person's hands.
+
+## Dec 23 (word breakdowns)
+- Words Brandon approved for Kewün did not show in Kuyfi when they end in -ymi, -ymu, -ymün, -yngu, -yngün, because Kewün writes those endings with i since the translator's review (its commit a57dd34). Both spellings are found now. Whether Kuyfi's own text changes to i is Brandon's decision; nothing in the text was changed.
+- 291 drafts for words only Kuyfi uses: tools/desglose_kuyfi.py -> docs/desglose_kuyfi.json -> src/kuydesg.js. Not approved: players do not see them (the master shows them with a warning sign). Coding hub job kuyfi-desglose.
