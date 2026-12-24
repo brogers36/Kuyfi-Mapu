@@ -19,7 +19,7 @@ questLines=function(){const F=S.flags,ls=[];
       Q('Chachay ñi wiño',F.kq_wino_done,'El viejo palife escondió su wiño entre piedras, detrás de las rukas de arriba.','The old palife hid his wiño among rocks behind the upper rukas.');
       if(F.kq_net_ask)Q('Ñeweñ',F.kq_pesc_done,'La red de la pescadora está enterrada en las dunas: sigue a su perro.','The fisherwoman\'s net is buried in the dunes: follow her dog.');
       if(F.kq_tape_ask)Q('Kasete',F.kq_tape_done,'El casete de la papay Wentelao, con la voz de su ñuke, se le cayó en el camino del mar, entre los árboles de abajo.','Papay Wentelao\'s cassette, with her ñuke\'s voice, fell on the sea road, among the trees at the bottom.');
-      if(F.kq_dau_ask)Q('Epu ñawe',F.kq_dau_done,'Las dos hijas de la recolectora andan monte adentro, al este.','The gatherer\'s two daughters are deep in the forest, to the east.')}
+      if(F.kq_dau_ask)Q('Epu püñeñ',F.kq_dau_done,'Las dos hijas de la recolectora andan monte adentro, al este.','The gatherer\'s two daughters are deep in the forest, to the east.')}
   }else{
     if(!F.liwen)Q('Pukem',0,'Caíste en la nieve, en otro tiempo. Busca a alguien.','You fell into the snow, in another time. Find someone.');
     else if(!F.kimke)Q('Kimche papay',0,'Liwen te lleva al lof: la papay sabia sabrá qué hacer contigo.','Liwen takes you to the lof: the wise papay will know what to do with you.');

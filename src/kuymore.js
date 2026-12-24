@@ -181,7 +181,7 @@ MAPS.kp_kuyum=KPR('kuyum',{name:'Kuyüm',g:{es:'Las dunas, hoy',en:'The dunes, t
   signs:{'25,11':[N('La piedra tallada de los números está gastada por el viento. Apenas se lee: «...iñe, ...pu, ...la, ...li». Cuatro piedras con números hay en las dunas... pero los números se borraron.','The carved stone of the numbers is worn by the wind. You can just make out: "...iñe, ...pu, ...la, ...li". There are four numbered stones in the dunes... but the numbers have faded.')],
     '20,5':[N('Una piedra rayada: «Aquí el viento no deja pasar». Pero hoy no hay viento: solo piedras caídas y un hueco entre ellas.','A scratched stone: "Here the wind lets no one through". But today there is no wind: only fallen rocks and a gap between them.')]},
   digs:{'9,3':{what:'kq_net',req:'kq_net_ask'}},
-  ents:[{id:'kq_pesc',kind:'npc',look:'fisherw',fem:1,x:3,y:6,dir:'down',fixed:1,talk:()=>kqPescTalk(),bub:['Ñeweñ...','Epu fotüm...']},
+  ents:[{id:'kq_pesc',kind:'npc',look:'fisherw',fem:1,x:3,y:6,dir:'down',fixed:1,talk:()=>kqPescTalk(),bub:['Ñeweñ...','Epu püñeñ...']},
     {id:'kq_pdog',kind:'npc',look:'dog',x:9,y:2,path:[[9,2],[10,2],[10,3],[9,3]],pause:60,req:'kq_net_ask',talk:()=>say([L('Trewa','Wau! Wau!','¡Guau! ¡Guau!','Woof! Woof!'),N('El perro escarba la arena y te mira. Aquí hay algo enterrado.','The dog scratches at the sand and looks at you. Something is buried here.')])},
     {kind:'enemy',x:13,y:5,party:['kp_am','chonchon']},{kind:'enemy',x:15,y:9,party:['laftrache','kp_am']},{kind:'enemy',x:21,y:10,party:['kp_mewlen']},{kind:'enemy',x:8,y:10,party:['kp_am','kp_am']}]});
 {const r=MAPS.kp_kuyum.rows.map(x=>x.split(''));
@@ -192,7 +192,7 @@ MAPS.kp_mawida=KPR('mawida',{name:'Mawida rüpü',g:{es:'El camino del monte, ho
   edges:{left:{to:'kp_kuyum',x:30,y:7},right:{req:'_never',reqMsg:[N('Hacia el este la niebla tapa la orilla de la laguna. No se ve nada.','To the east the fog covers the lagoon shore. Nothing can be seen.')]}},
   stones:{'27,10':'conj'},chests:{'29,13':'piwke','18,13':'kq_gold'},
   signs:{'13,11':[N('Un tronco caído cierra un rincón del bosque. Alguien rayó en la corteza: «Empújalo hasta la piedra plana».','A fallen log closes off a corner of the forest. Someone scratched on the bark: "Push it as far as the flat stone".')]},
-  ents:[{id:'kq_gath',kind:'npc',look:'gatherer',fem:1,x:12,y:5,path:[[12,5],[12,3],[8,3],[8,5]],pause:120,talk:()=>kqGathTalk(),bub:['Tañi epu ñawe...','Külon!']},
+  ents:[{id:'kq_gath',kind:'npc',look:'gatherer',fem:1,x:12,y:5,path:[[12,5],[12,3],[8,3],[8,5]],pause:120,talk:()=>kqGathTalk(),bub:['Tañi epu püñeñ...','Maki!']},
     {id:'kq_dau1',kind:'npc',look:'childf',fem:1,x:24,y:5,dir:'down',fixed:1,req:'kq_dau_ask',talk:()=>kqDauTalk(),bub:['...']},
     {id:'kq_dau2',kind:'npc',look:'childf',fem:1,x:25,y:5,dir:'down',fixed:1,req:'kq_dau_ask',talk:()=>kqDauTalk(),bub:['...']},
     {kind:'enemy',x:5,y:2,party:['kp_am','kp_am']},{kind:'enemy',x:20,y:3,party:['chonchon','kp_mewlen']},{kind:'enemy',x:27,y:5,party:['laftrache','laftrache','kp_am']},
@@ -220,7 +220,7 @@ function kqOldPalTalk(){const F=S.flags;
   say([L('Chachay','Kuyfi palife ngen. Tañi wiño... chew müley?','Yo fui palife. Mi wiño... ¿dónde está?','I was a palife once. My wiño... where is it?'),
     N('«Lo escondí para que los niños no lo rompieran. Entre piedras, detrás de las rukas de arriba. Y ahora no me acuerdo de qué piedras.»','"I hid it so the children would not break it. Among rocks, behind the rukas at the top. And now I cannot remember which rocks."')])}
 function kqPescTalk(){const F=S.flags;
-  if(F.kq_pesc_done)return say([L('Challwafe','Küpamu, epu fotüm!','¡Vengan, mis dos hijos!','Come, my two sons!'),N('La pescadora remienda la red al sol. Sus dos hijos pescan en la orilla.','The fisherwoman mends the net in the sun. Her two sons fish from the shore.')]);
+  if(F.kq_pesc_done)return say([L('Challwafe','Küpamu, epu püñeñ!','¡Vengan, mis dos hijos!','Come, my two sons!'),N('La pescadora remienda la red al sol. Sus dos hijos pescan en la orilla.','The fisherwoman mends the net in the sun. Her two sons fish from the shore.')]);
   if(!F.kq_net){F.kq_net_ask=1;persist();return say([L('Challwafe','Ñamüy tañi ñeweñ.','Se me perdió la red.','My net is lost.'),
     N('«La dejé en la arena y la marea se la llevó, o la enterró. Mi perro anda olfateando por las dunas: síguelo.»','"I left it on the sand and the tide took it, or buried it. My dog is sniffing around the dunes: follow him."')])}
   const opts=kyShuf(['küpamu','küpange','küpamün']).map(o=>({m:o,v:o}));
@@ -231,9 +231,9 @@ function kqPescTalk(){const F=S.flags;
       say([L('Challwafe','Küpamu!','¡Vengan, los dos!','Come, you two!'),N('Dos muchachos llegan corriendo por la arena. Ella te da epu mari kechu (25) ngülliw y dos kofke de la mañana.','Two boys come running along the sand. She gives you epu mari kechu (25) ngülliw and two kofke from the morning.')])},true))}
 function kqGathTalk(){const F=S.flags;
   if(F.kq_dau_done)return say([L('Domo','Chaltu may!','¡Gracias!','Thank you!'),N('La mujer junta maki con sus dos hijas.','The woman gathers maki with her two daughters.')]);
-  if(!F.kp_task)return say([L('Domo','Külon...','Külon...','Külon...')]);
+  if(!F.kp_task)return say([L('Domo','Maki...','Maki...','Maki...')]);
   F.kq_dau_ask=1;persist();
-  say([L('Domo','Tañi epu ñawe... chew müleingu?','Mis dos hijas... ¿dónde están?','My two daughters... where are they?'),
+  say([L('Domo','Tañi epu püñeñ... chew müleingu?','Mis dos hijas... ¿dónde están?','My two daughters... where are they?'),
     N('«Se fueron a buscar maki monte adentro y las llamo y las llamo, pero no me sale la palabra para dos. Búscalas, por favor: andan al este.»','"They went into the forest for maki and I call and call, but the word for two will not come. Find them, please: they are off to the east."')])}
 function kqDauTalk(){const F=S.flags;
   if(F.kq_dau_done)return say([L('Pichi domo','Wüñomu!','¡Volvamos!','Let\'s go back!')]);
@@ -292,7 +292,7 @@ function kqWdauTalk(){const F=S.flags;
   if(!F.liwen)return say([L('Pichi domo','Mari mari.','Hola.','Hello.')]);
   if(kqDyeCount()<3){const opts=kyShuf(['kintuayu','kintunge','kintumu']).map(o=>({m:o,v:o}));
     if(F.kq_dye_ask)return say([L('Pichi domo','Küla kolü duamün.','Necesito tres colores.','I need three colours.'),N('Relfün (rojo) en el humedal; michay (amarillo) en la llanura; külon (morado) en el monte nevado. Llevas '+kqDyeCount()+' de 3.','Relfün (red) in the wetland; michay (yellow) on the plain; külon (purple) in the snow forest. You have '+kqDyeCount()+' of 3.')]);
-    return say([L('Pichi domo','Ngürekafe ñi ñawe iñche. Küla kolü duamün.','Soy la hija de la tejedora. Necesito tres colores.','I am the weaver\'s daughter. I need three colours.'),
+    return say([L('Pichi domo','Ngürekafe ñi püñeñ iñche. Küla kolü duamün.','Soy la hija de la tejedora. Necesito tres colores.','I am the weaver\'s daughter. I need three colours.'),
       N('«Mi madre teje y yo tiño. Pero en pukem las plantas de teñir se esconden: la raíz de relfün (rojo) en el humedal, la corteza de michay (amarillo) en la llanura del sur, los frutos de külon (morado) en el monte nevado. ¿Las buscamos, tú y yo?»','"My mother weaves and I dye. But in pukem the dye plants hide: relfün root (red) in the wetland, michay bark (yellow) on the southern plain, külon berries (purple) in the snow forest. Shall we look for them, you and I?"')],()=>
       choose({m:'kintu___',es:'Busquémoslas, tú y yo:',en:'Let\'s look for them, you and I:'},opts,v=>{
         if(v!=='kintuayu'){sfx('bad');return say([N(v==='kintunge'?'-nge es una orden: «búscalas tú». Ella quería ir contigo.':'-mu les habla a otros dos.',v==='kintunge'?'-nge is an order: "you look for them". She wanted to go with you.':'-mu speaks to two others.')],kqWdauTalk)}
