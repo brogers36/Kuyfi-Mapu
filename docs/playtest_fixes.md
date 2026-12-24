@@ -431,3 +431,11 @@ From Ñampulkafe: the hero lying on the ground after the time journey is no long
 From Petu Mongeleiñ: nothing to bring. Its walk-in fix is for its world map, its quieter bells are for a sound Kuyfi does not use, and its soft edges came from here.
 Not brought: Kewün's "Kiñe dungun" and "Epu dungun" (here every member of the party has a turn) and the random states of ordinary groups (Kuyfi has its own).
 Checked: tools/bal.js (every boss still beatable, same difficulty), all checkpoints, the defeats, the story from the start to Pukem.
+
+## Dec 23: the end of the story, played in order
+
+- **The eddy (Ellkachi Mapu).** Played step by step to the lost day's evening (tools/eddy.js). Fixed: since the spelling became "Pu liwen", the morning was read as noon, so the morning habits went to the wrong hour. The guide, the Küdaw list and the arrows now follow Antüray's steps (src/kuyedguide.js); before, they pointed outside the eddy.
+- **The way into the tower.** After it rises, the guide aimed at the tower itself, which no path leads to. It now leads to the kuku in the street between the glass towers, and from the platform to the emergency stairs.
+- **The tower and the ending.** All five parts, their rings, six bosses and both endings' scenes play in order with no errors (tools/tower.js).
+- **Bosses (tools/bal.js, 40 fights each, right 85 times in 100).** The villain's three borrowed forms and the wounded one in the metro left you at 85 % or more of your newen; now the lowest point is about 74, 58, 53 and 45 % in turn. Fitruñ has about 20 % more newen. The tower was left as it was: falls there do not end the fight, the kuku lifts you.
+- Not covered: cave puzzles in this pass (cvmech.js covers them), and the feel of it in a person's hands.

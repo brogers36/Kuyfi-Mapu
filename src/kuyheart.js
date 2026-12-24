@@ -26,7 +26,7 @@ Object.assign(ET,{
   ed_heart1:{name:'ñamlu antü',hp:150,atk:14,xp:0,gold:[0,0],bs:108,mini:true,heart:1},
   ed_heart2:{name:'ñamlu antü',hp:160,atk:15,xp:420,gold:[160,160],bs:108,mini:true,heart:2}});
 Object.assign(KY_HABIT,{
-  ed_heart0:{r:'wüño',pre:'Puliwen mew ',es:'A la mañana suele volver.',en:'It usually goes back to the morning.'},
+  ed_heart0:{r:'wüño',pre:'Pu liwen ',es:'A la mañana suele volver.',en:'It usually goes back to the morning.'},
   ed_heart1:{r:'witrale',pre:'Rangiantü mew ',es:'Al mediodía suele estar parado.',en:'At noon it usually stands still.'},   /* witralekey (Brandon, 17 Dec) */
   ed_heart2:{r:'küpa',pre:'Wüle mew ',es:'Mañana suele venir.',en:'It usually comes tomorrow.'}});
 if(typeof BEST!=='undefined')Object.assign(BEST,{

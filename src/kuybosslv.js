@@ -32,9 +32,11 @@ function kyBossUp(t){if(!S||S.hm||KY_BLV[t]==null||!(S.flags&&S.flags.ky_open))r
    With the Kimeltuchefe in the party (kq_book_done) every boss has 20 % more newen and hits 10 % harder: she takes a turn of her own, and the
    fight should not be shorter for having found her book, only fuller. Losing still softens a story boss (kyLossK).
    ============================================================ */
-const KY_LAD={ifunche:[1.05,1.3],trufken:[1.1,1.2],mangin:[1.25,1.1],koylatufe:[1.1,1.35],lupumfe:[1.65,1],fitrun:[1.05,1.4],fllallin:[1.75,1.4],awkin:[1.85,1.4],
+const KY_LAD={ifunche:[1.05,1.3],trufken:[1.1,1.2],mangin:[1.25,1.1],koylatufe:[1.1,1.35],lupumfe:[1.65,1],fitrun:[1.25,1.35],fllallin:[1.75,1.4],awkin:[1.85,1.4],
   ftrangli:[.9,.85],ftromu:[.8,.9],fkuruf:[.9,.9],fpinda:[1.3,1.6],fdewu:[1.3,1.15],fllufken:[1.25,1.2],faliwen:[1.8,1.6],fnguru:[1.85,1.8],fpudu:[1.75,1.8],ktrapial:[1.9,1.7],
-  ngurufe:[.85,1],ed_noon:[2.2,2.2],ed_counter:[2.1,2],ed_heart0:[1.3,1.7],ed_heart1:[1.3,1.7],ed_heart2:[1.3,1.7],nf_walk:[1.3,1.7],nf_fly:[1.3,1.7],nf_veil:[1.3,1.7]};
+  ngurufe:[.85,1],ed_noon:[2.2,2.2],ed_counter:[2.1,2],ed_heart0:[1.3,1.7],ed_heart1:[1.3,1.7],ed_heart2:[1.3,1.7],nf_walk:[1.3,1.7],nf_fly:[1.3,1.7],nf_veil:[1.3,1.7],
+  /* Dec 23, measured where they are met, with the kuku: the villain's three borrowed forms and the wounded one in the metro left you at 85 % or more */
+  ng_ad1:[1.4,1.7],ng_ad2:[1.3,1.6],ng_ad3:[1.2,1.6],ng_wound:[1,1.5]};
 {const _mk=mkEnemy;mkEnemy=function(t){const e=_mk.apply(this,arguments);if(!S||S.hm||!(S.flags&&S.flags.ky_open)||!(KY_LAD[t]||KY_BLV[t]!=null))return e;
   const L=KY_LAD[t]||[1,1],k=S.flags.kq_book_done?[1.2,1.1]:[1,1];
   e.hp=e.max=Math.max(1,Math.round(e.max*L[0]*k[0]));e.am=+((e.am||1)*L[1]*k[1]).toFixed(3);return e}}

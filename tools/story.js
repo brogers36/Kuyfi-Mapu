@@ -22,7 +22,7 @@ await p.evaluate(async([start,max])=>{const O=s=>console.log('§'+s),W=ms=>new P
  const survey=(cheat)=>{const sv=JSON.stringify(S),at=[CUR,P.x,P.y],F0=JSON.parse(sv).flags,_s=say,_c=choose,_b=startBattle;say=()=>{};choose=()=>{};startBattle=()=>{};const C={},QQ=[at],seen=new Set();
   while(QQ.length){const [m,x,y,fr]=QQ.shift(),key=m+x+','+y;if(seen.has(key)||(C[m]&&C[m].bad))continue;seen.add(key);
    if(!C[m]){try{active=null;S=JSON.parse(sv);loadMap(m,x,y,true)}catch(e){C[m]={bad:1};continue}if(CUR!==m){C[m]={bad:1,jump:CUR};QQ.push([CUR,P.x,P.y,fr]);continue}C[m]={M,grid:grid.map(r=>r.slice()),ents:ents.map(e=>({id:e.id,kind:e.kind,x:e.x,y:e.y,fixed:e.fixed,boss:e.boss,mini:e.mini})),vis:{},fr}}
-   if(m==='k_lelfun'&&!C[m].fx){C[m].fx=1;const T=F0.ky_rimu?{to:'kr_lof',x:32,y:7}:F0.ky_walung?{to:'kw_kellu',x:16,y:1}:null;if(T)C[m].M=Object.assign({},C[m].M,{edges:Object.assign({},C[m].M.edges,{down:T})})}const c=C[m],den=cheat&&(/_den$|\d[ab]?$|_deep$/.test(m)&&/^(kd|kt|kv|kf|kw|kr|kp_fd)/.test(m));const q=[[x,y]];c.vis[x+','+y]=1;
+   if(m==='k_lelfun'&&!C[m].fx){C[m].fx=1;const T=F0.ky_rimu?{to:'kr_lof',x:32,y:7}:F0.ky_walung?{to:'kw_kellu',x:16,y:1}:null;if(T)C[m].M=Object.assign({},C[m].M,{edges:Object.assign({},C[m].M.edges,{down:T})})}{const g=C[m].M.metroGate;if(g&&!C[m].mg&&okReq(g,F0)){C[m].mg=1;QQ.push([g.to,g.tx,g.ty,m])}}const c=C[m],den=cheat&&(/_den$|\d[ab]?$|_deep$/.test(m)&&/^(kd|kt|kv|kf|kw|kr|kp_fd)/.test(m));const q=[[x,y]];c.vis[x+','+y]=1;
    while(q.length){const [a,d]=q.pop();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=a+dx,ny=d+dy,k=nx+','+ny;if(c.vis[k])continue;const M_=c.M,dr=(M_.doors||{})[k];
      if(dr&&dr.to&&(okReq(dr,F0)||den)){QQ.push([dr.to,dr.x,dr.y,m]);continue}
      if(!c.grid[ny]||c.grid[ny][nx]==null){const dir=nx<0?'left':ny<0?'up':ny>=M_.h?'down':nx>=M_.w?'right':null,E=dir&&(M_.edges||{})[dir];if(E&&E.to&&okReq(E,F0))QQ.push([E.to,E.x!=null?E.x:nx,E.y!=null?E.y:ny,m]);continue}
@@ -35,7 +35,7 @@ await p.evaluate(async([start,max])=>{const O=s=>console.log('§'+s),W=ms=>new P
    if(CUR!==m){for(const id of path){const v=Object.keys(C[id].vis)[0].split(',').map(Number);loadMap(id,v[0],v[1]);await drain();if(CUR!==id&&!path.includes(CUR)){return 'moved'}}}
    if(CUR!==m)return 'moved';P.x=P.fx=s[0];P.y=P.fy=s[1];P.dir=s[2];P.moving=false;try{onStep()}catch(e){}await drain();if(CUR!==m)return 'moved';
    const e=ents.find(e=>e.id&&e.id===label);if(e){e.wait=200;const pp=next({vis:Object.fromEntries(Object.keys(c.vis).map(k=>[k,1]))},e.x,e.y);if(pp){P.x=P.fx=pp[0];P.y=P.fy=pp[1];P.dir=pp[2]}}
-   if(window.TR)O('  interact');try{interact()}catch(er){O('  ERR interact '+er.message)}if(window.TR)O('  back');await drain();return true};
+   if(e&&e.kind==='enemy'){try{engage(e)}catch(er){O('  ERR engage '+er.message)}await drain();return CUR!==m?'moved':true}if(window.TR)O('  interact');try{interact()}catch(er){O('  ERR interact '+er.message)}if(window.TR)O('  back');await drain();return true};
  mStart(MCHK.find(c=>c.m.includes(start)));await drain();
  const tried={};const pk=()=>{const F=S.flags,g=guideTarget();return (g?g.map+g.es:'')+Object.keys(F).filter(k=>!/:|^seen|ch\d|_said|told|Hint/.test(k)).map(k=>k+F[k]).join('')};let stuck=0,lastGuide='';const maxTasks={};
  for(let step=0;step<max;step++){const F=S.flags;if(F.ky_done||F.ky_cleared){O('*** THE END reached at step '+step);break}
@@ -47,8 +47,8 @@ await p.evaluate(async([start,max])=>{const O=s=>console.log('§'+s),W=ms=>new P
     O('['+step+'] '+Math.round(performance.now()/1000)+'s at '+CUR+' lvl '+S.lvl+' → '+gk+' | reachable '+(reach?'yes ('+hops+' maps)':'NO')+' | gold arrows: '+ar.map(a=>a[0]+':'+a[1].id).join(' ')+' | side tasks '+(()=>{try{return kyaTasks().length}catch(e){return '?'}})()+' | open in Küdaw '+(()=>{questLines();return QL.filter(q=>!q.done).length})())}
   /* things to do, in the order a player would: arrows (the guide's map first), then everything else on the guide's map */
   const L=ar.sort((a,b)=>(b[0]===(g&&g.map))-(a[0]===(g&&g.map))).map(([m,e])=>[m,e.x,e.y,e.id]);
-  if(reach){const c=C[g.map];for(const e of c.ents)if(e.kind==='npc'||e.kind==='animal'||e.boss)L.push([g.map,e.x,e.y,e.id]);
-    c.grid.forEach((r,y)=>r.forEach((ch,x)=>{if((TILEX[ch]&&TILEX[ch].act&&!/^[TtB]$/.test(ch))||(c.M.signs&&c.M.signs[x+','+y])||(ch==='v'))L.push([g.map,x,y,'tile '+ch])}))}
+  if(reach){const c=C[g.map];for(const e of c.ents)if(e.kind==='npc'||e.kind==='animal'||e.boss||(e.mini&&e.id))L.push([g.map,e.x,e.y,e.id]);
+    c.grid.forEach((r,y)=>r.forEach((ch,x)=>{if((TILEX[ch]&&TILEX[ch].act&&!/^[TtB]$/.test(ch))||(c.M.signs&&c.M.signs[x+','+y]&&!(g.map==='ed_lof'&&y===12))||(ch==='v'))L.push([g.map,x,y,'tile '+ch])}))}
   let moved=false;for(const [m,x,y,id] of L){const k=pk()+m+x+','+y+id;if((tried[k]=(tried[k]||0)+1)>2||(id&&/pal/.test(id)))continue;const r=await goAct(C,m,x,y,id);if(sig()!==before||r==='moved'){moved=true;LOG.push(id);break}}
   if(moved){stuck=0;await W(650);await drain();continue}
   /* a cave: skip its puzzles, go to its deepest unbeaten boss */
@@ -63,11 +63,12 @@ await p.evaluate(async([start,max])=>{const O=s=>console.log('§'+s),W=ms=>new P
    for(const m of ids){if(mv)break;const cnt={},c=C[m];c.grid.forEach(r=>r.forEach(ch=>cnt[ch]=(cnt[ch]||0)+1));const T_=[];
     c.grid.forEach((r,y)=>r.forEach((ch,x)=>{if(cnt[ch]>8||/^[#SFU~]$/.test(ch))return;if(WALK.has(ch)){if(c.vis[x+','+y])T_.push([x,y,1,ch])}else if(next(c,x,y))T_.push([x,y,0,ch])}));
     for(const e of c.ents)if(e.kind==='npc'||e.kind==='animal')T_.push([e.x,e.y,0,e.id||'npc']);
-    for(const [x,y,st,ch] of T_){const k='x'+m+x+','+y+(st?'':pk());if(tried[k])continue;tried[k]=1;if(/pal/.test(ch))continue;let r;
+    for(const [x,y,st,ch] of T_){const k='x'+m+x+','+y+(st?'':pk());if(tried[k])continue;tried[k]=1;if(/pal/.test(ch)||(m==='ed_lof'&&x===16&&y===12))continue;let r;
       if(st){if(CUR!==m){const v=Object.keys(c.vis)[0].split(',').map(Number);loadMap(m,v[0],v[1]);await drain();if(CUR!==m){mv=true;break}}P.x=P.fx=x;P.y=P.fy=y;P.moving=false;try{onStep()}catch(e){O('  ERR step '+e.message)}await drain()}
       else r=await goAct(C,m,x,y,ch);
       if(pk()!==pk0||CUR!==m){mv=true;O('   (searching) '+m+' '+ch+' '+x+','+y);break}}}
    if(mv){stuck=0;continue}}
+  if(M.region==='eddy'&&(window.RST=(window.RST||0)+1)<60){O('   (rests: '+['puliwen','rangiantü','konün antü'][rmPh()]+' → next)');if(rmPh()<2){S.flags.ed_ph=rmPh()+1;loadMap(CUR,P.x,P.y,true)}else rmNight();await W(300);await drain();for(const k in tried)if(k.includes('ed_'))delete tried[k];continue}
   stuck++;if(stuck>3){O('!!! STUCK at '+CUR+' guide '+gk+' reach '+reach+' arrows '+ar.map(a=>a[1].id)+' last said: '+spoken.slice(-3).join(' || ').slice(0,900));break}}
  O('steps talked to: '+LOG.length)},[start,max]);
 console.log('ERR',[...new Set(errs)].slice(0,8));await b.close()})();
