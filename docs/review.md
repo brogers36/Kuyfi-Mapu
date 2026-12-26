@@ -1118,7 +1118,8 @@ Battle: the old "promise" -ayu for kewa-/ülkantu- (next-round) is gone from the
 | kuñoll | purple; was kolü |
 | Küla ad duamün. | **B**: I need three colours (ad = colour, pu ad = the colours); was Küla kolü |
 | Rumel amulekey. | the river that never stops; was "Rumel amukey, welu turpu witralay" |
-| afi | the ending of an epew: Epew ñi afi wiñotuy |
+| afi | the ending of an epew |
+| Feymew fewla pepi afkeafi pu che fillke epew. | **B**: so now people will be able to finish every epew; Liwen, after the spider (was Epew ñi afkeñ wiñotuy) |
 | warangka | was waranka in the market |
 | chuchuwen | what a chuchu calls her grandchildren. yall is what a man calls his children |
 | kimnieyu | I know you |
