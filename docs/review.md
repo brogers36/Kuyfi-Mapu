@@ -1106,3 +1106,22 @@ Battle: the old "promise" -ayu for kewa-/ülkantu- (next-round) is gone from the
 - **Lof of today:** Kümelkaleymi? Kümelkalen. · Kümelkaley.
 
 - (Dec 23, Brandon) Second and third person endings with i instead of y (-imi, -imu, -imün, -ingu, -ingün), as in Kewün. Lines above in this file keep the old spelling. To check: the short verbs, i- «comer» (Iaimi, ikeimi) and pi- «decir».
+
+## Dec 25: Brandon's answers after the parser check (**B**)
+
+| Form | Ruling |
+|---|---|
+| elueyu / eluaeyu | I gave you or I give you / I will give you, so "te doy" stays |
+| Küpamu! Tami ñuke kintuleeymew. | was kintuenew |
+| Pun akuy. Konpange. | was Konpaimi |
+| ketran mapu | sown fields; was kellu mapu |
+| kuñoll | purple; was kolü. "Küla kolü" (three colours) still waits for an answer |
+| Rumel amulekey. | the river that never stops; was "Rumel amukey, welu turpu witralay" |
+| afi | the ending of an epew: Epew ñi afi wiñotuy |
+| warangka | was waranka in the market |
+| chuchuwen | what a chuchu calls her grandchildren. yall is what a man calls his children |
+| kimnieyu | I know you |
+| trawatrawngekey | "les pegan": fine for now, ⚑ review |
+| Kom rüpü kachüyey | ⚑ waiting: the giant coypu eats all the plants on the river banks |
+
+The corrections made in Ñampulkafe the same day (list at the end of its docs/review.md) were applied here wherever the same line exists.
